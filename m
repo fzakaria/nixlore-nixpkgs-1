@@ -1,49 +1,66 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-23.11] rpl: 1.10 -> 1.15.5
-Date: Fri, 15 Mar 2024 17:21:00 +0000
-Message-ID: <296205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.chainstream: init at 1.0.1
+Date: Fri, 15 Mar 2024 17:21:01 +0000
+Message-ID: <296205.patch.65911eb641bb@nixpkgs.nixlore.dev>
+In-Reply-To: <296205@nixpkgs.nixlore.dev>
+References: <296205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296205/commits/65911eb641bb0ecd669b1266c1123b20a79116a0
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a backport of PR https://github.com/NixOS/nixpkgs/pull/290482.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit bd1ab1222fa0dfddc297ef76b85d69d80395b6f4)
 ---
+ .../python-modules/chainstream/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chainstream/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296205
-base-commit: 3e6b090c05a4a86e6b9de820f039871ff839d3e7
+diff --git a/pkgs/development/python-modules/chainstream/default.nix b/pkgs/development/python-modules/chainstream/default.nix
+new file mode 100644
+index 000000000000..00c10a22e9ee
+--- /dev/null
++++ b/pkgs/development/python-modules/chainstream/default.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchPypi, python3Packages }:
++
++python3Packages.buildPythonPackage rec {
++  pname = "chainstream";
++  version = "1.0.1";
++
++  pyproject = true;
++
++  nativeBuildInputs = [ python3Packages.setuptools ];
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-302P1BixEmkODm+qTLZwaWLktrlf9cEziQ/TIVfI07c=";
++  };
++
++  pythonImportsCheck = [
++    "chainstream"
++  ];
++
++  meta = with lib; {
++    description = "Chain I/O streams together into a single stream";
++    homepage = "https://github.com/rrthomas/chainstream";
++    license = licenses.cc-by-sa-40;
++    maintainers = with maintainers; [ cbley ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c9f0fe36bc0d..9f72bc354bfa 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1938,6 +1938,8 @@ self: super: with self; {
+ 
+   chainmap = callPackage ../development/python-modules/chainmap { };
+ 
++  chainstream = callPackage ../development/python-modules/chainstream { };
++
+   chalice = callPackage ../development/python-modules/chalice { };
+ 
+   chameleon = callPackage ../development/python-modules/chameleon { };

@@ -1,35 +1,37 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] k3s: fix update script for 1.26, 1.27 versions
-Date: Fri, 15 Mar 2024 13:52:02 +0000
-Message-ID: <296155.patch.717a34225300@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] k3s: pin go version to k3s go.mod
+Date: Fri, 15 Mar 2024 13:52:03 +0000
+Message-ID: <296155.patch.551ef9c87b5c@nixpkgs.nixlore.dev>
 In-Reply-To: <296155@nixpkgs.nixlore.dev>
 References: <296155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296155/commits/717a342253000d1d9bd6ce0458ae6d9ee9751f1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296155/commits/551ef9c87b5cf04c7b52fd1a2b912cdeb1aff3e0
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes previous code not listing all tag versions and failing to pick the
-latest version.
+- Go 1.20 is being removed. #295077
+- K3s should use go compiler version from go.mod file for each version.
 ---
- pkgs/applications/networking/cluster/k3s/update-script.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/update-script.sh b/pkgs/applications/networking/cluster/k3s/update-script.sh
-index dc41d7325b6c..19b0a6d9309e 100755
---- a/pkgs/applications/networking/cluster/k3s/update-script.sh
-+++ b/pkgs/applications/networking/cluster/k3s/update-script.sh
-@@ -25,8 +25,8 @@ LATEST_TAG_NAME=$(jq 'map(.tag_name)' ${LATEST_TAG_RAWFILE} | \
- K3S_VERSION=$(echo ${LATEST_TAG_NAME} | sed 's/^v//')
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4f643b2a0946..f81cb037f6a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32547,10 +32547,8 @@ with pkgs;
+   jwm-settings-manager = callPackage ../applications/window-managers/jwm/jwm-settings-manager.nix { };
  
- K3S_COMMIT=$(curl --silent -f ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
--    https://api.github.com/repos/k3s-io/k3s/tags \
--    | jq -r "map(select(.name == \"${LATEST_TAG_NAME}\")) | .[0] | .commit.sha")
-+    https://api.github.com/repos/k3s-io/k3s/git/refs/tags \
-+    | jq -r "map(select(.ref == \"refs/tags/${LATEST_TAG_NAME}\")) | .[0] | .object.sha")
+   inherit (callPackage ../applications/networking/cluster/k3s {
+-    buildGoModule = buildGo120Module;
+-  }) k3s_1_26 k3s_1_27 k3s_1_28;
+-  inherit (callPackage ../applications/networking/cluster/k3s { }) k3s_1_29;
+-
++    buildGoModule = buildGo121Module;
++  }) k3s_1_26 k3s_1_27 k3s_1_28 k3s_1_29;
+   k3s = k3s_1_29;
  
- K3S_REPO_SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/k3s-io/k3s/archive/refs/tags/${LATEST_TAG_NAME}.tar.gz)
- 
+   k3sup = callPackage ../applications/networking/cluster/k3sup { };

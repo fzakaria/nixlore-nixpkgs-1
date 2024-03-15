@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kwok/kwokctl: init at
-Date: Fri, 15 Mar 2024 16:38:35 +0000
-Message-ID: <296188.rc1526550875@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2024 16:39:07 +0000
+Message-ID: <296188.rc1526551447@nixpkgs.nixlore.dev>
 In-Reply-To: <296188.r1939444466@nixpkgs.nixlore.dev>
 References: <296188@nixpkgs.nixlore.dev> <296188.r1939444466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296188#discussion_r1526550875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296188#discussion_r1526551447
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/kwok/default.nix b/pkgs/development/tools/kwok/default.nix
 > @@ -0,0 +1,41 @@
 > [...]
+> +  pname = "kwok";
+> +  version = "0.5.1";
 > +
-> +  subPackages = [ "cmd/kwok" "cmd/kwokctl" ];
-> +
-> +  CGO_ENABLED = 0;
-> +
-> +  ldflags = [ "-s" "-w" ];
-> +
-> +  doCheck = false;
+> +  src = fetchFromGitHub {
+> +    rev = "v${version}";
+> +    owner = "kubernetes-sigs";
+> +    repo = "kwok";
+> +    sha256 = "sha256-BTlg9zg3S1fwG6Gb4PYAcnlgPNC8sGkP1K9wYmuOPmU=";
 
-Please either remove this or explain why in the comment above or behind.
+```suggestion
+    hash = "sha256-BTlg9zg3S1fwG6Gb4PYAcnlgPNC8sGkP1K9wYmuOPmU=";
+```

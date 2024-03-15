@@ -1,17 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gittyup: "Open repository" not working in KDE Plasma 6
-Date: Fri, 15 Mar 2024 07:42:43 +0000
-Message-ID: <295814.c1999098546@nixpkgs.nixlore.dev>
-In-Reply-To: <295814@nixpkgs.nixlore.dev>
-References: <295814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.20.1 -> 0.20.2
+Date: Fri, 15 Mar 2024 07:43:09 +0000
+Message-ID: <296021.r1938286557@nixpkgs.nixlore.dev>
+In-Reply-To: <296021@nixpkgs.nixlore.dev>
+References: <296021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295814#issuecomment-1999098546
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296021#pullrequestreview-1938286557
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They probably need to have kio (and maybe also kio-extras) added as a dependency.
+Approved.
 
-@K900, I tried with both libs, and it worked, thank you very much. I'll test with just kio too.
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Flutter's reference to the `arch` binary on macOS
-Date: Fri, 15 Mar 2024 13:34:10 +0000
-Message-ID: <295650.c1999677102@nixpkgs.nixlore.dev>
-In-Reply-To: <295650@nixpkgs.nixlore.dev>
-References: <295650@nixpkgs.nixlore.dev>
+Subject: Re: `networking.resolvconf.useLocalResolver`: add `::1` as nameserver as well
+Date: Fri, 15 Mar 2024 13:37:58 +0000
+Message-ID: <295802.c1999685077@nixpkgs.nixlore.dev>
+In-Reply-To: <295802@nixpkgs.nixlore.dev>
+References: <295802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295650#issuecomment-1999677102
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295802#issuecomment-1999685077
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of packaging a separate one, can we fix the system_cmds derivation to provide the missing command? At worst, it ignores the Xcode project and builds the command directly.
-
-I plan to update the _cmds derivations eventually (once I can recover my Meson build files but also after the SDK and other stuff I need to do), but that should be an easy fix.
+I'm not too familiar with dns resolver things.  Do you know what would happen if both `::1` and `127.0.0.1` are set and only one server responds? And my I ask what your reason for wanting to have this is? Kernel that only have IPv6 support compiled?

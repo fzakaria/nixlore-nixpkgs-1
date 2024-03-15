@@ -1,17 +1,19 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pomerium: 0.25.0 -> 0.25.1
-Date: Fri, 15 Mar 2024 10:38:10 +0000
-Message-ID: <295989.r1938622640@nixpkgs.nixlore.dev>
-In-Reply-To: <295989@nixpkgs.nixlore.dev>
-References: <295989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: 2.7.18.7 -> 2.7.18.8
+Date: Fri, 15 Mar 2024 10:42:25 +0000
+Message-ID: <295562.c1999387325@nixpkgs.nixlore.dev>
+In-Reply-To: <295562@nixpkgs.nixlore.dev>
+References: <295562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295989#pullrequestreview-1938622640
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295562#issuecomment-1999387325
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+pip fails to build because we have no hashlib because of 
 
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+```
+Warning - no suitable openssl found for hashlib - omitting..
+```

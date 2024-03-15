@@ -1,85 +1,98 @@
-From: "aadcg" <aadcg@users.noreply.github.com>
+From: "lawcho" <lawcho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support `electron` on `x86_64-darwin`
-Date: Fri, 15 Mar 2024 13:56:26 +0000
-Message-ID: <296156@nixpkgs.nixlore.dev>
+Subject: Neo4j launch failure: log4j config validation
+Date: Fri, 15 Mar 2024 13:57:29 +0000
+Message-ID: <296157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296156
-X-GitHub-Login: aadcg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296157
+X-GitHub-Login: lawcho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+
 ### Describe the bug
 
-Given that `electron-bin` is available all platforms, is it possible to do the same regarding the non-binary version? 
+Neo4j does not start.
 
-I wasn't sure if I should open the issue as a package request or bug report.
+Instead, it prints errors about log4j config validation.
 
-```log
-$ nix-env -i electron
-installing 'electron-29.1.2'
-error:
-       … in the condition of the assert statement
-         at /nix/store/iy9abyldmg157mynsfkf6lybpkxpcsv2-nixpkgs/nixpkgs/lib/customisation.nix:268:17:
-          267|     in commonAttrs // {
-          268|       drvPath = assert condition; drv.drvPath;
-             |                 ^
-          269|       outPath = assert condition; drv.outPath;
+### Steps To Reproduce
 
-       … while evaluating the attribute 'handled'
-         at /nix/store/iy9abyldmg157mynsfkf6lybpkxpcsv2-nixpkgs/nixpkgs/pkgs/stdenv/generic/check-meta.nix:490:7:
-          489|       # or, alternatively, just output a warning message.
-          490|       handled =
-             |       ^
-          491|         (
+`nix run nixpkgs#neo4j console`
 
-       (stack trace truncated; use '--show-trace' to show the full trace)
+### Expected behavior
 
-       error: Package ‘electron-29.1.2’ in /nix/store/iy9abyldmg157mynsfkf6lybpkxpcsv2-nixpkgs/nixpkgs/pkgs/development/tools/electron/common.nix:215 is not available on the requested hostPlatform:
-         hostPlatform.config = "x86_64-apple-darwin"
-         package.meta.platforms = [
-           "aarch64-linux"
-           "armv5tel-linux"
-           "armv6l-linux"
-           "armv7a-linux"
-           "armv7l-linux"
-           "i686-linux"
-           "loongarch64-linux"
-           "m68k-linux"
-           "microblaze-linux"
-           "microblazeel-linux"
-           "mips-linux"
-           "mips64-linux"
-           "mips64el-linux"
-           "mipsel-linux"
-           "powerpc64-linux"
-           "powerpc64le-linux"
-           "riscv32-linux"
-           "riscv64-linux"
-           "s390-linux"
-           "s390x-linux"
-           "x86_64-linux"
-         ]
-         package.meta.badPlatforms = [ ]
-       , refusing to evaluate.
+Neo4j starts.
 
-       a) To temporarily allow packages that are unsupported for this system, you can use an environment variable
-          for a single invocation of the nix tools.
+### Screenshots
 
-            $ export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+```console
+~$ nix run nixpkgs#neo4j console
+Validating Neo4j configuration: /nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/conf/neo4j.conf
+No issues found.
 
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
+Validating user Log4j configuration: /nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/conf/user-logs.xml
+5 issues found.
+Error: Cannot access RandomAccessFile java.io.FileNotFoundException: /nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/neo4j.log (Permission denied)
+Error: Could not create plugin of type class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: ManagerFactory [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$RollingRandomAccessFileManagerFactory@269f4bad] unable to create manager for [/nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/neo4j.log] with data [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$FactoryData@5ed731d0]
+Error: Unable to invoke factory method in class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender
+Error: Null object returned for RollingRandomAccessFile in Appenders.
+Error: Unable to locate appender "Neo4jLog" for logger config "root"
 
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowUnsupportedSystem = true; }
-       in configuration.nix to override this.
+Validating server Log4j configuration: /nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/conf/server-logs.xml
+20 issues found.
+Warning: Cannot access RandomAccessFile java.io.FileNotFoundException: /nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/debug.log (Permission denied)
+Warning: Could not create plugin of type class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: ManagerFactory [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$RollingRandomAccessFileManagerFactory@269f4bad] unable to create manager for [/nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/debug.log] with data [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$FactoryData@34625ccd]
+Warning: Unable to invoke factory method in class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender
+Warning: Cannot access RandomAccessFile java.io.FileNotFoundException: /nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/http.log (Permission denied)
+Warning: Could not create plugin of type class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: ManagerFactory [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$RollingRandomAccessFileManagerFactory@269f4bad] unable to create manager for [/nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/http.log] with data [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$FactoryData@419a20a6]
+Warning: Unable to invoke factory method in class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender
+Warning: Cannot access RandomAccessFile java.io.FileNotFoundException: /nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/query.log (Permission denied)
+Warning: Could not create plugin of type class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: ManagerFactory [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$RollingRandomAccessFileManagerFactory@269f4bad] unable to create manager for [/nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/query.log] with data [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$FactoryData@f27ea3]
+Warning: Unable to invoke factory method in class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender
+Warning: Cannot access RandomAccessFile java.io.FileNotFoundException: /nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/security.log (Permission denied)
+Warning: Could not create plugin of type class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: ManagerFactory [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$RollingRandomAccessFileManagerFactory@269f4bad] unable to create manager for [/nix/store/jd53907sj2m790xakyc0k9v1ygg2lwc2-neo4j-5.17.0/share/neo4j/logs/security.log] with data [org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManager$FactoryData@9bd0fa6]
+Warning: Unable to invoke factory method in class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender for element RollingRandomAccessFile: java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender
+Warning: Null object returned for RollingRandomAccessFile in Appenders.
+Warning: Null object returned for RollingRandomAccessFile in Appenders.
+Warning: Null object returned for RollingRandomAccessFile in Appenders.
+Warning: Null object returned for RollingRandomAccessFile in Appenders.
+Warning: Unable to locate appender "DebugLog" for logger config "root"
+Warning: Unable to locate appender "HttpLog" for logger config "HttpLogger"
+Warning: Unable to locate appender "QueryLog" for logger config "QueryLogger"
+Warning: Unable to locate appender "SecurityLog" for logger config "SecurityLogger"
 
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowUnsupportedSystem = true; }
-       to ~/.config/nixpkgs/config.nix.
+Configuration file validation failed.
+Configuration contains errors. This validation can be performed again using 'neo4j-admin server validate-config'.
+Run with '--verbose' for a more detailed error message.
+~$ 
+
+```
+
+### Additional context
+
+This issue is a near-duplicate of #259542 **but**:
+
+* The errors are different (reading a `.pid` file vs XML files)
+* I want to run `neo4j` on Ubuntu nix, but #259542 discusses a NixOS module
+
+### Notify maintainers
+
+@jonringer @offline
+
+### Metadata
+
+```console
+~$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.0-25-generic, Ubuntu, 22.04.4 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/296156
+GitHub: https://github.com/NixOS/nixpkgs/issues/296157

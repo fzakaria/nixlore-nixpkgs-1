@@ -1,30 +1,32 @@
 From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: init at init at 9-1
-Date: Fri, 15 Mar 2024 19:48:30 +0000
-Message-ID: <295785.rc1526769023@nixpkgs.nixlore.dev>
-In-Reply-To: <295785.rc1524227440@nixpkgs.nixlore.dev>
-References: <295785@nixpkgs.nixlore.dev> <295785.rc1524227440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
+Date: Fri, 15 Mar 2024 19:49:53 +0000
+Message-ID: <296009.rc1526770074@nixpkgs.nixlore.dev>
+In-Reply-To: <296009.patch.74c55dbb2546@nixpkgs.nixlore.dev>
+References: <296009@nixpkgs.nixlore.dev> <296009.patch.74c55dbb2546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295785#discussion_r1526769023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#discussion_r1526770074
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-> @@ -0,0 +1,50 @@
+> @@ -0,0 +1,56 @@
 > [...]
-> +  buildCommand = ''
-> +    runHook preBuild
-> +    mkdir -p $out/{bin,opt}
-> +    tar -C $out/opt --strip=1 -x -f $src
-> +    ln -s $out/opt/toolmanifest.vdf $out/bin/toolmanifest.vdf
-> +    install -Dm644 $out/opt/compatibilitytool.vdf $out/bin/compatibilitytool.vdf
-> +    substituteInPlace $out/bin/compatibilitytool.vdf \
-> +      --replace-fail '"install_path" "."' '"install_path" "${placeholder "out"}/opt"'
+> +
+> +    runHook postBuild
+> +  '';
+> +
+> +  /*
+> +    We use the created releases, and not the tags, for the update script as nix-update loads releases.atom
+> +    that contains both. Sometimes upstream pushes the tags but the Github releases don't get created due to
+> +    CI errors. Last time this happened was on 8-32, where a tag was created but no releases were created.
 
-> Sorry, could you reword that? I'm not sure I understand what you're trying to say but I don't think it's what I'm saying. I'll draft up a PR based on this one to show what I mean.
+```suggestion
+    CI errors. Last time this happened was on 8-33, where a tag was created but no releases were created.
+```
 
-By seeing the pr from you i, i guess i wasnt talking the same, i did know that there are different outputs in a derivation, but never had digged into that in more detail. 
-So i will take a look on the pr and report back :)
+actually it was 8-33 https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton8-33  which has no release https://github.com/GloriousEggroll/proton-ge-custom/releases 
+i did state that out wrong on the first comment, but when noting it down here, we should be correct with the numbers i guess; i also edited that comment 3 days ago, when i double checked the numbers.

@@ -1,41 +1,27 @@
-From: "Misaka13514" <Misaka13514@gmail.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nuclei: 3.2.1 -> 3.2.2
-Date: Fri, 15 Mar 2024 15:34:19 +0000
-Message-ID: <296177.patch.019af45073f9@nixpkgs.nixlore.dev>
-In-Reply-To: <296177@nixpkgs.nixlore.dev>
-References: <296177@nixpkgs.nixlore.dev>
+Subject: Re: Shotcut 24.02.29 from unstable cannot start
+Date: Fri, 15 Mar 2024 15:37:25 +0000
+Message-ID: <296172.c1999927332@nixpkgs.nixlore.dev>
+In-Reply-To: <296172@nixpkgs.nixlore.dev>
+References: <296172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296177/commits/019af45073f9987930cc6fddd1ee5236bccb6676
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296172#issuecomment-1999927332
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/nuclei/compare/v3.2.1...v3.2.2
+I cannot reproduce it for now, my system is
 
-Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v3.2.2
----
- pkgs/tools/security/nuclei/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.81, NixOS, 23.11 (Tapir), 23.11.20240314.878ef7d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/kvdq6h9sw9aj2s19hrzfscky2i8w2qnv-source`
 
-diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
-index 8f3f2cb0054d..a89bb3cbf62e 100644
---- a/pkgs/tools/security/nuclei/default.nix
-+++ b/pkgs/tools/security/nuclei/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "nuclei";
--  version = "3.2.1";
-+  version = "3.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-3JUCbeAFHoSo5kjV9/8Vn3Nt5kgrjytNej3x5WfPbR0=";
-+    hash = "sha256-eYFHKXB6TSCLPMKiXvuSpt/2B+rbn7VZqoGEHp2vito=";
-   };
- 
-   vendorHash = "sha256-s0hspa3fKMHmFPPwB0tCDJoGEH2JpgFUaIbiSQJTtr0=";
+Do you have anything qt related installed in your profile? Maybe there is even interaction with qt applications installed system-wide, if their version is different from 6.6.2.
+
+I guess we have to backport this shotcut/mlt version to nixos-23.11 to avoid this.

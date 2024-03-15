@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.20.1 -> 0.20.2
-Date: Fri, 15 Mar 2024 07:44:15 +0000
-Message-ID: <296021.r1938288063@nixpkgs.nixlore.dev>
-In-Reply-To: <296021@nixpkgs.nixlore.dev>
-References: <296021@nixpkgs.nixlore.dev>
+Subject: Re: add test to make sure licenses match those specified in the metadata
+Date: Fri, 15 Mar 2024 07:47:53 +0000
+Message-ID: <296014.c1999104747@nixpkgs.nixlore.dev>
+In-Reply-To: <296014@nixpkgs.nixlore.dev>
+References: <296014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296021#pullrequestreview-1938288063
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296014#issuecomment-1999104747
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Could use something like [codescan](https://github.com/nexB/scancode-toolkit) for license scanning in source code.

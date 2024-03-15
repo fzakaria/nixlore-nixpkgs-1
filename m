@@ -1,15 +1,21 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/php: update warnings when `composer validate` fails
-Date: Thu, 14 Mar 2024 21:56:51 +0000
-Message-ID: <294831.merged.1710453411@nixpkgs.nixlore.dev>
-In-Reply-To: <294831@nixpkgs.nixlore.dev>
-References: <294831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.robomachine: normalize pname
+Date: Fri, 15 Mar 2024 02:53:00 +0000
+Message-ID: <294823.c1998849439@nixpkgs.nixlore.dev>
+In-Reply-To: <294823@nixpkgs.nixlore.dev>
+References: <294823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294831
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294823#issuecomment-1998849439
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66ed81d47271893381770db2075167b0ab8e8721.
+This broke the build because `pythonRelaxDepsHook` is case sensitive:
+```
+Checking runtime dependencies for RoboMachine-0.10.0-py3-none-any.whl
+  - pyparsing==2.4.7 not satisfied by version 3.1.1
+  - argparse not installed
+```
+It works on 3f61120136fcd9410fc5b829c583325193623909 but is broken on 49fab3d8d48c.

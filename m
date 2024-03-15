@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlx-cli: 0.7.3 -> 0.7.4
-Date: Fri, 15 Mar 2024 09:43:37 +0000
-Message-ID: <296116.patch.361a07d1d98d@nixpkgs.nixlore.dev>
-In-Reply-To: <296116@nixpkgs.nixlore.dev>
-References: <296116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.plotnine: 0.13.1 -> 0.13.2
+Date: Fri, 15 Mar 2024 09:44:12 +0000
+Message-ID: <296113.c1999287840@nixpkgs.nixlore.dev>
+In-Reply-To: <296113@nixpkgs.nixlore.dev>
+References: <296113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296116/commits/361a07d1d98d0401f7de6d174c5918b7996edfbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296113#issuecomment-1999287840
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/sqlx-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 296113` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
-index 55cf34bdac28..81c02a0d636b 100644
---- a/pkgs/development/tools/rust/sqlx-cli/default.nix
-+++ b/pkgs/development/tools/rust/sqlx-cli/default.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sqlx-cli";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "launchbadge";
-     repo = "sqlx";
-     rev = "v${version}";
--    hash = "sha256-AKVNyuV9jwzmsy6tHkGkLj1fhVT8XYvEn2Ip2wCKDxI=";
-+    hash = "sha256-q1o2pNKfvenpRwiYgIKkOYNcajgIhrhCjFC7bbEyLE4=";
-   };
- 
--  cargoHash = "sha256-F3FLu/n57F8psk+d0Hf+HnqV/DvEFQwRefu/4C8A1sU=";
-+  cargoHash = "sha256-sMyK1v4pJmmlN47mvgUkpLBjcpmT346VSp984IpvVWY=";
- 
-   # Prepare the Cargo.lock for offline use.
-   # See https://github.com/NixOS/nixpkgs/issues/261412
+  2 packages marked as broken and skipped:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+
+  2 packages built:
+
+- python311Packages.plotnine
+- python311Packages.plotnine.dist

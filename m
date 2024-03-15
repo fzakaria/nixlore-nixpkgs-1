@@ -1,39 +1,15 @@
-From: "Tom Hall" <tahall256@protonmail.ch>
+From: "becknik" <becknik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] arianna: add missing runtime dependency
-Date: Fri, 15 Mar 2024 21:11:24 +0000
-Message-ID: <296257.patch.b34a2d7c44fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] Merge release-23.11 into staging-next-23.11
+Date: Fri, 15 Mar 2024 21:11:25 +0000
+Message-ID: <296257.patch.f3afb4f0b364@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/b34a2d7c44fd3eda2507d07c36b009564eabce81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/f3afb4f0b364faef13ba3f66223a120e59333052
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb19dea01f706276f5db1efca4ced9286a70b876)
----
- pkgs/applications/kde/arianna.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/kde/arianna.nix b/pkgs/applications/kde/arianna.nix
-index e1a099800380..fe3038789a23 100644
---- a/pkgs/applications/kde/arianna.nix
-+++ b/pkgs/applications/kde/arianna.nix
-@@ -16,6 +16,7 @@
- , kfilemetadata
- , ki18n
- , kirigami-addons
-+, kitemmodels
- , kquickcharts
- , kwindowsystem
- , qqc2-desktop-style
-@@ -44,6 +45,7 @@ mkDerivation {
-     kfilemetadata
-     ki18n
-     kirigami-addons
-+    kitemmodels
-     kquickcharts
-     kwindowsystem
-     qqc2-desktop-style
+[nixlore: commit f3afb4f0b364faef13ba3f66223a120e59333052 is a merge and has no patch of its own.]

@@ -1,257 +1,31 @@
 From: "Sleepful" <josepablov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/kimai: init module at 2.10.0
-Date: Fri, 15 Mar 2024 02:57:39 +0000
-Message-ID: <296049.patch.63e1939ae629@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc: Add release-notes for Kimai service
+Date: Fri, 15 Mar 2024 02:57:40 +0000
+Message-ID: <296049.patch.b33bfe403e38@nixpkgs.nixlore.dev>
 In-Reply-To: <296049@nixpkgs.nixlore.dev>
 References: <296049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296049/commits/63e1939ae62925367ed3d30827a766c465a85991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296049/commits/b33bfe403e3828b1be83f1944a43c332a3dfd158
 X-GitHub-Login: Sleepful
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kimai/kimai/releases/tag/2.10.0
 ---
- nixos/modules/module-list.nix             |   1 +
- nixos/modules/services/web-apps/kimai.nix | 218 ++++++++++++++++++++++
- 2 files changed, 219 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/kimai.nix
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 436aa850cd52..2fc5ca26103f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1423,6 +1423,7 @@
-   ./services/web-apps/kasmweb/default.nix
-   ./services/web-apps/kavita.nix
-   ./services/web-apps/keycloak.nix
-+  ./services/web-apps/kimai.nix
-   ./services/web-apps/komga.nix
-   ./services/web-apps/lanraragi.nix
-   ./services/web-apps/lemmy.nix
-diff --git a/nixos/modules/services/web-apps/kimai.nix b/nixos/modules/services/web-apps/kimai.nix
-new file mode 100644
-index 000000000000..a2af211a02fe
---- /dev/null
-+++ b/nixos/modules/services/web-apps/kimai.nix
-@@ -0,0 +1,218 @@
-+{ config, pkgs, lib, ... }:
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 3bb993ec33c6..a14933999104 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -61,6 +61,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ <!-- Please keep entries alphabetically sorted. -->
+ 
++- [Kimai](https://www.kimai.cloud/), Kimai is a web-based multi-user time-tracking application. Works great for everyone: freelancers, companies, organizations - everyone can track their times, generate reports, create invoices and do so much more.
 +
-+with lib;
-+
-+let
-+  userCfg = config.services.kimai;
-+  kimaiDrv = pkgs.kimai.override {
-+      consoleCmd = userCfg.consoleCmd;
-+      databaseUrl = userCfg.databaseUrl;
-+      mailerFrom = userCfg.mailerFrom;
-+      mailerUrl = userCfg.mailerUrl;
-+      appSecret = userCfg.appSecret;
-+      corsAllowOrigin = userCfg.corsAllowOrigin;
-+    };
-+  kimaiName = "kimai";
-+  kimaiDataDir = "${kimaiDrv}/public";
-+in
-+{
-+  options.services.kimai = {
-+    enable = mkEnableOption (lib.mdDoc "Kimai web client");
-+    consoleCmd = mkOption {
-+      type = types.str;
-+      default = "kimai-console";
-+      description = lib.mdDoc ''
-+        The name of the binary for Kimai. This would be the binary that can be called
-+        for the Kimai commands, usually shown as `/bin/console` in the docs, but renamed in
-+        this package to `kimai-console` for clarity.
-+
-+        - https://www.kimai.org/documentation/commands.html
-+
-+        This value becomes the name of the file, so don't use an invalid file name.
-+      '';
-+    };
-+    enableDatabase = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description =  lib.mdDoc ''
-+        Whether to configure mysql database for you, or not.
-+        If you disabled this option then you will need to adjust the `databaseUrl` option
-+        to fit your needs.
-+      '';
-+    };
-+    mysqlPackage = mkPackageOptionMD pkgs "mysql80" {
-+      extraDescription =  lib.mdDoc ''
-+          Mysql package to use.
-+          Note: changing this may require changing the `databaseUrl` option too.
-+        '';
-+      };
-+    databaseUrl = mkOption {
-+      type = types.str;
-+      default = "mysql://kimai:@127.0.0.1:3306/kimai_db?charset=utf8mb4&serverVersion=8.0.34";
-+      description = lib.mdDoc ''
-+        The DATABASE_URL env var from KIMAI:
-+        https://github.com/kimai/kimai/blob/main/.env.dist#L22C1-L22C13
-+      '';
-+    };
-+    mailerFrom = mkOption {
-+      type = types.str;
-+      default = "kimai@example.com";
-+      description = lib.mdDoc ''
-+        The MAILER_FROM env var from KIMAI:
-+        https://github.com/kimai/kimai/blob/main/.env.dist#L28
-+      '';
-+    };
-+    mailerUrl = mkOption {
-+      type = types.str;
-+      default = "null://null";
-+      description = lib.mdDoc ''
-+        The MAILER_URL env var from KIMAI:
-+        https://github.com/kimai/kimai/blob/main/.env.dist#L30
-+      '';
-+    };
-+    appSecret = mkOption {
-+      type = types.str;
-+      default = "change_this_to_something_unique";
-+      description = lib.mdDoc ''
-+        The APP_SECRET env var from KIMAI:
-+        https://github.com/kimai/kimai/blob/main/.env.dist#L38
-+      '';
-+    };
-+    corsAllowOrigin = mkOption {
-+      type = types.str;
-+      default = "^https?://localhost(:[0-9]+)?$";
-+      description = lib.mdDoc ''
-+        The CORS_ALLOW_ORIGIN env var from KIMAI:
-+        https://github.com/kimai/kimai/blob/main/.env.dist#L47
-+
-+        Unlikely, that you need to change this one
-+      '';
-+    };
-+    nginxProxy = {
-+      enable = mkEnableOption (lib.mdDoc "VirtualHost for Kimai");
-+      vHost = mkOption {
-+        type = types.str;
-+        description = lib.mdDoc ''
-+          The virtual host to be used with kimai.
-+          This correspondes to the value in services.nginx.virtualHosts.<vHost>
-+          Example: "kimai.domain.tld"
-+        '';
-+      };
-+      useACMEHost = mkOption {
-+        type = types.str;
-+        description = lib.mdDoc ''
-+          The ACME host to use for the nginx virtualHost, for example if you have
-+          the following in your configuration:
-+          ```
-+            security.acme.certs.<domain-with-cert> = {
-+              group = "nginx";
-+              extraDomainNames = [ kimaiSubdomain.domain.tld ]
-+            };
-+          ```
-+          then you would use `<domain-with-cert>` here as the value.
-+          Make sure to set the `onlySSL` option too.
-+        '';
-+      };
-+      onlySSL = mkOption {
-+        type = types.bool;
-+        description = lib.mdDoc ''
-+          `onlySSL` option for nginx virtualHosts.
-+          Make sure to set the `useACMEHost` option.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf userCfg.enable {
-+    users.users.${kimaiName} = {
-+      description = "The Kimai service user";
-+      isSystemUser = true;
-+      group = kimaiName;
-+    };
-+    users.groups.${kimaiName} = {};
-+
-+    services.nginx = mkIf userCfg.nginxProxy.enable {
-+      enable = true;
-+      recommendedProxySettings = true;
-+      recommendedTlsSettings = true;
-+      virtualHosts = {
-+        ${userCfg.nginxProxy.vHost} = {
-+          onlySSL = userCfg.nginxProxy.onlySSL;
-+          useACMEHost = userCfg.nginxProxy.useACMEHost;
-+          root = "${kimaiDataDir}";
-+          extraConfig = "index index.php;";
-+          locations."~ /\.ht" = {
-+            extraConfig = ''
-+              deny all;
-+            '';
-+          };
-+          locations."/" = {
-+            tryFiles = "$uri /index.php$is_args$args";
-+          };
-+          locations."~ ^/index\.php(/|$)" = {
-+            extraConfig = ''
-+              fastcgi_pass unix:${config.services.phpfpm.pools.${kimaiName}.socket};
-+              fastcgi_split_path_info ^(.+\.php)(/.+)$;
-+              include ${pkgs.nginx}/conf/fastcgi.conf;
-+            '';
-+          };
-+        };
-+      };
-+    };
-+
-+    # this is the service that runs our kimai server
-+    services.phpfpm.pools.${kimaiName} = {
-+      user = kimaiName;
-+      group = kimaiName;
-+      settings = {
-+        "listen.owner" = mkIf userCfg.nginxProxy.enable config.services.nginx.user;
-+        "pm" = "dynamic";
-+        "pm.max_children" = 32;
-+        "pm.max_requests" = 500;
-+        "pm.start_servers" = 2;
-+        "pm.min_spare_servers" = 2;
-+        "pm.max_spare_servers" = 5;
-+        "php_admin_value[error_log]" = "stderr";
-+        "php_admin_flag[log_errors]" = true;
-+        "catch_workers_output" = true;
-+      };
-+      phpEnv."PATH" = lib.makeBinPath [ pkgs.php ];
-+    };
-+
-+    services.mysql = mkIf userCfg.enableDatabase {
-+      enable = true;
-+      package = userCfg.mysqlPackage;
-+      ensureUsers = [
-+        {
-+          name = kimaiName;
-+          ensurePermissions = {
-+            "kimai_db.*" = "ALL PRIVILEGES";
-+          };
-+        }
-+      ];
-+      ensureDatabases = [ "kimai_db" ];
-+      #  Requires changing the auth for the kimai to work properly,
-+      #  because kimai does not use socket_auth,
-+      #  which mysql package uses for new users.
-+      initialScript = builtins.toFile "mysql_initial.sql" "alter user kimai@localhost identified with mysql_native_password by ''";
-+    };
-+
-+    systemd.services.phpfpm-kimai = {
-+      restartTriggers = [ kimaiDrv ];
-+      # these preStart scripts run as root
-+      preStart = ''
-+        mkdir -p /var/lib/kimai/var/log
-+        mkdir -p /var/lib/kimai/var/cache
-+        mkdir -p /var/lib/kimai/var/data
-+        mkdir -p /var/lib/kimai/var/plugins
-+        # `cache:clear` is necessary to clear previous references to store derivation.
-+        # `cache:clear` must run before the chown, otherwise
-+        # the cache is created only for root user inside /var/lib/kimai/var/cache
-+        ${kimaiDrv}/bin/${userCfg.consoleCmd} cache:clear
-+        chown -R kimai:kimai /var/lib/kimai
-+      '';
-+    };
-+
-+    environment.systemPackages = [ kimaiDrv ];
-+  };
-+}
+ - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
+ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the ankisyncd software.
+ 

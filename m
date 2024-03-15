@@ -1,19 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt6 syncthingtray on GNOME is broken
-Date: Fri, 15 Mar 2024 08:39:35 +0000
-Message-ID: <295345.c1999175867@nixpkgs.nixlore.dev>
-In-Reply-To: <295345@nixpkgs.nixlore.dev>
-References: <295345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-03-13
+Date: Fri, 15 Mar 2024 08:53:53 +0000
+Message-ID: <295458.c1999198182@nixpkgs.nixlore.dev>
+In-Reply-To: <295458@nixpkgs.nixlore.dev>
+References: <295458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295345#issuecomment-1999175867
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458#issuecomment-1999198182
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haha OK these are great news. Perhaps upstream could have helped you figure that out if this image:
-
-![](https://private-user-images.githubusercontent.com/89387771/311714158-ac9c1686-c8a7-402f-ab82-2182209d157f.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTA0OTE5OTcsIm5iZiI6MTcxMDQ5MTY5NywicGF0aCI6Ii84OTM4Nzc3MS8zMTE3MTQxNTgtYWM5YzE2ODYtYzhhNy00MDJmLWFiODItMjE4MjIwOWQxNTdmLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAzMTUlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMzE1VDA4MzQ1N1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPWFmNTQ0ZDE3OWEwNmVmZDlkZTFiZjkyYTUxNTdhOWFlYjRiY2Y4MGIwNmZkODkzNzYwODdiNjc4YWJlMWMxZTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.Nu5pwdyiuBENJYDWz8s2ZfDYagD1em0-wOCrDknr1e0)
-
-Had mentioned the appindicator gnome extension?
+- [x] `python3Packages.debugpy` regressed tests on *-darwin (both python versions, but it's OK on *-linux)
+  https://hydra.nixos.org/build/253166753
+  https://hydra.nixos.org/build/253209428
+  Maintainer: @kira-bruneau
+  Possibly due to the patch-level update in 120667371dfe6 from @mweinelt.
+  Review says that more than 400 builds are blocked because of this one.
+  https://github.com/NixOS/nixpkgs/pull/296478

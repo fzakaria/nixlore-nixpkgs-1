@@ -1,31 +1,35 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm: fix version
-Date: Fri, 15 Mar 2024 10:33:18 +0000
-Message-ID: <296121.patch.152a09ad19c7@nixpkgs.nixlore.dev>
-In-Reply-To: <296121@nixpkgs.nixlore.dev>
-References: <296121@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_sunshine_0.22.0_=E2=86=92_0.22.2?=
+Date: Fri, 15 Mar 2024 10:35:03 +0000
+Message-ID: <296122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296121/commits/152a09ad19c71fb048c3f9b222888046c586ab3f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296122
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/kanidm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Package name: sunshine
+- Latest released version: 0.22.2
 
-diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
-index 39d86c36a9de..4a72f665e250 100644
---- a/pkgs/servers/kanidm/default.nix
-+++ b/pkgs/servers/kanidm/default.nix
-@@ -19,7 +19,7 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "kanidm";
--  version = "1.1.0-rc.16";
-+  version = "1.1.0-rc.16-unstable-2024-03-02";
- 
-   src = fetchFromGitHub {
-     owner = pname;
+- Current version on the unstable channel: 0.22.0
+- Current version on the stable/release channel: 0.21.0
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: @devusb
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296122

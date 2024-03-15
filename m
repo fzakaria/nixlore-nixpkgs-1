@@ -1,41 +1,31 @@
 From: "Florian Richer" <florian.richer@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] Update strings.nix
-Date: Fri, 15 Mar 2024 19:26:47 +0000
-Message-ID: <296237.patch.95905742e93b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] Fix typo in docs
+Date: Fri, 15 Mar 2024 19:26:48 +0000
+Message-ID: <296237.patch.b6670d4ae1d2@nixpkgs.nixlore.dev>
 In-Reply-To: <296237@nixpkgs.nixlore.dev>
 References: <296237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237/commits/95905742e93b52847b617d525d6890554c47f422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237/commits/b6670d4ae1d2b9b8481338d36a9614d6ff7cccb3
 X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/strings.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ lib/strings.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/lib/strings.nix b/lib/strings.nix
-index 32efc9bdb70e..03b0eda992e5 100644
+index 03b0eda992e5..a4a566d35bda 100644
 --- a/lib/strings.nix
 +++ b/lib/strings.nix
-@@ -206,6 +206,18 @@ rec {
-   */
+@@ -207,7 +207,7 @@ rec {
    makeLibraryPath = makeSearchPathOutput "lib" "lib";
  
-+  /* Construct a include search path (such as C_INCLUDE_PATH) containing the
-+     libraries for a set of packages
-+
-+     Example:
-+       makeIncludePath [ "/usr" "/usr/local" ]
-+       => "/usr/include:/usr/local/include"
-+       pkgs = import <nixpkgs> { }
-+       makeIncludePath [ pkgs.openssl pkgs.zlib ]
-+       => "/nix/store/9rz8gxhzf8sw4kf2j2f1grr49w8zx5vj-openssl-1.0.1r-dev/include:/nix/store/wwh7mhwh269sfjkm6k5665b5kgp7jrk2-zlib-1.2.8-dev/include"
-+  */
-+  makeIncludePath = makeSearchPathOutput "dev" "include";
-+
-   /* Construct a binary search path (such as $PATH) containing the
-      binaries for a set of packages.
+   /* Construct a include search path (such as C_INCLUDE_PATH) containing the
+-     libraries for a set of packages
++     includes for a set of packages
  
+      Example:
+        makeIncludePath [ "/usr" "/usr/local" ]

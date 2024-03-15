@@ -1,22 +1,21 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: fix version
-Date: Fri, 15 Mar 2024 12:15:12 +0000
-Message-ID: <296121.c1999542149@nixpkgs.nixlore.dev>
-In-Reply-To: <296121@nixpkgs.nixlore.dev>
-References: <296121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops-dns: 1.0 -> 1.0.1
+Date: Fri, 15 Mar 2024 12:21:12 +0000
+Message-ID: <296062.rc1526210702@nixpkgs.nixlore.dev>
+In-Reply-To: <296062.rc1525732800@nixpkgs.nixlore.dev>
+References: <296062@nixpkgs.nixlore.dev> <296062.rc1525732800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296121#issuecomment-1999542149
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296062#discussion_r1526210702
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer a format like returned by git describe:
+> diff --git a/pkgs/by-name/ni/nixops-dns/go.mod b/pkgs/by-name/ni/nixops-dns/go.mod
+> @@ -0,0 +1,15 @@
+> +module github.com/kamilchm/nixops-dns
 
-```
-$ git describe --tags
-v1.1.0-rc.16-5-g4c88d6b27
-```
-
-'unstable' just seems wrong in this case
+Well, initially I would suggest a final, definitive 1.1 for this.
+But your idea of fork is way better! I will [museoa](https://github.com/museoa) it!
+(I would prefer nix-community but I don't know how...)

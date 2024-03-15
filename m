@@ -1,15 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolvconf: add `::1` as local dns resolver
-Date: Fri, 15 Mar 2024 18:31:37 +0000
-Message-ID: <296159.merged.1710527497@nixpkgs.nixlore.dev>
-In-Reply-To: <296159@nixpkgs.nixlore.dev>
-References: <296159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pest: 2.34.2 -> 2.34.4
+Date: Fri, 15 Mar 2024 18:33:06 +0000
+Message-ID: <296221.r1939996991@nixpkgs.nixlore.dev>
+In-Reply-To: <296221@nixpkgs.nixlore.dev>
+References: <296221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296159
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296221#pullrequestreview-1939996991
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc060cc3cb1ceb1825cc015abd16dc0fce326836.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

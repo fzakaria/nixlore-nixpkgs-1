@@ -1,135 +1,59 @@
 From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hyprnome: migrate to by-name
-Date: Fri, 15 Mar 2024 17:47:48 +0000
-Message-ID: <296213.patch.e6021d44293c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] hyprdim: cleanup
+Date: Fri, 15 Mar 2024 17:47:49 +0000
+Message-ID: <296213.patch.597c9f61a4a5@nixpkgs.nixlore.dev>
 In-Reply-To: <296213@nixpkgs.nixlore.dev>
 References: <296213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296213/commits/e6021d44293c2df7dfd6c95da733982137042b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296213/commits/597c9f61a4a56ff674e16cc355e68f3fa7bf4737
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hyprnome/default.nix | 44 ---------------------
- pkgs/by-name/hy/hyprnome/package.nix        | 44 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 44 insertions(+), 46 deletions(-)
- delete mode 100644 pkgs/applications/misc/hyprnome/default.nix
- create mode 100644 pkgs/by-name/hy/hyprnome/package.nix
+ pkgs/by-name/hy/hyprdim/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/misc/hyprnome/default.nix b/pkgs/applications/misc/hyprnome/default.nix
-deleted file mode 100644
-index d8d6ba70c8f7..000000000000
---- a/pkgs/applications/misc/hyprnome/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
+diff --git a/pkgs/by-name/hy/hyprdim/package.nix b/pkgs/by-name/hy/hyprdim/package.nix
+index 10938330196a..ee0df4f9fc03 100644
+--- a/pkgs/by-name/hy/hyprdim/package.nix
++++ b/pkgs/by-name/hy/hyprdim/package.nix
+@@ -1,8 +1,9 @@
 -{ lib
 -, rustPlatform
 -, fetchFromGitHub
 -, installShellFiles
 -, nix-update-script
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "hyprnome";
--  version = "0.2.0";
--
--  src = fetchFromGitHub {
--    owner = "donovanglover";
--    repo = "hyprnome";
--    rev = version;
--    hash = "sha256-zlXiT2EOIdgIDI4NQuU3C903SSq5bylBAFJXyv7mdJ4=";
--  };
--
--  cargoHash = "sha256-DpbRs97sr5wpJSrYF99ZiQ0SZOZdoQjfaLhKIAU95HA=";
--
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -18,17 +19,15 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-hgcGzRLB1L3yxJjw1ECDJPmbl1W+2OS4KDojclyVYrc=";
+ 
 -  nativeBuildInputs = [
 -    installShellFiles
 -  ];
--
--  postInstall = ''
--    installManPage target/man/hyprnome.1
--
--    installShellCompletion --cmd hyprnome \
--      --bash <(cat target/completions/hyprnome.bash) \
--      --fish <(cat target/completions/hyprnome.fish) \
--      --zsh <(cat target/completions/_hyprnome)
--  '';
--
--  passthru.updateScript = nix-update-script { };
--
--  meta = with lib; {
--    description = "GNOME-like workspace switching in Hyprland";
--    homepage = "https://github.com/donovanglover/hyprnome";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ donovanglover ];
--    mainProgram = "hyprnome";
--  };
--}
-diff --git a/pkgs/by-name/hy/hyprnome/package.nix b/pkgs/by-name/hy/hyprnome/package.nix
-new file mode 100644
-index 000000000000..d8d6ba70c8f7
---- /dev/null
-+++ b/pkgs/by-name/hy/hyprnome/package.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, installShellFiles
-+, nix-update-script
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "hyprnome";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "donovanglover";
-+    repo = "hyprnome";
-+    rev = version;
-+    hash = "sha256-zlXiT2EOIdgIDI4NQuU3C903SSq5bylBAFJXyv7mdJ4=";
-+  };
-+
-+  cargoHash = "sha256-DpbRs97sr5wpJSrYF99ZiQ0SZOZdoQjfaLhKIAU95HA=";
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  postInstall = ''
-+    installManPage target/man/hyprnome.1
-+
-+    installShellCompletion --cmd hyprnome \
-+      --bash <(cat target/completions/hyprnome.bash) \
-+      --fish <(cat target/completions/hyprnome.fish) \
-+      --zsh <(cat target/completions/_hyprnome)
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "GNOME-like workspace switching in Hyprland";
-+    homepage = "https://github.com/donovanglover/hyprnome";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ donovanglover ];
-+    mainProgram = "hyprnome";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3314f85ba29b..f07bac2740f9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5642,8 +5642,6 @@ with pkgs;
++  nativeBuildInputs = [ installShellFiles ];
  
-   hyprland-protocols = callPackage ../applications/window-managers/hyprwm/hyprland-protocols { };
+   postInstall = ''
+     installManPage target/man/hyprdim.1
  
--  hyprnome = callPackage ../applications/misc/hyprnome { };
--
-   hyprpaper = callPackage ../applications/window-managers/hyprwm/hyprpaper { };
+     installShellCompletion --cmd hyprdim \
+-      --bash <(cat target/completions/hyprdim.bash) \
+-      --fish <(cat target/completions/hyprdim.fish) \
+-      --zsh <(cat target/completions/_hyprdim)
++      --bash target/completions/hyprdim.bash \
++      --fish target/completions/hyprdim.fish \
++      --zsh target/completions/_hyprdim
+   '';
  
-   hyprpicker = callPackage ../applications/window-managers/hyprwm/hyprpicker {
+   passthru.updateScript = nix-update-script { };

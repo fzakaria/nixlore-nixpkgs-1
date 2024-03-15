@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.{Vpl,VplTactic}: init at 0.5
-Date: Fri, 15 Mar 2024 09:24:58 +0000
-Message-ID: <294475.merged.1710494698@nixpkgs.nixlore.dev>
-In-Reply-To: <294475@nixpkgs.nixlore.dev>
-References: <294475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.11.1.1435 -> 1.11.2.1446
+Date: Fri, 15 Mar 2024 10:03:58 +0000
+Message-ID: <294339.r1938557975@nixpkgs.nixlore.dev>
+In-Reply-To: <294339@nixpkgs.nixlore.dev>
+References: <294339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294475
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294339#pullrequestreview-1938557975
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 453b69da7a400af2c669793ee504b016b3fd3639.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

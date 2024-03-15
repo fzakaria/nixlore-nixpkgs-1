@@ -1,64 +1,38 @@
-From: "ThoFrank" <ThoFrank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nodePackages.intelephense on Darwin
-Date: Fri, 15 Mar 2024 13:02:30 +0000
-Message-ID: <296141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant custom component omnik_inverter: init at v2.6.4
+Date: Fri, 15 Mar 2024 13:02:50 +0000
+Message-ID: <296085.rc1526257398@nixpkgs.nixlore.dev>
+In-Reply-To: <296085.patch.da3b49636007@nixpkgs.nixlore.dev>
+References: <296085@nixpkgs.nixlore.dev> <296085.patch.da3b49636007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296141
-X-GitHub-Login: ThoFrank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296085#discussion_r1526257398
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/servers/home-assistant/custom-components/omnik_inverter/default.nix b/pkgs/servers/home-assistant/custom-components/omnik_inverter/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = "home-assistant-omnik-inverter";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-O1NxT7u27xLydPqEqH72laU0tlYVrMPo0TwWIVNJ+0Q=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    omnikinverter
+> +  ];
 
-Steps to reproduce the behavior:
-1. build nodePackages.intelephense from 23.11 or unstable
-
-### Build log
-
-https://gist.github.com/ThoFrank/7335560e12cffe949edd253d4f875763
+```suggestion
+  ];
+  
+  doCheck = false; # no tests
 ```
-npm ERR! In file included from ../src/GcProfiler.cc:1:
-npm ERR! In file included from ../src/GcProfiler.hh:3:
-npm ERR! In file included from ../../nan/nan.h:62:
-npm ERR! In file included from /nix/store/14a875gw99lnjdwcxibxhbqa60mjja3v-node-sources/src/node.h:73:
-npm ERR! In file included from /nix/store/14a875gw99lnjdwcxibxhbqa60mjja3v-node-sources/deps/v8/include/v8.h:21:
-npm ERR! In file included from /nix/store/x00khr8pk9w1qxa629b2crwqiw51p3m5-libcxx-16.0.6-dev/include/c++/v1/memory:884:
-npm ERR! In file included from /nix/store/x00khr8pk9w1qxa629b2crwqiw51p3m5-libcxx-16.0.6-dev/include/c++/v1/__memory/allocate_at_least.h:13:
-npm ERR! In file included from /nix/store/x00khr8pk9w1qxa629b2crwqiw51p3m5-libcxx-16.0.6-dev/include/c++/v1/__memory/allocator_traits.h:14:
-npm ERR! In file included from /nix/store/x00khr8pk9w1qxa629b2crwqiw51p3m5-libcxx-16.0.6-dev/include/c++/v1/__memory/construct_at.h:23:
-npm ERR! /nix/store/x00khr8pk9w1qxa629b2crwqiw51p3m5-libcxx-16.0.6-dev/include/c++/v1/new:355:14: error: no member named 'aligned_alloc' in the global namespace
-npm ERR!     return ::aligned_alloc(__alignment, __size > __rounded_size ? __size : __rounded_size);
-npm ERR!            ~~^
-npm ERR! 1 error generated.
+
+because currently
+
 ```
-### Additional context
-
-Test
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 23.2.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixpkgs"`
- - channels(thomas): `"darwin, home-manager-23.05.tar.gz, nixpkgs-23.05, unstable"`
- - nixpkgs: `/Users/thomas/.nix-defexpr/channels/nixpkgs`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/296141
+robbinjanssen/omnik_inverter> Running phase: installCheckPhase
+robbinjanssen/omnik_inverter> no Makefile or custom installCheckPhase, doing nothing
+````

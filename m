@@ -1,40 +1,56 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libtins: 4.4 -> 4.5
-Date: Fri, 15 Mar 2024 18:03:18 +0000
-Message-ID: <296217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libtins: 4.4 -> 4.5
+Date: Fri, 15 Mar 2024 18:03:19 +0000
+Message-ID: <296217.patch.a4a43c399c4b@nixpkgs.nixlore.dev>
+In-Reply-To: <296217@nixpkgs.nixlore.dev>
+References: <296217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296217/commits/a4a43c399c4bac2bd20997bf71e08eb32d4ccccd
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Diff: https://github.com/mfontanini/libtins/compare/v4.4...v4.5
 
+Changelog: https://raw.githubusercontent.com/mfontanini/libtins/v4.5/CHANGES.md
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Close #255639
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/296217
-base-commit: 77e3a3034c83cada1dc57cccb666779b8d4f912d
+ pkgs/development/libraries/libtins/default.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/libtins/default.nix b/pkgs/development/libraries/libtins/default.nix
+index 1533794bcd1e..dbb4f4d471d0 100644
+--- a/pkgs/development/libraries/libtins/default.nix
++++ b/pkgs/development/libraries/libtins/default.nix
+@@ -1,25 +1,17 @@
+-{ boost, cmake, fetchFromGitHub, fetchpatch, gtest, libpcap, openssl, lib, stdenv }:
++{ boost, cmake, fetchFromGitHub, gtest, libpcap, openssl, lib, stdenv }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libtins";
+-  version = "4.4";
++  version = "4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "mfontanini";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-mXbinXh/CO0SZZ71+K+FozbHCCoi12+AIa2o+P0QmUw=";
++    sha256 = "sha256-zL4C2Cgs9Y3NebL8MPQBO5j8Bm6xhl8ZggQBPJLRn0o=";
+   };
+ 
+   patches = [
+-    # Pull gcc-13 fixes:
+-    #   https://github.com/mfontanini/libtins/pull/496
+-    # TODO: remove when upgrade to the next version.
+-    (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/mfontanini/libtins/commit/812be7966d445ec56e88eab512f8fd2d57152427.patch";
+-      hash = "sha256-5RCFPe95r1CBrAocjTPR2SvUlgaGa1aBc8RazyxUj3M=";
+-    })
+     # Required for gtest 1.13+.
+     ./0001-force-cpp-14.patch
+   ];

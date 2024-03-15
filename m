@@ -1,29 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "tschai-yim" <tschai-yim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glider: init at 0.16.3
-Date: Fri, 15 Mar 2024 07:03:19 +0000
-Message-ID: <295219.rc1525835570@nixpkgs.nixlore.dev>
-In-Reply-To: <295219.rc1525612592@nixpkgs.nixlore.dev>
-References: <295219@nixpkgs.nixlore.dev> <295219.rc1525612592@nixpkgs.nixlore.dev>
+Subject: Re: Qt6 syncthingtray on GNOME is broken
+Date: Fri, 15 Mar 2024 07:30:58 +0000
+Message-ID: <295345.c1999085060@nixpkgs.nixlore.dev>
+In-Reply-To: <295345@nixpkgs.nixlore.dev>
+References: <295345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295219#discussion_r1525835570
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295345#issuecomment-1999085060
+X-GitHub-Login: tschai-yim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/glider/package.nix b/pkgs/by-name/gl/glider/package.nix
-> @@ -0,0 +1,36 @@
-> +{ lib
-> +, buildGoModule
-> +, fetchFromGitHub
-> +}:
-> +buildGoModule rec{
-
-> that's 0.1% of the code ommiting the space
-
-I'll add the space later.
-
-> use finalAttrs instead of rec
-
-Is there a way to use `finalAttrs` pattern for `buildGoModule`?
+Was about to write that I got it reproduced on a default GNOME installation, but I noticed I forgot to install the [appindicator extension](https://search.nixos.org/packages?channel=unstable&show=gnomeExtensions.appindicator) which fixed the issue in the VM. So it's probably something with my config, not with the package itself.

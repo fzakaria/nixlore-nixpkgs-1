@@ -1,41 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pylacrosse: substitute nose with pynose
-Date: Fri, 15 Mar 2024 14:17:15 +0000
-Message-ID: <296162.patch.9aaa540da1cd@nixpkgs.nixlore.dev>
-In-Reply-To: <296162@nixpkgs.nixlore.dev>
-References: <296162@nixpkgs.nixlore.dev>
+Subject: Package request: Keila newsletter tool
+Date: Fri, 15 Mar 2024 14:18:13 +0000
+Message-ID: <296163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296162/commits/9aaa540da1cd6e8b515b488266d4088cfef58e3f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296163
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the build on Python 3.12.
----
- pkgs/development/python-modules/pylacrosse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/pylacrosse/default.nix b/pkgs/development/python-modules/pylacrosse/default.nix
-index f247f42e975b..ebd7f3ef405a 100644
---- a/pkgs/development/python-modules/pylacrosse/default.nix
-+++ b/pkgs/development/python-modules/pylacrosse/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , mock
--, nose
-+, pynose
- , pyserial
- , pytestCheckHook
- , pythonOlder
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     mock
--    nose
-+    pynose
-     pytestCheckHook
-   ];
- 
+> Keila is an Open Source alternative to newsletter tools like Mailchimp or Sendinblue.
+>
+> With Keila you can easily send out newsletter campaigns and create sign-up forms.
+>
+> For smaller newsletters, you can use your own email inbox to send out campaigns. For larger newsletter projects, AWS SES, Sendgrid, Mailgun, and Postmark are supported in addition to SMTP.
+
+**Metadata**
+
+* homepage URL: https://keila.io
+* source URL: https://github.com/pentacent/keila
+* license: agpl3
+* platforms: linux
+* languages: elixir
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296163

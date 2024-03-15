@@ -1,29 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add patchAntBuildfilesHook and use (almost) treewide
-Date: Fri, 15 Mar 2024 17:55:47 +0000
-Message-ID: <294516.rc1526643526@nixpkgs.nixlore.dev>
-In-Reply-To: <294516.patch.dcdc1fdccb4a@nixpkgs.nixlore.dev>
-References: <294516@nixpkgs.nixlore.dev> <294516.patch.dcdc1fdccb4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/garage: add env-var wrapper for admin cli
+Date: Fri, 15 Mar 2024 18:49:34 +0000
+Message-ID: <294542.rc1526699793@nixpkgs.nixlore.dev>
+In-Reply-To: <294542.rc1518656549@nixpkgs.nixlore.dev>
+References: <294542@nixpkgs.nixlore.dev> <294542.rc1518656549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294516#discussion_r1526643526
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294542#discussion_r1526699793
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-ant-buildfiles.sh b/pkgs/build-support/setup-hooks/patch-ant-buildfiles.sh
-> @@ -0,0 +1,30 @@
+> diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
+> @@ -75,7 +75,17 @@ in
 > [...]
-> +# This is done to make the final archives deterministic
-> +patchAntBuildfile() {
-> +    local buildfile="$1"
-> +    # using `local-name()` ignores the `xmlns` attribute in a parent node
-> +    @xmlstarlet@ ed --inplace \
-> +        --var T '//*[local-name()="jar" or local-name()="war"]' \
-> +        --update '$T/@modificationtime' -v 0 \
-> +        --insert '$T[not(@modificationtime)]' -t attr -n 'modificationtime' -v 0 \
+> +        # makes working with the cli quite a bit nicer
+> +        pkgs.writeScriptBin "garage" ''
+> +          env - $(cat ${cfg.environmentFile}) ${lib.getExe cfg.package} $@
+> +        ''
+> +        )]
+> +      else [
+> +        cfg.package
+> +      ]; # For administration
 
-How about setting `modificationtime` to `$SOURCE_DATE_EPOCH`?
-
-And further, if `$SOURCE_DATE_EPOCH` is not set, maybe the hook should not do anything, other than say something like "patchAntBuildfilesHook: $SOURCE_DATE_EPOCH is not set, skipping"?
+I updated the script.

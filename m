@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move `nixpkgs-check-by-name` to a separate repository
-Date: Fri, 15 Mar 2024 21:30:39 +0000
-Message-ID: <286559.c2000466124@nixpkgs.nixlore.dev>
-In-Reply-To: <286559@nixpkgs.nixlore.dev>
-References: <286559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] csharprepl: init at 0.6.6
+Date: Fri, 15 Mar 2024 22:43:37 +0000
+Message-ID: <286815.c2000595809@nixpkgs.nixlore.dev>
+In-Reply-To: <286815@nixpkgs.nixlore.dev>
+References: <286815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286559#issuecomment-2000466124
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286815#issuecomment-2000595809
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Backport of https://github.com/NixOS/nixpkgs/pull/284634
 
-https://discourse.nixos.org/t/nixpkgs-architecture-team-conclusion-and-prospective/41020/6
+Result of `nixpkgs-review pr 286815` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- csharprepl
+
+LGTM
+
+In case you didn't know: since you accepted the nixos maintainer role you should now be able to add labels to PRs, which include a `backport release-23.11` label which creates backport PRs automatically for you ;)

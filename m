@@ -1,44 +1,47 @@
-From: "Florian Richer" <florian.richer@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] Update lib/tests/misc.nix
-Date: Fri, 15 Mar 2024 19:26:58 +0000
-Message-ID: <296237.patch.e87050dc70fd@nixpkgs.nixlore.dev>
-In-Reply-To: <296237@nixpkgs.nixlore.dev>
-References: <296237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typst: 0.11.0-rc1 -> 0.11.0
+Date: Fri, 15 Mar 2024 19:28:56 +0000
+Message-ID: <296238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237/commits/e87050dc70fd99b441b52b44dc0605199ed627f2
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296238
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Silvan Mosberger <github@infinisil.com>
----
- lib/tests/misc.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 0cf101dc6f89..3cb96c1b68bc 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -299,11 +299,16 @@ runTests {
- 
-   testMakeIncludePathWithPkgs = {
-     expr = (makeIncludePath [
--      { dev = { outPath = "/nix/store/bash"; }; }
--      # lib.getOutput "dev" return out if "dev" is not found
--      { out = { outPath = "/nix/store/openssl"; }; }
-+      # makeIncludePath preferably selects the "dev" output
-+      { dev.outPath = "/dev"; out.outPath = "/out"; outPath = "/default"; }
-+      # "out" is used if "dev" is not found
-+      { out.outPath = "/out"; outPath = "/default"; }
-+      # And it returns the derivation directly if there's no "out" either
-+      { outPath = "/default"; }
-+      # Same if the output is specified explicitly, even if there's a "dev"
-+      { dev.outPath = "/dev"; outPath = "/default"; outputSpecified = true; }
-     ]);
--    expected = "/nix/store/bash/include:/nix/store/openssl/include";
-+    expected = "/dev/include:/out/include:/default/include:/default/include";
-   };
- 
-   testMakeIncludePathWithEmptyList = {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296238
+base-commit: 55a2b9635526de08fb637275fc0d727f3518c154

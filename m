@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 2382 -> 2424
-Date: Fri, 15 Mar 2024 18:33:09 +0000
-Message-ID: <295972.merged.1710527589@nixpkgs.nixlore.dev>
-In-Reply-To: <295972@nixpkgs.nixlore.dev>
-References: <295972@nixpkgs.nixlore.dev>
+Subject: Re: `unbound.enable`: add option `trust-ad` to resolv.conf by default
+Date: Fri, 15 Mar 2024 18:44:57 +0000
+Message-ID: <295804.c2000251449@nixpkgs.nixlore.dev>
+In-Reply-To: <295804@nixpkgs.nixlore.dev>
+References: <295804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295972
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295804#issuecomment-2000251449
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 164cc796f72c1055a9153383b31ff90f466d2423.
+> Perhaps it should be set when networking.resolvconf.useLocalResolver is set to true in the resolvconf module?
+
+cc @picnoir :see_no_evil:

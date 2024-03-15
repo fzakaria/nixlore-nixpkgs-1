@@ -1,19 +1,51 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: fix version
-Date: Fri, 15 Mar 2024 15:03:00 +0000
-Message-ID: <296121.c1999857109@nixpkgs.nixlore.dev>
-In-Reply-To: <296121@nixpkgs.nixlore.dev>
-References: <296121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-habamax: init at 2024-01-22
+Date: Fri, 15 Mar 2024 15:04:18 +0000
+Message-ID: <296171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296121#issuecomment-1999857109
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296171
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t feel like the guidelines properly address this situation. This is not unstable, this is not an arbitrary commit chosen by us to bump to for some specific reason. These commits fix real issues identified by upstream. 
+## Description of changes
 
-Upstream considers this the same release, and their current flow backports select commits into a branch for the release. I’ve already had multiple discussions with them about properly tagging these as releases, and my understanding is that this will happen in future releases. https://github.com/kanidm/kanidm/issues/2516 Unfortunately we’re not in the future yet, and needed to pull in changes that fix upgrades to this version for current users. 
+Packages [vim-habamax](https://github.com/habamax/vim-habamax).
 
-If we are going to change the version then I’d much prefer @yu-re-ka’s suggestion as again, unstable is the wrong label. We may also need to update the guidelines, but I refuse to accept that there is no flexibility.
+Fixes #295664.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296171
+base-commit: 9bc8f11e8747a23d3333ed480a5078072827bab3

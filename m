@@ -1,28 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix `fzf-git-sh` sed substitution
-Date: Fri, 15 Mar 2024 21:13:25 +0000
-Message-ID: <296257.c2000447170@nixpkgs.nixlore.dev>
-In-Reply-To: <296257@nixpkgs.nixlore.dev>
-References: <296257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtsvg: add mingw support
+Date: Fri, 15 Mar 2024 21:15:02 +0000
+Message-ID: <296184.c2000448772@nixpkgs.nixlore.dev>
+In-Reply-To: <296184@nixpkgs.nixlore.dev>
+References: <296184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257#issuecomment-2000447170
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296184#issuecomment-2000448772
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
-and getting notifications for everything in this pull request. Unfortunately, they
-cannot be automatically unsubscribed from the issue (removing review request does not
-unsubscribe), therefore development cannot continue in this pull request anymore.
+> Nit: please end full sentences in commit message bodies with a dot.
 
-Please create a new pull request, link back to this one and ping the
-people actually involved in here over there. For the next time, remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
-
-In order to avoid this in the future, there are instructions for how to properly
-rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
-Setting your pull request to draft prior to rebasing is strongly recommended.
-In draft status, you can preview the list of people that are about to be requested
-for review, which allows you to sidestep this issue.
-This is not a bulletproof method, though, as OfBorg still does review requests even on draft PRs.
+Fixed

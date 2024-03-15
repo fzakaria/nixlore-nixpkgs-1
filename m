@@ -1,17 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
-Date: Tue, 12 Mar 2024 20:21:16 +0000
-Message-ID: <284010.c1992510984@nixpkgs.nixlore.dev>
-In-Reply-To: <284010@nixpkgs.nixlore.dev>
-References: <284010@nixpkgs.nixlore.dev>
+Subject: Re: Steam crashes on launch
+Date: Fri, 15 Mar 2024 02:53:56 +0000
+Message-ID: <283746.c1998850084@nixpkgs.nixlore.dev>
+In-Reply-To: <283746@nixpkgs.nixlore.dev>
+References: <283746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-1992510984
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283746#issuecomment-1998850084
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> And the desktop file should be referring to the `zed-stable` binary (I think, but I haven't found the file or its template). I think doing the same would be reasonable enough for us.
-
-Could you please propose a diff to apply to the derivation ?
+Same issue as well
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.52-valve19, NixOS, 24.05 (Uakari), 24.05.20240306.9df3e30`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/gig8j85kj7ybjy3ksn6k3aich8j2k59y-source`
+```

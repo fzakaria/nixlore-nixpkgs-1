@@ -1,50 +1,45 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] wayland-pipewire-idle-inhibit: use rustPlatform.bindgenHook, fix cross compilation
-Date: Fri, 15 Mar 2024 21:11:26 +0000
-Message-ID: <296257.patch.0ea0d507119b@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] dc3dd: remove darwin support
+Date: Fri, 15 Mar 2024 21:11:27 +0000
+Message-ID: <296257.patch.3c5ecf3c786e@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/0ea0d507119be6f524ea89e6007ef7a04bf9b074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/3c5ecf3c786ebcd41061c724c7d6eaa0bee21094
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dfa08b768c23fe5fa21383fa190f05714cc72d7b)
+(cherry picked from commit 81f4ba14c530aab952780ccd399068d460c42ec3)
 ---
- pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/by-name/dc/dc3dd/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix b/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
-index e6f159786210..849b7c7a090e 100644
---- a/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
-+++ b/pkgs/by-name/wa/wayland-pipewire-idle-inhibit/package.nix
-@@ -1,6 +1,4 @@
--{ clang
--, lib
--, libclang
-+{ lib
- , fetchFromGitHub
- , pipewire
- , pkg-config
-@@ -22,8 +20,8 @@ rustPlatform.buildRustPackage rec {
-   cargoSha256 = "sha256-7XuDZ57+F8Ot5oNO9/BXjFljNmoMgNgURfmPEIy2PHo=";
+diff --git a/pkgs/by-name/dc/dc3dd/package.nix b/pkgs/by-name/dc/dc3dd/package.nix
+index 2744168adfc7..511068fdc219 100644
+--- a/pkgs/by-name/dc/dc3dd/package.nix
++++ b/pkgs/by-name/dc/dc3dd/package.nix
+@@ -23,10 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
  
-   nativeBuildInputs = [
--    clang
-     pkg-config
-+    rustPlatform.bindgenHook
+   makeFlags = [
+     "PREFIX=$out"
++    "CC=${stdenv.cc.targetPrefix}cc"
    ];
  
-   buildInputs = [
-@@ -32,8 +30,6 @@ rustPlatform.buildRustPackage rec {
-     wayland-protocols
-   ];
- 
--  LIBCLANG_PATH = "${libclang.lib}/lib";
+-  configureFlags = lib.optionals (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) [ "--build=arm" ];
 -
+   enableParallelBuilding = true;
+ 
    meta = with lib; {
-     description = "Suspends automatic idling of Wayland compositors when media is being played through Pipewire.";
-     homepage = "https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit/";
+@@ -34,8 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "dc3dd";
+     homepage = "https://sourceforge.net/projects/dc3dd/";
+     maintainers = with maintainers; [ d3vil0p3r ];
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+     license = licenses.gpl3Plus; # Refer to https://sourceforge.net/p/dc3dd/code/HEAD/tree/COPYING
+-    broken = stdenv.isDarwin;
+   };
+ })

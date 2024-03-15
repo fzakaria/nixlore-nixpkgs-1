@@ -1,32 +1,22 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: enable ffplay in small variant
-Date: Fri, 15 Mar 2024 12:13:56 +0000
-Message-ID: <296128.patch.4dd9a3526cb3@nixpkgs.nixlore.dev>
-In-Reply-To: <296128@nixpkgs.nixlore.dev>
-References: <296128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: fix version
+Date: Fri, 15 Mar 2024 12:15:12 +0000
+Message-ID: <296121.c1999542149@nixpkgs.nixlore.dev>
+In-Reply-To: <296121@nixpkgs.nixlore.dev>
+References: <296121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296128/commits/4dd9a3526cb396fdf60f0534cedb7b51f0b6c598
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296121#issuecomment-1999542149
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for corrscope, also see https://github.com/NixOS/nixpkgs/issues/271863#issuecomment-1837491781
----
- pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I would prefer a format like returned by git describe:
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 7e761e244e1d..f1f0e3dfe732 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -140,7 +140,7 @@
-  *  Program options
-  */
- , buildFfmpeg ? withHeadlessDeps # Build ffmpeg executable
--, buildFfplay ? withFullDeps # Build ffplay executable
-+, buildFfplay ? withSmallDeps # Build ffplay executable
- , buildFfprobe ? withHeadlessDeps # Build ffprobe executable
- , buildQtFaststart ? withFullDeps # Build qt-faststart executable
- , withBin ? buildFfmpeg || buildFfplay || buildFfprobe || buildQtFaststart
+```
+$ git describe --tags
+v1.1.0-rc.16-5-g4c88d6b27
+```
+
+'unstable' just seems wrong in this case

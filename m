@@ -1,53 +1,42 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-your-shell: 1.4.1 -> 1.4.3
-Date: Fri, 15 Mar 2024 18:28:09 +0000
-Message-ID: <296224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-your-shell: 1.4.1 -> 1.4.3
+Date: Fri, 15 Mar 2024 18:28:10 +0000
+Message-ID: <296224.patch.8ea95fb9e68f@nixpkgs.nixlore.dev>
+In-Reply-To: <296224@nixpkgs.nixlore.dev>
+References: <296224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296224/commits/8ea95fb9e68fd3ebb5c46f2427dd9aa8c22eb99a
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/MercuryTechnologies/nix-your-shell/releases/tag/v1.4.2
-- Log to stderr
-- Fix `nushell` support
-https://github.com/MercuryTechnologies/nix-your-shell/releases/tag/v1.4.3
-- Fix `nom` integration
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/nix-your-shell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296224
-base-commit: 164cc796f72c1055a9153383b31ff90f466d2423
+diff --git a/pkgs/shells/nix-your-shell/default.nix b/pkgs/shells/nix-your-shell/default.nix
+index 9489fd4cf5a6..1e4f89bd7525 100644
+--- a/pkgs/shells/nix-your-shell/default.nix
++++ b/pkgs/shells/nix-your-shell/default.nix
+@@ -5,16 +5,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-your-shell";
+-  version = "1.4.1";
++  version = "1.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "MercuryTechnologies";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-pa52demadLi5VN+GixQKVL9iD1kb9c32PqIh86BIUR8=";
++    hash = "sha256-/LsTCH16EgoTUCSo4Hzxl/W69+aqLfe/Ld+WQos4Ozo=";
+   };
+ 
+-  cargoHash = "sha256-btM9AUH1S1AA8gEwXwouOT/E2oio0CmOZ738M+DUMiE=";
++  cargoHash = "sha256-Z0r/HDAK1+1wHaLZ+HPbS72vsuK7GLdBZm6j5p+KARs=";
+ 
+   meta = with lib; {
+     mainProgram = "nix-your-shell";

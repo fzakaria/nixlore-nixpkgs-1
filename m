@@ -1,27 +1,27 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: init at init at 9-1
-Date: Fri, 15 Mar 2024 09:10:01 +0000
-Message-ID: <295785.rc1525963639@nixpkgs.nixlore.dev>
-In-Reply-To: <295785.rc1524227440@nixpkgs.nixlore.dev>
-References: <295785@nixpkgs.nixlore.dev> <295785.rc1524227440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ffmpeg: make version a regular parameter and use callPackage pattern
+Date: Fri, 15 Mar 2024 09:22:56 +0000
+Message-ID: <295691.rc1525978992@nixpkgs.nixlore.dev>
+In-Reply-To: <295691.rc1523833112@nixpkgs.nixlore.dev>
+References: <295691@nixpkgs.nixlore.dev> <295691.rc1523833112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295785#discussion_r1525963639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295691#discussion_r1525978992
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+> @@ -3,17 +3,25 @@
 > [...]
-> +  buildCommand = ''
-> +    runHook preBuild
-> +    mkdir -p $out/{bin,opt}
-> +    tar -C $out/opt --strip=1 -x -f $src
-> +    ln -s $out/opt/toolmanifest.vdf $out/bin/toolmanifest.vdf
-> +    install -Dm644 $out/opt/compatibilitytool.vdf $out/bin/compatibilitytool.vdf
-> +    substituteInPlace $out/bin/compatibilitytool.vdf \
-> +      --replace-fail '"install_path" "."' '"install_path" "${placeholder "out"}/opt"'
+>      repo = "jellyfin-ffmpeg";
+>      rev = "v${version}";
+>      hash = "sha256-UINiXO61nB/AL0HJJy7G7emujakk/mQv81aUioyJz0Y=";
+>    };
+>  
+> +  # Enabled despite the lower ABI
+> +  withHarfbuzz = true;
+> +  withAribcaption = true;
 
-As soon as [I can get it to work](https://github.com/NixOS/nixpkgs/issues/210018), STL will be adjusted too :)
+The jellyfin-ffmpeg maintainers should get pinged now; please weigh in.

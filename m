@@ -1,31 +1,17 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jetty_12: 12.0.5 -> 12.0.7
-Date: Fri, 15 Mar 2024 07:30:02 +0000
-Message-ID: <296093.patch.15b9d4e69c0a@nixpkgs.nixlore.dev>
-In-Reply-To: <296093@nixpkgs.nixlore.dev>
-References: <296093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use vim instead of nano
+Date: Fri, 15 Mar 2024 07:30:26 +0000
+Message-ID: <296088.c1999084481@nixpkgs.nixlore.dev>
+In-Reply-To: <296088@nixpkgs.nixlore.dev>
+References: <296088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296093/commits/15b9d4e69c0a1ade5259a28fbd53912f06142247
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296088#issuecomment-1999084481
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jetty/jetty.project/releases/tag/jetty-12.0.7
-(cherry picked from commit 1fea515dea7128c42ff73493cbe0b0b9e5b9f124)
----
- pkgs/servers/http/jetty/12.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Why is this move necessary, exactly? Don't get me wrong, I'm a Neovim user myself — but (n)vim isn't exactly the easiest thing to understand how to use for new users. Nano isn't *perfect*, but it is more intuitive for the uninitiated than modal controls, `:wq` and hjkl.
 
-diff --git a/pkgs/servers/http/jetty/12.x.nix b/pkgs/servers/http/jetty/12.x.nix
-index 2115879b8a29..c3ad743310da 100644
---- a/pkgs/servers/http/jetty/12.x.nix
-+++ b/pkgs/servers/http/jetty/12.x.nix
-@@ -1,4 +1,4 @@
- import ./common.nix {
--  version = "12.0.5";
--  hash = "sha256-TnKoDgn59t0m5dBuMISQPpQrIFcTsv77V/KXJabpsyA=";
-+  version = "12.0.7";
-+  hash = "sha256-n85MgRRWCaa7+KvGH1QyiQ03TFoAw7N2jPCJbmuGZNg=";
- }
+Besides, plenty of distros ship *both* vim and nano by default — I don't quite understand why we couldn't just do that

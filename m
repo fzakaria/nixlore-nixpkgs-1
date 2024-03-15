@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.cohere: 4.52 -> 4.56
-Date: Fri, 15 Mar 2024 09:10:34 +0000
-Message-ID: <296112.patch.f3fffe784e75@nixpkgs.nixlore.dev>
-In-Reply-To: <296112@nixpkgs.nixlore.dev>
-References: <296112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use vim instead of nano
+Date: Fri, 15 Mar 2024 09:10:47 +0000
+Message-ID: <296088.r1938439032@nixpkgs.nixlore.dev>
+In-Reply-To: <296088@nixpkgs.nixlore.dev>
+References: <296088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296112/commits/f3fffe784e752680a863c79f6347186176e0633f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296088#pullrequestreview-1938439032
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cohere/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello Matt',
 
-diff --git a/pkgs/development/python-modules/cohere/default.nix b/pkgs/development/python-modules/cohere/default.nix
-index 323efb118503..0383e7d0f9cf 100644
---- a/pkgs/development/python-modules/cohere/default.nix
-+++ b/pkgs/development/python-modules/cohere/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "cohere";
--  version = "4.52";
-+  version = "4.56";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-C2w447+hxsFrjLpV3wrSzptuVb1JTyppq+NUzMCU+Iw=";
-+    hash = "sha256-rOAQzT1A/q74WnfazCMDtou7SnP0h+UGCyBxihqLmzc=";
-   };
- 
-   nativeBuildInputs = [
+Could you please elaborate on the rationale reasoning behind this?
+
+I understand that the landscape of text editors is vast and diverse, with each user having their own personal preference. Regardless of our choice, it seems inevitable that a portion of our users may not be fully satisfied. So changing `nano` for `<anything>` is not something I would do, IMHO, it's pointless.

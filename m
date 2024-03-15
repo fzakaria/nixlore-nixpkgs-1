@@ -1,47 +1,113 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-env: use buildGoModule
-Date: Fri, 15 Mar 2024 04:24:45 +0000
-Message-ID: <296065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-env: use buildGoModule
+Date: Fri, 15 Mar 2024 04:24:46 +0000
+Message-ID: <296065.patch.4eeb4bd033f0@nixpkgs.nixlore.dev>
+In-Reply-To: <296065@nixpkgs.nixlore.dev>
+References: <296065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296065/commits/4eeb4bd033f07f8e53edf430281eae9562c90bb0
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/aws-env/default.nix | 19 +++++++++++++------
+ pkgs/tools/admin/aws-env/deps.nix    | 12 ------------
+ pkgs/tools/admin/aws-env/go.mod      |  7 +++++++
+ pkgs/tools/admin/aws-env/go.sum      | 14 ++++++++++++++
+ 4 files changed, 34 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/tools/admin/aws-env/deps.nix
+ create mode 100644 pkgs/tools/admin/aws-env/go.mod
+ create mode 100644 pkgs/tools/admin/aws-env/go.sum
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296065
-base-commit: 2bcf18c64c66b95e17d9c8755104d33bc5103c63
+diff --git a/pkgs/tools/admin/aws-env/default.nix b/pkgs/tools/admin/aws-env/default.nix
+index c16d8374c9b0..7206cc7a5a9e 100644
+--- a/pkgs/tools/admin/aws-env/default.nix
++++ b/pkgs/tools/admin/aws-env/default.nix
+@@ -1,20 +1,27 @@
+-{ buildGoPackage, fetchFromGitHub, lib }:
++{ buildGoModule, fetchFromGitHub, lib }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "aws-env";
+   version = "0.5";
+   rev = "v${version}";
+ 
+-  goPackagePath = "github.com/Droplr/aws-env";
+-
+   src = fetchFromGitHub {
+     owner = "Droplr";
+     repo = pname;
+     inherit rev;
+-    sha256 = "sha256-dzXgQW5noWT7u276tlwhvgvu2J8VYrOdW9vidZ3W3t0=";
++    hash = "sha256-dzXgQW5noWT7u276tlwhvgvu2J8VYrOdW9vidZ3W3t0=";
+   };
+ 
+-  goDeps = ./deps.nix;
++  vendorHash = "sha256-mZanveQJveLeAymlEloBYYnvBmnlBac0jXX1J55BrEg=";
++
++  preBuild = ''
++    cp ${./go.mod} go.mod
++    cp ${./go.sum} go.sum
++  '';
++
++
++  ldflags = [ "-s" "-w" ];
++
+ 
+   meta = with lib; {
+     description = "Secure way to handle environment variables in Docker and envfile with AWS Parameter Store";
+diff --git a/pkgs/tools/admin/aws-env/deps.nix b/pkgs/tools/admin/aws-env/deps.nix
+deleted file mode 100644
+index 891a6ecb5962..000000000000
+--- a/pkgs/tools/admin/aws-env/deps.nix
++++ /dev/null
+@@ -1,12 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
+-[
+-  {
+-    goPackagePath = "github.com/aws/aws-sdk-go";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/aws/aws-sdk-go";
+-      rev = "5f03c87445c9dcd6aa831a76a77170919265aa97";
+-      sha256 = "146rwinw2x4r0f2pixv62b7mmhvnnfvvjmfaj6dqjxrhp0imcxdi";
+-    };
+-  }
+-]
+diff --git a/pkgs/tools/admin/aws-env/go.mod b/pkgs/tools/admin/aws-env/go.mod
+new file mode 100644
+index 000000000000..f2ffff4b5ab3
+--- /dev/null
++++ b/pkgs/tools/admin/aws-env/go.mod
+@@ -0,0 +1,7 @@
++module github.com/Droplr/aws-env
++
++go 1.21
++
++require github.com/aws/aws-sdk-go v1.51.0
++
++require github.com/jmespath/go-jmespath v0.4.0 // indirect
+diff --git a/pkgs/tools/admin/aws-env/go.sum b/pkgs/tools/admin/aws-env/go.sum
+new file mode 100644
+index 000000000000..cd20fae090bf
+--- /dev/null
++++ b/pkgs/tools/admin/aws-env/go.sum
+@@ -0,0 +1,14 @@
++github.com/aws/aws-sdk-go v1.51.0 h1:EA6GlEYMT3ouCO+v+oTWzKB/vcoHD2T9H9qulRx3lPg=
++github.com/aws/aws-sdk-go v1.51.0/go.mod h1:LF8svs817+Nz+DmiMQKTO3ubZ/6IaTpq3TjupRn3Eqk=
++github.com/davecgh/go-spew v1.1.0 h1:ZDRjVQ15GmhC3fiQ8ni8+OwkZQO4DARzQgrnXU1Liz8=
++github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
++github.com/jmespath/go-jmespath v0.4.0 h1:BEgLn5cpjn8UN1mAw4NjwDrS35OdebyEtFe+9YPoQUg=
++github.com/jmespath/go-jmespath v0.4.0/go.mod h1:T8mJZnbsbmF+m6zOOFylbeCJqk5+pHWvzYPziyZiYoo=
++github.com/jmespath/go-jmespath/internal/testify v1.5.1 h1:shLQSRRSCCPj3f2gpwzGwWFoC7ycTf1rcQZHOlsJ6N8=
++github.com/jmespath/go-jmespath/internal/testify v1.5.1/go.mod h1:L3OGu8Wl2/fWfCI6z80xFu9LTZmf1ZRjMHUOPmWr69U=
++github.com/pmezard/go-difflib v1.0.0 h1:4DBwDE0NGyQoBHbLQYPwSUPoCMWR5BEzIk/f1lZbAQM=
++github.com/pmezard/go-difflib v1.0.0/go.mod h1:iKH77koFhYxTK1pcRnkKkqfTogsbg7gZNVY4sRDYZ/4=
++github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
++gopkg.in/check.v1 v0.0.0-20161208181325-20d25e280405/go.mod h1:Co6ibVJAznAaIkqp8huTwlJQCZ016jof/cbN4VW5Yz0=
++gopkg.in/yaml.v2 v2.2.8 h1:obN1ZagJSUGI0Ek/LBmuj4SNLPfIny3KsKFopxRdj10=
++gopkg.in/yaml.v2 v2.2.8/go.mod h1:hI93XBmqTisBFMUTm0b8Fm+jr3Dg1NNxqwp+5A1VGuI=

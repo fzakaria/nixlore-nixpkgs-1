@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "becknik" <becknik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] discord-canary: 0.0.278 -> 0.0.282
-Date: Fri, 15 Mar 2024 21:10:28 +0000
-Message-ID: <296257.patch.d90ae36f801d@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] Merge pull request #291369 from NixOS/backport-291334-to-release-23.11
+Date: Fri, 15 Mar 2024 21:10:29 +0000
+Message-ID: <296257.patch.afb3ba7784a7@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/d90ae36f801d13e98a6259cc4251174c8b83ae06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/afb3ba7784a7d88b3db5abc59bd00a927594bc53
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 730f3c482e65c8b73bbe7a80685acb44e9047208)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 721d976e8f4e..e95b9eb99905 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -4,7 +4,7 @@ let
-     if stdenv.isLinux then {
-       stable = "0.0.43";
-       ptb = "0.0.71";
--      canary = "0.0.278";
-+      canary = "0.0.282";
-       development = "0.0.13";
-     } else {
-       stable = "0.0.294";
-@@ -25,7 +25,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-ypnw/CDY02jD8xLpJvS4Y7GjahgvUhcmV7zSDaVkNpk=";
-+        hash = "sha256-+Ijl/yPa7DVzVKOWTxCu6FxIsschIqYa+tYBnnKdCBA=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+[nixlore: commit afb3ba7784a7d88b3db5abc59bd00a927594bc53 is a merge and has no patch of its own.]

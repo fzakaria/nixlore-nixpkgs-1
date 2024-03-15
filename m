@@ -1,25 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: 3.28.15 -> 3.34.4
-Date: Fri, 15 Mar 2024 16:54:54 +0000
-Message-ID: <296119.rc1526575948@nixpkgs.nixlore.dev>
-In-Reply-To: <296119.rc1526571430@nixpkgs.nixlore.dev>
-References: <296119@nixpkgs.nixlore.dev> <296119.rc1526571430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwok/kwokctl: init at
+Date: Fri, 15 Mar 2024 16:56:04 +0000
+Message-ID: <296188.c2000069848@nixpkgs.nixlore.dev>
+In-Reply-To: <296188@nixpkgs.nixlore.dev>
+References: <296188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296119#discussion_r1526575948
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296188#issuecomment-2000069848
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-> @@ -76,14 +77,14 @@ let
->      urllib3
->    ];
->  in mkDerivation rec {
-> -  version = "3.28.15";
-> -  pname = "qgis-ltr-unwrapped";
-> +  version = "3.34.4";
-> +  pname = "qgis-unwrapped";
-
-Excellent catch @sikmir !
+The package name in the commit message does not need to be enclosed in parentheses. And why is the package named "kwokctl" instead of "kwok" (this name does not conflict with existing packages)

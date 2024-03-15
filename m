@@ -1,17 +1,17 @@
-From: "nickgerace" <nickgerace@users.noreply.github.com>
+From: "NateWright" <NateWright@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reindeer: unstable-2024-03-06 -> 2024.03.11.00
-Date: Fri, 15 Mar 2024 17:40:45 +0000
-Message-ID: <295697.r1939754502@nixpkgs.nixlore.dev>
-In-Reply-To: <295697@nixpkgs.nixlore.dev>
-References: <295697@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xone
+Date: Fri, 15 Mar 2024 18:05:49 +0000
+Message-ID: <295708.c2000181790@nixpkgs.nixlore.dev>
+In-Reply-To: <295708@nixpkgs.nixlore.dev>
+References: <295708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295697#pullrequestreview-1939754502
-X-GitHub-Login: nickgerace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295708#issuecomment-2000181790
+X-GitHub-Login: NateWright
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can anyone bump the xone version then?
 
-Reviewed-by: nickgerace <nickgerace@users.noreply.github.com>
+IDK how the versioning should be. There is no new official release since Jun 20, 2022.

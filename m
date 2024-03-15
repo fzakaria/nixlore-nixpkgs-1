@@ -1,24 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "drownbes" <drownbes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: VueTorrent
-Date: Fri, 15 Mar 2024 16:27:00 +0000
-Message-ID: <296190@nixpkgs.nixlore.dev>
+Subject: Re: Shotcut 24.02.29 from unstable cannot start
+Date: Fri, 15 Mar 2024 16:30:00 +0000
+Message-ID: <296172.c2000024749@nixpkgs.nixlore.dev>
+In-Reply-To: <296172@nixpkgs.nixlore.dev>
+References: <296172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296190
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296172#issuecomment-2000024749
+X-GitHub-Login: drownbes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-The sleekest looking WebUI for qBittorrent made with Vue.js!
-
-**Metadata**
-
-* homepage URL: https://github.com/VueTorrent/VueTorrent
-* source URL: https://github.com/VueTorrent/VueTorrent
-* license: gpl3
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/296190
+@woffs Thx for fast answer. 
+Nope. I've tried to delete all other possible qt related apps, same result. I am running on sway. Is there a way i can help you to debug this issue?

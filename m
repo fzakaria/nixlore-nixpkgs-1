@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] oil: apply renames as requested by upstream
-Date: Fri, 15 Mar 2024 14:44:43 +0000
-Message-ID: <294258.merged.1710513883@nixpkgs.nixlore.dev>
-In-Reply-To: <294258@nixpkgs.nixlore.dev>
-References: <294258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wike: 2.1.0 -> 3.0.0
+Date: Fri, 15 Mar 2024 15:04:52 +0000
+Message-ID: <294407.c1999862201@nixpkgs.nixlore.dev>
+In-Reply-To: <294407@nixpkgs.nixlore.dev>
+References: <294407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294258
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294407#issuecomment-1999862201
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bda93c2221bc4185056723795c62e1b4cc661c4b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/109

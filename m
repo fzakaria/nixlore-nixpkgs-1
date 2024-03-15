@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/atuin: add services.atuin.package option
-Date: Thu, 14 Mar 2024 20:51:22 +0000
-Message-ID: <290195.merged.1710449482@nixpkgs.nixlore.dev>
-In-Reply-To: <290195@nixpkgs.nixlore.dev>
-References: <290195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labelife-label-printer: init at 1.2.1
+Date: Fri, 15 Mar 2024 11:34:01 +0000
+Message-ID: <290455.c1999469361@nixpkgs.nixlore.dev>
+In-Reply-To: <290455@nixpkgs.nixlore.dev>
+References: <290455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290195
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290455#issuecomment-1999469361
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as e09befc7d0c4980b0e6e43fc0b1c2c1bd88fa070.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/102

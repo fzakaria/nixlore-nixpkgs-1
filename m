@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rockcraft: init at 1.2.2
-Date: Fri, 15 Mar 2024 11:36:43 +0000
-Message-ID: <295646.c1999473412@nixpkgs.nixlore.dev>
-In-Reply-To: <295646@nixpkgs.nixlore.dev>
-References: <295646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomerium: 0.25.0 -> 0.25.1
+Date: Fri, 15 Mar 2024 11:43:35 +0000
+Message-ID: <295989.merged.1710503015@nixpkgs.nixlore.dev>
+In-Reply-To: <295989@nixpkgs.nixlore.dev>
+References: <295989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646#issuecomment-1999473412
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295989
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/104
+Merged into master as e121b2285a364ff6e9415719ca37cde36b5f62e1.

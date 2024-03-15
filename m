@@ -1,54 +1,68 @@
-From: "ndom91" <ndom91@users.noreply.github.com>
+From: "ndom91" <yo@ndo.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tmuxPlugins.tmux-window-name: init at unstable
-Date: Fri, 15 Mar 2024 15:30:43 +0000
-Message-ID: <296174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] tmux-plugins: add tmux-window-name
+Date: Fri, 15 Mar 2024 15:30:44 +0000
+Message-ID: <296174.patch.c4063a05b212@nixpkgs.nixlore.dev>
+In-Reply-To: <296174@nixpkgs.nixlore.dev>
+References: <296174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296174/commits/c4063a05b2123795ba0b7ad21cbfd828a85661b0
 X-GitHub-Login: ndom91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Adds [tmux-window-name](https://github.com/ofirgall/tmux-window-name/tree/master) tmux plugin to `tmuxPlugins`.
-- This plugin automatically renames windows based on the active windows active process and/or current working directory.
-- This plugin requires interacting with the python `libtmux`, whose path is hardcoded into the shipped python scripts. So I did a few `sed` replacements in the `postInstall` step to patch for NixOS.
-	- First, the entry file runs `python3 -m pip list` to check whether `libtmux` is available. This is handled by the wrapped script and its python env
-	- Then, since its point is to check the running process and modify tmux window names to the respective applications, it required changes of the path it checks for the binaries, for example, to `$HOME/.nix-profile/bin/*` in a few places.
-	- It does a good bit of regex replacement to get the active program, active path, etc. so those needed patching as well
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/tmux-plugins/default.nix | 39 ++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296174
-base-commit: f089ab9d4efb3165b0cae44fa8eaf1948af10035
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index b1f63011bbfe..161ac46bfa21 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -1203,6 +1203,45 @@ in
+       maintainers = with lib.maintainers; [ szaffarano ];
+     };
+   };
++
++  tmux-window-name = mkTmuxPlugin {
++    pluginName = "tmux-window-name";
++    version = "2024-03-08";
++    src = fetchFromGitHub {
++      owner = "ofirgall";
++      repo = "tmux-window-name";
++      rev = "34026b6f442ceb07628bf25ae1b04a0cd475e9ae";
++      sha256 = "sha256-BNgxLk/BkaQkGlB4g2WKVs39y4VHL1Y2TdTEoBy7yo0=";
++    };
++    nativeBuildInputs = [ pkgs.makeWrapper ];
++    rtpFilePath = "tmux_window_name.tmux";
++    postInstall = ''
++      # Update USR_BIN_REMOVER with .nix-profile PATH
++      sed -i "s|^USR_BIN_REMOVER.*|USR_BIN_REMOVER = (r\'^/home/${config.home.username}/.nix-profile/bin/(.+)( --.*)?\', r\'\\\g<1>\')|" $target/scripts/rename_session_windows.py
++
++      # Update substitute_sets with .nix-profile PATHs
++      sed -i "s|^\ssubstitute_sets: List.*|    substitute_sets: List[Tuple] = field(default_factory=lambda: [(\'/home/${config.home.username}/.nix-profile/bin/(.+) --.*\', \'\\\g<1>\'), (r\'.+ipython([32])\', r\'ipython\\\g<1>\'), USR_BIN_REMOVER, (r\'(bash) (.+)/(.+[ $])(.+)\', \'\\\g<3>\\\g<4>\')])|" $target/scripts/rename_session_windows.py
++
++      # Update dir_programs with .nix-profile PATH for applications
++      sed -i "s|^\sdir_programs: List.*|    dir_programs: List[str] = field(default_factory=lambda: [['/home/${config.home.username}/.nix-profile/bin/vim', '/home/${config.home.username}/.nix-profile/bin/vi', '/home/${config.home.username}/.nix-profile/bin/git', '/home/${config.home.username}/.nix-profile/bin/nvim']])|" $target/scripts/rename_session_windows.py
++
++      for f in tmux_window_name.tmux scripts/rename_session_windows.py; do
++        wrapProgram $target/$f \
++          --prefix PATH : ${lib.makeBinPath [(pkgs.python3.withPackages (p: with p; [
++              libtmux
++              pip
++            ]))
++          ]}
++      done
++    '';
++    meta = with lib; {
++      homepage = "https://github.com/ofirgall/tmux-window-name";
++      description = "A plugin to name your tmux windows smartly, like IDE's";
++      license = licenses.mit;
++      platforms = platforms.unix;
++      maintainers = with maintainers; [ ndom91 ];
++    };
++  };
+ }
+ // lib.optionalAttrs config.allowAliases {
+   mkDerivation = throw "tmuxPlugins.mkDerivation is deprecated, use tmuxPlugins.mkTmuxPlugin instead"; # added 2021-03-14

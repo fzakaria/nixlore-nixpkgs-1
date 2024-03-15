@@ -1,41 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] renode-dts2repl: unstable-2024-02-23 -> unstable-2024-02-26
-Date: Fri, 15 Mar 2024 21:11:49 +0000
-Message-ID: <296257.patch.a1ad027c9f0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] element-desktop: 1.11.58 -> 1.11.59
+Date: Fri, 15 Mar 2024 21:11:50 +0000
+Message-ID: <296257.patch.1a44b7eb53c3@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/a1ad027c9f0d47811404cb40dc3138ab77d84789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/1a44b7eb53c35a51fb59bc9d41cb2f262e3bad5e
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62c0d92c35a60467f407f2346c248078194037e5)
+https://github.com/element-hq/element-desktop/releases/tag/v1.11.59
+(cherry picked from commit 88fbaf2ac5618eeb519fd7964cdc62311418f5f0)
 ---
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index c39103910f62..82d0ce4dbda5 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "unstable-2024-02-23";
-+  version = "unstable-2024-02-26";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "ae616f4f6a70a2f497c2a9ce8c9c64b34238e553";
--    hash = "sha256-2Q7hfXf9nCrmHxJ0S8njF5zIgcGXaRPPVogtsPgLLsI=";
-+    rev = "de8d8b276ceaae79ea90ed67065e9616e06b2558";
-+    hash = "sha256-uiS/zzAf4lCg/yUAoci2JXrmwb3xsObuzSi1U08lSjo=";
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
+index ba1606582b88..19ea95b452ff 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.nix
++++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
+@@ -1,9 +1,9 @@
+ {
+-  "version" = "1.11.58";
++  "version" = "1.11.59";
+   "hashes" = {
+-    "desktopSrcHash" = "sha256-otZNhe6V/kGErx6J0+TcIwk5ASD/H4K/pYtm864VTIE=";
+-    "desktopYarnHash" = "1pdja3rw4ykf9pgk937i4n0w8dj1r64fz7nzk9fsqlq8ciygabsq";
+-    "webSrcHash" = "sha256-IAIsg9dvZMFfWst1xeVQLp+8URUauiaL3j2ui4lpKaY=";
+-    "webYarnHash" = "0gv0vrgb62hgw58lgrmn6yywvrl9a5v5msd4l06n5wgnbbqi0i5j";
++    "desktopSrcHash" = "sha256-dasRfLsa8Jc6Vyay02f6IytjvYs3xbSFB2fU5bxi79E=";
++    "desktopYarnHash" = "00jvid2li68ji1xkbbpdiy39fzvhmw7ypnr3x82wbqqafkc5vil6";
++    "webSrcHash" = "sha256-UpRRTPrNiFsqXKD072jXVIqS8ZiuKt/BUzx1oja90VA=";
++    "webYarnHash" = "1s9lp2dd3slpp70rrbmsbmzphm6fwglnrqwk9fgylzqa1ds8nfjd";
    };
- 
-   nativeBuildInputs = [
+ }

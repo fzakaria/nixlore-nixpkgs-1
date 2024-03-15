@@ -1,32 +1,20 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/budgie: Fix default fonts
-Date: Thu, 14 Mar 2024 23:57:32 +0000
-Message-ID: <296019.patch.f7f3a3ec537a@nixpkgs.nixlore.dev>
-In-Reply-To: <296019@nixpkgs.nixlore.dev>
-References: <296019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orgparse: init at 0.4.20231004
+Date: Fri, 15 Mar 2024 00:03:51 +0000
+Message-ID: <295993.c1998670870@nixpkgs.nixlore.dev>
+In-Reply-To: <295993@nixpkgs.nixlore.dev>
+References: <295993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296019/commits/f7f3a3ec537a1ccdb6017a275264179bb229fec6
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295993#issuecomment-1998670870
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Always install noto fonts and hack font.
----
- nixos/modules/services/x11/desktop-managers/budgie.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 295993` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/budgie.nix b/nixos/modules/services/x11/desktop-managers/budgie.nix
-index fe39097a22e8..7d8bb1963d78 100644
---- a/nixos/modules/services/x11/desktop-managers/budgie.nix
-+++ b/nixos/modules/services/x11/desktop-managers/budgie.nix
-@@ -159,7 +159,7 @@ in {
-       ++ cfg.sessionPath;
- 
-     # Fonts.
--    fonts.packages = mkDefault [
-+    fonts.packages = [
-       pkgs.noto-fonts
-       pkgs.hack-font
-     ];
+  2 packages built:
+
+- python311Packages.orgparse
+- python311Packages.orgparse.dist

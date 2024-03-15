@@ -1,37 +1,19 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_discourse_3.2.0-beta1_=E2=86=92_3.2.0?=
-Date: Fri, 15 Mar 2024 13:08:55 +0000
-Message-ID: <296144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use vim instead of nano
+Date: Fri, 15 Mar 2024 13:10:50 +0000
+Message-ID: <296088.c1999634196@nixpkgs.nixlore.dev>
+In-Reply-To: <296088@nixpkgs.nixlore.dev>
+References: <296088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296144
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296088#issuecomment-1999634196
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: discourse
-- Latest released version: 3.2.0
-- Current version on the unstable channel: 3.1.0
-- Current version on the stable/release channel: 3.2.0-beta1
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+> Besides, plenty of distros ship _both_ vim and nano by default — I don't quite understand why we couldn't just do that
 
-**Notify maintainers**
+The reason is that we are reluctant to increase the size of our installer images.
 
-@talyz  
-
-https://meta.discourse.org/t/discourse-version-3-2/278584
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/296144
+Our installation guide could instead tell users how to get their favorite editor via `nix-shell` (or comparable tools). Personally I roll with `nix-shell -p helix nil`, providing me with instant LSP support in new installs, which is refreshing.

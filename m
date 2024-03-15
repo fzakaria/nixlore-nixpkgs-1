@@ -1,36 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openmoji-color,openmoji-black: 14.0.0 -> 15.0.0
-Date: Thu, 14 Mar 2024 23:47:39 +0000
-Message-ID: <275871.r1937901053@nixpkgs.nixlore.dev>
-In-Reply-To: <275871@nixpkgs.nixlore.dev>
-References: <275871@nixpkgs.nixlore.dev>
+Date: Fri, 15 Mar 2024 08:19:37 +0000
+Message-ID: <275871.rc1525901118@nixpkgs.nixlore.dev>
+In-Reply-To: <275871.rc1475119115@nixpkgs.nixlore.dev>
+References: <275871@nixpkgs.nixlore.dev> <275871.rc1475119115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275871#pullrequestreview-1937901053
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275871#discussion_r1525901118
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
+> @@ -1,93 +1,83 @@
+> [...]
+> +    methods_black = builtins.filter (m: builtins.elem m fontFormats) methods.black;
+> +    methods_color = builtins.filter (m: builtins.elem m fontFormats) methods.color;
+> +    saturations = lib.optional (methods_black != [ ]) "black" ++ lib.optional (methods_color != [ ]) "color";
+> +    maximumColorVersions = lib.optionals (buildMaximumColorFonts != false) (
+> +      lib.optional (builtins.elem "glyf_colr_0" fontFormats) "0"
+> +      ++ lib.optional (builtins.elem "glyf_colr_1" fontFormats) "1"
+> +    );
+> +  };
 
-  2 packages built:
+Sorry again, I believe I made a mistake in suggesting `env`. I had a look at the builder code and I found that top-level attributes are indeed the right way to pass structured data to the shell[^1], while `env` is specifically for plain environment variables, so your first iteration was totally fine. I'll revert to that commit and merge in a while.
 
-- openmoji-black
-- openmoji-color
-
-old files
-```
-results/openmoji-black/share/fonts/truetype/OpenMoji-Black.ttf
-results/openmoji-color/share/fonts/truetype/OpenMoji-Color.ttf
-```
-new file:
-```
-results/openmoji-black/share/fonts/truetype/OpenMoji-black-glyf.ttf
-results/openmoji-black/share/fonts/woff2/OpenMoji-black-glyf.woff2
-results/openmoji-color/share/fonts/truetype/OpenMoji-color-colr0_svg.ttf
-results/openmoji-color/share/fonts/woff2/OpenMoji-color-colr0_svg.woff2
-```
----
-
-Looks pretty good to me. A concern i have is that adding a unsupported entry into `fontFormats` will be ignored and not even show a eval trace to the user. Could you add an assert ensuring all configured values are supported?
+[^1]: using [`__structuredAttrs`](https://nixos.org/manual/nix/stable/language/advanced-attributes.html#adv-attr-structuredAttrs) if the array elements cannot be escaped, but that is not the case here

@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlJitPackages.plpgsql_check: 2.7.3 -> 2.7.4
+Subject: [PATCH 1/1] postgresql16JitPackages.plpgsql_check: 2.7.3 -> 2.7.4
 Date: Fri, 15 Mar 2024 13:38:26 +0000
-Message-ID: <296150.patch.dddd27dc94bf@nixpkgs.nixlore.dev>
-In-Reply-To: <296150@nixpkgs.nixlore.dev>
-References: <296150@nixpkgs.nixlore.dev>
+Message-ID: <296151.patch.8fc99f4f97a7@nixpkgs.nixlore.dev>
+In-Reply-To: <296151@nixpkgs.nixlore.dev>
+References: <296151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296150/commits/dddd27dc94bfa48e03d902c3780b785978dc3578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296151/commits/8fc99f4f97a77bc400636929897d2baa5f2e111a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

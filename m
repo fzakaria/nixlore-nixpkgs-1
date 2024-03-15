@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: 7.2.0-beta.1 -> 7.3.0-beta.1
-Date: Fri, 15 Mar 2024 10:14:41 +0000
-Message-ID: <295977.merged.1710497681@nixpkgs.nixlore.dev>
-In-Reply-To: <295977@nixpkgs.nixlore.dev>
-References: <295977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ffmpeg: make version a regular parameter and use callPackage pattern
+Date: Fri, 15 Mar 2024 10:15:43 +0000
+Message-ID: <295691.c1999344273@nixpkgs.nixlore.dev>
+In-Reply-To: <295691@nixpkgs.nixlore.dev>
+References: <295691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295977
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295691#issuecomment-1999344273
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e657853019c11be16f99aea4efb9e2ef2271faef.
+@Atemu could you please remove the github mention from the commit message otherwise im gone get pinged by everyone that rebases that commit.

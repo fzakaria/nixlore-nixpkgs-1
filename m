@@ -1,17 +1,17 @@
-From: "sestrella" <sestrella@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semantic-release: 23.0.2 -> 23.0.3
-Date: Fri, 15 Mar 2024 16:58:34 +0000
-Message-ID: <296167.r1939554991@nixpkgs.nixlore.dev>
-In-Reply-To: <296167@nixpkgs.nixlore.dev>
-References: <296167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolvconf: add `::1` as local dns resolver
+Date: Fri, 15 Mar 2024 16:58:37 +0000
+Message-ID: <296159.c2000074402@nixpkgs.nixlore.dev>
+In-Reply-To: <296159@nixpkgs.nixlore.dev>
+References: <296159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296167#pullrequestreview-1939554991
-X-GitHub-Login: sestrella
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296159#issuecomment-2000074402
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I don't see major any footgun, but I might lack some context 🤔
 
-Reviewed-by: sestrella <sestrella@users.noreply.github.com>
+I don't have more context then you other then asking hexa if it's fine and he said should be (and said how glibc handles it)

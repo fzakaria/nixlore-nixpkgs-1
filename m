@@ -1,60 +1,69 @@
-From: "Mathew Polzin" <mpolzin@workwithopal.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electron: support v29 binary option
-Date: Fri, 15 Mar 2024 18:18:25 +0000
-Message-ID: <296218.patch.9582ebf3c48c@nixpkgs.nixlore.dev>
-In-Reply-To: <296218@nixpkgs.nixlore.dev>
-References: <296218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: link $lib/lib -> $lib/$targetConfig correctly and consistently
+Date: Fri, 15 Mar 2024 18:19:44 +0000
+Message-ID: <296219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296218/commits/9582ebf3c48c740544e42fceac71c2af10838a13
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296219
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/binary/default.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix                    | 5 +++--
- 2 files changed, 12 insertions(+), 2 deletions(-)
+> [!Note]
+>
+> This PR is a re-upload of #282236 (part of https://github.com/NixOS/nixpkgs/issues/284796)
 
-diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index 0cdb42a3a0b8..a9fbf9d1de3d 100644
---- a/pkgs/development/tools/electron/binary/default.nix
-+++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -184,4 +184,13 @@ rec {
-     aarch64-darwin = "d64947fee370a3b111f170399969977959848f2a2f544a1ae5dc081fc2df75cf";
-     headers = "1lrwc03ffrf4bi2faampkx7yg0iqsrcp86znp9fw6ajwdwgqsc81";
-   };
-+
-+  electron_29-bin = mkElectron "29.1.4" {
-+    armv7l-linux = "12a7e6a8ef214d104ee72eb6636a055c9c6d41bcc58f31a8dc48b9bc8fd0fcb5";
-+    aarch64-linux = "0d41a51d45712d0312dd24d79a395e80280bd8365ebb8e46c252cadcb780354b";
-+    x86_64-linux = "83a37103b67378a9073898541cfc4af8b5de708da15135f060bf26993ab426b5";
-+    x86_64-darwin = "e7887396018840ca482eb481edbff2e9a5580998412ffd217f70fad02f23969d";
-+    aarch64-darwin = "7ad63253fd6de9dbb337efbf4a6d0161f0e4c5953243bec27de488db98ef8a6c";
-+    headers = "0plc831v1fva2yrwg1zal5n9wkgy0f6v1by6b3jh8wjgrsrkhk00";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 02964f0d1fd3..7793a6c1a522 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18268,7 +18268,8 @@ with pkgs;
-     electron_25-bin
-     electron_26-bin
-     electron_27-bin
--    electron_28-bin;
-+    electron_28-bin
-+    electron_29-bin;
- 
-   electron_10 = electron_10-bin;
-   electron_11 = electron_11-bin;
-@@ -18289,7 +18290,7 @@ with pkgs;
-   electron_26 = electron_26-bin;
-   electron_27 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_27 then electron-source.electron_27 else electron_27-bin;
-   electron_28 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_28 then electron-source.electron_28 else electron_28-bin;
--  electron_29 = electron-source.electron_29;
-+  electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
-   electron = electron_29;
- 
-   autobuild = callPackage ../development/tools/misc/autobuild { };
+> When native-compiling, gcc will install libraries into:
+>
+>   /nix/store/...-$targetConfig-gcc-$version-lib/lib
+>
+> When cross-compiling, gcc will install libraries into:
+>
+>   /nix/store/...-$targetConfig-gcc-$version-lib/$targetConfig
+>
+> When cross-compiling, we intended to create a link from $lib/lib to $lib/$targetConfig, so that downstream users can always safely assume that "${lib.getLib stdenv.cc.cc}/lib" is where the gcc libraries are, regardless of whether `stdenv.cc.cc` is a cross compiler or a native compiler.
+>
+> Unfortunately, there were two problems with how we were trying to create these links:
+>
+> 1. The link would be created only when `enableLibGccOutput==true`
+>
+> 2. The link was being created from the incorrect source `$lib/lib/lib` instead of `$lib/lib`.
+>
+> Both of these mistakes are my fault.  This commit corrects them by creating the link using `ln -Ts` (which is more predictable) and by creating the link from `gcc/common/builder.nix` rather than from `gcc/common/libgcc.nix`.
+>
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296219
+base-commit: 655a011eb5f8a35814121bb940d60d828c006e07

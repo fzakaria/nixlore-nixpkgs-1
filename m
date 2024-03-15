@@ -1,42 +1,33 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] floorp: 11.10.2 -> 11.10.5
-Date: Fri, 15 Mar 2024 21:11:37 +0000
-Message-ID: <296257.patch.bea8c0ca5411@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] signal-desktop: 6.47.1 -> 6.48.0
+Date: Fri, 15 Mar 2024 21:11:38 +0000
+Message-ID: <296257.patch.815120912061@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/bea8c0ca54113ccce8dee5d1a40f69b18fa1d80a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/8151209120614235766a8b57da5638d29ea8ac41
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
-(cherry picked from commit 5d7e7bfc9d3f647ab768e76ff31dc7d447e187fd)
+(cherry picked from commit 36b4f14d6d673d83fba54ec015c85570480f5511)
 ---
- pkgs/applications/networking/browsers/floorp/default.nix | 4 ++--
+ .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index fa022637b10b..8701f8d7795b 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -7,7 +7,7 @@
- 
- ((buildMozillaMach rec {
-   pname = "floorp";
--  packageVersion = "11.10.2";
-+  packageVersion = "11.10.5";
-   applicationName = "Floorp";
-   binaryName = "floorp";
-   branding = "browser/branding/official";
-@@ -20,7 +20,7 @@
-     repo = "Floorp";
-     fetchSubmodules = true;
-     rev = "v${packageVersion}";
--    hash = "sha256-fjLYR59AZaR6S1zcAT+DNpdsCdrW+3NdkRQBoVNdwYw=";
-+    hash = "sha256-uKgN74xn0v86E/YfqbJNnMIR3gS+3dhdgLJ5VUerurQ=";
-   };
- 
-   extraConfigureFlags = [
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+index 5886ed586cf5..0afae86b7e05 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix {} rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "6.47.1";
++  version = "6.48.0";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-WRdn3T18xhWvlELtwlOs/ZoPuEt/yQgs7JP/1MGN5Ps=";
++  hash = "sha256-hQhMl3ArIZK+0u90uIw0mERv9z4aL1Nny9Qx/Cvsfl4=";
+ }

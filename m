@@ -1,15 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rework luajit and lua postPatch
-Date: Thu, 14 Mar 2024 20:39:21 +0000
-Message-ID: <293865.closed.1710448761@nixpkgs.nixlore.dev>
-In-Reply-To: <293865@nixpkgs.nixlore.dev>
-References: <293865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 10.3.3 -> 10.3.4, fix CVE-2024-1442
+Date: Fri, 15 Mar 2024 16:41:32 +0000
+Message-ID: <294020.c2000045440@nixpkgs.nixlore.dev>
+In-Reply-To: <294020@nixpkgs.nixlore.dev>
+References: <294020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293865
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294020#issuecomment-2000045440
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Tested aarch64-linux build on my own. Merging now because of CVE-2024-1442.

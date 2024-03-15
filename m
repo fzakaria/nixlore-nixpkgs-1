@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.moltenvk: clean up derivation
-Date: Fri, 15 Mar 2024 02:31:04 +0000
-Message-ID: <295856.c1998834260@nixpkgs.nixlore.dev>
-In-Reply-To: <295856@nixpkgs.nixlore.dev>
-References: <295856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Extensions.phalcon: 5.6.1 -> 5.6.2
+Date: Fri, 15 Mar 2024 02:35:07 +0000
+Message-ID: <296006.merged.1710470107@nixpkgs.nixlore.dev>
+In-Reply-To: <296006@nixpkgs.nixlore.dev>
+References: <296006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295856#issuecomment-1998834260
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296006
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The force push fixes private API usage with MoltenVK 1.2.8, fixes the update script, and reformats the derivation per https://github.com/NixOS/rfcs/pull/166.
+Merged into master as 35c081029637a279e8c4eb378ed5270740d1d8f5.

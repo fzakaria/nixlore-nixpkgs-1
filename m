@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 10.3.3 -> 10.3.4, fix CVE-2024-1442
-Date: Fri, 15 Mar 2024 16:41:36 +0000
-Message-ID: <294020.merged.1710520896@nixpkgs.nixlore.dev>
-In-Reply-To: <294020@nixpkgs.nixlore.dev>
-References: <294020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] postgresql: more cleanup
+Date: Fri, 15 Mar 2024 18:02:07 +0000
+Message-ID: <293996.c2000175106@nixpkgs.nixlore.dev>
+In-Reply-To: <293996@nixpkgs.nixlore.dev>
+References: <293996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294020
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293996#issuecomment-2000175106
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe36ef0d1e39cf052ca4d6fff308714c7071c6c5.
+I don't expect the base branch to change much anymore - and even if it does, it would all be non-rebuilding refactors anyway. So I suggest you could already start reviewing the changes in here @Ma27? I think those are in good shape, too. I just added one more commit to deal with the failing regression tests on musl in a better way.
+
+The meson based build is working fine now, but I haven't put that up in a PR, yet, because there's already enough of them open, all containing the same many unmerged commits.

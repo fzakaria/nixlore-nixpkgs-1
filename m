@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosa: init at 1.2.35
-Date: Thu, 14 Mar 2024 13:59:32 +0000
-Message-ID: <279891.c1997527555@nixpkgs.nixlore.dev>
-In-Reply-To: <279891@nixpkgs.nixlore.dev>
-References: <279891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hck, lf, xdragon, xfce4-terminal: add meta.mainProgram
+Date: Fri, 15 Mar 2024 01:46:23 +0000
+Message-ID: <279612.merged.1710467183@nixpkgs.nixlore.dev>
+In-Reply-To: <279612@nixpkgs.nixlore.dev>
+References: <279612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279891#issuecomment-1997527555
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279612
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3631
+Merged into master as 6709f487337a06423f663cbc33d2da2d6b09f674.

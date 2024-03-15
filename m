@@ -1,45 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocaml-ng.ocamlPackages=5F4=5F14.ocaml:_4.14.1_?= =?utf-8?q?=E2=86=92_4.14.2?=
-Date: Fri, 15 Mar 2024 18:37:40 +0000
-Message-ID: <296227.patch.e0e6f029b006@nixpkgs.nixlore.dev>
-In-Reply-To: <296227@nixpkgs.nixlore.dev>
-References: <296227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: support v29 binary option
+Date: Fri, 15 Mar 2024 18:37:50 +0000
+Message-ID: <296218.c2000241335@nixpkgs.nixlore.dev>
+In-Reply-To: <296218@nixpkgs.nixlore.dev>
+References: <296218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296227/commits/e0e6f029b006afccb39fe1d1db525c5ebac452e0
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296218#issuecomment-2000241335
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c0fffa580fc8cca6532182935903ff06b6bc69eb)
----
- pkgs/development/compilers/ocaml/4.14.nix   | 4 ++--
- pkgs/development/tools/ocaml/merlin/4.x.nix | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/ocaml/4.14.nix b/pkgs/development/compilers/ocaml/4.14.nix
-index 8ce7967853e7..e7dc4d2f5d41 100644
---- a/pkgs/development/compilers/ocaml/4.14.nix
-+++ b/pkgs/development/compilers/ocaml/4.14.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
-   major_version = "4";
-   minor_version = "14";
--  patch_version = "1";
--  sha256 = "sha256-wSeXTQJCV2z0cGGyCqnIbRe+DWqpaH9uyYNd5nvnu28";
-+  patch_version = "2";
-+  sha256 = "sha256-eBn2hpPjKUb5M1jfRqjqb1FyImgfzG98uWIUIWz+x2Q=";
- }
-diff --git a/pkgs/development/tools/ocaml/merlin/4.x.nix b/pkgs/development/tools/ocaml/merlin/4.x.nix
-index 3bccf4162be6..57fd620d1995 100644
---- a/pkgs/development/tools/ocaml/merlin/4.x.nix
-+++ b/pkgs/development/tools/ocaml/merlin/4.x.nix
-@@ -23,6 +23,7 @@ let
-     "4.13.1" = "4.7-413";
-     "4.14.0" = "4.13-414";
-     "4.14.1" = "4.13-414";
-+    "4.14.2" = "4.13-414";
-     "5.0.0" = "4.12-500";
-     "5.1.0" = "4.13-501";
-     "5.1.1" = "4.13.1-501";
+I built and tested this on both Darwin architectures by way of Bruno which requires Electron and happens to be part of my current nix-darwin systems.

@@ -1,15 +1,17 @@
-From: "alyraffauf" <alyraffauf@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: update version.json hash
-Date: Fri, 15 Mar 2024 13:26:41 +0000
-Message-ID: <295834.c1999663254@nixpkgs.nixlore.dev>
-In-Reply-To: <295834@nixpkgs.nixlore.dev>
-References: <295834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.editdistpy: init at 0.1.3
+Date: Fri, 15 Mar 2024 13:28:00 +0000
+Message-ID: <295879.c1999665663@nixpkgs.nixlore.dev>
+In-Reply-To: <295879@nixpkgs.nixlore.dev>
+References: <295879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295834#issuecomment-1999663254
-X-GitHub-Login: alyraffauf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295879#issuecomment-1999665663
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AnotherBrynAlt It looks like you updated the pull request title, but not the underlying commit (which is still showing as "Update versions.json" rather than "warp-terminal: update versions.json hash")
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/107

@@ -1,15 +1,27 @@
-From: "becknik" <becknik@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #291919 from NixOS/backport-289121-to-release-23.11
-Date: Fri, 15 Mar 2024 21:11:57 +0000
-Message-ID: <296257.patch.5dca7dd07ebe@nixpkgs.nixlore.dev>
-In-Reply-To: <296257@nixpkgs.nixlore.dev>
-References: <296257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtshadertools: add mingw support
+Date: Fri, 15 Mar 2024 21:12:07 +0000
+Message-ID: <296194.rc1526847179@nixpkgs.nixlore.dev>
+In-Reply-To: <296194.rc1526646016@nixpkgs.nixlore.dev>
+References: <296194@nixpkgs.nixlore.dev> <296194.rc1526646016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/5dca7dd07ebe7ada86ab5ccf268ce8df357dab47
-X-GitHub-Login: becknik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296194#discussion_r1526847179
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5dca7dd07ebe7ada86ab5ccf268ce8df357dab47 is a merge and has no patch of its own.]
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtshadertools.nix b/pkgs/development/libraries/qt-6/modules/qtshadertools.nix
+> @@ -1,8 +1,18 @@
+> [...]
+>  
+> +let
+> +  isCrossBuild = stdenv.hostPlatform != stdenv.buildPlatform;
+> +in
+>  qtModule {
+>    pname = "qtshadertools";
+>    propagatedBuildInputs = [ qtbase ];
+> +  cmakeFlags = [ ] ++ lib.optionals isCrossBuild [
+
+Done

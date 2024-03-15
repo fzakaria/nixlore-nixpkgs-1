@@ -1,41 +1,34 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] whois: 5.5.20 -> 5.5.21
-Date: Fri, 15 Mar 2024 21:10:46 +0000
-Message-ID: <296257.patch.7be9920ef0e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] linux_xanmod: 6.6.17 -> 6.6.18
+Date: Fri, 15 Mar 2024 21:10:47 +0000
+Message-ID: <296257.patch.1a7566c51207@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/7be9920ef0e4d4ce37fb966ecafc1d98e0a78549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/1a7566c51207d2e43fb8c08c90bdc64e237132ed
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/rfc1036/whois/compare/v5.5.20...v5.5.21
-(cherry picked from commit 26c37fca28c97d0431b403f4d6ba2bbdc39c0b3c)
+(cherry picked from commit 07084b7f8ef38354fce74847a607d2e636d785ec)
 ---
- pkgs/tools/networking/whois/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/whois/default.nix b/pkgs/tools/networking/whois/default.nix
-index fe4950d5c240..1be3e187f6d2 100644
---- a/pkgs/tools/networking/whois/default.nix
-+++ b/pkgs/tools/networking/whois/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, perl, gettext, pkg-config, libidn2, libiconv }:
- 
- stdenv.mkDerivation rec {
--  version = "5.5.20";
-+  version = "5.5.21";
-   pname = "whois";
- 
-   src = fetchFromGitHub {
-     owner = "rfc1036";
-     repo = "whois";
-     rev = "v${version}";
--    hash = "sha256-0vQ6GBBtNA6Phlqhl3NZvEJqoyZ1um7VdkpsIRKhsm4=";
-+    hash = "sha256-iVt/4rxOgF1wZBy+Lnh7jR7HDk2Y7hwljt9FrFuXdHg=";
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index b321e0bcd649..1d655ead72d5 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -6,8 +6,8 @@ let
+   # NOTE: When updating these, please also take a look at the changes done to
+   # kernel config in the xanmod version commit
+   ltsVariant = {
+-    version = "6.6.17";
+-    hash = "sha256-WSWI3UByuD2SrcFC6El3ao0DINeG0IgtrvazDiHaIR0=";
++    version = "6.6.18";
++    hash = "sha256-WGfbCmM0fpWXQt1ThfaHn4bqZz22bNkhc9I2qeXMsws=";
+     variant = "lts";
    };
  
-   nativeBuildInputs = [ perl gettext pkg-config ];

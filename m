@@ -1,21 +1,51 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bnavetta" <bnavetta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixops-dns: 1.0 -> 1.0.1
-Date: Fri, 15 Mar 2024 12:21:12 +0000
-Message-ID: <296062.rc1526210702@nixpkgs.nixlore.dev>
-In-Reply-To: <296062.rc1525732800@nixpkgs.nixlore.dev>
-References: <296062@nixpkgs.nixlore.dev> <296062.rc1525732800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buck2: unstable-2024-01-15 -> unstable-2024-03-15
+Date: Fri, 15 Mar 2024 12:22:08 +0000
+Message-ID: <296129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296062#discussion_r1526210702
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296129
+X-GitHub-Login: bnavetta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixops-dns/go.mod b/pkgs/by-name/ni/nixops-dns/go.mod
-> @@ -0,0 +1,15 @@
-> +module github.com/kamilchm/nixops-dns
+## Description of changes
 
-Well, initially I would suggest a final, definitive 1.1 for this.
-But your idea of fork is way better! I will [museoa](https://github.com/museoa) it!
-(I would prefer nix-community but I don't know how...)
+Small update of Buck2, release notes: https://github.com/facebook/buck2/releases/tag/2024-03-15
+
+I think this is needed to use the latest Buck2 prelude, which relies on a parameter that was added recently: https://github.com/facebook/buck2-prelude/commit/99c1bcf441c1edc6aa568a6334fa61c182890f68. A brand-new Buck2 project doesn't build with the 2024-01-15 release, but does with 2024-03-15.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296129
+base-commit: 3d676bbf34d431556f8c8d405f24ff9f5b19677d

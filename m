@@ -1,20 +1,19 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurobi: pin python3 to python310
-Date: Fri, 15 Mar 2024 11:20:19 +0000
-Message-ID: <296109.c1999449331@nixpkgs.nixlore.dev>
-In-Reply-To: <296109@nixpkgs.nixlore.dev>
-References: <296109@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F4=5F14.ocaml:_4.14.1_?= =?utf-8?q?=E2=86=92_4.14.2?=
+Date: Fri, 15 Mar 2024 11:24:29 +0000
+Message-ID: <296091.r1938718328@nixpkgs.nixlore.dev>
+In-Reply-To: <296091@nixpkgs.nixlore.dev>
+References: <296091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296109#issuecomment-1999449331
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296091#pullrequestreview-1938718328
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version can also be updated to `11.0.1`. Same pinning to python310 is needed for that too.
+Approved.
 
-```
-version = "11.0.1"; 
-hash = "sha256-oZ7Oz22e4k6cVF3TDFxp/pE+RuU+3p/CatTWj1ci5ZY=";
-```
+Looks good to go from my testing
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

@@ -1,29 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "tschai-yim" <tschai-yim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk22: init at 22+36
-Date: Fri, 15 Mar 2024 09:49:32 +0000
-Message-ID: <295440.rc1526018236@nixpkgs.nixlore.dev>
-In-Reply-To: <295440.rc1525895692@nixpkgs.nixlore.dev>
-References: <295440@nixpkgs.nixlore.dev> <295440.rc1525895692@nixpkgs.nixlore.dev>
+Subject: Re: Qt6 syncthingtray on GNOME is broken
+Date: Fri, 15 Mar 2024 10:19:17 +0000
+Message-ID: <295345.c1999350133@nixpkgs.nixlore.dev>
+In-Reply-To: <295345@nixpkgs.nixlore.dev>
+References: <295345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295440#discussion_r1526018236
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295345#issuecomment-1999350133
+X-GitHub-Login: tschai-yim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/22.nix b/pkgs/development/compilers/openjdk/22.nix
-> @@ -0,0 +1,258 @@
-> [...]
-> +      "--with-native-debug-symbols=internal"
-> +      "--with-libjpeg=system"
-> +      "--with-giflib=system"
-> +      "--with-libpng=system"
-> +      "--with-zlib=system"
-> +      "--with-lcms=system"
-> +      "--with-stdc++lib=dynamic"
-> +    ] ++ lib.optional stdenv.isx86_64 "--with-jvm-features=zgc"
-
-good catch, removed.
-
-We should do the same for openjdk21
+That image is empty for me. I did have the extension already installed on my actual system, and it worked flawlessly previously, as it does with for example Flameshot even now. The extension supports multiple tray APIs though (I think), so maybe my config breaks one of them while the others are fine. Also, I didn't find any bugs related to appindicator extension on NixOS or GNOME in general, and neither their nix package nor actual normal releases have seen any updates in the last few months.

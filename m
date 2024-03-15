@@ -1,32 +1,35 @@
 From: "ndom91" <yo@ndo.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tmux-plugins.tmux-window-name: update description
-Date: Fri, 15 Mar 2024 15:30:45 +0000
-Message-ID: <296174.patch.ef9bed19d2b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] maintainers: add ndom91
+Date: Fri, 15 Mar 2024 15:30:46 +0000
+Message-ID: <296174.patch.343be41891b6@nixpkgs.nixlore.dev>
 In-Reply-To: <296174@nixpkgs.nixlore.dev>
 References: <296174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296174/commits/ef9bed19d2b5a64fe4d944cea0c7febd56bf3d3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296174/commits/343be41891b6b37b5d1c21a12a46c1b33b732d39
 X-GitHub-Login: ndom91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Arne Keller <arne.keller@posteo.de>
 ---
- pkgs/misc/tmux-plugins/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 161ac46bfa21..e40bc7593001 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -1236,7 +1236,7 @@ in
-     '';
-     meta = with lib; {
-       homepage = "https://github.com/ofirgall/tmux-window-name";
--      description = "A plugin to name your tmux windows smartly, like IDE's";
-+      description = "Tmux plugin to name your windows smartly, like IDE's";
-       license = licenses.mit;
-       platforms = platforms.unix;
-       maintainers = with maintainers; [ ndom91 ];
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 372081244460..bdb6cae7634d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19200,6 +19200,12 @@
+     githubId = 137805;
+     name = "Alexander Tsvyashchenko";
+   };
++  ndom91 = {
++    email = "nix@ndo.dev";
++    github = "ndom91";
++    githubId = 7415984;
++    name = "Nico Domino";
++  };
+   nealfennimore = {
+     email = "hi@neal.codes";
+     github = "nealfennimore";

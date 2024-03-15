@@ -1,61 +1,51 @@
-From: "Auguste \"laggron42\" Charpentier" <laggron42@gmail.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] apply formatting
-Date: Fri, 15 Mar 2024 15:31:46 +0000
-Message-ID: <296176.patch.f3b2d7b3b76b@nixpkgs.nixlore.dev>
-In-Reply-To: <296176@nixpkgs.nixlore.dev>
-References: <296176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nuclei: 3.2.0 -> 3.2.2
+Date: Fri, 15 Mar 2024 15:34:17 +0000
+Message-ID: <296177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296176/commits/f3b2d7b3b76b1dc84580f29cf0eae079d36e211a
-X-GitHub-Login: laggron42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296177
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                   |  8 +++++---
- .../python-modules/red-commons/default.nix        | 15 ++++++++-------
- 2 files changed, 13 insertions(+), 10 deletions(-)
+Diff: https://github.com/projectdiscovery/nuclei/compare/v3.2.0...v3.2.2
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cebe9595dbd6..4eed989ff087 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12432,9 +12432,11 @@
-     email = "laggron42@gmail.com";
-     github = "laggron42";
-     githubId = 23153234;
--    keys = [{
--      fingerprint = "550B 75F1 FFB8 CB5D 047F  52DA 03BE 32E5 2B95 C97F";
--    }];
-+    keys = [
-+      {
-+        fingerprint = "550B 75F1 FFB8 CB5D 047F  52DA 03BE 32E5 2B95 C97F";
-+      }
-+    ];
-   };
-   lagoja = {
-     github = "Lagoja";
-diff --git a/pkgs/development/python-modules/red-commons/default.nix b/pkgs/development/python-modules/red-commons/default.nix
-index 80015a37a371..7bbfd076e755 100644
---- a/pkgs/development/python-modules/red-commons/default.nix
-+++ b/pkgs/development/python-modules/red-commons/default.nix
-@@ -1,10 +1,11 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, flit-core
--, black
--, flake8
--, isort
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  flit-core,
-+  black,
-+  flake8,
-+  isort,
- }:
- 
- buildPythonPackage rec {
+Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v3.2.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296177
+base-commit: 2edb0186634ed97ed9687335468ccf4248b35ef1

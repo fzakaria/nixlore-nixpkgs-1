@@ -1,34 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] resholve: oildev: disable libc tests unconditionally
-Date: Fri, 15 Mar 2024 21:10:59 +0000
-Message-ID: <296257.patch.26c5aa71e3d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] yara: make patch unconditional
+Date: Fri, 15 Mar 2024 21:11:00 +0000
+Message-ID: <296257.patch.9d5f6f3ff1b0@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/26c5aa71e3d99a195a7c2c2ba0f1a2e5493c9370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/9d5f6f3ff1b05fa001f8952d99c1e8a8926e0e94
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no point testing the behaviour of libc on some platforms and
-not others if we intend to run on all of them.
-
-(cherry picked from commit a79f4e520e36174a6616ad92b99771c14732d065)
+(cherry picked from commit 5e84b19d911434d206bee21259afc60ce3527b00)
 ---
- pkgs/development/misc/resholve/oildev.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/security/yara/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/misc/resholve/oildev.nix b/pkgs/development/misc/resholve/oildev.nix
-index 204f8f76ecd1..c1a14b999eea 100644
---- a/pkgs/development/misc/resholve/oildev.nix
-+++ b/pkgs/development/misc/resholve/oildev.nix
-@@ -120,7 +120,6 @@ rec {
-       rm cpp/stdlib.h # keep modules from finding the wrong stdlib?
-       # work around hard parse failure documented in oilshell/oil#1468
-       substituteInPlace osh/cmd_parse.py --replace 'elif self.c_id == Id.Op_LParen' 'elif False'
--    '' + lib.optionalString (!stdenv.hostPlatform.isGnu && !stdenv.hostPlatform.isDarwin) ''
-       # disable fragile libc tests
-       substituteInPlace build/py.sh --replace "py-ext-test pyext/libc_test.py" "#py-ext-test pyext/libc_test.py"
-     '';
+diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
+index 946a424ca681..a03763603382 100644
+--- a/pkgs/tools/security/yara/default.nix
++++ b/pkgs/tools/security/yara/default.nix
+@@ -25,8 +25,7 @@ stdenv.mkDerivation rec {
+     hash = "sha256-axHFy7YwLhhww+lh+ORyW6YG+T385msysIHK5SMyhMk=";
+   };
+ 
+-  # FIXME: make unconditional on staging
+-  patches = lib.optionals (!stdenv.hostPlatform.isGnu && !stdenv.hostPlatform.isDarwin) [
++  patches = [
+     (fetchpatch {
+       name = "musl.patch";
+       url = "https://github.com/VirusTotal/yara/commit/515ed861cf30e154b14a69ffd46c347fb81df72f.patch";

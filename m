@@ -1,24 +1,15 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam crashes on launch
-Date: Fri, 15 Mar 2024 02:53:56 +0000
-Message-ID: <283746.c1998850084@nixpkgs.nixlore.dev>
-In-Reply-To: <283746@nixpkgs.nixlore.dev>
-References: <283746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] magma: general fixups
+Date: Fri, 15 Mar 2024 19:19:50 +0000
+Message-ID: <283777.c2000309337@nixpkgs.nixlore.dev>
+In-Reply-To: <283777@nixpkgs.nixlore.dev>
+References: <283777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283746#issuecomment-1998850084
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#issuecomment-2000309337
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue as well
-```
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.52-valve19, NixOS, 24.05 (Uakari), 24.05.20240306.9df3e30`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/gig8j85kj7ybjy3ksn6k3aich8j2k59y-source`
-```
+Will fix the test installation when (if?) it does break. At the moment it's very basic. For right now, merging to unbreak the build.

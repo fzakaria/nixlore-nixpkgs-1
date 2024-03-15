@@ -1,27 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emhamm" <emhamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spyder: 5.5.1 -> 5.5.3
-Date: Fri, 15 Mar 2024 14:49:20 +0000
-Message-ID: <295633.rc1526406441@nixpkgs.nixlore.dev>
-In-Reply-To: <295633.patch.719631fcf212@nixpkgs.nixlore.dev>
-References: <295633@nixpkgs.nixlore.dev> <295633.patch.719631fcf212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: remove hardcoded ntp servers
+Date: Fri, 15 Mar 2024 15:07:49 +0000
+Message-ID: <295927.c1999868217@nixpkgs.nixlore.dev>
+In-Reply-To: <295927@nixpkgs.nixlore.dev>
+References: <295927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295633#discussion_r1526406441
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295927#issuecomment-1999868217
+X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-> @@ -41,14 +41,14 @@
->  
->  buildPythonPackage rec {
->    pname = "spyder";
-> -  version = "5.5.1";
-> +  version = "5.5.2";
->    format = "setuptools";
+@flokli I shall clarify this a bit more:
 
-```suggestion
-  pyproject = true;
-```
-and add `setuptools` to `nativeBuildInputs`.
+I already provide `services.timesyncd.servers = [ ]` so no ntp servers shall be set. Nevertheless there are still those fallback ntp servers.
+There are networks in which those preconfigured fallback ntps are not reachable and no others are reachable and/or configured. In this case there is quite a lot of noise in the system log where systemd-timesyncd complains about failed or timed out ntp requests.

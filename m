@@ -1,44 +1,31 @@
-From: "Devan Carpenter" <git@dvn.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] update script; description; maintainer
-Date: Fri, 15 Mar 2024 15:48:37 +0000
-Message-ID: <296181.patch.ad8e65b362f0@nixpkgs.nixlore.dev>
-In-Reply-To: <296181@nixpkgs.nixlore.dev>
-References: <296181@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] CODEOWNERS: watch pretix
+Date: Fri, 15 Mar 2024 15:48:38 +0000
+Message-ID: <296180.patch.11e7015ec70b@nixpkgs.nixlore.dev>
+In-Reply-To: <296180@nixpkgs.nixlore.dev>
+References: <296180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296181/commits/ad8e65b362f0daa10007ee8672c5c02d230d7c35
-X-GitHub-Login: dvn0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296180/commits/11e7015ec70b99d3c9f20a11bff4fb92fa42196b
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ke/keila/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .github/CODEOWNERS | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/ke/keila/package.nix b/pkgs/by-name/ke/keila/package.nix
-index 75690590bd32..aca2e71289d2 100644
---- a/pkgs/by-name/ke/keila/package.nix
-+++ b/pkgs/by-name/ke/keila/package.nix
-@@ -1,6 +1,5 @@
- { lib, beamPackages
- , fetchFromGitHub
--, ...
- }:
- 
- beamPackages.mixRelease rec {
-@@ -18,10 +17,13 @@ beamPackages.mixRelease rec {
-     inherit beamPackages lib;
-   };
- 
-+  passthru.updateScript = nix-update-script { };
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index a3a6834dfe5a..15e253be5b80 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -359,3 +359,8 @@ nixos/tests/zfs.nix                       @raitobezarius
+ nixos/modules/services/continuous-integration/buildbot @Mic92 @zowoq
+ nixos/tests/buildbot.nix                               @Mic92 @zowoq
+ pkgs/development/tools/continuous-integration/buildbot @Mic92 @zowoq
 +
-   meta = with lib; {
--    description = "Keila is an Open Source alternative to newsletter tools like Mailchimp or Sendinblue.";
-+    description = "Open Source alternative to newsletter tools like Mailchimp or Sendinblue";
-     homepage = "https://keila.io";
-     license = licenses.agpl3;
-     platforms = platforms.unix;
-+    maintainers = with lib.maintainers; [ dvn0 ];
-   };
- }
++# Pretix
++pkgs/by-name/pr/pretix/ @mweinelt
++nixos/modules/services/web-apps/pretix.nix @mweinelt
++nixos/tests/web-apps/pretix.nix @mweinelt

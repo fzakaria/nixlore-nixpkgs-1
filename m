@@ -1,45 +1,15 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "becknik" <becknik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] dc3dd: remove darwin support
-Date: Fri, 15 Mar 2024 21:11:27 +0000
-Message-ID: <296257.patch.3c5ecf3c786e@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] Merge pull request #291841 from NixOS/backport-291795-to-release-23.11
+Date: Fri, 15 Mar 2024 21:11:28 +0000
+Message-ID: <296257.patch.e75aa75fe355@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/3c5ecf3c786ebcd41061c724c7d6eaa0bee21094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/e75aa75fe3552609408e115dd5b49eaf63599908
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81f4ba14c530aab952780ccd399068d460c42ec3)
----
- pkgs/by-name/dc/dc3dd/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/dc/dc3dd/package.nix b/pkgs/by-name/dc/dc3dd/package.nix
-index 2744168adfc7..511068fdc219 100644
---- a/pkgs/by-name/dc/dc3dd/package.nix
-+++ b/pkgs/by-name/dc/dc3dd/package.nix
-@@ -23,10 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   makeFlags = [
-     "PREFIX=$out"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-   ];
- 
--  configureFlags = lib.optionals (stdenv.hostPlatform.isAarch32 || stdenv.hostPlatform.isAarch64) [ "--build=arm" ];
--
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
-@@ -34,8 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "dc3dd";
-     homepage = "https://sourceforge.net/projects/dc3dd/";
-     maintainers = with maintainers; [ d3vil0p3r ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-     license = licenses.gpl3Plus; # Refer to https://sourceforge.net/p/dc3dd/code/HEAD/tree/COPYING
--    broken = stdenv.isDarwin;
-   };
- })
+[nixlore: commit e75aa75fe3552609408e115dd5b49eaf63599908 is a merge and has no patch of its own.]

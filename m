@@ -1,48 +1,33 @@
-From: "Siddhartha" <dev@sdht.in>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] zfs: 2.2.2 -> 2.2.3
-Date: Fri, 15 Mar 2024 21:11:15 +0000
-Message-ID: <296257.patch.d95d553cefd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] linux_testing: 6.8-rc5 -> 6.8-rc6
+Date: Fri, 15 Mar 2024 21:11:16 +0000
+Message-ID: <296257.patch.e6efddd816c1@nixpkgs.nixlore.dev>
 In-Reply-To: <296257@nixpkgs.nixlore.dev>
 References: <296257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/d95d553cefd1dcd60c96bce246117488ce1336a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296257/commits/e6efddd816c1f9b6de0b0f23423d5b1427bebc92
 X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dddc87e337955be1b9cb1be378a867165ee31baf)
+(cherry picked from commit c63ac9d4335bc253e0b0fa79b2ed6ad6f41ec808)
 ---
- pkgs/os-specific/linux/zfs/stable.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-index 5f879320b4dc..df06ea9a3285 100644
---- a/pkgs/os-specific/linux/zfs/stable.nix
-+++ b/pkgs/os-specific/linux/zfs/stable.nix
-@@ -17,20 +17,20 @@ callPackage ./generic.nix args {
-   # check the release notes for compatible kernels
-   kernelCompatible =
-     if stdenv'.isx86_64 || removeLinuxDRM
--    then kernel.kernelOlder "6.7"
-+    then kernel.kernelOlder "6.8"
-     else kernel.kernelOlder "6.2";
- 
-   latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM
--    then linuxKernel.packages.linux_6_6
-+    then linuxKernel.packages.linux_6_7
-     else linuxKernel.packages.linux_6_1;
- 
-   # this package should point to the latest release.
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   tests = [
-     nixosTests.zfs.installer
-     nixosTests.zfs.stable
-   ];
- 
--  hash = "sha256-CqhETAwhWMhbld5ib3Rz1dxms+GQbLwjEZw/V7U/2nE=";
-+  hash = "sha256-Bzkow15OitUUQ+mTYhCXgTrQl+ao/B4feleHY/rSSjg=";
- }
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 13fa601a8e28..bd65d7d27b1b 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.8-rc5",
+-        "hash": "sha256:0cfv90lf0vccpasqxilr62p23qy5in5b9pz2916iifqs9sngj469"
++        "version": "6.8-rc6",
++        "hash": "sha256:03ci53snbv917ccyjdm3xzl2fwijq5da7nkg05dpwb99wrzp8fkd"
+     },
+     "6.5": {
+         "version": "6.5.13",

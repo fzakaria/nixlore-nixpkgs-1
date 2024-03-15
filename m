@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esbuild: 0.20.1 -> 0.20.2
-Date: Fri, 15 Mar 2024 10:13:22 +0000
-Message-ID: <296021.merged.1710497602@nixpkgs.nixlore.dev>
-In-Reply-To: <296021@nixpkgs.nixlore.dev>
-References: <296021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-beta: 7.2.0-beta.1 -> 7.3.0-beta.1
+Date: Fri, 15 Mar 2024 10:14:41 +0000
+Message-ID: <295977.merged.1710497681@nixpkgs.nixlore.dev>
+In-Reply-To: <295977@nixpkgs.nixlore.dev>
+References: <295977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296021
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295977
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73d19835289659d39fa9b67833ae0587032c7758.
+Merged into master as e657853019c11be16f99aea4efb9e2ef2271faef.

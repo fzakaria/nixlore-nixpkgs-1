@@ -1,27 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Implement runtime-substitution JSON format
-Date: Fri, 15 Mar 2024 13:51:10 +0000
-Message-ID: <293034.rc1526320702@nixpkgs.nixlore.dev>
-In-Reply-To: <293034.rc1510879389@nixpkgs.nixlore.dev>
-References: <293034@nixpkgs.nixlore.dev> <293034.rc1510879389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grafana: 10.3.3 -> 10.4.0, explicitly declare subPackages, halve build time, reduce closure size by ~11.5%
+Date: Fri, 15 Mar 2024 15:22:48 +0000
+Message-ID: <292997.c1999898196@nixpkgs.nixlore.dev>
+In-Reply-To: <292997@nixpkgs.nixlore.dev>
+References: <292997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293034#discussion_r1526320702
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292997#issuecomment-1999898196
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-> @@ -69,6 +69,51 @@ rec {
-> [...]
-> +                [{attrpath = []; source = value._runtimeSource;}]
-> +            else
-> +              lib.concatLists (lib.mapAttrsToList (name: value: map (prefixSubstitution name) (findSubstitutions value)) value)
-> +          else
-> +            throw "unexpected type for jsonWithRuntimeSubstitution. How did you get this past module type checking??"
-> +    ;
-> +
-> +    generate = filename: value: let
+OK screw it. The tests fail again on 10.4 and I don't know why and these unbearable slow build are annoying. Grafana appears to work fine when built from branch, so I'll do the 10.4 update here.
 
-The former would be a bug in this code, and the latter will cause the substitution script to fail.
+If we want tests back, #284568 _may_ help.

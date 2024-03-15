@@ -1,19 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] celluloid: add youtubeSupport
-Date: Fri, 15 Mar 2024 00:19:51 +0000
-Message-ID: <295818.c1998684690@nixpkgs.nixlore.dev>
-In-Reply-To: <295818@nixpkgs.nixlore.dev>
-References: <295818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer{,-bin}: 2024.312.0 -> 2024.312.1
+Date: Fri, 15 Mar 2024 00:23:24 +0000
+Message-ID: <295955.r1937923877@nixpkgs.nixlore.dev>
+In-Reply-To: <295955@nixpkgs.nixlore.dev>
+References: <295955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295818#issuecomment-1998684690
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295955#pullrequestreview-1937923877
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295818` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- celluloid
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

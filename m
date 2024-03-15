@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Budgie: default font
-Date: Fri, 15 Mar 2024 00:35:13 +0000
-Message-ID: <284955.closed.1710462913@nixpkgs.nixlore.dev>
-In-Reply-To: <284955@nixpkgs.nixlore.dev>
-References: <284955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-extensions-cli: 0.9.5 -> 0.10.0
+Date: Fri, 15 Mar 2024 19:18:54 +0000
+Message-ID: <285049.merged.1710530334@nixpkgs.nixlore.dev>
+In-Reply-To: <285049@nixpkgs.nixlore.dev>
+References: <285049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284955
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285049
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as abfe55cf7693bdd540a00ef63bc0d4e3cd99f5c2.

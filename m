@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grafana: 10.3.3 -> 10.4.0, explicitly declare subPackages, halve build time, reduce closure size by ~11.5%
-Date: Fri, 15 Mar 2024 15:22:48 +0000
-Message-ID: <292997.c1999898196@nixpkgs.nixlore.dev>
-In-Reply-To: <292997@nixpkgs.nixlore.dev>
-References: <292997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] postgresql: refactor and cleanup
+Date: Fri, 15 Mar 2024 17:59:09 +0000
+Message-ID: <292993.c2000170712@nixpkgs.nixlore.dev>
+In-Reply-To: <292993@nixpkgs.nixlore.dev>
+References: <292993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292997#issuecomment-1999898196
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292993#issuecomment-2000170712
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK screw it. The tests fail again on 10.4 and I don't know why and these unbearable slow build are annoying. Grafana appears to work fine when built from branch, so I'll do the 10.4 update here.
+Rebased after some new extensions caused a merge conflict for `ext/default.nix`.
 
-If we want tests back, #284568 _may_ help.
+I think this is in good shape. @Ma27 do you think there will be any other reviewers? Otherwise, I think we could go ahead with what we have. No functional changes, so very likely no problem.

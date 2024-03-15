@@ -1,17 +1,17 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to successfully run `nixos-install` with `xbootldrMountPoint` option
-Date: Fri, 15 Mar 2024 08:54:28 +0000
-Message-ID: <296059.c1999199145@nixpkgs.nixlore.dev>
-In-Reply-To: <296059@nixpkgs.nixlore.dev>
-References: <296059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use vim instead of nano
+Date: Fri, 15 Mar 2024 08:56:11 +0000
+Message-ID: <296088.c1999201610@nixpkgs.nixlore.dev>
+In-Reply-To: <296088@nixpkgs.nixlore.dev>
+References: <296088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296059#issuecomment-1999199145
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296088#issuecomment-1999201610
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`'--esp-path=/boot', '--boot-path=/boot/efi'`: looks like your definitions got switched somehow.
+Why not emacs then? Or the new and shiny helix?
 
-Btw it is [recommended](https://uapi-group.org/specifications/specs/boot_loader_specification/#mount-points) to mount the EFI partition at `/efi` instead of `/boot/efi`.
+I'd say that pushing for a modal editor in such a use case is a non-starter to me. If you dislike nano and want to provide a better default that's fine, there are many similar alternatives. (I personally use `micro` for that purpose for example and am very happy with it.) At the same time, please also vet the chosen alternative for binary and closure size—since it is going to be installed on *every single system* by default, it should not be bloated.

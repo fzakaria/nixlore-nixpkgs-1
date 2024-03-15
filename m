@@ -1,60 +1,49 @@
-From: "Andrey Voronkov" <andrey.voronkov@sbermarket.ru>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost-desktop 5.6.0 -> 5.7.0
-Date: Fri, 15 Mar 2024 16:44:18 +0000
-Message-ID: <296192.patch.977aef081d06@nixpkgs.nixlore.dev>
-In-Reply-To: <296192@nixpkgs.nixlore.dev>
-References: <296192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] grafana: 10.2.4 -> 10.2.5, fix CVE-2024-1442
+Date: Fri, 15 Mar 2024 16:44:32 +0000
+Message-ID: <296193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296192/commits/977aef081d06807c09e62c2a5d6d32849187e4e5
-X-GitHub-Login: Antiarchitect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296193
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/mattermost-desktop/default.nix  | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-index 7b9246300c06..f7b31021a80e 100644
---- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
-@@ -1,24 +1,24 @@
- { lib
- , stdenv
- , fetchurl
--, electron_27
-+, electron_28
- , makeWrapper
- }:
- 
- let
- 
-   pname = "mattermost-desktop";
--  version = "5.6.0";
-+  version = "5.7.0";
- 
-   srcs = {
-     "x86_64-linux" = {
-       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-x64.tar.gz";
--      hash = "sha256-KUF/zH18X+RS8AICBv53JTBpcaokzo92psyoQNmLF/Q=";
-+      hash = "sha256-1xfU9+VzjhSVWsP1AYizphhQ2010GbQBgQ4dxvY3TBU=";
-     };
- 
-     "aarch64-linux" = {
-       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-arm64.tar.gz";
--      hash = "sha256-Zl5PalAles39qSMtt1cytfu4Mheud4+8TTkt7Ohdf/o=";
-+      hash = "sha256-RrH+R9IuokKK+zfmCmOt38hD1HvWJbKqmxTFhQ3RcqQ=";
-     };
-   };
- 
-@@ -52,7 +52,7 @@ stdenv.mkDerivation {
-     substituteInPlace $out/share/applications/Mattermost.desktop \
-       --replace /share/mattermost-desktop/mattermost-desktop /bin/mattermost-desktop
- 
--    makeWrapper '${lib.getExe electron_27}' $out/bin/${pname} \
-+    makeWrapper '${lib.getExe electron_28}' $out/bin/${pname} \
-       --add-flags $out/share/${pname}/app.asar
- 
-     runHook postInstall
+## Description of changes
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v10.3.4 https://grafana.com/blog/2024/03/07/grafana-security-release-medium-severity-security-fix-for-cve-2024-1442/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296193
+base-commit: 3e6b090c05a4a86e6b9de820f039871ff839d3e7

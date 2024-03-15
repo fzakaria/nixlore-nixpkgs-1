@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql13Packages.plpgsql_check: 2.7.3 -> 2.7.4
-Date: Fri, 15 Mar 2024 13:46:36 +0000
-Message-ID: <296154.patch.37ee58901e1c@nixpkgs.nixlore.dev>
-In-Reply-To: <296154@nixpkgs.nixlore.dev>
-References: <296154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] k3s: fix update script for 1.26, 1.27
+Date: Fri, 15 Mar 2024 13:52:01 +0000
+Message-ID: <296155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296154/commits/37ee58901e1c37f2a0d34c5d82574a13b288e0ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296155
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+k3s: fix update script for 1.26, 1.27
+k3s: pin go version to k3s go.mod
+k3s: remove restriction on runtime checking of golang version
+k3s_1_27: 1.27.9+k3s1 -> 1.27.11+k3s1
+k3s_1_26: 1.26.9+k3s1 -> 1.26.14+k3s1
 
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index c2c974a8d872..ac6f0e948722 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "plpgsql-check";
--  version = "2.7.3";
-+  version = "2.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = "plpgsql_check";
-     rev = "v${version}";
--    hash = "sha256-VFM8SplBGlJd2RfUgS0FLH+xkyLOCVY2jaK6mn878CQ=";
-+    hash = "sha256-qPYH6i8XJZVH+5zM/gozf+0Kts/Tzv6fRWkayGEe+5U=";
-   };
- 
-   buildInputs = [ postgresql ];
+In nixpkgs, to update:
+> pkgs/applications/networking/cluster/k3s/update-script.sh "26"
+> pkgs/applications/networking/cluster/k3s/update-script.sh "27"
+
+To test build:
+> nix build .#k3s_1_27.passthru.tests.{single-node,multi-node,etcd}
+> nix build .#k3s_1_26.passthru.tests.{single-node,multi-node,etcd}
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296155
+base-commit: 8cac26901ac9211cc537d1f9a848db4553f7180f

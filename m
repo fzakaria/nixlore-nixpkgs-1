@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "alyraffauf" <alyraffauf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Avoid `lib.or` in `pkgs/build-support/writers/`
-Date: Fri, 15 Mar 2024 13:23:19 +0000
-Message-ID: <295982.merged.1710508999@nixpkgs.nixlore.dev>
-In-Reply-To: <295982@nixpkgs.nixlore.dev>
-References: <295982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: update version.json hash
+Date: Fri, 15 Mar 2024 13:26:41 +0000
+Message-ID: <295834.c1999663254@nixpkgs.nixlore.dev>
+In-Reply-To: <295834@nixpkgs.nixlore.dev>
+References: <295834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295982
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295834#issuecomment-1999663254
+X-GitHub-Login: alyraffauf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fd3c2ebcffeff005f7d39993f4f5f518b63a24a.
+@AnotherBrynAlt It looks like you updated the pull request title, but not the underlying commit (which is still showing as "Update versions.json" rather than "warp-terminal: update versions.json hash")

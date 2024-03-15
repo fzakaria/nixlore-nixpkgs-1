@@ -1,20 +1,19 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: fix version
-Date: Fri, 15 Mar 2024 10:49:33 +0000
-Message-ID: <296121.r1938642916@nixpkgs.nixlore.dev>
-In-Reply-To: <296121@nixpkgs.nixlore.dev>
-References: <296121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.1.28 -> 0.1.29
+Date: Fri, 15 Mar 2024 10:55:03 +0000
+Message-ID: <296118.r1938652474@nixpkgs.nixlore.dev>
+In-Reply-To: <296118@nixpkgs.nixlore.dev>
+References: <296118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296121#pullrequestreview-1938642916
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296118#pullrequestreview-1938652474
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-~~This is **not an unstable version**. It’s from a release branch.
-I’m fine with adding the date, but the `unstable` here is wrong.~~
+Nice. The AMD support looks interesting.
 
-scratch that, it seems like nixpkgs wants to consider it unstable nonetheless.
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

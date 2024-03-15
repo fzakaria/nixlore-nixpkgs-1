@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libajantv2:_16.2-bugfix5_=E2=86=92_17.0.1?=
-Date: Fri, 15 Mar 2024 19:34:23 +0000
-Message-ID: <296191.c2000329486@nixpkgs.nixlore.dev>
-In-Reply-To: <296191@nixpkgs.nixlore.dev>
-References: <296191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck2: unstable-2024-01-15 -> unstable-2024-03-15
+Date: Fri, 15 Mar 2024 19:34:33 +0000
+Message-ID: <296129.merged.1710531273@nixpkgs.nixlore.dev>
+In-Reply-To: <296129@nixpkgs.nixlore.dev>
+References: <296129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296191#issuecomment-2000329486
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296129
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build obs-studio
+Merged into master as f8399b228ef35e29216ad7a79c7bb44234ff69f3.

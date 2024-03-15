@@ -1,81 +1,47 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-server: 4.19.1 -> 4.22.1
-Date: Fri, 15 Mar 2024 08:38:45 +0000
-Message-ID: <296105.patch.3b50c6526be2@nixpkgs.nixlore.dev>
-In-Reply-To: <296105@nixpkgs.nixlore.dev>
-References: <296105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docopts: use buildGoModule
+Date: Fri, 15 Mar 2024 08:48:34 +0000
+Message-ID: <296106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296105/commits/3b50c6526be2f86ecc02ab39acc563fad93ec1ae
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296106
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/code-server/default.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-index 7c038451b7c7..db9db05c08c7 100644
---- a/pkgs/servers/code-server/default.nix
-+++ b/pkgs/servers/code-server/default.nix
-@@ -71,18 +71,18 @@ let
-   # To compute the commit when upgrading this derivation, do:
-   # `$ git rev-parse <git-rev>` where <git-rev> is the git revision of the `src`
-   # Example: `$ git rev-parse v4.16.1`
--  commit = "0c98611e6b43803a9d5dba222d7023b569abfb49";
-+  commit = "760d1318e98945d05133c6121f99541ca7a39bf8";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "code-server";
--  version = "4.19.1";
-+  version = "4.22.1";
- 
-   src = fetchFromGitHub {
-     owner = "coder";
-     repo = "code-server";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-J+6zuqVf1YKQjiRiqO4867DEwYzZsgQYgbsRXPo2hwY=";
-+    hash = "sha256-rudK3cPbRB4aDUbGU2miYil9VlPOCNuvneWkChdQS+I=";
-   };
- 
-   yarnCache = stdenv.mkDerivation {
-@@ -114,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-g2rwB+PuWuYgrzIuW0ngia7cdPMC8s7ffBEkbmPPzB4=";
-+    outputHash = "sha256-ZipQjEOyfsn3soL+Dd6OomS0ykg8TWTTF61vVbdOcSI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -130,9 +130,12 @@ stdenv.mkDerivation (finalAttrs: {
-     quilt
-   ];
- 
--  buildInputs = lib.optionals (!stdenv.isDarwin) [ libsecret ]
--    ++ (with xorg; [ libX11 libxkbfile ])
--    ++ lib.optionals stdenv.isDarwin [
-+  buildInputs = [
-+    xorg.libX11
-+    xorg.libxkbfile
-+  ] ++ lib.optionals (!stdenv.isDarwin) [
-+    libsecret
-+  ] ++ lib.optionals stdenv.isDarwin [
-     AppKit
-     Cocoa
-     CoreServices
-@@ -154,9 +157,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # inject git commit
-     substituteInPlace ./ci/build/build-vscode.sh \
--      --replace '$(git rev-parse HEAD)' "${commit}"
-+      --replace-fail '$(git rev-parse HEAD)' "${commit}"
-     substituteInPlace ./ci/build/build-release.sh \
--      --replace '$(git rev-parse HEAD)' "${commit}"
-+      --replace-fail '$(git rev-parse HEAD)' "${commit}"
-   '';
- 
-   configurePhase = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296106
+base-commit: 431fd13c27fadce4c687d047bc9ed3e65e3446cd

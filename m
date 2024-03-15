@@ -1,51 +1,66 @@
-From: "bnavetta" <bnavetta@users.noreply.github.com>
+From: "Ben Navetta" <ben.navetta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buck2: unstable-2024-01-15 -> unstable-2024-03-15
-Date: Fri, 15 Mar 2024 12:22:08 +0000
-Message-ID: <296129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buck2: unstable-2024-01-15 -> unstable-2024-03-15
+Date: Fri, 15 Mar 2024 12:22:09 +0000
+Message-ID: <296129.patch.b6cac2ea5f8f@nixpkgs.nixlore.dev>
+In-Reply-To: <296129@nixpkgs.nixlore.dev>
+References: <296129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296129/commits/b6cac2ea5f8fbeb833d30c41e7d120110ab8a506
 X-GitHub-Login: bnavetta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+https://github.com/facebook/buck2/releases/tag/2024-03-15
 
-Small update of Buck2, release notes: https://github.com/facebook/buck2/releases/tag/2024-03-15
+This is needed to use Buck2 from nixpkgs with the latest
+prelude, due to needing the `remote_execution_dependencies` parameter
+for https://github.com/facebook/buck2-prelude/commit/99c1bcf441c1edc6aa568a6334fa61c182890f68.
 
-I think this is needed to use the latest Buck2 prelude, which relies on a parameter that was added recently: https://github.com/facebook/buck2-prelude/commit/99c1bcf441c1edc6aa568a6334fa61c182890f68. A brand-new Buck2 project doesn't build with the 2024-01-15 release, but does with 2024-03-15.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Among other things, updating Buck2 adds support for the
+`remote_execution`
 ---
+ .../development/tools/build-managers/buck2/default.nix |  4 ++--
+ .../development/tools/build-managers/buck2/hashes.json | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296129
-base-commit: 3d676bbf34d431556f8c8d405f24ff9f5b19677d
+diff --git a/pkgs/development/tools/build-managers/buck2/default.nix b/pkgs/development/tools/build-managers/buck2/default.nix
+index 20b1d184e8e1..3aad79ce1e58 100644
+--- a/pkgs/development/tools/build-managers/buck2/default.nix
++++ b/pkgs/development/tools/build-managers/buck2/default.nix
+@@ -38,7 +38,7 @@ let
+   buildHashes = builtins.fromJSON (builtins.readFile ./hashes.json);
+ 
+   # our version of buck2; this should be a git tag
+-  version = "2024-01-15";
++  version = "2024-03-15";
+ 
+   # the platform-specific, statically linked binary — which is also
+   # zstd-compressed
+@@ -63,7 +63,7 @@ let
+   # tooling
+   prelude-src =
+     let
+-      prelude-hash = "ccf6f5d1693cfa215b60212cf9863d27c6fd6a69";
++      prelude-hash = "c68a0e4b35928891e72df1738c890bfcb76a6174";
+       name = "buck2-prelude-${version}.tar.gz";
+       hash = buildHashes."_prelude";
+       url = "https://github.com/facebook/buck2-prelude/archive/${prelude-hash}.tar.gz";
+diff --git a/pkgs/development/tools/build-managers/buck2/hashes.json b/pkgs/development/tools/build-managers/buck2/hashes.json
+index 687a2f585f02..280228e6f4e8 100644
+--- a/pkgs/development/tools/build-managers/buck2/hashes.json
++++ b/pkgs/development/tools/build-managers/buck2/hashes.json
+@@ -1,7 +1,7 @@
+ { "_comment": "@generated by pkgs/development/tools/build-managers/buck2/update.sh"
+-, "_prelude": "sha256-Bsd545xKass+Sua1sTFRNJgOokaHS62AKvhiLuqL58w="
+-, "x86_64-linux": "sha256-Oxgz96x9INVDybJIRlBvIa76V7ngUxYh9Uo6Hdo/3pQ="
+-, "x86_64-darwin": "sha256-tOlp6LKdQZg6TK2Ki8yf/e38Ibrx3fDrzOzC6bzGtrQ="
+-, "aarch64-linux": "sha256-LmMbh/4tckZN1J8GJzMt8GyPmQbk3zc9DwXqJ004O7c="
+-, "aarch64-darwin": "sha256-qsdHCxtJzu+UMVl1AcQh3cgDWQAITQNJEnfEN9A1W5M="
++, "_prelude": "sha256-PTetJetdpFU3bKLU1WESMwIEZox86IcrczvCxmaQzoE="
++, "x86_64-linux": "sha256-2vaKYCFRu2fNA/Nsu3HHT5DWtNeMnEfE8FVl7bat1HQ="
++, "x86_64-darwin": "sha256-zzB3sPOCDGWAb4CQO0yjb7Bph+ioi3cJoMYO/2YzXfU="
++, "aarch64-linux": "sha256-sx8rcADlfdAECL/SSHeB7vzxoedqx6+yT7yJp1qLBgM="
++, "aarch64-darwin": "sha256-GKQ8Xfe9iRpgq5SrM6nyyIPBh9gC25uN/vzGRjViQdQ="
+ }

@@ -1,37 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "codingcoffee" <codingcoffee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.ppsspp: unstable-2024-03-10 -> unstable-2024-03-13
-Date: Fri, 15 Mar 2024 06:00:41 +0000
-Message-ID: <296077.patch.01b9995932d3@nixpkgs.nixlore.dev>
-In-Reply-To: <296077@nixpkgs.nixlore.dev>
-References: <296077@nixpkgs.nixlore.dev>
+Subject: Re: Unable to successfully run `nixos-install` with `xbootldrMountPoint` option
+Date: Fri, 15 Mar 2024 06:05:51 +0000
+Message-ID: <296059.c1999001507@nixpkgs.nixlore.dev>
+In-Reply-To: <296059@nixpkgs.nixlore.dev>
+References: <296059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296077/commits/01b9995932d37bcc4c16e0cd3fb18ad08b9e87f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296059#issuecomment-1999001507
+X-GitHub-Login: codingcoffee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 8dba4b9ed5da..8e4145a50f16 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -662,11 +662,11 @@
-         "src": {
-             "owner": "hrydgard",
-             "repo": "ppsspp",
--            "rev": "a0aaab9c47bae66fd834354977a562baec581a54",
--            "hash": "sha256-N+s4BzOsXUMqdOnfy0Th8euaD2EvRoYEie706RNuIoo=",
-+            "rev": "0b4dfb8d20c6410c8e4fe17b7dfef7482867e6d5",
-+            "hash": "sha256-xFuwsnEHhP7isuEkfJhWHM6vp/vpw7ff6H9tY81FoOk=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-03-10"
-+        "version": "unstable-2024-03-13"
-     },
-     "prboom": {
-         "fetcher": "fetchFromGitHub",
+Facing a new error
+```
+installing the boot loader...
+setting up /etc...
+File system "/dev/nvme0n1p2" has wrong type for an EFI System Partition (ESP).
+Traceback (most recent call last):
+  File "/nix/store/f9pwpw6nl9gi1rqzf6lalkn855slgs10-systemd-boot/bin/systemd-boot-builder", line 394, in <module>
+    main()
+  File "/nix/store/f9pwpw6nl9gi1rqzf6lalkn855slgs10-systemd-boot/bin/systemd-boot-builder", line 377, in main
+    install_bootloader(args)
+  File "/nix/store/f9pwpw6nl9gi1rqzf6lalkn855slgs10-systemd-boot/bin/systemd-boot-builder", line 292, in install_bootloader
+    subprocess.check_call([f"{SYSTEMD}/bin/bootctl", f"--esp-path={EFI_SYS_MOUNT_POINT}"] + bootctl_flags + ["install"])
+  File "/nix/store/3v2ch16fkl50i85n05h5ckss8pxx6836-python3-3.11.8/lib/python3.11/subprocess.py", line 413, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/nix/store/klc3y2c97sc22wsv1cjwf4dfwcws095l-systemd-255.2/bin/bootctl', '--esp-path=/boot', '--boot-path=/boot/efi', 'install']' returned non-zero exit status 1.
+setting up /etc...
+setting up /etc...
+setting root password...
+New password:
+Retype new password:
+passwd: password updated successfully
+installation finished!
+```
+`/dev/nvme0n1p2` is mounted on `/boot`
+`/dev/nvme0n1p1` is mounted on `/boot/efi`

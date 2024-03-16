@@ -1,124 +1,32 @@
 From: "MinerSebas" <scherthan_sebastian@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/scrutiny: Dont enable influxdb when only using scrutiny-collector
-Date: Sat, 16 Mar 2024 16:59:39 +0000
-Message-ID: <296463.patch.7d6917088cd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/scrutiny: Order scrutiny.service after influxdb2.service
+Date: Sat, 16 Mar 2024 16:59:40 +0000
+Message-ID: <296463.patch.2210ac77645b@nixpkgs.nixlore.dev>
 In-Reply-To: <296463@nixpkgs.nixlore.dev>
 References: <296463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296463/commits/7d6917088cd27899e6d9c929b8f0746e950cddde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296463/commits/2210ac77645b0e72e5f4e916fcf86a45dac23d62
 X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/monitoring/scrutiny.nix  | 75 +++++++++----------
- 1 file changed, 37 insertions(+), 38 deletions(-)
+ nixos/modules/services/monitoring/scrutiny.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
-index 2862cdd80128..35b663fb443d 100644
+index 35b663fb443d..fbe8ab25299e 100644
 --- a/nixos/modules/services/monitoring/scrutiny.nix
 +++ b/nixos/modules/services/monitoring/scrutiny.nix
-@@ -2,7 +2,7 @@
- let
-   inherit (lib) maintainers;
-   inherit (lib.meta) getExe;
--  inherit (lib.modules) mkIf;
-+  inherit (lib.modules) mkIf mkMerge;
-   inherit (lib.options) literalExpression mkEnableOption mkOption mkPackageOption;
-   inherit (lib.types) bool enum nullOr port str submodule;
- 
-@@ -156,42 +156,43 @@ in
-     };
-   };
- 
--  config = mkIf (cfg.enable || cfg.collector.enable) {
--    services.influxdb2.enable = cfg.influxdb.enable;
-+  config = mkMerge [
-+    (mkIf cfg.enable {
-+      services.influxdb2.enable = cfg.influxdb.enable;
- 
--    networking.firewall = mkIf cfg.openFirewall {
--      allowedTCPPorts = [ cfg.settings.web.listen.port ];
--    };
--
--    services.smartd = mkIf cfg.collector.enable {
--      enable = true;
--      extraOptions = [
--        "-A /var/log/smartd/"
--        "--interval=600"
--      ];
--    };
-+      networking.firewall = mkIf cfg.openFirewall {
-+        allowedTCPPorts = [ cfg.settings.web.listen.port ];
-+      };
- 
--    systemd = {
--      services = {
--        scrutiny = mkIf cfg.enable {
--          description = "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds";
--          wantedBy = [ "multi-user.target" ];
--          after = [ "network.target" ];
--          environment = {
--            SCRUTINY_VERSION = "1";
--            SCRUTINY_WEB_DATABASE_LOCATION = "/var/lib/scrutiny/scrutiny.db";
--            SCRUTINY_WEB_SRC_FRONTEND_PATH = "${cfg.package}/share/scrutiny";
--          };
--          serviceConfig = {
--            DynamicUser = true;
--            ExecStart = "${getExe cfg.package} start --config ${settingsFormat.generate "scrutiny.yaml" cfg.settings}";
--            Restart = "always";
--            StateDirectory = "scrutiny";
--            StateDirectoryMode = "0750";
--          };
-+      systemd.services.scrutiny = {
-+        description = "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds";
-+        wantedBy = [ "multi-user.target" ];
-+        after = [ "network.target" ];
-+        environment = {
-+          SCRUTINY_VERSION = "1";
-+          SCRUTINY_WEB_DATABASE_LOCATION = "/var/lib/scrutiny/scrutiny.db";
-+          SCRUTINY_WEB_SRC_FRONTEND_PATH = "${cfg.package}/share/scrutiny";
-+        };
-+        serviceConfig = {
-+          DynamicUser = true;
-+          ExecStart = "${getExe cfg.package} start --config ${settingsFormat.generate "scrutiny.yaml" cfg.settings}";
-+          Restart = "always";
-+          StateDirectory = "scrutiny";
-+          StateDirectoryMode = "0750";
-         };
-+      };
-+    })
-+    (mkIf cfg.collector.enable {
-+      services.smartd = {
-+        enable = true;
-+        extraOptions = [
-+          "-A /var/log/smartd/"
-+          "--interval=600"
-+        ];
-+      };
- 
--        scrutiny-collector = mkIf cfg.collector.enable {
-+      systemd = {
-+        services.scrutiny-collector = {
-           description = "Scrutiny Collector Service";
-           environment = {
-             COLLECTOR_VERSION = "1";
-@@ -203,13 +204,11 @@ in
-           };
-           startAt = cfg.collector.schedule;
-         };
--      };
- 
--      timers = mkIf cfg.collector.enable {
--        scrutiny-collector.timerConfig.Persistent = true;
-+        timers.scrutiny-collector.timerConfig.Persistent = true;
-       };
--    };
--  };
-+    })
-+  ];
- 
-   meta.maintainers = [ maintainers.jnsgruk ];
- }
+@@ -167,7 +167,8 @@ in
+       systemd.services.scrutiny = {
+         description = "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds";
+         wantedBy = [ "multi-user.target" ];
+-        after = [ "network.target" ];
++        after = [ "network.target" ] ++ lib.optional cfg.influxdb.enable "influxdb2.service";
++        wants = lib.optional cfg.influxdb.enable "influxdb2.service";
+         environment = {
+           SCRUTINY_VERSION = "1";
+           SCRUTINY_WEB_DATABASE_LOCATION = "/var/lib/scrutiny/scrutiny.db";

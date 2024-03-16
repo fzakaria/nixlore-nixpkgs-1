@@ -1,55 +1,93 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warp-terminal: don't use nix-prefetch-url in update.sh
-Date: Sat, 16 Mar 2024 03:18:32 +0000
-Message-ID: <296333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warp-terminal: don't use nix-prefetch-url in update.sh
+Date: Sat, 16 Mar 2024 03:18:33 +0000
+Message-ID: <296333.patch.3c42579af9ed@nixpkgs.nixlore.dev>
+In-Reply-To: <296333@nixpkgs.nixlore.dev>
+References: <296333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296333/commits/3c42579af9edf267f9a32eb6528bce56a3854e7c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/295553#issuecomment-1999896284
+use fetchurl to calculate hash in update.sh to workaround a bug in
+nix-prefetch-url.
 
-use fetchurl to calculate hash in update.sh to workaround a bug in nix-prefetch-url.
-
-nix-prefetch-url seems to be uncompressing and then calculating the hash when downloading the new warp-terminal. this results in hash mismatch errors as fetchurl calculates the hash using the compressed archive.
-
-nix-prefetch-url bug: https://github.com/NixOS/nix/issues/10254
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nix-prefetch-url seems to be uncompressing and then calculating the hash
+when downloading the new warp-terminal. this results in hash mismatch
+errors as fetchurl calculates the hash using the compressed archive.
 ---
+ pkgs/by-name/wa/warp-terminal/update.sh | 30 ++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296333
-base-commit: be5135d2d1bb0a5c844a87c634a7c3045d5f6b1b
+diff --git a/pkgs/by-name/wa/warp-terminal/update.sh b/pkgs/by-name/wa/warp-terminal/update.sh
+index d60e0f1f5aa9..1918f34db87e 100755
+--- a/pkgs/by-name/wa/warp-terminal/update.sh
++++ b/pkgs/by-name/wa/warp-terminal/update.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq moreutils nix-prefetch
++#!nix-shell -i bash -p cacert curl jq nix moreutils --pure
+ #shellcheck shell=bash
+ set -eu -o pipefail
+ 
+@@ -7,6 +7,7 @@ dirname="$(dirname "$0")"
+ 
+ err() {
+     echo "$*" >&2
++    exit 1
+ }
+ 
+ json_get() {
+@@ -31,7 +32,6 @@ resolve_url() {
+             ;;
+         *)
+             err "Unexpected download type: $1"
+-            exit 1
+             ;;
+     esac
+     url="https://app.warp.dev/download?package=${pkg}"
+@@ -40,7 +40,7 @@ resolve_url() {
+         url=$(curl -s -o /dev/null -w '%{redirect_url}' "${url}")
+         [[ ${url} != *.${sfx} ]] || break
+     done
+-    ((i < max_redirects)) || { err "too many redirects"; exit 1; }
++    ((i < max_redirects)) || { err "too many redirects"; }
+     echo "${url}"
+ }
+ 
+@@ -48,13 +48,27 @@ get_version() {
+     echo "$1" | grep -oP -m 1 '(?<=/v)[\d.\w]+(?=/)'
+ }
+ 
++# nix-prefect-url seems to be uncompressing the archive then taking the hash
++# so just get the hash from fetchurl
++sri_get() {
++    local ouput sri
++    output=$(nix-build  --expr \
++        'with import <nixpkgs>{};
++         fetchurl {
++           url = "'"$1"'";
++         }' 2>&1 || true)
++    sri=$(echo "$output" | awk '/^\s+got:\s+/{ print $2 }')
++    [[ -z "$sri" ]] && err "$output"
++    echo "$sri"
++}
++
++
+ for sys in darwin linux; do
+     url=$(resolve_url ${sys})
+     version=$(get_version "${url}")
+-    if [[ ${version} != "$(json_get ".${sys}.version")" ]];
+-        then
+-            sri=$(nix hash to-sri --type sha256 "$(nix-prefetch-url --type sha256 "${url}")")
+-            json_set ".${sys}.version" "${version}"
+-            json_set ".${sys}.hash" "${sri}"
++    if [[ ${version} != "$(json_get ".${sys}.version")" ]]; then
++        sri=$(sri_get "${url}")
++        json_set ".${sys}.version" "${version}"
++        json_set ".${sys}.hash" "${sri}"
+     fi
+ done

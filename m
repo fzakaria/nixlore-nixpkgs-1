@@ -1,46 +1,40 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "willbush" <willbush@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.diffimg: fix test
-Date: Sat, 16 Mar 2024 02:41:38 +0000
-Message-ID: <296323.patch.a6d212c099b2@nixpkgs.nixlore.dev>
-In-Reply-To: <296323@nixpkgs.nixlore.dev>
-References: <296323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] check-by-name: Update .envrc to avoid using deprecated command
+Date: Sat, 16 Mar 2024 02:45:07 +0000
+Message-ID: <296324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296323/commits/a6d212c099b2667044ecea1e99eb00ede49b0544
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296324
+X-GitHub-Login: willbush
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python 3.12 seems to yield a very slightly different result
-  change is the least significant digit of a ratio, seems safe
+@infinisil I hope this isn't too trivial of a change! I'm new to contributing to nixpkgs and am not familiar with how much CI is going to get triggered by making a PR on master.
 
-and upgrade to --replace-warn while i'm here
+I tried to follow the branch and commit style I saw on some of your previous PRs / commits.
+
+## Description of changes
+
+Noticed the following warning:
+
+```
+direnv: `nix_direnv_watch_file` is deprecated - use `watch_file`
+```
+
+Which seems to come from here:
+
+https://github.com/nix-community/nix-direnv/blob/6455f38a8dcf731dccd69aabef3f85ac962bfa8d/direnvrc#L207
+
+So this commit just updates the `.envrc` to use the new command by default.
+
 ---
- pkgs/development/python-modules/diffimg/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/diffimg/default.nix b/pkgs/development/python-modules/diffimg/default.nix
-index e5afcdf8cdf1..c1769d118f90 100644
---- a/pkgs/development/python-modules/diffimg/default.nix
-+++ b/pkgs/development/python-modules/diffimg/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , pillow
- , unittestCheckHook
-+, pythonAtLeast
- }:
- 
- buildPythonPackage rec {
-@@ -21,7 +22,10 @@ buildPythonPackage rec {
-   # fix offered to upstream https://github.com/nicolashahn/diffimg/pull/6
-   postPatch = ''
-     substituteInPlace diffimg/test.py \
--      --replace "from diff import diff" "from diffimg.diff import diff"
-+      --replace-warn "from diff import diff" "from diffimg.diff import diff"
-+  '' + lib.optionalString (pythonAtLeast "3.12") ''
-+    substituteInPlace diffimg/test.py \
-+      --replace-warn "3503192421617232" "3503192421617233"
-   '';
- 
-   propagatedBuildInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296324
+base-commit: 299d4668ba61600311553920d9fd9c102145b2cb

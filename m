@@ -1,19 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_surrealdb:_1.2.1_=E2=86=92_1.3.1?=
-Date: Sat, 16 Mar 2024 19:34:24 +0000
-Message-ID: <296379.c2002100936@nixpkgs.nixlore.dev>
-In-Reply-To: <296379@nixpkgs.nixlore.dev>
-References: <296379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scope-tui: init at 0-unstable-2024-03-16
+Date: Sat, 16 Mar 2024 19:56:53 +0000
+Message-ID: <296435.r1941314165@nixpkgs.nixlore.dev>
+In-Reply-To: <296435@nixpkgs.nixlore.dev>
+References: <296435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296379#issuecomment-2002100936
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296435#pullrequestreview-1941314165
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+1 package built:
+scope-tui
 
-- surrealdb
+Tested on x86 linux and seems to work fine :)
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

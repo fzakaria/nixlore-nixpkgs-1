@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdrop: 0.4.4 -> 0.5.0
-Date: Sat, 16 Mar 2024 11:48:54 +0000
-Message-ID: <292824.r1941021515@nixpkgs.nixlore.dev>
-In-Reply-To: <292824@nixpkgs.nixlore.dev>
-References: <292824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grafana: 10.3.3 -> 10.4.0, explicitly declare subPackages, halve build time, reduce closure size by ~11.5%
+Date: Sat, 16 Mar 2024 15:50:19 +0000
+Message-ID: <292997.c2002026666@nixpkgs.nixlore.dev>
+In-Reply-To: <292997@nixpkgs.nixlore.dev>
+References: <292997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292824#pullrequestreview-1941021515
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292997#issuecomment-2002026666
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Build and run-tested on aarch64-linux, SGTM.

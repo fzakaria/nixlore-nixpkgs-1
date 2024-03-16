@@ -1,48 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.types-dateutil: refactor
-Date: Sat, 16 Mar 2024 20:15:34 +0000
-Message-ID: <296495.patch.f4400e005b1a@nixpkgs.nixlore.dev>
-In-Reply-To: <296495@nixpkgs.nixlore.dev>
-References: <296495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.59 -> 6.3.60
+Date: Sat, 16 Mar 2024 20:16:54 +0000
+Message-ID: <296492.c2002116280@nixpkgs.nixlore.dev>
+In-Reply-To: <296492@nixpkgs.nixlore.dev>
+References: <296492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296495/commits/f4400e005b1a77c32602b2de7b3d7bba1a9bd690
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296492#issuecomment-2002116280
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-dateutil/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 296492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/types-dateutil/default.nix b/pkgs/development/python-modules/types-dateutil/default.nix
-index ddcfe897c08b..c02934519ca8 100644
---- a/pkgs/development/python-modules/types-dateutil/default.nix
-+++ b/pkgs/development/python-modules/types-dateutil/default.nix
-@@ -1,12 +1,13 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "types-dateutil";
-   version = "2.9.0.20240316";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "types-python-dateutil";
-@@ -14,6 +15,10 @@ buildPythonPackage rec {
-     hash = "sha256-XS8uJAuGkF5AlE3Xh9ttqSY/Deq+8Qdt2u15c1HsAgI=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   pythonImportsCheck = [
-     "dateutil-stubs"
-   ];
+  4 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- social-engineer-toolkit

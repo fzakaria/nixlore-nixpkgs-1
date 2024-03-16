@@ -1,57 +1,54 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leanify: 2023-10-19 -> 2023-12-17
+Subject: [PATCH 0/1] sweethome3d: fix build for latest jdk
 Date: Sat, 16 Mar 2024 11:11:40 +0000
-Message-ID: <296391.patch.f0152c8c2c67@nixpkgs.nixlore.dev>
-In-Reply-To: <296391@nixpkgs.nixlore.dev>
-References: <296391@nixpkgs.nixlore.dev>
+Message-ID: <296392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296391/commits/f0152c8c2c678da5902cc5ca4cbac6607b15ee0c
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296392
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of this upgrade, don't abort on compiler warnings, e.g.:
-```
-> clang -Wall -Werror -O3  -Wno-unused-function -I./lib  -c -o lib/zopfli/squeeze.o lib/zopfli/squeeze.c
-> lib/zopfli/squeeze.c:341:10: error: variable 'total_length_test' set but not used [-Werror,-Wunused-but-set-variable]
->   size_t total_length_test = 0;
->          ^
-> 1 error generated.
-> make: *** [<builtin>: lib/zopfli/squeeze.o] Error 1
-```
----
- pkgs/tools/misc/leanify/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Fixes https://github.com/NixOS/nixpkgs/issues/296381
+Fixes https://github.com/NixOS/nixpkgs/issues/295277
 
-diff --git a/pkgs/tools/misc/leanify/default.nix b/pkgs/tools/misc/leanify/default.nix
-index a8a7625bcbec..86aef217e110 100644
---- a/pkgs/tools/misc/leanify/default.nix
-+++ b/pkgs/tools/misc/leanify/default.nix
-@@ -6,19 +6,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "leanify";
--  version = "unstable-2023-10-19";
-+  version = "unstable-2023-12-17";
- 
-   src = fetchFromGitHub {
-     owner = "JayXon";
-     repo = "Leanify";
--    rev = "5511415b02a7669f5fe9b454e5705e8328ab0359";
--    hash = "sha256-eOp/SOynh0HUz62Ki5ADRk7FjQY0Gh55ydVnO0MCXAA=";
-+    rev = "9daa4303cdc03f6b90b72c369e6377c6beb75c39";
-+    hash = "sha256-fLazKCQnOT3bN3Kz25Q80RLk54EU5U6HCf6kPLcXn9c=";
-   };
- 
-   postPatch = lib.optionalString stdenv.isDarwin ''
-     substituteInPlace Makefile \
--      --replace "-flto" "" \
--      --replace "lib/LZMA/Alloc.o" "lib/LZMA/CpuArch.o lib/LZMA/Alloc.o"
-+      --replace-fail "-flto" "" \
-+      --replace-fail "lib/LZMA/Alloc.o" "lib/LZMA/CpuArch.o lib/LZMA/Alloc.o" \
-+      --replace-quiet "-Werror" ""
-   '';
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+## Description of changes
+
+This PR sets the `ant` parameters controlling the java target version explicitly.
+It targets java 7 by default, the PR changes it to java 8.
+Later java targets will require patching, so until that's needed, java 8 is fine, I think.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296392
+base-commit: 00fabffe1cb59794afe6ccdff9b6076f7c98b089

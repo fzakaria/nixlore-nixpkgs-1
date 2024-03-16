@@ -1,15 +1,15 @@
-From: "activexray" <activexray@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kicad: 7.0.10 -> 8.0.1
-Date: Sat, 16 Mar 2024 19:25:45 +0000
-Message-ID: <291134.c2002098283@nixpkgs.nixlore.dev>
-In-Reply-To: <291134@nixpkgs.nixlore.dev>
-References: <291134@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_45_=E2=86=92_46?=
+Date: Sat, 16 Mar 2024 21:48:45 +0000
+Message-ID: <291339.c2002148168@nixpkgs.nixlore.dev>
+In-Reply-To: <291339@nixpkgs.nixlore.dev>
+References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291134#issuecomment-2002098283
-X-GitHub-Login: activexray
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-2002148168
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps this PR can also cover the recent bugfix release as well? https://www.kicad.org/blog/2024/03/KiCad-8.0.1-Release/
+`xapian` test failures are resolved in `staging-next` - #295458.

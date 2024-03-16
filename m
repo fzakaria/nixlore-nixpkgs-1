@@ -1,40 +1,25 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_at-spi2-core:_2.50.1_=E2=86=92_2.50.2?=
-Date: Sat, 16 Mar 2024 21:57:42 +0000
-Message-ID: <296512.patch.1e6a3c811514@nixpkgs.nixlore.dev>
-In-Reply-To: <296512@nixpkgs.nixlore.dev>
-References: <296512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.networking: split router into a separate file and remove `with lib;` antipattern
+Date: Sat, 16 Mar 2024 22:02:38 +0000
+Message-ID: <296500.rc1527290818@nixpkgs.nixlore.dev>
+In-Reply-To: <296500.rc1527288553@nixpkgs.nixlore.dev>
+References: <296500@nixpkgs.nixlore.dev> <296500.rc1527288553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296512/commits/1e6a3c8115143c1131c8104c0f4a5e4f98122269
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296500#discussion_r1527290818
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/AT_SPI2_CORE_2_50_1...AT_SPI2_CORE_2_50_2
----
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -581,8 +581,8 @@ in {
+>    netbird = handleTest ./netbird.nix {};
+>    neo4j = handleTest ./neo4j.nix {};
+>    netdata = handleTest ./netdata.nix {};
+> -  networking.networkd = handleTest ./networking.nix { networkd = true; };
+> -  networking.scripted = handleTest ./networking.nix { networkd = false; };
+> +  networking.networkd = handleTest ./networking/networkd-and-scripted.nix { networkd = false; };
+> +  networking.scripted = handleTest ./networking/networkd-and-scripted.nix { networkd = true; };
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 6ebab7eb4760..270f624965f6 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -23,14 +23,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.50.1";
-+  version = "2.50.2";
- 
-   outputs = [ "out" "dev" ];
-   separateDebugInfo = true;
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "Vye1wGh6xXuoBA55vWcxtxSja4/PMhkPI2uPs2mHiec=";
-+    hash = "sha256-W4GxRhpi3Y++0aJ2+p71txEvmuX/huHjKtlkS2VP94w=";
-   };
- 
-   nativeBuildInputs = [
+oh yeah you right, fixed.

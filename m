@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
-Date: Sat, 16 Mar 2024 12:26:23 +0000
-Message-ID: <296009.rc1527165802@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 12:38:18 +0000
+Message-ID: <296009.rc1527167265@nixpkgs.nixlore.dev>
 In-Reply-To: <296009.rc1527162275@nixpkgs.nixlore.dev>
 References: <296009@nixpkgs.nixlore.dev> <296009.rc1527162275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#discussion_r1527165802
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#discussion_r1527167265
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -          }) // (prev.extraEnv or {});
 > +          STEAM_EXTRA_COMPAT_TOOLS_PATHS = makeSearchPathOutput "steamcompattool" "" cfg.extraCompatPackages;
 
-Non-executable files such as compat tool description files (vdf) do not belong in `bin/`.
+So we're planning to make sure every executable compat tool (i.e stl) provide an additional output?

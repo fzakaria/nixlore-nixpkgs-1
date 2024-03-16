@@ -1,52 +1,68 @@
-From: "Kropatz" <Kropatz@users.noreply.github.com>
+From: "Kopatz" <7265381+Kropatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tetrio-desktop: 8.0.0 -> 9.0.0
-Date: Sat, 16 Mar 2024 15:46:32 +0000
-Message-ID: <296454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tetrio-desktop: 8.0.0 -> 9.0.0
+Date: Sat, 16 Mar 2024 15:46:33 +0000
+Message-ID: <296454.patch.9c141d5fb9b2@nixpkgs.nixlore.dev>
+In-Reply-To: <296454@nixpkgs.nixlore.dev>
+References: <296454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454/commits/9c141d5fb9b2df45a25bd6b9aead99a78f98f322
 X-GitHub-Login: Kropatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updated the download link and references to the executable file.
-Patch notes: https://tetr.io/about/patchnotes/#chlog_6_4_3
-
-
-
-## Things done
-Played a couple of games, works perfectly.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/tetrio-desktop/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296454
-base-commit: d3fd6364f9045a0dc25cfbbb2dd41d819b514e60
+diff --git a/pkgs/games/tetrio-desktop/default.nix b/pkgs/games/tetrio-desktop/default.nix
+index e31491e94c90..97d73cddbb07 100644
+--- a/pkgs/games/tetrio-desktop/default.nix
++++ b/pkgs/games/tetrio-desktop/default.nix
+@@ -22,12 +22,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tetrio-desktop";
+-  version = "8.0.0";
++  version = "9.0.0";
+ 
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20211228025517if_/https://tetr.io/about/desktop/builds/TETR.IO%20Setup.deb";
++    url = "https://web.archive.org/web/20240309215118if_/https://tetr.io/about/desktop/builds/9/TETR.IO%20Setup.deb";
+     name = "tetrio-desktop.deb";
+-    sha256 = "1nlblfhrph4cw8rpic9icrs78mzrxyskl7ggyy2i8bk9i07i21xf";
++    sha256 = "UriLwMB8D+/T32H4rPbkJAy/F/FFhNpd++0AR1lwEfs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -64,10 +64,10 @@ stdenv.mkDerivation rec {
+     cp -r opt/ usr/share/ $out
+ 
+     mkdir $out/bin
+-    ln -s $out/opt/TETR.IO/tetrio-desktop $out/bin/
++    ln -s $out/opt/TETR.IO/TETR.IO $out/bin/
+ 
+-    substituteInPlace $out/share/applications/tetrio-desktop.desktop \
+-      --replace "Exec=\"/opt/TETR.IO/tetrio-desktop\"" "Exec=\"$out/opt/TETR.IO/tetrio-desktop\""
++    substituteInPlace $out/share/applications/TETR.IO.desktop \
++      --replace-fail "Exec=/opt/TETR.IO/TETR.IO" "Exec=\"$out/opt/TETR.IO/TETR.IO\""
+ 
+     runHook postInstall
+   '';
+@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    wrapProgram $out/opt/TETR.IO/tetrio-desktop \
++    wrapProgram $out/opt/TETR.IO/TETR.IO \
+       --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/TETR.IO \
+       ''${gappsWrapperArgs[@]}
+   '';
+@@ -93,5 +93,6 @@ stdenv.mkDerivation rec {
+     platforms = [ "x86_64-linux" ];
+     license = licenses.unfree;
+     maintainers = with maintainers; [ wackbyte ];
++    mainProgram = "TETR.IO";
+   };
+ }

@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libajantv2: Add hint about new upstream/build failure with obs-studio / remove me as maintainer
-Date: Sat, 16 Mar 2024 20:06:20 +0000
-Message-ID: <296484.merged.1710619580@nixpkgs.nixlore.dev>
-In-Reply-To: <296484@nixpkgs.nixlore.dev>
-References: <296484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.0.30 -> 1.0.31
+Date: Sat, 16 Mar 2024 20:07:50 +0000
+Message-ID: <296494.r1941315320@nixpkgs.nixlore.dev>
+In-Reply-To: <296494@nixpkgs.nixlore.dev>
+References: <296494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296484
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296494#pullrequestreview-1941315320
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06a24aa1b284b3420c179e9b71f09c65fbe9670b.
+Approved.
+
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

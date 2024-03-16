@@ -1,17 +1,23 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
-Date: Sat, 16 Mar 2024 17:35:21 +0000
-Message-ID: <296009.r1941220742@nixpkgs.nixlore.dev>
-In-Reply-To: <296009@nixpkgs.nixlore.dev>
-References: <296009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: fix and simplify stylesheets for the manuals, fix nrd bug
+Date: Sat, 16 Mar 2024 17:40:04 +0000
+Message-ID: <295847.rc1527206588@nixpkgs.nixlore.dev>
+In-Reply-To: <295847.rc1525380803@nixpkgs.nixlore.dev>
+References: <295847@nixpkgs.nixlore.dev> <295847.rc1525380803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#pullrequestreview-1941220742
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295847#discussion_r1527206588
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py
+> @@ -167,7 +167,7 @@ def test_full() -> None:
+>            man(1)
+>           </a> reference
+> 
+> -        <a id="b" />some <a id="a" />nested anchors
+> +        <a id="b"></a>some <a id="a"></a>nested anchors
 
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Fixed to emit `span` tags instead! Thanks!

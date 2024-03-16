@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.virt-column-nvim: init at 2023-11-13
-Date: Sat, 16 Mar 2024 14:10:23 +0000
-Message-ID: <296426.c2001998598@nixpkgs.nixlore.dev>
-In-Reply-To: <296426@nixpkgs.nixlore.dev>
-References: <296426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] pretix: init at 2024.2.0
+Date: Sat, 16 Mar 2024 14:13:27 +0000
+Message-ID: <296180.c2001999321@nixpkgs.nixlore.dev>
+In-Reply-To: <296180@nixpkgs.nixlore.dev>
+References: <296180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296426#issuecomment-2001998598
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296180#issuecomment-2001999321
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vimPlugins.virt-column-nvim
+Deployed and tested with a custom event. Ordered a ticket, received mail, got a PDF ticket, could download a passbook. The packaged plugins work. Pretix without plugins will be cached, but changing them will force a rebuild, since they are propagated into the package, so that their static files can be collected by Django app.

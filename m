@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.griffe: 0.41.0 -> 0.41.3
-Date: Sat, 16 Mar 2024 23:18:39 +0000
-Message-ID: <293353.closed.1710631119@nixpkgs.nixlore.dev>
-In-Reply-To: <293353@nixpkgs.nixlore.dev>
-References: <293353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pymdown-extensions: 10.7 -> 10.7.1
+Date: Sat, 16 Mar 2024 23:18:58 +0000
+Message-ID: <293393.c2002178903@nixpkgs.nixlore.dev>
+In-Reply-To: <293393@nixpkgs.nixlore.dev>
+References: <293393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293393#issuecomment-2002178903
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Already on staging-next.

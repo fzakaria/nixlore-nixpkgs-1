@@ -1,15 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: update version.json hash
-Date: Sat, 16 Mar 2024 03:55:02 +0000
-Message-ID: <295834.c2001512407@nixpkgs.nixlore.dev>
-In-Reply-To: <295834@nixpkgs.nixlore.dev>
-References: <295834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scrutiny: 0.7.3 -> 0.8.0
+Date: Sat, 16 Mar 2024 04:30:19 +0000
+Message-ID: <295813.c2001610997@nixpkgs.nixlore.dev>
+In-Reply-To: <295813@nixpkgs.nixlore.dev>
+References: <295813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295834#issuecomment-2001512407
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295813#issuecomment-2001610997
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see also: https://github.com/NixOS/nixpkgs/pull/296203 which has the version update but hash also wrong.
+Tests seem to run fine locally, are they flaky?
+Also, perhaps we should set `passthru.updateScript` explicitly, so the bot can pick up future changes.

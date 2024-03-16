@@ -1,23 +1,23 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] treewide: change some generic free to specific license part 2
-Date: Sat, 16 Mar 2024 01:38:02 +0000
-Message-ID: <295997.rc1527014955@nixpkgs.nixlore.dev>
-In-Reply-To: <295997.patch.4de5cc5aab11@nixpkgs.nixlore.dev>
-References: <295997@nixpkgs.nixlore.dev> <295997.patch.4de5cc5aab11@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 01:41:58 +0000
+Message-ID: <295997.rc1527015556@nixpkgs.nixlore.dev>
+In-Reply-To: <295997.patch.647e3983cd74@nixpkgs.nixlore.dev>
+References: <295997@nixpkgs.nixlore.dev> <295997.patch.647e3983cd74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295997#discussion_r1527014955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295997#discussion_r1527015556
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/biology/bicpl/default.nix b/pkgs/development/libraries/science/biology/bicpl/default.nix
-> @@ -25,6 +25,6 @@ stdenv.mkDerivation rec {
->      description = "Brain Imaging Centre programming library";
->      maintainers = with maintainers; [ bcdarwin ];
->      platforms = platforms.unix;
-> -    license   = licenses.free;
-> +    license   = licenses.hpndUc;
+> diff --git a/pkgs/games/90secondportraits/default.nix b/pkgs/games/90secondportraits/default.nix
+> @@ -45,7 +45,7 @@ in stdenv.mkDerivation rec {
+>      description = "A silly speed painting game";
+>      maintainers = with maintainers; [ leenaars ];
+>      platforms = platforms.linux;
+> -    license = licenses.free;
+> +    license = with licenses; [ zlib cc-by-sa-40 cc-by-sa-30 x11 ];
 
-vendored `Images/ppm/COPYING` contains gpl3plus. does that matter?
+`./middleclass/MIT-LICENSE.txt` too

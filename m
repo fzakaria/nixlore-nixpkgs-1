@@ -1,37 +1,31 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.fontpens: normalize pname
-Date: Sat, 16 Mar 2024 22:33:26 +0000
-Message-ID: <296517.patch.686b5eaadd52@nixpkgs.nixlore.dev>
-In-Reply-To: <296517@nixpkgs.nixlore.dev>
-References: <296517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xone: 0.3 -> 0.3-unstable-2024-03-16
+Date: Sat, 16 Mar 2024 22:33:33 +0000
+Message-ID: <296470.rc1527308029@nixpkgs.nixlore.dev>
+In-Reply-To: <296470.patch.143bb150359e@nixpkgs.nixlore.dev>
+References: <296470@nixpkgs.nixlore.dev> <296470.patch.143bb150359e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296517/commits/686b5eaadd520ab26b44fa3f29d3eb6fdc5309c0
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296470#discussion_r1527308029
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fontpens/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/xone/default.nix b/pkgs/os-specific/linux/xone/default.nix
+> @@ -1,27 +1,18 @@
+> [...]
+> +  version = "0.3-unstable-2024-03-16";
+>  
+>    src = fetchFromGitHub {
+>      owner = "medusalix";
+> -    repo = pname;
+> -    rev = "refs/tags/v${version}";
+> -    sha256 = "sha256-h+j4xCV9R6hp9trsv1NByh9m0UBafOz42ZuYUjclILE=";
+> +    repo = finalAttrs.pname;
 
-diff --git a/pkgs/development/python-modules/fontpens/default.nix b/pkgs/development/python-modules/fontpens/default.nix
-index 02adb3b06426..aaa1d119111c 100644
---- a/pkgs/development/python-modules/fontpens/default.nix
-+++ b/pkgs/development/python-modules/fontpens/default.nix
-@@ -1,11 +1,12 @@
- { lib, buildPythonPackage, fetchPypi, fonttools }:
- 
- buildPythonPackage rec {
--  pname = "fontPens";
-+  pname = "fontpens";
-   version = "0.2.4";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "fontPens";
-+    inherit version;
-     sha256 = "1za15dzsnymq6d9x7xdfqwgw4a3003wj75fn2crhyidkfd2s3nd6";
-     extension = "zip";
-   };
+Please don't use this.
+
+`repo = pname;` is nice for DRY but creates a binding that goes too far.
+
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21

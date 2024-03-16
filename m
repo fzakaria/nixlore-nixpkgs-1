@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rasdaemon: fix AMD segfault
-Date: Sat, 16 Mar 2024 05:44:17 +0000
-Message-ID: <295103.merged.1710567857@nixpkgs.nixlore.dev>
-In-Reply-To: <295103@nixpkgs.nixlore.dev>
-References: <295103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.options.filterOptions
+Date: Sat, 16 Mar 2024 05:48:29 +0000
+Message-ID: <295337.rc1527102282@nixpkgs.nixlore.dev>
+In-Reply-To: <295337.rc1523845675@nixpkgs.nixlore.dev>
+References: <295337@nixpkgs.nixlore.dev> <295337.rc1523845675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295103
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295337#discussion_r1527102282
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2001da404ece461898e01a42b6a227466beb0b21.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -466,6 +467,57 @@ rec {
+> [...]
+> +    Filters an options tree.
+> +
+> +
+> +    # Type
+> +
+> +
+> +    ```
+> +    filterOptions :: ([n] -> o -> bool) -> opts -> opts
+
+Applied.

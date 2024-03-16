@@ -1,27 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksdb: drop redundant `pin-to-gcc12-if-gcc13`
-Date: Sat, 16 Mar 2024 07:01:00 +0000
-Message-ID: <294800.rc1527119937@nixpkgs.nixlore.dev>
-In-Reply-To: <294800.rc1527047818@nixpkgs.nixlore.dev>
-References: <294800@nixpkgs.nixlore.dev> <294800.rc1527047818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _64gram: init at 1.1.15
+Date: Sat, 16 Mar 2024 07:04:22 +0000
+Message-ID: <294909.c2001882608@nixpkgs.nixlore.dev>
+In-Reply-To: <294909@nixpkgs.nixlore.dev>
+References: <294909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294800#discussion_r1527119937
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294909#issuecomment-2001882608
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-> @@ -39,21 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    "-Wno-error=deprecated-copy"
-> -    "-Wno-error=pessimizing-move"
-> -    # Needed with GCC 12
-> -    "-Wno-error=format-truncation"
-> -    "-Wno-error=maybe-uninitialized"
-> -  ] ++ lib.optionals stdenv.cc.isClang [
-> -    "-Wno-error=unused-private-field"
-> -    "-faligned-allocation"
-
-Good point! Restored `"-faligned-allocation"`
+The packages which you "import" in the first line. Each package should be in a separate line. Furthermore, there shouldn't be the three dots ("..."). Best regards!

@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbrandl" <vbrandl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protolint: 0.48.0 -> 0.49.2
-Date: Sat, 16 Mar 2024 15:57:08 +0000
-Message-ID: <296456.patch.38ea67370943@nixpkgs.nixlore.dev>
-In-Reply-To: <296456@nixpkgs.nixlore.dev>
-References: <296456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] psst: Fix autoupdate script
+Date: Sat, 16 Mar 2024 16:01:31 +0000
+Message-ID: <296428.c2002030062@nixpkgs.nixlore.dev>
+In-Reply-To: <296428@nixpkgs.nixlore.dev>
+References: <296428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296456/commits/38ea6737094367327e280b89704ea5c309aa1715
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296428#issuecomment-2002030062
+X-GitHub-Login: vbrandl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/protolint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The problem is, that the version on master is unstable-2024-03-04, which is higher than the actual version of 2024-02-11, so fixing that would imply a downgrade. I\m not sure if this works or is allowed.
 
-diff --git a/pkgs/development/tools/protolint/default.nix b/pkgs/development/tools/protolint/default.nix
-index b5478532805a..3ce19782884a 100644
---- a/pkgs/development/tools/protolint/default.nix
-+++ b/pkgs/development/tools/protolint/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "protolint";
--  version = "0.48.0";
-+  version = "0.49.2";
- 
-   src = fetchFromGitHub {
-     owner = "yoheimuta";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8HqIDzt+mmSyxY1XYqMWbPN8MSuoqcQDyYYhtp+ZdF4=";
-+    hash = "sha256-JUSHAIyUMsZOWFhomR6s+gxUIwd/oziBZdlgaZX1sOk=";
-   };
- 
--  vendorHash = "sha256-62SxRvoN4ejmAczs823jftXUmeI4ozfb6plHYT1JwZ0=";
-+  vendorHash = "sha256-8yV/YyNSn6O2UjAQlzM90fOoi3TdxO+v4YPtmSQMFC0=";
- 
-   # Something about the way we run tests causes issues. It doesn't happen
-   # when using "go test" directly:
+As for using the same logic to retrieve the date in both cases: I decided not to do that because it would require two network calls instead of one. But I can change this. 
+
+Edit: I downgraded the version, assuming this is not a problem. Also after thinking about it, I agree, that it makes the script less complex if we use the same logic to get the commit date and also changed that, at the cost of a second network call.

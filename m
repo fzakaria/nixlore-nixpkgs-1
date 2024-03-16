@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-dts2repl: unstable-2024-02-29 -> unstable-2024-03-12
-Date: Sat, 16 Mar 2024 08:14:32 +0000
-Message-ID: <296365.patch.13a02adbfbfb@nixpkgs.nixlore.dev>
-In-Reply-To: <296365@nixpkgs.nixlore.dev>
-References: <296365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.62 -> 1.34.64
+Date: Sat, 16 Mar 2024 08:14:37 +0000
+Message-ID: <296245.merged.1710576877@nixpkgs.nixlore.dev>
+In-Reply-To: <296245@nixpkgs.nixlore.dev>
+References: <296245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296365/commits/13a02adbfbfba4224b59387e79a1a1d39b79ffa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296245
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index b6af65fa0b38..24736a889e51 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "unstable-2024-02-29";
-+  version = "unstable-2024-03-12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "a53f2f01039a462bdd7322d1fb315edd95033b6d";
--    hash = "sha256-DsHNS9pZu3ZWM3teG3pUi0EM+8znmCPTSGuzGmJ4IgU=";
-+    rev = "eff98d616e3541e54ca783c84f598c9e348a76a8";
-+    hash = "sha256-qNHj5WOSca04ceGeRNa60M6cH9/rRHLEF1YX75yYDO8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 504416a70d049e50bedc1ec01a0e29040a353848.

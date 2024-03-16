@@ -1,31 +1,38 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] git-annex: Bump source hash
-Date: Sat, 16 Mar 2024 23:25:53 +0000
-Message-ID: <296524.patch.1124b563ccef@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] haskellPackages.eventlog2html: Add patch
+Date: Sat, 16 Mar 2024 23:25:54 +0000
+Message-ID: <296524.patch.7c668395e41a@nixpkgs.nixlore.dev>
 In-Reply-To: <296524@nixpkgs.nixlore.dev>
 References: <296524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296524/commits/1124b563ccef25c37549eded5499123b10598d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296524/commits/7c668395e41a9057d42986bf78e93bbd8bc09b96
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 9857a78b339e..1e83e070bee3 100644
+index 1e83e070bee3..8ff3a62be2f5 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -378,7 +378,7 @@ self: super: {
-       name = "git-annex-${super.git-annex.version}-src";
-       url = "git://git-annex.branchable.com/";
-       rev = "refs/tags/" + super.git-annex.version;
--      sha256 = "sha256-DFdfRh4ST4hZl9AOsp0/Y4N+bT2Y1NoLdwi5sxVnCaw=";
-+      sha256 = "sha256-tlEsBXfELnK9rU4LHSDNby/yym+guqXjsh2GA+L9aWA=";
-       # delete android and Android directories which cause issues on
-       # darwin (case insensitive directory). Since we don't need them
-       # during the build process, we can delete it to prevent a hash
+@@ -178,6 +178,15 @@ self: super: {
+     ])
+   ];
+ 
++  # https://github.com/mpickering/eventlog2html/pull/187
++  eventlog2html = lib.pipe super.eventlog2html [
++    (appendPatch (fetchpatch {
++      name = "blaze-html-compat.patch";
++      url = "https://github.com/mpickering/eventlog2html/commit/666aee9ee44c571173a73036b36ad4154c188481.patch";
++      sha256 = "sha256-9PLygLEpJ6pAZ31gSWiEMqWxmvElT6Unc/pgr6ULIaw=";
++    }))
++   ];
++
+   # 2023-08-09: Jailbreak because of vector < 0.13
+   # 2023-11-09: don't check because of https://github.com/tweag/monad-bayes/pull/326
+   monad-bayes = dontCheck (doJailbreak super.monad-bayes);

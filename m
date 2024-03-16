@@ -1,24 +1,17 @@
 From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] vesktop: update tsx dependency to ^4.6.1
-Date: Sat, 16 Mar 2024 19:18:47 +0000
-Message-ID: <295540.rc1527227654@nixpkgs.nixlore.dev>
-In-Reply-To: <295540.rc1522775834@nixpkgs.nixlore.dev>
-References: <295540@nixpkgs.nixlore.dev> <295540.rc1522775834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] ferdium: 6.7.0 -> 6.7.1
+Date: Sat, 16 Mar 2024 19:27:22 +0000
+Message-ID: <295259.r1941300193@nixpkgs.nixlore.dev>
+In-Reply-To: <295259@nixpkgs.nixlore.dev>
+References: <295259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295540#discussion_r1527227654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295259#pullrequestreview-1941300193
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-> @@ -28,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
->      owner = "Vencord";
->      repo = "Vesktop";
->      rev = "v${finalAttrs.version}";
-> -    hash = "sha256-Ot2O5J1wUZAWgdpJNaEUSwtbcNqDdGhzuCtx8Qg+4gg=";
-> +    hash = "sha256-wGOyDGY0FpAVS5+MTiKrOpDyd13ng0RLGAENW5tXuR4=";
->    };
+Approved.
 
-Where do you have this hash from? It seems like there is no version 0.4.4 anymore, at least there's no tag for it in the GitHub repo.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

@@ -1,29 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpustat: init at 0.1.5
-Date: Sat, 16 Mar 2024 10:03:23 +0000
-Message-ID: <292338.rc1527145513@nixpkgs.nixlore.dev>
-In-Reply-To: <292338.patch.db0bcdd637d7@nixpkgs.nixlore.dev>
-References: <292338@nixpkgs.nixlore.dev> <292338.patch.db0bcdd637d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dcgm: 3.2.5 -> 3.3.5, etc.
+Date: Sat, 16 Mar 2024 12:35:13 +0000
+Message-ID: <292459.rc1527167017@nixpkgs.nixlore.dev>
+In-Reply-To: <292459.patch.2cf7ffd71d8e@nixpkgs.nixlore.dev>
+References: <292459@nixpkgs.nixlore.dev> <292459.patch.2cf7ffd71d8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292338#discussion_r1527145513
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292459#discussion_r1527167017
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpustat/package.nix b/pkgs/by-name/gp/gpustat/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  # https://github.com/emilk/egui/issues/2486
-> +  postFixup = ''
-> +    wrapProgram $out/bin/gpustat \
-> +      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath buildInputs}:/run/opengl-driver/lib"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A simple utility for viewing GPU utilization.";
+> diff --git a/pkgs/development/libraries/yaml-cpp/default.nix b/pkgs/development/libraries/yaml-cpp/default.nix
 
-```suggestion
-    description = "A simple utility for viewing GPU utilization";
-```
+@de11n would you like to move the hostPlatform.isStatic-related changes into a separate PR so we can merge the update sooner?

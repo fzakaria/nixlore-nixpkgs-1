@@ -1,58 +1,31 @@
-From: "materusPL" <materusPL@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plasma 6 isn't defining pinentry package with mkDefault
-Date: Sat, 16 Mar 2024 11:00:04 +0000
-Message-ID: <296390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-desktop: init at 1.0.1
+Date: Sat, 16 Mar 2024 11:03:50 +0000
+Message-ID: <296127.rc1527153229@nixpkgs.nixlore.dev>
+In-Reply-To: <296127.rc1526544154@nixpkgs.nixlore.dev>
+References: <296127@nixpkgs.nixlore.dev> <296127.rc1526544154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296390
-X-GitHub-Login: materusPL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296127#discussion_r1527153229
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When enabling plasma6, can't use `programs.gnupg.agent.pinentryPackage`
+> diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +      --suffix PATH : ${lib.makeBinPath [ xdg-utils coreutils ]}
+> +    )
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Desktop application for Proton Mail";
+> +    homepage = "https://www.proton.me/mail";
+> +    license = licenses.free;
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable plasma 6
-2. Set up pinentry package
+~Hey, from what I know the license is MIT :)~
+(wrong tab)
 
-### Expected behavior
-Pinentry package is setup to one defined in config
-
-### Additional context
-Seems `programs.gnupg.agent.pinentryPackage` is set up in `nixos/modules/services/desktop-managers/plasma6.nix` without using mkDefault or mkForce, so when trying to build system I'm getting
-```
-       error: The option `programs.gnupg.agent.pinentryPackage' is defined multiple times while it's expected to be unique.
-
-       Definition values:
-       - In `/nix/store/bv7ablpcvkf1k5r7ivz6nsz3w604p801-source/configurations/host/materusPC/kde.nix': <derivation pinentry-gnome3-1.2.1>
-       - In `/nix/store/9mf8fkjw3vw1gm4s6j5fqlwrv5wf2knf-source/nixos/modules/services/desktop-managers/plasma6.nix': <derivation pinentry-qt-1.2.1>
-       Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
-
-```
-### Notify maintainers
-
-@fpletz @SuperSandro2000  // Not sure of module maintainers so adding authors of commit
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.9-zen1, NixOS, 24.05 (Uakari), 24.05.20240309.3030f18`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.20.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/nra828scc8qs92b9pxra5csqzffb6hpl-source`
-
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/296390
+From what I know it's:
+`license = licenses.gpl3Plus;`

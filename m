@@ -1,31 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] python311Packages.mypy-boto3-sagemaker: 1.34.53 -> 1.34.64
+Subject: [PATCH 1/1] python311Packages.twilio: 9.0.1 -> 9.0.2
 Date: Sat, 16 Mar 2024 08:12:28 +0000
-Message-ID: <296363.patch.dd57e7ec0e7d@nixpkgs.nixlore.dev>
-In-Reply-To: <296363@nixpkgs.nixlore.dev>
-References: <296363@nixpkgs.nixlore.dev>
+Message-ID: <296364.patch.6bceb7826e94@nixpkgs.nixlore.dev>
+In-Reply-To: <296364@nixpkgs.nixlore.dev>
+References: <296364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296363/commits/dd57e7ec0e7d08ef67fdf55f6a93a7470de5ee1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296364/commits/6bceb7826e940be6e0847a0c9e562eddf80ec2e2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/twilio/twilio-python/compare/refs/tags/9.0.1...9.0.2
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 1c530a439992..76535d60ba90 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -625,7 +625,7 @@ rec {
+Changelog: https://github.com/twilio/twilio-python/blob/9.0.2/CHANGES.md
+---
+ pkgs/development/python-modules/twilio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/twilio/default.nix b/pkgs/development/python-modules/twilio/default.nix
+index a470b090a178..e62ee37e4024 100644
+--- a/pkgs/development/python-modules/twilio/default.nix
++++ b/pkgs/development/python-modules/twilio/default.nix
+@@ -19,7 +19,7 @@
  
-   mypy-boto3-s3outposts = buildMypyBoto3Package "s3outposts" "1.34.0" "sha256-xLuGP9Fe0S7zRimt1AKd9KOrytmNd/GTRg5OVi5Xpos=";
+ buildPythonPackage rec {
+   pname = "twilio";
+-  version = "9.0.1";
++  version = "9.0.2";
+   pyproject = true;
  
--  mypy-boto3-sagemaker = buildMypyBoto3Package "sagemaker" "1.34.53" "sha256-IgZzJstoOg1wzucKqPBx47baLbagrUk1kW4P8cI++cg=";
-+  mypy-boto3-sagemaker = buildMypyBoto3Package "sagemaker" "1.34.64" "sha256-Sf1T1aqRMIEZmuA2KH5tzuhTDN8yfFID/+h0DCWxws0=";
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "twilio";
+     repo = "twilio-python";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-fOtNzyeE0Ijr2HvxuG5+01I1VBbX4io8OqGEjNcxAgk=";
++    hash = "sha256-xFl+Ucu7ve7She8zUaW5YdK0gE733NNadDka4NeJ8Tg=";
+   };
  
-   mypy-boto3-sagemaker-a2i-runtime = buildMypyBoto3Package "sagemaker-a2i-runtime" "1.34.0" "sha256-jMZ3aWKQPhNec4A/02S1waQi6Mx9JVdENc3kblhsKjA=";
- 
+   nativeBuildInputs = [

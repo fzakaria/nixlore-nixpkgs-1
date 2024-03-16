@@ -1,40 +1,44 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pantheon updates 2024-03-16
-Date: Sat, 16 Mar 2024 11:57:36 +0000
-Message-ID: <296397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon.appcenter: 7.4.0-unstable-2023-12-04 -> 7.4.0-unstable-2024-02-07
+Date: Sat, 16 Mar 2024 11:57:37 +0000
+Message-ID: <296397.patch.70990ee74d63@nixpkgs.nixlore.dev>
+In-Reply-To: <296397@nixpkgs.nixlore.dev>
+References: <296397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296397/commits/70990ee74d637c41dc06c5c3f790e60a519fc2ff
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before elementary OS 8 is out, upstream likely won't release often, we might bump to unstable commits / fetch unreleased commits when needed (see commit messages for info).
+https://github.com/elementary/appcenter/compare/d93e135a0b0c9a6e0fbad18fe90d46425823a42c...fce55d9373bfb82953191b32e276a2129ffcb8c1
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use a commit that is actually accepted on upstream.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/296397
-base-commit: 6165a711626689f48eb571d3d7138515c0468c61
+ pkgs/desktops/pantheon/apps/appcenter/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+index e1e0db005d65..7ee81df4b462 100644
+--- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
++++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+@@ -24,15 +24,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "appcenter";
+-  version = "7.4.0-unstable-2023-12-04";
++  version = "7.4.0-unstable-2024-02-07";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     # Add support for AppStream 1.0.
+     # https://github.com/elementary/appcenter/pull/2099
+-    rev = "d93e135a0b0c9a6e0fbad18fe90d46425823a42c";
+-    hash = "sha256-b7xux6MuvYZFxufQ5T7DoDNBlsJ/fDR0aUY2Hk/xJoY=";
++    rev = "fce55d9373bfb82953191b32e276a2129ffcb8c1";
++    hash = "sha256-7VYiE1RkaqN1Yg4pFUBs6k8QjoljYFDgQ9jCTLG3uyk=";
+   };
+ 
+   nativeBuildInputs = [

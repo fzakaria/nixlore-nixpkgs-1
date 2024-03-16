@@ -1,54 +1,53 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulseaudio: fix crash with alsa_ucm devices
-Date: Sat, 16 Mar 2024 12:32:05 +0000
-Message-ID: <296401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pulseaudio: fix crash with alsa_ucm devices
+Date: Sat, 16 Mar 2024 12:32:06 +0000
+Message-ID: <296401.patch.28248506ae9c@nixpkgs.nixlore.dev>
+In-Reply-To: <296401@nixpkgs.nixlore.dev>
+References: <296401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296401/commits/28248506ae9c6544587c75c98959e5180667063d
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Pulseaudio 17 crashes in certain situations with alsa_ucm devices, see https://gitlab.archlinux.org/archlinux/packaging/packages/pulseaudio/-/issues/4.
 This happens for example on the PinePhone, leaving it with no audio.
 Applying the two patches as done on Arch Linux solves this for me.
-
-I tested this on my PinePhone by applying the two patches to the package I pass to the  `hardware.pulseaudio.package` option.
-
-cc @wegank and @vcunat since you two created and merged #288092.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/pulseaudio/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296401
-base-commit: b00700a4e41499fe4141d83c2a43ad6b1b91162c
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+index 5f078d2f6fcf..e32ef9bc1df6 100644
+--- a/pkgs/servers/pulseaudio/default.nix
++++ b/pkgs/servers/pulseaudio/default.nix
+@@ -6,6 +6,7 @@
+ , soxr, speexdsp, systemd, webrtc-audio-processing_1
+ , gst_all_1
+ , check, libintl, meson, ninja, m4, wrapGAppsHook
++, fetchpatch2
+ 
+ , x11Support ? false
+ 
+@@ -48,6 +49,19 @@ stdenv.mkDerivation rec {
+     # Install sysconfdir files inside of the nix store,
+     # but use a conventional runtime sysconfdir outside the store
+     ./add-option-for-installation-sysconfdir.patch
++
++    # Fix crashes with some UCM devices
++    # See https://gitlab.archlinux.org/archlinux/packaging/packages/pulseaudio/-/issues/4
++    (fetchpatch2 {
++      name = "alsa-ucm-Check-UCM-verb-before-working-with-device-status.patch";
++      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/commit/f5cacd94abcc47003bd88ad7ca1450de649ffb15.patch";
++      hash = "sha256-WyEqCitrqic2n5nNHeVS10vvGy5IzwObPPXftZKy/A8=";
++    })
++    (fetchpatch2 {
++      name = "alsa-ucm-Replace-port-device-UCM-context-assertion-with-an-error.patch";
++      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/commit/ed3d4f0837f670e5e5afb1afa5bcfc8ff05d3407.patch";
++      hash = "sha256-fMJ3EYq56sHx+zTrG6osvI/QgnhqLvWiifZxrRLMvns=";
++    })
+   ];
+ 
+   outputs = [ "out" "dev" ];

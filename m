@@ -1,15 +1,17 @@
-From: "tarantoj" <tarantoj@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-resharper: init at 2023.3.3
-Date: Sat, 16 Mar 2024 01:33:39 +0000
-Message-ID: <294639.closed.1710552819@nixpkgs.nixlore.dev>
-In-Reply-To: <294639@nixpkgs.nixlore.dev>
-References: <294639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksdb: drop redundant `pin-to-gcc12-if-gcc13`
+Date: Sat, 16 Mar 2024 03:33:27 +0000
+Message-ID: <294800.r1940937607@nixpkgs.nixlore.dev>
+In-Reply-To: <294800@nixpkgs.nixlore.dev>
+References: <294800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294639
-X-GitHub-Login: tarantoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294800#pullrequestreview-1940937607
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

@@ -1,46 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redpanda-client: 23.3.7 -> 23.3.8
-Date: Sat, 16 Mar 2024 14:37:46 +0000
-Message-ID: <296432.patch.102f7b22eb60@nixpkgs.nixlore.dev>
-In-Reply-To: <296432@nixpkgs.nixlore.dev>
-References: <296432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] pretix: init at 2024.2.0
+Date: Sat, 16 Mar 2024 14:40:07 +0000
+Message-ID: <296180.c2002006766@nixpkgs.nixlore.dev>
+In-Reply-To: <296180@nixpkgs.nixlore.dev>
+References: <296180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296432/commits/102f7b22eb60b960ecb863e123ba82ffaccda95a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296180#issuecomment-2002006766
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/redpanda/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 296180` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/redpanda/default.nix b/pkgs/servers/redpanda/default.nix
-index e593b2f57307..017356ed5efe 100644
---- a/pkgs/servers/redpanda/default.nix
-+++ b/pkgs/servers/redpanda/default.nix
-@@ -7,12 +7,12 @@
- , stdenv
- }:
- let
--  version = "23.3.7";
-+  version = "23.3.8";
-   src = fetchFromGitHub {
-     owner = "redpanda-data";
-     repo = "redpanda";
-     rev = "v${version}";
--    sha256 = "sha256-z5V9u81skkCBDoYGyC3ThGKI4KhQEdtmBqJSEbBHPF0=";
-+    sha256 = "sha256-a5V9kvRm7Np0pE/gMHtlkgbIlKfY9ehFVU35QDwpHh0=";
-   };
-   server = callPackage ./server.nix { inherit src version; };
- in
-@@ -21,7 +21,7 @@ buildGoModule rec {
-   inherit doCheck src version;
-   modRoot = "./src/go/rpk";
-   runVend = false;
--  vendorHash = "sha256-dSCF44F+2GjWD/IcdA4fsfHsjVnX0bCXsG7r6C6ECak=";
-+  vendorHash = "sha256-qjX0DVAZqr7Ec1dFs4zBlDpu69IkhgLkvy4FA7br7bk=";
- 
-   ldflags = [
-     ''-X "github.com/redpanda-data/redpanda/src/go/rpk/pkg/cli/cmd/version.version=${version}"''
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  41 packages built:
+
+- healthchecks
+- mailman-web
+- mailman-web.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python311Packages.django-allauth-2fa
+- python311Packages.django-allauth-2fa.dist
+- python311Packages.django-compressor
+- python311Packages.django-compressor.dist
+- python311Packages.django-libsass
+- python311Packages.django-libsass.dist
+- python311Packages.django-otp
+- python311Packages.django-otp.dist
+- python311Packages.django-statici18n
+- python311Packages.django-statici18n.dist
+- python311Packages.django-two-factor-auth
+- python311Packages.django-two-factor-auth.dist
+- python311Packages.paypalrestsdk
+- python311Packages.paypalrestsdk.dist
+- python311Packages.wallet-py3k
+- python311Packages.wallet-py3k.dist
+- python312Packages.django-allauth-2fa
+- python312Packages.django-allauth-2fa.dist
+- python312Packages.django-compressor
+- python312Packages.django-compressor.dist
+- python312Packages.django-libsass
+- python312Packages.django-libsass.dist
+- python312Packages.django-otp
+- python312Packages.django-otp.dist
+- python312Packages.django-statici18n
+- python312Packages.django-statici18n.dist
+- python312Packages.django-two-factor-auth
+- python312Packages.django-two-factor-auth.dist
+- python312Packages.paypalrestsdk
+- python312Packages.paypalrestsdk.dist
+- python312Packages.wallet-py3k
+- python312Packages.wallet-py3k.dist
+- seahub

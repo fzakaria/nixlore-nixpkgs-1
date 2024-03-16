@@ -1,32 +1,29 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Avoid top-level `with` in `pkgs/build-support`
-Date: Sat, 16 Mar 2024 15:13:13 +0000
-Message-ID: <295946.rc1527187174@nixpkgs.nixlore.dev>
-In-Reply-To: <295946.patch.cd709ed8b62c@nixpkgs.nixlore.dev>
-References: <295946@nixpkgs.nixlore.dev> <295946.patch.cd709ed8b62c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.moltenvk: clean up derivation
+Date: Sat, 16 Mar 2024 15:13:40 +0000
+Message-ID: <295856.rc1527187216@nixpkgs.nixlore.dev>
+In-Reply-To: <295856.patch.bf86b51cd2a9@nixpkgs.nixlore.dev>
+References: <295856@nixpkgs.nixlore.dev> <295856.patch.bf86b51cd2a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295946#discussion_r1527187174
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295856#discussion_r1527187216
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
-> @@ -1,10 +1,33 @@
->  { lib, stdenv, coqPackages, coq, which, fetchzip }@args:
-> -let lib = import ./extra-lib.nix {inherit (args) lib;}; in
-> -with builtins; with lib;
-> +
->  let
-> +  lib = import ./extra-lib.nix {
-> +    inherit (args) lib;
+> diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
+> @@ -49,106 +59,113 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        -framework Metal \
+> +        -framework QuartzCore \
+> +        -lobjc \
+> +        -lMoltenVKShaderConverter \
+> +        -lspirv-cross-reflect \
+> +        -install_name "$out/lib/libMoltenVK.dylib" \
+> +        -o "$out/lib/libMoltenVK.dylib" \
+> +        -force_load Products/Release/libMoltenVK.a
 
-Ew, that's bound to confuse everyone but Coq'ers. Why not:
+this clang++ seems more apt for the postBuild hook. write it into Products/Release/libMoltenVK.dylib next to the.a
 
-```suggestion
-  extra-lib = import ./extra-lib.nix {
-    inherit (args) lib;
-```
-
-And then explicitly inherit from `extra-lib` below? That's exactly what this general sort of change allows now.
+the installPhase and the buildPhase both need the runHook preBuild/postBuild.

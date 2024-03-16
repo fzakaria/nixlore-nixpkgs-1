@@ -1,51 +1,100 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kuro: bump electron version and do cleanup
-Date: Sat, 16 Mar 2024 19:02:27 +0000
-Message-ID: <296483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kuro: bump electron version and do clean up
+Date: Sat, 16 Mar 2024 19:02:28 +0000
+Message-ID: <296483.patch.87f1d1beb939@nixpkgs.nixlore.dev>
+In-Reply-To: <296483@nixpkgs.nixlore.dev>
+References: <296483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296483/commits/87f1d1beb9393085e47e45c46e29673192b991b6
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/295770
-
-This PR bumps the `electron` version used by `kuro` to `electron_28` and does some minor cleanup.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/kuro/default.nix | 21 +++++++++++++--------
+ pkgs/top-level/all-packages.nix         |  4 +---
+ 2 files changed, 14 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296483
-base-commit: a7d38622e750d08f14de9c671caf88976b54ad00
+diff --git a/pkgs/applications/misc/kuro/default.nix b/pkgs/applications/misc/kuro/default.nix
+index 50a773b5c518..55a2e04c9326 100644
+--- a/pkgs/applications/misc/kuro/default.nix
++++ b/pkgs/applications/misc/kuro/default.nix
+@@ -5,18 +5,21 @@
+ , makeDesktopItem
+ , copyDesktopItems
+ , mkYarnPackage
+-, electron
++, electron_29
+ }:
+ 
++let
++  electron = electron_29;
++in
+ mkYarnPackage rec {
+   pname = "kuro";
+   version = "9.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "davidsmorais";
+-    repo = pname;
++    repo = "kuro";
+     rev = "v${version}";
+-    sha256 = "sha256-9Z/r5T5ZI5aBghHmwiJcft/x/wTRzDlbIupujN2RFfU=";
++    hash = "sha256-9Z/r5T5ZI5aBghHmwiJcft/x/wTRzDlbIupujN2RFfU=";
+   };
+ 
+   packageJSON = ./package.json;
+@@ -26,7 +29,7 @@ mkYarnPackage rec {
+     hash = "sha256-GTiNv7u1QK/wjQgpka7REuoLn2wjZG59kYJQaZZPycI=";
+   };
+ 
+-  ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+@@ -68,21 +71,23 @@ mkYarnPackage rec {
+ 
+   desktopItems = [
+     (makeDesktopItem {
+-      name = pname;
+-      exec = pname;
+-      icon = pname;
++      name = "kuro";
++      exec = "kuro";
++      icon = "kuro";
+       desktopName = "Kuro";
+       genericName = "Microsoft To-Do Client";
+       comment = meta.description;
+       categories = [ "Office" ];
+-      startupWMClass = pname;
++      startupWMClass = "kuro";
+     })
+   ];
+ 
+   meta = with lib; {
++    changelog = "https://github.com/davidsmorais/kuro/releases/tag/${src.rev}";
+     description = "An unofficial, featureful, open source, community-driven, free Microsoft To-Do app";
+     homepage = "https://github.com/davidsmorais/kuro";
+     license = licenses.mit;
++    mainProgram = "kuro";
+     maintainers = with maintainers; [ ChaosAttractor ];
+     inherit (electron.meta) platforms;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index acd7f66f5b61..62029d568d39 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32822,9 +32822,7 @@ with pkgs;
+ 
+   kupfer = callPackage ../applications/misc/kupfer { };
+ 
+-  kuro = callPackage ../applications/misc/kuro {
+-    electron = electron_22;
+-  };
++  kuro = callPackage ../applications/misc/kuro { };
+ 
+   timoni = callPackage ../applications/networking/cluster/timoni { };
+ 

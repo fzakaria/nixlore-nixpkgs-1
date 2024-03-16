@@ -1,71 +1,40 @@
-From: "Jade Lovelace" <software@lfcode.ca>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-doc: allow building without plugin
-Date: Sat, 16 Mar 2024 23:23:13 +0000
-Message-ID: <296523.patch.ea4eb0d5743e@nixpkgs.nixlore.dev>
-In-Reply-To: <296523@nixpkgs.nixlore.dev>
-References: <296523@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] haskellPackages: update stackage and hackage
+Date: Sat, 16 Mar 2024 23:24:49 +0000
+Message-ID: <296524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296523/commits/ea4eb0d5743edddb8d92171a8505fb6209340772
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296524
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In certain situations, such as running development builds of Nix that
-might break API, it can be undesirable to have a Nix dependency for
-nix-doc, and there is still substantial useful functionality (ctags,
-search) exposed in its binaries. Thus let's make it possible to turn off
-the plugin build.
----
- .../package-management/nix-doc/default.nix    | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+### This Merge
 
-diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
-index 2c7940b8d87d..3d0069c87dba 100644
---- a/pkgs/tools/package-management/nix-doc/default.nix
-+++ b/pkgs/tools/package-management/nix-doc/default.nix
-@@ -1,5 +1,17 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub, boost, nix, pkg-config }:
-+{ lib
-+, stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, boost
-+, nix
-+, pkg-config
-+# Whether to build the nix-doc plugin for Nix
-+, withPlugin ? true
-+}:
- 
-+let
-+  packageFlags = [ "-p" "nix-doc" ] ++ lib.optionals withPlugin [ "-p" "nix-doc-plugin" ];
-+in
- rustPlatform.buildRustPackage rec {
-   pname = "nix-doc";
-   version = "0.6.5";
-@@ -12,17 +24,20 @@ rustPlatform.buildRustPackage rec {
-   };
- 
-   doCheck = true;
--  buildInputs = [ boost nix ];
-+  buildInputs = lib.optionals withPlugin [ boost nix ];
- 
--  nativeBuildInputs = [ pkg-config nix ];
-+  nativeBuildInputs = lib.optionals withPlugin [ pkg-config nix ];
-+
-+  cargoBuildFlags = packageFlags;
-+  cargoTestFlags = packageFlags;
- 
-   # Packaging support for making the nix-doc plugin load cleanly as a no-op on
-   # the wrong Nix version (disabling bindnow permits loading libraries
-   # requiring unavailable symbols if they are unreached)
--  hardeningDisable = [ "bindnow" ];
-+  hardeningDisable = lib.optionals withPlugin [ "bindnow" ];
-   # Due to a Rust bug, setting -Z relro-level to anything including "off" on
-   # macOS will cause link errors
--  env = lib.optionalAttrs stdenv.isLinux {
-+  env = lib.optionalAttrs (withPlugin && stdenv.isLinux) {
-     # nix-doc does not use nightly features, however, there is no other way to
-     # set relro-level
-     RUSTC_BOOTSTRAP = 1;
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #279413. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296524
+base-commit: 04e15baaadf09ff9043458d84459d51d94ea2501

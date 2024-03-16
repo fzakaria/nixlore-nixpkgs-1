@@ -1,45 +1,52 @@
-From: "Will Bush" <will.g.bush@gmail.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] check-by-name: Update .envrc to remove deprecated command
-Date: Sat, 16 Mar 2024 02:45:08 +0000
-Message-ID: <296324.patch.d7750c43b281@nixpkgs.nixlore.dev>
-In-Reply-To: <296324@nixpkgs.nixlore.dev>
-References: <296324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkalias: init at 1.0.0
+Date: Sat, 16 Mar 2024 02:50:28 +0000
+Message-ID: <296325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296324/commits/d7750c43b2813e13078d1966654092c0a377fdb1
-X-GitHub-Login: willbush
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296325
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed the following warning:
+## Description of changes
 
-```
-direnv: `nix_direnv_watch_file` is deprecated - use `watch_file`
-```
+Quick'n'dirty tool to make APFS aliases without going via AppleScript. https://github.com/vs49688/mkalias
 
-Which seems to come from here:
+Related to https://github.com/LnL7/nix-darwin/issues/214#issuecomment-1812985641
 
-https://github.com/nix-community/nix-direnv/blob/6455f38a8dcf731dccd69aabef3f85ac962bfa8d/direnvrc#L207
+@vs49688 I hope you don't mind me packaging this neat tool or adding you as a maintainer :))
+## Things done
 
-Seems this check is no longer needed
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-check-by-name: Remove check from .envrc
-
-Co-authored-by: Silvan Mosberger <github@infinisil.com>
 ---
- pkgs/test/nixpkgs-check-by-name/.envrc | 6 ------
- 1 file changed, 6 deletions(-)
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/.envrc b/pkgs/test/nixpkgs-check-by-name/.envrc
-index 4555ccf0921f..1d953f4bd735 100644
---- a/pkgs/test/nixpkgs-check-by-name/.envrc
-+++ b/pkgs/test/nixpkgs-check-by-name/.envrc
-@@ -1,7 +1 @@
--if has nix_direnv_watch_file; then
--  nix_direnv_watch_file default.nix shell.nix
--else
--  watch_file default.nix shell.nix
--fi
--
- use nix
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296325
+base-commit: 48d23182140a54e20f6cd2a6d2ec5c65d338dbd5

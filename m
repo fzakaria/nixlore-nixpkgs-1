@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shell_gpt: 1.0.1 -> 1.4.0
-Date: Sat, 16 Mar 2024 19:01:46 +0000
-Message-ID: <296104.rc1527222635@nixpkgs.nixlore.dev>
-In-Reply-To: <296104.rc1527201212@nixpkgs.nixlore.dev>
-References: <296104@nixpkgs.nixlore.dev> <296104.rc1527201212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] panopticon: mark as broken
+Date: Sat, 16 Mar 2024 19:02:01 +0000
+Message-ID: <296441.merged.1710615721@nixpkgs.nixlore.dev>
+In-Reply-To: <296441@nixpkgs.nixlore.dev>
+References: <296441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296104#discussion_r1527222635
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296441
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/instructor/default.nix b/pkgs/development/python-modules/instructor/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "instructor" ];
-> +
-> +  meta = with lib; {
-> +    description = "Structured outputs for llm";
-> +    homepage = "https://pypi.org/project/instructor/";
-> +    license = licenses.mit;
-
-Done.
+Merged into master as 1defaf2ae2355d3ffb5422b55201b51667c9f02d.

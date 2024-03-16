@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apptainer, singularity: add passthru.tests.manualTests.run-image-hello-cowsay
-Date: Sat, 16 Mar 2024 15:00:55 +0000
-Message-ID: <295810.r1941046160@nixpkgs.nixlore.dev>
-In-Reply-To: <295810@nixpkgs.nixlore.dev>
-References: <295810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Avoid top-level `with` in `pkgs/games`
+Date: Sat, 16 Mar 2024 15:01:40 +0000
+Message-ID: <295949.r1941046275@nixpkgs.nixlore.dev>
+In-Reply-To: <295949@nixpkgs.nixlore.dev>
+References: <295949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295810#pullrequestreview-1941046160
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295949#pullrequestreview-1941046275
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM ! It is a good idea indeed.
+Looks good. Nice catch with the `importJSON`.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>

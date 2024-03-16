@@ -1,18 +1,30 @@
 From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/gatus: init module
-Date: Sat, 16 Mar 2024 16:19:46 +0000
-Message-ID: <294469.c2002035752@nixpkgs.nixlore.dev>
-In-Reply-To: <294469@nixpkgs.nixlore.dev>
-References: <294469@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 16:22:19 +0000
+Message-ID: <294469.rc1527196537@nixpkgs.nixlore.dev>
+In-Reply-To: <294469.patch.f1daa46d4547@nixpkgs.nixlore.dev>
+References: <294469@nixpkgs.nixlore.dev> <294469.patch.f1daa46d4547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294469#issuecomment-2002035752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294469#discussion_r1527196537
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Welcome and thank you for your first contribution :)
+> diff --git a/nixos/modules/services/monitoring/gatus.nix b/nixos/modules/services/monitoring/gatus.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +    mkOption
+> +    mkPackageOptionMD
+> +    types
+> +    ;
+> +in
+> +{
+> +  options = {
+> +    services.gatus = {
 
-Please squash your commits into a single commit and use a proper commit message. 
-See the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions)
+you can remove a level of indent here
+```suggestion
+  options.services.gatus = {
+```

@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.azure-eventgrid: 4.17.0 -> 4.18.0
-Date: Sat, 16 Mar 2024 02:51:19 +0000
-Message-ID: <296327.patch.0312d17eada6@nixpkgs.nixlore.dev>
-In-Reply-To: <296327@nixpkgs.nixlore.dev>
-References: <296327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] darwin.system_cmds: 735.50.6 -> 970.0.4
+Date: Sat, 16 Mar 2024 02:52:28 +0000
+Message-ID: <296321.rc1527028034@nixpkgs.nixlore.dev>
+In-Reply-To: <296321.patch.b55261221775@nixpkgs.nixlore.dev>
+References: <296321@nixpkgs.nixlore.dev> <296321.patch.b55261221775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296327/commits/0312d17eada6a5dab305f8dec01781f2ce4ccfd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296321#discussion_r1527028034
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/azure-eventgrid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/CoreSymbolication/default.nix b/pkgs/os-specific/darwin/CoreSymbolication/default.nix
+> @@ -1,8 +1,33 @@
+> [...]
+> +let
+> +  inherit
+> +    (
+> +      if stdenvNoCC.isx86_64 then
+> +        {
+> +          version = "10.12";
+> +          stubs = darwin-stubs;
+> +        }
 
-diff --git a/pkgs/development/python-modules/azure-eventgrid/default.nix b/pkgs/development/python-modules/azure-eventgrid/default.nix
-index a3588cbe9874..91c140dc7fb8 100644
---- a/pkgs/development/python-modules/azure-eventgrid/default.nix
-+++ b/pkgs/development/python-modules/azure-eventgrid/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "azure-eventgrid";
--  version = "4.17.0";
-+  version = "4.18.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6/bqxCAvewKR5lI6ulFpP3THu9DH1rDEFwsRynDJ6+k=";
-+    hash = "sha256-OQ6Aet78NorIz1TlPdv5pW5ImDINLwH+ZQCk52Y+tJM=";
-   };
- 
-   nativeBuildInputs = [
+can this be defined another way then using the architecture? seems like it will be problematic if we try to get the x64 and aarch64 to be unified.

@@ -1,17 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] celluloid: add youtubeSupport
-Date: Sat, 16 Mar 2024 11:50:40 +0000
-Message-ID: <295818.r1941021721@nixpkgs.nixlore.dev>
-In-Reply-To: <295818@nixpkgs.nixlore.dev>
-References: <295818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
+Date: Sat, 16 Mar 2024 11:59:58 +0000
+Message-ID: <296009.rc1527162275@nixpkgs.nixlore.dev>
+In-Reply-To: <296009.patch.bdc55d2f8671@nixpkgs.nixlore.dev>
+References: <296009@nixpkgs.nixlore.dev> <296009.patch.bdc55d2f8671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295818#pullrequestreview-1941021721
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#discussion_r1527162275
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -44,8 +44,8 @@ in {
+>        '';
+>        apply = steam: steam.override (prev: {
+>          extraEnv = (lib.optionalAttrs (cfg.extraCompatPackages != [ ]) {
+> -            STEAM_EXTRA_COMPAT_TOOLS_PATHS = makeBinPath cfg.extraCompatPackages;
+> -          }) // (prev.extraEnv or {});
+> +          STEAM_EXTRA_COMPAT_TOOLS_PATHS = makeSearchPathOutput "steamcompattool" "" cfg.extraCompatPackages;
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+why don't we also add bin here?

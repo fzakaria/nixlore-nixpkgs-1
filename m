@@ -1,15 +1,18 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libei: fix cross compilation
-Date: Sat, 16 Mar 2024 22:11:49 +0000
-Message-ID: <291857.merged.1710627109@nixpkgs.nixlore.dev>
-In-Reply-To: <291857@nixpkgs.nixlore.dev>
-References: <291857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor flashprog
+Date: Sat, 16 Mar 2024 22:26:01 +0000
+Message-ID: <291897.c2002161049@nixpkgs.nixlore.dev>
+In-Reply-To: <291897@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291857
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#issuecomment-2002161049
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b13c89dfc62779b8845949fe0ebdb53c6f4b25c.
+> P.S.: fixup meta.license
+
+what should be fixed?  the current license was requested by @felixsinger and I think it is correct:
+> flashprog is mainly GPLv2 licensed. So change it back to what it was before.

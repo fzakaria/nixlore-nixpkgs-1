@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.llama-index-multi-modal-llms-openai: 0.10.18 -> 0.10.20
+Subject: [PATCH 1/1] python311Packages.llama-index-agent-openai: 0.10.18 -> 0.10.20
 Date: Sat, 16 Mar 2024 20:55:59 +0000
-Message-ID: <296503.patch.aed2bd59cb09@nixpkgs.nixlore.dev>
-In-Reply-To: <296503@nixpkgs.nixlore.dev>
-References: <296503@nixpkgs.nixlore.dev>
+Message-ID: <296504.patch.60cc6c77dfee@nixpkgs.nixlore.dev>
+In-Reply-To: <296504@nixpkgs.nixlore.dev>
+References: <296504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296503/commits/aed2bd59cb0958ee54527c5bd1b235db0adafe52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296504/commits/60cc6c77dfeedf8a435522080d35d584eed346c0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

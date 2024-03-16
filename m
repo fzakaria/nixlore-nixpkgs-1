@@ -1,15 +1,22 @@
-From: "bwlang" <bwlang@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why do I get GRUB 452 Pointer out of range when upgrading to 23.11?
-Date: Sat, 16 Mar 2024 00:57:39 +0000
-Message-ID: <293038.c2000869099@nixpkgs.nixlore.dev>
-In-Reply-To: <293038@nixpkgs.nixlore.dev>
-References: <293038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.flask-security-too: 5.3.3 -> 5.4.2
+Date: Sat, 16 Mar 2024 06:44:18 +0000
+Message-ID: <292973.rc1527117285@nixpkgs.nixlore.dev>
+In-Reply-To: <292973.rc1525363507@nixpkgs.nixlore.dev>
+References: <292973@nixpkgs.nixlore.dev> <292973.rc1525363507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293038#issuecomment-2000869099
-X-GitHub-Login: bwlang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292973#discussion_r1527117285
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same issue, but discovered that it is not 100% reproducible.  Retrying 4 times resulted in a successful boot (i first went back to older versions, which also showed the same error).
+> diff --git a/pkgs/development/python-modules/flask-security-too/default.nix b/pkgs/development/python-modules/flask-security-too/default.nix
+> @@ -82,6 +71,7 @@ buildPythonPackage rec {
+>      passlib
+>      importlib-resources
+>      wtforms
+> +    freezegun
+
+Your're right! Thanks. I changed it

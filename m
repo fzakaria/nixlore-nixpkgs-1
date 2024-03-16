@@ -1,25 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: fix and simplify stylesheets for the manuals, fix nrd bug
-Date: Sat, 16 Mar 2024 18:49:25 +0000
-Message-ID: <295847.r1941296310@nixpkgs.nixlore.dev>
-In-Reply-To: <295847@nixpkgs.nixlore.dev>
-References: <295847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: 2.7.18.7 -> 2.7.18.8
+Date: Sat, 16 Mar 2024 18:59:38 +0000
+Message-ID: <295562.r1941297341@nixpkgs.nixlore.dev>
+In-Reply-To: <295562@nixpkgs.nixlore.dev>
+References: <295562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295847#pullrequestreview-1941296310
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295562#pullrequestreview-1941297341
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Everything I mentioned above has been addressed, however I spotted a new problem: The options page has odd left/right margins:
+Tested on both darwin.
 
-![image](https://github.com/NixOS/nixpkgs/assets/20525370/c2b402bd-f89f-4a52-ba03-c52a5775e64d)
-
-The empty space on the right is only visible if I scroll. Seems better on smaller screens.
-
-If you have the time to fix this that would be great, but otherwise I can also merge already :)
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Reviewed-by: wegank <wegank@users.noreply.github.com>

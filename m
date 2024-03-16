@@ -1,17 +1,18 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] andromeda-gtk-theme: init at version 0-unstable-2024-03-04
-Date: Sat, 16 Mar 2024 12:30:18 +0000
-Message-ID: <294436.c2001973197@nixpkgs.nixlore.dev>
-In-Reply-To: <294436@nixpkgs.nixlore.dev>
-References: <294436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gatus: init module
+Date: Sat, 16 Mar 2024 16:19:46 +0000
+Message-ID: <294469.c2002035752@nixpkgs.nixlore.dev>
+In-Reply-To: <294469@nixpkgs.nixlore.dev>
+References: <294469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294436#issuecomment-2001973197
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294469#issuecomment-2002035752
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a variation of the theme with standard buttons for window the title bar. Consider including it too. It is available in another branch in the source git repository.
+Hi! Welcome and thank you for your first contribution :)
 
-You can look at the nordic package to see how I have done this for another theme from the same author.
+Please squash your commits into a single commit and use a proper commit message. 
+See the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#commit-conventions)

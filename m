@@ -1,12 +1,12 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] shell_gpt: 1.0.1 -> 1.4.0
-Date: Sat, 16 Mar 2024 16:59:06 +0000
-Message-ID: <296104.rc1527201212@nixpkgs.nixlore.dev>
-In-Reply-To: <296104.patch.5ed4f2a3cb64@nixpkgs.nixlore.dev>
-References: <296104@nixpkgs.nixlore.dev> <296104.patch.5ed4f2a3cb64@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 17:05:22 +0000
+Message-ID: <296104.rc1527202142@nixpkgs.nixlore.dev>
+In-Reply-To: <296104.rc1527201212@nixpkgs.nixlore.dev>
+References: <296104@nixpkgs.nixlore.dev> <296104.rc1527201212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296104#discussion_r1527201212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296104#discussion_r1527202142
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://pypi.org/project/instructor/";
 > +    license = licenses.mit;
 
-Thanks for this! I believe the standard is to point to the source code.
+ homepage = "https://github.com/jxnl/instructor";
+ changelog = "https://github.com/jxnl/instructor/releases/tag/v${version}";
+
+Also note the lack of trailing / on these URLs. It's a nixpkgs standard not flagged by linters.

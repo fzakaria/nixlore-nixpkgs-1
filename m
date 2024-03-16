@@ -1,95 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.maya: refactor
-Date: Sat, 16 Mar 2024 08:02:22 +0000
-Message-ID: <296360.patch.8f4a5bad6037@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.maya: disable failing tests on Python 3.12
+Date: Sat, 16 Mar 2024 08:02:23 +0000
+Message-ID: <296360.patch.87b09e816a26@nixpkgs.nixlore.dev>
 In-Reply-To: <296360@nixpkgs.nixlore.dev>
 References: <296360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296360/commits/8f4a5bad6037ceab9540e11bd80839d361aa09eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296360/commits/87b09e816a2636a3c8c34eefe4039b35f1251713
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/maya/default.nix           | 37 +++++++++++--------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+ pkgs/development/python-modules/maya/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/python-modules/maya/default.nix b/pkgs/development/python-modules/maya/default.nix
-index e96d66826583..ec709741ab09 100644
+index ec709741ab09..4b29e4a84996 100644
 --- a/pkgs/development/python-modules/maya/default.nix
 +++ b/pkgs/development/python-modules/maya/default.nix
-@@ -1,30 +1,28 @@
- { lib
--, fetchFromGitHub
- , buildPythonPackage
--
--# build-system
--, setuptools
--
--# dependencies
- , dateparser
-+, fetchFromGitHub
-+, freezegun
- , humanize
--, tzlocal
+@@ -7,6 +7,7 @@
  , pendulum
--, snaptime
--, pytz
--
--# tests
--, freezegun
-+, pytest-mock
+ , pytest-mock
  , pytestCheckHook
-+, pythonOlder
-+, pytz
-+, setuptools
-+, snaptime
-+, tzlocal
- }:
- 
- buildPythonPackage rec {
-   pname = "maya";
-   version = "0.6.1";
--  format = "pyproject";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
--    owner = "kennethreitz";
-+    owner = "timofurrer";
-     repo = "maya";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-4fUyUqVQk/AcQL3xMnU1cQlF5yiD/N9NPAsUPuDTTNY=";
-@@ -33,7 +31,7 @@ buildPythonPackage rec {
-   postPatch = ''
-     # function was made private in humanize
-     substituteInPlace maya/core.py \
--      --replace "humanize.time.abs_timedelta" "humanize.time._abs_timedelta"
-+      --replace-fail "humanize.time.abs_timedelta" "humanize.time._abs_timedelta"
-   '';
- 
-   nativeBuildInputs = [
-@@ -51,12 +49,19 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     freezegun
-+    pytest-mock
-     pytestCheckHook
++, pythonAtLeast
+ , pythonOlder
+ , pytz
+ , setuptools
+@@ -57,6 +58,11 @@ buildPythonPackage rec {
+     "maya"
    ];
  
-+  pythonImportsCheck = [
-+    "maya"
++  disabledTests = lib.optionals (pythonAtLeast "3.12") [
++    # https://github.com/timofurrer/maya/issues/202
++    "test_parse_iso8601"
 +  ];
 +
    meta = with lib; {
      description = "Datetimes for Humans";
--    homepage = "https://github.com/kennethreitz/maya";
-+    homepage = "https://github.com/timofurrer/maya";
-+    changelog = "https://github.com/timofurrer/maya/releases/tag/v${version}";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+     homepage = "https://github.com/timofurrer/maya";

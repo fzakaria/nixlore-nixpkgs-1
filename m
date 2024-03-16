@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_18: init
-Date: Sat, 16 Mar 2024 02:01:52 +0000
-Message-ID: <296284.c2001107994@nixpkgs.nixlore.dev>
-In-Reply-To: <296284@nixpkgs.nixlore.dev>
-References: <296284@nixpkgs.nixlore.dev>
+Subject: Re: `magma` build failure on x86_64-linux as of `bfaf0a1f`
+Date: Sat, 16 Mar 2024 02:04:04 +0000
+Message-ID: <296293.c2001115963@nixpkgs.nixlore.dev>
+In-Reply-To: <296293@nixpkgs.nixlore.dev>
+References: <296293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296284#issuecomment-2001107994
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296293#issuecomment-2001115963
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @a-n-n-a-l-e-e Alright, I'll rebase this with that. I didn't see that since I'm at NixCon NA and there's WiFi issues here lol.
-
-you might want to be on staging-next and then rebase to master once it merges into master because  c++ code will not compile with this toolchain on master currently.
+Will be closed by https://github.com/NixOS/nixpkgs/pull/296249

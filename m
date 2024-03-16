@@ -1,17 +1,17 @@
-From: "purrpurrn" <purrpurrn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.memo: init at 0-unstable-2023-10-31
-Date: Fri, 15 Mar 2024 21:20:11 +0000
-Message-ID: <288105.c2000453860@nixpkgs.nixlore.dev>
-In-Reply-To: <288105@nixpkgs.nixlore.dev>
-References: <288105@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python/hooks/setuptools-build-hook.sh:_use_`--p?= =?utf-8?q?arallel`_flag_only_for=E2=80=A6?=
+Date: Sat, 16 Mar 2024 18:00:09 +0000
+Message-ID: <288407.c2002066236@nixpkgs.nixlore.dev>
+In-Reply-To: <288407@nixpkgs.nixlore.dev>
+References: <288407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288105#issuecomment-2000453860
-X-GitHub-Login: purrpurrn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288407#issuecomment-2002066236
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be nicer if your commit message didn't contain that gibberish. I'm going to wait a bit to see if someone familiar with mpc scripts in nixpkgs reacts. If not I'll merge.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Nobody reviewed after 3 weeks, can this PR get merged? (Sorry, I will do better in the future when doing a PR)
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3641

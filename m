@@ -1,15 +1,17 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-git-sh: Fix substituting to many `git` occurrences
-Date: Sat, 16 Mar 2024 16:38:52 +0000
-Message-ID: <296261.c2002040866@nixpkgs.nixlore.dev>
-In-Reply-To: <296261@nixpkgs.nixlore.dev>
-References: <296261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langsmith: 0.1.23 -> 0.1.26
+Date: Sat, 16 Mar 2024 16:39:03 +0000
+Message-ID: <296226.r1941146784@nixpkgs.nixlore.dev>
+In-Reply-To: <296226@nixpkgs.nixlore.dev>
+References: <296226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296261#issuecomment-2002040866
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296226#pullrequestreview-1941146784
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the PR. I will review it on Monday.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

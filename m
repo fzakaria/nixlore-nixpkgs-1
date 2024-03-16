@@ -1,23 +1,15 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: fix and simplify stylesheets for the manuals, fix nrd bug
-Date: Sat, 16 Mar 2024 17:40:04 +0000
-Message-ID: <295847.rc1527206588@nixpkgs.nixlore.dev>
-In-Reply-To: <295847.rc1525380803@nixpkgs.nixlore.dev>
-References: <295847@nixpkgs.nixlore.dev> <295847.rc1525380803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skopeo: 1.14.2 -> 1.15.0
+Date: Sat, 16 Mar 2024 18:03:04 +0000
+Message-ID: <296028.merged.1710612184@nixpkgs.nixlore.dev>
+In-Reply-To: <296028@nixpkgs.nixlore.dev>
+References: <296028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295847#discussion_r1527206588
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296028
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py
-> @@ -167,7 +167,7 @@ def test_full() -> None:
->            man(1)
->           </a> reference
-> 
-> -        <a id="b" />some <a id="a" />nested anchors
-> +        <a id="b"></a>some <a id="a"></a>nested anchors
-
-Fixed to emit `span` tags instead! Thanks!
+Merged into master as 699cbdf0e4268bf325842bdf9a2392052ed4655f.

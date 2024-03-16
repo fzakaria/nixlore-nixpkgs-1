@@ -1,56 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.neotest-pest: switch to maintained fork
-Date: Sat, 16 Mar 2024 10:26:08 +0000
-Message-ID: <296383.patch.cda4427a29d6@nixpkgs.nixlore.dev>
-In-Reply-To: <296383@nixpkgs.nixlore.dev>
-References: <296383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/docs: remove docbook support machinery
+Date: Sat, 16 Mar 2024 10:28:31 +0000
+Message-ID: <296384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296383/commits/cda4427a29d6492409d97ced7d0e34112732aad6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296384
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix    | 10 +++++-----
- pkgs/applications/editors/vim/plugins/vim-plugin-names |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 75f34b1d32a9..245d333d3c07 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -6625,14 +6625,14 @@ final: prev:
- 
-   neotest-pest = buildVimPlugin {
-     pname = "neotest-pest";
--    version = "2024-02-16";
-+    version = "2024-03-04";
-     src = fetchFromGitHub {
--      owner = "theutz";
-+      owner = "V13Axel";
-       repo = "neotest-pest";
--      rev = "94ed941af4ea6e7d0caa4de8afbf966f3cfe35e4";
--      sha256 = "1655rpr007ix9z4nxkabnvdk8c0kj080waxddaq656dhdzdj7l1q";
-+      rev = "25501800b5b8da578a03bb178a007d6f8abe7ae3";
-+      sha256 = "sha256-S36yvNrg6rroZbySOt9SKrHGSV6HUgRlSPUh79RNZ7M=";
-     };
--    meta.homepage = "https://github.com/theutz/neotest-pest/";
-+    meta.homepage = "https://github.com/V13Axel/neotest-pest/";
-   };
- 
-   neotest-phpunit = buildVimPlugin {
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 78c923ef87d5..10bf21e16d20 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -555,7 +555,7 @@ https://github.com/jfpedroza/neotest-elixir/,HEAD,
- https://github.com/nvim-neotest/neotest-go/,HEAD,
- https://github.com/MrcJkb/neotest-haskell/,HEAD,
- https://github.com/haydenmeade/neotest-jest/,HEAD,
--https://github.com/theutz/neotest-pest/,HEAD,
-+https://github.com/V13Axel/neotest-pest/,HEAD,
- https://github.com/olimorris/neotest-phpunit/,HEAD,
- https://github.com/nvim-neotest/neotest-plenary/,HEAD,
- https://github.com/nvim-neotest/neotest-python/,HEAD,
+23.11 deprecated the docbook machinery and said 24.05 would remove it.
+
+we now remove it.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296384
+base-commit: 0da20e2b84cff56eaafadd525027a12788f1c009

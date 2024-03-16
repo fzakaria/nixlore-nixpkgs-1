@@ -1,8 +1,8 @@
 From: "need-4-sleep" <need-4-sleep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] espanso: 2.1.8 -> 2.2.1
-Date: Sat, 16 Mar 2024 09:36:10 +0000
-Message-ID: <291484.closed.1710581770@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 09:36:19 +0000
+Message-ID: <291484.reopened.1710581779@nixpkgs.nixlore.dev>
 In-Reply-To: <291484@nixpkgs.nixlore.dev>
 References: <291484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

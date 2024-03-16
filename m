@@ -1,22 +1,17 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `magma` doesn't set GPU_TARGET properly
-Date: Sat, 16 Mar 2024 16:23:17 +0000
-Message-ID: <296458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.10.5 -> 0.10.6
+Date: Sat, 16 Mar 2024 16:25:41 +0000
+Message-ID: <296413.r1941128952@nixpkgs.nixlore.dev>
+In-Reply-To: <296413@nixpkgs.nixlore.dev>
+References: <296413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296458
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296413#pullrequestreview-1941128952
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this check here: https://bitbucket.org/icl/magma/src/e37a7b228a35a6c6ddfeb7c49545d73f913305fa/CMakeLists.txt#lines-388
+Approved.
 
-```cmake
-      if ( GPU_TARGET MATCHES gfx${GFX} )
-```
-
-expects `GPU_TARGET` to start with `gfx`, but nixpkgs sets it with `gfx` stripped
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/296458
+Reviewed-by: chvp <chvp@users.noreply.github.com>

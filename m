@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.textual-universal-directorytree: 1.1.0 -> 1.5.0
-Date: Sat, 16 Mar 2024 05:33:23 +0000
-Message-ID: <296346.patch.b8b5c65b18cf@nixpkgs.nixlore.dev>
-In-Reply-To: <296346@nixpkgs.nixlore.dev>
-References: <296346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] darwin.system_cmds: 735.50.6 -> 970.0.4
+Date: Sat, 16 Mar 2024 05:37:52 +0000
+Message-ID: <296321.rc1527100679@nixpkgs.nixlore.dev>
+In-Reply-To: <296321.patch.25af398f885b@nixpkgs.nixlore.dev>
+References: <296321@nixpkgs.nixlore.dev> <296321.patch.25af398f885b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296346/commits/b8b5c65b18cf59fdcaf5fb9eb449f137a749f0c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296321#discussion_r1527100679
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../textual-universal-directorytree/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build b/pkgs/os-specific/darwin/apple-source-releases/system_cmds/meson.build
+> @@ -0,0 +1,425 @@
+> [...]
+> +# Requires private IOKit APIs
+> +# executable('nvram', install : true, sources : 'nvram/nvram.c')
+> +
+> +custom_target(
+> +	'pagesize',
+> +	capture : true,
+> +	# Replace hard-coded, impure system paths with the output path in the store.
+> +	command : [ sed, '-e', 's|PATH=[^;]*|PATH="@out@/bin"|', '@INPUT@' ],
 
-diff --git a/pkgs/development/python-modules/textual-universal-directorytree/default.nix b/pkgs/development/python-modules/textual-universal-directorytree/default.nix
-index 0e9e3e6d002c..1c911d0795d1 100644
---- a/pkgs/development/python-modules/textual-universal-directorytree/default.nix
-+++ b/pkgs/development/python-modules/textual-universal-directorytree/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "textual-universal-directorytree";
--  version = "1.1.0";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "juftin";
-     repo = "textual-universal-directorytree";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ncQ3IRaZaCv1rMUWT9dkUKo6OAEC5pziMCM7adIBGWo=";
-+    hash = "sha256-hUig0aJWSS0FsgRIrs74/uVaQgH6tczJWO5rj6TVOvQ=";
-   };
- 
-   nativeBuildInputs = [
+can this be done in the the postPatch phase? modifying source in the nix files or patches is pretty common but putting it in the meson file seems non-standard.

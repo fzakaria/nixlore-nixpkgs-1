@@ -1,31 +1,15 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "aquagarced" <aquagarced@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] panopticon: mark as broken
-Date: Sat, 16 Mar 2024 14:59:48 +0000
-Message-ID: <296441.patch.039ecec2bf81@nixpkgs.nixlore.dev>
-In-Reply-To: <296441@nixpkgs.nixlore.dev>
-References: <296441@nixpkgs.nixlore.dev>
+Subject: Re: QtWebEngine fails to compile
+Date: Sat, 16 Mar 2024 15:01:05 +0000
+Message-ID: <296206.c2002012702@nixpkgs.nixlore.dev>
+In-Reply-To: <296206@nixpkgs.nixlore.dev>
+References: <296206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296441/commits/039ecec2bf814e40e2626ac3ff33933acefd6ff8
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296206#issuecomment-2002012702
+X-GitHub-Login: aquagarced
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/panopticon/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/panopticon/default.nix b/pkgs/development/tools/analysis/panopticon/default.nix
-index 4e01fba57798..06fe22a42abd 100644
---- a/pkgs/development/tools/analysis/panopticon/default.nix
-+++ b/pkgs/development/tools/analysis/panopticon/default.nix
-@@ -46,7 +46,6 @@ rustPlatform.buildRustPackage rec {
-     '';
-     license = with licenses; [ gpl3 ];
-     maintainers = with maintainers; [ leenaars ];
--    # never built on aarch64-linux since first introduction in nixpkgs
--    broken = stdenv.isDarwin || (stdenv.isLinux && stdenv.isAarch64);
-+    broken = true; # Added 2024-03-16
-   };
- }
+I suspect this issue may have been the oom killer on the system I was using at the time. Error just seemed too weird, so I tested it. I tried compiling it on a system with the same configuration.nix and 32 GB of ram rather than 16, and it works now. I guess that's my bad, I assumed 16 GBs would've been enough

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kimai: init at 2.10.0
-Date: Sat, 16 Mar 2024 18:26:31 +0000
-Message-ID: <296049.c2002079085@nixpkgs.nixlore.dev>
-In-Reply-To: <296049@nixpkgs.nixlore.dev>
-References: <296049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
+Date: Sat, 16 Mar 2024 18:37:50 +0000
+Message-ID: <296009.r1941295078@nixpkgs.nixlore.dev>
+In-Reply-To: <296009@nixpkgs.nixlore.dev>
+References: <296009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296049#issuecomment-2002079085
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#pullrequestreview-1941295078
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3642
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

@@ -1,25 +1,27 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: fix and simplify stylesheets for the manuals, fix nrd bug
-Date: Sat, 16 Mar 2024 09:37:48 +0000
-Message-ID: <295847.rc1527142427@nixpkgs.nixlore.dev>
-In-Reply-To: <295847.rc1525380803@nixpkgs.nixlore.dev>
-References: <295847@nixpkgs.nixlore.dev> <295847.rc1525380803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
+Date: Sat, 16 Mar 2024 10:33:45 +0000
+Message-ID: <296009.rc1527149332@nixpkgs.nixlore.dev>
+In-Reply-To: <296009.rc1526770074@nixpkgs.nixlore.dev>
+References: <296009@nixpkgs.nixlore.dev> <296009.rc1526770074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295847#discussion_r1527142427
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#discussion_r1527149332
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py b/pkgs/tools/nix/nixos-render-docs/src/tests/test_html.py
-> @@ -167,7 +167,7 @@ def test_full() -> None:
->            man(1)
->           </a> reference
-> 
-> -        <a id="b" />some <a id="a" />nested anchors
-> +        <a id="b"></a>some <a id="a"></a>nested anchors
+> diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +    runHook postBuild
+> +  '';
+> +
+> +  /*
+> +    We use the created releases, and not the tags, for the update script as nix-update loads releases.atom
+> +    that contains both. Sometimes upstream pushes the tags but the Github releases don't get created due to
+> +    CI errors. Last time this happened was on 8-32, where a tag was created but no releases were created.
 
-ok, so you stumbled into bug-compatibility with the docbook toolchain that has since been removed. `[]{...}` is inline *span* syntax in general and, as you noticed, should be turning into `span` tags instead of `a` tags. docbook-xsl did not do this so nrd does not do this either, but if you look further you'll notice that there *are* instances where this syntax is used to produce spans! just grep the nixos manual for `.keycap`.
-
-if you're changing this bit, please change it to use span tags. it's much better that way, not just because the way nrd emit `a` tags for legacy reasons is not even entirely valid in modern html.
+This commit is from @NotAShelf's PR; GH just shows it here because it's not in master.

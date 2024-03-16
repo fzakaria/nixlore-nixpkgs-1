@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdpmake: init at 1.4.1
-Date: Fri, 15 Mar 2024 12:15:58 +0000
-Message-ID: <276732.merged.1710504958@nixpkgs.nixlore.dev>
-In-Reply-To: <276732@nixpkgs.nixlore.dev>
-References: <276732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buttermanager: init at 2.5.1
+Date: Sat, 16 Mar 2024 23:43:32 +0000
+Message-ID: <276937.rc1527352809@nixpkgs.nixlore.dev>
+In-Reply-To: <276937.patch.dfb3450e0286@nixpkgs.nixlore.dev>
+References: <276937@nixpkgs.nixlore.dev> <276937.patch.dfb3450e0286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276732
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#discussion_r1527352809
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d676bbf34d431556f8c8d405f24ff9f5b19677d.
+> diff --git a/pkgs/by-name/bu/buttermanager/package.nix b/pkgs/by-name/bu/buttermanager/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +, fetchFromGitHub
+> +, python3
+> +, qt5
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "buttermanager";
+> +  version = "2.5.0";
+
+https://github.com/egara/buttermanager/releases/tag/2.5.1 got already released ✌🏻

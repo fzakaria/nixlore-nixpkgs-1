@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shell_gpt: 1.0.1 -> 1.4.0
-Date: Sat, 16 Mar 2024 17:37:18 +0000
-Message-ID: <296104.r1941223444@nixpkgs.nixlore.dev>
-In-Reply-To: <296104@nixpkgs.nixlore.dev>
-References: <296104@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_surrealdb:_1.2.1_=E2=86=92_1.3.1?=
+Date: Sat, 16 Mar 2024 17:37:38 +0000
+Message-ID: <296379.c2002058466@nixpkgs.nixlore.dev>
+In-Reply-To: <296379@nixpkgs.nixlore.dev>
+References: <296379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296104#pullrequestreview-1941223444
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296379#issuecomment-2002058466
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is `shell_gpt` a dependency of `instructor`? If not, please move this commit into its own PR.
+Builds fine for me too x86_64 nixos :confused: 
+
+Along with macos 12 x86_64

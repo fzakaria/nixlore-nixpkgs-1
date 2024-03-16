@@ -1,23 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.diffimg: fix test
-Date: Sat, 16 Mar 2024 03:49:55 +0000
-Message-ID: <296323.rc1527056230@nixpkgs.nixlore.dev>
-In-Reply-To: <296323.patch.a6d212c099b2@nixpkgs.nixlore.dev>
-References: <296323@nixpkgs.nixlore.dev> <296323.patch.a6d212c099b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xiu: 0.12.4 -> 0.12.5
+Date: Sat, 16 Mar 2024 03:54:26 +0000
+Message-ID: <296329.merged.1710561266@nixpkgs.nixlore.dev>
+In-Reply-To: <296329@nixpkgs.nixlore.dev>
+References: <296329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296323#discussion_r1527056230
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296329
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/diffimg/default.nix b/pkgs/development/python-modules/diffimg/default.nix
-> @@ -21,7 +22,10 @@ buildPythonPackage rec {
->    # fix offered to upstream https://github.com/nicolashahn/diffimg/pull/6
->    postPatch = ''
->      substituteInPlace diffimg/test.py \
-> -      --replace "from diff import diff" "from diffimg.diff import diff"
-> +      --replace-warn "from diff import diff" "from diffimg.diff import diff"
-
-why not `replace-fail` ?
+Merged into master as 1a30c85ca58fb011441d1dc350b8ed6ef29392b7.

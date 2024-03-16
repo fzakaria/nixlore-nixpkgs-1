@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.types-dateutil: 2.8.19.20240311 -> 2.9.0.20240316
-Date: Sat, 16 Mar 2024 20:15:33 +0000
-Message-ID: <296495.patch.06c4378990a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.types-dateutil: refactor
+Date: Sat, 16 Mar 2024 20:15:34 +0000
+Message-ID: <296495.patch.f4400e005b1a@nixpkgs.nixlore.dev>
 In-Reply-To: <296495@nixpkgs.nixlore.dev>
 References: <296495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296495/commits/06c4378990a48998f9f34baa318e62a422d67c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296495/commits/f4400e005b1a77c32602b2de7b3d7bba1a9bd690
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-dateutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/types-dateutil/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/types-dateutil/default.nix b/pkgs/development/python-modules/types-dateutil/default.nix
-index ff98f62dcdf6..ddcfe897c08b 100644
+index ddcfe897c08b..c02934519ca8 100644
 --- a/pkgs/development/python-modules/types-dateutil/default.nix
 +++ b/pkgs/development/python-modules/types-dateutil/default.nix
-@@ -5,13 +5,13 @@
+@@ -1,12 +1,13 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "types-dateutil";
--  version = "2.8.19.20240311";
-+  version = "2.9.0.20240316";
-   format = "setuptools";
+   version = "2.9.0.20240316";
+-  format = "setuptools";
++  pyproject = true;
  
    src = fetchPypi {
      pname = "types-python-dateutil";
-     inherit version;
--    hash = "sha256-UReCJ7vUy+w13Jrf+/Wdgy8g4JhC19y4xzsWm4eAt8s=";
-+    hash = "sha256-XS8uJAuGkF5AlE3Xh9ttqSY/Deq+8Qdt2u15c1HsAgI=";
+@@ -14,6 +15,10 @@ buildPythonPackage rec {
+     hash = "sha256-XS8uJAuGkF5AlE3Xh9ttqSY/Deq+8Qdt2u15c1HsAgI=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    pythonImportsCheck = [
+     "dateutil-stubs"
+   ];

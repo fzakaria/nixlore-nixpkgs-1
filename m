@@ -1,21 +1,19 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc-ut: package ut dictionary
-Date: Sat, 16 Mar 2024 06:48:19 +0000
-Message-ID: <296035.c2001878291@nixpkgs.nixlore.dev>
-In-Reply-To: <296035@nixpkgs.nixlore.dev>
-References: <296035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: add option to set environment variables
+Date: Sat, 16 Mar 2024 07:02:47 +0000
+Message-ID: <295837.r1940984220@nixpkgs.nixlore.dev>
+In-Reply-To: <295837@nixpkgs.nixlore.dev>
+References: <295837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296035#issuecomment-2001878291
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295837#pullrequestreview-1940984220
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Programmerino Can you implement it in some way like this?
-1. Put all the dictionary files in a separate file, Something like `dictionary.nix`. And make every dictionary a derivation with a single dictionary file as an output. (Maybe using something like fetchzip)
-2. In default.nix, make a for loop and concat all the files and maybe some post-processing if needed.
-3. Replace one of the dictionaries (`dictionary00.txt`?) with the newly created file.
+Approved.
 
-I think this should make this easier to maintain. 
-@gebner @ericsagnes Let me know if there's a better way.
+Changes LGTM, let's merge this now.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

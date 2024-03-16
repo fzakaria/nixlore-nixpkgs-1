@@ -1,13 +1,13 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.arviz: 0.17.0 -> 0.17.1
-Date: Sat, 16 Mar 2024 15:28:02 +0000
-Message-ID: <295744.rc1527189285@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 15:33:51 +0000
+Message-ID: <295744.rc1527190126@nixpkgs.nixlore.dev>
 In-Reply-To: <295744.rc1524092198@nixpkgs.nixlore.dev>
 References: <295744@nixpkgs.nixlore.dev> <295744.rc1524092198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295744#discussion_r1527189285
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295744#discussion_r1527190126
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,5 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    disabled = pythonOlder "3.9";
 
-i think maybe python3.9 is dropped from nixpkgs or will be dropped maybe?
-[edit] hasn't been dropped yet.
+@GaetanLepage You're right, the minimum was only raised in upstream's main branch.

@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shell_gpt: 1.0.1 -> 1.4.0
-Date: Sat, 16 Mar 2024 20:19:07 +0000
-Message-ID: <296104.merged.1710620347@nixpkgs.nixlore.dev>
-In-Reply-To: <296104@nixpkgs.nixlore.dev>
-References: <296104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: 0.0.38 -> 0.0.42
+Date: Sat, 16 Mar 2024 20:28:20 +0000
+Message-ID: <296239.merged.1710620900@nixpkgs.nixlore.dev>
+In-Reply-To: <296239@nixpkgs.nixlore.dev>
+References: <296239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296104
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296239
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92a114aa25bb9036aef4cd9a6d1e6e8732d2cab1.
+Merged into master as 6a44e8d6b261559a97d3f9c4e4fdc87173e781e9.

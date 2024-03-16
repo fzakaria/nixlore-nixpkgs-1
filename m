@@ -1,49 +1,72 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] punes: 0.110 -> 0.111
-Date: Sat, 16 Mar 2024 08:56:00 +0000
-Message-ID: <296369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] punes: 0.110 -> 0.111
+Date: Sat, 16 Mar 2024 08:56:01 +0000
+Message-ID: <296369.patch.708735b8fb28@nixpkgs.nixlore.dev>
+In-Reply-To: <296369@nixpkgs.nixlore.dev>
+References: <296369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296369/commits/708735b8fb288bd0b86ae1dd0c957bf42e4f81ac
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumped, switched to `finalAttrs` & `src.hash`, added `meta.changelog`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/punes/default.nix | 21 ++++++-------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296369
-base-commit: 569825c56a98929a81b82e45fe2d391ba4d42634
+diff --git a/pkgs/applications/emulators/punes/default.nix b/pkgs/applications/emulators/punes/default.nix
+index 529dce536430..d5d56c8ebd55 100644
+--- a/pkgs/applications/emulators/punes/default.nix
++++ b/pkgs/applications/emulators/punes/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , gitUpdater
+ , cmake
+ , pkg-config
+@@ -17,26 +16,17 @@
+ , wrapQtAppsHook
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "punes";
+-  version = "0.110";
++  version = "0.111";
+ 
+   src = fetchFromGitHub {
+     owner = "punesemu";
+     repo = "puNES";
+-    rev = "v${version}";
+-    sha256 = "sha256-+hL168r40aYUjyLbWFXWk9G2srrrG1TH1gLYMliHftU=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-TIXjYkInWV3yVnvXrdHcmeWYeps5TcvkG2Xjg4roIds=";
+   };
+ 
+-  patches = [
+-    # Fixes compilation on aarch64
+-    # Remove when version > 0.110
+-    (fetchpatch {
+-      url = "https://github.com/punesemu/puNES/commit/90dd5bc90412bbd199c2716f67a24aa88b24d80f.patch";
+-      hash = "sha256-/KNpTds4qjwyaTUebWWPlVXfuxVh6M4zOInxUfYztJg=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -72,8 +62,9 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Qt-based Nintendo Entertainment System emulator and NSF/NSFe Music Player";
+     homepage = "https://github.com/punesemu/puNES";
++    changelog = "https://github.com/punesemu/puNES/blob/v${finalAttrs.version}/ChangeLog";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ OPNA2608 ];
+     platforms = with platforms; linux ++ freebsd ++ openbsd ++ windows;
+   };
+-}
++})

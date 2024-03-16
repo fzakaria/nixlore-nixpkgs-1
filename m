@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwl: project migrated from GitHub to Codeberg
-Date: Sat, 16 Mar 2024 19:04:06 +0000
-Message-ID: <296455.merged.1710615846@nixpkgs.nixlore.dev>
-In-Reply-To: <296455@nixpkgs.nixlore.dev>
-References: <296455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.manifestoo-core: 1.4 -> 1.5
+Date: Sat, 16 Mar 2024 19:04:14 +0000
+Message-ID: <296427.merged.1710615854@nixpkgs.nixlore.dev>
+In-Reply-To: <296427@nixpkgs.nixlore.dev>
+References: <296427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296455
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296427
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15de3b2a3ad9f2304bb88b06ff5075ff6374670a.
+Merged into master as a6b28d3e494ee5aad31b20ccbdcd2addf6cf9563.

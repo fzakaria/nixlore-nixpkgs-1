@@ -1,17 +1,22 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-nix: fix the bug of wrong url in the generated nix file when base url does not have trailing slash
-Date: Sat, 16 Mar 2024 12:53:19 +0000
-Message-ID: <295812.r1941030543@nixpkgs.nixlore.dev>
-In-Reply-To: <295812@nixpkgs.nixlore.dev>
-References: <295812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
+Date: Sat, 16 Mar 2024 12:57:44 +0000
+Message-ID: <296009.rc1527169643@nixpkgs.nixlore.dev>
+In-Reply-To: <296009.rc1526782228@nixpkgs.nixlore.dev>
+References: <296009@nixpkgs.nixlore.dev> <296009.rc1526782228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295812#pullrequestreview-1941030543
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#discussion_r1527169643
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+> @@ -309,6 +309,7 @@ in buildFHSEnv rec {
+>        description = "Steam dependencies (dummy package, do not use)";
+>      };
+>  
+> +  passthru.steamargs = args;
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+Can confirm also from my end, steam picks it up correctly and can be used.

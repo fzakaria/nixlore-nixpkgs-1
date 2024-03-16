@@ -1,15 +1,25 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] munge: 0.5.15 -> 0.5.16
-Date: Sat, 16 Mar 2024 06:19:41 +0000
-Message-ID: <296312.merged.1710569981@nixpkgs.nixlore.dev>
-In-Reply-To: <296312@nixpkgs.nixlore.dev>
-References: <296312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] darwin.system_cmds: 735.50.6 -> 970.0.4
+Date: Sat, 16 Mar 2024 06:22:43 +0000
+Message-ID: <296321.rc1527113554@nixpkgs.nixlore.dev>
+In-Reply-To: <296321.rc1527107855@nixpkgs.nixlore.dev>
+References: <296321@nixpkgs.nixlore.dev> <296321.rc1527107855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296312
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296321#discussion_r1527113554
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45055d8ccfee7681bbb7f2965fcd5a499483e543.
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+> @@ -143,5 +143,16 @@ let
+>        });
+>        xcbuild = xcodebuild;
+>      }));
+> +
+> +    darwin-stubs = stdenvNoCC.mkDerivation {
+> +      pname = "darwin-stubs";
+> +      version = "11.0";
+
+sorry -- i ment to highlight version. eg: `inherit (MacOSX-SDK) version;`

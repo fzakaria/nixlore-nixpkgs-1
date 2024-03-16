@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-validate: 0.0.1 -> 0.0.3
-Date: Sat, 16 Mar 2024 18:12:52 +0000
-Message-ID: <296115.merged.1710612772@nixpkgs.nixlore.dev>
-In-Reply-To: <296115@nixpkgs.nixlore.dev>
-References: <296115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cohere: 4.52 -> 4.56
+Date: Sat, 16 Mar 2024 18:13:38 +0000
+Message-ID: <296112.merged.1710612818@nixpkgs.nixlore.dev>
+In-Reply-To: <296112@nixpkgs.nixlore.dev>
+References: <296112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296112
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d017650e32565ad0bd8296165718ea6bbd28d76.
+Merged into master as 534a28ce4890fa4c8e7ac527d8eac1ec46ea188b.

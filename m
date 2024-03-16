@@ -1,23 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: new meta attr for source code repository
-Date: Fri, 15 Mar 2024 22:15:06 +0000
-Message-ID: <293838.c2000573924@nixpkgs.nixlore.dev>
-In-Reply-To: <293838@nixpkgs.nixlore.dev>
-References: <293838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib: use explicit name imports in `lib/generators.nix`
+Date: Sat, 16 Mar 2024 04:48:16 +0000
+Message-ID: <293901.rc1527091826@nixpkgs.nixlore.dev>
+In-Reply-To: <293901.patch.a7b4ee2dbef4@nixpkgs.nixlore.dev>
+References: <293901@nixpkgs.nixlore.dev> <293901.patch.a7b4ee2dbef4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293838#issuecomment-2000573924
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293901#discussion_r1527091826
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me be the devil's advocate here.
+> diff --git a/lib/generators.nix b/lib/generators.nix
+> @@ -14,29 +14,73 @@
+> [...]
+> +    elem
+> +    escape
+> +    filter
+> +    flatten
+> +    foldl
+> +    functionArgs  # Note: not the builtin; considers `__functor` in attrsets.
+> +    generators
+> +    gvariant
 
-What is your goal here, by providing `meta.repository`? It is just an eye-candy view of the VCS? Or is the repository itself?
+`generators` is not used :)
 
-   Will you prefer a webpage ready to be opened in a web browser, like [this GitWeb interface for GCC](https://gcc.gnu.org/git/gitweb.cgi?p=gcc.git) or this [mirror of GNU Emacs](https://github.com/emacs-mirror/emacs)?
+```suggestion
+    gvariant
+```
 
-  Or the URL for the repo ready to be consumed by Git, like this from GCC - git://gcc.gnu.org/git/gcc.git - or this from Emacs - git.savannah.gnu.org/git/emacs.git?
-
-`meta.repository` only makes sense if it can be used as input for a `git` command (or the corresponding for other VCSes).
+`gvariant` here is a bit out of place since it's a sublibrary with nested attributes, but I don't see a problem with it.

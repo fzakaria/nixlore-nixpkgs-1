@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-desktop: init at 1.0.1
-Date: Sat, 16 Mar 2024 14:44:27 +0000
-Message-ID: <296127.rc1527183506@nixpkgs.nixlore.dev>
-In-Reply-To: <296127.rc1526544154@nixpkgs.nixlore.dev>
-References: <296127@nixpkgs.nixlore.dev> <296127.rc1526544154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray: 5.14.1 -> 5.15.0
+Date: Sat, 16 Mar 2024 14:44:50 +0000
+Message-ID: <296355.r1941044232@nixpkgs.nixlore.dev>
+In-Reply-To: <296355@nixpkgs.nixlore.dev>
+References: <296355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296127#discussion_r1527183506
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296355#pullrequestreview-1941044232
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +      --suffix PATH : ${lib.makeBinPath [ xdg-utils coreutils ]}
-> +    )
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Desktop application for Proton Mail";
-> +    homepage = "https://www.proton.me/mail";
-> +    license = licenses.free;
+Approved.
 
-Can you send a link confirming that?
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64. `passthru.tests` pass.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

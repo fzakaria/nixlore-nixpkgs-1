@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-component: 0.10.0 -> 0.10.1
-Date: Sat, 16 Mar 2024 20:46:11 +0000
-Message-ID: <296501.patch.f31809086c87@nixpkgs.nixlore.dev>
-In-Reply-To: <296501@nixpkgs.nixlore.dev>
-References: <296501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_authelia_4.37.5_=E2=86=92_4.38.2?=
+Date: Sat, 16 Mar 2024 20:47:54 +0000
+Message-ID: <296502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296501/commits/f31809086c872b185314e15bb7fbd7ffbd91a4d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296502
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-component/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: `authelia`
+- Latest released version: `4.38.2`
 
-diff --git a/pkgs/development/tools/rust/cargo-component/default.nix b/pkgs/development/tools/rust/cargo-component/default.nix
-index a146011bdaad..2fb1cfa5244a 100644
---- a/pkgs/development/tools/rust/cargo-component/default.nix
-+++ b/pkgs/development/tools/rust/cargo-component/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-component";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "cargo-component";
-     rev = "v${version}";
--    hash = "sha256-tNCR9bQp/6Gw+Ser4TEJ60sp8uHStmFVJjQA0wRFWtU=";
-+    hash = "sha256-1mq6tH3jFzyzQ0nsen9r08RrXMn16O7gOz7GS3nr10I=";
-   };
- 
--  cargoHash = "sha256-37bjpI8iB3xg1aWCNBaU+XQkP5qsl7DIRqRwrJfeQLY=";
-+  cargoHash = "sha256-BtdMsJqAU9Y1QntUBymlYLJdfx9aP7hf/Za8G8D6w54=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Current version on the unstable channel: `4.37.5`
+- Current version on the stable/release channel: `4.37.5`
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@06kellyjac @RaitoBezarius @dit7ya
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296502

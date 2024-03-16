@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "therishidesai" <therishidesai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workout-tracker: init at 0.10.5
-Date: Sat, 16 Mar 2024 09:36:08 +0000
-Message-ID: <296361.c2001928465@nixpkgs.nixlore.dev>
-In-Reply-To: <296361@nixpkgs.nixlore.dev>
-References: <296361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: 0.0.38 -> 0.0.42
+Date: Sat, 16 Mar 2024 09:38:41 +0000
+Message-ID: <296239.r1941004420@nixpkgs.nixlore.dev>
+In-Reply-To: <296239@nixpkgs.nixlore.dev>
+References: <296239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296361#issuecomment-2001928465
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296239#pullrequestreview-1941004420
+X-GitHub-Login: therishidesai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/111
+Reviewed-by: therishidesai <therishidesai@users.noreply.github.com>

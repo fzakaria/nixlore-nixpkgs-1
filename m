@@ -1,50 +1,78 @@
-From: "9R" <9R@users.noreply.github.com>
+From: "9R" <git@9-r.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.epex_spot: init at v2.3.5
-Date: Sat, 16 Mar 2024 08:09:43 +0000
-Message-ID: <296362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant custom_component epex_spot: init at v2.3.5
+Date: Sat, 16 Mar 2024 08:09:44 +0000
+Message-ID: <296362.patch.237a17d0da35@nixpkgs.nixlore.dev>
+In-Reply-To: <296362@nixpkgs.nixlore.dev>
+References: <296362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296362/commits/237a17d0da3569721d5f07917e236d576f379569
 X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds home-assistant custom component [epex_spot](https://github.com/mampfes/ha_epex_spot) at 2.3.5
-Tested with HomeAssistant 24.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../custom-components/default.nix             |  2 +
+ .../custom-components/epex_spot/default.nix   | 39 +++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/epex_spot/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296362
-base-commit: 72ceff62282654d809b05fd7103fae0570b45c18
+diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
+index a87554e02eb1..b5cb0023071e 100644
+--- a/pkgs/servers/home-assistant/custom-components/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/default.nix
+@@ -10,6 +10,8 @@
+ 
+   emporia_vue = callPackage ./emporia_vue {};
+ 
++  epex_spot = callPackage ./epex_spot {};
++
+   govee-lan = callPackage ./govee-lan {};
+ 
+   gpio = callPackage ./gpio {};
+diff --git a/pkgs/servers/home-assistant/custom-components/epex_spot/default.nix b/pkgs/servers/home-assistant/custom-components/epex_spot/default.nix
+new file mode 100644
+index 000000000000..e655a0d788d9
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/epex_spot/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, fetchFromGitHub
++, buildHomeAssistantComponent
++, beautifulsoup4
++}:
++
++buildHomeAssistantComponent rec {
++  owner = "mampfes";
++  domain = "epex_spot";
++  version = "2.3.5";
++
++  src = fetchFromGitHub {
++    owner = "mampfes";
++    repo = "ha_epex_spot";
++    rev = "refs/tags/${version}";
++    hash = "sha256-WmPsFfQm8ChEr41XVgKi2BGwta5aKH9GDz4iIfTAPK4=";
++  };
++
++  propagatedBuildInputs = [
++    beautifulsoup4
++  ];
++
++  postPatch = ''
++    substituteInPlace custom_components/epex_spot/manifest.json --replace-fail 'bs4' 'beautifulsoup4'
++  '';
++
++  #skip phases without activity
++  dontConfigure = true;
++  doCheck = false;
++  dontBuild = true;
++
++  meta = with lib; {
++    changelog = "https://github.com/mampfes/ha_epex_spot/releases/tag/${version}";
++    description = "This component adds electricity prices from stock exchange EPEX Spot to Home Assistant";
++    homepage = "https://github.com/mampfes/ha_epex_spot";
++    maintainers = with maintainers; [ _9R ];
++    license = licenses.mit;
++  };
++}

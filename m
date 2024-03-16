@@ -1,20 +1,32 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "h0lylag" <h0lylag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 5.13.0 -> 5.13.1
-Date: Sat, 16 Mar 2024 19:29:13 +0000
-Message-ID: <296488.c2002099431@nixpkgs.nixlore.dev>
-In-Reply-To: <296488@nixpkgs.nixlore.dev>
-References: <296488@nixpkgs.nixlore.dev>
+Subject: Package request: Bolt
+Date: Sat, 16 Mar 2024 19:29:42 +0000
+Message-ID: <296491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296488#issuecomment-2002099431
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296491
+X-GitHub-Login: h0lylag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296488` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+A third-party game launcher and helper for RuneScape and Old School RuneScape
 
-- texlab
-- texlab.man
+**Metadata**
+
+* homepage URL: https://github.com/Adamcake/Bolt
+* source URL: https://github.com/Adamcake/Bolt
+* license: AGPL-3.0
+* platforms: linux, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296491

@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] MATE 1.28
-Date: Sat, 16 Mar 2024 13:38:24 +0000
-Message-ID: <289062.merged.1710596304@nixpkgs.nixlore.dev>
-In-Reply-To: <289062@nixpkgs.nixlore.dev>
-References: <289062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeself: fix header path error
+Date: Sat, 16 Mar 2024 14:30:48 +0000
+Message-ID: <289436.merged.1710599448@nixpkgs.nixlore.dev>
+In-Reply-To: <289436@nixpkgs.nixlore.dev>
+References: <289436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289062
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289436
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b48b3aaa9f53eefd61c334ece1a08b20f1a2e0c.
+Merged into master as 65fefca2975cb014c5b245d295471212c131d0f0.

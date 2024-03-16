@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grafana: 10.3.3 -> 10.4.0, explicitly declare subPackages, halve build time, reduce closure size by ~11.5%
-Date: Sat, 16 Mar 2024 16:40:58 +0000
-Message-ID: <292997.merged.1710607258@nixpkgs.nixlore.dev>
-In-Reply-To: <292997@nixpkgs.nixlore.dev>
-References: <292997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.references: use `runNixOSTest` instead of `nixosTest`
+Date: Sat, 16 Mar 2024 20:09:25 +0000
+Message-ID: <292759.c2002113185@nixpkgs.nixlore.dev>
+In-Reply-To: <292759@nixpkgs.nixlore.dev>
+References: <292759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292997
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292759#issuecomment-2002113185
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b08f1925bdf2c42d243c8b45d6627f65eb500ba5.
+I just hard-code the attribute path (`tests.trivial-builders.references.testScriptBin`). Changing attribute name / attribute path itself is expected to involve manual fixes. Let's keep it simple.

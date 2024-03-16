@@ -1,36 +1,32 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] texlive.bin.dvisvgm: 3.1.2 -> 3.2.2
-Date: Sat, 16 Mar 2024 15:38:52 +0000
-Message-ID: <296453.patch.76e30a35aeac@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] texlive: 2023.20240114 -> 2023-final
+Date: Sat, 16 Mar 2024 15:38:53 +0000
+Message-ID: <296453.patch.b6cef43dfde8@nixpkgs.nixlore.dev>
 In-Reply-To: <296453@nixpkgs.nixlore.dev>
 References: <296453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296453/commits/76e30a35aeac79ce82364365a527fe2eef51a97d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296453/commits/b6cef43dfde81d1d286729b4c24c5d0824933aa8
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/typesetting/tex/texlive/default.nix |    8 +-
+ .../typesetting/tex/texlive/fixed-hashes.nix  |  524 ++--
+ .../tex/texlive/mtxrun-local-vars.patch       |   91 +
+ .../tex/texlive/tlpdb-overrides.nix           |   13 +-
+ pkgs/tools/typesetting/tex/texlive/tlpdb.nix  | 2449 ++++++++++-------
+ 5 files changed, 1768 insertions(+), 1317 deletions(-)
+ create mode 100644 pkgs/tools/typesetting/tex/texlive/mtxrun-local-vars.patch
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index b2a640f8a4e8..81cf58783ee2 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -328,11 +328,11 @@ context = stdenv.mkDerivation rec {
- 
- dvisvgm = stdenv.mkDerivation rec {
-   pname = "dvisvgm";
--  version = "3.1.2";
-+  version = "3.2.2";
- 
-   src = assert lib.assertMsg (version == texlive.pkgs.dvisvgm.version) "dvisvgm: TeX Live version (${texlive.pkgs.dvisvgm.version}) different from source (${version}), please update dvisvgm"; fetchurl {
-     url = "https://github.com/mgieseki/dvisvgm/releases/download/${version}/dvisvgm-${version}.tar.gz";
--    hash = "sha256-vqeDrf6TG3eUoMMNeQK4Kw1NmtaBbc2KCVqTHNM+rPY=";
-+    hash = "sha256-8GKL6lqjMUXXWwpqbdGPrYibdSc4y8AcGUGPNUc6HQA=";
-   };
- 
-   configureFlags = [
+[nixlore: this patch is 579418 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/fixed-hashes.nix b/pkgs/tools/typesetting/tex/texlive/fixed-hashes.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/mtxrun-local-vars.patch b/pkgs/tools/typesetting/tex/texlive/mtxrun-local-vars.patch
+diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
+diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b6cef43dfde81d1d286729b4c24c5d0824933aa8.patch

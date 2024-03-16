@@ -1,24 +1,20 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komac: init at 2.1.0
-Date: Sat, 16 Mar 2024 07:01:51 +0000
-Message-ID: <296350.c2001881808@nixpkgs.nixlore.dev>
-In-Reply-To: <296350@nixpkgs.nixlore.dev>
-References: <296350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/ollama: add option to set environment variables
+Date: Sat, 16 Mar 2024 07:03:30 +0000
+Message-ID: <296353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296350#issuecomment-2001881808
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296353
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```console
-> nix-shell -p nixpkgs-review --run "nixpkgs-review pr 296350"
-Preparing worktree (detached HEAD a99c3b491973)
+Bot-based backport to `release-23.11`, triggered by a label in #295837.
 
-1 package added:
-komac (init at 2.1.0)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-1 package built:
-komac
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296353
+base-commit: 8ac30a39abc5ea67037dfbf090d6e89f187c6e50

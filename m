@@ -1,68 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "yellowhat" <yellowhat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pydocstyle: fix tests
-Date: Sat, 16 Mar 2024 06:54:32 +0000
-Message-ID: <296351.patch.46b2fc4e2baa@nixpkgs.nixlore.dev>
-In-Reply-To: <296351@nixpkgs.nixlore.dev>
-References: <296351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.29.2 -> 1.29.3
+Date: Sat, 16 Mar 2024 07:01:12 +0000
+Message-ID: <296352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296351/commits/46b2fc4e2baaed4cbc359bfcb5955f83183f87ba
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296352
+X-GitHub-Login: yellowhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pydocstyle/default.nix      | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pydocstyle/default.nix b/pkgs/development/python-modules/pydocstyle/default.nix
-index 72f9f277ae7a..0e0f2a3bdd71 100644
---- a/pkgs/development/python-modules/pydocstyle/default.nix
-+++ b/pkgs/development/python-modules/pydocstyle/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
--, pythonAtLeast
-+, fetchpatch2
- , poetry-core
- , snowballstemmer
- , tomli
-@@ -12,7 +12,7 @@
- buildPythonPackage rec {
-   pname = "pydocstyle";
-   version = "6.3.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -23,6 +23,15 @@ buildPythonPackage rec {
-     hash = "sha256-MjRrnWu18f75OjsYIlOLJK437X3eXnlW8WkkX7vdS6k=";
-   };
- 
-+  patches = [
-+    # https://github.com/PyCQA/pydocstyle/pull/656
-+    (fetchpatch2 {
-+      name = "python312-compat.patch";
-+      url = "https://github.com/PyCQA/pydocstyle/commit/306c7c8f2d863bdc098a65d2dadbd4703b9b16d5.patch";
-+      hash = "sha256-bqnoLz1owzDpFqlZn8z4Z+RzKCYBsI0PqqeOtjLxnMo=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -46,11 +55,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ] ++ passthru.optional-dependencies.toml;
- 
--  disabledTests = lib.optionals (pythonAtLeast "3.12") [
--    "test_simple_fstring"
--    "test_fstring_with_args"
--  ];
--
-   disabledTestPaths = [
-     "src/tests/test_integration.py" # runs pip install
-   ];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296352
+base-commit: 05fae8bb507f52fc083de286bc5aeee8631c99c8

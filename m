@@ -1,29 +1,25 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gatus: init module
-Date: Sat, 16 Mar 2024 16:30:23 +0000
-Message-ID: <294469.rc1527197781@nixpkgs.nixlore.dev>
-In-Reply-To: <294469.patch.f1daa46d4547@nixpkgs.nixlore.dev>
-References: <294469@nixpkgs.nixlore.dev> <294469.patch.f1daa46d4547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 1.5.3 -> 1.6.1
+Date: Sat, 16 Mar 2024 16:36:38 +0000
+Message-ID: <294400.rc1527198432@nixpkgs.nixlore.dev>
+In-Reply-To: <294400.rc1518480480@nixpkgs.nixlore.dev>
+References: <294400@nixpkgs.nixlore.dev> <294400.rc1518480480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294469#discussion_r1527197781
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294400#discussion_r1527198432
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/gatus.nix b/nixos/modules/services/monitoring/gatus.nix
-> @@ -0,0 +1,147 @@
-> [...]
-> +          Type = "simple";
-> +          User = cfg.user;
-> +          Group = cfg.group;
-> +          Restart = "always";
-> +          ExecStart = getExe cfg.package;
-> +          StateDirectory = "gatus";
-> +          SyslogIdentifier = "gatus";
-> +          EnvironmentFile = lib.mkIf (! isNull cfg.environmentFile) cfg.environmentFile;
+> diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
+> @@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoBuildFlags = [ "-p=biome_cli" ];
+>    cargoTestFlags = cargoBuildFlags ++
+> -    # skip a broken test from v1.5.3 release
+> +    # skip a broken test from v1.6.0 release
+>      # this will be removed on the next version
+>      [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
 
-```suggestion
-          EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
-```
+Actually biome fails to build without this

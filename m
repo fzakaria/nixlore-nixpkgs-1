@@ -1,29 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
-Date: Sat, 16 Mar 2024 11:10:30 +0000
-Message-ID: <296009.rc1527154277@nixpkgs.nixlore.dev>
-In-Reply-To: <296009.rc1526780204@nixpkgs.nixlore.dev>
-References: <296009@nixpkgs.nixlore.dev> <296009.rc1526780204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: update version.json hash
+Date: Sat, 16 Mar 2024 11:13:05 +0000
+Message-ID: <295834.c2001952626@nixpkgs.nixlore.dev>
+In-Reply-To: <295834@nixpkgs.nixlore.dev>
+References: <295834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#discussion_r1527154277
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295834#issuecomment-2001952626
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  buildCommand = ''
-> +    runHook preBuild
-> +
-> +    # Provide an error message when adding it to an env
-> +    echo "${finalAttrs.pname} should not be installed into environments. Please use programs.steam.extraCompatPackages." > $out
-> +
-> +    ln -s $src $steamcompattool
-
-> I assume that this should be shown in the build logs, isn't it? I mean buildCommand is run when building the derivation eG on hydra or?
-
-What is "this"?
+superseded by #296203

@@ -1,13 +1,13 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
-Date: Sat, 16 Mar 2024 11:08:03 +0000
-Message-ID: <296009.rc1527153926@nixpkgs.nixlore.dev>
+Date: Sat, 16 Mar 2024 11:10:30 +0000
+Message-ID: <296009.rc1527154277@nixpkgs.nixlore.dev>
 In-Reply-To: <296009.rc1526780204@nixpkgs.nixlore.dev>
 References: <296009@nixpkgs.nixlore.dev> <296009.rc1526780204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#discussion_r1527153926
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#discussion_r1527154277
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    ln -s $src $steamcompattool
 
+> I assume that this should be shown in the build logs, isn't it? I mean buildCommand is run when building the derivation eG on hydra or?
 
-> Which log are you talking about?
-
-I assume that this should be shown in the build logs, isn't it? I mean buildCommand is run when building the derivation eG on hydra or?
+What is "this"?

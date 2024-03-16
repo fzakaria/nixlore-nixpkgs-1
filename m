@@ -1,15 +1,17 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] marimo: init at 0.3.3
-Date: Sat, 16 Mar 2024 14:46:04 +0000
-Message-ID: <294793.c2002008455@nixpkgs.nixlore.dev>
-In-Reply-To: <294793@nixpkgs.nixlore.dev>
-References: <294793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mythtv: 32.0 -> 34.0
+Date: Sat, 16 Mar 2024 16:22:02 +0000
+Message-ID: <294844.r1941124375@nixpkgs.nixlore.dev>
+In-Reply-To: <294844@nixpkgs.nixlore.dev>
+References: <294844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294793#issuecomment-2002008455
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294844#pullrequestreview-1941124375
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bit of clarity, it's not just the app- you can use marimo for managine scripts or just import its UI tools in jupyter
+Approved.
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>

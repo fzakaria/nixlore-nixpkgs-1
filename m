@@ -1,34 +1,20 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python311Packages.crewai
-Date: Sat, 16 Mar 2024 18:00:47 +0000
-Message-ID: <296472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] renode-dts2repl: unstable-2024-02-29 -> unstable-2024-03-12
+Date: Sat, 16 Mar 2024 18:01:12 +0000
+Message-ID: <296473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296472
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296473
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-23.11`, triggered by a label in #296365.
 
-Cutting-edge framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks
-
-Depends on `python311Packages.instructor`: see #287321 (in review)
-
-**Metadata**
-
-* homepage URL:     homepage = "https://github.com/joaomdmoura/crewAI";
-* source URL:     homepage = "https://github.com/joaomdmoura/crewAI";
-* license: mit
-* platforms: all (Python)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/296472
+GitHub: https://github.com/NixOS/nixpkgs/pull/296473
+base-commit: 76df88bc31a4c70680770554c1e5267a8eb363da

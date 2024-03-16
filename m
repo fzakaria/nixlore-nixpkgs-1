@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnf5: 5.1.14 -> 5.1.15
-Date: Sat, 16 Mar 2024 18:19:02 +0000
-Message-ID: <296137.merged.1710613142@nixpkgs.nixlore.dev>
-In-Reply-To: <296137@nixpkgs.nixlore.dev>
-References: <296137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-spanner: 3.43.0 -> 3.44.0
+Date: Sat, 16 Mar 2024 18:19:31 +0000
+Message-ID: <296138.merged.1710613171@nixpkgs.nixlore.dev>
+In-Reply-To: <296138@nixpkgs.nixlore.dev>
+References: <296138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296138
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de93ea3d344986bcb88250739c6254421ed371e0.
+Merged into master as 4fa9222e999aae762370baa9c649ab9ea8023bb6.

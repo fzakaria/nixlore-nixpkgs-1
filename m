@@ -1,39 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.parsel: 1.8.1 -> 1.9.0
-Date: Sat, 16 Mar 2024 08:02:21 +0000
-Message-ID: <296360.patch.63c605f824cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.maya: refactor
+Date: Sat, 16 Mar 2024 08:02:22 +0000
+Message-ID: <296360.patch.8f4a5bad6037@nixpkgs.nixlore.dev>
 In-Reply-To: <296360@nixpkgs.nixlore.dev>
 References: <296360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296360/commits/63c605f824cd4729e3f2bffc4a21e64e89b24caa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296360/commits/8f4a5bad6037ceab9540e11bd80839d361aa09eb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/parsel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/maya/default.nix           | 37 +++++++++++--------
+ 1 file changed, 21 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/parsel/default.nix b/pkgs/development/python-modules/parsel/default.nix
-index 5a779aab12b7..ee817f70665a 100644
---- a/pkgs/development/python-modules/parsel/default.nix
-+++ b/pkgs/development/python-modules/parsel/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/maya/default.nix b/pkgs/development/python-modules/maya/default.nix
+index e96d66826583..ec709741ab09 100644
+--- a/pkgs/development/python-modules/maya/default.nix
++++ b/pkgs/development/python-modules/maya/default.nix
+@@ -1,30 +1,28 @@
+ { lib
+-, fetchFromGitHub
+ , buildPythonPackage
+-
+-# build-system
+-, setuptools
+-
+-# dependencies
+ , dateparser
++, fetchFromGitHub
++, freezegun
+ , humanize
+-, tzlocal
+ , pendulum
+-, snaptime
+-, pytz
+-
+-# tests
+-, freezegun
++, pytest-mock
+ , pytestCheckHook
++, pythonOlder
++, pytz
++, setuptools
++, snaptime
++, tzlocal
+ }:
  
  buildPythonPackage rec {
-   pname = "parsel";
--  version = "1.8.1";
-+  version = "1.9.0";
-   format = "setuptools";
+   pname = "maya";
+   version = "0.6.1";
+-  format = "pyproject";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-r/KOaMmz8akB2ypOPxWNhICjhyTXMo7nUcGk4cGAHjk=";
-+    hash = "sha256-paa8sMX8dBVAujB1Y2/1y5aIUqeMwWroIlDl1Ib6fUg=";
-   };
- 
+   src = fetchFromGitHub {
+-    owner = "kennethreitz";
++    owner = "timofurrer";
+     repo = "maya";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-4fUyUqVQk/AcQL3xMnU1cQlF5yiD/N9NPAsUPuDTTNY=";
+@@ -33,7 +31,7 @@ buildPythonPackage rec {
    postPatch = ''
+     # function was made private in humanize
+     substituteInPlace maya/core.py \
+-      --replace "humanize.time.abs_timedelta" "humanize.time._abs_timedelta"
++      --replace-fail "humanize.time.abs_timedelta" "humanize.time._abs_timedelta"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -51,12 +49,19 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     freezegun
++    pytest-mock
+     pytestCheckHook
+   ];
+ 
++  pythonImportsCheck = [
++    "maya"
++  ];
++
+   meta = with lib; {
+     description = "Datetimes for Humans";
+-    homepage = "https://github.com/kennethreitz/maya";
++    homepage = "https://github.com/timofurrer/maya";
++    changelog = "https://github.com/timofurrer/maya/releases/tag/v${version}";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }

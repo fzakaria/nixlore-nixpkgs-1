@@ -1,306 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] vimPlugins: add several neotest adapters
-Date: Sat, 16 Mar 2024 13:58:41 +0000
-Message-ID: <296402.c2001995360@nixpkgs.nixlore.dev>
-In-Reply-To: <296402@nixpkgs.nixlore.dev>
-References: <296402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qsv: init at 0.131.1
+Date: Sat, 16 Mar 2024 13:59:20 +0000
+Message-ID: <296424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296402#issuecomment-2001995360
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296424
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296402` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package marked as broken and skipped:
+qsv: init at [0.131.1](https://github.com/jqnatividad/qsv/releases/tag/0.131.1).
 
-- lua54Packages.sqlite
+There have been [a](https://github.com/NixOS/nixpkgs/pull/230684) [couple](https://github.com/NixOS/nixpkgs/pull/243808) of tries to get this package into nix but they've both lost momentum (due to hydra build failures/timeouts?). This may be another failed attempt, but I thought I'd give it a go.
 
-  4 packages failed to build:
+## Things done
 
-- lua51Packages.sqlite
-- luaPackages.sqlite (lua52Packages.sqlite)
-- lua53Packages.sqlite
-- luajitPackages.sqlite
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  277 packages built:
+---
 
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.CheckAttach
-- vimPlugins.LazyVim
-- vimPlugins.LeaderF
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.YouCompleteMe
-- vimPlugins.actions-preview-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.ale
-- vimPlugins.alpha-nvim
-- vimPlugins.asyncrun-vim
-- vimPlugins.autosave-nvim
-- vimPlugins.bamboo-nvim
-- vimPlugins.barbar-nvim
-- vimPlugins.base46
-- vimPlugins.bufferline-nvim
-- vimPlugins.bullets-vim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.ccc-nvim
-- vimPlugins.chadtree
-- vimPlugins.cloak-nvim
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-emoji
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.codeium-nvim
-- vimPlugins.codeium-vim
-- vimPlugins.colorbuddy-nvim
-- vimPlugins.compiler-explorer-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.conform-nvim
-- vimPlugins.conjure
-- vimPlugins.copilot-vim
-- vimPlugins.coq-artifacts
-- vimPlugins.coq_nvim
-- vimPlugins.cpsm
-- vimPlugins.crates-nvim
-- vimPlugins.cyberdream-nvim
-- vimPlugins.debugprint-nvim
-- vimPlugins.deepwhite-nvim
-- vimPlugins.defx-nvim
-- vimPlugins.denite-nvim
-- vimPlugins.deol-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-nvim
-- vimPlugins.diffview-nvim
-- vimPlugins.doom-one-nvim
-- vimPlugins.dressing-nvim
-- vimPlugins.dropbar-nvim
-- vimPlugins.edge
-- vimPlugins.elixir-tools-nvim
-- vimPlugins.everforest
-- vimPlugins.executor-nvim
-- vimPlugins.fern-vim
-- vimPlugins.firenvim
-- vimPlugins.flit-nvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-hoogle-vim
-- vimPlugins.fzf-lua
-- vimPlugins.fzf-vim
-- vimPlugins.gitlinker-nvim
-- vimPlugins.go-nvim
-- vimPlugins.hardhat-nvim
-- vimPlugins.harpoon
-- vimPlugins.harpoon2
-- vimPlugins.haskell-scope-highlighting-nvim
-- vimPlugins.haskell-snippets-nvim
-- vimPlugins.hex-nvim
-- vimPlugins.hmts-nvim
-- vimPlugins.hover-nvim
-- vimPlugins.indent-blankline-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lir-nvim
-- vimPlugins.lsp-zero-nvim
-- vimPlugins.lsp_lines-nvim
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.material-vim
-- vimPlugins.mini-nvim
-- vimPlugins.minimap-vim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.modicator-nvim
-- vimPlugins.molten-nvim
-- vimPlugins.multicursors-nvim
-- vimPlugins.ncm2-ultisnips
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neogen
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neoscroll-nvim
-- vimPlugins.neotest
-- vimPlugins.neotest-bash
-- vimPlugins.neotest-dotnet
-- vimPlugins.neotest-foundry
-- vimPlugins.neotest-gradle
-- vimPlugins.neotest-gtest
-- vimPlugins.neotest-haskell
-- vimPlugins.neotest-java
-- vimPlugins.neotest-minitest
-- vimPlugins.neotest-pest
-- vimPlugins.neotest-phpunit
-- vimPlugins.neotest-playwright
-- vimPlugins.neotest-vitest
-- vimPlugins.neotest-zig
-- vimPlugins.night-owl-nvim
-- vimPlugins.nightfly
-- vimPlugins.nightfox-nvim
-- vimPlugins.no-clown-fiesta-nvim
-- vimPlugins.no-neck-pain-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.none-ls-nvim
-- vimPlugins.nordic-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-coverage
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-dap-virtual-text
-- vimPlugins.nvim-highlight-colors
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-metals
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-spectre
-- vimPlugins.nvim-spider
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-parsers.angular
-- vimPlugins.nvim-treesitter-parsers.arduino
-- vimPlugins.nvim-treesitter-parsers.awk
-- vimPlugins.nvim-treesitter-parsers.bash
-- vimPlugins.nvim-treesitter-parsers.beancount
-- vimPlugins.nvim-treesitter-parsers.c
-- vimPlugins.nvim-treesitter-parsers.cmake
-- vimPlugins.nvim-treesitter-parsers.cue
-- vimPlugins.nvim-treesitter-parsers.gitcommit
-- vimPlugins.nvim-treesitter-parsers.gleam
-- vimPlugins.nvim-treesitter-parsers.gotmpl
-- vimPlugins.nvim-treesitter-parsers.gpg
-- vimPlugins.nvim-treesitter-parsers.hcl
-- vimPlugins.nvim-treesitter-parsers.heex
-- vimPlugins.nvim-treesitter-parsers.helm
-- vimPlugins.nvim-treesitter-parsers.html
-- vimPlugins.nvim-treesitter-parsers.java
-- vimPlugins.nvim-treesitter-parsers.javascript
-- vimPlugins.nvim-treesitter-parsers.kotlin
-- vimPlugins.nvim-treesitter-parsers.lua
-- vimPlugins.nvim-treesitter-parsers.markdown
-- vimPlugins.nvim-treesitter-parsers.markdown_inline
-- vimPlugins.nvim-treesitter-parsers.mlir
-- vimPlugins.nvim-treesitter-parsers.nickel
-- vimPlugins.nvim-treesitter-parsers.ocaml
-- vimPlugins.nvim-treesitter-parsers.ocaml_interface
-- vimPlugins.nvim-treesitter-parsers.php
-- vimPlugins.nvim-treesitter-parsers.php_only
-- vimPlugins.nvim-treesitter-parsers.puppet
-- vimPlugins.nvim-treesitter-parsers.python
-- vimPlugins.nvim-treesitter-parsers.query
-- vimPlugins.nvim-treesitter-parsers.racket
-- vimPlugins.nvim-treesitter-parsers.rnoweb
-- vimPlugins.nvim-treesitter-parsers.ruby
-- vimPlugins.nvim-treesitter-parsers.rust
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.scheme
-- vimPlugins.nvim-treesitter-parsers.slint
-- vimPlugins.nvim-treesitter-parsers.solidity
-- vimPlugins.nvim-treesitter-parsers.sourcepawn
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.ssh_config
-- vimPlugins.nvim-treesitter-parsers.swift
-- vimPlugins.nvim-treesitter-parsers.t32
-- vimPlugins.nvim-treesitter-parsers.terraform
-- vimPlugins.nvim-treesitter-parsers.tlaplus
-- vimPlugins.nvim-treesitter-parsers.tsx
-- vimPlugins.nvim-treesitter-parsers.typescript
-- vimPlugins.nvim-treesitter-parsers.vim
-- vimPlugins.nvim-treesitter-parsers.vimdoc
-- vimPlugins.nvim-treesitter-parsers.vue
-- vimPlugins.nvim-treesitter-parsers.wing
-- vimPlugins.nvim-treesitter-parsers.yaml
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ufo
-- vimPlugins.nvim-web-devicons
-- vimPlugins.nvterm
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.oil-nvim
-- vimPlugins.ollama-nvim
-- vimPlugins.omnisharp-extended-lsp-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.onenord-nvim
-- vimPlugins.openingh-nvim
-- vimPlugins.openscad-nvim
-- vimPlugins.orgmode
-- vimPlugins.otter-nvim
-- vimPlugins.overseer-nvim
-- vimPlugins.papercolor-theme
-- vimPlugins.playground
-- vimPlugins.quarto-nvim
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.rose-pine
-- vimPlugins.roslyn-nvim
-- vimPlugins.sg-nvim
-- vimPlugins.smart-splits-nvim
-- vimPlugins.smartcolumn-nvim
-- vimPlugins.smartyank-nvim
-- vimPlugins.ssr
-- vimPlugins.staline-nvim
-- vimPlugins.startup-nvim
-- vimPlugins.suda-vim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-coc-nvim
-- vimPlugins.telescope-file-browser-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.tender-vim
-- vimPlugins.tmux-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.trim-nvim
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.typst-vim
-- vimPlugins.ultisnips
-- vimPlugins.undotree
-- vimPlugins.unison
-- vimPlugins.vifm-vim
-- vimPlugins.vim-CtrlXA
-- vimPlugins.vim-bracketed-paste
-- vimPlugins.vim-dadbod
-- vimPlugins.vim-dadbod-ui
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-fzf-coauthorship
-- vimPlugins.vim-just
-- vimPlugins.vim-lsp-settings
-- vimPlugins.vim-markdown-toc
-- vimPlugins.vim-plug
-- vimPlugins.vim-projectionist
-- vimPlugins.vim-prosession
-- vimPlugins.vim-ps1
-- vimPlugins.vim-sentence-chopper
-- vimPlugins.vim-tabby
-- vimPlugins.vim-table-mode
-- vimPlugins.vim-test
-- vimPlugins.vim-themis
-- vimPlugins.vim-wakatime
-- vimPlugins.vim-xkbswitch
-- vimPlugins.vim-zettel
-- vimPlugins.vimtex
-- vimPlugins.vscode-nvim
-- vimPlugins.wtf-nvim
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296424
+base-commit: 5de1564aed415bf9d0f281461babc2d101dd49ff

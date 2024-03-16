@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] jetty_12: 12.0.5 -> 12.0.7, jetty_11: 11.0.19 -> 11.0.20
-Date: Sat, 16 Mar 2024 18:17:02 +0000
-Message-ID: <296093.merged.1710613022@nixpkgs.nixlore.dev>
-In-Reply-To: <296093@nixpkgs.nixlore.dev>
-References: <296093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnf5: 5.1.14 -> 5.1.15
+Date: Sat, 16 Mar 2024 18:19:02 +0000
+Message-ID: <296137.merged.1710613142@nixpkgs.nixlore.dev>
+In-Reply-To: <296137@nixpkgs.nixlore.dev>
+References: <296137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296137
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a37f1e8b22777d0f9732e8deb43b40fb5029c16a.
+Merged into master as de93ea3d344986bcb88250739c6254421ed371e0.

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman-tui: 0.17.0 -> 0.18.0
-Date: Sat, 16 Mar 2024 12:48:57 +0000
-Message-ID: <296407.patch.2ea8287be175@nixpkgs.nixlore.dev>
-In-Reply-To: <296407@nixpkgs.nixlore.dev>
-References: <296407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: link $lib/lib -> $lib/$targetConfig correctly and consistently
+Date: Sat, 16 Mar 2024 12:52:50 +0000
+Message-ID: <296219.rc1527169123@nixpkgs.nixlore.dev>
+In-Reply-To: <296219.patch.b81284ec71a1@nixpkgs.nixlore.dev>
+References: <296219@nixpkgs.nixlore.dev> <296219.patch.b81284ec71a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296407/commits/2ea8287be175ccaf34d35ada81ce8932b878a59d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296219#discussion_r1527169123
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/podman-tui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/gcc/common/builder.nix b/pkgs/development/compilers/gcc/common/builder.nix
+> @@ -196,6 +197,13 @@ originalAttrs: (stdenv.mkDerivation (finalAttrs: originalAttrs // {
+> [...]
+>      mkdir -p "''${!outputLib}/''${targetConfig}/lib"
+>    '' +
+> +  # if cross-compiling, link from $lib/lib to $lib/${targetConfig}.
+> +  # since native-compiles have $lib/lib as a directory (not a
+> +  # symlink), this ensures that in every case we can assume that
+> +  # $lib/lib contains the .so files
+> +  lib.optionalString (with stdenv; targetPlatform.config != hostPlatform.config) ''
+> +    ln -Ts "''${!outputLib}/''${targetConfig}/lib" $lib/lib
 
-diff --git a/pkgs/applications/virtualization/podman-tui/default.nix b/pkgs/applications/virtualization/podman-tui/default.nix
-index f48a4394f7b3..d6d80461c674 100644
---- a/pkgs/applications/virtualization/podman-tui/default.nix
-+++ b/pkgs/applications/virtualization/podman-tui/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "podman-tui";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman-tui";
-     rev = "v${version}";
--    hash = "sha256-nPSUpGLSuIZMzgvmZtCZ3nqT5b1+0VkCmzPnUMLYkss=";
-+    hash = "sha256-T2hiCRoZqdbcB36Tpy597j7Hc1yeR2MijQbuheENfuA=";
-   };
- 
-   vendorHash = null;
+I'm trying to come up with any adverse side-effects...
+
+I imagine that without this PR we can use some kind of `buildEnv`/`symlinkJoin` to generate FHS prefixes with cross-compilation tools that would somehow approximate what you get with ubuntu-like distributions?..
+
+All in all, I don't see any reason not to merge this, but I lack familiarity with wrapper

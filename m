@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poetryPlugins.poetry-plugin-export: 1.6.0 -> 1.7.0
-Date: Sat, 16 Mar 2024 16:40:30 +0000
-Message-ID: <296462.patch.b9b30333db63@nixpkgs.nixlore.dev>
-In-Reply-To: <296462@nixpkgs.nixlore.dev>
-References: <296462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/scrutiny: Dont enable influxdb when only using scrutiny-collector
+Date: Sat, 16 Mar 2024 16:59:38 +0000
+Message-ID: <296463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296462/commits/b9b30333db6329109b86397544eebd2fc7339aeb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296463
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../poetry/plugins/poetry-plugin-export.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/package-management/poetry/plugins/poetry-plugin-export.nix b/pkgs/tools/package-management/poetry/plugins/poetry-plugin-export.nix
-index b4ede0bdedaa..36929abc9f41 100644
---- a/pkgs/tools/package-management/poetry/plugins/poetry-plugin-export.nix
-+++ b/pkgs/tools/package-management/poetry/plugins/poetry-plugin-export.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "poetry-plugin-export";
--  version = "1.6.0";
-+  version = "1.7.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "python-poetry";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-6U96O0mCQpviBr4I67ZfHytsooXG4oCNTx8YqrrIzYo=";
-+    hash = "sha256-fmgX1/dVH0e3d7FYhOdOnLtjp0mkkaSZm1YW4gxZr74=";
-   };
- 
-   postPatch = ''
+Previously when only activating the scrutiny-collector, the influxdb was also enabled.
+This PR splits the effects from `services.scrutiny.enable` and `services.scrutiny.collector.enable`, to prevent this issue.
+
+Also when testing locally using `nix-build -A nixosTests.scrutiny` the test always failed, because scrutiny tries to access the influxdb Port before it is ready.
+Now `scrutiny.service` is ordered after the `influxdb2.service` if `services.scrutiny.influxdb.enable` is set, which sometimes allows the test to succeed.
+But even after this change, the test is still very flaky for me.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296463
+base-commit: d211b80d2944a41899a6ab24009d9729cca05e49

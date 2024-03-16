@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intune-portal: 1.2401.21-jammy -> 1.2402.12-jammy
-Date: Sat, 16 Mar 2024 18:10:03 +0000
-Message-ID: <296081.merged.1710612603@nixpkgs.nixlore.dev>
-In-Reply-To: <296081@nixpkgs.nixlore.dev>
-References: <296081@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_surrealdb:_1.2.1_=E2=86=92_1.3.1?=
+Date: Sat, 16 Mar 2024 18:10:30 +0000
+Message-ID: <296379.c2002071308@nixpkgs.nixlore.dev>
+In-Reply-To: <296379@nixpkgs.nixlore.dev>
+References: <296379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296081
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296379#issuecomment-2002071308
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10e83d21fa96da1dbd07cbe0091a962244bdd768.
+Looks like some tests are fluky, I've build multiple times on darwin and got 1 failed test `cli_integration::node`.

@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agda: Remove `--local-interfaces` workaround
-Date: Sun, 17 Mar 2024 15:07:25 +0000
-Message-ID: <292126.c2002502613@nixpkgs.nixlore.dev>
-In-Reply-To: <292126@nixpkgs.nixlore.dev>
-References: <292126@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 KMail fails to find akonadi_control
+Date: Sun, 17 Mar 2024 15:12:18 +0000
+Message-ID: <292450.c2002504264@nixpkgs.nixlore.dev>
+In-Reply-To: <292450@nixpkgs.nixlore.dev>
+References: <292450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292126#issuecomment-2002502613
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292450#issuecomment-2002504264
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll test this PR when the new Agda hits the cache.
+That is very strange. Can you try to bisect?

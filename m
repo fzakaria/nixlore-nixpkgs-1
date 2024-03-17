@@ -1,17 +1,24 @@
-From: "leomeinel" <leomeinel@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: glibc-locales
-Date: Sun, 17 Mar 2024 07:51:02 +0000
-Message-ID: <295433.c2002349923@nixpkgs.nixlore.dev>
-In-Reply-To: <295433@nixpkgs.nixlore.dev>
-References: <295433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] vesktop: update tsx dependency to ^4.6.1
+Date: Sun, 17 Mar 2024 10:22:08 +0000
+Message-ID: <295540.rc1527465686@nixpkgs.nixlore.dev>
+In-Reply-To: <295540.rc1522775834@nixpkgs.nixlore.dev>
+References: <295540@nixpkgs.nixlore.dev> <295540.rc1522775834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295433#issuecomment-2002349923
-X-GitHub-Login: leomeinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295540#discussion_r1527465686
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could someone help me with what `/build/build/../glibc-2.38/configure` refers to?
+> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+> @@ -28,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      owner = "Vencord";
+>      repo = "Vesktop";
+>      rev = "v${finalAttrs.version}";
+> -    hash = "sha256-Ot2O5J1wUZAWgdpJNaEUSwtbcNqDdGhzuCtx8Qg+4gg=";
+> +    hash = "sha256-wGOyDGY0FpAVS5+MTiKrOpDyd13ng0RLGAENW5tXuR4=";
+>    };
 
-I'd assume that it refers to [this](https://github.com/NixOS/nixpkgs/blob/8a47d06c77285f3b5a4c58991a5287441c2cee83/pkgs/development/libraries/glibc/common.nix#L238), but it doesn't really make much sense to me why it uses /build from the filesystem root, not some actual build location. `../build` was created before, but not `/build/build` as far as I can tell.
+This was the bump 0.4.4 commit: https://github.com/Vencord/Vesktop/commit/7efa54687a3cb42ab662bc57c7b3ca1d951ace29

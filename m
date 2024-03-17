@@ -1,19 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-kde: 0.2.4 -> 0.2.6
-Date: Sun, 17 Mar 2024 15:01:53 +0000
-Message-ID: <296564.r1941497607@nixpkgs.nixlore.dev>
-In-Reply-To: <296564@nixpkgs.nixlore.dev>
-References: <296564@nixpkgs.nixlore.dev>
+Subject: Re: Package request: llvmPackages_git.libc
+Date: Sun, 17 Mar 2024 15:03:31 +0000
+Message-ID: <296577.c2002501381@nixpkgs.nixlore.dev>
+In-Reply-To: <296577@nixpkgs.nixlore.dev>
+References: <296577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296564#pullrequestreview-1941497607
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296577#issuecomment-2002501381
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I'm pretty sure there's another PR that also does this, but instead of patching it uses a much more radical approach of stubbing out all the tools the installer currently requires but don't actually make sense in a Nix build environment (e.g. wget). I'm hesitant to mark this as an exact duplicate though as there are merits to either approach.
-
-Found it: #294507, though it seems to be still based on 0.2.4
+I can certainly work on this but it probably won't come until the LLVM 18 PR + LLVM git upgrade is merged. I plan on adding other LLVM packages to 18 and git, I could probably make it all in 1 PR for the additional packages or split up but it depends on what @RaitoBezarius prefers since he's the LLVM code owner.

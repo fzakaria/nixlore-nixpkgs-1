@@ -1,29 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "akkesm" <akkesm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
-Date: Sun, 17 Mar 2024 10:11:05 +0000
-Message-ID: <296581.rc1527463818@nixpkgs.nixlore.dev>
-In-Reply-To: <296581.patch.0aaf0ebea125@nixpkgs.nixlore.dev>
-References: <296581@nixpkgs.nixlore.dev> <296581.patch.0aaf0ebea125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passky-desktop: bump electron version
+Date: Sun, 17 Mar 2024 10:11:15 +0000
+Message-ID: <296603.c2002392572@nixpkgs.nixlore.dev>
+In-Reply-To: <296603@nixpkgs.nixlore.dev>
+References: <296603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581#discussion_r1527463818
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296603#issuecomment-2002392572
+X-GitHub-Login: akkesm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/update.py b/pkgs/os-specific/bsd/freebsd/update.py
-> @@ -0,0 +1,178 @@
-> [...]
-> +def handle_commit(
-> +    repo: git.Repo,
-> +    rev: git.objects.commit.Commit,
-> +    ref_name: str,
-> +    ref_type: str,
-> +    supported_refs: typing.List[str],
-> +    old_versions: dict,
-> +):
+Result of `nixpkgs-review pr 296603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-) -> dict[str, Any]:
-```
+  1 package built:
+
+- passky-desktop

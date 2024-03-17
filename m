@@ -1,105 +1,81 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/72] stdenv/freebsd: finish making things eval
-Date: Sun, 17 Mar 2024 07:48:40 +0000
-Message-ID: <296581.patch.3388edea0213@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/72] freebsd: do not use compiler with libs for compiling libc
+Date: Sun, 17 Mar 2024 07:48:41 +0000
+Message-ID: <296581.patch.081de1179e92@nixpkgs.nixlore.dev>
 In-Reply-To: <296581@nixpkgs.nixlore.dev>
 References: <296581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/3388edea0213c9dc15ce9593f914490bc24c23e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/081de1179e92c25732cad8df9f9824ad73fdb34d
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/bsd/freebsd/pkgs/boot-install.nix |  2 +-
- pkgs/os-specific/bsd/freebsd/pkgs/filterSource.nix |  2 +-
- pkgs/stdenv/freebsd/default.nix                    | 13 ++++++++-----
- 3 files changed, 10 insertions(+), 7 deletions(-)
+ pkgs/os-specific/bsd/freebsd/pkgs/csu.nix             | 2 +-
+ pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix | 2 +-
+ pkgs/os-specific/bsd/freebsd/pkgs/libc/package.nix    | 2 +-
+ pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix    | 3 ++-
+ 4 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/boot-install.nix b/pkgs/os-specific/bsd/freebsd/pkgs/boot-install.nix
-index 966489d9aef3..5bf160f23b31 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/boot-install.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/boot-install.nix
-@@ -5,6 +5,6 @@ buildPackages.writeShellScriptBin "boot-install" (
-   freebsd-lib.install-wrapper
-   + ''
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/csu.nix b/pkgs/os-specific/bsd/freebsd/pkgs/csu.nix
+index 0f74d78b1d13..020a08c1d01e 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/csu.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/csu.nix
+@@ -12,7 +12,7 @@
+ }:
  
--    ${buildPackages.netbsd.install}/bin/xinstall "''${args[@]}"
-+    ${buildPackages.coreutils}/bin/install "''${args[@]}"
-   ''
- )
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/filterSource.nix b/pkgs/os-specific/bsd/freebsd/pkgs/filterSource.nix
-index dc215c18aecb..f650b927d4dd 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/filterSource.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/filterSource.nix
-@@ -18,6 +18,6 @@ let
-     lib.concatMapStringsSep "\n" (path: "/${path}") sortedPaths
-   );
- in
--runCommand "${pname}-filtered-src" { nativeBuildInputs = [ pkgsBuildBuild.rsync ]; } ''
-+runCommand "${pname}-filtered-src" { nativeBuildInputs = [ (pkgsBuildBuild.rsync.override { enableZstd = false; enableXXHash = false; enableOpenSSL = false; enableLZ4 = false; }) ]; } ''
-   rsync -a -r --files-from=${filterText} ${source}/ $out
- ''
-diff --git a/pkgs/stdenv/freebsd/default.nix b/pkgs/stdenv/freebsd/default.nix
-index 0773f4ab98b8..da718ea21b06 100644
---- a/pkgs/stdenv/freebsd/default.nix
-+++ b/pkgs/stdenv/freebsd/default.nix
-@@ -262,7 +262,7 @@ in
-         name = "freebsd-boot-1-cc";
-         inherit (prevStage.freebsd) libc;
-         inherit (prevStage) gnugrep coreutils libcxx;
--        runtimeShell = "${prevStage.bashReal}/bin/bash";
-+        runtimeShell = "${prevStage.bash}/bin/bash";
-         expand-response-params = prevStage.expand-response-params;
-         propagateDoc = false;
-         nativeTools = false;
-@@ -282,7 +282,7 @@ in
-           name = "freebsd-boot-1-bintools";
-           inherit (prevStage.freebsd) libc;
-           inherit (prevStage) gnugrep coreutils;
--          runtimeShell = "${prevStage.bashReal}/bin/bash";
-+          runtimeShell = "${prevStage.bash}/bin/bash";
-           expand-response-params = prevStage.expand-response-params;
-           bintools = prevStage.binutils-unwrapped;
-           propagateDoc = false;
-@@ -378,11 +378,12 @@ in
-           name = "freebsd-boot-2-bintools";
-           inherit (prevStage.freebsd) libc;
-           inherit (prevStage) gnugrep coreutils;
-+          runtimeShell = "${prevStage.bashReal}/bin/bash";
-+          expand-response-params = prevStage.expand-response-params;
-           bintools = prevStage.binutils-unwrapped;
-           propagateDoc = false;
-           nativeTools = false;
-           nativeLibc = false;
--          buildPackages = prevStage.buildPackages;
-         };
-       });
-       overrides = self: super: {
-@@ -461,8 +462,9 @@ in
-         inherit lib stdenvNoCC;
-         name = "freebsd-cc";
-         inherit (prevStage.freebsd) libc;
--        inherit (prevStage) gnugrep coreutils;
-+        inherit (prevStage) gnugrep coreutils expand-response-params;
-         inherit (prevStage.llvmPackages) libcxx;
-+        runtimeShell = "${prevStage.bash}/bin/bash";
-         propagateDoc = false;
-         nativeTools = false;
-         nativeLibc = false;
-@@ -481,11 +483,12 @@ in
-           name = "freebsd-bintools";
-           inherit (prevStage.freebsd) libc;
-           inherit (prevStage) gnugrep coreutils;
-+          runtimeShell = "${prevStage.bash}/bin/bash";
-+          expand-response-params = prevStage.expand-response-params;
-           bintools = prevStage.binutils-unwrapped;
-           propagateDoc = false;
-           nativeTools = false;
-           nativeLibc = false;
--          buildPackages = prevStage.buildPackages;
-         };
-       };
-       overrides = self: super: {
+ mkDerivation {
+-  isStatic = true;
++  noLibc = true;
+   path = "lib/csu";
+   extraPaths = [
+     "lib/Makefile.inc"
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix
+index 70734226a54f..a7ceb0cdf384 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/include/package.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ mkDerivation {
+-  isStatic = true;
++  noLibc = true;
+   path = "include";
+ 
+   extraPaths = [
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libc/package.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libc/package.nix
+index 8f2cc976463e..a991e6926582 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/libc/package.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/libc/package.nix
+@@ -21,7 +21,7 @@
+ }:
+ 
+ mkDerivation {
+-  isStatic = true;
++  noLibc = true;
+   pname = "libc";
+   path = "lib/libc";
+   extraPaths =
+diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
+index 10823e6b37fe..eb40a2d12986 100644
+--- a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
++++ b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   stdenvNoCC,
++  stdenvNoLibs,
+   versionData,
+   writeText,
+   patches,
+@@ -21,7 +22,7 @@
+ lib.makeOverridable (
+   attrs:
+   let
+-    stdenv' = if attrs.noCC or false then stdenvNoCC else stdenv;
++    stdenv' = if attrs.noCC or false then stdenvNoCC else if attrs.noLibc or false then stdenvNoLibs else stdenv;
+   in
+   stdenv'.mkDerivation (
+     rec {

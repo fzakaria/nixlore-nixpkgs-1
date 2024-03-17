@@ -1,20 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildDotnetModule doesn't support paths with spaces in them.
-Date: Sun, 17 Mar 2024 10:29:09 +0000
-Message-ID: <296467.c2002398184@nixpkgs.nixlore.dev>
-In-Reply-To: <296467@nixpkgs.nixlore.dev>
-References: <296467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-zsh-completions: 0.5.0 -> 0.5.1
+Date: Sun, 17 Mar 2024 10:34:04 +0000
+Message-ID: <296553.r1941430315@nixpkgs.nixlore.dev>
+In-Reply-To: <296553@nixpkgs.nixlore.dev>
+References: <296553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296467#issuecomment-2002398184
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296553#pullrequestreview-1941430315
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you still have what you tried so far? I'll give it a go.
+Approved.
 
-This is what I could come up with: https://github.com/TomaSajt/nixpkgs/tree/dotnet-space
-Perhaps the passing of the escaped list could be done in a different way.
-I tested this by trying to build this hello world project https://github.com/TomaSajt/dotnet-space-test/
-but got some errors, and I could figure out where they came from
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

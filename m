@@ -1,50 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] silenthound: unstable-2022-09-02 -> 0-unstable-2022-12-14
-Date: Sun, 17 Mar 2024 11:49:37 +0000
-Message-ID: <296621.patch.3a223be67a46@nixpkgs.nixlore.dev>
-In-Reply-To: <296621@nixpkgs.nixlore.dev>
-References: <296621@nixpkgs.nixlore.dev>
+Subject: Re: Package request: amdgpu-proprietary
+Date: Sun, 17 Mar 2024 11:57:44 +0000
+Message-ID: <296585.c2002429473@nixpkgs.nixlore.dev>
+In-Reply-To: <296585@nixpkgs.nixlore.dev>
+References: <296585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296621/commits/3a223be67a46c4cd8e07f187da9714c0e90071a2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296585#issuecomment-2002429473
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/silenthound/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+This request is to add a *metapackage* called amdgpu-proprietary, which should install all drivers, libraries related to AMDGPU, assuming they are already available in nixpkgs.
+If the packages required, are unavailable, should be added to nixpkgs.
 
-diff --git a/pkgs/tools/security/silenthound/default.nix b/pkgs/tools/security/silenthound/default.nix
-index f2915c447675..22ecb946d4a6 100644
---- a/pkgs/tools/security/silenthound/default.nix
-+++ b/pkgs/tools/security/silenthound/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "silenthound";
--  version = "unstable-2022-09-02";
-+  version = "0-unstable-2022-12-14";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "layer8secure";
-     repo = "SilentHound";
--    rev = "44d361f6c95b79bd848603c8050af86db3d072b0";
--    hash = "sha256-6JcU6FIE+9fsMawI1RSNQyx9ubjxmchEKmeg6/kmI4s=";
-+    rev = "f04746aaca29e377c8badcbd6d8f6584deb9e919";
-+    hash = "sha256-alTgo8/aqwERt/JC4W3KodAdyfNZyG3XqCp3z4OpS68=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -36,8 +36,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Tool to enumerate an Active Directory Domain";
-     homepage = "https://github.com/layer8secure/SilentHound";
--    # Unknown license, https://github.com/layer8secure/SilentHound/issues/1
--    license = licenses.unfree;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "silenthound";
-   };
+amdgpu-install package linked earlier is just a packaged bash script.
+* It just adds AMD's official repository in the system
+* And then installs the packages listed in the script. The packages are available in distributions' and/or AMD repos.
+
+In Ubuntu's repo's not all requested packages are available, so the script installs the rest from AMD official repo.
+https://repo.radeon.com/
+
+Obviously I am not asking for a third party repo or a flake. The missing packages should be added to nixpkgs.

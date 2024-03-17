@@ -1,36 +1,23 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ghostscript: 10.3.0 -> 10.3.1
-Date: Sun, 17 Mar 2024 09:44:21 +0000
-Message-ID: <296602.patch.2dcfa4787b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <296602@nixpkgs.nixlore.dev>
-References: <296602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
+Date: Sun, 17 Mar 2024 09:46:06 +0000
+Message-ID: <296581.rc1527458495@nixpkgs.nixlore.dev>
+In-Reply-To: <296581.patch.1fccf6a0e07d@nixpkgs.nixlore.dev>
+References: <296581@nixpkgs.nixlore.dev> <296581.patch.1fccf6a0e07d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296602/commits/2dcfa4787b6fb9fb9e6cb087db382f9ce8556f99
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581#discussion_r1527458495
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/ghostscript/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+> @@ -13,7 +13,7 @@ let
+>      "x86_64-darwin" "i686-darwin" "aarch64-darwin" "armv7a-darwin"
+>  
+>      # FreeBSD
+> -    "i686-freebsd13" "x86_64-freebsd13"
+> +    "i686-freebsd" "x86_64-freebsd"
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 27c6d25fbb84..8410f77d2c07 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -61,11 +61,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "ghostscript${lib.optionalString x11Support "-with-X"}";
--  version = "10.03.0";
-+  version = "10.03.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs${lib.replaceStrings ["."] [""] version}/ghostscript-${version}.tar.xz";
--    hash = "sha512-dNfaWG7vvz+zwIW7TStz7mZ/0K6c/3Ps5hPHfEQxSLhHCG+RgCEkuvkaw1zcg74HGZeZN43vksj72WztfQ7pqA==";
-+    hash = "sha256-FXIS7clrjMxAlHXc4uSYM/tEJ/FQxFUlje2WMsEGq+4=";
-   };
- 
-   patches = [
+Not sure if this was discussed already before but how is ABI compatibility now preserved? I.e. how will be kernel and userland kept in sync?

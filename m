@@ -1,75 +1,136 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Single package fixpoint step 2: introduce `mkPackage`
-Date: Sun, 17 Mar 2024 21:58:21 +0000
-Message-ID: <296769@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] lib: Add encapsulate
+Date: Sun, 17 Mar 2024 21:58:22 +0000
+Message-ID: <296769.patch.2b6800a59b3f@nixpkgs.nixlore.dev>
+In-Reply-To: <296769@nixpkgs.nixlore.dev>
+References: <296769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769/commits/2b6800a59b3f1dc55243692a55232f55e923c8e6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Creates objects that have overlay-based private attrs in their closure.
 
-This provides an alternative to `mkDerivation` - a different interface which solves a significant number of problems.
-
-- Proposal: #273815
-
-- Includes: #158781
-
-- Follows #295378
-
-Features and problems solved:
-- Remove the buggy separation between
-- Decouple [derivations](https://nix.dev/manual/nix/2.25/glossary#gloss-derivation) from [package attrsets](https://nix.dev/manual/nix/2.25/glossary#package-attribute-set) (specifically `mkPackage` will be usable with alternatives to `layers.derivation`)
-  - Facilitate multi-derivation packages, e.g. separate `doc` output to improve bootstrapping and avoid some rebuilds
-  - Facilitate [RFC 92 dynamic derivations](https://github.com/NixOS/rfcs/blob/master/rfcs/0092-plan-dynamism.md) packages
-  - https://github.com/NixOS/nix/issues/6507
-- Clean up the interface of packages
-  - Make attributes more relevant
-  - Incentivize more explicit interfaces, more knowable public interface
-  - Successor of https://github.com/NixOS/nixpkgs/pull/217243
-- Ability to have overridable package variables that do not affect the derivation and aren't in `passthru`
-  - Makes derivation attributes intentional
-- Modularity
-  - Language integrations in `layers` can be combined, e.g. python + javascript in a single derivation
-
-TODO
-- [ ] Port this [fileset layer](https://github.com/NixOS/nix/pull/10995/files#diff-1904adb2564cf5e20a791943a2f426eb6c9525ef341476e729c9325797e8c96bR16-R37). It will be nicer, not having to "unset" things for `derivation`.
-- [ ] rename `setup`, i.e. where known stdenv/setup/mkDerivation arguments go
-- [ ] rebase the old `mkDerivation` interface on top of this?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0067cf4fc2ff48a4cf59e961c1917e9bf2faec36)
 ---
+ lib/default.nix      |  2 +-
+ lib/fixed-points.nix | 90 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 91 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296769
-base-commit: 1d8a3e9ac5f4b752332521d5f0dfeb647fb40f57
+diff --git a/lib/default.nix b/lib/default.nix
+index 849d6ce8f9d6..916aeb735481 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -80,7 +80,7 @@ let
+       genericClosure readFile;
+     inherit (self.fixedPoints) fix fix' converge extends composeExtensions
+       composeManyExtensions makeExtensible makeExtensibleWithCustomName
+-      toExtension;
++      encapsulate toExtension;
+     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
+       getAttrFromPath attrVals attrNames attrValues getAttrs catAttrs filterAttrs
+       filterAttrsRecursive foldlAttrs foldAttrs collect nameValuePair mapAttrs
+diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+index 1de5351d95aa..188ef72d26d6 100644
+--- a/lib/fixed-points.nix
++++ b/lib/fixed-points.nix
+@@ -451,6 +451,96 @@ rec {
+       }
+     );
+ 
++  /*
++    Creates an overridable attrset with encapsulation.
++
++    This is like `makeExtensible`, but only the `public` attribute of the fixed
++    point is returned.
++
++    Synopsis:
++
++        r = encapsulate (final@{extend, ...}: {
++
++          # ... private attributes for `final` ...
++
++          public = {
++            # ... returned attributes for r, in terms of `final` ...
++            inherit extend; # optional, don't invoke too often; see below
++          };
++        })
++
++        s = r.extend (final: previous: {
++
++          # ... updates to private attributes ...
++
++          # optionally
++          public = previous.public // {
++            # ... updates to public attributes ...
++          };
++        })
++
++    = Performance
++
++    The `extend` function evaluates the whole fixed point all over, reusing
++    no "intermediate results" from the existing object.
++    This is necessary, because `final` has changed.
++    So the cost is quadratic; O(n^2) where n = number of chained invocations.
++    This has consequences for interface design.
++    Although enticing, `extend` is not suitable for directly implementing "fluent interfaces", where the caller makes many calls to `extend` via domain-specific "setters" or `with*` functions.
++    Fluent interfaces can not be implemented efficiently in Nix and have very little to offer over attribute sets in terms of usability.*
++
++    Example:
++
++        # cd nixpkgs; nix repl lib
++
++        nix-repl> multiplier = encapsulate (self: {
++          a = 1;
++          b = 1;
++          public = {
++            r = self.a * self.b;
++
++            # Publishing extend makes the attrset open for any kind of change.
++            inherit (self) extend;
++
++            # Instead, or additionally, you can add domain-specific functions.
++            # Offer a single method with multiple arguments, and not a
++            # "fluent interface" of a method per argument, because all extension
++            # functions are called for every `extend`. See the Performance section.
++            withParams = args@{ a ? null, b ? null }: # NB: defaults are not used
++              self.extend (self: super: args);
++
++          };
++        })
++
++        nix-repl> multiplier
++        { extend = «lambda»; r = 1; withParams =«lambda»; }
++
++        nix-repl> multiplier.withParams { a = 42; b = 10; }
++        { extend = «lambda»; r = 420; withParams =«lambda»; }
++
++        nix-repl> multiplier3 = multiplier.extend (self: super: {
++          c = 1;
++          public = super.public // {
++            r = super.public.r * self.c;
++          };
++        })
++
++        nix-repl> multiplier3.extend (self: super: { a = 2; b = 3; c = 10; })
++        { extend = «lambda»; r = 60; withParams =«lambda»; }
++
++    (*) Final note on Fluent APIs: While the asymptotic complexity can be fixed
++        by avoiding overlay extension or perhaps using it only at the end of the
++        chain only, one problem remains. Every method invocation has to produce
++        a new, immutable state value, which means copying the whole state up to
++        that point.
++  */
++  encapsulate =
++    layerZero:
++    let
++      fixed = layerZero ({ extend = f: encapsulate (extends f layerZero); } // fixed);
++    in
++    fixed.public;
++
+   /**
+     Convert to an extending function (overlay).
+ 

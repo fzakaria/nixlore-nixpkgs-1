@@ -1,13 +1,13 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buttermanager: init at 2.5.1
-Date: Sat, 16 Mar 2024 23:43:32 +0000
-Message-ID: <276937.rc1527352809@nixpkgs.nixlore.dev>
-In-Reply-To: <276937.patch.dfb3450e0286@nixpkgs.nixlore.dev>
-References: <276937@nixpkgs.nixlore.dev> <276937.patch.dfb3450e0286@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 02:29:19 +0000
+Message-ID: <276937.rc1527399086@nixpkgs.nixlore.dev>
+In-Reply-To: <276937.rc1527352809@nixpkgs.nixlore.dev>
+References: <276937@nixpkgs.nixlore.dev> <276937.rc1527352809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#discussion_r1527352809
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#discussion_r1527399086
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "buttermanager";
 > +  version = "2.5.0";
 
-https://github.com/egara/buttermanager/releases/tag/2.5.1 got already released ✌🏻
+To be expected, taking 3 months to merge already.
+Thanks for the heads up! Updated.

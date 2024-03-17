@@ -1,17 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lact: 0.5.0 -> 0.5.3
-Date: Sun, 17 Mar 2024 09:10:38 +0000
-Message-ID: <276383.r1941411879@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 09:10:43 +0000
+Message-ID: <276383.merged.1710666643@nixpkgs.nixlore.dev>
 In-Reply-To: <276383@nixpkgs.nixlore.dev>
 References: <276383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276383#pullrequestreview-1941411879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276383
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as cc744fc74a3814b8df2d3f078592b671bbfb3157.

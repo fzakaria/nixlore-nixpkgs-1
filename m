@@ -1,15 +1,15 @@
 From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] Merge pull request #296137 from r-ryantm/auto-update/dnf5
-Date: Sun, 17 Mar 2024 06:57:09 +0000
-Message-ID: <296576.patch.de93ea3d3449@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_067/100]_Merge_pull_request_#296138_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python312Package=E2=80=A6?=
+Date: Sun, 17 Mar 2024 06:57:10 +0000
+Message-ID: <296576.patch.4fa9222e999a@nixpkgs.nixlore.dev>
 In-Reply-To: <296576@nixpkgs.nixlore.dev>
 References: <296576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/de93ea3d344986bcb88250739c6254421ed371e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/4fa9222e999aae762370baa9c649ab9ea8023bb6
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit de93ea3d344986bcb88250739c6254421ed371e0 is a merge and has no patch of its own.]
+[nixlore: commit 4fa9222e999aae762370baa9c649ab9ea8023bb6 is a merge and has no patch of its own.]

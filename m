@@ -1,52 +1,29 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "Peter Becich" <peterbecich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] all-cabal-hashes: 2024-02-12T23:23:22Z->2024-03-16T18:53:56Z
-Date: Sun, 17 Mar 2024 01:04:36 +0000
-Message-ID: <296543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] all-cabal-hashes: 2024-02-12T23:23:22Z->2024-03-16T18:53:56Z
+Date: Sun, 17 Mar 2024 01:04:37 +0000
+Message-ID: <296543.patch.2faa2a60a6a8@nixpkgs.nixlore.dev>
+In-Reply-To: <296543@nixpkgs.nixlore.dev>
+References: <296543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296543/commits/2faa2a60a6a816f6c09134876d55a59c8c26c690
 X-GitHub-Login: peterbecich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-```
-./maintainers/scripts/haskell/update-hackage.sh
-./maintainers/scripts/haskell/regenerate-hackage-packages.sh
-```
-follow-up to https://github.com/NixOS/nixpkgs/pull/294195
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/misc/hackage/pin.json               |    8 +-
+ .../haskell-modules/configuration-common.nix  |    2 +-
+ .../transitive-broken.yaml                    |   11 +-
+ .../haskell-modules/hackage-packages.nix      | 5021 +++++++++++++----
+ 4 files changed, 3893 insertions(+), 1149 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 364540 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/data/misc/hackage/pin.json b/pkgs/data/misc/hackage/pin.json
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296543
-base-commit: 54379021e99027eed2e204d880bd6088652388d8
+The whole patch: https://github.com/NixOS/nixpkgs/commit/2faa2a60a6a816f6c09134876d55a59c8c26c690.patch

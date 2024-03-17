@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/acpid: refactor and add initrd support
-Date: Sat, 16 Mar 2024 00:47:25 +0000
-Message-ID: <277898.c2000833820@nixpkgs.nixlore.dev>
-In-Reply-To: <277898@nixpkgs.nixlore.dev>
-References: <277898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Add YourKit-JavaProfiler
+Date: Sun, 17 Mar 2024 03:26:41 +0000
+Message-ID: <277811.c2002292812@nixpkgs.nixlore.dev>
+In-Reply-To: <277811@nixpkgs.nixlore.dev>
+References: <277811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277898#issuecomment-2000833820
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811#issuecomment-2002292812
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3635
+Bump version to `2023.9-b110`.

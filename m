@@ -1,15 +1,15 @@
 From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] Merge pull request #222640 from r-ryantm/auto-update/sonarr
-Date: Sun, 17 Mar 2024 06:57:04 +0000
-Message-ID: <296576.patch.ad704ecadd20@nixpkgs.nixlore.dev>
-In-Reply-To: <296576@nixpkgs.nixlore.dev>
-References: <296576@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_099/100]_Merge_pull_request_#296374_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python311Package=E2=80=A6?=
+Date: Sun, 17 Mar 2024 06:57:05 +0000
+Message-ID: <296575.patch.b01139b303ac@nixpkgs.nixlore.dev>
+In-Reply-To: <296575@nixpkgs.nixlore.dev>
+References: <296575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/ad704ecadd20d33b730bf3942645051aee66cb08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296575/commits/b01139b303ac73658f0baa36375f5747d889335e
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ad704ecadd20d33b730bf3942645051aee66cb08 is a merge and has no patch of its own.]
+[nixlore: commit b01139b303ac73658f0baa36375f5747d889335e is a merge and has no patch of its own.]

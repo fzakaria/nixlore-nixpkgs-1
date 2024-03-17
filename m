@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimpPlugins.gap: patch ffmpeg to avoid asm error
-Date: Sun, 17 Mar 2024 14:13:15 +0000
-Message-ID: <295257.c2002486065@nixpkgs.nixlore.dev>
-In-Reply-To: <295257@nixpkgs.nixlore.dev>
-References: <295257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgetpaste: 2.33 -> 2.34
+Date: Sun, 17 Mar 2024 14:54:20 +0000
+Message-ID: <295172.merged.1710687260@nixpkgs.nixlore.dev>
+In-Reply-To: <295172@nixpkgs.nixlore.dev>
+References: <295172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295257#issuecomment-2002486065
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295172
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3650
+Merged into master as 478f7ff87c3b1ba591b9bdc64853c61e5aacab67.

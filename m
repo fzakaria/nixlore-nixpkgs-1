@@ -1,15 +1,62 @@
-From: "mikunimaru" <mikunimaru@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc-ut: package ut dictionary
-Date: Sun, 17 Mar 2024 07:15:50 +0000
-Message-ID: <296035.c2002340981@nixpkgs.nixlore.dev>
-In-Reply-To: <296035@nixpkgs.nixlore.dev>
-References: <296035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.47.0 -> 0.48.1
+Date: Sun, 17 Mar 2024 07:38:19 +0000
+Message-ID: <295978.c2002346942@nixpkgs.nixlore.dev>
+In-Reply-To: <295978@nixpkgs.nixlore.dev>
+References: <295978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296035#issuecomment-2002340981
-X-GitHub-Login: mikunimaru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295978#issuecomment-2002346942
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 2.29.5374.102 was released a few days ago; it may be prudent to verify that the build does not encounter errors with this new version as well.
+Result of `nixpkgs-review pr 295978` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- fontpreview
+
+  40 packages built:
+
+- ani-cli
+- arsenal
+- arsenal.dist
+- catcli
+- catcli.dist
+- felix-fm
+- fzf
+- fzf-git-sh
+- fzf-zsh
+- fzf.man
+- license-cli
+- lunarvim
+- mov-cli
+- mov-cli.dist
+- navi
+- python311Packages.pyfzf
+- python311Packages.pyfzf.dist
+- python312Packages.pyfzf
+- python312Packages.pyfzf.dist
+- ripgrep-all
+- spacevim
+- sysz
+- tmuxPlugins.extrakto
+- tmuxPlugins.fuzzback
+- tmuxPlugins.session-wizard
+- tmuxPlugins.tmux-fzf
+- unipicker
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-vim
+- vimPlugins.fzfWrapper
+- vimPlugins.telescope-zoxide
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-zettel
+- vimPlugins.zoxide-vim
+- xmloscopy
+- yazi
+- ytfzf
+- zoxide
+- zsh-forgit

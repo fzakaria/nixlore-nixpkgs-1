@@ -1,15 +1,15 @@
-From: "ifurther" <ifurther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opengfw: init at 0.4.0 (+NixOS module)
-Date: Sat, 16 Mar 2024 15:52:10 +0000
-Message-ID: <290008.c2002027239@nixpkgs.nixlore.dev>
-In-Reply-To: <290008@nixpkgs.nixlore.dev>
-References: <290008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.prometheus-client: 0.19.0 -> 0.20.0
+Date: Sun, 17 Mar 2024 08:19:54 +0000
+Message-ID: <289963.c2002358463@nixpkgs.nixlore.dev>
+In-Reply-To: <289963@nixpkgs.nixlore.dev>
+References: <289963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290008#issuecomment-2002027239
-X-GitHub-Login: ifurther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289963#issuecomment-2002358463
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update the title, and squash comment
+Part of #294305

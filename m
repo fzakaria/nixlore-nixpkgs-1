@@ -1,22 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.foxdot: normalize pname
-Date: Sun, 17 Mar 2024 15:11:59 +0000
-Message-ID: <296522.c2002504150@nixpkgs.nixlore.dev>
-In-Reply-To: <296522@nixpkgs.nixlore.dev>
-References: <296522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nimdow: module updates
+Date: Sun, 17 Mar 2024 15:25:48 +0000
+Message-ID: <296479.c2002508578@nixpkgs.nixlore.dev>
+In-Reply-To: <296479@nixpkgs.nixlore.dev>
+References: <296479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296522#issuecomment-2002504150
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296479#issuecomment-2002508578
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296522` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Looks good!
+> 
+> Could you add a `passthru.tests` reference to `nixosTests.nimdow` in the `nimdow` derivation? In that way, ofborg and other tools would run these tests for new updates.
 
-  4 packages built:
-
-- foxdot (python311Packages.foxdot)
-- foxdot.dist (python311Packages.foxdot.dist)
-- python312Packages.foxdot
-- python312Packages.foxdot.dist
+Yeah, I already had that in progress, just wasn't sure if I should add it to this PR or separately. Added it here now.

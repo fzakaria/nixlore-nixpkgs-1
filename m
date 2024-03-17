@@ -1,29 +1,15 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sharkey wip (dont merge yet)
-Date: Sun, 17 Mar 2024 19:00:09 +0000
-Message-ID: <296697.rc1527591601@nixpkgs.nixlore.dev>
-In-Reply-To: <296697.rc1527588811@nixpkgs.nixlore.dev>
-References: <296697@nixpkgs.nixlore.dev> <296697.rc1527588811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_16: 2.16.2 -> 2.16.3
+Date: Sun, 17 Mar 2024 19:03:33 +0000
+Message-ID: <296670.merged.1710702213@nixpkgs.nixlore.dev>
+In-Reply-To: <296670@nixpkgs.nixlore.dev>
+References: <296670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296697#discussion_r1527591601
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296670
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sharkey/package.nix b/pkgs/by-name/sh/sharkey/package.nix
-> @@ -0,0 +1,184 @@
-> [...]
-> +      exec = "vesktop %U";
-> +      icon = "vesktop";
-> +      startupWMClass = "Vesktop";
-> +      genericName = "Internet Messenger";
-> +      keywords = [ "discord" "vencord" "electron" "chat" ];
-> +      categories = [ "Network" "InstantMessaging" "Chat" ];
-> +    })
-> +  ];
-
-yep ^^
-
-It's already removed @ my version locally :sweat_smile:
+Merged into master as 3a8eeb4c49e57642f006bf963f7cd3c5961a188b.

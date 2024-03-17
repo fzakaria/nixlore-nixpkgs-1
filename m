@@ -1,32 +1,30 @@
-From: "MinerSebas" <scherthan_sebastian@web.de>
+From: "Olivia Crain" <olivia@olivia.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] nixos/scrutiny: Order scrutiny.service after influxdb2.service
-Date: Sun, 17 Mar 2024 06:55:59 +0000
-Message-ID: <296575.patch.2210ac77645b@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] vale: set meta.mainProgram
+Date: Sun, 17 Mar 2024 06:56:00 +0000
+Message-ID: <296575.patch.ae5d5a6b9c57@nixpkgs.nixlore.dev>
 In-Reply-To: <296575@nixpkgs.nixlore.dev>
 References: <296575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296575/commits/2210ac77645b0e72e5f4e916fcf86a45dac23d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296575/commits/ae5d5a6b9c57036092ded4af9fbd2258d47acde7
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/scrutiny.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/text/vale/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/monitoring/scrutiny.nix b/nixos/modules/services/monitoring/scrutiny.nix
-index 35b663fb443d..fbe8ab25299e 100644
---- a/nixos/modules/services/monitoring/scrutiny.nix
-+++ b/nixos/modules/services/monitoring/scrutiny.nix
-@@ -167,7 +167,8 @@ in
-       systemd.services.scrutiny = {
-         description = "Hard Drive S.M.A.R.T Monitoring, Historical Trends & Real World Failure Thresholds";
-         wantedBy = [ "multi-user.target" ];
--        after = [ "network.target" ];
-+        after = [ "network.target" ] ++ lib.optional cfg.influxdb.enable "influxdb2.service";
-+        wants = lib.optional cfg.influxdb.enable "influxdb2.service";
-         environment = {
-           SCRUTINY_VERSION = "1";
-           SCRUTINY_WEB_DATABASE_LOCATION = "/var/lib/scrutiny/scrutiny.db";
+diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
+index f5e02eef3924..cbc2893b1304 100644
+--- a/pkgs/tools/text/vale/default.nix
++++ b/pkgs/tools/text/vale/default.nix
+@@ -30,6 +30,7 @@ buildGoModule rec {
+     description = "A syntax-aware linter for prose built with speed and extensibility in mind";
+     homepage = "https://vale.sh/";
+     changelog = "https://github.com/errata-ai/vale/releases/tag/v${version}";
++    mainProgram = "vale";
+     license = licenses.mit;
+     maintainers = [ maintainers.marsam ];
+   };

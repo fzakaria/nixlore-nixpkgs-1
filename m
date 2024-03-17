@@ -1,47 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] certsync: unstable-2023-04-14 -> 1.5-unstable-2024-03-08
-Date: Sun, 17 Mar 2024 11:58:54 +0000
-Message-ID: <296622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] certsync: unstable-2023-04-14 -> 1.5-unstable-2024-03-08
+Date: Sun, 17 Mar 2024 11:58:55 +0000
+Message-ID: <296622.patch.a23d9bd72933@nixpkgs.nixlore.dev>
+In-Reply-To: <296622@nixpkgs.nixlore.dev>
+References: <296622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296622/commits/a23d9bd72933aa13a996e0a55f2ed8f7dc1b2068
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/certsync/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296622
-base-commit: 9ccf00e28094cccfad4ebe04bd3df9850524c889
+diff --git a/pkgs/tools/security/certsync/default.nix b/pkgs/tools/security/certsync/default.nix
+index 15878c7826fb..e12868ac7f9c 100644
+--- a/pkgs/tools/security/certsync/default.nix
++++ b/pkgs/tools/security/certsync/default.nix
+@@ -5,14 +5,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "certsync";
+-  version = "unstable-2023-04-14";
+-  format = "pyproject";
++  version = "1.5-unstable-2024-03-08";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zblurx";
+     repo = "certsync";
+-    rev = "f3c8b61f0967a6403d4c592dcbfa8921682452a6";
+-    hash = "sha256-7Pzss83jf3zKmgQZki18R47OWn5VniZZ/d4N8JgZs+0=";
++    rev = "712e34c54a63537efd630561aa55dc9d35962c3f";
++    hash = "sha256-YkxEExeu3sBJ93WJGtU5oe3rDS0Ki88vAeGpE23xRwo=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [
+@@ -33,5 +33,6 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "https://github.com/zblurx/certsync";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "certsync";
+   };
+ }

@@ -1,15 +1,30 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "Olivia Crain" <olivia@olivia.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] Merge pull request #296210 from r-ryantm/auto-update/gitlab-ci-local
+Subject: [PATCH 034/100] vale: set meta.mainProgram
 Date: Sun, 17 Mar 2024 06:56:37 +0000
-Message-ID: <296575.patch.09b2d3f5f508@nixpkgs.nixlore.dev>
-In-Reply-To: <296575@nixpkgs.nixlore.dev>
-References: <296575@nixpkgs.nixlore.dev>
+Message-ID: <296576.patch.ae5d5a6b9c57@nixpkgs.nixlore.dev>
+In-Reply-To: <296576@nixpkgs.nixlore.dev>
+References: <296576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296575/commits/09b2d3f5f508e7fe23e5d76b0a73a9c24b61cb59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/ae5d5a6b9c57036092ded4af9fbd2258d47acde7
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 09b2d3f5f508e7fe23e5d76b0a73a9c24b61cb59 is a merge and has no patch of its own.]
+---
+ pkgs/tools/text/vale/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/text/vale/default.nix b/pkgs/tools/text/vale/default.nix
+index f5e02eef3924..cbc2893b1304 100644
+--- a/pkgs/tools/text/vale/default.nix
++++ b/pkgs/tools/text/vale/default.nix
+@@ -30,6 +30,7 @@ buildGoModule rec {
+     description = "A syntax-aware linter for prose built with speed and extensibility in mind";
+     homepage = "https://vale.sh/";
+     changelog = "https://github.com/errata-ai/vale/releases/tag/v${version}";
++    mainProgram = "vale";
+     license = licenses.mit;
+     maintainers = [ maintainers.marsam ];
+   };

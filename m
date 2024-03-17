@@ -1,15 +1,19 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: feature request for Haskell packages: `mark-unbroken.sh` script
-Date: Sun, 17 Mar 2024 06:41:20 +0000
-Message-ID: <293115.c2002332615@nixpkgs.nixlore.dev>
-In-Reply-To: <293115@nixpkgs.nixlore.dev>
-References: <293115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glfw: 3.3.10 -> 3.4
+Date: Sun, 17 Mar 2024 08:30:34 +0000
+Message-ID: <293296.c2002361453@nixpkgs.nixlore.dev>
+In-Reply-To: <293296@nixpkgs.nixlore.dev>
+References: <293296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293115#issuecomment-2002332615
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293296#issuecomment-2002361453
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More discussion about this (preceding comment from @eldritch-cookie) : https://matrix.to/#/!RbXGJhHMsnQcNIDFWN:nixos.org/$CKxMqs4gMT_ZF0PEvEXaORTjQJ7wIW_3LUXZARbogDA?via=nixos.org&via=matrix.org&via=arcticfoxes.net
+> I'm wondering how I could make it run in Wayland instead of XWayland
+
+try overriding prism with `glfw-wayland` (i.e., `prismlauncher.override { glfw = pkgs.glfw-wayland; }`) and enabling native glfw in your instance's settings
+
+we could just remove this package and give `glfw` wayland support, though

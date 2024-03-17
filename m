@@ -1,87 +1,37 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_057/100]_cambalache:_0.16.0_=E2=86=92_0.90.2?=
-Date: Sun, 17 Mar 2024 14:29:03 +0000
-Message-ID: <296666.patch.aa69c6056a27@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_058/100]_loupe:_46.1_=E2=86=92_46.2?=
+Date: Sun, 17 Mar 2024 14:29:04 +0000
+Message-ID: <296666.patch.272624cb6d41@nixpkgs.nixlore.dev>
 In-Reply-To: <296666@nixpkgs.nixlore.dev>
 References: <296666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/aa69c6056a27aaeddd26e7b7661eefb51f9e2e7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/272624cb6d4129403c1b68400f45b0e73fc1434d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blogs.gnome.org/xjuan/2024/04/06/cambalache-0-90-0-released/
+https://gitlab.gnome.org/GNOME/loupe/-/compare/46.1...46.2
 ---
- pkgs/development/tools/cambalache/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/lo/loupe/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/cambalache/default.nix b/pkgs/development/tools/cambalache/default.nix
-index 757ab10583a7..66ee1edbd1d5 100644
---- a/pkgs/development/tools/cambalache/default.nix
-+++ b/pkgs/development/tools/cambalache/default.nix
-@@ -8,11 +8,11 @@
- , gobject-introspection
- , desktop-file-utils
- , shared-mime-info
--, wrapGAppsHook
-+, wrapGAppsHook4
- , glib
- , gtk3
- , gtk4
--, gtksourceview4
-+, gtksourceview5
- , libadwaita
- , libhandy
- , webkitgtk_4_1
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
+index 1cbb7a0b5651..346da941ba2e 100644
+--- a/pkgs/by-name/lo/loupe/package.nix
++++ b/pkgs/by-name/lo/loupe/package.nix
+@@ -22,11 +22,11 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "cambalache";
--  version = "0.16.0";
-+  version = "0.90.2";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "loupe";
+-  version = "46.1";
++  version = "46.2";
  
-   format = "other";
- 
-@@ -30,9 +30,9 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "jpu";
--    repo = pname;
-+    repo = "cambalache";
-     rev = version;
--    sha256 = "sha256-Ha94Ca5a7EUBYuSJvMrLc5895Q2/01/tbKpwlHLmTDc=";
-+    hash = "sha256-m3rearoCFQUzdZMXY2xyKf4dgdq7G4QlUbetrIqW83U=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/loupe/${lib.versions.major finalAttrs.version}/loupe-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-GvOA//Ur3xzOF7ZsJ5hk/hGqUykbc9RJy9+NPiqTA1I=";
++    hash = "sha256-OhWj+c+PiJp+ZC45AimfeSGKkAHAjFY3TgWRT/71qzA=";
    };
  
-   nativeBuildInputs = [
-@@ -42,7 +42,7 @@ python3.pkgs.buildPythonApplication rec {
-     gobject-introspection # for setup hook
-     desktop-file-utils # for update-desktop-database
-     shared-mime-info # for update-mime-database
--    wrapGAppsHook
-+    wrapGAppsHook4
-   ];
- 
-   pythonPath = with python3.pkgs; [
-@@ -54,7 +54,7 @@ python3.pkgs.buildPythonApplication rec {
-     glib
-     gtk3
-     gtk4
--    gtksourceview4
-+    gtksourceview5
-     webkitgtk_4_1
-     webkitgtk_6_0
-     # For extra widgets support.
-@@ -70,8 +70,8 @@ python3.pkgs.buildPythonApplication rec {
-     # those programs are used at runtime not build time
-     # https://gitlab.gnome.org/jpu/cambalache/-/blob/0.12.1/meson.build#L79-80
-     substituteInPlace ./meson.build \
--      --replace "find_program('broadwayd', required: true)" "" \
--      --replace "find_program('gtk4-broadwayd', required: true)" ""
-+      --replace-fail "find_program('broadwayd', required: true)" "" \
-+      --replace-fail "find_program('gtk4-broadwayd', required: true)" ""
-   '';
- 
-   preFixup = ''
+   patches = [

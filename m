@@ -1,37 +1,37 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_058/100]_loupe:_46.1_=E2=86=92_46.2?=
-Date: Sun, 17 Mar 2024 14:29:04 +0000
-Message-ID: <296666.patch.272624cb6d41@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_059/100]_gnome.file-roller:_44_=E2=86=92_44.1?=
+Date: Sun, 17 Mar 2024 14:29:05 +0000
+Message-ID: <296666.patch.d09bc10dfb27@nixpkgs.nixlore.dev>
 In-Reply-To: <296666@nixpkgs.nixlore.dev>
 References: <296666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/272624cb6d4129403c1b68400f45b0e73fc1434d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/d09bc10dfb277130b68b17f112c45da7702c4afd
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/loupe/-/compare/46.1...46.2
+https://gitlab.gnome.org/GNOME/file-roller/-/compare/44...44.1
 ---
- pkgs/by-name/lo/loupe/package.nix | 4 ++--
+ pkgs/desktops/gnome/apps/file-roller/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
-index 1cbb7a0b5651..346da941ba2e 100644
---- a/pkgs/by-name/lo/loupe/package.nix
-+++ b/pkgs/by-name/lo/loupe/package.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/desktops/gnome/apps/file-roller/default.nix b/pkgs/desktops/gnome/apps/file-roller/default.nix
+index 144939657b88..3630b5000d97 100644
+--- a/pkgs/desktops/gnome/apps/file-roller/default.nix
++++ b/pkgs/desktops/gnome/apps/file-roller/default.nix
+@@ -26,11 +26,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "loupe";
--  version = "46.1";
-+  version = "46.2";
+   pname = "file-roller";
+-  version = "44";
++  version = "44.1";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/loupe/${lib.versions.major finalAttrs.version}/loupe-${finalAttrs.version}.tar.xz";
--    hash = "sha256-GvOA//Ur3xzOF7ZsJ5hk/hGqUykbc9RJy9+NPiqTA1I=";
-+    hash = "sha256-OhWj+c+PiJp+ZC45AimfeSGKkAHAjFY3TgWRT/71qzA=";
+     url = "mirror://gnome/sources/file-roller/${lib.versions.major finalAttrs.version}/file-roller-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-WxwOai5951OSvUJFUMHlZD3Rz2wzP7HtanZBmilQeqQ=";
++    hash = "sha256-JQz1Uc/LEqZwyorflT4GgfHJt27gnZRYsgIDxiYCxIc=";
    };
  
-   patches = [
+   nativeBuildInputs = [

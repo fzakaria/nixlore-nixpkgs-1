@@ -1,49 +1,25 @@
 From: "PgBiel" <PgBiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
-Date: Sat, 16 Mar 2024 23:02:07 +0000
-Message-ID: <284010.c2002172378@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 00:19:21 +0000
+Message-ID: <284010.c2002201188@nixpkgs.nixlore.dev>
 In-Reply-To: <284010@nixpkgs.nixlore.dev>
 References: <284010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-2002172378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-2002201188
 X-GitHub-Login: PgBiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How would I go about using this patched version when compiling Zed ?
+Of note, now that I've managed to compile Zed, I've been getting this error when trying to start it up (appears to be due to https://github.com/zed-industries/zed/pull/8314):
 
-My setup for this was actually (comparatively) a bit clunky, as I basically forked the zed branch in https://github.com/tree-sitter/tree-sitter, applied the patch, then forked Zed, changed Cargo.toml to point to my tree-sitter fork, updated Cargo.lock with `cargo update`, updated `package.nix` and `Cargo.lock` in the PR to point to my Zed fork and use the correct hashes (by replacing them with empty strings and copying and pasting the correct hash values), and that was it.
-
-But there's a simpler way to do this using Nix's patching capabilities. It took me a bit, but I could reduce the steps to these:
-
-1. Create the file `treeSitterPatch.patch` alongside this PR's files (i.e. in the same folder as `package.nix`) with the following contents:
-
-```diff
-diff --git a/binding_rust/lib.rs b/binding_rust/lib.rs
-index 65bed75b..0ec9a8a0 100644
---- a/binding_rust/lib.rs
-+++ b/binding_rust/lib.rs
-@@ -44,7 +44,6 @@ pub const LANGUAGE_VERSION: usize = ffi::TREE_SITTER_LANGUAGE_VERSION as usize;
- pub const MIN_COMPATIBLE_LANGUAGE_VERSION: usize =
-     ffi::TREE_SITTER_MIN_COMPATIBLE_LANGUAGE_VERSION as usize;
-
--pub const ALLOC_HEADER: &str = include_str!("../../cli/src/generate/templates/alloc.h");
- pub const ARRAY_HEADER: &str = include_str!("../src/array.h");
- pub const PARSER_HEADER: &str = include_str!("../src/parser.h");
+```rs
+thread 'main' panicked at crates/gpui/src/platform/linux/wayland/client.rs:100:49:
+called `Result::unwrap()` on an `Err` value: NoWaylandLib
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-2. Add the following attribute to the derivation in `package.nix`:
+I've managed to fix it by following the instructions here (in particular, updating `LD_LIBRARY_PATH`): https://github.com/emilk/egui/discussions/1587#discussioncomment-2698797
 
-```nix
-  prePatch = ''
-    patch -p1 -d $cargoDepsCopy/tree-sitter-0.20.100 -i ${./treeSitterPatch.patch}
-  '';
-```
-
-3. Done, Zed should now build properly.
-
-That should work while their tree-sitter version isn't updated to 0.22+.
-
-(**EDIT:** I was using `$NIX_BUILD_TOP/cargo-vendor-dir/tree-sitter-0.20.100`, but it appears that's discouraged, as outlined in https://github.com/NixOS/nixpkgs/pull/191251 , so I switched to `$cargoDepsCopy/tree-sitter-0.20.100` instead. Let me know if it doesn't work.)
+So, it's possible that we will need to update the `patchelf` line to also include `wayland` (that was enough when testing with `LD_LIBRARY_PATH`). There seems to be some precedent here: https://github.com/NixOS/nixpkgs/blob/517ad046291c38eea60f63fd912b96f95285d27c/pkgs/applications/misc/pw-viz/default.nix#L52

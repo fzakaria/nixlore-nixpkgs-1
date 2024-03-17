@@ -1,87 +1,52 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/72] freebsd: fix infinite recursion; remove premature drm stuff; add libncurses
-Date: Sun, 17 Mar 2024 07:48:30 +0000
-Message-ID: <296581.patch.c2820785c276@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/72] bintools-wrapper, cc-wrapper: do not propagate outputsToInstall
+Date: Sun, 17 Mar 2024 07:48:31 +0000
+Message-ID: <296581.patch.2ab4ef286d21@nixpkgs.nixlore.dev>
 In-Reply-To: <296581@nixpkgs.nixlore.dev>
 References: <296581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/c2820785c2764980a0db7b142e7168e60d25f021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/2ab4ef286d21a69e49ad6728e0ffea2ab587ec1e
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* I do not understand why these errors are manifesting in the way they
+  are but checkMeta is claiming they are being set to bad values.
 ---
- .../bsd/freebsd/by-name/libncurses.nix        | 22 +++++++++++++++++++
- pkgs/os-specific/bsd/freebsd/default.nix      | 16 ++++++--------
- 2 files changed, 29 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/os-specific/bsd/freebsd/by-name/libncurses.nix
+ pkgs/build-support/bintools-wrapper/default.nix | 3 +--
+ pkgs/build-support/cc-wrapper/default.nix       | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/by-name/libncurses.nix b/pkgs/os-specific/bsd/freebsd/by-name/libncurses.nix
-new file mode 100644
-index 000000000000..73a96027cf74
---- /dev/null
-+++ b/pkgs/os-specific/bsd/freebsd/by-name/libncurses.nix
-@@ -0,0 +1,22 @@
-+{ lib, hostVersion, mkDerivation, libncurses-tinfo, ...}:
-+mkDerivation {
-+  path = "lib/ncurses/ncurses";
-+  extraPaths = ["lib/ncurses" "contrib/ncurses" "lib/Makefile.inc"];
-+  #patches = /${patchesRoot}/tinfo-host-cc.patch;
-+  #CC_HOST = "${pkgsBuildBuild.stdenv.cc}/bin/cc";
-+  MK_TESTS = "no";
-+  clangFixup = true;
-+  preBuild = lib.optionalString (hostVersion != "13.2") ''
-+    make -C ../tinfo $makeFlags curses.h ncurses_dll.h ncurses_def.h
-+  '';
-+  buildInputs = lib.optionals (hostVersion != "13.2") [libncurses-tinfo];
-+
-+  # some packages depend on libncursesw.so.8
-+  postInstall = ''
-+    ln -s $out/lib/libncursesw.so.9 $out/lib/libncursesw.so.8
-+  '';
-+
-+  #makeFlags = [
-+  #  "STRIP=-s" # flag to install, not command
-+  #] ++ lib.optional (!stdenv.hostPlatform.isFreeBSD) "MK_WERROR=no";
-+}
-diff --git a/pkgs/os-specific/bsd/freebsd/default.nix b/pkgs/os-specific/bsd/freebsd/default.nix
-index d5866cc48b2f..8c8e22f4ca2f 100644
---- a/pkgs/os-specific/bsd/freebsd/default.nix
-+++ b/pkgs/os-specific/bsd/freebsd/default.nix
-@@ -7,19 +7,20 @@ let
-     callPackage = self.callPackage;
-     directory = ./by-name;
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 904a127ac340..026323952fd2 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -416,12 +416,11 @@ stdenv.mkDerivation {
+ 
+   meta =
+     let bintools_ = lib.optionalAttrs (bintools != null) bintools; in
+-    (lib.optionalAttrs (bintools_ ? meta) (removeAttrs bintools.meta ["priority"])) //
++    (lib.optionalAttrs (bintools_ ? meta) (removeAttrs bintools.meta ["priority" "outputsToInstall"])) //
+     { description =
+         lib.attrByPath ["meta" "description"] "System binary utilities" bintools_
+         + " (wrapper script)";
+       priority = 10;
+-      outputsToInstall = [ "out" ] ++ optional propagateDoc "man";
+   } // optionalAttrs useMacosReexportHack {
+     platforms = lib.platforms.darwin;
    };
-+  mkTerminate = terminate: target: if terminate then throw "Cannot recurse deeper than one level into FreeBSD scopes" else target;
- in byName // (with self; { inherit stdenv;
--  #stdenv = if stdenv.cc.isClang then stdenv else llvmPackages.stdenv;
-   compatIsNeeded = !self.stdenv.hostPlatform.isFreeBSD;
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 23b3ce522ae3..e2c65ec0c25f 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -760,7 +760,7 @@ stdenv.mkDerivation {
  
-   # build a self which is parameterized with whatever the targeted version is
-   # so e.g. pkgsCross.x86_64-freebsd.freebsd.branches."releng/14.0".buildFreebsd will get you
-   # freebsd.branches."releng/14.0"
--  buildFreebsd = buildPackages.freebsd.overrideScope (_: _: { inherit hostBranch; });
--  branches = lib.flip lib.mapAttrs versions (branch: _: self.overrideScope (_: _: { hostBranch = branch; }));
-+  buildFreebsd = mkTerminate terminate buildPackages.freebsd.overrideScope (_: _: { inherit hostBranch; terminate = true; });
-+  branches = mkTerminate terminate lib.flip lib.mapAttrs versions (branch: _: self.overrideScope (_: _: { hostBranch = branch; terminate = true; }));
- 
--  packages13 = self.overrideScope (_: _: { hostBranch = "release/13.2.0"; });
--  packages14 = self.overrideScope (_: _: { hostBranch = "release/14.0.0"; });
--  packagesGit = self.overrideScope (_: _: { hostBranch = "main"; });
-+  packages13 = mkTerminate terminate self.overrideScope (_: _: { hostBranch = "release/13.2.0"; terminate = true; });
-+  packages14 = mkTerminate terminate self.overrideScope (_: _: { hostBranch = "release/14.0.0"; terminate = true; });
-+  packagesGit = mkTerminate terminate self.overrideScope (_: _: { hostBranch = "main"; terminate = true; });
-+  terminate = false;
- 
-   hostBranch = let
-     supportedBranches = builtins.attrNames (lib.filterAttrs (k: v: v.supported) versions);
-@@ -72,7 +73,4 @@ in byName // (with self; { inherit stdenv;
- 
-   # libs, bins, and data
-   libncurses-tinfo = if hostVersion == "13.2" then libncurses else byName.libncurses-tinfo;
--
--  drm-kmod-firmware-amd = self.drm-kmod-firmware.override { withIntel = false; };
--  drm-kmod-firmware-intel = self.drm-kmod-firmware.override { withAmd = false; };
- }))
+   meta =
+     let cc_ = optionalAttrs (cc != null) cc; in
+-    (optionalAttrs (cc_ ? meta) (removeAttrs cc.meta ["priority"])) //
++    (optionalAttrs (cc_ ? meta) (removeAttrs cc.meta ["priority" "outputsToInstall"])) //
+     { description = attrByPath ["meta" "description"] "System C compiler" cc_ + " (wrapper script)";
+       priority = 10;
+       mainProgram = if name != "" then name else ccName;

@@ -1,36 +1,20 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-derivation.nix: Fix checkMetaRecursively
-Date: Sun, 17 Mar 2024 18:30:12 +0000
-Message-ID: <296723.patch.05f4b7b46d64@nixpkgs.nixlore.dev>
-In-Reply-To: <296723@nixpkgs.nixlore.dev>
-References: <296723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etlegacy: refactor
+Date: Sun, 17 Mar 2024 18:30:21 +0000
+Message-ID: <296713.c2002567141@nixpkgs.nixlore.dev>
+In-Reply-To: <296713@nixpkgs.nixlore.dev>
+References: <296713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296723/commits/05f4b7b46d64f2f0b40cf0783a356e2efb47970a
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296713#issuecomment-2002567141
+X-GitHub-Login: ashleyghooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oddly, I can't reproduce the error, but this change will make it
-more robust.
-See https://github.com/NixOS/nixpkgs/pull/295378#issuecomment-2002094487
----
- pkgs/stdenv/generic/make-derivation.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi @drupol,
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index c40eaee5e4d6..08cded664254 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -556,8 +556,8 @@ let
- 
-   meta = checkMeta.commonMeta {
-     inherit validity attrs pos;
--    references = attrs.nativeBuildInputs ++ attrs.buildInputs
--              ++ attrs.propagatedNativeBuildInputs ++ attrs.propagatedBuildInputs;
-+    references = attrs.nativeBuildInputs or [] ++ attrs.buildInputs or []
-+              ++ attrs.propagatedNativeBuildInputs or [] ++ attrs.propagatedBuildInputs or [];
-   };
-   validity = checkMeta.assertValidity { inherit meta attrs; };
- 
+> @ashleyghooper are you OK with the licence update? It was gpl3 since the beginning actually ([#101187 (comment)](https://github.com/NixOS/nixpkgs/issues/101187#issue-725743386))
+
+the use of that license was suggested by @teto here:
+https://github.com/NixOS/nixpkgs/pull/222633#issuecomment-1495146562

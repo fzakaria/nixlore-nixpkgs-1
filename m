@@ -1,19 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.argostranslate: 1.9.1 -> 1.9.3
-Date: Sun, 17 Mar 2024 07:46:15 +0000
-Message-ID: <296332.r1941395614@nixpkgs.nixlore.dev>
-In-Reply-To: <296332@nixpkgs.nixlore.dev>
-References: <296332@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6 isn't defining pinentry package with mkDefault
+Date: Sun, 17 Mar 2024 07:48:46 +0000
+Message-ID: <296390.c2002349435@nixpkgs.nixlore.dev>
+In-Reply-To: <296390@nixpkgs.nixlore.dev>
+References: <296390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296332#pullrequestreview-1941395614
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296390#issuecomment-2002349435
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> When enabling plasma6, can't use programs.gnupg.agent.pinentryPackage
 
-Build failure on master is unrelated
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+That isn't true, you can just use lib.mkForce to overwrite the package.

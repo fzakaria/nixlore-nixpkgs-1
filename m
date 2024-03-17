@@ -1,51 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kana: init at 1.4
-Date: Sun, 17 Mar 2024 16:37:59 +0000
-Message-ID: <292120.rc1527558671@nixpkgs.nixlore.dev>
-In-Reply-To: <292120.rc1506374174@nixpkgs.nixlore.dev>
-References: <292120@nixpkgs.nixlore.dev> <292120.rc1506374174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: 1.6.0.1 -> 1.7.1
+Date: Sun, 17 Mar 2024 17:32:46 +0000
+Message-ID: <292320.c2002548500@nixpkgs.nixlore.dev>
+In-Reply-To: <292320@nixpkgs.nixlore.dev>
+References: <292320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292120#discussion_r1527558671
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292320#issuecomment-2002548500
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kana/package.nix b/pkgs/by-name/ka/kana/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  ] ++ (with gst_all_1; [
-> +    gstreamer
-> +    gst-plugins-base
-> +    gst-plugins-bad
-> +    gst-plugins-good
-> +  ]);
-> +
-> +  meta = with lib; {
-
-> Nothing in the nix.dev link indicates that `meta = with lib;` is unacceptable - that's a separate case from `with lib;` at the top of a file.
-
-`with lib;` around meta set invariably bring the issue of nested `with`. 
-The most typical usage is something like 
-
-```nix
-meta = with lib; {
-   maintainers = with maintainers; . . . ;
-   platforms = with platforms; . . . ;
-}
+This update doesn't seem to work for me. When running e.g.
 ```
-
-And the [nix.dev link](https://nix.dev/guides/best-practices.html#with-scopes) says, among other things:
-
-> When more than one with used, it’s not clear anymore where the names are coming from.
-
-Therefore, I believe that avoiding instances of `meta = with lib;` are worth removing **and** is in line with the arguments of that link.
-
-Further, removing nested `with` and restricting `with` to single-line expressions is more manageable than removing `with` unconditionally, therefore  being a good compromise.
-
-> I do not consider this worth blocking a review on.
-
-Neither I.
-But I will blame GitHub: it has no such a thing as a "yellow" unblocking review. 
-On the other hand, I have no power to block a PR indefinitely.
+distrobox create -i ubuntu:latest --name ubuntu
+distrobox enter ubuntu
+```
+After container setup I get the error:
+```
+Error: can only create exec sessions on running containers: container state improper
+```
+and can't enter the container.

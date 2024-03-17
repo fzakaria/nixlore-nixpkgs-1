@@ -1,15 +1,76 @@
-From: "hugolgst" <hugolgst@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] Merge pull request #294493 from endgame/ec2-image-ssm-agent
-Date: Sun, 17 Mar 2024 06:55:51 +0000
-Message-ID: <296575.patch.d211b80d2944@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] proton-ge-bin: init at init at 9-1
+Date: Sun, 17 Mar 2024 06:55:52 +0000
+Message-ID: <296575.patch.1b42f2ffbf5c@nixpkgs.nixlore.dev>
 In-Reply-To: <296575@nixpkgs.nixlore.dev>
 References: <296575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296575/commits/d211b80d2944a41899a6ab24009d9729cca05e49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296575/commits/1b42f2ffbf5c12044b9792a77f5828f6877ccae1
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d211b80d2944a41899a6ab24009d9729cca05e49 is a merge and has no patch of its own.]
+Co-authored-by: Shawn8901 <huntdionysos@gmx.net>
+---
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 50 +++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/pr/proton-ge-bin/package.nix
+
+diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
+new file mode 100644
+index 000000000000..1002a549cbcd
+--- /dev/null
++++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, writeScript
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "proton-ge-bin";
++  version = "GE-Proton9-1";
++
++  src = fetchurl {
++    url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
++    hash = "sha256-wCIffeayOy3kEwmIKB7e+NrliuSpKXoVYC334fxVB3U=";
++  };
++
++  buildCommand = ''
++    runHook preBuild
++    mkdir -p $out/{bin,opt}
++    tar -C $out/opt --strip=1 -x -f $src
++    ln -s $out/opt/toolmanifest.vdf $out/bin/toolmanifest.vdf
++    install -Dm644 $out/opt/compatibilitytool.vdf $out/bin/compatibilitytool.vdf
++    substituteInPlace $out/bin/compatibilitytool.vdf \
++      --replace-fail '"install_path" "."' '"install_path" "${placeholder "out"}/opt"'
++    runHook postBuild
++  '';
++
++  /*
++    We use the created releases, and not the tags, for the update script as nix-update loads releases.atom
++    that contains both. Sometimes upstream pushes the tags but the Github releases don't get created due to
++    CI errors. Last time this happened was on 8-33, where a tag was created but no releases were created.
++    As of 2024-03-13, there have been no announcements indicating that the CI has been fixed, and thus
++    we avoid nix-update-script and use our own update script instead.
++    See: <https://github.com/NixOS/nixpkgs/pull/294532#issuecomment-1987359650>
++  */
++  passthru.updateScript = writeScript "update-proton-ge" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -i bash -p curl jq common-updater-scripts
++    repo="https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases"
++    version="$(curl -sL "$repo" | jq 'map(select(.prerelease == false)) | .[0].tag_name' --raw-output)"
++    update-source-version proton-ge-bin "$version"
++  '';
++
++  meta = {
++    description = "Compatibility tool for Steam Play based on Wine and additional components";
++    homepage = "https://github.com/GloriousEggroll/proton-ge-custom";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ NotAShelf shawn8901 ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++})

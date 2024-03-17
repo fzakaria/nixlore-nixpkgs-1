@@ -1,82 +1,51 @@
-From: "turtton" <turtton@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: install_bootloader() in systemd-boot-builder.py cannot detect previous systemd-boot version
-Date: Sun, 17 Mar 2024 03:22:08 +0000
-Message-ID: <296563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] catppuccin-kde: 0.2.4 -> 0.2.6
+Date: Sun, 17 Mar 2024 03:29:12 +0000
+Message-ID: <296564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296563
-X-GitHub-Login: turtton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296564
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-If multiple efi files exist in`/EFI/systemd/`, the install_bootloader function will output the following error
-```sql
-Traceback (most recent call last):
-  File "/nix/store/0ky2fq2qv0qbgnaqfmc3mc0pb5vcpdnn-systemd-boot/bin/systemd-boot-builder", line 394, in <module>
-    main()
-  File "/nix/store/0ky2fq2qv0qbgnaqfmc3mc0pb5vcpdnn-systemd-boot/bin/systemd-boot-builder", line 377, in main
-    install_bootloader(args)
-  File "/nix/store/0ky2fq2qv0qbgnaqfmc3mc0pb5vcpdnn-systemd-boot/bin/systemd-boot-builder", line 305, in install_bootloader
-    raise Exception("could not find any previously installed systemd-boot")
-Exception: could not find any previously installed systemd-boot
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add an efi file with a name higher in display order than systemd-bootx64.efi with the `bootctl status` command like
-  ```nix
-  boot.loader.systemd-boot.extraFiles = {
-    # I know this is not the correct usage of memtest, but I am doing this for convenience
-    "EFI/systemd/Memtest.efi" = "${pkgs.memtest86plus}/memtest.efi";
-  };
-  ```
-2. Run `sudo nixos-rebuild boot`
+## Description of changes
+Update catppuccin-kde to 0.2.6 and provided new install script patch.
+This release has everything ported to KDE Plasma 6.
 
-### Expected behavior
-The process ends normally.
+See: https://github.com/catppuccin/kde/releases/tag/v0.2.6
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+## Things done
 
-### Additional context
-I discovered this problem when I tried to install PreLoader for secure boot in my environment.
-https://github.com/turtton/dotnix/commit/1462de43bc3f4352cbefbcce5ebc4e179394eb08#diff-7359f47b50b637cb65f4127ae3f44af2885ca97dcac333b3f8f80e2fedc06f59
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-It seems to be caused by the fact that the regular expression in `installed_match` only looks at the first file in the bootloader list output by `bootctl status`
-https://github.com/NixOS/nixpkgs/blob/7fc13a0d56ffc5d848876d0c9105a925782e40f9/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py#L299
-Regex result
-https://regex101.com/r/usstKD/2
-
-### Workaround
-Add `--install-bootloader` option every time
-or
-Apply this patch
-https://github.com/turtton/nixpkgs/commit/c0f29cee5621026857062faad73ffbf74b70c0f4
-
-Regex result
-https://regex101.com/r/1e2XRk/1
-
-### Notify maintainers
-@Mic92 @waldheinz
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.21-xanmod1, NixOS, 24.05 (Uakari), 24.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/296563
+GitHub: https://github.com/NixOS/nixpkgs/pull/296564
+base-commit: b286b8df1c0ecff4baa44a7224282aeccc6695c2

@@ -1,45 +1,39 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] delta: 0.16.5 -> 0.17.0
-Date: Sun, 17 Mar 2024 06:56:08 +0000
-Message-ID: <296576.patch.62f455f63a82@nixpkgs.nixlore.dev>
-In-Reply-To: <296576@nixpkgs.nixlore.dev>
-References: <296576@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] exploitdb: 2024-03-13 -> 2024-03-15
+Date: Sun, 17 Mar 2024 06:56:09 +0000
+Message-ID: <296575.patch.af08fb56643c@nixpkgs.nixlore.dev>
+In-Reply-To: <296575@nixpkgs.nixlore.dev>
+References: <296575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/62f455f63a8242675b2a9e3caf30afadd39c0d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296575/commits/af08fb56643c0ae787b77408b71f20fc285bac3f
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dandavison/delta/compare/0.16.5...0.17.0
-Changelog: https://github.com/dandavison/delta/releases/tag/0.17.0
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2024-03-13...2024-03-15
 ---
- pkgs/applications/version-management/delta/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/exploitdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/delta/default.nix b/pkgs/applications/version-management/delta/default.nix
-index 7038ed13dc89..3065d5672193 100644
---- a/pkgs/applications/version-management/delta/default.nix
-+++ b/pkgs/applications/version-management/delta/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+index fdf461a59d3b..e803aa746521 100644
+--- a/pkgs/tools/security/exploitdb/default.nix
++++ b/pkgs/tools/security/exploitdb/default.nix
+@@ -6,13 +6,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "delta";
--  version = "0.16.5";
-+  version = "0.17.0";
+ stdenv.mkDerivation rec {
+   pname = "exploitdb";
+-  version = "2024-03-13";
++  version = "2024-03-15";
  
-   src = fetchFromGitHub {
-     owner = "dandavison";
+   src = fetchFromGitLab {
+     owner = "exploit-database";
      repo = pname;
-     rev = version;
--    hash = "sha256-W6XtfXfOP8QfQ0t5hquFdYvCO9muE50N1fQsNtnOzfM=";
-+    hash = "sha256-r0ED9o2UP91fe6Bng5ioJra5S1bg+UEXMLeSQPkMswI=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Lp69o/Cn2T410vpvfaF/SF8Kf6ehjLP3tcwuqIv7guM=";
++    hash = "sha256-5PUgea2Gz0qtHp+O31fxYTTWIc19Z0ZwVB7XqyFAxNU=";
    };
  
--  cargoHash = "sha256-SNKbgEyelJCHKCaBRfCGc3RECGABtZzMC2rCbhzqZtU=";
-+  cargoHash = "sha256-3CxRNhcjfDK/xUuM3w+GwqE0+X6WT92/LGj/qRp0TwA=";
- 
    nativeBuildInputs = [
-     installShellFiles

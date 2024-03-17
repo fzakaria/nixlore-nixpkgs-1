@@ -1,20 +1,15 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etlegacy: refactor
-Date: Sun, 17 Mar 2024 18:30:21 +0000
-Message-ID: <296713.c2002567141@nixpkgs.nixlore.dev>
-In-Reply-To: <296713@nixpkgs.nixlore.dev>
-References: <296713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_{3,20}: update patch versions
+Date: Sun, 17 Mar 2024 18:30:55 +0000
+Message-ID: <296709.r1941561221@nixpkgs.nixlore.dev>
+In-Reply-To: <296709@nixpkgs.nixlore.dev>
+References: <296709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296713#issuecomment-2002567141
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296709#pullrequestreview-1941561221
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @drupol,
-
-> @ashleyghooper are you OK with the licence update? It was gpl3 since the beginning actually ([#101187 (comment)](https://github.com/NixOS/nixpkgs/issues/101187#issue-725743386))
-
-the use of that license was suggested by @teto here:
-https://github.com/NixOS/nixpkgs/pull/222633#issuecomment-1495146562
+Please add the changelog (either the git diff or a relevant link, take a look at the git log for examples) for the commits.

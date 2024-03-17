@@ -1,49 +1,72 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] salmon: 1.10.2 -> 1.10.3
-Date: Sun, 17 Mar 2024 22:27:15 +0000
-Message-ID: <296774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] salmon: 1.10.2 -> 1.10.3
+Date: Sun, 17 Mar 2024 22:27:16 +0000
+Message-ID: <296774.patch.b360ff93c30f@nixpkgs.nixlore.dev>
+In-Reply-To: <296774@nixpkgs.nixlore.dev>
+References: <296774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296774/commits/b360ff93c30f716db702f99137c5b7dd8b475438
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated salmon to the latest version, adjusted patches
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/salmon/fetch-pufferfish.patch | 6 +++---
+ pkgs/by-name/sa/salmon/package.nix            | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296774
-base-commit: 33598e7ef79169232a9380b38620fd2492708fd8
+diff --git a/pkgs/by-name/sa/salmon/fetch-pufferfish.patch b/pkgs/by-name/sa/salmon/fetch-pufferfish.patch
+index 7010a1a69fac..a8682426fcc4 100644
+--- a/pkgs/by-name/sa/salmon/fetch-pufferfish.patch
++++ b/pkgs/by-name/sa/salmon/fetch-pufferfish.patch
+@@ -1,5 +1,5 @@
+ diff --git a/scripts/fetchPufferfish.sh b/scripts/fetchPufferfish.sh
+-index bf2574e0..42582806 100755
++index 95e30053..8866767c 100755
+ --- a/scripts/fetchPufferfish.sh
+ +++ b/scripts/fetchPufferfish.sh
+ @@ -11,10 +11,6 @@ CURR_DIR=$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )
+@@ -17,11 +17,11 @@ index bf2574e0..42582806 100755
+      rm -fr ${INSTALL_DIR}/src/pufferfish
+  fi
+  
+--SVER=salmon-v1.10.2
++-SVER=salmon-v1.10.3
+ -#SVER=develop
+ -#SVER=sketch-mode
+ -
+--EXPECTED_SHA256=f225b74833f71dcf767a565345224357fb091f90ce79717abc836814d9ccd101
++-EXPECTED_SHA256=52b6699de0d33814b73edb3455175568c2330d8014be017dce7b564e54134860 
+ -
+ -mkdir -p ${EXTERNAL_DIR}
+ -curl -k -L https://github.com/COMBINE-lab/pufferfish/archive/${SVER}.zip -o ${EXTERNAL_DIR}/pufferfish.zip
+diff --git a/pkgs/by-name/sa/salmon/package.nix b/pkgs/by-name/sa/salmon/package.nix
+index e4442e96fd6f..e540c5018162 100644
+--- a/pkgs/by-name/sa/salmon/package.nix
++++ b/pkgs/by-name/sa/salmon/package.nix
+@@ -20,20 +20,20 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "salmon";
+-  version = "1.10.2";
++  version = "1.10.3";
+ 
+   pufferFishSrc = fetchFromGitHub {
+     owner = "COMBINE-lab";
+     repo = "pufferfish";
+     rev = "salmon-v${finalAttrs.version}";
+-    hash = "sha256-JKbUFBEsqnENl4vFqve1FCd4TI3n9bRi2RNHC8QGQGc=";
++    hash = "sha256-g4pfNuc620WQ7UDv8PQHVbbTVt78aGVqcHHMszmBIkA=";
+   };
+ 
+   src = fetchFromGitHub {
+     owner = "COMBINE-lab";
+     repo = "salmon";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-kwqoUmVCqjr/xRxJjQKaFjjCQW+MFASHJ2f9OiAumNU=";
++    hash = "sha256-HGcDqu0XzgrU3erHavigXCoj3VKk82ixMLY10Kk9MW4=";
+   };
+ 
+   patches = [

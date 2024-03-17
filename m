@@ -1,24 +1,27 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains.*: update versions
-Date: Sun, 17 Mar 2024 12:28:33 +0000
-Message-ID: <293308.rc1527494318@nixpkgs.nixlore.dev>
-In-Reply-To: <293308.patch.000774b8e92b@nixpkgs.nixlore.dev>
-References: <293308@nixpkgs.nixlore.dev> <293308.patch.000774b8e92b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.12
+Date: Sun, 17 Mar 2024 12:45:06 +0000
+Message-ID: <293058.rc1527499722@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.rc1527168338@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.rc1527168338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293308#discussion_r1527494318
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1527499722
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -240,8 +240,6 @@ rec {
->            --replace-needed libssl.so.10 libssl.so \
->            --replace-needed libcrypto.so.10 libcrypto.so
->  
-> -        interp="$(cat $NIX_CC/nix-support/dynamic-linker)"
-> -        patchelf --set-interpreter $interp $PWD/plugins/intellij-rust/bin/linux/*/intellij-rust-native-helper
->          chmod +x $PWD/plugins/intellij-rust/bin/linux/*/intellij-rust-native-helper
+> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +      repo = "monado";
+> +      rev = version;
+> +      hash = "sha256-O/Td2WccTr4Fa8U64/lVfnidSIH5t3gWuFXCsEVf7bk=";
+> +    };
+> +
+> +    postInstall = ''
+> +      mv src/xrt/compositor/libcomp_main.a $out/lib/libcomp_main.a
+> +    '';
 
-Not that there’s any harm in having this, but it looks like in the latest release both the x86-64 and arm64 binaries have the executable bit set.
+It's probably in the monado package's jurisdiction, but I don't see this line there.

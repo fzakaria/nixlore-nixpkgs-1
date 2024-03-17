@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.70.0 -> 3.70.1
-Date: Sun, 17 Mar 2024 21:14:32 +0000
-Message-ID: <296587.merged.1710710072@nixpkgs.nixlore.dev>
-In-Reply-To: <296587@nixpkgs.nixlore.dev>
-References: <296587@nixpkgs.nixlore.dev>
+Subject: Re: Package request: llvmPackages_git.libc
+Date: Sun, 17 Mar 2024 21:14:34 +0000
+Message-ID: <296577.c2002619286@nixpkgs.nixlore.dev>
+In-Reply-To: <296577@nixpkgs.nixlore.dev>
+References: <296577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296587
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296577#issuecomment-2002619286
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 562dd7a0491050fb2d197dee558e804d4179e3e1.
+I'd prefer that to be added in `pkgs/development/compilers/llvm/common` if possible, since the expression of LLVM 16-18 doesn't really differ much. Recently added subprojects like `libclc` and `mlir` are all implemented in this way.

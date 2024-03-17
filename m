@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Sun, 17 Mar 2024 17:02:10 +0000
-Message-ID: <293058.rc1527563030@nixpkgs.nixlore.dev>
-In-Reply-To: <293058.patch.2c1ea03a1432@nixpkgs.nixlore.dev>
-References: <293058@nixpkgs.nixlore.dev> <293058.patch.2c1ea03a1432@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 17:15:09 +0000
+Message-ID: <293058.rc1527565218@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.rc1527563030@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.rc1527563030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1527563030
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1527565218
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace "../../../" "../../../.."
 > +  '';
 
-Does it really *require* a relative path? I wonder if you could just replace `../../../` with am empty string.
+I have tested it without relative paths and it does appear to work but I'm not sure if that is intended functionality. I've simply just gone by what Monado/OpenComposite says to do. It would make it a lot easier if a relative path is not required though.

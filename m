@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] psmisc: 23.6 -> 23.7
-Date: Sun, 17 Mar 2024 19:38:43 +0000
-Message-ID: <293130.c2002592377@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 19:40:25 +0000
+Message-ID: <293130.merged.1710704425@nixpkgs.nixlore.dev>
 In-Reply-To: <293130@nixpkgs.nixlore.dev>
 References: <293130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293130#issuecomment-2002592377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293130
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rng-tools
+Merged into master as 26ceeaecf9445b052812eb55552b4aeb619044eb.

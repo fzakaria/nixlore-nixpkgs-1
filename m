@@ -1,19 +1,17 @@
-From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Sun, 17 Mar 2024 07:15:02 +0000
-Message-ID: <296461.c2002340696@nixpkgs.nixlore.dev>
-In-Reply-To: <296461@nixpkgs.nixlore.dev>
-References: <296461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 123.0-1 -> 123.0.1-1
+Date: Sun, 17 Mar 2024 07:21:43 +0000
+Message-ID: <296493.r1941390095@nixpkgs.nixlore.dev>
+In-Reply-To: <296493@nixpkgs.nixlore.dev>
+References: <296493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#issuecomment-2002340696
-X-GitHub-Login: EricTheMagician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296493#pullrequestreview-1941390095
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge 
-Thanks for the thorough review.
+Approved.
 
-I've made all of the changes.
-I've also made a breaking change to replace the old `conda` that needed the FHS with the one from this PR.
+Reviewed-by: squalus <squalus@users.noreply.github.com>

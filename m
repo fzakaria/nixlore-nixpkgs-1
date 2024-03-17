@@ -1,8 +1,8 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SDL2_ttf failing to compile C
-Date: Sun, 17 Mar 2024 17:51:17 +0000
-Message-ID: <296692.closed.1710697877@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 17:51:24 +0000
+Message-ID: <296692.closed.1710697884@nixpkgs.nixlore.dev>
 In-Reply-To: <296692@nixpkgs.nixlore.dev>
 References: <296692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

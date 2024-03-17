@@ -1,19 +1,17 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geonkick: 2.9.1 -> 3.3.1
-Date: Fri, 15 Mar 2024 11:18:21 +0000
-Message-ID: <267887.r1938701691@nixpkgs.nixlore.dev>
-In-Reply-To: <267887@nixpkgs.nixlore.dev>
-References: <267887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] llvm/16: Fix compiler-rt missing sanitizers when using useLLVM
+Date: Sun, 17 Mar 2024 08:13:54 +0000
+Message-ID: <267814.c2002356624@nixpkgs.nixlore.dev>
+In-Reply-To: <267814@nixpkgs.nixlore.dev>
+References: <267814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267887#pullrequestreview-1938701691
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267814#issuecomment-2002356624
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Works: I was able to synthesize a sound.
-
-Reviewed-by: liff <liff@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3648

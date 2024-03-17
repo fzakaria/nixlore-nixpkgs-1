@@ -1,17 +1,27 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Sun, 17 Mar 2024 17:39:33 +0000
-Message-ID: <293058.c2002550473@nixpkgs.nixlore.dev>
-In-Reply-To: <293058@nixpkgs.nixlore.dev>
-References: <293058@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 17:42:08 +0000
+Message-ID: <293058.rc1527569935@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.rc1527563030@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.rc1527563030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#issuecomment-2002550473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1527569935
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As we only use vendorMonado.src below, we should be able to get rid of this completely and only keep the pinned Monado source (the value of fetchFromGitLab) in a variable
+> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +  # The CMakeList has relative directory paths that cause malformation of the path. https://github.com/Meumeu/WiVRn/issues/47
+> +  # What it is: ../../..//nix/store/...
+> +  # What it should be: ../../../../nix/store/...
+> +  # Details about the required path here (Section 3): https://monado.freedesktop.org/valve-index-setup.html
+> +  patchPhase = ''
+> +    substituteInPlace ./server/CMakeLists.txt \
+> +      --replace "../../../" "../../../.."
+> +  '';
 
-We need wivrn and monado to implement find_package support...
+I think we should attach a link to https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1524376591 in the comment as well.

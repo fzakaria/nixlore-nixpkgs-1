@@ -1,15 +1,24 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fleng: 19 -> 20
-Date: Sun, 17 Mar 2024 15:52:26 +0000
-Message-ID: <296539.c2002516572@nixpkgs.nixlore.dev>
-In-Reply-To: <296539@nixpkgs.nixlore.dev>
-References: <296539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: enable ROCm support
+Date: Sun, 17 Mar 2024 15:57:27 +0000
+Message-ID: <296468.rc1527551494@nixpkgs.nixlore.dev>
+In-Reply-To: <296468.patch.f1c23416e376@nixpkgs.nixlore.dev>
+References: <296468@nixpkgs.nixlore.dev> <296468.patch.f1c23416e376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296539#issuecomment-2002516572
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296468#discussion_r1527551494
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+> diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
+> @@ -37,6 +39,11 @@ stdenv.mkDerivation rec {
+>      ${removeReferencesTo}/bin/remove-references-to -t ${stdenv.cc.cc} $(readlink -f $out/bin/btop)
+>    '';
+>  
+> +  postPhases = lib.optionals rocmSupport [ "postPatchelf" ];
+> +  postPatchelf = lib.optionals rocmSupport ''
+> +    patchelf --add-rpath "${rocmPackages.rocm-smi}/lib" $out/bin/btop
+
+When not using lib.makeLibraryPath, I think the correct thing to do is use lib.getLib: "${lib.getLib the_drv}/lib"

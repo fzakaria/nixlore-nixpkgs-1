@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.paste: 3.7.1 -> 3.8.0
-Date: Sun, 17 Mar 2024 07:41:38 +0000
-Message-ID: <296490.merged.1710661298@nixpkgs.nixlore.dev>
-In-Reply-To: <296490@nixpkgs.nixlore.dev>
-References: <296490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuro: bump electron version and do cleanup
+Date: Sun, 17 Mar 2024 07:43:37 +0000
+Message-ID: <296483.c2002348277@nixpkgs.nixlore.dev>
+In-Reply-To: <296483@nixpkgs.nixlore.dev>
+References: <296483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296490
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296483#issuecomment-2002348277
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a47d06c77285f3b5a4c58991a5287441c2cee83.
+Again, seeing the unpinning electron critically. Practically, every electron app needs regular work for updating & testing with new electron versions. That's the most important thing really.
+Do you want to add yourself into the maintainers maybe?

@@ -1,151 +1,55 @@
-From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.netket: init at 3.21.0
-Date: Sun, 17 Mar 2024 19:58:02 +0000
-Message-ID: <296740.patch.d7303d322df9@nixpkgs.nixlore.dev>
-In-Reply-To: <296740@nixpkgs.nixlore.dev>
-References: <296740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf5: remove -shared suffix only from existing files
+Date: Sun, 17 Mar 2024 20:02:00 +0000
+Message-ID: <296741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296740/commits/d7303d322df97dd424eb7ea38c7b06bad0d2187d
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296741
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ulysses Zhan <UlyssesZhan@gmail.com>
----
- .../python-modules/netket/default.nix         | 111 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 113 insertions(+)
- create mode 100644 pkgs/development/python-modules/netket/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/netket/default.nix b/pkgs/development/python-modules/netket/default.nix
-new file mode 100644
-index 000000000000..144679e5f308
---- /dev/null
-+++ b/pkgs/development/python-modules/netket/default.nix
-@@ -0,0 +1,111 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools-scm,
-+  hatchling,
-+  hatch-vcs,
-+  jax,
-+  jaxlib,
-+  numpy,
-+  scipy,
-+  tqdm,
-+  numba,
-+  igraph,
-+  flax,
-+  orjson,
-+  optax,
-+  beartype,
-+  rich,
-+  equinox,
-+  plum-dispatch,
-+  sparse,
-+  einops,
-+  pytestCheckHook,
-+  pytest-xdist,
-+  pytest-cov-stub,
-+  pytest-json-report,
-+  qutip,
-+  networkx,
-+  matplotlib,
-+  pyscf,
-+  tensorboardx,
-+  h5py,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "netket";
-+  version = "3.21.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "netket";
-+    repo = "netket";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jpF3OoVDkGvns2XU3kyfCSjh/Nkqj6R5GKAGqWchrTg=";
-+  };
-+
-+  build-system = [
-+    setuptools-scm
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    jax
-+    jaxlib
-+    numpy
-+    scipy
-+    tqdm
-+    numba
-+    igraph
-+    flax
-+    orjson
-+    optax
-+    beartype
-+    rich
-+    equinox
-+    plum-dispatch
-+    sparse
-+    einops
-+  ];
-+
-+  optional-dependencies = {
-+    pyscf = [ pyscf ];
-+    extra = [
-+      tensorboardx
-+      #openfermion # not packaged yet
-+      h5py
-+      qutip
-+    ];
-+  };
-+
-+  doCheck = false; # tests use up my ram, and they fail anyway
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-xdist
-+    pytest-cov-stub
-+    pytest-json-report
-+    networkx
-+    matplotlib
-+  ];
-+
-+  # https://github.com/netket/netket/blob/v3.21.0/.github/workflows/CI.yml#L81-L83
-+  env.NETKET_EXPERIMENTAL = "1";
-+  pytestFlags = [
-+    "--jax-cpu-disable-async-dispatch"
-+    "--clear-cache-every"
-+    "200"
-+  ];
-+
-+  pythonImportsCheck = [ "netket" ];
-+
-+  meta = {
-+    homepage = "https://www.netket.org";
-+    changelog = "https://github.com/netket/netket/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    description = "Machine-learning toolbox for quantum physics";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ ulysseszhan ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8287f6cc3a6d..1d403b3da5a0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10990,6 +10990,8 @@ self: super: with self; {
- 
-   netio = callPackage ../development/python-modules/netio { };
- 
-+  netket = callPackage ../development/python-modules/netket { };
-+
-   netmap = callPackage ../development/python-modules/netmap { };
- 
-   netmiko = callPackage ../development/python-modules/netmiko { };
+https://hydra.nixos.org/build/253019375
+
+There is no h5watch-shared, so postInstall fails.
+
+> mv: cannot stat '/nix/store/vq858v6m053gpxj1m1fnj32d5dn3i4iv-hdf5-cpp-threadsafe-1.14.3-bin/bin/h5watch-shared': No such file or directory
+
+cc #277224 #295458
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296741
+base-commit: b6a11b420b45c9c8a26d95ed21b4711b73248733

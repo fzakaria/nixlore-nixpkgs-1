@@ -1,53 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adidnsdump: init at 1.3.1-unstable-2023-12-13
-Date: Sun, 17 Mar 2024 11:13:22 +0000
-Message-ID: <296612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adidnsdump: init at 1.3.1-unstable-2023-12-13
+Date: Sun, 17 Mar 2024 11:13:23 +0000
+Message-ID: <296612.patch.b1b609b2cd8b@nixpkgs.nixlore.dev>
+In-Reply-To: <296612@nixpkgs.nixlore.dev>
+References: <296612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296612/commits/b1b609b2cd8bbc1306838a856bc9e4a958a6c769
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Active Directory Integrated DNS dumping by any authenticated user
 
 https://github.com/dirkjanm/adidnsdump
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ad/adidnsdump/package.nix | 39 ++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/ad/adidnsdump/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296612
-base-commit: f471be9644f3ab2f3cb868de1787ab70a537b0e7
+diff --git a/pkgs/by-name/ad/adidnsdump/package.nix b/pkgs/by-name/ad/adidnsdump/package.nix
+new file mode 100644
+index 000000000000..dc2268d892d9
+--- /dev/null
++++ b/pkgs/by-name/ad/adidnsdump/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "adidnsdump";
++  version = "1.3.1-unstable-2023-12-13";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "dirkjanm";
++    repo = "adidnsdump";
++    rev = "8bbb4b05b2d1b792f3c77ce0a4a762ab9e08727d";
++    hash = "sha256-dIbnUyV3gdWHHoyzD0ME2fXlMoiQkdrqQ7qQ6Ab6qs0=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    impacket
++    ldap3
++  ];
++
++  pythonImportsCheck = [
++    "adidnsdump"
++  ];
++
++  meta = with lib; {
++    description = "Active Directory Integrated DNS dumping by any authenticated user";
++    homepage = "https://github.com/dirkjanm/adidnsdump";
++    changelog = "https://github.com/dirkjanm/adidnsdump/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "adidnsdump";
++  };
++}

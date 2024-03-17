@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Sun, 17 Mar 2024 17:43:59 +0000
-Message-ID: <293058.rc1527570401@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 17:45:47 +0000
+Message-ID: <293058.rc1527570644@nixpkgs.nixlore.dev>
 In-Reply-To: <293058.rc1527563030@nixpkgs.nixlore.dev>
 References: <293058@nixpkgs.nixlore.dev> <293058.rc1527563030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1527570401
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1527570644
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      --replace "../../../" "../../../.."
 > +  '';
 
->  `# What it is: ../../..//nix/store/...`
->  `# What it should be: ../../../../nix/store/...`
+> Oh that's real nice then haha I think all that's left to figure out is where to generate the `active_runtime.json` so it can be found by Steam
 
-This can be summarised as abusing `${prefix}/CMAKE_INSTALL_${COMPONENT}DIR` instead of `${CMAKE_INSTALL_FULL_${COMPONENT}DIR`
+That's not really in the scope of this package. What do you mean *by steam*? It's the OXR loader's job?

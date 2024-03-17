@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deeptools: 3.5.4 -> 3.5.5
-Date: Sun, 17 Mar 2024 14:20:16 +0000
-Message-ID: <294471.merged.1710685216@nixpkgs.nixlore.dev>
-In-Reply-To: <294471@nixpkgs.nixlore.dev>
-References: <294471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isolate: 1.10.1 -> 2.0
+Date: Sun, 17 Mar 2024 14:21:41 +0000
+Message-ID: <294390.merged.1710685301@nixpkgs.nixlore.dev>
+In-Reply-To: <294390@nixpkgs.nixlore.dev>
+References: <294390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294390
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e911ea73b38a2557b45fcd30c1fa213a51621d4.
+Merged into master as d9a2160c71b8c252797ce84df783e2bf82719db2.

@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bdffont: 0.0.16 -> 0.0.17
-Date: Sun, 17 Mar 2024 22:14:30 +0000
-Message-ID: <296578.merged.1710713670@nixpkgs.nixlore.dev>
-In-Reply-To: <296578@nixpkgs.nixlore.dev>
-References: <296578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsh-zhooks: init at 0-unstable-10-31-2021
+Date: Sun, 17 Mar 2024 22:30:59 +0000
+Message-ID: <296562.rc1527629249@nixpkgs.nixlore.dev>
+In-Reply-To: <296562@nixpkgs.nixlore.dev>
+References: <296562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296578
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296562#discussion_r1527629249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f89e81807ae48b07c186fb2aff00f705089ccee.
+> diff --git a/pkgs/shells/zsh/zhooks/default.nix b/pkgs/shells/zsh/zhooks/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +let
+> +  pname = "zhooks";
+> +  install_path = "share/zsh/${pname}";
+> +in
+> +stdenv.mkDerivation {
+> +  inherit pname;
+> +  version = "e6616b4a2786b45a56a2f591b79439836e678d22";
+> +  src = fetchgit {
+
+This must use fetchFromGitHub

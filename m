@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: use runCommand instead of phases
-Date: Sun, 17 Mar 2024 16:40:04 +0000
-Message-ID: <296645.c2002533681@nixpkgs.nixlore.dev>
-In-Reply-To: <296645@nixpkgs.nixlore.dev>
-References: <296645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
+Date: Sun, 17 Mar 2024 17:01:25 +0000
+Message-ID: <296581.rc1527562907@nixpkgs.nixlore.dev>
+In-Reply-To: <296581.rc1527459298@nixpkgs.nixlore.dev>
+References: <296581@nixpkgs.nixlore.dev> <296581.rc1527459298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296645#issuecomment-2002533681
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581#discussion_r1527562907
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> stdenv.runCommand is better because it doesn't exist.
+> diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix b/pkgs/build-support/setup-hooks/make-binary-wrapper/default.nix
+> @@ -10,7 +10,7 @@
+>  
+>  makeSetupHook {
+>    name = "make-binary-wrapper-hook";
+> -  propagatedBuildInputs = [ dieHook ];
+> +  propagatedBuildInputs = [ dieHook cc ];
 
-Try again.
+Yes, the tests and several normal packages use makeBinaryWrapper in runCommand. This was a simpler change than making all of them runCommandCC

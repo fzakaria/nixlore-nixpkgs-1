@@ -1,56 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python311Packages.signxml: init at 3.2.2
-Date: Sun, 17 Mar 2024 19:54:49 +0000
-Message-ID: <296738.patch.cb408e09cba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python311Packages.roadtx: init at 1.7.0
+Date: Sun, 17 Mar 2024 19:54:50 +0000
+Message-ID: <296738.patch.7d5165e789a0@nixpkgs.nixlore.dev>
 In-Reply-To: <296738@nixpkgs.nixlore.dev>
 References: <296738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296738/commits/cb408e09cba81a8b6523bc74426357a79ea7d3fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296738/commits/7d5165e789a09a0e5fe7ba2e4e1d0574bb235142
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python XML Signature and XAdES library
+ROADtools Token eXchange
 
-https://github.com/XML-Security/signxml
+https://pypi.org/project/roadtx/
 ---
- .../python-modules/signxml/default.nix        | 57 +++++++++++++++++++
+ .../python-modules/roadtx/default.nix         | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/signxml/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/roadtx/default.nix
 
-diff --git a/pkgs/development/python-modules/signxml/default.nix b/pkgs/development/python-modules/signxml/default.nix
+diff --git a/pkgs/development/python-modules/roadtx/default.nix b/pkgs/development/python-modules/roadtx/default.nix
 new file mode 100644
-index 000000000000..c6c6ccea9b15
+index 000000000000..4ea50269cd76
 --- /dev/null
-+++ b/pkgs/development/python-modules/signxml/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/roadtx/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
-+, certifi
-+, cryptography
-+, fetchFromGitHub
-+, lxml
-+, pyopenssl
-+, pytestCheckHook
++, fetchPypi
++, pycryptodomex
++, pyotp
 +, pythonOlder
++, requests
++, roadlib
++, selenium
++, selenium-wire
 +, setuptools
++, signxml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "signxml";
-+  version = "3.2.2";
++  pname = "roadtx";
++  version = "1.7.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
-+  src = fetchFromGitHub {
-+    owner = "XML-Security";
-+    repo = "signxml";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-TlOIHYvx1o46nr/3qq45pgeOqmuyWaaTGvOS0Jwz1zs=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-qnumJbuBH+ajzfG+bLTrYPvB5uNnL8dJsTZoT2vo6g0=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -58,42 +58,36 @@ index 000000000000..c6c6ccea9b15
 +  ];
 +
 +  propagatedBuildInputs = [
-+    certifi
-+    cryptography
-+    lxml
-+    pyopenssl
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++    pycryptodomex
++    pyotp
++    requests
++    roadlib
++    selenium
++    selenium-wire
++    signxml
 +  ];
 +
 +  pythonImportsCheck = [
-+    "signxml"
-+  ];
-+
-+  pytestFlagsArray = [
-+    "test/test.py"
++    "roadtools.roadtx"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python XML Signature and XAdES library";
-+    homepage = "https://github.com/XML-Security/signxml";
-+    changelog = "https://github.com/XML-Security/signxml/blob/${src.rev}/Changes.rst";
-+    license = licenses.asl20;
++    description = "ROADtools Token eXchange";
++    homepage = "https://pypi.org/project/roadtx/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bd88b3e03089..85c75e424147 100644
+index 85c75e424147..58987463a6cd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13528,6 +13528,8 @@ self: super: with self; {
+@@ -13008,6 +13008,8 @@ self: super: with self; {
  
-   signedjson = callPackage ../development/python-modules/signedjson { };
+   roadlib = callPackage ../development/python-modules/roadlib { };
  
-+  signxml = callPackage ../development/python-modules/signxml { };
++  roadtx = callPackage ../development/python-modules/roadtx { };
 +
-   sigrok = callPackage ../development/python-modules/sigrok { };
+   robomachine = callPackage ../development/python-modules/robomachine { };
  
-   sigstore = callPackage ../development/python-modules/sigstore { };
+   robot-detection = callPackage ../development/python-modules/robot-detection { };

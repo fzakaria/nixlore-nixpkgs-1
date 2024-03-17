@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deny: 0.14.16 -> 0.14.17
-Date: Sun, 17 Mar 2024 12:43:26 +0000
-Message-ID: <296635.patch.2f8e53d80396@nixpkgs.nixlore.dev>
-In-Reply-To: <296635@nixpkgs.nixlore.dev>
-References: <296635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.certipy-ad: refactor
+Date: Sun, 17 Mar 2024 12:44:18 +0000
+Message-ID: <296632.c2002450413@nixpkgs.nixlore.dev>
+In-Reply-To: <296632@nixpkgs.nixlore.dev>
+References: <296632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296635/commits/2f8e53d80396e24d131292a6ec1e5b07aa28c14f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296632#issuecomment-2002450413
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 296632` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
-index 0d7edc5227fb..5fb6e1adac4b 100644
---- a/pkgs/development/tools/rust/cargo-deny/default.nix
-+++ b/pkgs/development/tools/rust/cargo-deny/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-deny";
--  version = "0.14.16";
-+  version = "0.14.17";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-deny";
-     rev = version;
--    hash = "sha256-Evvr9In/ny+yQP77u47uTCWCtRqg/l9B5y79va8oMbw=";
-+    hash = "sha256-ccj9BvvEtTsiV6jfrmLsQGDfem9f8L7rfCY8lK4cC+Y=";
-   };
- 
--  cargoHash = "sha256-JgI4Tbl0C0lJEOMRwVjo9h6fuUL0u0mICGLsx8/0dMc=";
-+  cargoHash = "sha256-pdVHBOxwhPgSl0+zoAobchxVkhtdx5/F/Rpp2uPx1K4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  6 packages built:
+
+- certipy (python311Packages.certipy-ad)
+- certipy.dist (python311Packages.certipy-ad.dist)
+- certsync
+- certsync.dist
+- python312Packages.certipy-ad
+- python312Packages.certipy-ad.dist

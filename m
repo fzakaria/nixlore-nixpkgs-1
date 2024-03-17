@@ -1,23 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] engelsystem: 3.4.1 -> 3.5.0
-Date: Sun, 17 Mar 2024 13:20:41 +0000
-Message-ID: <296617.rc1527509116@nixpkgs.nixlore.dev>
-In-Reply-To: <296617.patch.c4e1ffb96bc0@nixpkgs.nixlore.dev>
-References: <296617@nixpkgs.nixlore.dev> <296617.patch.c4e1ffb96bc0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_copyq_7.1.0_=E2=86=92_8.0.0?=
+Date: Sun, 17 Mar 2024 13:21:07 +0000
+Message-ID: <296649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296617#discussion_r1527509116
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296649
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
-> @@ -99,7 +101,7 @@ in {
->        '';
->  
->      services.phpfpm.pools.engelsystem = {
-> -      phpPackage = pkgs.php81;
-> +      phpPackage = phpExt;
+- Package name: copyq
+- Latest released version: [8.0.0](https://github.com/hluk/CopyQ/releases/tag/v8.0.0)
+- Current version on the unstable channel: 7.1.0
+- Current version on the stable/release channel: 7.1.0
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-`pkgs.php` can be used directly all the extensions are already enabled by default (or if we want to keep it minimal, the `++ enabled` can be dropped and all the needed extensions should be added). Same for `pkgs/servers/web-apps/engelsystem/default.nix`.
+**Notify maintainers**
+
+@Artturin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296649

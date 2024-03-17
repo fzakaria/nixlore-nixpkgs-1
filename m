@@ -1,57 +1,27 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_gnome-online-accounts:_3.48.0_=E2=86=92_3.48.1?=
-Date: Sun, 17 Mar 2024 13:30:34 +0000
-Message-ID: <296652.patch.ccf23b94f608@nixpkgs.nixlore.dev>
-In-Reply-To: <296652@nixpkgs.nixlore.dev>
-References: <296652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
+Date: Sun, 17 Mar 2024 13:30:39 +0000
+Message-ID: <296581.rc1527513387@nixpkgs.nixlore.dev>
+In-Reply-To: <296581.rc1527507127@nixpkgs.nixlore.dev>
+References: <296581@nixpkgs.nixlore.dev> <296581.rc1527507127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296652/commits/ccf23b94f6082e2ec5adea09c9d380f980a86490
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581#discussion_r1527513387
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.48.0...3.48.1
----
- .../libraries/gnome-online-accounts/default.nix     | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+> @@ -84,9 +85,9 @@ stdenv.mkDerivation rec {
+> [...]
+>    separateDebugInfo = true;
+>  
+> -  nativeBuildInputs = [
+> -    # autoreconfHook is due to patch, normally only needed for cygwin
+> -    autoreconfHook
+> +  # autoreconfHook is due to patch, normally only needed for cygwin
+> +  nativeBuildInputs = optionals withAutoreconf [ autoreconfHook ]
+> +  ++ [
 
-diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
-index 9b13a780250f..aee2056a8563 100644
---- a/pkgs/development/libraries/gnome-online-accounts/default.nix
-+++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, fetchpatch
- , pkg-config
- , vala
- , glib
-@@ -33,23 +32,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-online-accounts";
--  version = "3.48.0";
-+  version = "3.48.1";
- 
-   outputs = [ "out" "dev" ] ++ lib.optionals enableBackend [ "man" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
--    hash = "sha256-QYu5/P/b1yqYIFrTZRN2F/weNVGlTedPapjUXSZhdb8=";
-+    hash = "sha256-PqDHEIS/WVzOXKo3zv8uhT0OyWRLsB/UZDMArblRf4o=";
-   };
- 
--  patches = [
--    # Fix crash with EWS and libxml2.12.
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/commit/b9638e2418408be4906752297e700506766dcf20.patch";
--      hash = "sha256-l9+qS9WF3RuG9NtQQzSjpFSLNJV4FkXxOsLKYbINqrQ=";
--    })
--  ];
--
-   mesonFlags = [
-     "-Dfedora=false" # not useful in NixOS or for NixOS users.
-     "-Dgoabackend=${lib.boolToString enableBackend}"
+See above.

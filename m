@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] add stripJavaArchivesHook and use treewide
-Date: Sun, 17 Mar 2024 08:54:46 +0000
-Message-ID: <296549.r1941409063@nixpkgs.nixlore.dev>
-In-Reply-To: <296549@nixpkgs.nixlore.dev>
-References: <296549@nixpkgs.nixlore.dev>
+Subject: Re: buildDotnetModule doesn't support paths with spaces in them.
+Date: Sun, 17 Mar 2024 10:13:38 +0000
+Message-ID: <296467.c2002393399@nixpkgs.nixlore.dev>
+In-Reply-To: <296467@nixpkgs.nixlore.dev>
+References: <296467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296549#pullrequestreview-1941409063
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296467#issuecomment-2002393399
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice!!
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Do you still have what you tried so far? I'll give it a go.

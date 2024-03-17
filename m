@@ -1,30 +1,31 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/72] lib: add x86_64-freebsd back to flake-systems
-Date: Sun, 17 Mar 2024 07:48:44 +0000
-Message-ID: <296581.patch.c3154d46403d@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/72] rsync: Make enableLZ4 = false actually work
+Date: Sun, 17 Mar 2024 07:48:45 +0000
+Message-ID: <296581.patch.1c8e902f84e4@nixpkgs.nixlore.dev>
 In-Reply-To: <296581@nixpkgs.nixlore.dev>
 References: <296581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/c3154d46403d20b865c6377f3d32c6a244c1dbc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/1c8e902f84e4d4bfd6c6726b1f988c9a0c5e3d0d
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/flake-systems.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/networking/sync/rsync/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/lib/systems/flake-systems.nix b/lib/systems/flake-systems.nix
-index b1988c6a4fbb..2128f06b53f7 100644
---- a/lib/systems/flake-systems.nix
-+++ b/lib/systems/flake-systems.nix
-@@ -24,6 +24,5 @@
-   "armv5tel-linux"
-   "powerpc64le-linux"
-   "riscv64-linux"
--
--  # "x86_64-freebsd" is excluded because it is mostly broken
-+  "x86_64-freebsd"
- ]
+diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
+index 8846bea0a49b..f2c103427479 100644
+--- a/pkgs/applications/networking/sync/rsync/default.nix
++++ b/pkgs/applications/networking/sync/rsync/default.nix
+@@ -50,6 +50,8 @@ stdenv.mkDerivation rec {
+     "--disable-zstd"
+   ] ++ lib.optionals (!enableXXHash) [
+     "--disable-xxhash"
++  ] ++ lib.optionals (!enableLZ4) [
++    "--disable-lz4"
+   ];
+ 
+   enableParallelBuilding = true;

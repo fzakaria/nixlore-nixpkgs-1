@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-deprecated: 1.2.9.20240106 -> 1.2.9.20240311
-Date: Sun, 17 Mar 2024 08:23:13 +0000
-Message-ID: <295694.reopened.1710663793@nixpkgs.nixlore.dev>
-In-Reply-To: <295694@nixpkgs.nixlore.dev>
-References: <295694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.unite: 77 -> 78
+Date: Sun, 17 Mar 2024 08:36:51 +0000
+Message-ID: <296026.merged.1710664611@nixpkgs.nixlore.dev>
+In-Reply-To: <296026@nixpkgs.nixlore.dev>
+References: <296026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295694
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296026
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as a4f18ce96629484822f05352c847ec42e0f74d94.

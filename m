@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.65.0 -> 1.66.0
-Date: Sun, 17 Mar 2024 00:25:53 +0000
-Message-ID: <295910.merged.1710635153@nixpkgs.nixlore.dev>
-In-Reply-To: <295910@nixpkgs.nixlore.dev>
-References: <295910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.moltenvk: clean up derivation
+Date: Sun, 17 Mar 2024 01:32:05 +0000
+Message-ID: <295856.rc1527394321@nixpkgs.nixlore.dev>
+In-Reply-To: <295856.rc1527186733@nixpkgs.nixlore.dev>
+References: <295856@nixpkgs.nixlore.dev> <295856.rc1527186733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295910
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295856#discussion_r1527394321
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa9ae477fab69d9881521bf7b43183f8d3587db9.
+> diff --git a/pkgs/os-specific/darwin/moltenvk/default.nix b/pkgs/os-specific/darwin/moltenvk/default.nix
+> @@ -49,106 +59,113 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>        --replace-fail '$(git rev-parse HEAD)' ${finalAttrs.src.rev}
+> -    # Use the SPIRV-Cross packaged in nixpkgs instead of one built specifically for MoltenVK.
+> -    substituteInPlace MoltenVK/MoltenVK.xcodeproj/project.pbxproj \
+> -      --replace-fail SPIRV_CROSS_NAMESPACE_OVERRIDE=MVK_spirv_cross SPIRV_CROSS_NAMESPACE_OVERRIDE=spirv_cross
+> +
+> +    # Modify MoltenVK Xcode projects to build with xcbuild and dependencies from nixpkgs
+> +    for proj in MoltenVK MoltenVKShaderConverter; do
+> +      sed -E -i "$proj/$proj.xcodeproj/project.pbxproj" -e '/(children|files) = /,/;/{/xcframework/d}'
+
+I added a slightly more verbose comment, but this should be done now.

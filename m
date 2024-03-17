@@ -1,139 +1,49 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.stdenv: drop curl from the bootstrap
-Date: Sun, 17 Mar 2024 20:50:36 +0000
-Message-ID: <296750.patch.07451425e7a6@nixpkgs.nixlore.dev>
-In-Reply-To: <296750@nixpkgs.nixlore.dev>
-References: <296750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive.withPackages: do not override .out, .all attributes
+Date: Sun, 17 Mar 2024 21:00:57 +0000
+Message-ID: <296751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296750/commits/07451425e7a6c177444381d1f51074cbeaaf11bc
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296751
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Darwin bootstrap currently requires curl, but it is not strictly
-required. The bootstrap requires it for two things:
+## Description of changes
+The `.out`, `.all` attributes should never be modified to avoid interfering with standard interfaces such as `.overrideAttrs`. For instance, `.overrideAttrs` would not change the value of `.out`, breaking all sorts of things, including nix-shell.
 
-* Fetchers; and
-* As a transitive dependency of llvm-manpages (via Sphinx).
+Messing around with the outputs using `passthru` was a *really bad idea*. By the looks of it, this is the last piece of code related to it. I am temporarily leaving `texmfdist`, `texmfroot` in place, but they will disappear with the new refactor (they will become normal derivation arguments).
 
-For the fetchers, the bootstrap curl can be used. For hatch-vcs, the
-dependency, its tests can be disabled. Doing this allows curl to be
-dropped from the Darwin stdenv bootstrap.
+## Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/stdenv/darwin/default.nix | 66 +++++++++++++++++-----------------
- 1 file changed, 33 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index e2ebe4d6bbb5..b1094630dd46 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -158,8 +158,16 @@ let
-         __stdenvImpureHostDeps = commonImpureHostDeps;
-         __extraImpureHostDeps = commonImpureHostDeps;
- 
-+        # Using the bootstrap tools curl for fetchers allows the stdenv bootstrap to avoid
-+        # having a dependency on curl, allowing curl to be updated without triggering a
-+        # new stdenv bootstrap on Darwin.
-         overrides = self: super: (overrides self super) // {
-           fetchurl = thisStdenv.fetchurlBoot;
-+          fetchpatch = super.fetchpatch.override { inherit (self) fetchurl; };
-+          fetchgit = super.fetchgit.override {
-+            git = super.git.override { curl = bootstrapTools; };
-+          };
-+          fetchzip = super.fetchzip.override { inherit (self) fetchurl; };
-         };
-       };
- 
-@@ -415,8 +423,6 @@ in
-         buildInputs = old.buildInputs ++ [ self.darwin.CF ];
-       });
- 
--      curl = super.curlMinimal;
--
-       # Disable tests because they use dejagnu, which fails to run.
-       libffi = super.libffi.override { doCheck = false; };
- 
-@@ -489,8 +495,9 @@ in
-     '';
-   })
- 
--  # Build sysctl and Python for use by LLVM’s check phase. These must be built in their
--  # own stage, or an infinite recursion results on x86_64-darwin when using the source-based SDK.
-+  # Build cctools, Python, and sysctl for use by LLVM’s check phase. They must be built in
-+  # their stage to prevent infinite recursions and to make sure the stdenv used to build
-+  # LLVM has the newly built cctools instead of the one from the bootstrap tools.
-   (prevStage:
-     # previous stage1 stdenv:
-     assert lib.all isFromBootstrapFiles (with prevStage; [ coreutils gnugrep ]);
-@@ -1027,40 +1034,11 @@ in
-         # LLVM dependencies - don’t rebuild them.
-         libffi libiconv libxml2 ncurses zlib;
- 
--      # These overrides are required to break an infinite recursion. curl depends on Darwin
--      # frameworks, but those frameworks require these dependencies to build, which
--      # depend on curl indirectly.
--      cpio = super.cpio.override {
--        inherit (prevStage) fetchurl;
--      };
--
--      libyaml = super.libyaml.override {
--        inherit (prevStage) fetchFromGitHub;
--      };
--
--      pbzx = super.pbzx.override {
--        inherit (prevStage) fetchFromGitHub;
--      };
--
--      python3Minimal = super.python3Minimal.override {
--        inherit (prevStage) fetchurl;
--      };
--
--      xar = super.xar.override {
--        inherit (prevStage) fetchurl;
--      };
--
-       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
-         inherit (prevStage.darwin) dyld CF Libsystem darwin-stubs
-           # CF dependencies - don’t rebuild them.
-           libobjc objc4;
- 
--        # rewrite-tbd is also needed to build Darwin frameworks, so it’s built using the
--        # previous stage’s fetchFromGitHub to avoid an infinite recursion (same as above).
--        rewrite-tbd = superDarwin.rewrite-tbd.override {
--          inherit (prevStage) fetchFromGitHub;
--        };
--
-         signingUtils = superDarwin.signingUtils.override {
-           inherit (selfDarwin) sigtool;
-         };
-@@ -1075,6 +1053,28 @@ in
-           bintools = selfDarwin.binutils-unwrapped;
-           libc = selfDarwin.Libsystem;
-         };
-+
-+        # cctools needs to build the LLVM man pages, which requires sphinx. Sphinx
-+        # has hatch-vcs as a transitive dependency, which pulls in git (and curl).
-+        # Disabling the tests for hatch-vcs allows the stdenv bootstrap to avoid having
-+        # any dependency on curl other than the one provided in the bootstrap tools.
-+        cctools-llvm = superDarwin.cctools-llvm.override (old: {
-+          llvmPackages =
-+            let
-+              tools = old.llvmPackages.tools.extend (_: superTools: {
-+                llvm-manpages = superTools.llvm-manpages.override {
-+                  python3Packages = prevStage.python3Packages.overrideScope (_: superPython: {
-+                    hatch-vcs = (superPython.hatch-vcs.override {
-+                      git = null;
-+                      pytestCheckHook = null;
-+                    });
-+                  });
-+                };
-+              });
-+              inherit (old.llvmPackages) libraries release_version;
-+            in
-+            { inherit tools libraries release_version; } // tools // libraries;
-+        });
-       });
- 
-       llvmPackages = super.llvmPackages // (
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296751
+base-commit: c00f438a492db58d8c29df4da70046ea6820c954

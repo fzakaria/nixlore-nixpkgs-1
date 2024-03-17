@@ -1,33 +1,32 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "6hD77QdX" <6hD77QdX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.github.copilot-chat: 0.14.2024030801 -> 0.13.2024022301
-Date: Sun, 17 Mar 2024 21:53:36 +0000
-Message-ID: <296765.patch.629e91dee4a7@nixpkgs.nixlore.dev>
-In-Reply-To: <296765@nixpkgs.nixlore.dev>
-References: <296765@nixpkgs.nixlore.dev>
+Subject: Package request: greenlight
+Date: Sun, 17 Mar 2024 21:53:40 +0000
+Message-ID: <296766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296765/commits/629e91dee4a7b7074b057c64521c91adb0b1f82a
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296766
+X-GitHub-Login: 6hD77QdX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 8f3dda040fc0..82d84f355eae 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1866,8 +1866,8 @@ let
-         mktplcRef = {
-           publisher = "github";
-           name = "copilot-chat";
--          version = "0.14.2024030801"; # compatible with vscode >= 1.87
--          sha256 = "sha256-v9RS+pEEQzq2t0EY/gVTTfIwRlGmIuIq2qCockDpsn8=";
-+          version = "0.13.2024022301"; # compatible with vscode >= 1.87
-+          sha256 = "sha256-WdojLEdrg6iqTH/cNPEWb6VEfk+gIHh2M5GHrAURjy8=";
-         };
-         meta = {
-           description = "GitHub Copilot Chat is a companion extension to GitHub Copilot that houses experimental chat features";
+Greenlight is an open-source client for xCloud and Xbox home streaming
+
+**Metadata**
+
+* homepage URL: https://github.com/unknownskl/greenlight
+* source URL: https://github.com/unknownskl/greenlight
+* license: mit
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296766

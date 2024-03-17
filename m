@@ -1,29 +1,51 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
-Date: Sun, 17 Mar 2024 13:53:08 +0000
-Message-ID: <296581.rc1527517614@nixpkgs.nixlore.dev>
-In-Reply-To: <296581.rc1527514558@nixpkgs.nixlore.dev>
-References: <296581@nixpkgs.nixlore.dev> <296581.rc1527514558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shiori: 1.5.5 -> 1.6.0
+Date: Sun, 17 Mar 2024 13:53:12 +0000
+Message-ID: <296657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581#discussion_r1527517614
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296657
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/by-name/mkDerivation.nix b/pkgs/os-specific/bsd/freebsd/by-name/mkDerivation.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +} // lib.optionalAttrs stdenv'.isDarwin {
-> +  MKRELRO = "no";
-> +} // lib.optionalAttrs (stdenv'.cc.isClang or false) {
-> +  HAVE_LLVM = lib.versions.major (lib.getVersion stdenv'.cc.cc);
-> +} // lib.optionalAttrs (stdenv'.cc.isGNU or false) {
-> +  HAVE_GCC = lib.versions.major (lib.getVersion stdenv'.cc.cc);
-> +} // lib.optionalAttrs (stdenv'.isx86_32) {
-> +  USE_SSP = "no";
+- Remove use of rec by moving pname and version in a let block
 
-This code actually predates me - see https://github.com/NixOS/nixpkgs/blob/a7d38622e750d08f14de9c671caf88976b54ad00/pkgs/os-specific/bsd/freebsd/default.nix#L139-L153
+## Description of changes
 
-Do you still want it changed?
+https://github.com/go-shiori/shiori/releases/tag/v1.6.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296657
+base-commit: a7d38622e750d08f14de9c671caf88976b54ad00

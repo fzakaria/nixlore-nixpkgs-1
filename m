@@ -1,38 +1,49 @@
-From: "Artemis Tosini" <me@artem.ist>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/72] freebsd.libncurses: Fix typo
-Date: Sun, 17 Mar 2024 07:49:09 +0000
-Message-ID: <296581.patch.9da429394f81@nixpkgs.nixlore.dev>
-In-Reply-To: <296581@nixpkgs.nixlore.dev>
-References: <296581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter-grammars: add talon
+Date: Sun, 17 Mar 2024 07:49:39 +0000
+Message-ID: <296582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/9da429394f81056e5cae74d1f6e1d8d180cdce7a
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296582
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/bsd/freebsd/pkgs/libncurses.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/libncurses.nix b/pkgs/os-specific/bsd/freebsd/pkgs/libncurses.nix
-index a587b7f23f77..2d6141319ea4 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/libncurses.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/libncurses.nix
-@@ -1,12 +1,12 @@
--{ lib, versionInfo, mkDerivation, libncurses-tinfo, ...}:
-+{ lib, versionData, mkDerivation, libncurses-tinfo, ...}:
- mkDerivation {
-   path = "lib/ncurses/ncurses";
-   extraPaths = ["lib/ncurses" "contrib/ncurses" "lib/Makefile.inc"];
-   MK_TESTS = "no";
--  preBuild = lib.optionalString (versionInfo.major == 14) ''
-+  preBuild = lib.optionalString (versionData.major == 14) ''
-     make -C ../tinfo $makeFlags curses.h ncurses_dll.h ncurses_def.h
-   '';
--  buildInputs = lib.optionals (versionInfo.major == 14) [libncurses-tinfo];
-+  buildInputs = lib.optionals (versionData.major == 14) [libncurses-tinfo];
- 
-   # some packages depend on libncursesw.so.8
-   postInstall = ''
+Add tree-sitter-talon
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296582
+base-commit: 8a47d06c77285f3b5a4c58991a5287441c2cee83

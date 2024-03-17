@@ -1,24 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xemu: refactor
-Date: Sun, 17 Mar 2024 22:52:44 +0000
-Message-ID: <294762.rc1527633360@nixpkgs.nixlore.dev>
-In-Reply-To: <294762.patch.8e4b61dc907e@nixpkgs.nixlore.dev>
-References: <294762@nixpkgs.nixlore.dev> <294762.patch.8e4b61dc907e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nh: init
+Date: Sun, 17 Mar 2024 22:58:02 +0000
+Message-ID: <294923.rc1527634664@nixpkgs.nixlore.dev>
+In-Reply-To: <294923.patch.1d84c76f5c4f@nixpkgs.nixlore.dev>
+References: <294923@nixpkgs.nixlore.dev> <294923.patch.1d84c76f5c4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294762#discussion_r1527633360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294923#discussion_r1527634664
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
-> @@ -91,13 +92,18 @@ stdenv.mkDerivation (finalAttrs: {
->      })
->    ];
->  
-> -  preConfigure = ''
-> +  postPatch = ''
->      patchShebangs .
+> diff --git a/nixos/modules/programs/nh.nix b/nixos/modules/programs/nh.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +      };
+> +    };
+> +  };
+> +
+> +  config = {
+> +    warnings =
+> +      if (!(cfg.clean.enable -> !config.nix.gc.automatic)) then [
+> +        "programs.nh.clean.enable and nix.gc.automatic are both enabled. Please use one or the other to avoid conflict."
 
-Can we limit that to some directories?
+```suggestion
+        "programs.nh.clean.enable and nix.gc.automatic conflict with each other, please decide for one of them."
+```

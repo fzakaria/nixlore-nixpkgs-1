@@ -1,26 +1,28 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.47.0 -> 0.48.1
-Date: Sun, 17 Mar 2024 12:47:34 +0000
-Message-ID: <295978.c2002451370@nixpkgs.nixlore.dev>
-In-Reply-To: <295978@nixpkgs.nixlore.dev>
-References: <295978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
+Date: Sun, 17 Mar 2024 12:51:15 +0000
+Message-ID: <295557.rc1527500777@nixpkgs.nixlore.dev>
+In-Reply-To: <295557.rc1527490164@nixpkgs.nixlore.dev>
+References: <295557@nixpkgs.nixlore.dev> <295557.rc1527490164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295978#issuecomment-2002451370
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#discussion_r1527500777
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SebTM can you provide more context about and pointers to the removal of the shell completion module? Maybe other PRs that have done so or a README in this repository documenting best practices? That would be helpful for me.
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -29,188 +13,243 @@ let cross = if crossSystem != null
+> [...]
+>  
+>        # copy sigtool
+> -      cp -d ${pkgs.darwin.sigtool}/bin/sigtool $out/bin
+> -      cp -d ${pkgs.darwin.sigtool}/bin/codesign $out/bin
+> +      cp -d ${getBin pkgs.darwin.sigtool}/bin/sigtool $out/bin
+> +      cp -d ${getBin pkgs.darwin.sigtool}/bin/codesign $out/bin
+>  
+> -      cp -d ${lib.getLib darwin.ICU}/lib/libicu*.dylib $out/lib
 
-https://github.com/junegunn/fzf/releases/tag/0.48.0
-https://github.com/junegunn/fzf/blob/0.48.0/CHANGELOG.md
-
-After seeing that change I checked nixpkgs how other packages using eval to load do that (piping the val to a file to keep behavior or do it by module)
-
-https://github.com/NixOS/nixpkgs/blob/03cce5618f73780156c6cf2b98619d5efd558cee/nixos/modules/programs/zsh/zsh.nix#L68
-https://github.com/NixOS/nixpkgs/blob/03cce5618f73780156c6cf2b98619d5efd558cee/nixos/modules/programs/thefuck.nix#L10
-https://github.com/NixOS/nixpkgs/blob/03cce5618f73780156c6cf2b98619d5efd558cee/nixos/modules/programs/direnv.nix#L72
-
-so I assumed that could be the preferred way
+yes. it is intentional. i looked at the access times from the bootstrap-tools folder and it was not used so i dropped it.
+https://gist.github.com/a-n-n-a-l-e-e/e69c5bb228b7efd59080c08a4c4cd423

@@ -1,168 +1,73 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] Make layers overridable
-Date: Sun, 17 Mar 2024 21:58:25 +0000
-Message-ID: <296769.patch.1560545fba9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] callPackage: Special treatment for mkPackage
+Date: Sun, 17 Mar 2024 21:58:26 +0000
+Message-ID: <296769.patch.e674f5fd699b@nixpkgs.nixlore.dev>
 In-Reply-To: <296769@nixpkgs.nixlore.dev>
 References: <296769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769/commits/1560545fba9f17b0919f39c5e8f2e7f7615f5c99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769/commits/e674f5fd699b921c61aa38dbdf3af1e90faa0434
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also makes the old `mkPackageWithDeps` style the default, and
-improves error reporting a bit.
----
- pkgs/build-support/package/make-package.nix | 78 +++++++++++++++++++--
- pkgs/by-name/he/hello/package.nix           |  5 +-
- pkgs/top-level/all-packages.nix             |  1 -
- 3 files changed, 75 insertions(+), 9 deletions(-)
+The solution inside makeOverridable was fragile, and did not catch
+the potential issue that the new code reports.
 
-diff --git a/pkgs/build-support/package/make-package.nix b/pkgs/build-support/package/make-package.nix
-index fba77cca659b..723c24023d06 100644
---- a/pkgs/build-support/package/make-package.nix
-+++ b/pkgs/build-support/package/make-package.nix
-@@ -85,6 +85,7 @@ let
-             }
-           );
+It's still not super pretty, but architecturally it won't get better
+than this because `by-name/**/package.nix` is tied to `callPackage`.
+
+Alternative solution: require a different file name, so that
+`callPackage` can be avoided.
+---
+ lib/customisation.nix | 29 +++++++++++++++++------------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index ac9dfb1b9d31..679a91d8e400 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -170,17 +170,7 @@ rec {
+       in
+       if isAttrs result then
+         result
+-        # Overriding `overrideDerivation` and `overrideAttrs` is a hack:
+-        # `callPackage` shouldn't have to be aware of those functions and then
+-        # fix them up, but it has to because the package arguments aren't part of
+-        # the package fixpoint in `mkDerivation`.
+-        #
+-        # If the original package defines its own `override` method, but not
+-        # `overrideDerivation`, we can assume it's a callPackage-aware `mkPackage`
+-        # call.
+-        # Otherwise, it is a legacy package, for which we still need to perform
+-        # the hacky fixup.
+-        // optionalAttrs (!(result ? override) || (result ? overrideDerivation)) {
++        // {
+           override = overrideArgs;
+           overrideDerivation = fdrv: overrideResult (x: overrideDerivation x fdrv);
+           ${if result ? overrideAttrs then "overrideAttrs" else null} =
+@@ -311,7 +301,22 @@ rec {
  
-+        # TODO: Support legacy attrs like passthru?
-         overrideAttrs =
-           f:
-           this.extend (
-@@ -150,7 +151,7 @@ let
-     };
- 
-   layers.withDeps =
--    f: this: old:
-+    f: externalArgs: this: old:
-     let
-       fargs = lib.functionArgs f;
-       spy = lib.setFunctionArgs (args: { inherit args; }) (
-@@ -162,11 +163,21 @@ let
-         ) fargs
-       );
-       # TODO: make callPackage a parameter?
--      values = (callPackage spy { }).args;
-+      values = (callPackage spy externalArgs).args;
-       old2 = old // {
-         deps = old.deps or { } // values;
-+        inherit values;
-       };
--      r = f (lib.mapAttrs (name: value: this.deps.${name}) fargs);
-+      r = f (
-+        lib.mapAttrs (
-+          name: hasDefault:
-+          builtins.addErrorContext "while evaluating the package function argument `${name}`" (
-+            externalArgs.${name} or (this.deps.${name}
-+              or (throw "Dependency ${name} went missing from the package internal `deps` attribute. Did you forget to preserve previous deps? Write e.g. `deps = prev.deps // { ... }`")
-+            )
-+          )
-+        ) fargs
-+      );
-       r' = if lib.isList r then lib.composeManyExtensions r else r;
      in
-     old2 // r' this old2;
-@@ -177,13 +188,68 @@ let
-   # TODO: layers.pkg-config
-   # TODO: layers.<some language>
- 
--  mkPackage = f: lib.encapsulate (lib.extends f baseLayer);
--  mkPackageWithDeps = f: mkPackage (layers.withDeps f);
-+  layers.noop = _this: _old: { };
+     if missingArgs == { } then
+-      makeOverridable f allArgs
++      if fargs ? mkPackage then
++        if fargs != { mkPackage = false; } then
++          throw ''
++            callPackage: A package function that uses `mkPackage` must only have `{ mkPackage }:` as its arguments.
++            Any other dependencies should be taken from the `mkPackage` callback.
++            Otherwise, such dependencies will not be overridable.
 +
-+  mkPackageWith =
-+    {
-+      # these are not overridable by the layer implementations - not suited for `deps`
-+      externalDeps ? { inherit layers; },
-+    }:
-+    f:
-+    lib.encapsulate (
-+      this:
-+      let
-+        baseLayer' =
-+          x:
-+          baseLayer x
-+          // {
-+            /**
-+              Extend the package layers with the given function.
-+            */
-+            extend =
-+              f:
-+              this.extend (
-+                this: old: {
-+                  userLayer = lib.composeExtensions old.userLayer f;
-+                }
-+              );
-+          };
-+      in
-+      # The root of the mkPackage fixpoint is responsible for managing the deps,
-+      # and combining the layers (without adding an extra fixpoint).
-+      # Virtually all package logic happens in userLayer.
-+      {
-+        userLayer =
-+          final: prev:
-+          this.externalDeps.layers.withDeps f (
-+            this.externalDeps
-+            // {
-+              # Package attributes
-+              inherit final prev;
-+              # Dependencies
-+              /**
-+                Override the package dependencies that are not overridable by the individual layer implementations,
-+                Notably, the `layers` attribute.
-+              */
-+              overrideExternalDeps =
-+                newDeps:
-+                this.extend (
-+                  this: old: {
-+                    externalDeps = old.externalDeps // newDeps;
-+                  }
-+                );
-+            }
-+          ) final prev;
-+        inherit externalDeps;
-+        package = lib.extends this.userLayer baseLayer' this.package;
-+        inherit (this.package) public;
-+      }
-+    );
-+  mkPackage = mkPackageWith { };
- in
- {
-   inherit
-     layers
-     mkPackage
--    mkPackageWithDeps
-     ;
- }
-diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
-index 1074a37c53d3..d26b31a739e8 100644
---- a/pkgs/by-name/he/hello/package.nix
-+++ b/pkgs/by-name/he/hello/package.nix
-@@ -1,9 +1,10 @@
--{ mkPackageWithDeps, layers }:
--mkPackageWithDeps (
-+{ mkPackage }:
-+mkPackage (
-   {
-     stdenv,
-     fetchurl,
-     testers,
-+    layers,
-     lib,
-     callPackage,
-     versionCheckHook,
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d0efff0227c9..4b3168230b0a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -118,7 +118,6 @@ with pkgs;
-   inherit (import ../build-support/package/make-package.nix { inherit callPackage config lib stdenv; })
-     layers
-     mkPackage
--    mkPackageWithDeps
-     ;
- 
-   ### Nixpkgs maintainer tools
++            To illustrate, a dependency `foo` can be retrieved with:
++            { mkPackage }: mkPackage ({ layers, foo }: [
++              ...
++            ])
++          ''
++        else
++          f allArgs
++      else
++        makeOverridable f allArgs
+     # This needs to be an abort so it can't be caught with `builtins.tryEval`,
+     # which is used by nix-env and ofborg to filter out packages that don't evaluate.
+     # This way we're forced to fix such errors in Nixpkgs,

@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudlog: 2.6.5 -> 2.6.6
-Date: Sun, 17 Mar 2024 14:27:58 +0000
-Message-ID: <294099.merged.1710685678@nixpkgs.nixlore.dev>
-In-Reply-To: <294099@nixpkgs.nixlore.dev>
-References: <294099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gatus: init module
+Date: Sun, 17 Mar 2024 17:19:15 +0000
+Message-ID: <294469.rc1527565847@nixpkgs.nixlore.dev>
+In-Reply-To: <294469.patch.f1daa46d4547@nixpkgs.nixlore.dev>
+References: <294469@nixpkgs.nixlore.dev> <294469.patch.f1daa46d4547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294099
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294469#discussion_r1527565847
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a957b4747c535e9767d6e40138bf85a7d8e33d6.
+> diff --git a/nixos/modules/services/monitoring/gatus.nix b/nixos/modules/services/monitoring/gatus.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +      };
+> +    };
+> +
+> +    users.users.gatus = mkIf (cfg.user == "gatus") {
+> +      isSystemUser = true;
+> +      group = cfg.group;
+> +      home = "/var/lib/${config.systemd.services.gatus.serviceConfig.StateDirectory}";
+> +    };
+
+Would it be possible to use a dynamic user instead?

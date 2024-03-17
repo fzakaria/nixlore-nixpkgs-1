@@ -1,15 +1,17 @@
-From: "fdietze" <fdietze@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] herbstluftwm: fix unable to be started
-Date: Sat, 16 Mar 2024 04:16:39 +0000
-Message-ID: <271198.c2001587029@nixpkgs.nixlore.dev>
-In-Reply-To: <271198@nixpkgs.nixlore.dev>
-References: <271198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexus: 3.52.0-01 -> 3.62.0-01
+Date: Sun, 17 Mar 2024 08:13:53 +0000
+Message-ID: <271120.c2002356619@nixpkgs.nixlore.dev>
+In-Reply-To: <271120@nixpkgs.nixlore.dev>
+References: <271120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271198#issuecomment-2001587029
-X-GitHub-Login: fdietze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271120#issuecomment-2002356619
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 you merged my previous PR (https://github.com/NixOS/nixpkgs/pull/237364), which introduced a bug. Could you please also merge this PR which fixes the bug?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3648

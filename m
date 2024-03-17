@@ -1,19 +1,14 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wp-cli: 2.9.0 -> 2.10.0
-Date: Sun, 17 Mar 2024 08:53:58 +0000
-Message-ID: <296590.c2002368823@nixpkgs.nixlore.dev>
-In-Reply-To: <296590@nixpkgs.nixlore.dev>
-References: <296590@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_distrobox_1.6.0.1_=E2=86=92_1.7.0.1?=
+Date: Sun, 17 Mar 2024 08:54:02 +0000
+Message-ID: <296592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296590#issuecomment-2002368823
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296592
+X-GitHub-Login: I-Want-ToBelieve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- wp-cli
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296592

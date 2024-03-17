@@ -1,32 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss_latest: 3.98 -> 3.99
-Date: Sun, 17 Mar 2024 01:16:44 +0000
-Message-ID: <296550.patch.5e69099e7ee4@nixpkgs.nixlore.dev>
-In-Reply-To: <296550@nixpkgs.nixlore.dev>
-References: <296550@nixpkgs.nixlore.dev>
+Subject: cmake: populate cmakeFlags but dontUseCmakeConfigure
+Date: Sun, 17 Mar 2024 01:18:10 +0000
+Message-ID: <296551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296550/commits/5e69099e7ee46051ef48597608a4ec494164620c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296551
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_99.html
----
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index dfc8a21e206c..8ac5a3b23a85 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,6 +5,6 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.98";
--  hash = "sha256-0p1HzspxyzhzX46O7ax8tmYiaFEBeqEqEvman4NIiQc=";
-+  version = "3.99";
-+  hash = "sha256-6JocWJpA+VjEPZOxmD74toyEBLOTzCxSWUzrxPi52bU=";
- }
+The cmake setup hooks sets many "sane defaults" (install prefixes, build types, toolchains, etc) but it does so in the `configurePhase`. Sometimes, e.g. when building python extensions, one is forced to delegate the running of cmake configuration to another process (e.g. setuptools). In these situations it's common to set `dontUseCmakeConfigure`. However, even then it's often important to still pass extra cmake flags (e.g. via `CMAKE_ARGS` in case of `skbuild`). Currently, it's impossible to reuse the nixpkgs' "defaults" for these occasions because the populating of cmakeFlags is entangled with running cmake.
+
+Note: in case of python extensions we probably also want to guard the setting of installation prefixes, because python build backends may be assuming their own.
+
+Examples of packages affected by this: https://github.com/NixOS/nixpkgs/blob/76de45b55faf23da7cad2a2ca1136da5cd4df95b/pkgs/development/python-modules/mitsuba3/default.nix
+
+Tangentially related: https://github.com/NixOS/nixpkgs/issues/296544
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296551

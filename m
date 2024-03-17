@@ -1,76 +1,47 @@
-From: "Lin Yinfeng" <lin.yinfeng@outlook.com>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] godns: 3.0.7 -> 3.1.5
-Date: Sun, 17 Mar 2024 17:51:46 +0000
-Message-ID: <296715.patch.2dc55fedc774@nixpkgs.nixlore.dev>
-In-Reply-To: <296715@nixpkgs.nixlore.dev>
-References: <296715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pytensor, python3Packages.pymc Add ferrine to maintainers for pytensor and pymc
+Date: Sun, 17 Mar 2024 17:52:29 +0000
+Message-ID: <296716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296715/commits/2dc55fedc7740ace4286ad567538a90234ad5102
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296716
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/godns/package.nix | 31 ++++++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/go/godns/package.nix b/pkgs/by-name/go/godns/package.nix
-index a41d1993270b..0e5e155523d6 100644
---- a/pkgs/by-name/go/godns/package.nix
-+++ b/pkgs/by-name/go/godns/package.nix
-@@ -1,25 +1,50 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, nodejs
-+, npmHooks
-+, fetchNpmDeps
- , nix-update-script
- }:
- 
- buildGoModule rec {
-   pname = "godns";
--  version = "3.0.7";
-+  version = "3.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "TimothyYe";
-     repo = "godns";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7zgvrEVt8xg54NijcqnXoZcXetzOu9h3Ucw7w03YagU=";
-+    hash = "sha256-kdClyeU0hR0ymVLn9xe/kYVJE/9P/hAz/5UwRAQ2KCU=";
-   };
- 
--  vendorHash = "sha256-veDrGB6gjUa8G/UyKzEgH2ItGGEPlXDePahq2XP2nAo=";
-+  vendorHash = "sha256-kSREFNIGH0MXiyKMp1LmrLkhKBhovvNRz46LTXT2XME=";
-+  npmDeps = fetchNpmDeps {
-+    src = "${src}/web";
-+    hash = "sha256-2yeqLly0guU/kpX+yH/QOoDGzyJTxkTaCt8EleJhybU=";
-+  };
-+
-+  npmRoot = "web";
-+  nativeBuildInputs = [
-+    nodejs
-+    npmHooks.npmConfigHook
-+  ];
-+
-+  overrideModAttrs = oldAttrs: {
-+    # Do not add `npmConfigHook` to `goModules`
-+    nativeBuildInputs = lib.remove npmHooks.npmConfigHook oldAttrs.nativeBuildInputs;
-+    # Do not run `preBuild` when building `goModules`
-+    preBuild = null;
-+  };
- 
-   # Some tests require internet access, broken in sandbox
-   doCheck = false;
- 
-+  preBuild = ''
-+    npm --prefix="$npmRoot" run build
-+    go generate ./...
-+  '';
-+
-   ldflags = [
-     "-s"
-     "-w"
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296716
+base-commit: c62cb2fc875379c8c0e680cf818368828328eda9

@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.types-deprecated: 1.2.9.20240106 -> 1.2.9.20240311
-Date: Sun, 17 Mar 2024 08:23:09 +0000
-Message-ID: <295694.closed.1710663789@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 08:23:13 +0000
+Message-ID: <295694.reopened.1710663793@nixpkgs.nixlore.dev>
 In-Reply-To: <295694@nixpkgs.nixlore.dev>
 References: <295694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

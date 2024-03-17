@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmplay2: 23.10.22 -> 24.03.16
-Date: Sun, 17 Mar 2024 00:30:11 +0000
-Message-ID: <296534.patch.38841b0c47f3@nixpkgs.nixlore.dev>
-In-Reply-To: <296534@nixpkgs.nixlore.dev>
-References: <296534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add the conda package manager
+Date: Sun, 17 Mar 2024 00:30:46 +0000
+Message-ID: <296461.rc1527379718@nixpkgs.nixlore.dev>
+In-Reply-To: <296461.patch.f4ab77543498@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev> <296461.patch.f4ab77543498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296534/commits/38841b0c47f353d6a48c26ec66404f33fcdae89b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1527379718
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/qmplay2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
+> @@ -1,38 +1,62 @@
+> [...]
+> +  # menuinst is a dependency that is only needed on Windows
+> +  postPatch = ''
+> +    sed -i ./pyproject.toml -e '/menuinst/d'
+> +  '';
+> +  makeWrapperArgs = [
+> +    "--set CONDA_EXE ${placeholder "out"}/bin/conda"
+> +    ''--set CONDA_ENVS_PATH "~/.conda/envs/"''
+> +    ''--set CONDA_PKGS_DIRS "~/.conda/pkgs/"''
 
-diff --git a/pkgs/applications/video/qmplay2/default.nix b/pkgs/applications/video/qmplay2/default.nix
-index b6b577790cfb..4c31c97d5b1d 100644
---- a/pkgs/applications/video/qmplay2/default.nix
-+++ b/pkgs/applications/video/qmplay2/default.nix
-@@ -26,14 +26,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qmplay2";
--  version = "23.10.22";
-+  version = "24.03.16";
- 
-   src = fetchFromGitHub {
-     owner = "zaps166";
-     repo = "QMPlay2";
-     rev = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-yDymUXuILgT4AFTt302GniPi/WNwrTCOuOfdUiKOIyk=";
-+    hash = "sha256-yIBQBRdmaY7qaBirANxMqfm5vn3T4usokJUxwSYUHjQ=";
-   };
- 
-   nativeBuildInputs = [
+1. Why not `--set-default`?
+2. Why not allow overriding via `.override`?

@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pantheon updates 2024-03-16
-Date: Sun, 17 Mar 2024 04:44:08 +0000
-Message-ID: <296397.merged.1710650648@nixpkgs.nixlore.dev>
-In-Reply-To: <296397@nixpkgs.nixlore.dev>
-References: <296397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protolint: 0.48.0 -> 0.49.2
+Date: Sun, 17 Mar 2024 04:57:55 +0000
+Message-ID: <296456.r1941374394@nixpkgs.nixlore.dev>
+In-Reply-To: <296456@nixpkgs.nixlore.dev>
+References: <296456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296397
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296456#pullrequestreview-1941374394
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccc0632c5d228ed290d471c884853718c06a1194.
+Approved.
+
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>

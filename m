@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst-lsp: 0.12.1 -> 0.13.0
-Date: Sun, 17 Mar 2024 20:05:00 +0000
-Message-ID: <296640.c2002600558@nixpkgs.nixlore.dev>
-In-Reply-To: <296640@nixpkgs.nixlore.dev>
-References: <296640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-kde: 0.2.4 -> 0.2.6
+Date: Sun, 17 Mar 2024 20:07:11 +0000
+Message-ID: <296564.rc1527605511@nixpkgs.nixlore.dev>
+In-Reply-To: <296564.r1941579006@nixpkgs.nixlore.dev>
+References: <296564@nixpkgs.nixlore.dev> <296564.r1941579006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296640#issuecomment-2002600558
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296564#discussion_r1527605511
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296640` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/op/open-scq30/package.nix b/pkgs/by-name/op/open-scq30/package.nix
+> @@ -0,0 +1,74 @@
+> +{ lib
 
-  1 package built:
-
-- typst-lsp
+What's this?

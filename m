@@ -1,28 +1,24 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buttermanager: init at 2.5.1
-Date: Sun, 17 Mar 2024 02:29:19 +0000
-Message-ID: <276937.rc1527399086@nixpkgs.nixlore.dev>
-In-Reply-To: <276937.rc1527352809@nixpkgs.nixlore.dev>
-References: <276937@nixpkgs.nixlore.dev> <276937.rc1527352809@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 11:26:11 +0000
+Message-ID: <276937.r1941441216@nixpkgs.nixlore.dev>
+In-Reply-To: <276937@nixpkgs.nixlore.dev>
+References: <276937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#discussion_r1527399086
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#pullrequestreview-1941441216
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/buttermanager/package.nix b/pkgs/by-name/bu/buttermanager/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +, fetchFromGitHub
-> +, python3
-> +, qt5
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication rec {
-> +  pname = "buttermanager";
-> +  version = "2.5.0";
+Approved.
 
-To be expected, taking 3 months to merge already.
-Thanks for the heads up! Updated.
+Result of `nixpkgs-review pr 276937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- buttermanager
+- buttermanager.dist
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

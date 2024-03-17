@@ -1,24 +1,33 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrobox: 1.6.0.1 -> 1.7.1
-Date: Sun, 17 Mar 2024 17:32:46 +0000
-Message-ID: <292320.c2002548500@nixpkgs.nixlore.dev>
-In-Reply-To: <292320@nixpkgs.nixlore.dev>
-References: <292320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
+Date: Sun, 17 Mar 2024 20:23:17 +0000
+Message-ID: <292472.rc1527607937@nixpkgs.nixlore.dev>
+In-Reply-To: <292472.rc1518990879@nixpkgs.nixlore.dev>
+References: <292472@nixpkgs.nixlore.dev> <292472.rc1518990879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292320#issuecomment-2002548500
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1527607937
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update doesn't seem to work for me. When running e.g.
-```
-distrobox create -i ubuntu:latest --name ubuntu
-distrobox enter ubuntu
-```
-After container setup I get the error:
-```
-Error: can only create exec sessions on running containers: container state improper
-```
-and can't enter the container.
+> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+> @@ -454,8 +436,16 @@ in
+> [...]
+> -    (mkRenamedOptionModule [ "networking" "networkmanager" "useDnsmasq" ] [ "networking" "networkmanager" "dns" ])
+> +      [ "networking" "networkmanager" "plugins" ]
+> +    )
+> +    (mkRenamedOptionModule
+> +      [ "networking" "networkmanager" "useDnsmasq" ]
+> +      [ "networking" "networkmanager" "dns" ]
+> +    )
+> +    (mkRenamedOptionModule
+
+I changed it to `mkRemovedOptionModule` (not sure if the markdown works there).
+> > I can almost certainly guarantee you that everyone will just forgot about it until then
+
+> I mean, it should give an annoying warning to make sure that this won't happen ;)
+
+I meant if we do not rename extraConfig to settings that no body will remember to rename it later.
+But I probably just misunderstood: "That said, perhaps it's good to keep extraConfig for one more release?"

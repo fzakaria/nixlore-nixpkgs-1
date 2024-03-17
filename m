@@ -1,15 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitversion: init at 5.12.0
-Date: Sat, 16 Mar 2024 20:44:37 +0000
-Message-ID: <289799.c2002125277@nixpkgs.nixlore.dev>
-In-Reply-To: <289799@nixpkgs.nixlore.dev>
-References: <289799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.netaddr: 0.9.0 -> 1.2.1
+Date: Sun, 17 Mar 2024 08:20:34 +0000
+Message-ID: <289774.c2002358653@nixpkgs.nixlore.dev>
+In-Reply-To: <289774@nixpkgs.nixlore.dev>
+References: <289774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289799#issuecomment-2002125277
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289774#issuecomment-2002358653
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah sure :slightly_smiling_face: . I did already approve the PR from my side 3 weeks ago and there is no change since then, and i already posted it on discourse to get some attention, mabye ill repost in already reviewed thread.
+Part of #294305

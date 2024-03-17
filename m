@@ -1,58 +1,57 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-modules/generic-builder.nix: use runCommand instead of phases
-Date: Sun, 17 Mar 2024 13:07:59 +0000
-Message-ID: <296645.patch.0a753aebc93e@nixpkgs.nixlore.dev>
-In-Reply-To: <296645@nixpkgs.nixlore.dev>
-References: <296645@nixpkgs.nixlore.dev>
+Subject: Add Package project status attribute?
+Date: Sun, 17 Mar 2024 13:10:17 +0000
+Message-ID: <296646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296645/commits/0a753aebc93ef87fce3574b7849750efd69a428b
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296646
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/generic-builder.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 6c60efe1bce5..f59e9fc93c64 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, buildPackages, buildHaskellPackages, ghc
--, jailbreak-cabal, hscolour, cpphs
-+, jailbreak-cabal, hscolour, cpphs, runCommand
- , ghcWithHoogle, ghcWithPackages
- , nodejs
- }:
-@@ -790,8 +790,8 @@ stdenv.mkDerivation ({
-           lib.optionals (!isCross) setupHaskellDepends);
- 
-         ghcCommandCaps = lib.toUpper ghcCommand';
--      in stdenv.mkDerivation {
--        inherit name shellHook;
-+      in runCommand name {
-+        inherit shellHook;
- 
-         depsBuildBuild = lib.optional isCross ghcEnvForBuild;
-         nativeBuildInputs =
-@@ -799,8 +799,6 @@ stdenv.mkDerivation ({
-           collectedToolDepends;
-         buildInputs =
-           otherBuildInputsSystem;
--        phases = ["installPhase"];
--        installPhase = "echo $nativeBuildInputs $buildInputs > $out";
-         LANG = "en_US.UTF-8";
-         LOCALE_ARCHIVE = lib.optionalString (stdenv.hostPlatform.libc == "glibc") "${buildPackages.glibcLocales}/lib/locale/locale-archive";
-         "NIX_${ghcCommandCaps}" = "${ghcEnv}/bin/${ghcCommand}";
-@@ -810,7 +808,7 @@ stdenv.mkDerivation ({
-         "NIX_${ghcCommandCaps}_LIBDIR" = if ghc.isHaLVM or false
-           then "${ghcEnv}/lib/HaLVM-${ghc.version}"
-           else "${ghcEnv}/${ghcLibdir}";
--      };
-+      } "echo $nativeBuildInputs $buildInputs > $out";
- 
-     env = envFunc { };
- 
+I noticed that we have some packages where the upstream project is officially unmaintained or had no activity for 8 years. I think it would be helpful for package maintainers and users to mark such packages.
+
+We would have to add a new meta attribute like:
+
+`meta.project-status` (one word would be preferred)
+
+that can have several states
+
+`maintained` (default)
+`unmaintained` (official upstream statement)
+
+example: `qsyncthingtray` (last release 5 years ago, unmaintained)
+
+`abandoned` (no update for X years)
+
+example: `syncthing-tray` (last release 8 years ago)
+
+I think we can keep such packages (like we do right now) for those that are still using them, but remove when they become `broken` or `insecure`. A package lifecycle diagram might be nice for the documentation.
+
+We can show the project status in the search with a colored label: green, orange, blue
+
+We could also include broken and insecure packages and show a big warning, so users know the packages exist and need some work.
+
+With the new meta attribute, we can also add options like `allowBroken`:
+
+`allowUnmaintained = true;`
+`allowAbandoned = true;`
+
+(default true, so the behavior does not change. users can change that)
+
+Also the option to allow single packages:
+
+`permittedUnmaintainedPackages = [];`
+`permittedAbandonedPackages = [];`
+
+We can create a script to check how long a package (definition) had no update and check the upstream status.
+
+We have to think about the wording to not conflict the project status with out package maintainership status. Many packages have no maintainer set, so they are technically unmaintained.
+
+What do you think?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296646

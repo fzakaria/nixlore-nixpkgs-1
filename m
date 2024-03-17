@@ -1,37 +1,41 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_082/100]_evolution-ews:_3.52.0_=E2=86=92_3.52.1?=
-Date: Sun, 17 Mar 2024 14:29:28 +0000
-Message-ID: <296666.patch.672cd5c396d6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_083/100]_gtk4:_4.14.2_=E2=86=92_4.14.3?=
+Date: Sun, 17 Mar 2024 14:29:29 +0000
+Message-ID: <296666.patch.57eedb161a9e@nixpkgs.nixlore.dev>
 In-Reply-To: <296666@nixpkgs.nixlore.dev>
 References: <296666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/672cd5c396d6e895eae210b96f3ebd97c0acf7a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/57eedb161a9ecbcf4b85d4c377a781bedef893f8
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.52.0...3.52.1
+https://gitlab.gnome.org/GNOME/gtk/-/compare/4.14.2...4.14.3
 ---
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
+ pkgs/development/libraries/gtk/4.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index f80a4b7b76f3..368c9f897dc7 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index dbafeaecb094..396e4c8776e4 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -70,7 +70,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.52.0";
-+  version = "3.52.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk4";
+-  version = "4.14.2";
++  version = "4.14.3";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optionals x11Support [ "devdoc" ];
+   outputBin = "dev";
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-1MG+CztqdsZM//FkDogr3nZOzAAYhzZx88m9R5kJpa4=";
-+    hash = "sha256-TR9OlipFClJnADNQiaOQfZgMB2Z/q9Vmmag06Z2HSrI=";
+     url = with finalAttrs; "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
+-    hash = "sha256-ImBM7yiYp55fIUO7eu4rfR+i65RpianRM47PnIrg4HI=";
++    hash = "sha256-K+XIWL3vEQTTeEjJd5wIk3LI0xUD9u/EuU5TtUb8mkM=";
    };
  
-   patches = [
+   depsBuildBuild = [

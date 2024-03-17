@@ -1,24 +1,20 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
-Date: Sun, 17 Mar 2024 17:06:24 +0000
-Message-ID: <296581.rc1527563743@nixpkgs.nixlore.dev>
-In-Reply-To: <296581.rc1527462553@nixpkgs.nixlore.dev>
-References: <296581@nixpkgs.nixlore.dev> <296581.rc1527462553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 1.6.2 -> 1.7.1
+Date: Sun, 17 Mar 2024 17:50:00 +0000
+Message-ID: <296653.rc1527571665@nixpkgs.nixlore.dev>
+In-Reply-To: <296653.patch.b0b91133dc59@nixpkgs.nixlore.dev>
+References: <296653@nixpkgs.nixlore.dev> <296653.patch.b0b91133dc59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581#discussion_r1527563743
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296653#discussion_r1527571665
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/by-name/filterSource.nix b/pkgs/os-specific/bsd/freebsd/by-name/filterSource.nix
-> @@ -0,0 +1,11 @@
-> +{ lib, pkgsBuildBuild, runCommand, writeText, source }:
-> +{ pname, path, extraPaths ? [] }:
-> +let
-> +  sortedPaths = lib.naturalSort ([ path ] ++ extraPaths);
+> diff --git a/pkgs/servers/search/meilisearch/default.nix b/pkgs/servers/search/meilisearch/default.nix
 
-It's not technically required, but the rsync man page says "NOTE: sorting the list of files in the --files-from input helps rsync to be more efficient, as it will avoid re-visiting the path elements that are shared between adjacent entries."
+>        >   Could not get Cuda compute cap: `nvidia-smi` failed. Ensure that you have CUDA installed and that `nvidia-smi` is in your PATH.
+>       >
 
-This isn't generally a problem but we do sometimes have both a child and its parent in the list. It also has the added benefit of reducing rebuilds as you've mentioned.
+Does that happen at build time? Nvidia-smi comes with the driver and we don't link it directly (although we didn't test if we can abuse this)

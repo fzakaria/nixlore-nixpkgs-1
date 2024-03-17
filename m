@@ -1,27 +1,28 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Sun, 17 Mar 2024 00:31:25 +0000
-Message-ID: <296461.rc1527380174@nixpkgs.nixlore.dev>
-In-Reply-To: <296461.patch.b94894662332@nixpkgs.nixlore.dev>
-References: <296461@nixpkgs.nixlore.dev> <296461.patch.b94894662332@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 00:32:18 +0000
+Message-ID: <296461.rc1527380674@nixpkgs.nixlore.dev>
+In-Reply-To: <296461.rc1527379718@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev> <296461.rc1527379718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1527380174
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1527380674
+X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libmambapy/default.nix b/pkgs/development/python-modules/libmambapy/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/development/python-modules/conda/default.nix b/pkgs/development/python-modules/conda/default.nix
+> @@ -1,38 +1,62 @@
 > [...]
-> +, ...
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "libmambapy";
-> +  version = "1.5.7";
-> +  pyproject = true;
-> +  nativeBuildInputs = [ cmake ninja breakpointHook ];
-> +  buildInputs = [ python libmamba pybind11 ];
+> +  # menuinst is a dependency that is only needed on Windows
+> +  postPatch = ''
+> +    sed -i ./pyproject.toml -e '/menuinst/d'
+> +  '';
+> +  makeWrapperArgs = [
+> +    "--set CONDA_EXE ${placeholder "out"}/bin/conda"
+> +    ''--set CONDA_ENVS_PATH "~/.conda/envs/"''
+> +    ''--set CONDA_PKGS_DIRS "~/.conda/pkgs/"''
 
-Also native?
+1. I didn't know that was an option. I'll look into it.
+2. I didn't think that was possible. I'll have look in to doing this.

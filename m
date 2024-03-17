@@ -1,20 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spyder: 5.5.1 -> 5.5.3
-Date: Sun, 17 Mar 2024 10:02:31 +0000
-Message-ID: <295633.c2002389809@nixpkgs.nixlore.dev>
-In-Reply-To: <295633@nixpkgs.nixlore.dev>
-References: <295633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gns3-server: 2.2.45 -> 2.2.46, gns3-gui: 2.2.45 -> 2.2.46
+Date: Sun, 17 Mar 2024 10:06:12 +0000
+Message-ID: <296004.c2002390975@nixpkgs.nixlore.dev>
+In-Reply-To: <296004@nixpkgs.nixlore.dev>
+References: <296004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295633#issuecomment-2002389809
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296004#issuecomment-2002390975
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 295633` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- spyder (python311Packages.spyder)
-- spyder.dist (python311Packages.spyder.dist)
+Successfully created backport PR for `release-23.11`:
+- #296604

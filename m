@@ -1,42 +1,51 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.roadtools: init at 0.0.1
-Date: Sun, 17 Mar 2024 21:19:32 +0000
-Message-ID: <296738.c2002620635@nixpkgs.nixlore.dev>
-In-Reply-To: <296738@nixpkgs.nixlore.dev>
-References: <296738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.pyduotecno: 2024.1.2 -> 2024.3.0
+Date: Sun, 17 Mar 2024 21:24:14 +0000
+Message-ID: <296758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296738#issuecomment-2002620635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296758
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296738` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/Cereal2nd/pyDuotecno/compare/refs/tags/2024.1.2...2024.3.0
 
-  24 packages built:
+Changelog: https://github.com/Cereal2nd/pyDuotecno/releases/tag/2024.3.0
 
-- python311Packages.roadlib
-- python311Packages.roadlib.dist
-- python311Packages.roadrecon
-- python311Packages.roadrecon.dist
-- python311Packages.roadtools
-- python311Packages.roadtools.dist
-- python311Packages.roadtx
-- python311Packages.roadtx.dist
-- python311Packages.selenium-wire
-- python311Packages.selenium-wire.dist
-- python311Packages.signxml
-- python311Packages.signxml.dist
-- python312Packages.roadlib
-- python312Packages.roadlib.dist
-- python312Packages.roadrecon
-- python312Packages.roadrecon.dist
-- python312Packages.roadtools
-- python312Packages.roadtools.dist
-- python312Packages.roadtx
-- python312Packages.roadtx.dist
-- python312Packages.selenium-wire
-- python312Packages.selenium-wire.dist
-- python312Packages.signxml
-- python312Packages.signxml.dist
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296758
+base-commit: b9195e3aada22d963455521ec73e29e08e5e8f6e

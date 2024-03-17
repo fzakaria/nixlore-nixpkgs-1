@@ -1,20 +1,15 @@
-From: "emhamm" <emhamm@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: remove hardcoded ntp servers
-Date: Sun, 17 Mar 2024 15:47:49 +0000
-Message-ID: <295927.c2002515169@nixpkgs.nixlore.dev>
-In-Reply-To: <295927@nixpkgs.nixlore.dev>
-References: <295927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.47.0 -> 0.48.1
+Date: Sun, 17 Mar 2024 16:20:24 +0000
+Message-ID: <295978.c2002528312@nixpkgs.nixlore.dev>
+In-Reply-To: <295978@nixpkgs.nixlore.dev>
+References: <295978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295927#issuecomment-2002515169
-X-GitHub-Login: emhamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295978#issuecomment-2002528312
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in plain english: 
-
-there are defaults set in `options.networking.timeServers`, which may be overriden, but if deleted they reapear. 
-This behaviour is not documented, it is just plain surprising and I call this a bug.
-
-I tend to say the standard systemd-timesync config with their defaults does not apply here, because defaults are already set in nix options. What should be set is an empty meson array, because default ntp servers are configured in nixos config and not at compile time where it can not be changed with the options supposed to change this setting.
+Thanks for the helpful context, @SebTM, much appreciated. Since I'm using nixpkgs on aarch64-darwin I cannot speak on nixos modules, but am wondering whether this is or will be exposed via home-manager or other means to nixpkgs 🤔

@@ -1,68 +1,44 @@
 From: "mangoiv" <contact@mangoiv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell-language-server: low-tech solution for removing hls plugins
-Date: Sun, 17 Mar 2024 16:44:11 +0000
-Message-ID: <296698.patch.d0a847878bd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] double-conversion: remove patch
+Date: Sun, 17 Mar 2024 16:44:12 +0000
+Message-ID: <296698.patch.90828556d99a@nixpkgs.nixlore.dev>
 In-Reply-To: <296698@nixpkgs.nixlore.dev>
 References: <296698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296698/commits/d0a847878bd4fc8f8951f2910bfd63918187690c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296698/commits/90828556d99ab5af488131d4f343c4570d70e7d2
 X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-language-server/withWrapper.nix     | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../haskell-modules/configuration-common.nix      | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
-diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-index 14cc0760be22..12045cacbded 100644
---- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-+++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-@@ -18,6 +18,10 @@
- #
- # Maintainers: if a new formatter is added, add it here and down in knownFormatters
- , supportedFormatters ? [ "ormolu" "fourmolu" "floskell" "stylish-haskell" ]
-+
-+# remove support for plugins, example:
-+# [{cabalFlag = "stan"; packages = ["hls-stan-plugin"];}]
-+, removePlugins ? []
- }:
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2f0f800324f7..5b0b3cf2d60d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -160,21 +160,6 @@ self: super: {
+   # 2023-06-28: Test error: https://hydra.nixos.org/build/225565149
+   orbits = dontCheck super.orbits;
  
- # make sure the user only sets GHC versions that actually exist
-@@ -91,17 +95,22 @@ let
- 
-   # Given the list of `supportedFormatters`, remove every formatter that we know of (knownFormatters)
-   # by disabling the cabal flag and also removing the formatter libraries.
--  removeUnnecessaryFormatters =
-+  unnecessaryFormatterPlugins =
-     let
-       # only formatters that were not requested
-       unwanted = lib.pipe knownFormatters [
-         (lib.filterAttrs (fmt: _: ! (lib.elem fmt supportedFormatters)))
-         lib.attrsToList
-+        (map (x: x.value))
-       ];
-+     in unwanted;
-+
-+  removeUnwantedPlugins = unwanted:
-+    let
-       # all flags to disable
--      flags = map (fmt: fmt.value.cabalFlag) unwanted;
-+      flags = map (fmt: fmt.cabalFlag) unwanted;
-       # all dependencies to remove from hls
--      deps = lib.concatMap (fmt: fmt.value.packages) unwanted;
-+      deps = lib.concatMap (fmt: fmt.packages) unwanted;
- 
-       # remove nulls from a list
-       stripNulls = lib.filter (x: x != null);
-@@ -128,7 +137,7 @@ let
-         '';
-       }))
-       ((if dynamic then enableCabalFlag else disableCabalFlag) "dynamic")
--      removeUnnecessaryFormatters
-+      (removeUnwantedPlugins (unnecessaryFormatterPlugins ++ removePlugins))
-     ]
-     ++ lib.optionals (!dynamic) [
-       justStaticExecutables
+-  # Fixes the build if Cabal >= 3.10.2 is used for Setup.hs, as it got stricter
+-  # about c- vs. cxx-sources: https://github.com/haskell/double-conversion/issues/43
+-  double-conversion = overrideCabal (drv: {
+-    patches = drv.patches or [ ] ++ [
+-      (pkgs.fetchpatch {
+-        name = "double-conversion-c-to-cxx-sources.patch";
+-        url = "https://github.com/haskell/double-conversion/pull/44/commits/d480fb057c5387251b8cfdeb3666b24087811219.patch";
+-        sha256 = "0jw2i2cybmv190bhab0afhz2v3zva2chazhmngh884fsq2p3j1cv";
+-      })
+-    ];
+-    prePatch = drv.prePatch or "" + ''
+-      ${pkgs.buildPackages.dos2unix}/bin/dos2unix *.cabal
+-    '';
+-  }) super.double-conversion;
+-
+   # Too strict bounds on hspec < 2.11
+   http-api-data = doJailbreak super.http-api-data;
+   tasty-discover = doJailbreak super.tasty-discover;

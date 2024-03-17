@@ -1,49 +1,66 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "FidgetingBits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars: add talon
-Date: Sun, 17 Mar 2024 07:49:39 +0000
-Message-ID: <296582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars: add talon
+Date: Sun, 17 Mar 2024 07:49:40 +0000
+Message-ID: <296582.patch.a48ddbea868a@nixpkgs.nixlore.dev>
+In-Reply-To: <296582@nixpkgs.nixlore.dev>
+References: <296582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296582/commits/a48ddbea868a7b51c10a0c7bcecb097113312c0e
 X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add tree-sitter-talon
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
+ .../tree-sitter/grammars/tree-sitter-talon.json      | 12 ++++++++++++
+ .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-talon.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296582
-base-commit: 8a47d06c77285f3b5a4c58991a5287441c2cee83
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 1544e737c0b9..c2c5c2a6e371 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -91,6 +91,7 @@
+   tree-sitter-supercollider = lib.importJSON ./tree-sitter-supercollider.json;
+   tree-sitter-surface = lib.importJSON ./tree-sitter-surface.json;
+   tree-sitter-svelte = lib.importJSON ./tree-sitter-svelte.json;
++  tree-sitter-talon = lib.importJSON ./tree-sitter-talon.json;
+   tree-sitter-templ = lib.importJSON ./tree-sitter-templ.json;
+   tree-sitter-tiger = lib.importJSON ./tree-sitter-tiger.json;
+   tree-sitter-tlaplus = lib.importJSON ./tree-sitter-tlaplus.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-talon.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-talon.json
+new file mode 100644
+index 000000000000..baa13c0a37dc
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-talon.json
+@@ -0,0 +1,12 @@
++{
++  "url": "https://github.com/wenkokke/tree-sitter-talon",
++  "rev": "dafc9fabf7acc1a46d51cce379cec00c07661aa7",
++  "date": "2023-11-05T13:07:41+00:00",
++  "path": "/nix/store/df67djinw8sjwf6lbfv6gdckxckv0y65-tree-sitter-talon",
++  "sha256": "1clmmb3pgvc54fsp83f2jmz6n21pmmjkb15yk9bfqlkzdm12sirw",
++  "hash": "sha256-PEctQm1/UuxWmr6ENWWtNwhrfpXCDXS1I4Xtd8eqlbI=",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index aad4a6c9a029..68f5a1dfa66b 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -157,6 +157,10 @@ let
+       repo = "tree-sitter-sql";
+       branch = "gh-pages";
+     };
++    "tree-sitter-talon" = {
++      orga = "wenkokke";
++      repo = "tree-sitter-talon";
++    };
+     "tree-sitter-typst" = {
+       orga = "uben0";
+       repo = "tree-sitter-typst";

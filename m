@@ -1,15 +1,15 @@
 From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] Merge pull request #295391 from jmbaur/corerad-1.3.0
-Date: Sun, 17 Mar 2024 06:57:40 +0000
-Message-ID: <296576.patch.fb584b3e3364@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] Merge pull request #296375 from r-ryantm/auto-update/lima
+Date: Sun, 17 Mar 2024 06:57:41 +0000
+Message-ID: <296576.patch.6bec43a72147@nixpkgs.nixlore.dev>
 In-Reply-To: <296576@nixpkgs.nixlore.dev>
 References: <296576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/fb584b3e3364ad1e0ed5ebf8cf0fb35ab64aefdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/6bec43a72147ac0c75e659cbbaa380675dd7f1ad
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fb584b3e3364ad1e0ed5ebf8cf0fb35ab64aefdd is a merge and has no patch of its own.]
+[nixlore: commit 6bec43a72147ac0c75e659cbbaa380675dd7f1ad is a merge and has no patch of its own.]

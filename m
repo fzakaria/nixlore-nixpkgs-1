@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.s3fs: 2024.2.0 -> 2024.3.0
-Date: Sun, 17 Mar 2024 07:08:51 +0000
-Message-ID: <296579.patch.8c9866358f6d@nixpkgs.nixlore.dev>
-In-Reply-To: <296579@nixpkgs.nixlore.dev>
-References: <296579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pysnmp-lextudio: 6.0.10 -> 6.0.11, python312Packages.atenpdu: 0.6.1 -> 0.6.2
+Date: Sun, 17 Mar 2024 07:33:54 +0000
+Message-ID: <296572.merged.1710660834@nixpkgs.nixlore.dev>
+In-Reply-To: <296572@nixpkgs.nixlore.dev>
+References: <296572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296579/commits/8c9866358f6df3856008bf3ce65d2ac3cbffe5fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296572
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/s3fs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index 2cc6bb9d7950..510c95fff9b6 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "s3fs";
--  version = "2024.2.0";
-+  version = "2024.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-+AZPUirQiLVrBDBHyCVzSEfAJp3xnyYTyVbUwg3hW2I=";
-+    hash = "sha256-pmMjXIrbfmu8RadSksk5Ww+9WAuzlK3EztnorUvYZNo=";
-   };
- 
-   postPatch = ''
+Merged into master as 4bf56e13c290b92cc4f55ff373fa63d6cb59fe49.

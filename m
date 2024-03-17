@@ -1,41 +1,20 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_syncthing_1.27.2_=E2=86=92_1.27.4?=
-Date: Sun, 17 Mar 2024 22:50:20 +0000
-Message-ID: <296776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] microsoft-edge: 122.0.2365.80 -> 122.0.2365.92
+Date: Sun, 17 Mar 2024 22:53:17 +0000
+Message-ID: <296777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296776
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296777
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: syncthing
-- Latest released version: 1.27.4
+Bot-based backport to `release-23.11`, triggered by a label in #296339.
 
-- Current version on the unstable channel: 1.27.2
-- Current version on the stable/release channel: 1.26.1
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@jokogr
-@peterhoeg
-@andrew-d
-
-https://github.com/syncthing/syncthing/releases/tag/v1.27.3
-https://github.com/syncthing/syncthing/releases/tag/v1.27.4
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/296776
+GitHub: https://github.com/NixOS/nixpkgs/pull/296777
+base-commit: db366ad6e77b196073283b1419254eae30d3ca53

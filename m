@@ -1,17 +1,19 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dipc: init at 1.0.0
-Date: Sun, 17 Mar 2024 18:59:05 +0000
-Message-ID: <296404.r1941565102@nixpkgs.nixlore.dev>
-In-Reply-To: <296404@nixpkgs.nixlore.dev>
-References: <296404@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_surrealdb:_1.2.1_=E2=86=92_1.3.1?=
+Date: Sun, 17 Mar 2024 19:35:49 +0000
+Message-ID: <296379.c2002591323@nixpkgs.nixlore.dev>
+In-Reply-To: <296379@nixpkgs.nixlore.dev>
+References: <296379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296404#pullrequestreview-1941565102
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296379#issuecomment-2002591323
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 296379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>
+  1 package built:
+
+- surrealdb

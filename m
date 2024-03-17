@@ -1,16 +1,15 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-kde: 0.2.4 -> 0.2.6
-Date: Sun, 17 Mar 2024 19:35:57 +0000
-Message-ID: <296564.c2002591364@nixpkgs.nixlore.dev>
-In-Reply-To: <296564@nixpkgs.nixlore.dev>
-References: <296564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-scq30: 1.10.6 -> 1.11.0
+Date: Sun, 17 Mar 2024 19:37:13 +0000
+Message-ID: <296669.merged.1710704233@nixpkgs.nixlore.dev>
+In-Reply-To: <296669@nixpkgs.nixlore.dev>
+References: <296669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296564#issuecomment-2002591364
-X-GitHub-Login: GiggleSquid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296669
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That all sounds good to me.
-If you like, I'll reformat to the original to reduce the diff?
+Merged into master as b75d53f688498cfaf4cae1bdab038169b8121b57.

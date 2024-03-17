@@ -1,22 +1,31 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discordphp: init at 7.3.5
-Date: Sun, 17 Mar 2024 21:26:13 +0000
-Message-ID: <296707.c2002622447@nixpkgs.nixlore.dev>
-In-Reply-To: <296707@nixpkgs.nixlore.dev>
-References: <296707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-fish: revert part of #269493
+Date: Sun, 17 Mar 2024 21:31:17 +0000
+Message-ID: <296732.rc1527618480@nixpkgs.nixlore.dev>
+In-Reply-To: <296732.r1941591107@nixpkgs.nixlore.dev>
+References: <296732@nixpkgs.nixlore.dev> <296732.r1941591107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296707#issuecomment-2002622447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296732#discussion_r1527618480
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Do you mind moving it to `pkgs/by-name`?
+> diff --git a/pkgs/shells/fish/oh-my-fish/default.nix b/pkgs/shells/fish/oh-my-fish/default.nix
+> @@ -25,31 +25,30 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      chmod +x $out/bin/omf-install
+> -    cat $out/bin/omf-install
 > 
-> How? Is there any documentation
+>      runHook postInstall
+>    '';
+> 
+> -  meta = {
+> +  meta = with lib; {
 
-Sure,
+```suggestion
+  meta = {
+```
 
-1. The `nixpkgs` repository is full of commits that you can use as example
-2. The RFC: https://github.com/NixOS/rfcs/pull/140
+Please don't add it

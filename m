@@ -1,201 +1,53 @@
-From: =?utf-8?q?Lo=C3=AFc_Reynier?= <loic@loicreynier.fr>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.docarray: init at 0.40.1
-Date: Sun, 17 Mar 2024 11:21:52 +0000
-Message-ID: <296615.patch.ce4a5cec9a16@nixpkgs.nixlore.dev>
-In-Reply-To: <296615@nixpkgs.nixlore.dev>
-References: <296615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/postgresql: turn `settings` into a submodule
+Date: Sun, 17 Mar 2024 11:23:11 +0000
+Message-ID: <296616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296615/commits/ce4a5cec9a167d768231a25762c771a1b8366a4d
-X-GitHub-Login: loicreynier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296616
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
----
- .../python-modules/docarray/default.nix       | 161 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 163 insertions(+)
- create mode 100644 pkgs/development/python-modules/docarray/default.nix
 
-diff --git a/pkgs/development/python-modules/docarray/default.nix b/pkgs/development/python-modules/docarray/default.nix
-new file mode 100644
-index 000000000000..8074d0e02c06
---- /dev/null
-+++ b/pkgs/development/python-modules/docarray/default.nix
-@@ -0,0 +1,161 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  poetry-core,
-+  numpy,
-+  orjson,
-+  pydantic,
-+  rich,
-+  types-requests,
-+  typing-inspect,
-+  # Optional dependencies
-+  av,
-+  elasticsearch,
-+  elastic-transport,
-+  fastapi,
-+  hnswlib,
-+  jax,
-+  lz4,
-+  jaxlib,
-+  pandas,
-+  pillow,
-+  types-pillow,
-+  protobuf,
-+  pydub,
-+  pyepsilla,
-+  pymilvus,
-+  qdrant-client,
-+  redis,
-+  smart-open,
-+  torch,
-+  trimesh,
-+  weaviate-client,
-+  # Test
-+  pytestCheckHook,
-+  mktestdocs,
-+  boto3,
-+  botocore,
-+  scipy,
-+}:
-+buildPythonPackage rec {
-+  pname = "docarray";
-+  version = "0.40.1";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "docarray";
-+    repo = "docarray";
-+    rev = "v${version}";
-+    hash = "sha256-NwdH57I8CQ14ulArfYz/+doviIiOuBxxjXokeve0i5Q=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    numpy
-+    orjson
-+    pydantic
-+    rich
-+    types-requests
-+    typing-inspect
-+  ];
-+
-+  optional-dependencies = {
-+    proto = [
-+      protobuf
-+      lz4
-+    ];
-+    pandas = [ pandas ];
-+    image = [
-+      pillow
-+      types-pillow
-+    ];
-+    video = [ av ];
-+    audio = [ pydub ];
-+    mesh = [ trimesh ];
-+    hnswlib = [
-+      hnswlib
-+      protobuf
-+    ];
-+    elasticsearch = [
-+      elasticsearch
-+      elastic-transport
-+    ];
-+    jac = [
-+      # jina-hubble-sdk
-+    ];
-+    aws = [ smart-open ];
-+    torch = [ torch ];
-+    web = [ fastapi ];
-+    qdrant = [ qdrant-client ];
-+    weaviate = [ weaviate-client ];
-+    milvus = [ pymilvus ];
-+    redis = [ redis ];
-+    jax = [
-+      jaxlib
-+      jax
-+    ];
-+    epsilla = [
-+      pyepsilla
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "docarray" ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    boto3
-+    botocore
-+    elasticsearch
-+    elastic-transport
-+    fastapi
-+    hnswlib
-+    mktestdocs
-+    protobuf
-+    pyepsilla
-+    pymilvus
-+    qdrant-client
-+    scipy
-+    smart-open
-+    torch
-+    weaviate-client
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/benchmark_tests/test_map.py"
-+    "tests/documentation/test_docstring.py"
-+    "tests/index/base_classes/test_base_doc_store.py"
-+    "tests/index/elastic/v7/test_subindex.py"
-+    "tests/index/elastic/v8/test_subindex.py"
-+    "tests/index/hnswlib/test_subindex.py"
-+    "tests/index/in_memory/test_persist_data.py"
-+    "tests/index/in_memory/test_subindex.py"
-+    "tests/index/milvus/test_subindex.py"
-+    "tests/index/mongo_atlas/test_query_builder.py"
-+    "tests/index/mongo_atlas/test_subindex.py"
-+    "tests/index/qdrant/test_subindex.py"
-+    "tests/index/redis/test_configurations.py"
-+    "tests/index/redis/test_find.py"
-+    "tests/index/redis/test_index_get_del.py"
-+    "tests/index/redis/test_persist_data.py"
-+    "tests/index/redis/test_subindex.py"
-+    "tests/index/weaviate/test_column_config_weaviate.py"
-+    "tests/index/weaviate/test_find_weaviate.py"
-+    "tests/index/weaviate/test_index_get_del_weaviate.py"
-+    "tests/index/weaviate/test_subindex.py"
-+    "tests/units/array/test_array_proto.py"
-+    "tests/units/document/proto/test_document_proto.py"
-+    "tests/units/document/test_from_to_bytes.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library expertly crafted for the representation, transmission, storage, and retrieval of multimodal data";
-+    homepage = "https://docs.docarray.org/";
-+    changelog = "https://github.com/docarray/docarray/blob/main/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ loicreynier ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 584ac69eab7e..585a87b04035 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4307,6 +4307,8 @@ self: super: with self; {
- 
-   doc8 = callPackage ../development/python-modules/doc8 { };
- 
-+  docarray = callPackage ../development/python-modules/docarray { };
-+
-   docformatter = callPackage ../development/python-modules/docformatter { };
- 
-   docker = callPackage ../development/python-modules/docker { };
+## Description of changes
+The main idea behind that was to be able to do more sophisticated merging for stuff that goes into `postgresql.conf`: `shared_preload_libraries` is a comma-separated list in a `types.str` and thus not mergeable. With this change, the option accepts both a comma-separated string xor a list of strings.
+
+This can be implemented rather quick using `coercedTo` + freeform modules. The interface still behaves equally, but it allows to merge declarations for this option together.
+
+One side-effect was that I had to change the `attrsOf (oneOf ...)` part into a submodule to allow declaring options for certain things. While at it, I decided to move `log_line_prefix` and `port` into this structure as well.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296616
+base-commit: def9bae3ef88a3e29c0fdadb52b011d69d98e568

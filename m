@@ -1,71 +1,153 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] add stripJavaArchivesHook and use treewide
-Date: Sun, 17 Mar 2024 01:15:16 +0000
-Message-ID: <296549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stripJavaArchivesHook: rename from canonicalize-jars-hook and use strip-nondeterminism
+Date: Sun, 17 Mar 2024 01:15:17 +0000
+Message-ID: <296549.patch.48285f716928@nixpkgs.nixlore.dev>
+In-Reply-To: <296549@nixpkgs.nixlore.dev>
+References: <296549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296549/commits/48285f716928c4d932712ea3bca7512d69f94e09
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/278518
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/278322
-Supersedes https://github.com/NixOS/nixpkgs/pull/286805 (pretty similar to this, but would add a new package)
-Supersedes https://github.com/NixOS/nixpkgs/pull/294516
-
-This is my 3rd (or 4th) and hopefully final attempt at making a setup-hook, which can be used to strip all `.jar` files from their timestamps.
-This time I didn't have to do a lot of work because it turns out the `strip-nondeterminism` package already handles everything I wanted to do.
-
-This PR has 5 commits:
-- Update and rename the hook, replacing `canonicalize-jars-hook` (added as an alias)
-- Make existing packages using `canonicalize-jars-hook` use the non-alias name for the hook
-- Migrate all previous attempts at java determinism, which didn't use `canonicalize-jars-hook`
-(I only did the `ant` ones. `maven` and `gradle` might be in another PR as those are a bit different)
-- Migrate a non-`ant` package too
-- Update the java section of the nixpkgs docs
-```sh
-# Shorter builds
-nix build .#{bisq-desktop,calcoo,mkgmap,mkgmap-splitter,pattypan,dayon,jameica,trimmomatic,jasmin,freetts,javaCup,hydraAntLogger,swt,jdepend,javacc,jpsxdec,ili2c,fop}
-# Longer builds
-nix build .#{jogl,abcl,prismlauncher-unwrapped}
-
-# Run the commands again with the `--rebuild` flag to check for determinism
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/java/canonicalize-jar.nix  |  9 ------
+ pkgs/build-support/java/canonicalize-jar.sh   | 29 -------------------
+ .../setup-hooks/canonicalize-jars.sh          | 16 ----------
+ .../setup-hooks/strip-java-archives.sh        | 16 ++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  9 +++---
+ 6 files changed, 21 insertions(+), 59 deletions(-)
+ delete mode 100644 pkgs/build-support/java/canonicalize-jar.nix
+ delete mode 100644 pkgs/build-support/java/canonicalize-jar.sh
+ delete mode 100644 pkgs/build-support/setup-hooks/canonicalize-jars.sh
+ create mode 100644 pkgs/build-support/setup-hooks/strip-java-archives.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296549
-base-commit: 03cce5618f73780156c6cf2b98619d5efd558cee
+diff --git a/pkgs/build-support/java/canonicalize-jar.nix b/pkgs/build-support/java/canonicalize-jar.nix
+deleted file mode 100644
+index 1edd9a6e0d20..000000000000
+--- a/pkgs/build-support/java/canonicalize-jar.nix
++++ /dev/null
+@@ -1,9 +0,0 @@
+-{ substituteAll, unzip, zip }:
+-
+-substituteAll {
+-  name = "canonicalize-jar";
+-  src = ./canonicalize-jar.sh;
+-
+-  unzip = "${unzip}/bin/unzip";
+-  zip = "${zip}/bin/zip";
+-}
+diff --git a/pkgs/build-support/java/canonicalize-jar.sh b/pkgs/build-support/java/canonicalize-jar.sh
+deleted file mode 100644
+index af010bcd2b26..000000000000
+--- a/pkgs/build-support/java/canonicalize-jar.sh
++++ /dev/null
+@@ -1,29 +0,0 @@
+-# Canonicalize the manifest & repack with deterministic timestamps.
+-canonicalizeJar() {
+-    local input='' outer=''
+-    input="$(realpath -sm -- "$1")"
+-    outer="$(pwd)"
+-    # -qq: even quieter
+-    @unzip@ -qq "$input" -d "$input-tmp"
+-    canonicalizeJarManifest "$input-tmp/META-INF/MANIFEST.MF"
+-    # Sets all timestamps to Jan 1 1980, the earliest mtime zips support.
+-    find -- "$input-tmp" -exec touch -t 198001010000.00 {} +
+-    rm "$input"
+-    pushd "$input-tmp" 2>/dev/null
+-    # -q|--quiet, -r|--recurse-paths
+-    # -o|--latest-time: canonicalizes overall archive mtime
+-    # -X|--no-extra: don't store platform-specific extra file attribute fields
+-    @zip@ -qroX "$outer/tmp-out.jar" . 2> /dev/null
+-    popd 2>/dev/null
+-    rm -rf "$input-tmp"
+-    mv "$outer/tmp-out.jar" "$input"
+-}
+-
+-# See also the Java specification's JAR requirements:
+-# https://docs.oracle.com/javase/8/docs/technotes/guides/jar/jar.html#Notes_on_Manifest_and_Signature_Files
+-canonicalizeJarManifest() {
+-    local input=''
+-    input="$(realpath -sm -- "$1")"
+-    (head -n 1 "$input" && tail -n +2 "$input" | sort | grep -v '^\s*$') > "$input-tmp"
+-    mv "$input-tmp" "$input"
+-}
+diff --git a/pkgs/build-support/setup-hooks/canonicalize-jars.sh b/pkgs/build-support/setup-hooks/canonicalize-jars.sh
+deleted file mode 100644
+index 5137bfc94b01..000000000000
+--- a/pkgs/build-support/setup-hooks/canonicalize-jars.sh
++++ /dev/null
+@@ -1,16 +0,0 @@
+-# This setup hook causes the fixup phase to repack all JAR files in a
+-# canonical & deterministic fashion, e.g. resetting mtimes (like with normal
+-# store files) and avoiding impure metadata.
+-
+-fixupOutputHooks+=('if [ -z "$dontCanonicalizeJars" -a -e "$prefix" ]; then canonicalizeJarsIn "$prefix"; fi')
+-
+-canonicalizeJarsIn() {
+-  local dir="$1"
+-  echo "canonicalizing jars in $dir"
+-  dir="$(realpath -sm -- "$dir")"
+-  while IFS= read -rd '' f; do
+-    canonicalizeJar "$f"
+-  done < <(find -- "$dir" -type f -name '*.jar' -print0)
+-}
+-
+-source @canonicalize_jar@
+diff --git a/pkgs/build-support/setup-hooks/strip-java-archives.sh b/pkgs/build-support/setup-hooks/strip-java-archives.sh
+new file mode 100644
+index 000000000000..22322468f76d
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/strip-java-archives.sh
+@@ -0,0 +1,16 @@
++# This setup hook makes the fixup phase to repack all java archives in a
++# deterministic fashion. The most important change being done is the resetting
++# of the modification times of the archive entries
++
++fixupOutputHooks+=('stripJavaArchivesIn $prefix')
++
++stripJavaArchivesIn() {
++    local dir="$1"
++    echo "stripping java archives in $dir"
++    find $dir -type f -regextype posix-egrep -regex ".*\.(jar|war|hpi|apk)$" -print0 |
++    while IFS= read -rd '' f; do
++        echo "stripping java archive $f"
++        strip-nondeterminism --type jar "$f"
++    done
++}
++
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 28ee46900ded..8b1d1802c2c7 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -146,6 +146,7 @@ mapAliases ({
+   callPackage_i686 = pkgsi686Linux.callPackage;
+   cadence = throw "cadence has been removed from nixpkgs, as it was archived upstream"; # Added 2023-10-28
+   cask = emacs.pkgs.cask; # Added 2022-11-12
++  canonicalize-jars-hook = stripJavaArchivesHook; # Added 2024-03-17
+   cargo-embed = throw "cargo-embed is now part of the probe-rs package"; # Added 2023-07-03
+   cargo-espflash = espflash;
+   cargo-flash = throw "cargo-flash is now part of the probe-rs package"; # Added 2023-07-03
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e03fbae6b72..2b4a8529c43c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -212,11 +212,10 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
+-  canonicalize-jar = callPackage ../build-support/java/canonicalize-jar.nix { };
+-  canonicalize-jars-hook = makeSetupHook {
+-    name = "canonicalize-jars-hook";
+-    substitutions = { canonicalize_jar = canonicalize-jar; };
+-  } ../build-support/setup-hooks/canonicalize-jars.sh;
++  stripJavaArchivesHook = makeSetupHook {
++    name = "strip-java-archives-hook";
++    propagatedBuildInputs = [ strip-nondeterminism ];
++  } ../build-support/setup-hooks/strip-java-archives.sh;
+ 
+   ensureNewerSourcesHook = { year }: makeSetupHook {
+     name = "ensure-newer-sources-hook";

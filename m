@@ -1,15 +1,15 @@
 From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] Merge pull request #296266 from ereslibre/bump-viceroy
-Date: Sun, 17 Mar 2024 06:57:21 +0000
-Message-ID: <296576.patch.46443ec72040@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] Merge pull request #296265 from ereslibre/bump-fastly
+Date: Sun, 17 Mar 2024 06:57:22 +0000
+Message-ID: <296576.patch.f9105fb08f53@nixpkgs.nixlore.dev>
 In-Reply-To: <296576@nixpkgs.nixlore.dev>
 References: <296576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/46443ec72040a66af981bc1d0fcd4a9073e1a0d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/f9105fb08f53008187d4efd802aa3429fd31b03b
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 46443ec72040a66af981bc1d0fcd4a9073e1a0d6 is a merge and has no patch of its own.]
+[nixlore: commit f9105fb08f53008187d4efd802aa3429fd31b03b is a merge and has no patch of its own.]

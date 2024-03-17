@@ -1,15 +1,15 @@
 From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] Merge pull request #296273 from r-ryantm/auto-update/terragrunt
+Subject: [PATCH 040/100] Merge pull request #296367 from flokli/mycelium-0.4.3
 Date: Sun, 17 Mar 2024 06:56:43 +0000
-Message-ID: <296575.patch.4b91d6d2e73b@nixpkgs.nixlore.dev>
-In-Reply-To: <296575@nixpkgs.nixlore.dev>
-References: <296575@nixpkgs.nixlore.dev>
+Message-ID: <296576.patch.a1b919924d8e@nixpkgs.nixlore.dev>
+In-Reply-To: <296576@nixpkgs.nixlore.dev>
+References: <296576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296575/commits/4b91d6d2e73b4900878ca1b48d5fac729ed3404d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/a1b919924d8e9d5f3edec8859ae4a88cbb03b9a7
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4b91d6d2e73b4900878ca1b48d5fac729ed3404d is a merge and has no patch of its own.]
+[nixlore: commit a1b919924d8e9d5f3edec8859ae4a88cbb03b9a7 is a merge and has no patch of its own.]

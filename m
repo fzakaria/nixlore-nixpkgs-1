@@ -1,27 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Sun, 17 Mar 2024 13:55:26 +0000
-Message-ID: <293058.rc1527518029@nixpkgs.nixlore.dev>
-In-Reply-To: <293058.rc1527168338@nixpkgs.nixlore.dev>
-References: <293058@nixpkgs.nixlore.dev> <293058.rc1527168338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 8.22.1 -> 8.23.0
+Date: Sun, 17 Mar 2024 14:04:48 +0000
+Message-ID: <293475.c2002483304@nixpkgs.nixlore.dev>
+In-Reply-To: <293475@nixpkgs.nixlore.dev>
+References: <293475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1527518029
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293475#issuecomment-2002483304
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +      repo = "monado";
-> +      rev = version;
-> +      hash = "sha256-O/Td2WccTr4Fa8U64/lVfnidSIH5t3gWuFXCsEVf7bk=";
-> +    };
-> +
-> +    postInstall = ''
-> +      mv src/xrt/compositor/libcomp_main.a $out/lib/libcomp_main.a
-> +    '';
+Result of `nixpkgs-review pr 293475` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-As we only use `vendorMonado.src` below, we should be able to get rid of this completely and only keep the pinned Monado source (the value of `fetchFromGitLab`) in a variable
+  1 package built:
+
+- rqlite

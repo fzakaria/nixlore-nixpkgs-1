@@ -1,27 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Sun, 17 Mar 2024 10:59:02 +0000
-Message-ID: <296461.rc1527473062@nixpkgs.nixlore.dev>
-In-Reply-To: <296461.rc1527380174@nixpkgs.nixlore.dev>
-References: <296461@nixpkgs.nixlore.dev> <296461.rc1527380174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypipe: 0.8.6 -> 0.9.0
+Date: Sun, 17 Mar 2024 11:01:48 +0000
+Message-ID: <296538.c2002408665@nixpkgs.nixlore.dev>
+In-Reply-To: <296538@nixpkgs.nixlore.dev>
+References: <296538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1527473062
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296538#issuecomment-2002408665
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libmambapy/default.nix b/pkgs/development/python-modules/libmambapy/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +, ...
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "libmambapy";
-> +  version = "1.5.7";
-> +  pyproject = true;
-> +  nativeBuildInputs = [ cmake ninja breakpointHook ];
-> +  buildInputs = [ python libmamba pybind11 ];
+From the release notes (just as a heads up):
+> This release makes a partially backwards incompatible change: in ae29eb4e, it enables LZ4 compression _by default_. This may lead to "Lz4 decompression failed" errors when connecting a pre-v0.8.2 `waypipe server` instance to a v0.9.0 `waypipe client`. Explicitly passing the `--compress lz4` flag to `waypipe ssh` should fix this, by ensuring that both ends of the connection try the same compression type. Version 0.8.2 was released in Nov 2021, so older versions should by now be uncommon.This release makes a partially backwards incompatible change: in [ae29eb4e](https://github.com/mstoeckl/waypipe/-/commit/ae29eb4e917bfe9315755bf8dbb634b6dc1f690a), it enables LZ4 compression by default. This may lead to "Lz4 decompression failed" errors when connecting a pre-v0.8.2 waypipe server instance to a v0.9.0 waypipe client. Explicitly passing the --compress lz4 flag to waypipe ssh should fix this, by ensuring that both ends of the connection try the same compression type. Version 0.8.2 was released in Nov 2021, so older versions should by now be uncommon.
 
-Libmamba was placed in `buildInputs` correctly, I'm pretty sure you just link the library to be executed on the host platform (i.e. after the build). As for the new error, I suppose it's because of `targetOffset` in https://github.com/NixOS/nixpkgs/blob/f471be9644f3ab2f3cb868de1787ab70a537b0e7/pkgs/by-name/cm/cmake/setup-hook.sh#L146, but I'm not sure and it's not relevant either
+This might cause some surprises for users but there's nothing we can really do about it anyway.
+Other than that this likely shouldn't cause any trouble.
+
+This package needs a new maintainer though as I'm not using it anymore.

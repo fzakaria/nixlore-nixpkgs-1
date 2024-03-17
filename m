@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gpy: normalize pname
-Date: Sun, 17 Mar 2024 06:37:06 +0000
-Message-ID: <296525.merged.1710657426@nixpkgs.nixlore.dev>
-In-Reply-To: <296525@nixpkgs.nixlore.dev>
-References: <296525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-semver-checks: 0.29.1 -> 0.30.0
+Date: Sun, 17 Mar 2024 06:53:23 +0000
+Message-ID: <296540.r1941386191@nixpkgs.nixlore.dev>
+In-Reply-To: <296540@nixpkgs.nixlore.dev>
+References: <296540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296525
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296540#pullrequestreview-1941386191
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59666f9d190dbd7e03383523b298859939d1369d.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

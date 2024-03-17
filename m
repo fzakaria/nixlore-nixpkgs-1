@@ -1,36 +1,31 @@
 From: "Max Kochurov" <maxim.v.kochurov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add @ferrine
-Date: Sun, 17 Mar 2024 17:52:30 +0000
-Message-ID: <296716.patch.d1bd8a3d52b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pymc: add @ferrine to maintainers
+Date: Sun, 17 Mar 2024 17:52:31 +0000
+Message-ID: <296716.patch.4d75eb84891c@nixpkgs.nixlore.dev>
 In-Reply-To: <296716@nixpkgs.nixlore.dev>
 References: <296716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296716/commits/d1bd8a3d52b749b557d3309e8fd1fffe0215dcf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296716/commits/4d75eb84891c70f780486cfd4c218bef327b8dfa
 X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add Max Kochurov to Maintainers List, a core developer of PyMC
+Add Max Kochurov (Core PyMC Developer) to maintainers list
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/pymc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 07f5874226e4..cd596fd7fdae 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6345,6 +6345,12 @@
-     githubId = 5198058;
-     name = "Udo Sauer";
+diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
+index 5afa718726c8..16aa22cf7fff 100644
+--- a/pkgs/development/python-modules/pymc/default.nix
++++ b/pkgs/development/python-modules/pymc/default.nix
+@@ -55,6 +55,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/pymc-devs/pymc";
+     changelog = "https://github.com/pymc-devs/pymc/releases/tag/v${version}";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ nidabdella ];
++    maintainers = with maintainers; [ nidabdella ferrine ];
    };
-+  ferrine = {
-+    email = "justferres@yandex.ru";
-+    github = "ferrine";
-+    githubId = 11705326;
-+    name = "Max Kochurov";
-+  };
-   ffinkdevs = {
-     email = "fink@h0st.space";
-     github = "ffinkdevs";
+ }

@@ -1,36 +1,113 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python311Packages.aiomisc: refactor
-Date: Sun, 17 Mar 2024 18:52:56 +0000
-Message-ID: <296726.patch.5bdd8429ca02@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python311Packages.aiomisc: use nixfmt
+Date: Sun, 17 Mar 2024 18:52:57 +0000
+Message-ID: <296726.patch.0d35be12b4dc@nixpkgs.nixlore.dev>
 In-Reply-To: <296726@nixpkgs.nixlore.dev>
 References: <296726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296726/commits/5bdd8429ca029f11f0782517284c6807691542f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296726/commits/0d35be12b4dc254e1c8bbc4893a91f63f79caf9a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiomisc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aiomisc/default.nix        | 57 ++++++++-----------
+ 1 file changed, 24 insertions(+), 33 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
-index 5765586e3703..ea49d322d317 100644
+index ea49d322d317..b61bcec10d42 100644
 --- a/pkgs/development/python-modules/aiomisc/default.nix
 +++ b/pkgs/development/python-modules/aiomisc/default.nix
-@@ -32,11 +32,11 @@ buildPythonPackage rec {
+@@ -1,23 +1,24 @@
+-{ lib
+-, aiocontextvars
++{
++  lib,
++  aiocontextvars,
+   #, aiocarbon
+-, aiohttp
++  aiohttp,
+   #, aiohttp-asgi
+-, async-timeout
+-, buildPythonPackage
+-, colorlog
+-, croniter
+-, fastapi
+-, fetchPypi
+-, logging-journald
+-, poetry-core
+-, pytestCheckHook
+-, pythonOlder
+-, raven
++  async-timeout,
++  buildPythonPackage,
++  colorlog,
++  croniter,
++  fastapi,
++  fetchPypi,
++  logging-journald,
++  poetry-core,
++  pytestCheckHook,
++  pythonOlder,
++  raven,
+   #, raven-aiohttp
+-, setproctitle
+-, setuptools
+-, uvloop
++  setproctitle,
++  setuptools,
++  uvloop,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -32,9 +33,7 @@ buildPythonPackage rec {
      hash = "sha256-/2WEaM9ZM9dbMA73XADOE2u5r3SfMAyjH8isOsXaJhE=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-   ];
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
+   dependencies = [
      colorlog
-     logging-journald
-     setuptools
+@@ -49,32 +48,24 @@ buildPythonPackage rec {
+     pytestCheckHook
+     raven
+     setproctitle
+-  ]  ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   passthru.optional-dependencies = {
+-    aiohttp = [
+-      aiohttp
+-    ];
++    aiohttp = [ aiohttp ];
+     #asgi = [
+     #  aiohttp-asgi
+     #];
+-    cron = [
+-      croniter
+-    ];
++    cron = [ croniter ];
+     #carbon = [
+     #  aiocarbon
+     #];
+     #raven = [
+     #  raven-aiohttp
+     #];
+-    uvloop = [
+-      uvloop
+-    ];
++    uvloop = [ uvloop ];
+   };
+ 
+-  pythonImportsCheck = [
+-    "aiomisc"
+-  ];
++  pythonImportsCheck = [ "aiomisc" ];
+ 
+   # Upstream stopped tagging with 16.2
+   doCheck = false;

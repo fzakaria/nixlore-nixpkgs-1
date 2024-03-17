@@ -1,51 +1,86 @@
-From: "loicreynier" <loicreynier@users.noreply.github.com>
+From: =?utf-8?q?Lo=C3=AFc_Reynier?= <loic@loicreynier.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.docarray: init at 0.40.0
-Date: Sun, 17 Mar 2024 11:21:50 +0000
-Message-ID: <296615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pyepsilla: init at 0.3.15
+Date: Sun, 17 Mar 2024 11:21:51 +0000
+Message-ID: <296615.patch.7db90b1cee3c@nixpkgs.nixlore.dev>
+In-Reply-To: <296615@nixpkgs.nixlore.dev>
+References: <296615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296615/commits/7db90b1cee3c3f8be6707c612d7483c53742f87b
 X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [DocArray](https://github.com/docarray/docarray)  a Python library for multimodal data.
-
-Currently, `pytest` collection do not work.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyepsilla/default.nix      | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyepsilla/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296615
-base-commit: cb7099a1bb229c7b47682a2c005fd277599b7ddb
+diff --git a/pkgs/development/python-modules/pyepsilla/default.nix b/pkgs/development/python-modules/pyepsilla/default.nix
+new file mode 100644
+index 000000000000..87e06f27dd60
+--- /dev/null
++++ b/pkgs/development/python-modules/pyepsilla/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  pythonOlder,
++  boto3,
++  posthog,
++  py-machineid,
++  pydantic,
++  requests,
++  sentry-sdk,
++}:
++buildPythonPackage rec {
++  pname = "pyepsilla";
++  version = "0.3.15";
++  pyproject = true;
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "epsilla-cloud";
++    repo = "epsilla-python-client";
++    rev = version;
++    hash = "sha256-ebeq6J6BeGHqYIlA02YK59S1vsYwXQZ2CgkCG3Wi16I=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    boto3
++    posthog
++    py-machineid
++    pydantic
++    requests
++    sentry-sdk
++  ];
++
++  pythonImportsCheck = [ "pyepsilla" ];
++
++  meta = with lib; {
++    description = "Python client for Epsilla Vector Database";
++    homepage = "https://github.com/epsilla-cloud/epsilla-python-client";
++    changelog = "https://github.com/epsilla-cloud/epsilla-python-client/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ loicreynier ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 41059f238981..584ac69eab7e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13065,6 +13065,8 @@ self: super: with self; {
+ 
+   pyepsg = callPackage ../development/python-modules/pyepsg { };
+ 
++  pyepsilla = callPackage ../development/python-modules/pyepsilla { };
++
+   pyequihash = callPackage ../development/python-modules/pyequihash { };
+ 
+   pyerfa = callPackage ../development/python-modules/pyerfa { };

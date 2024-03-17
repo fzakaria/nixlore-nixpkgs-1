@@ -1,15 +1,17 @@
-From: "XenGi" <XenGi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xone: 0.3 -> 0.3-unstable-2024-03-16
-Date: Sun, 17 Mar 2024 18:37:58 +0000
-Message-ID: <296470.c2002573080@nixpkgs.nixlore.dev>
-In-Reply-To: <296470@nixpkgs.nixlore.dev>
-References: <296470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pufferpanel: bump for go-swag update
+Date: Sun, 17 Mar 2024 18:52:24 +0000
+Message-ID: <296527.r1941564237@nixpkgs.nixlore.dev>
+In-Reply-To: <296527@nixpkgs.nixlore.dev>
+References: <296527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296470#issuecomment-2002573080
-X-GitHub-Login: XenGi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296527#pullrequestreview-1941564237
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx for merging! Now we just need to wait for it to land in unstable: https://nixpk.gs/pr-tracker.html?pr=296470
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

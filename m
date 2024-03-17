@@ -1,70 +1,30 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tantivy-cli: init at 0.14.0
-Date: Sun, 17 Mar 2024 13:45:10 +0000
-Message-ID: <296655.patch.629e5f2ab9ea@nixpkgs.nixlore.dev>
-In-Reply-To: <296655@nixpkgs.nixlore.dev>
-References: <296655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/72] Minimal set of changes to get FreeBSD stdenv building again
+Date: Sun, 17 Mar 2024 13:47:04 +0000
+Message-ID: <296581.rc1527516638@nixpkgs.nixlore.dev>
+In-Reply-To: <296581.patch.bf114edd435d@nixpkgs.nixlore.dev>
+References: <296581@nixpkgs.nixlore.dev> <296581.patch.bf114edd435d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296655/commits/629e5f2ab9ea1fadb4bfffc787b722131e3fc650
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581#discussion_r1527516638
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../search/tantivy-cli/default.nix            | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/search/tantivy-cli/default.nix
+> diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
+> @@ -113,10 +119,17 @@ stdenv.mkDerivation {
+> [...]
+>      substituteInPlace lib/builtins/cpu_model.c \
+>        --replace "#include <assert.h>" ""
+> +  '' + lib.optionalString (useLLVM && !haveLibc && stdenv.hostPlatform.isFreeBSD) ''
+> +    # As per above, but in FreeBSD assert is a macro and simply allowing it to be implicitly declared causes Issues!!!!!
+> +    substituteInPlace lib/builtins/clear_cache.c \
+> +      --replace "#include <assert.h>" "#define assert(e) ((e)?(void)0:__assert(__FUNCTION__,__FILE__,__LINE__,#e))"
+> +    substituteInPlace lib/builtins/cpu_model.c \
+> +      --replace "#include <assert.h>" "#define assert(e) ((e)?(void)0:__assert(__FUNCTION__,__FILE__,__LINE__,#e))"
 
-diff --git a/pkgs/applications/search/tantivy-cli/default.nix b/pkgs/applications/search/tantivy-cli/default.nix
-new file mode 100644
-index 000000000000..dab41b83f50b
---- /dev/null
-+++ b/pkgs/applications/search/tantivy-cli/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
-+, testers
-+, tantivy-cli
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "tantivy-cli";
-+  version = "0.14.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "quickwit-oss";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-+UXN0nPmXMDQSAEhADb6GNYz5WhaxV35HjQMbuUodMk=";
-+  };
-+
-+  cargoHash = "sha256-/LIgM1UwR6xY2izZNOg6rKYNUYJ+HK1tOY1X9LLaN18=";
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = tantivy-cli;
-+  };
-+
-+  meta = with lib; {
-+    description = "Command line interface for the tantivy search engine";
-+    homepage = "https://github.com/quickwit-oss/tantivy-cli";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ erictapen ];
-+    mainProgram = "tantivy-cli";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 750265b61931..feea627c7a7d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35187,6 +35187,8 @@ with pkgs;
- 
-   tanka = callPackage ../applications/networking/cluster/tanka { };
- 
-+  tantivy-cli = callPackage ../applications/search/tantivy-cli { };
-+
-   teams = callPackage ../applications/networking/instant-messengers/teams { };
- 
-   teams-for-linux = callPackage ../applications/networking/instant-messengers/teams-for-linux {
+```suggestion
+    substituteInPlace lib/builtins/clear_cache.c lib/builtins/cpu_model.c \
+      --replace "#include <assert.h>" "#define assert(e) ((e)?(void)0:__assert(__FUNCTION__,__FILE__,__LINE__,#e))"
+```

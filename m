@@ -1,15 +1,15 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appflowy: 0.4.9 -> 0.5.1
-Date: Sun, 17 Mar 2024 21:03:38 +0000
-Message-ID: <291600.closed.1710709418@nixpkgs.nixlore.dev>
-In-Reply-To: <291600@nixpkgs.nixlore.dev>
-References: <291600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgpg-error: 1.47 -> 1.48
+Date: Sun, 17 Mar 2024 22:39:56 +0000
+Message-ID: <291865.merged.1710715196@nixpkgs.nixlore.dev>
+In-Reply-To: <291865@nixpkgs.nixlore.dev>
+References: <291865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291600
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291865
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 084b781e764eb24de3d59d813b03e872a394a757.

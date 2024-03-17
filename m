@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plyplus: normalize pname
-Date: Sun, 17 Mar 2024 20:28:33 +0000
-Message-ID: <296677.merged.1710707313@nixpkgs.nixlore.dev>
-In-Reply-To: <296677@nixpkgs.nixlore.dev>
-References: <296677@nixpkgs.nixlore.dev>
+Subject: Re: libbluray fails to build with `withJava = true`
+Date: Sun, 17 Mar 2024 20:32:04 +0000
+Message-ID: <296748.c2002608077@nixpkgs.nixlore.dev>
+In-Reply-To: <296748@nixpkgs.nixlore.dev>
+References: <296748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296677
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296748#issuecomment-2002608077
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b204919b40d990ae52dee1682dea2cad8d3f6e2.
+ #295055 seems to fix this.

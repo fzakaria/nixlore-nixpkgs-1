@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Sun, 17 Mar 2024 00:04:57 +0000
-Message-ID: <293058.rc1527365560@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 00:06:06 +0000
+Message-ID: <293058.rc1527366184@nixpkgs.nixlore.dev>
 In-Reply-To: <293058.rc1527168338@nixpkgs.nixlore.dev>
 References: <293058@nixpkgs.nixlore.dev> <293058.rc1527168338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1527365560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1527366184
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      mv src/xrt/compositor/libcomp_main.a $out/lib/libcomp_main.a
 > +    '';
 
-@PassiveLemon (just in case that didn't come through) note that `postInstall` is defined in a let-in expression, but never consumed in the `mkDerivation`
+Also I don't know what `libcomp_main.a` is but if it needs to be installed for some reason then it's better to submit a patch updating CMakeLists.txt to do the installation

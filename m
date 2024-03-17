@@ -1,65 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.case: fix build
-Date: Sun, 17 Mar 2024 14:37:20 +0000
-Message-ID: <296671.patch.47a7bda6b495@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.capstone: disable
+Date: Sun, 17 Mar 2024 14:37:21 +0000
+Message-ID: <296671.patch.c157e0bb863a@nixpkgs.nixlore.dev>
 In-Reply-To: <296671@nixpkgs.nixlore.dev>
 References: <296671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296671/commits/47a7bda6b495f178811333274dbe74be244dadc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296671/commits/c157e0bb863a34cd07effa0a0f66ede31646288f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by replacing nose with pynose.
 ---
- .../python-modules/case/default.nix           | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/capstone/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/case/default.nix b/pkgs/development/python-modules/case/default.nix
-index 36efc1aab3bc..5a244096bcd5 100644
---- a/pkgs/development/python-modules/case/default.nix
-+++ b/pkgs/development/python-modules/case/default.nix
-@@ -1,16 +1,17 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, nose
-+, pynose
- , pythonOlder
--, pytestCheckHook
-+, pythonRelaxDepsHook
-+, setuptools
- , six
+diff --git a/pkgs/development/python-modules/capstone/default.nix b/pkgs/development/python-modules/capstone/default.nix
+index 55503c9f6205..be8fa4fba9f4 100644
+--- a/pkgs/development/python-modules/capstone/default.nix
++++ b/pkgs/development/python-modules/capstone/default.nix
+@@ -3,6 +3,7 @@
+ , capstone
+ , stdenv
+ , setuptools
++, pythonAtLeast
  }:
  
  buildPythonPackage rec {
-   pname = "case";
-   version = "1.5.3";
--  format = "setuptools";
-+  pyproject = true;
+@@ -10,6 +11,9 @@ buildPythonPackage rec {
+   version = lib.getVersion capstone;
+   format = "setuptools";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -19,8 +20,18 @@ buildPythonPackage rec {
-     sha256 = "48432b01d91913451c3512c5b90e31b0f348f1074b166a3431085eb70d784fb1";
-   };
- 
--  propagatedBuildInputs = [
--    nose
-+  build-system = [
-+    setuptools
-+    pythonRelaxDepsHook
-+  ];
++  # distutils usage
++  disabled = pythonAtLeast "3.12";
 +
-+  pythonRemoveDeps = [
-+    # replaced with pynopse for python 3.12 compat
-+    "nose"
-+  ];
-+
-+  dependencies = [
-+    pynose
-     six
-   ];
+   src = capstone.src;
+   sourceRoot = "${src.name}/bindings/python";
  

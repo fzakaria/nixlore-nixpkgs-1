@@ -1,19 +1,27 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shiori: 1.5.5 -> 1.6.0
-Date: Sun, 17 Mar 2024 15:23:27 +0000
-Message-ID: <296657.c2002507900@nixpkgs.nixlore.dev>
-In-Reply-To: <296657@nixpkgs.nixlore.dev>
-References: <296657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-kde: 0.2.4 -> 0.2.6
+Date: Sun, 17 Mar 2024 15:30:17 +0000
+Message-ID: <296564.rc1527536242@nixpkgs.nixlore.dev>
+In-Reply-To: <296564.rc1527530229@nixpkgs.nixlore.dev>
+References: <296564@nixpkgs.nixlore.dev> <296564.rc1527530229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296657#issuecomment-2002507900
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296564#discussion_r1527536242
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems the module will be needing an update relatively soon:
+> diff --git a/pkgs/data/themes/catppuccin-kde/default.nix b/pkgs/data/themes/catppuccin-kde/default.nix
+> @@ -1,62 +1,89 @@
+> [...]
+> -, stdenvNoCC
+> -, fetchFromGitHub
+> -, fetchpatch
+> -, flavour ? [ "frappe" ]
+> -, accents ? [ "blue" ]
+> -, winDecStyles ? [ "modern" ]
+> +{
+> +  lib,
 
-> The serve command is considered deprecated and will be removed in a future release. Right now just proxies to a new server command that is the one that should be used from now on.
-
-(just making a note, not suggesting this PR needs to change it)
+This was me being lazy. I do use Alejandra ;) and I couldn't be bothered to un-format it after saving so I just piped it through nixfmt-rfc-style as a kinda "at least it's formatted against an rfc". But point taken

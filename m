@@ -1,15 +1,19 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] python311Packages.{python-lsp-black,pylint}: fix build
-Date: Sun, 17 Mar 2024 06:53:51 +0000
-Message-ID: <296433.c2002335121@nixpkgs.nixlore.dev>
-In-Reply-To: <296433@nixpkgs.nixlore.dev>
-References: <296433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.argostranslate: 1.9.1 -> 1.9.3
+Date: Sun, 17 Mar 2024 07:46:15 +0000
+Message-ID: <296332.r1941395614@nixpkgs.nixlore.dev>
+In-Reply-To: <296332@nixpkgs.nixlore.dev>
+References: <296332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296433#issuecomment-2002335121
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296332#pullrequestreview-1941395614
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy! Friendly ping @natsukium @cpcloud @mweinelt for review :eyes: Thank you!
+Approved.
+
+Build failure on master is unrelated
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

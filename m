@@ -1,15 +1,15 @@
 From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_011/100]_Merge_pull_request_#296377_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python311Package=E2=80=A6?=
-Date: Sun, 17 Mar 2024 06:56:14 +0000
-Message-ID: <296576.patch.eb2439652634@nixpkgs.nixlore.dev>
-In-Reply-To: <296576@nixpkgs.nixlore.dev>
-References: <296576@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] Merge pull request #296213 from donovanglover/hyprdim-hyprnome
+Date: Sun, 17 Mar 2024 06:56:15 +0000
+Message-ID: <296575.patch.d0ce043a7e3b@nixpkgs.nixlore.dev>
+In-Reply-To: <296575@nixpkgs.nixlore.dev>
+References: <296575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/eb243965263475c697a655712ace7c0b4f22520f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296575/commits/d0ce043a7e3bb8241f225274e7854bcffd54e52a
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit eb243965263475c697a655712ace7c0b4f22520f is a merge and has no patch of its own.]
+[nixlore: commit d0ce043a7e3bb8241f225274e7854bcffd54e52a is a merge and has no patch of its own.]

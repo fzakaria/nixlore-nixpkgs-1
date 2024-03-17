@@ -1,25 +1,15 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: enable ROCm support
-Date: Sun, 17 Mar 2024 17:54:40 +0000
-Message-ID: <296468.rc1527572422@nixpkgs.nixlore.dev>
-In-Reply-To: <296468.rc1527571223@nixpkgs.nixlore.dev>
-References: <296468@nixpkgs.nixlore.dev> <296468.rc1527571223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] add stripJavaArchivesHook and use treewide
+Date: Sun, 17 Mar 2024 17:55:03 +0000
+Message-ID: <296549.c2002554655@nixpkgs.nixlore.dev>
+In-Reply-To: <296549@nixpkgs.nixlore.dev>
+References: <296549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296468#discussion_r1527572422
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296549#issuecomment-2002554655
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
-> @@ -37,6 +39,11 @@ stdenv.mkDerivation rec {
->      ${removeReferencesTo}/bin/remove-references-to -t ${stdenv.cc.cc} $(readlink -f $out/bin/btop)
->    '';
->  
-> +  postPhases = lib.optionals rocmSupport [ "postPatchelf" ];
-> +  postPatchelf = lib.optionals rocmSupport ''
-> +    patchelf --add-rpath "${lib.getLib rocmPackages.rocm-smi}/lib" $out/bin/btop
-> +  '';
-
-Right, second one should be `optionalString`
+I updated the main java packaging example to be more up-to-date and to use `stripJavaArchivesHook`. You can see that the docs are a bit old so I'll still to a proper docs rewrite in a followup PR.

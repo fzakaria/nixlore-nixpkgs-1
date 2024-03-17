@@ -1,31 +1,22 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pysc2: normalize pname
-Date: Sun, 17 Mar 2024 21:25:42 +0000
-Message-ID: <296761.patch.93b179bcabe9@nixpkgs.nixlore.dev>
-In-Reply-To: <296761@nixpkgs.nixlore.dev>
-References: <296761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordphp: init at 7.3.5
+Date: Sun, 17 Mar 2024 21:26:13 +0000
+Message-ID: <296707.c2002622447@nixpkgs.nixlore.dev>
+In-Reply-To: <296707@nixpkgs.nixlore.dev>
+References: <296707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296761/commits/93b179bcabe962416ac77eef62c9a52d1d119fcb
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296707#issuecomment-2002622447
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysc2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > Do you mind moving it to `pkgs/by-name`?
+> 
+> How? Is there any documentation
 
-diff --git a/pkgs/development/python-modules/pysc2/default.nix b/pkgs/development/python-modules/pysc2/default.nix
-index 10040928ad24..b45c95541609 100644
---- a/pkgs/development/python-modules/pysc2/default.nix
-+++ b/pkgs/development/python-modules/pysc2/default.nix
-@@ -17,7 +17,7 @@
- }:
- 
- buildPythonPackage {
--  pname = "PySC2";
-+  pname = "pysc2";
-   version = "1.2";
- 
-   src = fetchFromGitHub {
+Sure,
+
+1. The `nixpkgs` repository is full of commits that you can use as example
+2. The RFC: https://github.com/NixOS/rfcs/pull/140

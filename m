@@ -1,15 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
-Date: Sun, 17 Mar 2024 12:36:31 +0000
-Message-ID: <295557.r1941451067@nixpkgs.nixlore.dev>
-In-Reply-To: <295557@nixpkgs.nixlore.dev>
-References: <295557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spyder: 5.5.1 -> 5.5.3
+Date: Sun, 17 Mar 2024 12:40:10 +0000
+Message-ID: <295633.r1941464963@nixpkgs.nixlore.dev>
+In-Reply-To: <295633@nixpkgs.nixlore.dev>
+References: <295633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#pullrequestreview-1941451067
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295633#pullrequestreview-1941464963
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How often is `refresh-tarballs.bash` run? I'm hesitant about causing stdenv rebuilds on Darwin more often because CI already has such a hard time keeping up.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

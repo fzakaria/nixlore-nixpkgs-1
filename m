@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gatus: init module
-Date: Sun, 17 Mar 2024 17:19:15 +0000
-Message-ID: <294469.rc1527565847@nixpkgs.nixlore.dev>
-In-Reply-To: <294469.patch.f1daa46d4547@nixpkgs.nixlore.dev>
-References: <294469@nixpkgs.nixlore.dev> <294469.patch.f1daa46d4547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add meta.repository field
+Date: Sun, 17 Mar 2024 17:48:15 +0000
+Message-ID: <294347.rc1527571311@nixpkgs.nixlore.dev>
+In-Reply-To: <294347.rc1526919965@nixpkgs.nixlore.dev>
+References: <294347@nixpkgs.nixlore.dev> <294347.rc1526919965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294469#discussion_r1527565847
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#discussion_r1527571311
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/gatus.nix b/nixos/modules/services/monitoring/gatus.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +      };
-> +    };
+> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+> @@ -45,6 +45,10 @@ Release branch. Used to specify that a package is not going to receive updates t
+>  
+>  The package’s homepage. Example: `https://www.gnu.org/software/hello/manual/`
+>  
+> +### `repository` {#var-meta-repository}
 > +
-> +    users.users.gatus = mkIf (cfg.user == "gatus") {
-> +      isSystemUser = true;
-> +      group = cfg.group;
-> +      home = "/var/lib/${config.systemd.services.gatus.serviceConfig.StateDirectory}";
-> +    };
+> +HTTP-browsable source tree of the package. Automatically set if the package uses a `fetchFrom*` fetcher for its `src`. Example: `https://github.com/forthy42/gforth`
 
-Would it be possible to use a dynamic user instead?
+> Not every repository is HTTP(S)-browsable.
+
+no, but `meta.repository` is specifically for http-browsable source trees.  it exists for maintainer convenience and to be displayed by sites like search.nixos.org

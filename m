@@ -1,44 +1,37 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] gnomeExtensions: add 46 to defaults
-Date: Sun, 17 Mar 2024 14:29:25 +0000
-Message-ID: <296666.patch.8d69226d2c71@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_080/100]_evolution:_3.52.0_=E2=86=92_3.52.1?=
+Date: Sun, 17 Mar 2024 14:29:26 +0000
+Message-ID: <296666.patch.24cb1848f675@nixpkgs.nixlore.dev>
 In-Reply-To: <296666@nixpkgs.nixlore.dev>
 References: <296666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/8d69226d2c71ee6a6487ea9e3868d4d7b4618a05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/24cb1848f6754178974f1c91575f4b59532f703c
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://gitlab.gnome.org/GNOME/evolution/-/compare/3.52.0...3.52.1
 ---
- pkgs/desktops/gnome/extensions/default.nix | 2 +-
- pkgs/top-level/all-packages.nix            | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-index e6aac226f531..85b4fc5fca00 100644
---- a/pkgs/desktops/gnome/extensions/default.nix
-+++ b/pkgs/desktops/gnome/extensions/default.nix
-@@ -67,7 +67,7 @@ in rec {
-   gnome46Extensions = mapUuidNames (produceExtensionsList "46");
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+index aa5b88084efc..4252d8637a07 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+@@ -44,11 +44,11 @@
  
-   # Keep the last three versions in here
--  gnomeExtensions = lib.trivial.pipe (gnome44Extensions // gnome45Extensions) [
-+  gnomeExtensions = lib.trivial.pipe (gnome44Extensions // gnome45Extensions // gnome46Extensions) [
-     (v: builtins.removeAttrs v [ "__attrsFailEvaluation" ])
-     # Apply some custom patches for automatically packaged extensions
-     (callPackage ./extensionOverrides.nix {})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dce9d199aeee..b3b3bd47fb3f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37903,6 +37903,7 @@ with pkgs;
-     gnome43Extensions
-     gnome44Extensions
-     gnome45Extensions
-+    gnome46Extensions
-   ;
+ stdenv.mkDerivation rec {
+   pname = "evolution";
+-  version = "3.52.0";
++  version = "3.52.1";
  
-   gnome-connections = callPackage ../desktops/gnome/apps/gnome-connections { };
+   src = fetchurl {
+     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-XvcI18DkBYLicbMOKgdiW2SMMsY0DLVIjfRBd8fJRqk=";
++    hash = "sha256-aNrtER2t42GMpwjss8q0zZO6UC9a6dXnlwc8OhPinek=";
+   };
+ 
+   nativeBuildInputs = [

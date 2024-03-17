@@ -1,15 +1,15 @@
-From: "StephenWithPH" <StephenWithPH@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdbiDrivers: take upstream patch to prevent Gnucash buffer overflow triggered by glibc 2.38 fortification
-Date: Sun, 17 Mar 2024 01:03:16 +0000
-Message-ID: <296541.c2002216218@nixpkgs.nixlore.dev>
-In-Reply-To: <296541@nixpkgs.nixlore.dev>
-References: <296541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calls: 45.0 -> 46.0
+Date: Sun, 17 Mar 2024 01:03:25 +0000
+Message-ID: <296532.merged.1710637405@nixpkgs.nixlore.dev>
+In-Reply-To: <296532@nixpkgs.nixlore.dev>
+References: <296532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296541#issuecomment-2002216218
-X-GitHub-Login: StephenWithPH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296532
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libdbiDrivers` has no maintainers. I requested review from the four Gnucash maintainers since this packge appears (based on `nixpkgs-review`) to only be used by Gnucash.
+Merged into master as 299d4668ba61600311553920d9fd9c102145b2cb.

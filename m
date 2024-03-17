@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pgadmin4: 8.3 -> 8.4, jsonformatter init at 0.3.2
-Date: Sun, 17 Mar 2024 00:20:10 +0000
-Message-ID: <295860.c2002201499@nixpkgs.nixlore.dev>
-In-Reply-To: <295860@nixpkgs.nixlore.dev>
-References: <295860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.65.0 -> 1.66.0
+Date: Sun, 17 Mar 2024 00:25:53 +0000
+Message-ID: <295910.merged.1710635153@nixpkgs.nixlore.dev>
+In-Reply-To: <295910@nixpkgs.nixlore.dev>
+References: <295910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295860#issuecomment-2002201499
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295910
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This addresses CVE-2024-2044
+Merged into master as fa9ae477fab69d9881521bf7b43183f8d3587db9.

@@ -1,26 +1,29 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] vesktop: update tsx dependency to ^4.6.1
-Date: Sun, 17 Mar 2024 22:35:34 +0000
-Message-ID: <295540.rc1527629954@nixpkgs.nixlore.dev>
-In-Reply-To: <295540.rc1522775834@nixpkgs.nixlore.dev>
-References: <295540@nixpkgs.nixlore.dev> <295540.rc1522775834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uni-sync: init at 0.2.0, nixos/uni-sync: init
+Date: Sun, 17 Mar 2024 23:09:16 +0000
+Message-ID: <295236.rc1527637440@nixpkgs.nixlore.dev>
+In-Reply-To: <295236.patch.a89f27b44880@nixpkgs.nixlore.dev>
+References: <295236@nixpkgs.nixlore.dev> <295236.patch.a89f27b44880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295540#discussion_r1527629954
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295236#discussion_r1527637440
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-> @@ -28,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
->      owner = "Vencord";
->      repo = "Vesktop";
->      rev = "v${finalAttrs.version}";
-> -    hash = "sha256-Ot2O5J1wUZAWgdpJNaEUSwtbcNqDdGhzuCtx8Qg+4gg=";
-> +    hash = "sha256-wGOyDGY0FpAVS5+MTiKrOpDyd13ng0RLGAENW5tXuR4=";
->    };
+> diff --git a/pkgs/by-name/un/uni-sync/package.nix b/pkgs/by-name/un/uni-sync/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  cargoHash = "sha256-DdmjP0h15cXkHJZxvOcINgoZ/EhTgu/7iYb+bgsIXxU=";
+> +
+> +  meta = with lib; {
+> +    description = "A synchronization tool for Lian Li Uni Controllers";
+> +    homepage = "https://github.com/EightB1ts/uni-sync";
+> +    license = licenses.mit;
+> +    platforms = platforms.all;
 
-Alright, I'm just gonna assume that commit is indeed 0.4.4 and try to recalculate the hash and see if it fits
-
-It did yield the right hash! Great — now I'm gonna redo the patch based on this revision and try again
+```suggestion
+```
+the default is already unix which is probably more correct

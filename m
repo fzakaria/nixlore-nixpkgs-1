@@ -1,76 +1,75 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] gopass-jsonapi: 1.15.11 -> 1.15.12
-Date: Sun, 17 Mar 2024 21:18:41 +0000
-Message-ID: <296757.patch.28706e6b166b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gopass-summon-provider: 1.15.11 -> 1.15.12
+Date: Sun, 17 Mar 2024 21:18:42 +0000
+Message-ID: <296757.patch.4411c125fc1e@nixpkgs.nixlore.dev>
 In-Reply-To: <296757@nixpkgs.nixlore.dev>
 References: <296757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296757/commits/28706e6b166b623ba8bea77b35adefb74ed4c1c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296757/commits/4411c125fc1e1a3c85749c671539c23fb0d66c7f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gopasspw/gopass-jsonapi/compare/v1.15.11...v1.15.12
+Diff: https://github.com/gopasspw/gopass-summon-provider/compare/v1.15.11...v1.15.12
 
-Changelog: https://github.com/gopasspw/gopass-jsonapi/blob/v1.15.12/CHANGELOG.md
+Changelog: https://github.com/gopasspw/gopass-summon-provider/blob/v1.15.12/CHANGELOG.md
 ---
- pkgs/tools/security/gopass/jsonapi.nix | 15 ++++++++++++---
- pkgs/top-level/all-packages.nix        |  4 +++-
+ pkgs/tools/security/gopass/summon.nix | 15 ++++++++++++---
+ pkgs/top-level/all-packages.nix       |  4 +++-
  2 files changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/security/gopass/jsonapi.nix b/pkgs/tools/security/gopass/jsonapi.nix
-index 37ac46356c3a..ca0ad5a96fd3 100644
---- a/pkgs/tools/security/gopass/jsonapi.nix
-+++ b/pkgs/tools/security/gopass/jsonapi.nix
-@@ -2,22 +2,31 @@
+diff --git a/pkgs/tools/security/gopass/summon.nix b/pkgs/tools/security/gopass/summon.nix
+index 97aed94c05fe..fca94219cf07 100644
+--- a/pkgs/tools/security/gopass/summon.nix
++++ b/pkgs/tools/security/gopass/summon.nix
+@@ -2,21 +2,30 @@
  , makeWrapper
  , buildGoModule
  , fetchFromGitHub
 +, fetchpatch
- , installShellFiles
  , gopass
  }:
  
  buildGoModule rec {
-   pname = "gopass-jsonapi";
+   pname = "gopass-summon-provider";
 -  version = "1.15.11";
 +  version = "1.15.12";
  
    src = fetchFromGitHub {
      owner = "gopasspw";
-     repo = "gopass-jsonapi";
+     repo = "gopass-summon-provider";
      rev = "v${version}";
--    hash = "sha256-wJlnm+sgFg55LW4RWGjcT538DgNhJtFjwgwgqwLWH50=";
-+    hash = "sha256-sR+48MRBHj3XpKLp/AOGf2H4ltZD1fHlIA2HPYSHdp0=";
+-    hash = "sha256-rbfzmr6HtGUBCjO9jkocSghTAN+aNXTsSsMC38HqgW0=";
++    hash = "sha256-gvgHqeVB+4d8UJhMv3CYYidttCcaRPkgI7PXasv7pCI=";
    };
  
--  vendorHash = "sha256-qRmPO2WM9RD43twl5a47IT3xC1LGFwNF99ojIU2xg6A=";
+-  vendorHash = "sha256-bit4+YgQ+Y/TA2q7KdZwYTE3ZKBwL6tUam+tHzBMiQw=";
 +  patches = [
 +    # go mod tidy. Remove with next release
 +    (fetchpatch {
-+      url = "https://github.com/gopasspw/gopass-jsonapi/commit/cab33faab113d0c9702ebaa14cde13e5ccd465d2.patch";
-+      hash = "sha256-IoxU5r1k0Y6N+PKAZH8LEO/fXHjryx5y58RRFeHP7Bc=";
++      url = "https://github.com/gopasspw/gopass-summon-provider/commit/b3085cab14588cb6a5a383033947d9266fe0cd56.patch";
++      hash = "sha256-8mvJqejqmuOloj9mW9zzsE/Xr0DtPhJeDItzVFVv4+c=";
 +    })
 +  ];
 +
-+  vendorHash = "sha256-2JADTyBgAK2j524G+ksKLJC255PmvMViFFCwmgtXZzA=";
++  vendorHash = "sha256-y1PH0+tt/kcHw2I4LWD2XfLud3JtsYqrRd/yVRPdaTA=";
  
    subPackages = [ "." ];
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 90742b7c0581..905557e92792 100644
+index 905557e92792..98f8e4bc95ad 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4034,7 +4034,9 @@ with pkgs;
-     buildGoModule = buildGo122Module;
-   };
+@@ -4040,7 +4040,9 @@ with pkgs;
  
--  gopass-jsonapi = callPackage ../tools/security/gopass/jsonapi.nix { };
-+  gopass-jsonapi = callPackage ../tools/security/gopass/jsonapi.nix {
+   git-credential-gopass = callPackage ../tools/security/gopass/git-credential.nix { };
+ 
+-  gopass-summon-provider = callPackage ../tools/security/gopass/summon.nix { };
++  gopass-summon-provider = callPackage ../tools/security/gopass/summon.nix {
 +    buildGoModule = buildGo122Module;
 +  };
  
-   git-credential-gopass = callPackage ../tools/security/gopass/git-credential.nix { };
+   gosh = callPackage ../tools/security/gosh { };
  

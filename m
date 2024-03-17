@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.netaddr: 0.9.0 -> 1.2.1
-Date: Sun, 17 Mar 2024 08:20:34 +0000
-Message-ID: <289774.closed.1710663634@nixpkgs.nixlore.dev>
-In-Reply-To: <289774@nixpkgs.nixlore.dev>
-References: <289774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.apsimx: fixed build
+Date: Sun, 17 Mar 2024 22:12:26 +0000
+Message-ID: <289818.merged.1710713546@nixpkgs.nixlore.dev>
+In-Reply-To: <289818@nixpkgs.nixlore.dev>
+References: <289818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289774
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289818
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 48d1d027a3f238d67d3805a02e1b37bedf0550e5.

@@ -1,46 +1,32 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/72] llvmPackages17.libcxx: fix FreeBSD vis a vis static compilation
-Date: Sun, 17 Mar 2024 07:48:23 +0000
-Message-ID: <296581.patch.4458c0965e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/72] zlib: Fix linker error on freebsd/llvm17
+Date: Sun, 17 Mar 2024 07:48:24 +0000
+Message-ID: <296581.patch.db51a4846d34@nixpkgs.nixlore.dev>
 In-Reply-To: <296581@nixpkgs.nixlore.dev>
 References: <296581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/4458c0965e08f53b34c9ad1077af8c629901a32e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/db51a4846d3409893384d8e67e94dbe8644cf8f7
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/17/libcxx/default.nix | 3 +--
- pkgs/stdenv/freebsd/bootstrap-files/static.nix        | 2 +-
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/zlib/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/17/libcxx/default.nix b/pkgs/development/compilers/llvm/17/libcxx/default.nix
-index 29c5dc696bf4..e510e4c3e332 100644
---- a/pkgs/development/compilers/llvm/17/libcxx/default.nix
-+++ b/pkgs/development/compilers/llvm/17/libcxx/default.nix
-@@ -1,8 +1,7 @@
- { lib, stdenv, llvm_meta
- , monorepoSrc, runCommand, fetchpatch
- , cmake, lndir, ninja, python3, fixDarwinDylibNames, version
--, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else null
--, libcxxrt, libunwind
-+, libunwind , cxxabi ? null
- , enableShared ? !stdenv.hostPlatform.isStatic
- }:
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index 687fb3598444..add9f6a67d34 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -105,6 +105,9 @@ stdenv.mkDerivation (finalAttrs: {
+   # to the bootstrap-tools libgcc (as uses to happen on arm/mips)
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.hostPlatform.isDarwin) "-static-libgcc";
  
-diff --git a/pkgs/stdenv/freebsd/bootstrap-files/static.nix b/pkgs/stdenv/freebsd/bootstrap-files/static.nix
-index ce9378d48ce2..982158df49bb 100644
---- a/pkgs/stdenv/freebsd/bootstrap-files/static.nix
-+++ b/pkgs/stdenv/freebsd/bootstrap-files/static.nix
-@@ -7,7 +7,7 @@ let
- in
-   {
-     bash = mkStatic pkgs.bash;
--    patchelf = mkStatic pkgs.patchelf;
-+    patchelf = (mkStatic pkgs.patchelf).overrideAttrs { NIX_LDFLAGS = "-lc++abi"; };
-     gnutar = (mkStatic pkgs.gnutar).override { libintl = pkgs.gettext.override { enableStatic = true; }; };
-     xz = mkStatic pkgs.xz;
-     coreutils = (mkStatic pkgs.coreutils).override { gmpSupport = false; libiconv = pkgs.libiconvReal.override { enableStatic = true; }; };
++  # clang17 promotes bad version maps to an error, and zlib doesn't do this right for FreeBSD
++  env.NIX_LDFLAGS = lib.optionalString (stdenv.hostPlatform.isFreeBSD && stdenv.cc.isClang && lib.versionAtLeast stdenv.cc.version "17") "--undefined-version";
++
+   # We don't strip on static cross-compilation because of reports that native
+   # stripping corrupted the target library; see commit 12e960f5 for the report.
+   dontStrip = stdenv.hostPlatform != stdenv.buildPlatform && static;

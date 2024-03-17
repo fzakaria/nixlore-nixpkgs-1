@@ -1,37 +1,44 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_gnome.gnome-nibbles:_4.0.3_=E2=86=92_4.0.4?=
-Date: Sun, 17 Mar 2024 14:29:24 +0000
-Message-ID: <296666.patch.bd0176e72677@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] gnomeExtensions: add 46 to defaults
+Date: Sun, 17 Mar 2024 14:29:25 +0000
+Message-ID: <296666.patch.8d69226d2c71@nixpkgs.nixlore.dev>
 In-Reply-To: <296666@nixpkgs.nixlore.dev>
 References: <296666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/bd0176e726775861cec5dfe6af41d016cf93ee82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296666/commits/8d69226d2c71ee6a6487ea9e3868d4d7b4618a05
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-nibbles/-/compare/4.0.3...4.0.4
 ---
- pkgs/desktops/gnome/games/gnome-nibbles/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/extensions/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix            | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome/games/gnome-nibbles/default.nix b/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
-index c94da0452192..ab644e2749da 100644
---- a/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
-+++ b/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
-@@ -20,11 +20,11 @@
+diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
+index e6aac226f531..85b4fc5fca00 100644
+--- a/pkgs/desktops/gnome/extensions/default.nix
++++ b/pkgs/desktops/gnome/extensions/default.nix
+@@ -67,7 +67,7 @@ in rec {
+   gnome46Extensions = mapUuidNames (produceExtensionsList "46");
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-nibbles";
--  version = "4.0.3";
-+  version = "4.0.4";
+   # Keep the last three versions in here
+-  gnomeExtensions = lib.trivial.pipe (gnome44Extensions // gnome45Extensions) [
++  gnomeExtensions = lib.trivial.pipe (gnome44Extensions // gnome45Extensions // gnome46Extensions) [
+     (v: builtins.removeAttrs v [ "__attrsFailEvaluation" ])
+     # Apply some custom patches for automatically packaged extensions
+     (callPackage ./extensionOverrides.nix {})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dce9d199aeee..b3b3bd47fb3f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37903,6 +37903,7 @@ with pkgs;
+     gnome43Extensions
+     gnome44Extensions
+     gnome45Extensions
++    gnome46Extensions
+   ;
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnome-nibbles/${lib.versions.majorMinor finalAttrs.version}/gnome-nibbles-${finalAttrs.version}.tar.xz";
--    hash = "sha256-vwhTiyW0RfuSpgCZ9ylPZv0yscAhpPSKOJAh4XvLHzs=";
-+    hash = "sha256-1xKkxpQ78ylWrfuSIvHxQ2mRHlTs67DNYffCWr16Wdo=";
-   };
- 
-   nativeBuildInputs = [
+   gnome-connections = callPackage ../desktops/gnome/apps/gnome-connections { };

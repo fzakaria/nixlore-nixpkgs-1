@@ -1,19 +1,15 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] sharkey wip (dont merge yet)
-Date: Sun, 17 Mar 2024 19:06:45 +0000
-Message-ID: <296697.c2002581830@nixpkgs.nixlore.dev>
-In-Reply-To: <296697@nixpkgs.nixlore.dev>
-References: <296697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.specup: unbreak
+Date: Sun, 17 Mar 2024 19:08:57 +0000
+Message-ID: <296704.merged.1710702537@nixpkgs.nixlore.dev>
+In-Reply-To: <296704@nixpkgs.nixlore.dev>
+References: <296704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296697#issuecomment-2002581830
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296704
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Weathercold can you test this for me and give me your thoughts on it? This way we can get it merged quicker*
-
-*limiting factor will still be getting someone with commit rights to merge in the end ;P
-
-Edit: pinging you here because your question on the old PR makes me assume you are interested in using it once its merged.
+Merged into haskell-updates as ace3508e45ec791f2200aa5914380401cd196acf.

@@ -1,17 +1,20 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "emhamm" <emhamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] proton-ge-bin: init at 9-1, nixos/steam: use steamcompattool output for extraCompatPackages
-Date: Sun, 17 Mar 2024 15:47:38 +0000
-Message-ID: <296009.c2002515124@nixpkgs.nixlore.dev>
-In-Reply-To: <296009@nixpkgs.nixlore.dev>
-References: <296009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: remove hardcoded ntp servers
+Date: Sun, 17 Mar 2024 15:47:49 +0000
+Message-ID: <295927.c2002515169@nixpkgs.nixlore.dev>
+In-Reply-To: <295927@nixpkgs.nixlore.dev>
+References: <295927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296009#issuecomment-2002515124
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295927#issuecomment-2002515169
+X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Go for it. I've taken a look at building from source this morning, but the build tooling is tedious since they rely *heavily* on docker and build/configure scripts.
+in plain english: 
 
-Yep, I'll look into it sometime next week since it's "not necessary" for the time being
+there are defaults set in `options.networking.timeServers`, which may be overriden, but if deleted they reapear. 
+This behaviour is not documented, it is just plain surprising and I call this a bug.
+
+I tend to say the standard systemd-timesync config with their defaults does not apply here, because defaults are already set in nix options. What should be set is an empty meson array, because default ntp servers are configured in nixos config and not at compile time where it can not be changed with the options supposed to change this setting.

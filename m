@@ -1,39 +1,39 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_gnome.gnome-shell:_45.4_=E2=86=92_45.5?=
-Date: Sun, 17 Mar 2024 13:30:32 +0000
-Message-ID: <296652.patch.4e64f160485f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_gnome.mutter:_45.4_=E2=86=92_45.5?=
+Date: Sun, 17 Mar 2024 13:30:33 +0000
+Message-ID: <296652.patch.a1ac8ac9a265@nixpkgs.nixlore.dev>
 In-Reply-To: <296652@nixpkgs.nixlore.dev>
 References: <296652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296652/commits/4e64f160485fe337c9a1e35a379cb0d8f23a140c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296652/commits/a1ac8ac9a265acf0124b3f053ddbd59bad079355
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/45.4...45.5
+https://gitlab.gnome.org/GNOME/mutter/-/compare/45.4...45.5
 ---
- pkgs/desktops/gnome/core/gnome-shell/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/mutter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-index 93103100a064..aa74bec26696 100644
---- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
-@@ -67,13 +67,13 @@ let
- in
+diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
+index e5d1cda681db..8722c95f2386 100644
+--- a/pkgs/desktops/gnome/core/mutter/default.nix
++++ b/pkgs/desktops/gnome/core/mutter/default.nix
+@@ -67,13 +67,13 @@
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-shell";
+   pname = "mutter";
 -  version = "45.4";
 +  version = "45.5";
  
-   outputs = [ "out" "devdoc" ];
+   outputs = [ "out" "dev" "man" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major finalAttrs.version}/gnome-shell-${finalAttrs.version}.tar.xz";
--    sha256 = "W/6jeeEgscfyN/PsNprSfvXC9ZMMffFjs5J4LYWCCQ0=";
-+    sha256 = "sha256-vVw9PQKNRyM+QgUiPwrAKsmpc7aZvCd0OQlNQaeNarA=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    sha256 = "kRQIN74VWC8sdTvmYauOQtrVXUobDwZQvQssk/Ar16s=";
++    sha256 = "sha256-UcMyS4qXX5luWsaTqzhWPElubxQubNM1e0lQ0lAzSHQ=";
    };
  
-   patches = [
+   mesonFlags = [

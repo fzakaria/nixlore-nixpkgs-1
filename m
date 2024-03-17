@@ -1,16 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.98 -> 3.99
-Date: Sun, 17 Mar 2024 19:30:50 +0000
-Message-ID: <296550.c2002589684@nixpkgs.nixlore.dev>
-In-Reply-To: <296550@nixpkgs.nixlore.dev>
-References: <296550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: enable ROCm support
+Date: Sun, 17 Mar 2024 22:18:16 +0000
+Message-ID: <296468.rc1527626795@nixpkgs.nixlore.dev>
+In-Reply-To: <296468.patch.f1c23416e376@nixpkgs.nixlore.dev>
+References: <296468@nixpkgs.nixlore.dev> <296468.patch.f1c23416e376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296550#issuecomment-2002589684
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296468#discussion_r1527626795
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #296733
+> diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
+> @@ -37,6 +39,11 @@ stdenv.mkDerivation rec {
+>      ${removeReferencesTo}/bin/remove-references-to -t ${stdenv.cc.cc} $(readlink -f $out/bin/btop)
+>    '';
+>  
+> +  postPhases = lib.optionals rocmSupport [ "postPatchelf" ];
+> +  postPatchelf = lib.optionalString rocmSupport ''
+> +    patchelf --add-rpath "${lib.getLib rocmPackages.rocm-smi}/lib" $out/bin/btop
+
+Technically, $out/bin/btop should be quoted too.

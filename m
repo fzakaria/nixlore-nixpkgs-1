@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] texlive: 2023.20240114 -> 2023-final
-Date: Sun, 17 Mar 2024 21:12:14 +0000
-Message-ID: <296453.rc1527615405@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 21:16:28 +0000
+Message-ID: <296453.rc1527616024@nixpkgs.nixlore.dev>
 In-Reply-To: <296453.rc1527289751@nixpkgs.nixlore.dev>
 References: <296453@nixpkgs.nixlore.dev> <296453.rc1527289751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296453#discussion_r1527615405
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296453#discussion_r1527616024
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    stdenv = if stdenv.isDarwin
 > +      # SDK >= 10.13 required for open_memstream
 
-I don't mind if we keep your current version with use of newer SDK. I appreciate you trying this out.
+> use of newer SDK
+
+I feel a little guilty breaking TeX Live on old macs!

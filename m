@@ -1,15 +1,24 @@
-From: "itslychee" <itslychee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_sparrow_1.8.1_=E2=86=92_1.8.4?=
-Date: Sun, 17 Mar 2024 07:34:43 +0000
-Message-ID: <296471.c2002346198@nixpkgs.nixlore.dev>
-In-Reply-To: <296471@nixpkgs.nixlore.dev>
-References: <296471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.paypalrestsdk: 1.13.2 -> 1.13.3
+Date: Sun, 17 Mar 2024 07:39:29 +0000
+Message-ID: <296535.c2002347240@nixpkgs.nixlore.dev>
+In-Reply-To: <296535@nixpkgs.nixlore.dev>
+References: <296535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296471#issuecomment-2002346198
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296535#issuecomment-2002347240
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/281782
+Result of `nixpkgs-review pr 296535` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- pretix
+- pretix.dist
+- python311Packages.paypalrestsdk
+- python311Packages.paypalrestsdk.dist
+- python312Packages.paypalrestsdk
+- python312Packages.paypalrestsdk.dist

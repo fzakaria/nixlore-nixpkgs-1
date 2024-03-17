@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
-Date: Sun, 17 Mar 2024 17:43:24 +0000
-Message-ID: <295557.rc1527570266@nixpkgs.nixlore.dev>
-In-Reply-To: <295557.rc1527492565@nixpkgs.nixlore.dev>
-References: <295557@nixpkgs.nixlore.dev> <295557.rc1527492565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: fix systemd user service
+Date: Sun, 17 Mar 2024 17:52:58 +0000
+Message-ID: <295918.c2002554084@nixpkgs.nixlore.dev>
+In-Reply-To: <295918@nixpkgs.nixlore.dev>
+References: <295918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#discussion_r1527570266
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295918#issuecomment-2002554084
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-> @@ -29,188 +13,243 @@ let cross = if crossSystem != null
-> [...]
-> -      ${lib.optionalString stdenv.targetPlatform.isx86_64 ''
-> -        nuke-refs $out/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
-> -      ''}
-> +      nuke-refs $out/lib/system/*
-> +      nuke-refs unpack/bin/*
-> +
-> +      # remove reference present in aarch64. however `@executable_path/../libobjc.A.dylib`
-> +      # looks like perhaps should be `@executable_path/../lib/libobjc.A.dylib`
+Result of `nixpkgs-review pr 295918` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-fixed to patch in absolute path. verified path correct in aarch64.
+  1 package built:
+
+- sunshine

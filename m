@@ -1,15 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "becknik" <becknik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legends-of-equestria: init at 2024.05.01
-Date: Sun, 17 Mar 2024 20:32:50 +0000
-Message-ID: <296316.c2002608368@nixpkgs.nixlore.dev>
-In-Reply-To: <296316@nixpkgs.nixlore.dev>
-References: <296316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: Fix substituting to many `git` occurrences
+Date: Sun, 17 Mar 2024 20:55:19 +0000
+Message-ID: <296261.c2002614228@nixpkgs.nixlore.dev>
+In-Reply-To: <296261@nixpkgs.nixlore.dev>
+References: <296261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296316#issuecomment-2002608368
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296261#issuecomment-2002614228
+X-GitHub-Login: becknik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can upload the file to archive.org and use that link instead, but that would make it difficult to have a working update script because uploading files to archive.org requires credentials.
+> wouldn't a more proper fix be using `makeWrapper`?
+
+I think you're right...

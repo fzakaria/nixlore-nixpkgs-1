@@ -1,17 +1,17 @@
-From: "recanman" <recanman@users.noreply.github.com>
+From: "jgoux" <jgoux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.0.30 -> 1.0.31
-Date: Sun, 17 Mar 2024 05:15:27 +0000
-Message-ID: <296494.r1941375739@nixpkgs.nixlore.dev>
-In-Reply-To: <296494@nixpkgs.nixlore.dev>
-References: <296494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.18.0 -> 0.18.3
+Date: Sun, 17 Mar 2024 05:53:47 +0000
+Message-ID: <296521.r1941378400@nixpkgs.nixlore.dev>
+In-Reply-To: <296521@nixpkgs.nixlore.dev>
+References: <296521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296494#pullrequestreview-1941375739
-X-GitHub-Login: recanman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296521#pullrequestreview-1941378400
+X-GitHub-Login: jgoux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: recanman <recanman@users.noreply.github.com>
+Reviewed-by: jgoux <jgoux@users.noreply.github.com>

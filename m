@@ -1,49 +1,51 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive.bin.core-big: LuaTeX 1.16.0 -> 1.17.0
-Date: Sun, 17 Mar 2024 20:03:42 +0000
-Message-ID: <296742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.bin.core-big: LuaTeX 1.16.0 -> 1.17.0
+Date: Sun, 17 Mar 2024 20:03:43 +0000
+Message-ID: <296742.patch.d4f7afa7f8c5@nixpkgs.nixlore.dev>
+In-Reply-To: <296742@nixpkgs.nixlore.dev>
+References: <296742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296742/commits/d4f7afa7f8c561e5304c553b184ff2cee583a984
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-When upgrading to TeX Live 2023, we should have also updated LuaTeX to 1.17.0, to fix CVE 2023-32700 (and also to match the upstream TeX Live binaries, which were recompiled in May 2023).
-
-This should be orthogonal to the TeX Live 2023 final PR, although it might be best to retest everything once they are both in master, just in case.
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+TeX Live released an exceptional binary update to fix CVEs 2023-32688
+and 2023-32700 affecting LuaTeX. This change implements the same LuaTeX
+upgrade to version 1.17.0.
 ---
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296742
-base-commit: b286b8df1c0ecff4baa44a7224282aeccc6695c2
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 7aa75106a611..114b10572aea 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -212,14 +212,18 @@ core-big = stdenv.mkDerivation {
+       url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?att=1;bug=1009196;filename=lua_fixed_hash.patch;msg=45";
+       sha256 = "sha256-FTu1eRd3AUU7IRs2/7e7uwHuvZsrzTBPypbcEZkU7y4=";
+     })
+-    # fixes a security-issue in luatex that allows arbitrary code execution even with shell-escape disabled, see https://tug.org/~mseven/luatex.html
+-    # fixed in LuaTeX 1.17.0, remove patch when upgrading to TL 2024
++    # update to LuaTeX 1.16.1 to prepare for 1.17.0 below
+     (fetchpatch {
+-      name = "CVE-2023-32700.patch";
+-      url = "https://tug.org/~mseven/luatex-files/2023/patch";
+-      hash = "sha256-AvMedFkZJAFsCJ51eQqBQM4MpzLzn+GeBrzuTzISVkk=";
+-      excludes = [  "build.sh" ];
+-      stripLen = 1;
++      name = "luatex-1.16.1.patch";
++      url = "https://github.com/TeX-Live/texlive-source/commit/ad8702a45e317fa9d396ef4d50467c37964a9543.patch";
++      hash = "sha256-qfzUfkJUfW285w+fnbpO8JLArM7/uj3yb9PONgZrJLE=";
++    })
++    # fixes security issues in luatex that allows arbitrary code execution even with shell-escape disabled and network requests, see https://tug.org/~mseven/luatex.html
++    # fixed in LuaTeX 1.17.0, shipped as a rare binary update in TL 2023
++    (fetchpatch {
++      name = "luatex-1.17.0.patch";
++      url = "https://github.com/TeX-Live/texlive-source/commit/6ace460233115bd42b36e63c7ddce11cc92a1ebd.patch";
++      hash = "sha256-2fbIdwnw/XQXci9OqRrb6B5tHiSR0co08NyFgMyXCvc=";
+     })
+     # Fixes texluajitc crashes on aarch64, backport of the upstream fix
+     # https://github.com/LuaJIT/LuaJIT/commit/e9af1abec542e6f9851ff2368e7f196b6382a44c

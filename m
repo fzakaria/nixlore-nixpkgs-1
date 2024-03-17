@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Sun, 17 Mar 2024 00:26:17 +0000
-Message-ID: <296461.rc1527377211@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 00:26:47 +0000
+Message-ID: <296461.rc1527377454@nixpkgs.nixlore.dev>
 In-Reply-To: <296461.patch.1335025b1f90@nixpkgs.nixlore.dev>
 References: <296461@nixpkgs.nixlore.dev> <296461.patch.1335025b1f90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1527377211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1527377454
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/conda-libmamba-solver/default.nix b/pkgs/development/python-modules/conda-libmamba-solver/default.nix
 > @@ -0,0 +1,37 @@
 > [...]
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    inherit pname version;
 > +    owner = "conda";
 > +    repo = "conda-libmamba-solver";
 > +    rev = version;
 > +    sha256 = "sha256-vsUYrDVNMKHd3mlaAFYCP4uPQ9HxeKsose5O8InaMcE=";
-> +  };
-> +  # remove circular dependency with conda
-> +  postPatch = ''
-> +    sed -i ./pyproject.toml -e  '/conda >=/d'
 
-Would `pythonRemoveDeps = [ "conda" ]` do the trick?
+Here and elsewhere: `hash = ...` instead of `sha256 = ...`

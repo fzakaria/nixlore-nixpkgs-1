@@ -1,41 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wp-cli: 2.9.0 -> 2.10.0
-Date: Sun, 17 Mar 2024 08:32:31 +0000
-Message-ID: <296590.patch.ff1bbfc282ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wp-cli: add changelog to meta
+Date: Sun, 17 Mar 2024 08:32:32 +0000
+Message-ID: <296590.patch.0c171e64cb46@nixpkgs.nixlore.dev>
 In-Reply-To: <296590@nixpkgs.nixlore.dev>
 References: <296590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296590/commits/ff1bbfc282ed3e7a04cd159dedcbe7aa313be18d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296590/commits/0c171e64cb46af6047027225b9ba3176471a4803
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wp-cli/wp-cli/compare/None...v2.10.0
 ---
- pkgs/by-name/wp/wp-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/wp/wp-cli/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/wp/wp-cli/package.nix b/pkgs/by-name/wp/wp-cli/package.nix
-index 396930d858e8..86ae360b0f36 100644
+index 86ae360b0f36..e9653a3b8abf 100644
 --- a/pkgs/by-name/wp/wp-cli/package.nix
 +++ b/pkgs/by-name/wp/wp-cli/package.nix
-@@ -9,7 +9,7 @@
- }:
- 
- let
--  version = "2.9.0";
-+  version = "2.10.0";
- 
-   completion = fetchurl {
-     url = "https://raw.githubusercontent.com/wp-cli/wp-cli/v${version}/utils/wp-completion.bash";
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/wp-cli/wp-cli/releases/download/v${version}/wp-cli-${version}.phar";
--    hash = "sha256-r2t8zCHtCQfLUE21oFnw4SAReQWmAXv91Ddc7jyT2GQ=";
-+    hash = "sha256-TGqTzsrn9JnKSB+nptbUKZyLkyFOXlMI4mdw2/02Md8=";
-   };
- 
-   dontUnpack = true;
+@@ -72,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "A command line interface for WordPress";
+     homepage = "https://wp-cli.org";
++    changelog = "https://github.com/wp-cli/wp-cli/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ peterhoeg ];
+     platforms = platforms.all;

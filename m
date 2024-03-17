@@ -1,22 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_{3,20}: update patch versions
-Date: Sun, 17 Mar 2024 17:56:30 +0000
-Message-ID: <296709.rc1527572658@nixpkgs.nixlore.dev>
-In-Reply-To: <296709.rc1527567897@nixpkgs.nixlore.dev>
-References: <296709@nixpkgs.nixlore.dev> <296709.rc1527567897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpadneo: 0.9.6 -> 0.9.6-unstable-2024-03-10
+Date: Sun, 17 Mar 2024 17:59:03 +0000
+Message-ID: <296702.c2002555657@nixpkgs.nixlore.dev>
+In-Reply-To: <296702@nixpkgs.nixlore.dev>
+References: <296702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296709#discussion_r1527572658
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296702#issuecomment-2002555657
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-> @@ -20,6 +20,7 @@ let
->    # Major.minor versions unaffected by CVE-2024-27297
->    unaffectedByFodSandboxEscape = [
->      "2.3"
-> +    "2.17"
+I can't think of anything specific that would be an issue, but I'm a bit wary of using an unstable version that might break something unexpectedly.
 
-CVE patch was applied only in 2.17.2, if user wants to stay on 2.17.1 (doesn't matter if patched), they can add `nixpkgs.config.permittedInsecurePackages = [ "nix-2.17.1" ]`
+Do you know the commit that introduced the fix? I think it would just be better to manually patch it into v0.9.6, or just wait for the next release.

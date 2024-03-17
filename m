@@ -1,31 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.aiomisc: update disabled
-Date: Sun, 17 Mar 2024 18:52:55 +0000
-Message-ID: <296726.patch.1c333171f872@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python311Packages.aiomisc: refactor
+Date: Sun, 17 Mar 2024 18:52:56 +0000
+Message-ID: <296726.patch.5bdd8429ca02@nixpkgs.nixlore.dev>
 In-Reply-To: <296726@nixpkgs.nixlore.dev>
 References: <296726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296726/commits/1c333171f872c5b2ddb61f4e6c44dc7b9b040e92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296726/commits/5bdd8429ca029f11f0782517284c6807691542f2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiomisc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/aiomisc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
-index d9c41639f805..5765586e3703 100644
+index 5765586e3703..ea49d322d317 100644
 --- a/pkgs/development/python-modules/aiomisc/default.nix
 +++ b/pkgs/development/python-modules/aiomisc/default.nix
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   version = "17.5.4";
-   pyproject = true;
+@@ -32,11 +32,11 @@ buildPythonPackage rec {
+     hash = "sha256-/2WEaM9ZM9dbMA73XADOE2u5r3SfMAyjH8isOsXaJhE=";
+   };
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
  
-   src = fetchPypi {
-     inherit pname version;
+-  propagatedBuildInputs = [
++  dependencies = [
+     colorlog
+     logging-journald
+     setuptools

@@ -1,13 +1,13 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
-Date: Sat, 16 Mar 2024 20:44:03 +0000
-Message-ID: <292472.rc1527255653@nixpkgs.nixlore.dev>
+Date: Sun, 17 Mar 2024 09:12:34 +0000
+Message-ID: <292472.rc1527451148@nixpkgs.nixlore.dev>
 In-Reply-To: <292472.rc1518990879@nixpkgs.nixlore.dev>
 References: <292472@nixpkgs.nixlore.dev> <292472.rc1518990879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1527255653
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1527451148
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    )
 > +    (mkRenamedOptionModule
 
-> That said, perhaps it's good to keep extraConfig for one more release?
+> I can almost certainly guarantee you that everyone will just forgot about it until then
 
-I can almost certainly guarantee you that everyone will just forgot about it until then, so I would either do it now or leave it as is, but I don't have hard opinions on this.
-
-> mkRemovedOptionModule with a good description?
-
-sounds good to me.
+I mean, it should give an annoying warning to make sure that this won't happen ;)

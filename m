@@ -1,15 +1,15 @@
 From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] Merge pull request #296290 from Kranzes/mpd-discord-rpc
-Date: Sun, 17 Mar 2024 06:57:38 +0000
-Message-ID: <296576.patch.1f24c2bf82b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] Merge pull request #290455 from daniel-fahey/cups-phomemo
+Date: Sun, 17 Mar 2024 06:57:39 +0000
+Message-ID: <296576.patch.7a17610a82bf@nixpkgs.nixlore.dev>
 In-Reply-To: <296576@nixpkgs.nixlore.dev>
 References: <296576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/1f24c2bf82b459f4ed2f652da80e3ca7158ca857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296576/commits/7a17610a82bf04c5a7ebad886d717acecb51ce04
 X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1f24c2bf82b459f4ed2f652da80e3ca7158ca857 is a merge and has no patch of its own.]
+[nixlore: commit 7a17610a82bf04c5a7ebad886d717acecb51ce04 is a merge and has no patch of its own.]

@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ifurther" <ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silenthound: unstable-2022-09-02 -> 0-unstable-2022-12-14
-Date: Sun, 17 Mar 2024 11:59:01 +0000
-Message-ID: <296621.c2002429865@nixpkgs.nixlore.dev>
-In-Reply-To: <296621@nixpkgs.nixlore.dev>
-References: <296621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: 1.6.0.1 -> 1.7.0.1
+Date: Sun, 17 Mar 2024 12:01:35 +0000
+Message-ID: <296599.rc1527488008@nixpkgs.nixlore.dev>
+In-Reply-To: <296599.rc1527461356@nixpkgs.nixlore.dev>
+References: <296599@nixpkgs.nixlore.dev> <296599.rc1527461356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296621#issuecomment-2002429865
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296599#discussion_r1527488008
+X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296621` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/virtualization/distrobox/default.nix b/pkgs/applications/virtualization/distrobox/default.nix
+> @@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>    nativeBuildInputs = [ makeWrapper ];
+>  
+>    # https://github.com/89luca89/distrobox/pull/1080
+> -  patches = [ ./always-mount-nix.patch ];
+> +  patches = [ (lib.optional (lib.versionOlder finalAttrs.version "1.7.0.1") ./always-mount-nix.patch) ];
 
-  1 package built:
-
-- silenthound
+Ok I removed it.

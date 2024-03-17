@@ -1,19 +1,24 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/nimdow: module updates
-Date: Sun, 17 Mar 2024 15:25:48 +0000
-Message-ID: <296479.c2002508578@nixpkgs.nixlore.dev>
-In-Reply-To: <296479@nixpkgs.nixlore.dev>
-References: <296479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: enable ROCm support
+Date: Sun, 17 Mar 2024 15:34:22 +0000
+Message-ID: <296468.rc1527536863@nixpkgs.nixlore.dev>
+In-Reply-To: <296468.patch.f1c23416e376@nixpkgs.nixlore.dev>
+References: <296468@nixpkgs.nixlore.dev> <296468.patch.f1c23416e376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296479#issuecomment-2002508578
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296468#discussion_r1527536863
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good!
-> 
-> Could you add a `passthru.tests` reference to `nixosTests.nimdow` in the `nimdow` derivation? In that way, ofborg and other tools would run these tests for new updates.
+> diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
+> @@ -37,6 +39,11 @@ stdenv.mkDerivation rec {
+>      ${removeReferencesTo}/bin/remove-references-to -t ${stdenv.cc.cc} $(readlink -f $out/bin/btop)
+>    '';
+>  
+> +  postPhases = lib.optionals rocmSupport [ "postPatchelf" ];
+> +  postPatchelf = lib.optionals rocmSupport ''
+> +    patchelf --set-rpath "${rocmPackages.rocm-smi}/lib:$(patchelf --print-rpath "$out/bin/btop")" $out/bin/btop
 
-Yeah, I already had that in progress, just wasn't sure if I should add it to this PR or separately. Added it here now.
+AFAIK `patchelf` in nixpkgs does come with the `--add-rpath` option so you can avoid all the bash expansions

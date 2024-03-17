@@ -1,103 +1,135 @@
 From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/72] cmake: remove propagatedBuildInput ps and patch code to use an abspath, as is custom
-Date: Sun, 17 Mar 2024 07:48:50 +0000
-Message-ID: <296581.patch.c01e88d841a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/72] expect: clean up the patches a bit
+Date: Sun, 17 Mar 2024 07:48:51 +0000
+Message-ID: <296581.patch.748300bc7938@nixpkgs.nixlore.dev>
 In-Reply-To: <296581@nixpkgs.nixlore.dev>
 References: <296581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/c01e88d841a1c345424a647104bd80bd2bb42e0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296581/commits/748300bc79384b52695b7403549ac2cbba742583
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cm/cmake/007-darwin-bsd-ps-abspath.diff   | 41 +++++++++++++++++++
- pkgs/by-name/cm/cmake/package.nix             | 11 +++--
- 2 files changed, 49 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/cm/cmake/007-darwin-bsd-ps-abspath.diff
+ pkgs/tools/misc/expect/default.nix            | 16 +++++----
+ .../misc/expect/fix-darwin-bsd-clang16.patch  | 33 +++++++++++++++++++
+ .../misc/expect/fix-darwin-clang16.patch      | 33 -------------------
+ 3 files changed, 42 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/tools/misc/expect/fix-darwin-bsd-clang16.patch
+ delete mode 100644 pkgs/tools/misc/expect/fix-darwin-clang16.patch
 
-diff --git a/pkgs/by-name/cm/cmake/007-darwin-bsd-ps-abspath.diff b/pkgs/by-name/cm/cmake/007-darwin-bsd-ps-abspath.diff
+diff --git a/pkgs/tools/misc/expect/default.nix b/pkgs/tools/misc/expect/default.nix
+index 9bdc88c124d5..4fafe4787754 100644
+--- a/pkgs/tools/misc/expect/default.nix
++++ b/pkgs/tools/misc/expect/default.nix
+@@ -9,12 +9,7 @@ tcl.mkTclDerivation rec {
+     hash = "sha256-Safag7C92fRtBKBN7sGcd2e7mjI+QMR4H4nK92C5LDQ=";
+   };
+ 
+-  patches = lib.optionals (!stdenv.isFreeBSD) [
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/buildroot/buildroot/c05e6aa361a4049eabd8b21eb64a34899ef83fc7/package/expect/0001-enable-cross-compilation.patch";
+-      hash = "sha256-yyzE0Jjac5qaj7Svn4VpMiAqSNLYrw7VZbtFqgMVncs=";
+-    })
+-  ] ++ [
++  patches = [
+     (substituteAll {
+       src = ./fix-cross-compilation.patch;
+       tcl = "${buildPackages.tcl}/bin/tclsh";
+@@ -29,8 +24,15 @@ tcl.mkTclDerivation rec {
+       hash = "sha256-PxQQ9roWgVXUoCMxkXEgu+it26ES/JuzHF6oML/nk54=";
+     })
+     # Include `sys/ioctl.h` and `util.h` on Darwin, which are required for `ioctl` and `openpty`.
+-    ./fix-darwin-clang16.patch
++    # Include `termios.h` on FreeBSD for `openpty`
++    ./fix-darwin-bsd-clang16.patch
++  ] ++ lib.optionals (!stdenv.isFreeBSD) [
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/buildroot/buildroot/c05e6aa361a4049eabd8b21eb64a34899ef83fc7/package/expect/0001-enable-cross-compilation.patch";
++      hash = "sha256-yyzE0Jjac5qaj7Svn4VpMiAqSNLYrw7VZbtFqgMVncs=";
++    })
+   ] ++ lib.optionals (stdenv.isFreeBSD) [
++    # a nightmare, truly. context: https://github.com/NixOS/nixpkgs/pull/311770#issuecomment-2113440745
+     ./link-unversioned.patch
+   ];
+ 
+diff --git a/pkgs/tools/misc/expect/fix-darwin-bsd-clang16.patch b/pkgs/tools/misc/expect/fix-darwin-bsd-clang16.patch
 new file mode 100644
-index 000000000000..d61019207436
+index 000000000000..928c8110c9ab
 --- /dev/null
-+++ b/pkgs/by-name/cm/cmake/007-darwin-bsd-ps-abspath.diff
-@@ -0,0 +1,41 @@
-+diff -ur a/Source/kwsys/ProcessUNIX.c b/Source/kwsys/ProcessUNIX.c
-+--- a/Source/kwsys/ProcessUNIX.c	2024-04-11 07:12:19.000000000 -0700
-++++ b/Source/kwsys/ProcessUNIX.c	2024-05-15 10:41:00.286160616 -0700
-+@@ -2501,20 +2501,20 @@
-+    have two integers to store: the pid and then the ppid.  */
-+ #if defined(__linux__) || defined(__APPLE__) || defined(__FreeBSD__) ||       \
-+   defined(__OpenBSD__) || defined(__GLIBC__) || defined(__GNU__)
-+-#  define KWSYSPE_PS_COMMAND "ps axo pid,ppid"
-++#  define KWSYSPE_PS_COMMAND "@ps@ axo pid,ppid"
-+ #  define KWSYSPE_PS_FORMAT "%d %d\n"
-+ #elif defined(__sun) && (defined(__SVR4) || defined(__svr4__)) /* Solaris */
-+-#  define KWSYSPE_PS_COMMAND "ps -e -o pid,ppid"
-++#  define KWSYSPE_PS_COMMAND "@ps@ -e -o pid,ppid"
-+ #  define KWSYSPE_PS_FORMAT "%d %d\n"
-+ #elif defined(__hpux) || defined(__sun__) || defined(__sgi) ||                \
-+   defined(_AIX) || defined(__sparc)
-+-#  define KWSYSPE_PS_COMMAND "ps -ef"
-++#  define KWSYSPE_PS_COMMAND "@ps@ -ef"
-+ #  define KWSYSPE_PS_FORMAT "%*s %d %d %*[^\n]\n"
-+ #elif defined(__QNX__)
-+-#  define KWSYSPE_PS_COMMAND "ps -Af"
-++#  define KWSYSPE_PS_COMMAND "@ps@ -Af"
-+ #  define KWSYSPE_PS_FORMAT "%*d %d %d %*[^\n]\n"
-+ #elif defined(__CYGWIN__)
-+-#  define KWSYSPE_PS_COMMAND "ps aux"
-++#  define KWSYSPE_PS_COMMAND "@ps@ aux"
-+ #  define KWSYSPE_PS_FORMAT "%d %d %*[^\n]\n"
++++ b/pkgs/tools/misc/expect/fix-darwin-bsd-clang16.patch
+@@ -0,0 +1,33 @@
++diff -ur a/exp_win.c b/exp_win.c
++--- a/exp_win.c	2018-02-02 14:15:52.000000000 -0500
+++++ b/exp_win.c	2023-10-10 07:47:33.082690432 -0400
++@@ -39,7 +39,8 @@
++ /* Sigh.  On AIX 2.3, termios.h exists but does not define TIOCGWINSZ */
++ /* Instead, it has to come from ioctl.h.  However, As I said above, this */
++ /* can't be cavalierly included on all machines, even when it exists. */
++-#if defined(HAVE_TERMIOS) && !defined(HAVE_TIOCGWINSZ_IN_TERMIOS_H)
+++/* Darwin also has termios.h, but it requires ioctl.h for `ioctl`. */
+++#if defined(HAVE_TERMIOS) && (defined(__APPLE__) || !defined(HAVE_TIOCGWINSZ_IN_TERMIOS_H))
++ #  include <sys/ioctl.h>
 + #endif
 + 
-+diff -ur a/Source/kwsys/SystemInformation.cxx b/Source/kwsys/SystemInformation.cxx
-+--- a/Source/kwsys/SystemInformation.cxx	2024-04-11 07:12:19.000000000 -0700
-++++ b/Source/kwsys/SystemInformation.cxx	2024-05-15 10:40:00.901059278 -0700
-+@@ -3884,7 +3884,7 @@
-+   long long memUsed = 0;
-+   pid_t pid = getpid();
-+   std::ostringstream oss;
-+-  oss << "ps -o rss= -p " << pid;
-++  oss << "@ps@ -o rss= -p " << pid;
-+   FILE* file = popen(oss.str().c_str(), "r");
-+   if (file == nullptr) {
-+     return -1;
-diff --git a/pkgs/by-name/cm/cmake/package.nix b/pkgs/by-name/cm/cmake/package.nix
-index 2ac24dc6aaa6..c65d49fa3bd9 100644
---- a/pkgs/by-name/cm/cmake/package.nix
-+++ b/pkgs/by-name/cm/cmake/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, substituteAll
- , buildPackages
- , bzip2
- , curlMinimal
-@@ -66,7 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
-   # Derived from https://github.com/curl/curl/commit/31f631a142d855f069242f3e0c643beec25d1b51
-   ++ lib.optional (stdenv.isDarwin && isMinimalBuild) ./005-remove-systemconfiguration-dep.diff
-   # On Darwin, always set CMAKE_SHARED_LIBRARY_RUNTIME_C_FLAG.
--  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff;
-+  ++ lib.optional stdenv.isDarwin ./006-darwin-always-set-runtime-c-flag.diff
-+  # On platforms where ps is not part of stdenv, patch the invocation of ps to use an absolute path.
-+  ++ lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) (
-+    substituteAll {
-+      src = ./007-darwin-bsd-ps-abspath.diff;
-+      ps = "${lib.getBin ps}/bin/ps";
-+    });
- 
-   outputs = [ "out" ] ++ lib.optionals buildDocs [ "man" "info" ];
-   separateDebugInfo = true;
-@@ -101,8 +108,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional stdenv.isDarwin CoreServices
-   ++ lib.optional (stdenv.isDarwin && !isMinimalBuild) SystemConfiguration;
- 
--  propagatedBuildInputs = lib.optional (stdenv.isDarwin || stdenv.isFreeBSD) ps;
--
-   preConfigure = ''
-     fixCmakeFiles .
-     substituteInPlace Modules/Platform/UnixPaths.cmake \
++diff -ur d/pty_termios.c c/pty_termios.c
++--- d/pty_termios.c	2023-10-10 07:59:23.244452442 -0400
+++++ c/pty_termios.c	2023-10-10 08:00:35.303231582 -0400
++@@ -7,7 +7,15 @@
++ 
++ */
++ 
++-#include <pty.h> /* openpty */
+++/* openpty */
+++#if defined(__APPLE__)
+++#include <util.h>
+++#elif defined(__FreeBSD__)
+++#include <termios.h>
+++#else /* pty.h is Linux-specific */
+++#include <pty.h>
+++#endif
+++
++ #include <stdio.h>
++ #include <signal.h>
++ 
+diff --git a/pkgs/tools/misc/expect/fix-darwin-clang16.patch b/pkgs/tools/misc/expect/fix-darwin-clang16.patch
+deleted file mode 100644
+index 928c8110c9ab..000000000000
+--- a/pkgs/tools/misc/expect/fix-darwin-clang16.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-diff -ur a/exp_win.c b/exp_win.c
+---- a/exp_win.c	2018-02-02 14:15:52.000000000 -0500
+-+++ b/exp_win.c	2023-10-10 07:47:33.082690432 -0400
+-@@ -39,7 +39,8 @@
+- /* Sigh.  On AIX 2.3, termios.h exists but does not define TIOCGWINSZ */
+- /* Instead, it has to come from ioctl.h.  However, As I said above, this */
+- /* can't be cavalierly included on all machines, even when it exists. */
+--#if defined(HAVE_TERMIOS) && !defined(HAVE_TIOCGWINSZ_IN_TERMIOS_H)
+-+/* Darwin also has termios.h, but it requires ioctl.h for `ioctl`. */
+-+#if defined(HAVE_TERMIOS) && (defined(__APPLE__) || !defined(HAVE_TIOCGWINSZ_IN_TERMIOS_H))
+- #  include <sys/ioctl.h>
+- #endif
+- 
+-diff -ur d/pty_termios.c c/pty_termios.c
+---- d/pty_termios.c	2023-10-10 07:59:23.244452442 -0400
+-+++ c/pty_termios.c	2023-10-10 08:00:35.303231582 -0400
+-@@ -7,7 +7,15 @@
+- 
+- */
+- 
+--#include <pty.h> /* openpty */
+-+/* openpty */
+-+#if defined(__APPLE__)
+-+#include <util.h>
+-+#elif defined(__FreeBSD__)
+-+#include <termios.h>
+-+#else /* pty.h is Linux-specific */
+-+#include <pty.h>
+-+#endif
+-+
+- #include <stdio.h>
+- #include <signal.h>
+- 

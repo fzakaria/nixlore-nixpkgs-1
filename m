@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ring-doorbell: 0.8.7 -> 0.8.8
-Date: Mon, 18 Mar 2024 15:22:50 +0000
-Message-ID: <296896.merged.1710775370@nixpkgs.nixlore.dev>
-In-Reply-To: <296896@nixpkgs.nixlore.dev>
-References: <296896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 1.2.0 -> 1.3.0
+Date: Mon, 18 Mar 2024 15:22:51 +0000
+Message-ID: <296922.c2004206634@nixpkgs.nixlore.dev>
+In-Reply-To: <296922@nixpkgs.nixlore.dev>
+References: <296922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296896
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296922#issuecomment-2004206634
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3da824d0b1fcc874bfb26412139949fb47cc10f4.
+Result of `nixpkgs-review pr 296922` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- nix-update
+- nix-update.dist

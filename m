@@ -1,27 +1,19 @@
-From: "rsniezek" <rsniezek@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-desktop: init at 1.0.1
-Date: Mon, 18 Mar 2024 09:38:09 +0000
-Message-ID: <296127.rc1528190617@nixpkgs.nixlore.dev>
-In-Reply-To: <296127.rc1527153743@nixpkgs.nixlore.dev>
-References: <296127@nixpkgs.nixlore.dev> <296127.rc1527153743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: skip more flakey tests
+Date: Mon, 18 Mar 2024 10:17:48 +0000
+Message-ID: <296069.c2003470990@nixpkgs.nixlore.dev>
+In-Reply-To: <296069@nixpkgs.nixlore.dev>
+References: <296069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296127#discussion_r1528190617
-X-GitHub-Login: rsniezek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296069#issuecomment-2003470990
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  '';
-> +
-> +  preFixup = ''
-> +    # Add command line args to wrapGApp.
-> +    gappsWrapperArgs+=(
-> +      --prefix LD_LIBRARY_PATH : ${rpath}
-> +      --prefix PATH : ${binpath}
-> +      --suffix PATH : ${lib.makeBinPath [ xdg-utils coreutils ]}
+Result of `nixpkgs-review pr 296069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Seems those were not needed after all. makeWrapper is enough.
+  1 package built:
+
+- gotosocial

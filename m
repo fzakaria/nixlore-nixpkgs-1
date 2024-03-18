@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 1.2.2 -> 1.2.3
-Date: Mon, 18 Mar 2024 11:57:28 +0000
-Message-ID: <285783.c2003720432@nixpkgs.nixlore.dev>
-In-Reply-To: <285783@nixpkgs.nixlore.dev>
-References: <285783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_4_19.vhba: 20211218 -> 20240202
+Date: Mon, 18 Mar 2024 13:07:59 +0000
+Message-ID: <285972.c2003863062@nixpkgs.nixlore.dev>
+In-Reply-To: <285972@nixpkgs.nixlore.dev>
+References: <285972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285783#issuecomment-2003720432
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285972#issuecomment-2003863062
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #296890
+possibly fix https://github.com/NixOS/nixpkgs/issues/295717

@@ -1,53 +1,97 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] wayfire: 0.8.0 -> 0.8.1
-Date: Mon, 18 Mar 2024 06:14:04 +0000
-Message-ID: <296824.patch.e15c4cb4652b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] wayfirePlugins.wayfire-plugins-extra: 0.8.0 -> 0.8.1
+Date: Mon, 18 Mar 2024 06:14:05 +0000
+Message-ID: <296824.patch.54b435377ca6@nixpkgs.nixlore.dev>
 In-Reply-To: <296824@nixpkgs.nixlore.dev>
 References: <296824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296824/commits/e15c4cb4652b5d7b6282e8bf063d83a8ca91c37a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296824/commits/54b435377ca6241b0120b4514190d189c218f7bd
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/wayfire/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                       | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ .../wayfire/wayfire-plugins-extra.nix         | 36 +++++++++----------
+ 1 file changed, 16 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
-index c633b19abc70..39842082ed51 100644
---- a/pkgs/applications/window-managers/wayfire/default.nix
-+++ b/pkgs/applications/window-managers/wayfire/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
+index 965266444369..62496c9f8600 100644
+--- a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
++++ b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
+@@ -1,45 +1,31 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+ , wayfire
+ , wf-config
+-, gtkmm3
+-, gtk-layer-shell
+ , libevdev
+ , libinput
+ , libxkbcommon
++, nlohmann_json
+ , xcbutilwm
++, gtkmm3
++, gtk-layer-shell
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "wayfire";
+   pname = "wayfire-plugins-extra";
 -  version = "0.8.0";
 +  version = "0.8.1";
  
    src = fetchFromGitHub {
      owner = "WayfireWM";
-     repo = "wayfire";
+     repo = "wayfire-plugins-extra";
      rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-YI8N1rY71b2ulv7tAdah7sibG4qq3kY0/hyS0cls5to=";
-+    hash = "sha256-OPGzPy0I6i3TvmA5KSWDb4Lsf66zM5X+Akckgs3wk2o=";
+-    fetchSubmodules = true;
+-    hash = "sha256-OVyP1AgZ1d9DXFkbHnROwtSQIquEX5ccVIkcmCdDZtA=";
++    hash = "sha256-MF4tDzIZnnTXH2ZUxltIw1RP3pfRQFGrc/n9H47yW0g";
    };
  
+-  patches = [
+-    (fetchpatch {
+-      name = "check-dependency-libevdev.patch";
+-      url = "https://github.com/WayfireWM/wayfire-plugins-extra/commit/f3bbf1fcbafd28016e36be7a5043bd82574ac9e4.patch";
+-      hash = "sha256-8X1lpf8H8NuA845cIslahKDQKW/IA/KiMExU4Snk72o=";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    substituteInPlace metadata/meson.build \
+-      --replace "wayfire.get_variable(pkgconfig: 'metadatadir')" "join_paths(get_option('prefix'), 'share/wayfire/metadata')"
+-  '';
+-
    nativeBuildInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c8a520e0d5ac..5be7f7949b3b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35902,7 +35902,7 @@ with pkgs;
-   weave-gitops = callPackage ../applications/networking/cluster/weave-gitops { };
+     meson
+     ninja
+@@ -52,12 +38,22 @@ stdenv.mkDerivation (finalAttrs: {
+     libevdev
+     libinput
+     libxkbcommon
++    nlohmann_json
+     xcbutilwm
+     gtkmm3
+     gtk-layer-shell
+   ];
  
-   wayfire = callPackage ../applications/window-managers/wayfire/default.nix {
--    wlroots = wlroots_0_16;
-+    wlroots = wlroots_0_17;
-   };
-   wf-config = callPackage ../applications/window-managers/wayfire/wf-config.nix { };
+-  mesonFlags = [ "--sysconfdir /etc" ];
++  mesonFlags = [
++    # plugins in submodule, packaged individually
++    (lib.mesonBool "enable_windecor" false)
++    (lib.mesonBool "enable_wayfire_shadows" false)
++    (lib.mesonBool "enable_focus_request" false)
++  ];
++
++  env = {
++    PKG_CONFIG_WAYFIRE_METADATADIR = "${placeholder "out"}/share/wayfire/metadata";
++  };
  
+   meta = {
+     homepage = "https://github.com/WayfireWM/wayfire-plugins-extra";

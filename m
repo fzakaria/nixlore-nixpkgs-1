@@ -1,17 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] polonium: 0.6.0 -> 1.0b1
-Date: Mon, 18 Mar 2024 14:23:31 +0000
-Message-ID: <293465.c2004057260@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2024 14:26:54 +0000
+Message-ID: <293465.r1943248466@nixpkgs.nixlore.dev>
 In-Reply-To: <293465@nixpkgs.nixlore.dev>
 References: <293465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293465#issuecomment-2004057260
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293465#pullrequestreview-1943248466
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Should this be merged, or you want your version of bump instead?
+Approved.
 
-We can always merge this for now, and get your changes in later
+Reviewed-by: drupol <drupol@users.noreply.github.com>

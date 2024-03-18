@@ -1,49 +1,96 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] python312Packages.azure-keyvault-keys: 4.8.0 -> 4.9.0
-Date: Mon, 18 Mar 2024 15:34:29 +0000
-Message-ID: <296931@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] python312Packages.azure-keyvault-keys: 4.8.0 -> 4.9.0
+Date: Mon, 18 Mar 2024 15:34:30 +0000
+Message-ID: <296931.patch.f267cdf4a104@nixpkgs.nixlore.dev>
+In-Reply-To: <296931@nixpkgs.nixlore.dev>
+References: <296931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296931/commits/f267cdf4a1049250190f9bb7fb8eaff1a8837b25
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Azure/azure-sdk-for-python/tree/azure-keyvault-keys_4.9.0/sdk/keyvault/azure-keyvault-keys
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../azure-keyvault-keys/default.nix           | 38 +++++++++----------
+ 1 file changed, 19 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296931
-base-commit: 40e869014dbd2383ceed21d4a6f0029324ae53cb
+diff --git a/pkgs/development/python-modules/azure-keyvault-keys/default.nix b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
+index 7c2bef4a0844..807a40e2c883 100644
+--- a/pkgs/development/python-modules/azure-keyvault-keys/default.nix
++++ b/pkgs/development/python-modules/azure-keyvault-keys/default.nix
+@@ -1,45 +1,44 @@
+ { lib
+-, buildPythonPackage
+-, pythonOlder
+-, fetchPypi
+-, aiohttp
+ , azure-common
+ , azure-core
++, buildPythonPackage
+ , cryptography
+-, msrest
+-, pytestCheckHook
++, fetchPypi
++, isodate
++, pythonOlder
++, setuptools
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-keyvault-keys";
+-  version = "4.8.0";
+-  format = "setuptools";
++  version = "4.9.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    extension = "zip";
+-    hash = "sha256-bAuy94MgKjSj5ex0hm5iEuWRrHEk8DuWadGwm2giS8Q=";
++    hash = "sha256-CGMtzW7OKGVyBOmiVq1kNp/isOOF7UM0n5MvAH2J93Q=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     azure-common
+     azure-core
+-    msrest
+     cryptography
+-  ];
+-
+-  nativeCheckInputs = [
+-    aiohttp
+-    pytestCheckHook
++    isodate
++    typing-extensions
+   ];
+ 
+   pythonNamespaces = [
+     "azure.keyvault"
+   ];
+ 
+-  # requires relative paths to utilities in the mono-repo
++  # Tests require relative paths to utilities in the mono-repo
+   doCheck = false;
+ 
+   pythonImportsCheck = [
+@@ -52,7 +51,8 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Microsoft Azure Key Vault Keys Client Library for Python";
+-    homepage = "https://github.com/Azure/azure-sdk-for-python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/keyvault/azure-keyvault-keys";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/tree/azure-keyvault-keys_${version}/sdk/keyvault/azure-keyvault-keys";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
+   };

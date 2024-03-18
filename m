@@ -1,31 +1,42 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CDI: Add `mount-nvidia-binaries` and `mount-nvidia-docker-1-directories` options
-Date: Mon, 18 Mar 2024 00:18:42 +0000
-Message-ID: <290979.rc1527653602@nixpkgs.nixlore.dev>
-In-Reply-To: <290979.rc1527625640@nixpkgs.nixlore.dev>
-References: <290979@nixpkgs.nixlore.dev> <290979.rc1527625640@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: neovide (both nixpkgs-23.11 and nixpkgs-unstable) on x86_64-darwin
+Date: Mon, 18 Mar 2024 10:45:59 +0000
+Message-ID: <290611.c2003570884@nixpkgs.nixlore.dev>
+In-Reply-To: <290611@nixpkgs.nixlore.dev>
+References: <290611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290979#discussion_r1527653602
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290611#issuecomment-2003570884
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-> @@ -29,12 +29,30 @@ in
-> [...]
-> +          '';
-> +        };
-> +
-> +        mount-nvidia-binaries = mkOption {
-> +          default = true;
-> +          type = types.bool;
-> +          description = lib.mdDoc ''
-> +            Mount binaries nvidia-smi, nvidia-cuda-mps-control, nvidia-cuda-mps-server, nvidia-debugdump, nvidia-powerd and nvidia-ctk on containers.
+The problem can be reproduced on `x86_64-darwin` using the nix 23.11 version of clang and the following `bug.cpp` file (basically one of the lines from the skia source causing the build to fail):
+```
+#include <algorithm>
+int bar;
+int foo = std::min(SIZE_MAX / sizeof(bar), (size_t)INT_MAX);
+```
+Compiling it with `clang++ -c bug.cpp` on `x86_64-darwin` using the nix 23.11 version of clang causes a similar error as in the build logs of neovide:
+```
+bug.cpp:3:11: error: no matching function for call to 'min'
+int foo = std::min(SIZE_MAX / sizeof(bar), (size_t)INT_MAX);
+          ^~~~~~~~
+/nix/store/zmdykn37lbbcg08hl57id820fdpaniqf-libcxx-16.0.6-dev/include/c++/v1/__algorithm/min.h:40:1: note: candidate template ignored: deduced conflicting types for parameter '_Tp' ('unsigned long long' vs. 'size_t' (aka 'unsigned long'))
+min(const _Tp& __a, const _Tp& __b)
+^
+/nix/store/zmdykn37lbbcg08hl57id820fdpaniqf-libcxx-16.0.6-dev/include/c++/v1/__algorithm/min.h:51:1: note: candidate template ignored: could not match 'initializer_list<_Tp>' against 'unsigned long long'
+min(initializer_list<_Tp> __t, _Compare __comp)
+^
+/nix/store/zmdykn37lbbcg08hl57id820fdpaniqf-libcxx-16.0.6-dev/include/c++/v1/__algorithm/min.h:60:1: note: candidate function template not viable: requires single argument '__t', but 2 arguments were provided
+min(initializer_list<_Tp> __t)
+^
+/nix/store/zmdykn37lbbcg08hl57id820fdpaniqf-libcxx-16.0.6-dev/include/c++/v1/__algorithm/min.h:31:1: note: candidate function template not viable: requires 3 arguments, but 2 were provided
+min(const _Tp& __a, const _Tp& __b, _Compare __comp)
+^
+1 error generated.
+```
+The compilation goes through fine when done on the same machine using Apple's clang or when done on `aarch64-darwin` using the nix 23.11 version of clang.
 
-> I think it all boils down to the fact that you see nvidia-container-toolkit-cdi-generator as a module that should not exist, and instead be implemented in virtualisation.containers directly?
-
-Either that or the `cdi.dynamic.nvidia` shouldn't, because they're so entangled they just mirror each other.
-
-BUt that's not the point. The point is that ultimately we're working on a module to manage files in `/run/cdi/`. Right now there's no generic formula to say which options correspond to which files.
+The problem seems to be that the nix version of `clang++` on `x86_64-darwin` defines `SIZE_MAX` as `unsigned long long`, while `sizeof(…)` still corresponds to `unsigned long`. Both the nix version of `clang++` on `aarch64-darwin` and Apple's `clang++` have `SIZE_MAX` (and `sizeof(…)`) defined as `unsigned long`. I'm not a C++ expert, but I somehow expected `SIZE_MAX` is simple the maximal value of the `size_t` type returned by `sizeof(…)`, so shouldn't they have the same type?

@@ -1,55 +1,38 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "Casey Link" <unnamedrambler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] microsocks: init at 1.0.4
-Date: Mon, 18 Mar 2024 09:10:50 +0000
-Message-ID: <296852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add ramblurr
+Date: Mon, 18 Mar 2024 09:10:51 +0000
+Message-ID: <296852.patch.ab7e0e63841e@nixpkgs.nixlore.dev>
+In-Reply-To: <296852@nixpkgs.nixlore.dev>
+References: <296852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852/commits/ab7e0e63841e4019a690d4c23f4ab30c697eef20
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-microsocks is a tiny, portable SOCKS5 server with very moderate resource usage.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- microsocks
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296852
-base-commit: a87676a03233056eb66a42ea0ad64c485b400ea2
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 425b7352172a..efa9064bab50 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16173,6 +16173,15 @@
+     githubId = 104558;
+     name = "Benjamin Saunders";
+   };
++  ramblurr = {
++    name = "Casey Link";
++    email = "nix@caseylink.com";
++    github = "Ramblurr";
++    githubId = 14830;
++    keys = [{
++      fingerprint = "978C 4D08 058B A26E B97C  B518 2078 2DBC ACFA ACDA";
++    }];
++  };
+   ramkromberg = {
+     email = "ramkromberg@mail.com";
+     github = "RamKromberg";

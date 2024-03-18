@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gatus: init module
-Date: Mon, 18 Mar 2024 19:03:59 +0000
-Message-ID: <294469.rc1529100027@nixpkgs.nixlore.dev>
-In-Reply-To: <294469.rc1527565847@nixpkgs.nixlore.dev>
-References: <294469@nixpkgs.nixlore.dev> <294469.rc1527565847@nixpkgs.nixlore.dev>
+Subject: Re: Mission Center does not show GPU stats on AMD GPU
+Date: Mon, 18 Mar 2024 19:17:06 +0000
+Message-ID: <294143.c2004734541@nixpkgs.nixlore.dev>
+In-Reply-To: <294143@nixpkgs.nixlore.dev>
+References: <294143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294469#discussion_r1529100027
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294143#issuecomment-2004734541
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/gatus.nix b/nixos/modules/services/monitoring/gatus.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +      };
-> +    };
-> +
-> +    users.users.gatus = mkIf (cfg.user == "gatus") {
-> +      isSystemUser = true;
-> +      group = cfg.group;
-> +      home = "/var/lib/${config.systemd.services.gatus.serviceConfig.StateDirectory}";
-> +    };
-
-Better and better at each iteration !
+Does not seem to show stats for my laptop nvidia gpu either

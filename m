@@ -1,27 +1,27 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
-Date: Mon, 18 Mar 2024 18:00:25 +0000
-Message-ID: <296867.rc1529019204@nixpkgs.nixlore.dev>
-In-Reply-To: <296867.rc1529006857@nixpkgs.nixlore.dev>
-References: <296867@nixpkgs.nixlore.dev> <296867.rc1529006857@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2024 18:02:56 +0000
+Message-ID: <296867.rc1529022544@nixpkgs.nixlore.dev>
+In-Reply-To: <296867.rc1529008269@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev> <296867.rc1529008269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#discussion_r1529019204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#discussion_r1529022544
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -136,6 +180,16 @@ let
+> @@ -345,8 +410,12 @@ let
 > [...]
-> +
-> +      # Collect ECC errors and retire pages that fail too often
-> +      RAS_CEC                   = yes;
-> +    } // optionalAttrs (stdenv.is32bit) {
-> +      # Enable access to the full memory range (aka PAE) on 32-bit architectures
-> +      # This check isn't super accurate but it's close enough
-> +      HIGHMEM                   = option yes;
-> +      BOUNCE                    = option yes;
+>      };
+>  
+> -    video = {
+> +    video = let
+> +      whenHasDevicePrivate = mkIf (!stdenv.isx86_32 && versionAtLeast version "5.1");
+> +    in {
+>        DRM_LEGACY = whenOlder "6.8" no;
+> +      DRM_SIMPLEDRM = yes;
 
-They're enabled on x86-32 and armv7l, but I'm less confident about the other arches, and it's probably worth keeping them listed explicitly just to make sure they never get disabled quietly.
+AFAIUI in the current upstream setup it will just fail to probe if FB_SIMPLE exists, and we want `CONFIG_SYSFB_SIMPLEFB` to actually make it be used by default. I'm not opposed to changing the default though, it's been long enough and fbdev is getting chopped up upstream anyway. @samueldr opinions?

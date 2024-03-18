@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.pydmd: 0.4.0post2302 -> 1.0.0
-Date: Mon, 18 Mar 2024 13:56:38 +0000
-Message-ID: <294056.rc1528615464@nixpkgs.nixlore.dev>
-In-Reply-To: <294056.patch.c50ca6e59cef@nixpkgs.nixlore.dev>
-References: <294056@nixpkgs.nixlore.dev> <294056.patch.c50ca6e59cef@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2024 16:44:04 +0000
+Message-ID: <294056.rc1528907004@nixpkgs.nixlore.dev>
+In-Reply-To: <294056.rc1528615464@nixpkgs.nixlore.dev>
+References: <294056@nixpkgs.nixlore.dev> <294056.rc1528615464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294056#discussion_r1528615464
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294056#discussion_r1528907004
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +
 
-```suggestion
-
-    build-system = [
-      setuptools
-    ];
-```
-add `setuptools` to `build-system`.
-
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters
+Thanks a lot! For some reason I expected `pyproject = true` to fail if there's no appropriate `pyproject.toml`.

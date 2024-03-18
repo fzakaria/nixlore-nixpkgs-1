@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microcodeIntel: 20231114 -> 20240312
-Date: Mon, 18 Mar 2024 22:01:28 +0000
-Message-ID: <297043.patch.921912aa8a34@nixpkgs.nixlore.dev>
-In-Reply-To: <297043@nixpkgs.nixlore.dev>
-References: <297043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mycelium: init
+Date: Mon, 18 Mar 2024 22:03:14 +0000
+Message-ID: <296949.rc1529343867@nixpkgs.nixlore.dev>
+In-Reply-To: <296949.patch.b82a5ef76415@nixpkgs.nixlore.dev>
+References: <296949@nixpkgs.nixlore.dev> <296949.patch.b82a5ef76415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297043/commits/921912aa8a34c8d25afed129ab347f7082bb6fe4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296949#discussion_r1529343867
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6df0b0cb96754ea3353264501c82ff15d65a69bb)
----
- pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/mycelium.nix b/nixos/modules/services/networking/mycelium.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +  };
+> +  config = lib.mkIf cfg.enable {
+> +    networking.firewall.allowedTCPPorts = lib.optionals cfg.openFirewall [ 9651 ];
+> +    networking.firewall.allowedUDPPorts = lib.optionals cfg.openFirewall [ 9650 9651 ];
+> +
+> +    systemd.services.mycelium = {
+> +      description = "Mycelium network";
+> +      wantedBy = [ "multi-user.target" ];
 
-diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-index de51beb2cc18..6953bbca8963 100644
---- a/pkgs/os-specific/linux/microcode/intel.nix
-+++ b/pkgs/os-specific/linux/microcode/intel.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "microcode-intel";
--  version = "20231114";
-+  version = "20240312";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "Intel-Linux-Processor-Microcode-Data-Files";
-     rev = "microcode-${version}";
--    hash = "sha256-cZ7APDjwjarPCzk1HWxqIXdGwNOl6HG0KSCtffmEhx0=";
-+    hash = "sha256-4ZSA+LVczfjZINXhImmFOCc/6kKNrrUQvrXPdOvMM8g=";
-   };
- 
-   nativeBuildInputs = [ iucode-tool libarchive ];
+Please add a `After=network.target`, as per https://systemd.io/NETWORK_ONLINE/.

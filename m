@@ -1,31 +1,15 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Use ghc964 for building ghc98 on darwin
-Date: Mon, 18 Mar 2024 14:08:07 +0000
-Message-ID: <296909.patch.8fb4bd53d675@nixpkgs.nixlore.dev>
-In-Reply-To: <296909@nixpkgs.nixlore.dev>
-References: <296909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.stdenv: drop curl from the bootstrap
+Date: Mon, 18 Mar 2024 14:08:24 +0000
+Message-ID: <296750.c2004021357@nixpkgs.nixlore.dev>
+In-Reply-To: <296750@nixpkgs.nixlore.dev>
+References: <296750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296909/commits/8fb4bd53d675fa17db0e9a74ec7f3892e7652dc2
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296750#issuecomment-2004021357
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/haskell-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index b757c630420f..e6dc548c1276 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -316,6 +316,8 @@ in {
-           packages.ghc963
-         else if stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isLittleEndian then
-           packages.ghc963
-+        else if stdenv.hostPlatform.isDarwin then
-+          packages.ghc964
-         else
-           packages.ghc963Binary;
-       inherit (buildPackages.python3Packages) sphinx;
+So i think you could move forward with this change by removing the overlay https://github.com/NixOS/nixpkgs/blob/3551c607f454ee855e54db5686464c8dcf83ceae/pkgs/stdenv/darwin/make-bootstrap-tools.nix#L3-L18 which is causing the eval failure and then you won't be depending on my change.

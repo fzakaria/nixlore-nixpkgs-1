@@ -1,17 +1,23 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "jdreaver" <jdreaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Mon, 18 Mar 2024 11:50:18 +0000
-Message-ID: <292667.c2003706651@nixpkgs.nixlore.dev>
-In-Reply-To: <292667@nixpkgs.nixlore.dev>
-References: <292667@nixpkgs.nixlore.dev>
+Subject: Re: Cups / cups-browsed is not working with Brother printers
+Date: Mon, 18 Mar 2024 16:23:10 +0000
+Message-ID: <292819.c2004372264@nixpkgs.nixlore.dev>
+In-Reply-To: <292819@nixpkgs.nixlore.dev>
+References: <292819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#issuecomment-2003706651
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292819#issuecomment-2004372264
+X-GitHub-Login: jdreaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm going to be busy for a few weeks from today and want to get this merged before that. So, @flokli and @samueldr, are there any changes you would like me to make to any commits in this PR? (Other than the `unstable-` prefix for `rkbin`.)
+@mbaechler I found a workaround: restart `cups-browsed`:
 
-That was the only thing I was waiting for to push the button ;-)
+```
+systemctl restart cups-browsed.service
+```
+
+I see a duplicate printer device now, but I was able to print from it:
+
+![Screenshot from 2024-03-18 09-21-35](https://github.com/NixOS/nixpkgs/assets/1253071/97a8b20c-41d0-47a4-b4c3-99ead269925d)

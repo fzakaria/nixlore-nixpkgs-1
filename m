@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.neotest-gradle: add plenary-nvim dependency
-Date: Mon, 18 Mar 2024 12:37:01 +0000
-Message-ID: <296899.c2003799910@nixpkgs.nixlore.dev>
-In-Reply-To: <296899@nixpkgs.nixlore.dev>
-References: <296899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.8.0 -> 2.8.1
+Date: Mon, 18 Mar 2024 12:38:06 +0000
+Message-ID: <296844.c2003802008@nixpkgs.nixlore.dev>
+In-Reply-To: <296844@nixpkgs.nixlore.dev>
+References: <296844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296899#issuecomment-2003799910
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296844#issuecomment-2003802008
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296899` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vimPlugins.neotest-gradle
+@NixOS/nixpkgs-merge-bot merge

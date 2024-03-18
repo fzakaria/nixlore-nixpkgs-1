@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xeol: init at 0.9.13
-Date: Mon, 18 Mar 2024 14:41:30 +0000
-Message-ID: <296915.c2004104986@nixpkgs.nixlore.dev>
-In-Reply-To: <296915@nixpkgs.nixlore.dev>
-References: <296915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 2424 -> 2454
+Date: Mon, 18 Mar 2024 14:41:47 +0000
+Message-ID: <296903.merged.1710772907@nixpkgs.nixlore.dev>
+In-Reply-To: <296903@nixpkgs.nixlore.dev>
+References: <296903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296915#issuecomment-2004104986
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296903
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296915` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- xeol
+Merged into master as f8203437bdfc9497ce73d56edc2622e548bae732.

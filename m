@@ -1,32 +1,17 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.hardhat-nvim: add nvimRequireCheck
-Date: Mon, 18 Mar 2024 23:53:22 +0000
-Message-ID: <297054.patch.1724a615c59b@nixpkgs.nixlore.dev>
-In-Reply-To: <297054@nixpkgs.nixlore.dev>
-References: <297054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] top-level: use callPackages where inheriting packages
+Date: Mon, 18 Mar 2024 23:57:07 +0000
+Message-ID: <297051.r1944558420@nixpkgs.nixlore.dev>
+In-Reply-To: <297051@nixpkgs.nixlore.dev>
+References: <297051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297054/commits/1724a615c59b90db09645b2e04346f1f0a4271d8
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297051#pullrequestreview-1944558420
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 3a2cf414c973..7b1d7a487618 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -670,6 +670,9 @@
- 
-   hardhat-nvim = super.hardhat-nvim.overrideAttrs {
-     dependencies = with self; [ overseer-nvim plenary-nvim ];
-+
-+    doInstallCheck = true;
-+    nvimRequireCheck = "hardhat";
-   };
- 
-   harpoon = super.harpoon.overrideAttrs {
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

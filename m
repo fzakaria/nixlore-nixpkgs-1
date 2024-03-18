@@ -1,15 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: document makeDesktopItem
-Date: Mon, 18 Mar 2024 16:25:32 +0000
-Message-ID: <294019.c2004378731@nixpkgs.nixlore.dev>
-In-Reply-To: <294019@nixpkgs.nixlore.dev>
-References: <294019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib: use explicit name imports in `lib/generators.nix`
+Date: Mon, 18 Mar 2024 18:41:47 +0000
+Message-ID: <293901.merged.1710787307@nixpkgs.nixlore.dev>
+In-Reply-To: <293901@nixpkgs.nixlore.dev>
+References: <293901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294019#issuecomment-2004378731
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293901
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there can be some problems with using absolute paths for the `Exec` key (https://github.com/NixOS/nixpkgs/pull/68035), so I've removed the mention of absolute paths for now.
+Merged into master as c9772eaba0ed93f6e3a6535a4a4240c85221a79d.

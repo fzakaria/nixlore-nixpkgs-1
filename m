@@ -1,34 +1,53 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: imagemagick_light fails to build on x86_64-darwin
-Date: Mon, 18 Mar 2024 21:53:12 +0000
-Message-ID: <297041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/strings: exclude question mark from derivation names
+Date: Mon, 18 Mar 2024 21:55:10 +0000
+Message-ID: <297042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297041
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297042
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-       > In file included from MagickCore/animate.c:44:
-       > In file included from ./MagickCore/animate-private.h:22:
-       > ./MagickCore/xwindow-private.h:34:10: fatal error: 'X11/Xos.h' file not found
-       > #include <X11/Xos.h>
-       >          ^~~~~~~~~~~
-       > In file included from MagickCore/annotate.c:85:
-       > ./MagickCore/xwindow-private.h:34:10: fatal error: 'X11/Xos.h' file not found
-       > #include <X11/Xos.h>
-       >          ^~~~~~~~~~~
-       > 1 error generated.
-       > 1 error generated.
-       > make[1]: *** [Makefile:8751: MagickCore/libMagickCore_7_Q16HDRI_la-annotate.lo] Error 1
-       > make[1]: *** Waiting for unfinished jobs....
-       > make[1]: *** [Makefile:8744: MagickCore/libMagickCore_7_Q16HDRI_la-animate.lo] Error 1
-       > make[1]: Leaving directory '/private/tmp/nix-build-imagemagick-7.1.1-29.drv-0/source'
-       > make: *** [Makefile:6242: all] Error 2
-       For full logs, run 'nix log /nix/store/903nn2h8vvb4yndarwpclsz79m9idjjf-imagemagick-7.1.1-29.drv'.
-```
+## Description of changes
+
+The question mark is a shell metacharacter and may be interpretted by the shell, and most of nixpkgs expects a derivation output to be safe to use unquoted
+
+Realistically the likelihood that this will come up as a real issue is minimal-to-none, but this strengthens the guarantee that nixpkgs stdenv derivation store paths are safe unquoted
+
+cc @RaitoBezarius (who asked me to push this year-old commit that I never contributed to a PR)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/297041
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297042
+base-commit: ac663ebd21edc244c0d48b25ce8e5e9f7040a0c4

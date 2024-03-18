@@ -1,49 +1,44 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.double-conversion: fix broken patch
-Date: Mon, 18 Mar 2024 15:31:43 +0000
-Message-ID: <296925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.double-conversion: fix broken patch The patch is outdated and not necessary anymore with the latest version of the library
+Date: Mon, 18 Mar 2024 15:31:44 +0000
+Message-ID: <296925.patch.4f1964f7c4fb@nixpkgs.nixlore.dev>
+In-Reply-To: <296925@nixpkgs.nixlore.dev>
+References: <296925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296925/commits/4f1964f7c4fb615538fb9b01334eb304a5cdeb30
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is outdated and not necessary anymore with the latest version of the library
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix      | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296925
-base-commit: 10c80b993425f377c86c2bb36da9f10b79de6fe2
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 1cac1ab46b00..2d9c8139fa33 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -160,21 +160,6 @@ self: super: {
+   # 2023-06-28: Test error: https://hydra.nixos.org/build/225565149
+   orbits = dontCheck super.orbits;
+ 
+-  # Fixes the build if Cabal >= 3.10.2 is used for Setup.hs, as it got stricter
+-  # about c- vs. cxx-sources: https://github.com/haskell/double-conversion/issues/43
+-  double-conversion = overrideCabal (drv: {
+-    patches = drv.patches or [ ] ++ [
+-      (pkgs.fetchpatch {
+-        name = "double-conversion-c-to-cxx-sources.patch";
+-        url = "https://github.com/haskell/double-conversion/pull/44/commits/d480fb057c5387251b8cfdeb3666b24087811219.patch";
+-        sha256 = "0jw2i2cybmv190bhab0afhz2v3zva2chazhmngh884fsq2p3j1cv";
+-      })
+-    ];
+-    prePatch = drv.prePatch or "" + ''
+-      ${pkgs.buildPackages.dos2unix}/bin/dos2unix *.cabal
+-    '';
+-  }) super.double-conversion;
+-
+   # Too strict bounds on hspec < 2.11
+   http-api-data = doJailbreak super.http-api-data;
+   tasty-discover = doJailbreak super.tasty-discover;

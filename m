@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minijinja: 1.0.12 -> 1.0.13
-Date: Mon, 18 Mar 2024 02:52:23 +0000
-Message-ID: <296803.patch.f2a21400abd9@nixpkgs.nixlore.dev>
-In-Reply-To: <296803@nixpkgs.nixlore.dev>
-References: <296803@nixpkgs.nixlore.dev>
+Subject: wireshark-qt fails to build from source
+Date: Mon, 18 Mar 2024 03:01:14 +0000
+Message-ID: <296804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296803/commits/f2a21400abd97e61e18c581c66c6767514a80bd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296804
+X-GitHub-Login: sbourdeauducq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minijinja/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Can't build wireshark-qt due to source archive hash mismatch.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/f7h76ivw219pz659wxa7ncdmqs3kmg3n-source.drv':
+         specified: sha256-ooCJYmSOMOVnA82k3lOMWP4FL7ZHYUBqtl8MprD7rwo=
+            got:    sha256-NmxDDsOC3JOsOuOT68H42v0LKBrTJ0XLXDbMVCT3BnQ=
+error: 1 dependencies of derivation '/nix/store/2yvdcqxq56m8bbvwn7mwjnsvkg5284sl-wireshark-qt-4.0.12.drv' failed to build
+```
 
-diff --git a/pkgs/by-name/mi/minijinja/package.nix b/pkgs/by-name/mi/minijinja/package.nix
-index 6f005cf411a6..7f1b547c6549 100644
---- a/pkgs/by-name/mi/minijinja/package.nix
-+++ b/pkgs/by-name/mi/minijinja/package.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "minijinja";
--  version = "1.0.12";
-+  version = "1.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "minijinja";
-     rev = version;
--    hash = "sha256-v5YTPcUiCUQvTURqgKepdOjKZ5rFLr+mF7X+s5GvxdM=";
-+    hash = "sha256-VVd90j8ZOubtHX15jMGAIA3LF4tg4SzFxO046QVwDjc=";
-   };
- 
--  cargoHash = "sha256-OhfrlT2DZU3ahH9PKqpEK8f34J2E6zNUai3hYBPg7v4=";
-+  cargoHash = "sha256-f9hXH0c8vVpexYyuQuS0D8jzEqJSrHOwp/FropTKTJg=";
- 
-   # The tests relies on the presence of network connection
-   doCheck = false;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Disable the cache.nixos.org substituter
+2. nix-shell -p wireshark-qt
+
+### Additional context
+nixpkgs 23.11.5408.8ac30a39abc5
+
+### Notify maintainers
+@bjornfor @fpletz @paveloom
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296804

@@ -1,18 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `mkYarnPackage`: run `yarn --offline build` in `buildPhase`? Also, avoid IFD when `packageJSON = src + "/package.json"`
-Date: Mon, 18 Mar 2024 09:35:18 +0000
-Message-ID: <296856.c2003335012@nixpkgs.nixlore.dev>
-In-Reply-To: <296856@nixpkgs.nixlore.dev>
-References: <296856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.38 -> 3.2.39
+Date: Mon, 18 Mar 2024 09:36:30 +0000
+Message-ID: <296843.merged.1710754590@nixpkgs.nixlore.dev>
+In-Reply-To: <296843@nixpkgs.nixlore.dev>
+References: <296843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296856#issuecomment-2003335012
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296843
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got mkYarnPackage together with yarn2nix merged years ago. It was controversial, and nowadays I see it as a mistake, but it was the best/only tool available at the time.
-
-Now we also have fetchYarnDeps (which is output-compatible with yarn2nix, so it can be used with mkYarnPackage and any successor).
-The hooks would be differentiated by yarnConfigHook / yarnBuildHook / ..., just like the npm ones (and for packages which need all hooks there can be a new buildYarnPackage, but I really don't care about that).
+Merged into master as a089e2dc4cf2421ca29f2d5ced81badd5911fcdf.

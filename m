@@ -1,54 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python311Packages.compressed-rtf: init at 1.0.6-unstable-2023-10-15
-Date: Mon, 18 Mar 2024 09:37:26 +0000
-Message-ID: <296859.patch.1fe4eeccaed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python311Packages.ebcdic: init at 1.1.1
+Date: Mon, 18 Mar 2024 09:37:27 +0000
+Message-ID: <296859.patch.9a1ade0bf156@nixpkgs.nixlore.dev>
 In-Reply-To: <296859@nixpkgs.nixlore.dev>
 References: <296859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296859/commits/1fe4eeccaed5b0a93e5b7a373cc734a29099531b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296859/commits/9a1ade0bf156fc9372477a92082cd521e94b353a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compressed Rich Text Format (RTF) compression and decompression
+Additional EBCDIC codecs
 
-https://github.com/delimitry/compressed_rtf
+https://github.com/roskakori/CodecMapper/tree/master/ebcdic
 ---
- .../python-modules/compressed-rtf/default.nix | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +-
- 2 files changed, 49 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/compressed-rtf/default.nix
+ .../python-modules/ebcdic/default.nix         | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ebcdic/default.nix
 
-diff --git a/pkgs/development/python-modules/compressed-rtf/default.nix b/pkgs/development/python-modules/compressed-rtf/default.nix
+diff --git a/pkgs/development/python-modules/ebcdic/default.nix b/pkgs/development/python-modules/ebcdic/default.nix
 new file mode 100644
-index 000000000000..2f149d1aac1f
+index 000000000000..430ebfe24c58
 --- /dev/null
-+++ b/pkgs/development/python-modules/compressed-rtf/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/ebcdic/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
 +, setuptools
++, pythonOlder
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "compressed-rtf";
-+  version = "1.0.6-unstable-2023-10-15";
++  pname = "ebcdic";
++  version = "1.1.1";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "delimitry";
-+    repo = "compressed_rtf";
-+    # https://github.com/delimitry/compressed_rtf/issues/15
-+    rev = "581400c1b4c69ab0d944cfb5ca82c32059bbcc96";
-+    hash = "sha256-ivvND+cOCAmRyO8yL0+WhFY/2OkrJ+E/o4xWWd7ivHA=";
++    owner = "roskakori";
++    repo = "CodecMapper";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-gRyZychcF3wYocgVbdF255cSuZh/cl8X0WH/Iplkmxc=";
 +  };
++
++  sourceRoot = "${src.name}/${pname}";
 +
 +  nativeBuildInputs = [
 +    setuptools
@@ -58,40 +59,35 @@ index 000000000000..2f149d1aac1f
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [
-+    "compressed_rtf"
++  disabledTests = [
++    # https://github.com/roskakori/CodecMapper/issues/18
++    "test_can_lookup_ebcdic_codec"
++    "test_can_recode_euro_sign"
++    "test_has_codecs"
++    "test_has_ignored_codec_names"
 +  ];
 +
-+  pytestFlagsArray = [
-+    "tests/tests.py"
++  pythonImportsCheck = [
++    "ebcdic"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Compressed Rich Text Format (RTF) compression and decompression";
-+    homepage = "https://github.com/delimitry/compressed_rtf";
-+    license = licenses.mit;
++    description = "Additional EBCDIC codecs";
++    homepage = "https://github.com/roskakori/CodecMapper/tree/master/ebcdic";
++    license = licenses.bsd2;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 49bf6892a03f..ca157cb2d9d2 100644
+index ca157cb2d9d2..b3df767ab461 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2353,6 +2353,8 @@ self: super: with self; {
+@@ -3602,6 +3602,8 @@ self: super: with self; {
  
-   compressai = callPackage ../development/python-modules/compressai { };
+   ebaysdk = callPackage ../development/python-modules/ebaysdk { };
  
-+  compressed-rtf = callPackage ../development/python-modules/compressed-rtf { };
++  ebcdic = callPackage ../development/python-modules/ebcdic { };
 +
-   concurrent-log-handler = callPackage ../development/python-modules/concurrent-log-handler { };
+   ebooklib = callPackage ../development/python-modules/ebooklib { };
  
-   conda = callPackage ../development/python-modules/conda { };
-@@ -6941,7 +6943,7 @@ self: super: with self; {
- 
-   mako = callPackage ../development/python-modules/mako { };
- 
--  malduck= callPackage ../development/python-modules/malduck { };
-+  malduck = callPackage ../development/python-modules/malduck { };
- 
-   managesieve = callPackage ../development/python-modules/managesieve { };
- 
+   ec2instanceconnectcli = callPackage ../tools/virtualization/ec2instanceconnectcli { };

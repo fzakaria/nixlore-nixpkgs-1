@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/timesyncd: further document services.timesyncd.servers
-Date: Mon, 18 Mar 2024 18:08:22 +0000
-Message-ID: <296924.merged.1710785302@nixpkgs.nixlore.dev>
-In-Reply-To: <296924@nixpkgs.nixlore.dev>
-References: <296924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
+Date: Mon, 18 Mar 2024 18:11:57 +0000
+Message-ID: <296867.rc1529033580@nixpkgs.nixlore.dev>
+In-Reply-To: <296867.rc1529004525@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev> <296867.rc1529004525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296924
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#discussion_r1529033580
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70d7abc09c7bc6264ca3927db0e2eb03d94346e9.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -85,6 +101,31 @@ let
+> [...]
+> +      SCHEDSTATS                       = yes;
+> +
+> +      # Enable thermal interface netlink API
+> +      THERMAL_NETLINK                  = whenAtLeast "5.9" yes;
+> +
+> +      # Prefer power-efficient workqueue implementation to per-CPU workqueues,
+> +      # which is slightly slower, but improves battery life.
+> +      # This can be disabled at runtime to get performance back,
+
+How does this relate to disabling power-efficient workqueue implementation at runtime? Can I somehow change that flag at runtime? My understanding is that these flags are set by the kernel code.

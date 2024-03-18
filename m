@@ -1,82 +1,95 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] lib/modules: refactor priorities
-Date: Mon, 18 Mar 2024 18:56:36 +0000
-Message-ID: <296979.patch.0248ae85a897@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] lib: add option parameter for default value priority
+Date: Mon, 18 Mar 2024 18:56:37 +0000
+Message-ID: <296979.patch.f5247f2b9823@nixpkgs.nixlore.dev>
 In-Reply-To: <296979@nixpkgs.nixlore.dev>
 References: <296979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296979/commits/0248ae85a89718ded6d2fde50c38b9f67543fa30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296979/commits/f5247f2b9823f0364aa91e9e3ecb6e1026f1c21d
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed to expose the baseline priority (and ideally the other priorities too)
-for external use.
+When you define an option's default value, the expectation is that whenever the
+option is set somewhere, the default value will be overridden by that setting
+rather than merged.
 
-While I was at it, I gave mkDefault and defaultOverridePriority (not the same
-thing in any way, confused yet?) better names.
+It's sometimes the case however that your option's default value should be
+merged with what is being set rather than overwritten by it; only allowing
+explicit overrides via `mkForce`. Creating such an option was not possible
+previously as all options' default values were forcefully clamped via
+mkOptionDefault.
+
+There were some workarounds such as creating additional options ("things" +
+"extraThings") which you'd then have to explain to users and generally aren't
+ergonomical to use.
+
+Another workaround was to explicitly set options value to the default value in
+the implementation but those two lines of code might be many lines apart from
+another and it's generally an odd pattern. Example:
+
+    {
+      options.foo = lib.mkOption {
+        default = [ "foo" ];
+      };
+
+      # Many more lines of code
+
+      config.foo = options.foo.default;
+    }
+
+It is now possible to control this behaviour at option declaration which is much
+clearer in the code and is introspect-able.
+
+    {
+      options.foo = lib.mkOption {
+        default = [ "foo" ];
+        defaultPriority = lib.modules.priorities.baseline;
+      };
+
+      # Many more lines of code
+    }
+
+The implementation is trivial.
+
+If this becomes used more widely, it should be rendered in the generated options
+manual and nixos-search.
 ---
- lib/modules.nix | 34 ++++++++++++++++++++++++++++------
- 1 file changed, 28 insertions(+), 6 deletions(-)
+ lib/modules.nix | 8 +++++---
+ lib/options.nix | 2 ++
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index f5b8af0e9858..679cc9e2f458 100644
+index 679cc9e2f458..fcf0188d2b13 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1053,12 +1053,32 @@ let
-       inherit priority content;
-     };
+@@ -817,9 +817,11 @@ let
+   evalOptionValue = loc: opt: defs:
+     let
+       # Add in the default value for this option, if any.
+-      defs' =
+-          (optional (opt ? default)
+-            { file = head opt.declarations; value = mkOptionDefault opt.default; }) ++ defs;
++      defs' = (optional (opt ? default) {
++        file = head opt.declarations;
++        value = mkOverride (opt.defaultPriority or priorities.optionDefault) opt.default;
++      })
++      ++ defs;
  
--  mkOptionDefault = mkOverride 1500; # priority of option defaults
--  mkDefault = mkOverride 1000; # used in config sections of non-user modules to set a default
--  defaultOverridePriority = 100;
--  mkImageMediaOverride = mkOverride 60; # image media profiles can be derived by inclusion into host config, hence needing to override host config, but do allow user to mkForce
--  mkForce = mkOverride 50;
--  mkVMOverride = mkOverride 10; # used by ‘nixos-rebuild build-vm’
-+  priorities = {
-+    # Priority of options' default values
-+    optionDefault = 1500;
-+    # Used in config sections of non-user modules to set a default.
-+    # (This is not the default priority assigned to values!)
-+    configDefault = 1000;
-+    # The priority that values get assigned by default around which other
-+    # priorities scale. This is the true "default" priority.
-+    baseline = 100;
-+    # image media profiles can be derived by inclusion into host config, hence
-+    # needing to override host config, but do allow user to mkForce
-+    mediaOverride = 60;
-+    # Forcefully override a value
-+    force = 50;
-+    # Used by ‘nixos-rebuild build-vm’
-+    vmOverride = 10;
-+  };
-+  mkOptionDefault = mkOverride priorities.optionDefault;
-+  mkConfigDefault = mkOverride priorities.configDefault;
-+  mkImageMediaOverride = mkOverride priorities.mediaOverride;
-+  mkForce = mkOverride priorities.force;
-+  mkVMOverride = mkOverride priorities.vmOverride;
-+
-+  # Legacy aliases
-+  mkDefault = mkConfigDefault;
-+  defaultOverridePriority = priorities.baseline; # Deprecated! Please use priorities.baseline instead.
- 
-   defaultPriority = warnIf (oldestSupportedReleaseIsAtLeast 2305) "lib.modules.defaultPriority is deprecated, please use lib.modules.defaultOverridePriority instead." defaultOverridePriority;
- 
-@@ -1612,6 +1632,7 @@ private //
-     mkAssert
-     mkBefore
-     mkChangedOptionModule
-+    mkConfigDefault
-     mkDefault
-     mkDerivedConfig
-     mkFixStrictness
-@@ -1627,6 +1648,7 @@ private //
-     mkRenamedOptionModule
-     mkRenamedOptionModuleWith
-     mkVMOverride
-+    priorities
-     setDefaultModuleLocation
-     sortProperties;
- }
+       # Handle properties, check types, and merge everything together.
+       res =
+diff --git a/lib/options.nix b/lib/options.nix
+index 5b22b1b37b86..406e0d6fd6aa 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -67,6 +67,8 @@ rec {
+     {
+     # Default value used when no definition is given in the configuration.
+     default ? null,
++    # Which priority to assign to the default value. This can be used to control whether the default is be merged or overridden when the option is set.
++    defaultPriority ? lib.modules.priorities.optionDefault,
+     # Textual representation of the default, for the manual.
+     defaultText ? null,
+     # Example value used in the manual.

@@ -1,17 +1,30 @@
-From: "kintrix007" <kintrix007@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
-Date: Mon, 18 Mar 2024 16:47:59 +0000
-Message-ID: <296950.c2004432899@nixpkgs.nixlore.dev>
-In-Reply-To: <296950@nixpkgs.nixlore.dev>
-References: <296950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mycelium: init
+Date: Mon, 18 Mar 2024 16:48:19 +0000
+Message-ID: <296949.rc1528913196@nixpkgs.nixlore.dev>
+In-Reply-To: <296949.patch.b82a5ef76415@nixpkgs.nixlore.dev>
+References: <296949@nixpkgs.nixlore.dev> <296949.patch.b82a5ef76415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950#issuecomment-2004432899
-X-GitHub-Login: kintrix007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296949#discussion_r1528913196
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What would be a nice way of adding this to VLC?
+> diff --git a/nixos/modules/services/networking/mycelium.nix b/nixos/modules/services/networking/mycelium.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +      description = "Open the firewall for mycelium";
+> +    };
+> +    package = lib.mkOption {
+> +      type = lib.types.package;
+> +      default = pkgs.mycelium;
+> +      description = "The mycelium package to use";
+> +    };
+> +    addHostedNodes = lib.mkOption {
 
-Initially I was thinking if overriding a supposed `plugins` attribute of the `vlc` package would be a good way of adding plugins, but not sure if that it the way to do it. Preferably there would be a way to add this plugin to VLC without having to specify a global `VLC_PLUGIN_PATH` separately from installing `vlc` and `vlc-bittorrent`.
+```suggestion
+    addHostedPublicNodes = lib.mkOption {
+```
+A bit of a mouthful, but matches better with the upstream naming

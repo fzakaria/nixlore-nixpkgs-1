@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miriway: unstable-2024-03-06 -> unstable-2024-03-15
-Date: Mon, 18 Mar 2024 20:23:33 +0000
-Message-ID: <296746.merged.1710793413@nixpkgs.nixlore.dev>
-In-Reply-To: <296746@nixpkgs.nixlore.dev>
-References: <296746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
+Date: Mon, 18 Mar 2024 20:24:09 +0000
+Message-ID: <296867.r1944118582@nixpkgs.nixlore.dev>
+In-Reply-To: <296867@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296746
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#pullrequestreview-1944118582
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36501e2dec18f277726f87ba817614ad3a3cb943.
+Approved.
+
+Can't wait to use this!
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

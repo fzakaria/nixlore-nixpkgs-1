@@ -1,82 +1,49 @@
-From: "Giovanni d'Amelio" <gio@damelio.net>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] little_boxes: init at 1.10.0
-Date: Mon, 18 Mar 2024 18:32:58 +0000
-Message-ID: <296973.patch.f92f91aa0b66@nixpkgs.nixlore.dev>
-In-Reply-To: <296973@nixpkgs.nixlore.dev>
-References: <296973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.sanic-auth: normalize pname
+Date: Mon, 18 Mar 2024 18:33:33 +0000
+Message-ID: <296974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296973/commits/f92f91aa0b668d191c0786cf393281a0c22a8048
-X-GitHub-Login: giodamelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296974
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/little_boxes/package.nix | 57 ++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/li/little_boxes/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/li/little_boxes/package.nix b/pkgs/by-name/li/little_boxes/package.nix
-new file mode 100644
-index 000000000000..ebc2da2e404e
---- /dev/null
-+++ b/pkgs/by-name/li/little_boxes/package.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, installShellFiles
-+, testers
-+, little_boxes
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "little_boxes";
-+  version = "1.10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "giodamelio";
-+    repo = "little_boxes";
-+    rev = version;
-+    hash = "sha256-Quh09K5meiA39ih/orJWF2WfkuZdymxub1dZvns/q3E=";
-+  };
-+
-+  cargoVendorDir = "vendor";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    extrasPath=$(ls -d $releaseDir/build/little_boxes-*/out/)
-+
-+    installManPage $extrasPath/little_boxes.1
-+    installShellCompletion --bash $extrasPath/little_boxes.bash
-+    installShellCompletion --fish $extrasPath/little_boxes.fish
-+    installShellCompletion --zsh $extrasPath/_little_boxes
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = little_boxes;
-+    command = "little_boxes --version";
-+  };
-+
-+  meta = with lib; {
-+    description = "Add boxes are input text";
-+    longDescription = ''
-+      little_boxes is a small program that takes input from stdin or a file
-+      and wraps it with box made of ACII/Unicode Box Drawing characters. There
-+      are several different charsets and you can optionally add a title
-+
-+      Example:
-+
-+      $ echo "Hello World" | little_boxes
-+      ┏━━━━━━━━━━━━━┓
-+      ┃ Hello World ┃
-+      ┗━━━━━━━━━━━━━┛
-+    '';
-+    homepage = "https://github.com/giodamelio/little_boxes";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ giodamelio ];
-+    mainProgram = "little_boxes";
-+  };
-+}
+part of #245383
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296974
+base-commit: 3cfeccdc61154f739a9497f1dfc27ef937d67424

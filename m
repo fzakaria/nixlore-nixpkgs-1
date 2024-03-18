@@ -1,17 +1,27 @@
-From: "madsmtm" <madsmtm@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix Flutter's reference to the `arch` binary on macOS
-Date: Mon, 18 Mar 2024 16:05:15 +0000
-Message-ID: <295650.c2004331124@nixpkgs.nixlore.dev>
-In-Reply-To: <295650@nixpkgs.nixlore.dev>
-References: <295650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Avoid top-level `with` in `pkgs/build-support`
+Date: Mon, 18 Mar 2024 16:08:12 +0000
+Message-ID: <295946.rc1528851173@nixpkgs.nixlore.dev>
+In-Reply-To: <295946.patch.9fff4c894943@nixpkgs.nixlore.dev>
+References: <295946@nixpkgs.nixlore.dev> <295946.patch.9fff4c894943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295650#issuecomment-2004331124
-X-GitHub-Login: madsmtm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295946#discussion_r1528851173
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've gotten the project cloned locally, but just running `nix-build -A darwin.system_cmds` doesn't seem to provide the `arch` binary, so this still doesn't work.
+> diff --git a/pkgs/build-support/nix-gitignore/default.nix b/pkgs/build-support/nix-gitignore/default.nix
+> @@ -145,10 +170,10 @@ in rec {
+> [...]
+> -    lib.toList patterns ++ [ ".git" ] ++ [(root + "/.gitignore")];
+> +    toList patterns ++ [ ".git" ] ++ [(root + "/.gitignore")];
+>  
+>    withRecursiveGitignoreFile = patterns: root:
+> -    lib.toList patterns ++ [ ".git" ] ++ [(compileRecursiveGitignore root)];
+> +    toList patterns ++ [ ".git" ] ++ [(compileRecursiveGitignore root)];
+>  
+>    # filterSource derivatives
 
-Would you mind a lot if I just changed this PR to use `/usr/bin/arch`, until this is resolved fully?
+`filter` is used below here as a parameter name. There's no actual overlap -- the parameter name wins, not the `let` binding -- but it made me squeamish, so I scoped the let binding for `filter` to the minimum necessary.

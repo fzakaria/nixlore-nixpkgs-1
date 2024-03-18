@@ -1,19 +1,15 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: 1.0.31 -> 1.0.33
-Date: Mon, 18 Mar 2024 15:37:28 +0000
-Message-ID: <296689.r1943452717@nixpkgs.nixlore.dev>
-In-Reply-To: <296689@nixpkgs.nixlore.dev>
-References: <296689@nixpkgs.nixlore.dev>
+Subject: Re: asusd-user service fails to start - core dump
+Date: Mon, 18 Mar 2024 15:39:07 +0000
+Message-ID: <296743.c2004251053@nixpkgs.nixlore.dev>
+In-Reply-To: <296743@nixpkgs.nixlore.dev>
+References: <296743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296689#pullrequestreview-1943452717
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296743#issuecomment-2004251053
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-builds and runs on `x86_64-linux`
-
-Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>
+So it's a Rust panic. Then there should definitely be errors in the log.

@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fheroes2: 1.0.12 -> 1.0.13
-Date: Mon, 18 Mar 2024 20:59:41 +0000
-Message-ID: <297013.patch.7fed3f1b9987@nixpkgs.nixlore.dev>
-In-Reply-To: <297013@nixpkgs.nixlore.dev>
-References: <297013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: unstable-2024-03-09 -> unstable-2024-03-15
+Date: Mon, 18 Mar 2024 21:00:05 +0000
+Message-ID: <296992.merged.1710795605@nixpkgs.nixlore.dev>
+In-Reply-To: <296992@nixpkgs.nixlore.dev>
+References: <296992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297013/commits/7fed3f1b9987a144c431cd05f0aee01eb4e1ce79
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296992
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/ihhub/fheroes2/releases/tag/1.0.13
----
- pkgs/games/fheroes2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
-index a2e6943a00d3..ec61cbb68940 100644
---- a/pkgs/games/fheroes2/default.nix
-+++ b/pkgs/games/fheroes2/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fheroes2";
--  version = "1.0.12";
-+  version = "1.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "ihhub";
-     repo = "fheroes2";
-     rev = version;
--    hash = "sha256-FqtxTRgjFqFu4zml6xePXtK8yn/dkHP+5aU2/9S7gSQ=";
-+    hash = "sha256-uR46G1DISurBk17GQdo+x94F2cP0+157PxjdG2s1Ik4=";
-   };
- 
-   nativeBuildInputs = [ imagemagick ];
+Merged into master as 6dd04155e68304779c8293502334ef409436c3d9.

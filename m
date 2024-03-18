@@ -1,27 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Avoid top-level `with` in `pkgs/build-support`
-Date: Mon, 18 Mar 2024 17:59:43 +0000
-Message-ID: <295946.rc1529018357@nixpkgs.nixlore.dev>
-In-Reply-To: <295946.rc1528851173@nixpkgs.nixlore.dev>
-References: <295946@nixpkgs.nixlore.dev> <295946.rc1528851173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freshBootstrapTools: remove overlay, prune tools, use tar.xz archive
+Date: Mon, 18 Mar 2024 18:02:07 +0000
+Message-ID: <295557.rc1529021627@nixpkgs.nixlore.dev>
+In-Reply-To: <295557.rc1527495184@nixpkgs.nixlore.dev>
+References: <295557@nixpkgs.nixlore.dev> <295557.rc1527495184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295946#discussion_r1529018357
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295557#discussion_r1529021627
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/nix-gitignore/default.nix b/pkgs/build-support/nix-gitignore/default.nix
-> @@ -145,10 +170,10 @@ in rec {
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -29,188 +13,243 @@ let cross = if crossSystem != null
 > [...]
-> -    lib.toList patterns ++ [ ".git" ] ++ [(root + "/.gitignore")];
-> +    toList patterns ++ [ ".git" ] ++ [(root + "/.gitignore")];
->  
->    withRecursiveGitignoreFile = patterns: root:
-> -    lib.toList patterns ++ [ ".git" ] ++ [(compileRecursiveGitignore root)];
-> +    toList patterns ++ [ ".git" ] ++ [(compileRecursiveGitignore root)];
->  
->    # filterSource derivatives
+> +        fi
+> +      done
+> +
+>        mkdir $out/on-server
+> -      dumpnar $out/pack | ${xz}/bin/xz > $out/on-server/bootstrap-tools.nar.xz
+> +      cp -r unpack $out
+> +
+> +      XZ_OPT="-9 -T $NIX_BUILD_CORES" tar cvJf $out/on-server/bootstrap-tools.tar.xz \
 
-Hm well, I don't know. It's a tiny function where it's clearly the parameter name. Actually there it should be `predicate`, not `filter`. But let's not open that can of worms now.
+The fixups you mention, why do those need absolute paths? I assume that's the reason they can only happen after unpacking?

@@ -1,141 +1,184 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build(deps): bump actions/checkout from 4.1.1 to 4.1.2
-Date: Mon, 18 Mar 2024 11:50:33 +0000
-Message-ID: <296887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump actions/checkout from 4.1.1 to 4.1.2
+Date: Mon, 18 Mar 2024 11:50:34 +0000
+Message-ID: <296887.patch.677b0f82c7d6@nixpkgs.nixlore.dev>
+In-Reply-To: <296887@nixpkgs.nixlore.dev>
+References: <296887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296887/commits/677b0f82c7d69d45f2a00a112cf79f2780a565ba
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [actions/checkout](https://github.com/actions/checkout) from 4.1.1 to 4.1.2.
-
-Release notes
-*Sourced from actions/checkout's releases <https://github.com/actions/checkout/releases>.*
-<blockquote>
-<h2>v4.1.2</h2>
-We are investigating the following issue with this release and have rolled-back the `v4` tag to point to `v4.1.1`
-
-- `sparse-checkout` is not available on git versions prior to 2.27.0 (see actions/checkout#1651 <https://redirect.github.com/actions/checkout/issues/1651>)
-
-<h2>What's Changed</h2>
-
-- Fix: Disable sparse checkout whenever `sparse-checkout` option is not present `@​dscho` <https://github.com/dscho> in actions/checkout#1598 <https://redirect.github.com/actions/checkout/pull/1598>
-- Bump tough-cookie from 4.0.0 to 4.1.3 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1406 <https://redirect.github.com/actions/checkout/pull/1406>
-- Bump `@​babel/traverse` from 7.20.5 to 7.24.0 by `@​dependabot` <https://github.com/dependabot> in actions/checkout#1642 <https://redirect.github.com/actions/checkout/pull/1642>
-
-<h2>New Contributors</h2>
-
-- `@​jww3` <https://github.com/jww3> made their first contribution in actions/checkout#1616 <https://redirect.github.com/actions/checkout/pull/1616>
-
-**Full Changelog**: https://github.com/actions/checkout/compare/v4.1.1...v4.1.2 <https://github.com/actions/checkout/compare/v4.1.1...v4.1.2>
-</blockquote>
-
-Changelog
-*Sourced from actions/checkout's changelog <https://github.com/actions/checkout/blob/main/CHANGELOG.md>.*
-<blockquote>
-<h1>Changelog</h1>
-<h2>v4.1.2</h2>
-
-- Fix: Disable sparse checkout whenever `sparse-checkout` option is not present `@​dscho` <https://github.com/dscho> in actions/checkout#1598 <https://redirect.github.com/actions/checkout/pull/1598>
-
-<h2>v4.1.1</h2>
-
-- Correct link to GitHub Docs by `@​peterbe` <https://github.com/peterbe> in actions/checkout#1511 <https://redirect.github.com/actions/checkout/pull/1511>
-- Link to release page from what's new section by `@​cory-miller` <https://github.com/cory-miller> in actions/checkout#1514 <https://redirect.github.com/actions/checkout/pull/1514>
-
-<h2>v4.1.0</h2>
-
-- Add support for partial checkout filters <https://redirect.github.com/actions/checkout/pull/1396>
-
-<h2>v4.0.0</h2>
-
-- Support fetching without the --progress option <https://redirect.github.com/actions/checkout/pull/1067>
-- Update to node20 <https://redirect.github.com/actions/checkout/pull/1436>
-
-<h2>v3.6.0</h2>
-
-- Fix: Mark test scripts with Bash'isms to be run via Bash <https://redirect.github.com/actions/checkout/pull/1377>
-- Add option to fetch tags even if fetch-depth &gt; 0 <https://redirect.github.com/actions/checkout/pull/579>
-
-<h2>v3.5.3</h2>
-
-- Fix: Checkout fail in self-hosted runners when faulty submodule are checked-in <https://redirect.github.com/actions/checkout/pull/1196>
-- Fix typos found by codespell <https://redirect.github.com/actions/checkout/pull/1287>
-- Add support for sparse checkouts <https://redirect.github.com/actions/checkout/pull/1369>
-
-<h2>v3.5.2</h2>
-
-- Fix api endpoint for GHES <https://redirect.github.com/actions/checkout/pull/1289>
-
-<h2>v3.5.1</h2>
-
-- Fix slow checkout on Windows <https://redirect.github.com/actions/checkout/pull/1246>
-
-<h2>v3.5.0</h2>
-
-- Add new public key for known_hosts <https://redirect.github.com/actions/checkout/pull/1237>
-
-<h2>v3.4.0</h2>
-
-- Upgrade codeql actions to v2 <https://redirect.github.com/actions/checkout/pull/1209>
-- Upgrade dependencies <https://redirect.github.com/actions/checkout/pull/1210>
-- Upgrade `@​actions/io` <https://redirect.github.com/actions/checkout/pull/1225>
-
-<h2>v3.3.0</h2>
-
-- Implement branch list using callbacks from exec function <https://redirect.github.com/actions/checkout/pull/1045>
-- Add in explicit reference to private checkout options <https://redirect.github.com/actions/checkout/pull/1050>
-- [Fix comment typos (that got added in #770 <https://redirect.github.com/actions/checkout/issues/770>)](actions/checkout#1057 <https://redirect.github.com/actions/checkout/pull/1057>)
-
-<h2>v3.2.0</h2>
-
-- Add GitHub Action to perform release <https://redirect.github.com/actions/checkout/pull/942>
-- Fix status badge <https://redirect.github.com/actions/checkout/pull/967>
-- Replace datadog/squid with ubuntu/squid Docker image <https://redirect.github.com/actions/checkout/pull/1002>
-- Wrap pipeline commands for submoduleForeach in quotes <https://redirect.github.com/actions/checkout/pull/964>
-- Update `@​actions/io` to 1.1.2 <https://redirect.github.com/actions/checkout/pull/1029>
-
-</blockquote>
-... (truncated)
-
-Commits
-
-- `9bb5618` <https://github.com/actions/checkout/commit/9bb56186c3b09b4f86b1c65136769dd318469633> Prep for release of  v4.1.2  (#1649 <https://redirect.github.com/actions/checkout/issues/1649>)
-- `8eb1f6a` <https://github.com/actions/checkout/commit/8eb1f6a495037164bea451156472f35fdd6bafc0> Bump `@​babel/traverse` from 7.20.5 to 7.24.0 (#1642 <https://redirect.github.com/actions/checkout/issues/1642>)
-- `556e4c3` <https://github.com/actions/checkout/commit/556e4c3cb0b8b54b734286d5439adadcb0a8cb92> Bump tough-cookie from 4.0.0 to 4.1.3 (#1406 <https://redirect.github.com/actions/checkout/issues/1406>)
-- `b32f140` <https://github.com/actions/checkout/commit/b32f140b0c872d58512e0a66172253c302617b90> Warn on attempts to publish `test-ubuntu-git` from non-main branch. (#1623 <https://redirect.github.com/actions/checkout/issues/1623>)
-- `2650dbd` <https://github.com/actions/checkout/commit/2650dbd060003e3b5ae211e4358852f336b682a7> Give `test-ubuntu-git` its own `README` (#1620 <https://redirect.github.com/actions/checkout/issues/1620>)
-- `aadec89` <https://github.com/actions/checkout/commit/aadec899646c8e0f34c52d9219c2faac36626b55> Explicitly disable sparse checkout unless asked for (#1598 <https://redirect.github.com/actions/checkout/issues/1598>)
-- `df0bcdd` <https://github.com/actions/checkout/commit/df0bcddf6d6823307c716b56a7ef9c3b25078874> Refine workflow for generating `test-ubuntu-git` (#1617 <https://redirect.github.com/actions/checkout/issues/1617>)
-- `473055b` <https://github.com/actions/checkout/commit/473055ba18d6d2da209cd46110aadb9275e3194e> Create `test-ubuntu-git` Docker Container for Proxy Tests (#1616 <https://redirect.github.com/actions/checkout/issues/1616>)
-- See full diff in compare view <https://github.com/actions/checkout/compare/b4ffde65f46336ab88eb53be808477a3936bae11...9bb56186c3b09b4f86b1c65136769dd318469633>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/checkout&package-manager=github_actions&previous-version=4.1.1&new-version=4.1.2)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/actions/checkout/releases)
+- [Changelog](https://github.com/actions/checkout/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/actions/checkout/compare/b4ffde65f46336ab88eb53be808477a3936bae11...9bb56186c3b09b4f86b1c65136769dd318469633)
 
 ---
+updated-dependencies:
+- dependency-name: actions/checkout
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot merge` will merge this PR after your CI passes on it
-- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
-- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
-- `@dependabot reopen` will reopen this PR if it is closed
-- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/296887
-base-commit: fccb6b42c3cad4e664236de94b0f9a0ea22b1d6e
+ .github/workflows/backport.yml                   | 2 +-
+ .github/workflows/basic-eval.yml                 | 2 +-
+ .github/workflows/check-by-name.yml              | 2 +-
+ .github/workflows/check-maintainers-sorted.yaml  | 2 +-
+ .github/workflows/editorconfig.yml               | 2 +-
+ .github/workflows/manual-nixos.yml               | 2 +-
+ .github/workflows/manual-nixpkgs.yml             | 2 +-
+ .github/workflows/nix-parse.yml                  | 2 +-
+ .github/workflows/periodic-merge-24h.yml         | 2 +-
+ .github/workflows/periodic-merge-6h.yml          | 2 +-
+ .github/workflows/update-terraform-providers.yml | 2 +-
+ 11 files changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index cfe189d7fd80..3a93eb4fd624 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -20,7 +20,7 @@ jobs:
+     if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true && (github.event_name != 'labeled' || startsWith('backport', github.event.label.name))
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+         with:
+           ref: ${{ github.event.pull_request.head.sha }}
+       - name: Create backport PRs
+diff --git a/.github/workflows/basic-eval.yml b/.github/workflows/basic-eval.yml
+index 57dd0a90752f..9008ca208e17 100644
+--- a/.github/workflows/basic-eval.yml
++++ b/.github/workflows/basic-eval.yml
+@@ -18,7 +18,7 @@ jobs:
+     runs-on: ubuntu-latest
+     # we don't limit this action to only NixOS repo since the checks are cheap and useful developer feedback
+     steps:
+-    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++    - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+     - uses: cachix/install-nix-action@8887e596b4ee1134dae06b98d573bd674693f47c # v26
+     - uses: cachix/cachix-action@18cf96c7c98e048e10a83abd92116114cd8504be # v14
+       with:
+diff --git a/.github/workflows/check-by-name.yml b/.github/workflows/check-by-name.yml
+index 00a8cb5e878f..bf6acf3701da 100644
+--- a/.github/workflows/check-by-name.yml
++++ b/.github/workflows/check-by-name.yml
+@@ -87,7 +87,7 @@ jobs:
+             exit 1
+           fi
+           echo "mergedSha=$mergedSha" >> "$GITHUB_ENV"
+-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+         with:
+           # pull_request_target checks out the base branch by default
+           ref: ${{ env.mergedSha }}
+diff --git a/.github/workflows/check-maintainers-sorted.yaml b/.github/workflows/check-maintainers-sorted.yaml
+index e42a7bfbfa4b..eb7d22ea66bb 100644
+--- a/.github/workflows/check-maintainers-sorted.yaml
++++ b/.github/workflows/check-maintainers-sorted.yaml
+@@ -12,7 +12,7 @@ jobs:
+     runs-on: ubuntu-latest
+     if: github.repository_owner == 'NixOS'
+     steps:
+-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+         with:
+           # pull_request_target checks out the base branch by default
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
+index 5c7f1ea52eae..168e5bccaea4 100644
+--- a/.github/workflows/editorconfig.yml
++++ b/.github/workflows/editorconfig.yml
+@@ -24,7 +24,7 @@ jobs:
+     - name: print list of changed files
+       run: |
+         cat "$HOME/changed_files"
+-    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++    - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+       with:
+         # pull_request_target checks out the base branch by default
+         ref: refs/pull/${{ github.event.pull_request.number }}/merge
+diff --git a/.github/workflows/manual-nixos.yml b/.github/workflows/manual-nixos.yml
+index d3079a03450a..545f0c95c47b 100644
+--- a/.github/workflows/manual-nixos.yml
++++ b/.github/workflows/manual-nixos.yml
+@@ -14,7 +14,7 @@ jobs:
+     runs-on: ubuntu-latest
+     if: github.repository_owner == 'NixOS'
+     steps:
+-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+         with:
+           # pull_request_target checks out the base branch by default
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+diff --git a/.github/workflows/manual-nixpkgs.yml b/.github/workflows/manual-nixpkgs.yml
+index ac19743cdd60..9d675c385feb 100644
+--- a/.github/workflows/manual-nixpkgs.yml
++++ b/.github/workflows/manual-nixpkgs.yml
+@@ -15,7 +15,7 @@ jobs:
+     runs-on: ubuntu-latest
+     if: github.repository_owner == 'NixOS'
+     steps:
+-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+         with:
+           # pull_request_target checks out the base branch by default
+           ref: refs/pull/${{ github.event.pull_request.number }}/merge
+diff --git a/.github/workflows/nix-parse.yml b/.github/workflows/nix-parse.yml
+index 35363cd8cee3..da2e942414e2 100644
+--- a/.github/workflows/nix-parse.yml
++++ b/.github/workflows/nix-parse.yml
+@@ -24,7 +24,7 @@ jobs:
+         if [[ -s "$HOME/changed_files" ]]; then
+           echo "CHANGED_FILES=$HOME/changed_files" > "$GITHUB_ENV"
+         fi
+-    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++    - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+       with:
+         # pull_request_target checks out the base branch by default
+         ref: refs/pull/${{ github.event.pull_request.number }}/merge
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index bd7aadfbade1..6adada59c5a5 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -41,7 +41,7 @@ jobs:
+             into: staging-23.11
+     name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
+     steps:
+-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+ 
+       - name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
+         uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # 1.4.0
+diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
+index 61a489ad7156..6f188ee28d17 100644
+--- a/.github/workflows/periodic-merge-6h.yml
++++ b/.github/workflows/periodic-merge-6h.yml
+@@ -39,7 +39,7 @@ jobs:
+             into: staging
+     name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
+     steps:
+-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+ 
+       - name: ${{ matrix.pairs.from }} → ${{ matrix.pairs.into }}
+         uses: devmasx/merge-branch@854d3ac71ed1e9deb668e0074781b81fdd6e771f # 1.4.0
+diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
+index ffeb5cc87e5a..e8e55d54f8e0 100644
+--- a/.github/workflows/update-terraform-providers.yml
++++ b/.github/workflows/update-terraform-providers.yml
+@@ -16,7 +16,7 @@ jobs:
+     if: github.repository_owner == 'NixOS' && github.ref == 'refs/heads/master' # ensure workflow_dispatch only runs on master
+     runs-on: ubuntu-latest
+     steps:
+-      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
++      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
+       - uses: cachix/install-nix-action@8887e596b4ee1134dae06b98d573bd674693f47c # v26
+         with:
+           nix_path: nixpkgs=channel:nixpkgs-unstable

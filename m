@@ -1,15 +1,15 @@
 From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
-Date: Mon, 18 Mar 2024 13:37:19 +0000
-Message-ID: <296679.c2003930062@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2024 13:39:07 +0000
+Message-ID: <296679.c2003934936@nixpkgs.nixlore.dev>
 In-Reply-To: <296679@nixpkgs.nixlore.dev>
 References: <296679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#issuecomment-2003930062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#issuecomment-2003934936
 X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danth  thanks for review, addressed comments and added you as maintainer.
+If 5.0 gets released before 24.05 freeze, we can update fairly easily, unstable is called that for good reason anyway. Stable is better in case there are more rcs.

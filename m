@@ -1,31 +1,21 @@
-From: "sinanmohd" <sinan@sinanmohd.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainer: update email address of @sinanmohd
-Date: Mon, 18 Mar 2024 17:03:06 +0000
-Message-ID: <296957.patch.8531144e3e8b@nixpkgs.nixlore.dev>
-In-Reply-To: <296957@nixpkgs.nixlore.dev>
-References: <296957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.stdenv: drop curl from the bootstrap
+Date: Mon, 18 Mar 2024 17:03:09 +0000
+Message-ID: <296750.c2004466539@nixpkgs.nixlore.dev>
+In-Reply-To: <296750@nixpkgs.nixlore.dev>
+References: <296750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296957/commits/8531144e3e8b0287a0c3490b8afd6596b8ec7936
-X-GitHub-Login: sinanmohd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296750#issuecomment-2004466539
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> So i think you could move forward with this change by removing the overlay
+> 
+> https://github.com/NixOS/nixpkgs/blob/3551c607f454ee855e54db5686464c8dcf83ceae/pkgs/stdenv/darwin/make-bootstrap-tools.nix#L3-L18
+> 
+> which is causing the eval failure and then you won't be depending on my change.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9dca180063e3..293a7da71a7f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17913,7 +17913,7 @@
-   };
-   sinanmohd = {
-     name = "Sinan Mohd";
--    email = "sinan@firemail.cc";
-+    email = "sinan@sinanmohd.com";
-     matrix = "@sinan:sinanmohd.com";
-     github = "sinanmohd";
-     githubId = 69694713;
+Would changing the overlay affect your PR? If you’re getting close, this one can wait for it.

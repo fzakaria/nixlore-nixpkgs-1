@@ -1,115 +1,49 @@
-From: "lassulus" <git@lassul.us>
+From: "kintrix007" <kintrix007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/mycelium: init
-Date: Mon, 18 Mar 2024 16:41:59 +0000
-Message-ID: <296949.patch.0f0aaa517ce7@nixpkgs.nixlore.dev>
-In-Reply-To: <296949@nixpkgs.nixlore.dev>
-References: <296949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
+Date: Mon, 18 Mar 2024 16:43:52 +0000
+Message-ID: <296950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296949/commits/0f0aaa517ce760d65c69f7e3efdc69461d252669
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950
+X-GitHub-Login: kintrix007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix        |  1 +
- nixos/tests/mycelium/default.nix | 57 ++++++++++++++++++++++++++++++++
- nixos/tests/mycelium/peer1.key   |  1 +
- nixos/tests/mycelium/peer2.key   |  1 +
- 4 files changed, 60 insertions(+)
- create mode 100644 nixos/tests/mycelium/default.nix
- create mode 100644 nixos/tests/mycelium/peer1.key
- create mode 100644 nixos/tests/mycelium/peer2.key
+## Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index dd6c744a79ce..faff759f76c0 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -561,6 +561,7 @@ in {
-   munin = handleTest ./munin.nix {};
-   mutableUsers = handleTest ./mutable-users.nix {};
-   mxisd = handleTest ./mxisd.nix {};
-+  mycelium = handleTest ./mycelium {};
-   mympd = handleTest ./mympd.nix {};
-   mysql = handleTest ./mysql/mysql.nix {};
-   mysql-autobackup = handleTest ./mysql/mysql-autobackup.nix {};
-diff --git a/nixos/tests/mycelium/default.nix b/nixos/tests/mycelium/default.nix
-new file mode 100644
-index 000000000000..f0d72436843c
---- /dev/null
-+++ b/nixos/tests/mycelium/default.nix
-@@ -0,0 +1,57 @@
-+import ../make-test-python.nix ({ lib, ... }: let
-+  peer1-ip = "531:c350:28c1:dfde:ea6d:77d1:a60b:7209";
-+  peer2-ip = "49f:3942:3a55:d100:4c78:c558:c4f:695b";
-+in
-+  {
-+    name = "mycelium";
-+    meta.maintainers = with lib.maintainers; [ lassulus ];
-+
-+    nodes = {
-+
-+      peer1 = { config, pkgs, ... }: {
-+        virtualisation.vlans = [ 1 ];
-+        networking.interfaces.eth1.ipv4.addresses = [{
-+          address = "192.168.1.11";
-+          prefixLength = 24;
-+        }];
-+
-+        services.mycelium = {
-+          enable = true;
-+          addHostedPublicNodes = false;
-+          openFirewall = true;
-+          keyFile = ./peer1.key;
-+          peers = [
-+            "quic://192.168.1.12:9651"
-+            "tcp://192.168.1.12:9651"
-+          ];
-+        };
-+      };
-+
-+      peer2 = { config, pkgs, ... }: {
-+        virtualisation.vlans = [ 1 ];
-+        networking.interfaces.eth1.ipv4.addresses = [{
-+          address = "192.168.1.12";
-+          prefixLength = 24;
-+        }];
-+
-+        services.mycelium = {
-+          enable = true;
-+          addHostedPublicNodes = false;
-+          openFirewall = true;
-+          keyFile = ./peer2.key;
-+        };
-+      };
-+    };
-+
-+    testScript = ''
-+      start_all()
-+
-+      peer1.wait_for_unit("network-online.target")
-+      peer2.wait_for_unit("network-online.target")
-+      peer1.wait_for_unit("mycelium.service")
-+      peer2.wait_for_unit("mycelium.service")
-+
-+      peer1.succeed("ping -c5 ${peer2-ip}")
-+      peer2.succeed("ping -c5 ${peer1-ip}")
-+    '';
-+  })
-diff --git a/nixos/tests/mycelium/peer1.key b/nixos/tests/mycelium/peer1.key
-new file mode 100644
-index 000000000000..db1cf9e72fe4
---- /dev/null
-+++ b/nixos/tests/mycelium/peer1.key
-@@ -0,0 +1 @@
-+sÏ	B0„îüéd˚RùÊ»ÙÃH∂5úu?‡ªÌÖ^
-\ No newline at end of file
-diff --git a/nixos/tests/mycelium/peer2.key b/nixos/tests/mycelium/peer2.key
-new file mode 100644
-index 000000000000..7e757de48efb
---- /dev/null
-+++ b/nixos/tests/mycelium/peer2.key
-@@ -0,0 +1 @@
-+œXˇ1ÆyGœ’ÖüSAMªêe»¿´æáú›7]
-\ No newline at end of file
+Adds vlc-bittorrent package. By default VLC cannot recognize that it is installed, since it is at a random nix store path. Normally vlc-bittorrent has a desktop file to launch VLC with the plugin added, but this is not gonna work, since upstream specifies an *absolute* path to `/usr/bin/vlc` in the `Exec` field.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296950
+base-commit: f6f6375d7a9808917ad9030fd26f7064759d8c26

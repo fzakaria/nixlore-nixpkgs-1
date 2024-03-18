@@ -1,35 +1,29 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_delfin_0.4.0_=E2=86=92_0.4.2?=
-Date: Mon, 18 Mar 2024 14:43:49 +0000
-Message-ID: <296916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.torchmetrics: 1.3.1 -> 1.3.2
+Date: Mon, 18 Mar 2024 14:47:49 +0000
+Message-ID: <296911.c2004119718@nixpkgs.nixlore.dev>
+In-Reply-To: <296911@nixpkgs.nixlore.dev>
+References: <296911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296916
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296911#issuecomment-2004119718
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: delfin
-- Latest released version: 0.4.2
-- Current version on the unstable channel: 0.4.0
-- Current version on the stable/release channel: N/A
-- [ X ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 296911` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
+  2 packages marked as broken and skipped:
 
-@uninsane 
+- piper-train
+- piper-train.dist
 
------
+  6 packages built:
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/296916
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-lightning
+- python311Packages.pytorch-lightning.dist
+- python311Packages.torchmetrics
+- python311Packages.torchmetrics.dist

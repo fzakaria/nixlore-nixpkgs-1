@@ -1,25 +1,15 @@
-From: "stalkerhumanoid" <stalkerhumanoid@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets-unstable: unstable-2024-10-26 -> unstable-2024-03-16
-Date: Mon, 18 Mar 2024 12:05:12 +0000
-Message-ID: <296664.c2003735354@nixpkgs.nixlore.dev>
-In-Reply-To: <296664@nixpkgs.nixlore.dev>
-References: <296664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] gns3-server: 2.2.45 -> 2.2.46, gns3-gui: 2.2.45 -> 2.2.46
+Date: Mon, 18 Mar 2024 14:27:47 +0000
+Message-ID: <296604.merged.1710772067@nixpkgs.nixlore.dev>
+In-Reply-To: <296604@nixpkgs.nixlore.dev>
+References: <296604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296664#issuecomment-2003735354
-X-GitHub-Login: stalkerhumanoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296604
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4 packages built:
-beets-unstable beets-unstable.dist beets-unstable.doc beets-unstable.man
-
-Result of `nixpkgs-review pr 296664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- beets-unstable (beetsPackages.beets-unstable)
-- beets-unstable.dist (beetsPackages.beets-unstable.dist)
-- beets-unstable.doc (beetsPackages.beets-unstable.doc)
-- beets-unstable.man (beetsPackages.beets-unstable.man)
+Merged into release-23.11 as e641dca26c71b70bc1d99790d86b206c70c69435.

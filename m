@@ -1,15 +1,15 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
-Date: Mon, 18 Mar 2024 17:57:33 +0000
-Message-ID: <296679.c2004583542@nixpkgs.nixlore.dev>
-In-Reply-To: <296679@nixpkgs.nixlore.dev>
-References: <296679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: 3.1.8 -> 3.1.9
+Date: Mon, 18 Mar 2024 17:58:59 +0000
+Message-ID: <296945.merged.1710784739@nixpkgs.nixlore.dev>
+In-Reply-To: <296945@nixpkgs.nixlore.dev>
+References: <296945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#issuecomment-2004583542
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296945
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a comment
+Merged into master as 46a8fba56ed058490240ab7dfef9b034b25bf843.

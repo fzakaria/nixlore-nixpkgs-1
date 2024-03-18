@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "justinrubek" <justinrubek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexus: 3.52.0-01 -> 3.62.0-01
-Date: Sun, 17 Mar 2024 08:13:53 +0000
-Message-ID: <271120.c2002356619@nixpkgs.nixlore.dev>
-In-Reply-To: <271120@nixpkgs.nixlore.dev>
-References: <271120@nixpkgs.nixlore.dev>
+Subject: Re: 32-bit Source games do not launch properly
+Date: Mon, 18 Mar 2024 01:54:40 +0000
+Message-ID: <271483.c2002739885@nixpkgs.nixlore.dev>
+In-Reply-To: <271483@nixpkgs.nixlore.dev>
+References: <271483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271120#issuecomment-2002356619
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271483#issuecomment-2002739885
+X-GitHub-Login: justinrubek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@chaorace's solution doesn't work for me. There's an issue with the nixos module calling override in the package option's `apply`. I am guessing this is because I install steam through nixos and not home-manager. I tried to look for context how the snippet was used in their configuration but didn't find a public repo with it.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3648
+using ` environment.systemPackages = [ pkgs.pkgsi686Linux.gperftools ];` and setting launch options works though.

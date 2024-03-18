@@ -1,34 +1,28 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] git-filter-repo: fix broken --help option
-Date: Mon, 18 Mar 2024 14:39:50 +0000
-Message-ID: <288999.rc1528695694@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2024 14:49:09 +0000
+Message-ID: <288999.rc1528710825@nixpkgs.nixlore.dev>
 In-Reply-To: <288999.patch.f3fbb9d016f3@nixpkgs.nixlore.dev>
 References: <288999@nixpkgs.nixlore.dev> <288999.patch.f3fbb9d016f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288999#discussion_r1528695694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288999#discussion_r1528710825
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/git-filter-repo/default.nix b/pkgs/development/python-modules/git-filter-repo/default.nix
-> @@ -1,14 +1,18 @@
-> [...]
-> +, writeScript
->  }:
+> @@ -18,6 +22,13 @@ buildPythonPackage rec {
+>      hash = "sha256-/hdT4Y8L1tPJtXhoyAEa59BWpuurcGcGOWoV71MScl4=";
+>    };
 >  
->  buildPythonPackage rec {
->    pname = "git-filter-repo";
->    version = "2.38.0";
-> +  docs_version = "01ead411966a83dfcfb35f9d2e8a9f7f215eaa65";
->    format = "setuptools";
+> +  docs = fetchFromGitHub {
+> +    owner = "newren";
+> +    repo = pname;
 
 ```suggestion
-  pyproject = true;
+    repo = "git-filter-repo";
 ```
-Could you please replace `format` with `pyproject` to avoid the legacy build?
-
-> Note that the pyproject format falls back to using setuptools, so you can use pyproject = true even if the package only has a setup.py. 
-When unset, the legacy setuptools hooks are used for backwards compatibility.
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters
+We should not use `repo = pname` pattern. This is because `repo` and `pname` is semantically different.
+see also https://github.com/NixOS/nixpkgs/issues/277994

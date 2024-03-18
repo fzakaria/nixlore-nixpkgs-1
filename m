@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dafny: 4.4.0 -> 4.5.0
-Date: Mon, 18 Mar 2024 08:50:42 +0000
-Message-ID: <296695.c2003225028@nixpkgs.nixlore.dev>
-In-Reply-To: <296695@nixpkgs.nixlore.dev>
-References: <296695@nixpkgs.nixlore.dev>
+Subject: Re: asusd-user service fails to start - core dump
+Date: Mon, 18 Mar 2024 08:51:48 +0000
+Message-ID: <296743.c2003226813@nixpkgs.nixlore.dev>
+In-Reply-To: <296743@nixpkgs.nixlore.dev>
+References: <296743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296695#issuecomment-2003225028
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296743#issuecomment-2003226813
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks !
+`coredumpctl debug` can provide some info.

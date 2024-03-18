@@ -1,17 +1,19 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mongodb: Cleanups and fix cross compilation.
-Date: Mon, 18 Mar 2024 01:56:53 +0000
-Message-ID: <285792.c2002741569@nixpkgs.nixlore.dev>
-In-Reply-To: <285792@nixpkgs.nixlore.dev>
-References: <285792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_4_19.vhba: 20211218 -> 20240202
+Date: Mon, 18 Mar 2024 11:08:15 +0000
+Message-ID: <285972.r1942639036@nixpkgs.nixlore.dev>
+In-Reply-To: <285972@nixpkgs.nixlore.dev>
+References: <285972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285792#issuecomment-2002741569
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285972#pullrequestreview-1942639036
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/285792/commits/9bfa405ab4494e6e23e8645ff98156132d3f6629#diff-c8f7d7dafa6dcfe82a8fb59c59ecc28e5c4da89470bba85aaecc62d4c3c088b9R147
+Approved.
 
-@ElvishJerricco This breaks aarch64-darwin. Can we restrict this to linux?
+simple version bump.
+
+Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>

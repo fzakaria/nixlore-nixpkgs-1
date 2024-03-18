@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_surge-XT_1.2.3_=E2=86=92_1.3.1?=
-Date: Sun, 17 Mar 2024 19:06:51 +0000
-Message-ID: <286795.closed.1710702411@nixpkgs.nixlore.dev>
-In-Reply-To: <286795@nixpkgs.nixlore.dev>
-References: <286795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surge-XT: 1.2.3 -> 1.3.1
+Date: Mon, 18 Mar 2024 14:35:46 +0000
+Message-ID: <286967.c2004088431@nixpkgs.nixlore.dev>
+In-Reply-To: <286967@nixpkgs.nixlore.dev>
+References: <286967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286795
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286967#issuecomment-2004088431
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm a bit confused with all the different comments.
+Could someone summarize what the best way forward is?

@@ -1,146 +1,117 @@
 From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/juicity: init
-Date: Mon, 18 Mar 2024 18:20:40 +0000
-Message-ID: <296972.patch.ff155b35af48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/juicity: add test
+Date: Mon, 18 Mar 2024 18:20:41 +0000
+Message-ID: <296972.patch.3880943fef98@nixpkgs.nixlore.dev>
 In-Reply-To: <296972@nixpkgs.nixlore.dev>
 References: <296972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296972/commits/ff155b35af487e36a6d3e6795f2249dc7d538b40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296972/commits/3880943fef9829b543c64f58d30f23f65763117b
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
-Co-authored-by: h7x4 <h7x4@nani.wtf>
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/networking/juicity.nix | 106 ++++++++++++++++++
- 2 files changed, 107 insertions(+)
- create mode 100644 nixos/modules/services/networking/juicity.nix
+ nixos/tests/all-tests.nix           |  1 +
+ nixos/tests/juicity.nix             | 46 +++++++++++++++++++++++++++++
+ pkgs/by-name/ju/juicity/package.nix | 16 ++++++++--
+ 3 files changed, 60 insertions(+), 3 deletions(-)
+ create mode 100644 nixos/tests/juicity.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0537dbf3ad1c..2ff0d91a9b66 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1084,6 +1084,7 @@
-   ./services/networking/iscsi/target.nix
-   ./services/networking/ivpn.nix
-   ./services/networking/iwd.nix
-+  ./services/networking/juicity.nix
-   ./services/networking/jibri/default.nix
-   ./services/networking/jicofo.nix
-   ./services/networking/jigasi.nix
-diff --git a/nixos/modules/services/networking/juicity.nix b/nixos/modules/services/networking/juicity.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1288955272aa..16365caf2b7f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -492,6 +492,7 @@ in {
+   jitsi-meet = handleTest ./jitsi-meet.nix {};
+   jool = import ./jool.nix { inherit pkgs runTest; };
+   jotta-cli = handleTest ./jotta-cli.nix {};
++  juicity = handleTest ./juicity.nix {};
+   k3s = handleTest ./k3s {};
+   kafka = handleTest ./kafka.nix {};
+   kanidm = handleTest ./kanidm.nix {};
+diff --git a/nixos/tests/juicity.nix b/nixos/tests/juicity.nix
 new file mode 100644
-index 000000000000..afffa1d8972c
+index 000000000000..2c0fca905c3f
 --- /dev/null
-+++ b/nixos/modules/services/networking/juicity.nix
-@@ -0,0 +1,106 @@
-+{
-+  pkgs,
-+  config,
-+  lib,
-+  ...
-+}:
-+let
-+  inherit (lib)
-+    mkOption
-+    types
-+    mkPackageOption
-+    nameValuePair
-+    mkEnableOption
-+    mapAttrs'
-+    optional
-+    mkIf
-+    ;
-+  cfg = config.services.juicity;
-+in
-+{
-+  meta = {
-+    maintainers = with lib.maintainers; [ oluceps ];
-+  };
++++ b/nixos/tests/juicity.nix
+@@ -0,0 +1,46 @@
++import ./make-test-python.nix (
++  { lib, ... }:
++  {
 +
-+  options.services.juicity = {
-+    instances = mkOption {
-+      description = "list of juicity instance";
-+      type = types.attrsOf (
-+        types.submodule {
-+          options = {
-+            enable = mkEnableOption "enable this juicity instance";
-+            package = mkPackageOption pkgs "juicity" { };
-+            credentials = mkOption {
-+              type = types.listOf types.str;
-+              default = [ ];
-+              description = ''
-+                Load extra credentials.
-+                Could be written as systemd `LoadCredentials` format e.g.
-+                `["key:/etc/juicity-key"]` and access in config with
-+                `/run/credentials/juicity-$\{name}.service/key`
-+              '';
-+            };
-+            openFirewall = mkOption {
-+              type = with types; nullOr port;
-+              default = null;
-+              description = "Open firewall port";
-+            };
-+            serve = mkEnableOption "using `juicity-server` instead of `juicity-client`";
-+            configFile = mkOption {
-+              type = types.str;
-+              default = "/etc/juicity/server.json";
-+              description = "Config file location, absolute path";
-+            };
++    name = "juicity";
++
++    meta = {
++      maintainers = with lib.maintainers; [ oluceps ];
++    };
++
++    nodes.machine =
++      { pkgs, ... }:
++      {
++        services.juicity.instances = {
++          test = {
++            enable = true;
++            serve = true;
++            credentials = [
++              "cert:${./nginx-proxyprotocol/_.test.nix.cert.pem}"
++              "key:${./nginx-proxyprotocol/_.test.nix.key.pem}"
++            ];
++            configFile = toString (
++              pkgs.writeText "config.json" ''
++                {
++                  "listen": ":23180",
++                  "users": {
++                    "1846d4df-89b5-413d-b0e9-ee275a433eba": "test"
++                  },
++
++                  "certificate": "/run/credentials/juicity-test.service/cert",
++                  "private_key": "/run/credentials/juicity-test.service/key",
++                  "congestion_control": "bbr",
++                  "log_level": "info"
++                }
++              ''
++            );
 +          };
-+        }
-+      );
-+      default = { };
++        };
++      };
++
++    testScript = ''
++      machine.wait_for_unit("juicity-test.service")
++    '';
++
++  }
++)
+diff --git a/pkgs/by-name/ju/juicity/package.nix b/pkgs/by-name/ju/juicity/package.nix
+index 84eb2ac006a9..39cfb124118d 100644
+--- a/pkgs/by-name/ju/juicity/package.nix
++++ b/pkgs/by-name/ju/juicity/package.nix
+@@ -1,6 +1,9 @@
+-{ lib
+-, fetchFromGitHub
+-, buildGoModule
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  nix-update-script,
++  nixosTests,
+ }:
+ buildGoModule rec {
+   pname = "juicity";
+@@ -37,6 +40,13 @@ buildGoModule rec {
+       --replace /usr/bin/juicity-client $out/bin/juicity-client
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      inherit (nixosTests) juicity;
 +    };
 +  };
 +
-+  config = mkIf (cfg.instances != { }) {
-+    environment.systemPackages = lib.concatMap (s: optional s.enable s.package) (
-+      builtins.attrValues cfg.instances
-+    );
-+
-+    # only allow udp port since juicity based on udp
-+    networking.firewall.allowedUDPPorts = lib.concatMap (
-+      s: lib.optional (s.enable && (s.openFirewall != null)) s.openFirewall
-+    ) (builtins.attrValues cfg.instances);
-+
-+    systemd.services = mapAttrs' (
-+      name: opts:
-+      nameValuePair "juicity-${name}" {
-+        wantedBy = [ "multi-user.target" ];
-+        after = [
-+          "network.target"
-+          "nss-lookup.target"
-+        ];
-+        description = "juicity daemon";
-+        serviceConfig =
-+          let
-+            binSuffix = if opts.serve then "server" else "client";
-+          in
-+          {
-+            Type = "simple";
-+            DynamicUser = true;
-+            ExecStart = "${opts.package}/bin/juicity-${binSuffix} run -c $\{CREDENTIALS_DIRECTORY}/config";
-+            LoadCredential = [ "config:${opts.configFile}" ] ++ opts.credentials;
-+            AmbientCapabilities = [
-+              "CAP_NET_ADMIN"
-+              "CAP_NET_BIND_SERVICE"
-+              "CAP_NET_RAW"
-+            ];
-+            CapabilityBoundingSet = [
-+              "CAP_NET_ADMIN"
-+              "CAP_NET_BIND_SERVICE"
-+              "CAP_NET_RAW"
-+            ];
-+            LimitNPROC = 512;
-+            LimitNOFILE = "infinity";
-+            Restart = "on-failure";
-+          };
-+      }
-+    ) (lib.filterAttrs (_: v: v.enable) cfg.instances);
-+  };
-+}
+   meta = with lib; {
+     homepage = "https://github.com/juicity/juicity";
+     description = "Quic-based proxy protocol";

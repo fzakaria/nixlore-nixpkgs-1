@@ -1,49 +1,152 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.setuptools-dso: rename from setuptools_dso
-Date: Mon, 18 Mar 2024 22:17:40 +0000
-Message-ID: <297047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.setuptools-dso: rename from setuptools_dso
+Date: Mon, 18 Mar 2024 22:17:41 +0000
+Message-ID: <297047.patch.a9846659ccd9@nixpkgs.nixlore.dev>
+In-Reply-To: <297047@nixpkgs.nixlore.dev>
+References: <297047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297047/commits/a9846659ccd93003cd33bde327bae5f16ffdf805
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/setuptools-dso/default.nix | 35 +++++++++++++++++++
+ .../python-modules/setuptools_dso/default.nix | 34 ------------------
+ .../python-modules/tilequant/default.nix      |  4 +--
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 5 files changed, 39 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/development/python-modules/setuptools-dso/default.nix
+ delete mode 100644 pkgs/development/python-modules/setuptools_dso/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297047
-base-commit: 197c702bc349058bb4d11abe8e1f471b49d206de
+diff --git a/pkgs/development/python-modules/setuptools-dso/default.nix b/pkgs/development/python-modules/setuptools-dso/default.nix
+new file mode 100644
+index 000000000000..fe46b3ba30c8
+--- /dev/null
++++ b/pkgs/development/python-modules/setuptools-dso/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, nose2
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "setuptools-dso";
++  version = "2.10";
++  format = "pyproject";
++
++  src = fetchPypi {
++    pname = "setuptools_dso";
++    inherit version;
++    hash = "sha256-sjAZ9enOw3vF3zqXNbhu45SM5/sv2kIwfKC6SWJdG0Q=";
++  };
++
++  propagatedBuildInputs = [ setuptools ];
++
++  nativeCheckInputs = [ nose2 ];
++
++  checkPhase = ''
++    runHook preCheck
++    nose2 -v
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    description = "setuptools extension for building non-Python Dynamic Shared Objects";
++    homepage = "https://github.com/mdavidsaver/setuptools_dso";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ marius851000 xfix ];
++  };
++}
+diff --git a/pkgs/development/python-modules/setuptools_dso/default.nix b/pkgs/development/python-modules/setuptools_dso/default.nix
+deleted file mode 100644
+index 30fc6f7393b4..000000000000
+--- a/pkgs/development/python-modules/setuptools_dso/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, nose2
+-, setuptools
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "setuptools_dso";
+-  version = "2.10";
+-  format = "pyproject";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-sjAZ9enOw3vF3zqXNbhu45SM5/sv2kIwfKC6SWJdG0Q=";
+-  };
+-
+-  propagatedBuildInputs = [ setuptools ];
+-
+-  nativeCheckInputs = [ nose2 ];
+-
+-  checkPhase = ''
+-    runHook preCheck
+-    nose2 -v
+-    runHook postCheck
+-  '';
+-
+-  meta = with lib; {
+-    description = "setuptools extension for building non-Python Dynamic Shared Objects";
+-    homepage = "https://github.com/mdavidsaver/setuptools_dso";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ marius851000 xfix ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/tilequant/default.nix b/pkgs/development/python-modules/tilequant/default.nix
+index 220f40354dcc..f70b84aa90a1 100644
+--- a/pkgs/development/python-modules/tilequant/default.nix
++++ b/pkgs/development/python-modules/tilequant/default.nix
+@@ -7,7 +7,7 @@
+ , pythonRelaxDepsHook
+ , pillow
+ , sortedcollections
+-, setuptools_dso
++, setuptools-dso
+ }:
+ 
+ buildPythonPackage rec {
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     ordered-set
+     pillow
+     sortedcollections
+-    setuptools_dso
++    setuptools-dso
+   ];
+ 
+   doCheck = false; # there are no tests
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 96fccb3f3ecc..b0178cd4af52 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -462,6 +462,7 @@ mapAliases ({
+   scikitlearn = scikit-learn; # added 2021-07-21
+   selectors34 = throw "selectors34 has been removed: functionality provided by Python itself; archived by upstream."; # added 2021-06-10
+   sequoia = throw "python3Packages.sequoia was replaced by pysequoia - built from a dedicated repository, with a new API."; # added 2023-06-24
++  setuptools_dso = setuptools-dso; # added 2024-03-03
+   setuptools_scm = setuptools-scm; # added 2021-06-03
+   setuptoolsTrial = setuptools-trial; # added 2023-11-11
+   sharkiqpy = sharkiq; # added 2022-05-21
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d856a94e0847..2300379ffba7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13448,7 +13448,7 @@ self: super: with self; {
+ 
+   setuptools-declarative-requirements = callPackage ../development/python-modules/setuptools-declarative-requirements { };
+ 
+-  setuptools_dso = callPackage ../development/python-modules/setuptools_dso { };
++  setuptools-dso = callPackage ../development/python-modules/setuptools-dso { };
+ 
+   setuptools-generate = callPackage ../development/python-modules/setuptools-generate { };
+ 

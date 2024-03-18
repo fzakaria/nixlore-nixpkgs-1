@@ -1,51 +1,142 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtstyleplugin-kvantum: 1.0.10 -> 1.1.0
-Date: Mon, 18 Mar 2024 22:22:24 +0000
-Message-ID: <297048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtstyleplugin-kvantum: 1.0.10 -> 1.1.0
+Date: Mon, 18 Mar 2024 22:22:25 +0000
+Message-ID: <297048.patch.b55fadd3f639@nixpkgs.nixlore.dev>
+In-Reply-To: <297048@nixpkgs.nixlore.dev>
+References: <297048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297048/commits/b55fadd3f6397fc6e17503d8aa644b99a28e8ef0
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/297007
-
-Haven't tested it yet
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ .../qtstyleplugin-kvantum/default.nix         | 41 +++++++++++--------
+ pkgs/top-level/qt5-packages.nix               |  4 +-
+ pkgs/top-level/qt6-packages.nix               |  4 +-
+ 3 files changed, 28 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297048
-base-commit: 937b1365a95bff3e57d8c2021a1a0824368d415d
+diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+index 64f3b81edde9..63e02e98ff74 100644
+--- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
++++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , fetchpatch
++, cmake
+ , qmake
+ , qtbase
+ , qtsvg
+@@ -14,23 +15,24 @@
+ , wrapQtAppsHook
+ , gitUpdater
+ 
+-, qt5Kvantum ? null
++, qt6Kvantum ? null
+ }:
+ let
+-  isQt6 = lib.versionAtLeast qtbase.version "6";
++  isQt5 = lib.versionOlder qtbase.version "6";
+ in
+-stdenv.mkDerivation rec {
+-  pname = "qtstyleplugin-kvantum${lib.optionalString isQt6 "6"}";
+-  version = "1.0.10";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "qtstyleplugin-kvantum${lib.optionalString isQt5 "5"}";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tsujan";
+     repo = "Kvantum";
+-    rev = "V${version}";
+-    sha256 = "48Blio8qHLmXSKG0c1tphXSfiwQXs0Xqwxe187nM3Ro=";
++    rev = "V${finalAttrs.version}";
++    hash = "sha256-i+QjVPSzWNPVQmQkB+u/3Wrvqqoz5OIjRdyZKXzxZh4=";
+   };
+ 
+   nativeBuildInputs = [
++    cmake
+     qmake
+     qttools
+     wrapQtAppsHook
+@@ -41,10 +43,11 @@ stdenv.mkDerivation rec {
+     qtsvg
+     libX11
+     libXext
+-  ] ++ lib.optionals (!isQt6) [ qtx11extras kwindowsystem ]
+-    ++ lib.optional isQt6 qtwayland;
++    kwindowsystem
++  ] ++ lib.optionals isQt5 [ qtx11extras ]
++    ++ lib.optionals (!isQt5) [ qtwayland ];
+ 
+-  sourceRoot = "${src.name}/Kvantum";
++  sourceRoot = "${finalAttrs.src.name}/Kvantum";
+ 
+   patches = [
+     (fetchpatch {
+@@ -56,15 +59,19 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    # Fix plugin dir
+-    substituteInPlace style/style.pro \
+-      --replace "\$\$[QT_INSTALL_PLUGINS]" "$out/$qtPluginPrefix"
++    substituteInPlace style/CMakeLists.txt \
++      --replace-fail '"''${_Qt6_PLUGIN_INSTALL_DIR}/' "\"$out/$qtPluginPrefix/" \
++      --replace-fail '"''${_Qt5_PLUGIN_INSTALL_DIR}/' "\"$out/$qtPluginPrefix/"
+   '';
+ 
+-  postInstall = lib.optionalString isQt6 ''
+-    # make default Kvantum themes available for Qt 6 apps
++  cmakeFlags = [
++    (lib.cmakeBool "ENABLE_QT5" isQt5)
++  ];
++
++  postInstall = lib.optionalString isQt5 ''
++    # make default Kvantum themes available for Qt 5 apps
+     mkdir -p "$out/share"
+-    ln -s "${qt5Kvantum}/share/Kvantum" "$out/share/Kvantum"
++    ln -s "${qt6Kvantum}/share/Kvantum" "$out/share/Kvantum"
+   '';
+ 
+   passthru.updateScript = gitUpdater {
+@@ -78,4 +85,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ romildo Scrumplex ];
+   };
+-}
++})
+diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+index 0cf6ab88c323..7c861a330032 100644
+--- a/pkgs/top-level/qt5-packages.nix
++++ b/pkgs/top-level/qt5-packages.nix
+@@ -251,7 +251,9 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
+ 
+   qtstyleplugins = callPackage ../development/libraries/qtstyleplugins { };
+ 
+-  qtstyleplugin-kvantum = callPackage ../development/libraries/qtstyleplugin-kvantum { };
++  qtstyleplugin-kvantum = callPackage ../development/libraries/qtstyleplugin-kvantum {
++    qt6Kvantum = pkgs.qt6Packages.qtstyleplugin-kvantum;
++  };
+ 
+   quazip = callPackage ../development/libraries/quazip { };
+ 
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index 07bff4a9c327..4814ca8a8996 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -77,9 +77,7 @@ makeScopeWithSplicing' {
+ 
+   qtpbfimageplugin = callPackage ../development/libraries/qtpbfimageplugin { };
+ 
+-  qtstyleplugin-kvantum = callPackage ../development/libraries/qtstyleplugin-kvantum {
+-    qt5Kvantum = pkgs.libsForQt5.qtstyleplugin-kvantum;
+-  };
++  qtstyleplugin-kvantum = kdePackages.callPackage ../development/libraries/qtstyleplugin-kvantum { };
+ 
+   qtutilities = callPackage ../development/libraries/qtutilities { };
+ 

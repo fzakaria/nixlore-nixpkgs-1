@@ -1,47 +1,146 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/juicity: init
-Date: Mon, 18 Mar 2024 18:20:39 +0000
-Message-ID: <296972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/juicity: init
+Date: Mon, 18 Mar 2024 18:20:40 +0000
+Message-ID: <296972.patch.ff155b35af48@nixpkgs.nixlore.dev>
+In-Reply-To: <296972@nixpkgs.nixlore.dev>
+References: <296972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296972/commits/ff155b35af487e36a6d3e6795f2249dc7d538b40
 X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
+Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/networking/juicity.nix | 106 ++++++++++++++++++
+ 2 files changed, 107 insertions(+)
+ create mode 100644 nixos/modules/services/networking/juicity.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296972
-base-commit: e42a71a5de98c1c62726f56efe93da6ec935657b
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0537dbf3ad1c..2ff0d91a9b66 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1084,6 +1084,7 @@
+   ./services/networking/iscsi/target.nix
+   ./services/networking/ivpn.nix
+   ./services/networking/iwd.nix
++  ./services/networking/juicity.nix
+   ./services/networking/jibri/default.nix
+   ./services/networking/jicofo.nix
+   ./services/networking/jigasi.nix
+diff --git a/nixos/modules/services/networking/juicity.nix b/nixos/modules/services/networking/juicity.nix
+new file mode 100644
+index 000000000000..afffa1d8972c
+--- /dev/null
++++ b/nixos/modules/services/networking/juicity.nix
+@@ -0,0 +1,106 @@
++{
++  pkgs,
++  config,
++  lib,
++  ...
++}:
++let
++  inherit (lib)
++    mkOption
++    types
++    mkPackageOption
++    nameValuePair
++    mkEnableOption
++    mapAttrs'
++    optional
++    mkIf
++    ;
++  cfg = config.services.juicity;
++in
++{
++  meta = {
++    maintainers = with lib.maintainers; [ oluceps ];
++  };
++
++  options.services.juicity = {
++    instances = mkOption {
++      description = "list of juicity instance";
++      type = types.attrsOf (
++        types.submodule {
++          options = {
++            enable = mkEnableOption "enable this juicity instance";
++            package = mkPackageOption pkgs "juicity" { };
++            credentials = mkOption {
++              type = types.listOf types.str;
++              default = [ ];
++              description = ''
++                Load extra credentials.
++                Could be written as systemd `LoadCredentials` format e.g.
++                `["key:/etc/juicity-key"]` and access in config with
++                `/run/credentials/juicity-$\{name}.service/key`
++              '';
++            };
++            openFirewall = mkOption {
++              type = with types; nullOr port;
++              default = null;
++              description = "Open firewall port";
++            };
++            serve = mkEnableOption "using `juicity-server` instead of `juicity-client`";
++            configFile = mkOption {
++              type = types.str;
++              default = "/etc/juicity/server.json";
++              description = "Config file location, absolute path";
++            };
++          };
++        }
++      );
++      default = { };
++    };
++  };
++
++  config = mkIf (cfg.instances != { }) {
++    environment.systemPackages = lib.concatMap (s: optional s.enable s.package) (
++      builtins.attrValues cfg.instances
++    );
++
++    # only allow udp port since juicity based on udp
++    networking.firewall.allowedUDPPorts = lib.concatMap (
++      s: lib.optional (s.enable && (s.openFirewall != null)) s.openFirewall
++    ) (builtins.attrValues cfg.instances);
++
++    systemd.services = mapAttrs' (
++      name: opts:
++      nameValuePair "juicity-${name}" {
++        wantedBy = [ "multi-user.target" ];
++        after = [
++          "network.target"
++          "nss-lookup.target"
++        ];
++        description = "juicity daemon";
++        serviceConfig =
++          let
++            binSuffix = if opts.serve then "server" else "client";
++          in
++          {
++            Type = "simple";
++            DynamicUser = true;
++            ExecStart = "${opts.package}/bin/juicity-${binSuffix} run -c $\{CREDENTIALS_DIRECTORY}/config";
++            LoadCredential = [ "config:${opts.configFile}" ] ++ opts.credentials;
++            AmbientCapabilities = [
++              "CAP_NET_ADMIN"
++              "CAP_NET_BIND_SERVICE"
++              "CAP_NET_RAW"
++            ];
++            CapabilityBoundingSet = [
++              "CAP_NET_ADMIN"
++              "CAP_NET_BIND_SERVICE"
++              "CAP_NET_RAW"
++            ];
++            LimitNPROC = 512;
++            LimitNOFILE = "infinity";
++            Restart = "on-failure";
++          };
++      }
++    ) (lib.filterAttrs (_: v: v.enable) cfg.instances);
++  };
++}

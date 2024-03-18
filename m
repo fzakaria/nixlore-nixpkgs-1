@@ -1,58 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-source-clone: 0.1.4 -> 0.1.4-unstable-2024-02-19
-Date: Mon, 18 Mar 2024 15:39:48 +0000
-Message-ID: <296935.patch.12e62036282f@nixpkgs.nixlore.dev>
-In-Reply-To: <296935@nixpkgs.nixlore.dev>
-References: <296935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surge-xt: fix shifting hash
+Date: Mon, 18 Mar 2024 15:40:20 +0000
+Message-ID: <296917.c2004256003@nixpkgs.nixlore.dev>
+In-Reply-To: <296917@nixpkgs.nixlore.dev>
+References: <296917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296935/commits/12e62036282f15163be3320ba2a98f12c22708a0
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296917#issuecomment-2004256003
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/obs-source-clone.nix    | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix b/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
-index 7850d0229f24..bc27eca43d03 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-source-clone.nix
-@@ -5,22 +5,22 @@
- , obs-studio
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "obs-source-clone";
--  version = "0.1.4";
-+  version = "0.1.4-unstable-2024-02-19";
- 
-   src = fetchFromGitHub {
-     owner = "exeldro";
-     repo = "obs-source-clone";
--    rev = version;
--    sha256 = "sha256-E2pHJO3cdOXmSlTVGsz4tncm9fMaa8Rhsq9YZDNidjs=";
-+    rev = "d1524d5d932d6841a1fbd6061cc4a0033fb615b7";
-+    hash = "sha256-W9IIIGQdreI2FQGii5NUB5tVHcqsiYAKTutOHEPCyms=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ obs-studio ];
- 
-   cmakeFlags = [
--    "-DBUILD_OUT_OF_TREE=On"
-+    (lib.cmakeBool "BUILD_OUT_OF_TREE" true)
-   ];
- 
-   postInstall = ''
-@@ -32,6 +32,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/exeldro/obs-source-clone";
-     maintainers = with maintainers; [ flexiondotorg ];
-     license = licenses.gpl2Plus;
--    platforms = [ "x86_64-linux" "i686-linux" ];
-+    platforms = platforms.linux;
-   };
- }
+Thanks, done.

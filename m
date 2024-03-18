@@ -1,40 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "atalii" <atalii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.azure-mgmt-compute: 30.5.0 -> 30.6.0
-Date: Mon, 18 Mar 2024 15:34:07 +0000
-Message-ID: <296927.patch.8068282e68cb@nixpkgs.nixlore.dev>
-In-Reply-To: <296927@nixpkgs.nixlore.dev>
-References: <296927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alire: 1.2.2 -> 2.0.0
+Date: Mon, 18 Mar 2024 15:34:08 +0000
+Message-ID: <296725.rc1528789955@nixpkgs.nixlore.dev>
+In-Reply-To: <296725.rc1528782116@nixpkgs.nixlore.dev>
+References: <296725@nixpkgs.nixlore.dev> <296725.rc1528782116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296927/commits/8068282e68cbc40adac6d89b0108c5fe09b6636b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296725#discussion_r1528789955
+X-GitHub-Login: atalii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_30.6.0/sdk/compute/azure-mgmt-compute/CHANGELOG.md
----
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/alire/default.nix b/pkgs/development/tools/build-managers/alire/default.nix
+> @@ -7,25 +7,24 @@
+> [...]
+> -  # on HEAD (roughly 2c4e5a3), alire provides a dev/build.sh script. for now,
+> -  # just use gprbuild.
+>    buildPhase = ''
+>      runHook preBuild
+>  
+> -    gprbuild -j$NIX_BUILD_CORES -P alr_env
+> +    patchShebangs ./dev/build.sh
+> +    ./dev/build.sh
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index 7c6c6b7ff7da..c4c4582a0f6d 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-compute";
--  version = "30.5.0";
-+  version = "30.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-7T6jS3mdsNUu5V4vGrSw8J+koI814GHsuarZ+1ohiEQ=";
-+    hash = "sha256-TYDXI+xtTLlYNhfr7AcW59dLJzKsuu0CPtLjzHBT0A4=";
-   };
- 
-   propagatedBuildInputs = [
+I actually submitted a PR on the repo for this: alire-project/alire#1651. I'll apply that patch here. Was wondering if that mattered :)

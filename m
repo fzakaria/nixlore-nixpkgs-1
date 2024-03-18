@@ -1,33 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchmetrics: 1.3.1 -> 1.3.2
-Date: Mon, 18 Mar 2024 14:16:55 +0000
-Message-ID: <296911.c2004041834@nixpkgs.nixlore.dev>
-In-Reply-To: <296911@nixpkgs.nixlore.dev>
-References: <296911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] microsocks: init at 1.0.4
+Date: Mon, 18 Mar 2024 14:18:07 +0000
+Message-ID: <296852.rc1528654810@nixpkgs.nixlore.dev>
+In-Reply-To: <296852.patch.4d16584c4140@nixpkgs.nixlore.dev>
+References: <296852@nixpkgs.nixlore.dev> <296852.patch.4d16584c4140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296911#issuecomment-2004041834
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852#discussion_r1528654810
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/mi/microsocks/package.nix b/pkgs/by-name/mi/microsocks/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  pname = "microsocks";
+> +  version = "1.0.4";
+> +  src = fetchFromGitHub {
+> +    owner = "rofl0r";
+> +    repo = "microsocks";
+> +    rev = "v${version}";
+> +    fetchSubmodules = true;
+> +    sha256 = "sha256-cB2XMWjoZ1zLAmAfl/nqjdOyBDKZ+xtlEmqsZxjnFn0=";
 
-  6 packages marked as broken and skipped:
+It's preferred to write `hash` when specifying the hash value.
 
-- piper-train
-- piper-train.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  6 packages built:
-
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
+```suggestion
+    hash = "sha256-cB2XMWjoZ1zLAmAfl/nqjdOyBDKZ+xtlEmqsZxjnFn0=";
+```

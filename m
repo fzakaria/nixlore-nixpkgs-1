@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuclei: 3.2.0 -> 3.2.2
-Date: Mon, 18 Mar 2024 08:03:25 +0000
-Message-ID: <296177.merged.1710749005@nixpkgs.nixlore.dev>
-In-Reply-To: <296177@nixpkgs.nixlore.dev>
-References: <296177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: uncurse arguments
+Date: Mon, 18 Mar 2024 08:03:47 +0000
+Message-ID: <296448.c2003146584@nixpkgs.nixlore.dev>
+In-Reply-To: <296448@nixpkgs.nixlore.dev>
+References: <296448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296177
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296448#issuecomment-2003146584
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c66eaa912c8fe3fadba96c683e655bd6c7dd0cc.
+This breaks overriding `structuredExtraConfig` etc. of kernel derivation.

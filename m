@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] certsync: unstable-2023-04-14 -> 1.5-unstable-2024-03-08
-Date: Mon, 18 Mar 2024 07:18:23 +0000
-Message-ID: <296622.merged.1710746303@nixpkgs.nixlore.dev>
-In-Reply-To: <296622@nixpkgs.nixlore.dev>
-References: <296622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silenthound: unstable-2022-09-02 -> 0-unstable-2022-12-14
+Date: Mon, 18 Mar 2024 07:18:35 +0000
+Message-ID: <296621.merged.1710746315@nixpkgs.nixlore.dev>
+In-Reply-To: <296621@nixpkgs.nixlore.dev>
+References: <296621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296621
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a7fa7d67c83592dfcdad9a2318d6121192726c6.
+Merged into master as 91b7c42dd1d52f7e0a567ed665c993fbbd15265a.

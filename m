@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: Fix build
-Date: Mon, 18 Mar 2024 07:41:37 +0000
-Message-ID: <293618.c2003113921@nixpkgs.nixlore.dev>
-In-Reply-To: <293618@nixpkgs.nixlore.dev>
-References: <293618@nixpkgs.nixlore.dev>
+Subject: Re: `Timed out waiting for device /dev/gpt-auto-root.` on aarch64-linux VM (systemd stage 1 + zfs + remote unlocking)
+Date: Mon, 18 Mar 2024 09:27:25 +0000
+Message-ID: <293586.closed.1710754045@nixpkgs.nixlore.dev>
+In-Reply-To: <293586@nixpkgs.nixlore.dev>
+References: <293586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293618#issuecomment-2003113921
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293586
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mabl Attempted a fix in https://github.com/NixOS/nixpkgs/pull/296839.
+Closed.

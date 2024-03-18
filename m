@@ -1,23 +1,19 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] engelsystem: cleanup
-Date: Mon, 18 Mar 2024 16:04:59 +0000
-Message-ID: <296921.rc1528846382@nixpkgs.nixlore.dev>
-In-Reply-To: <296921.rc1528836931@nixpkgs.nixlore.dev>
-References: <296921@nixpkgs.nixlore.dev> <296921.rc1528836931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: 1.0.31 -> 1.0.33
+Date: Mon, 18 Mar 2024 16:05:36 +0000
+Message-ID: <296689.c2004332029@nixpkgs.nixlore.dev>
+In-Reply-To: <296689@nixpkgs.nixlore.dev>
+References: <296689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296921#discussion_r1528846382
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296689#issuecomment-2004332029
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
-> @@ -101,7 +99,7 @@ in {
->        '';
->  
->      services.phpfpm.pools.engelsystem = {
-> -      phpPackage = phpExt;
-> +      phpPackage = pkgs.php;
+> releasing faster than approving 💀
 
-You are right! Removed.
+well, someone has to spare ones free time to review this :D and even then it takes some time to make its way to unstable 
+
+But it's quite funny how the sorting on the Bun blog broke by these releases

@@ -1,79 +1,121 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] python312Packages.ed25519: refactor
-Date: Mon, 18 Mar 2024 15:34:34 +0000
-Message-ID: <296931.patch.0d67a0d2f63f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] python311Packages.securesystemslib: format with nixfmt
+Date: Mon, 18 Mar 2024 15:34:35 +0000
+Message-ID: <296931.patch.a6a45ac1575b@nixpkgs.nixlore.dev>
 In-Reply-To: <296931@nixpkgs.nixlore.dev>
 References: <296931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296931/commits/0d67a0d2f63f74b989e2347b1f3ef9130d9e2409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296931/commits/a6a45ac1575bd42bcad685eab56933ac07c47432
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
-- add changelog to meta
-- remove vendorized versioneer.py
 ---
- .../python-modules/ed25519/default.nix        | 34 ++++++++++++++-----
- 1 file changed, 26 insertions(+), 8 deletions(-)
+ .../securesystemslib/default.nix              | 58 ++++++++-----------
+ 1 file changed, 24 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ed25519/default.nix b/pkgs/development/python-modules/ed25519/default.nix
-index 1e59c7a16361..80e405313cbc 100644
---- a/pkgs/development/python-modules/ed25519/default.nix
-+++ b/pkgs/development/python-modules/ed25519/default.nix
-@@ -1,27 +1,45 @@
- {
-   lib,
--  fetchPypi,
-   buildPythonPackage,
--  pythonAtLeast,
+diff --git a/pkgs/development/python-modules/securesystemslib/default.nix b/pkgs/development/python-modules/securesystemslib/default.nix
+index ccc89a290035..21cff0dc498e 100644
+--- a/pkgs/development/python-modules/securesystemslib/default.nix
++++ b/pkgs/development/python-modules/securesystemslib/default.nix
+@@ -1,19 +1,20 @@
+-{ lib
+-, asn1crypto
+-, azure-identity
+-, azure-keyvault-keys
+-, boto3
+-, botocore
+-, buildPythonPackage
+-, cryptography
+-, ed25519
+-, fetchFromGitHub
+-, google-cloud-kms
+-, hatchling
+-, pynacl
+-, pyspx
+-, pytestCheckHook
+-, pythonOlder
++{
++  lib,
++  asn1crypto,
++  azure-identity,
++  azure-keyvault-keys,
++  boto3,
++  botocore,
++  buildPythonPackage,
++  cryptography,
++  ed25519,
 +  fetchFromGitHub,
-+  fetchpatch,
++  google-cloud-kms,
++  hatchling,
++  pynacl,
++  pyspx,
++  pytestCheckHook,
 +  pythonOlder,
-+  setuptools,
-+  versioneer,
  }:
  
  buildPythonPackage rec {
-   pname = "ed25519";
-   version = "1.5";
--  format = "setuptools";
-+  pyproject = true;
+@@ -32,17 +33,13 @@ buildPythonPackage rec {
  
--  # last commit in 2019, various compat issues with 3.12
--  disabled = pythonAtLeast "3.12";
-+  disabled = pythonOlder "3.7";
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "hatchling==1.18.0" "hatchling"
++      --replace-fail "hatchling==1.18.0" "hatchling"
+   '';
  
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "0n1k83ww0pr4q6z0h7p8hvy21hcgb96jvgllfbwhvvyf37h3w182";
-+  src = fetchFromGitHub {
-+    owner = "warner";
-+    repo = "python-ed25519";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-AwnhB5UGycQliNndbqd0JlI4vKSehCSy0qHv2EiB+jA=";
+-  nativeBuildInputs = [
+-    hatchling
+-  ];
++  nativeBuildInputs = [ hatchling ];
+ 
+   passthru.optional-dependencies = {
+-    PySPX = [
+-      pyspx
+-    ];
++    PySPX = [ pyspx ];
+     awskms = [
+       boto3
+       botocore
+@@ -53,9 +50,7 @@ buildPythonPackage rec {
+       azure-keyvault-keys
+       cryptography
+     ];
+-    crypto = [
+-      cryptography
+-    ];
++    crypto = [ cryptography ];
+     gcpkms = [
+       cryptography
+       google-cloud-kms
+@@ -63,11 +58,9 @@ buildPythonPackage rec {
+     hsm = [
+       asn1crypto
+       cryptography
+-    #   pykcs11
+-    ];
+-    pynacl = [
+-      pynacl
++      #   pykcs11
+     ];
++    pynacl = [ pynacl ];
+     # Circular dependency
+     # sigstore = [
+     #   sigstore
+@@ -79,9 +72,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+-  pythonImportsCheck = [
+-    "securesystemslib"
+-  ];
++  pythonImportsCheck = [ "securesystemslib" ];
+ 
+   disabledTestPaths = [
+     # pykcs11 is not available
+@@ -98,4 +89,3 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ fab ];
    };
- 
-+  postPatch = ''
-+    rm versioneer.py
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    versioneer
-+  ];
-+
-+  pythonImportsCheck = [
-+    "ed25519"
-+  ];
-+
-   meta = with lib; {
-     description = "Ed25519 public-key signatures";
-     mainProgram = "edsig";
-     homepage = "https://github.com/warner/python-ed25519";
-+    changelog = "https://github.com/warner/python-ed25519/blob/${version}/NEWS";
-     license = licenses.mit;
-     maintainers = with maintainers; [ np ];
-   };
+ }
+-

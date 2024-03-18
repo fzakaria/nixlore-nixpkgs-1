@@ -1,84 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.lnkparse3: init at 1.3.3
-Date: Mon, 18 Mar 2024 11:31:55 +0000
-Message-ID: <296882.patch.10c5fdbb32bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] donpapi: init at 1.2.0
+Date: Mon, 18 Mar 2024 11:31:56 +0000
+Message-ID: <296882.patch.fc104b59ceed@nixpkgs.nixlore.dev>
 In-Reply-To: <296882@nixpkgs.nixlore.dev>
 References: <296882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296882/commits/10c5fdbb32bf11453e9e7f202cee28844ab9189f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296882/commits/fc104b59ceed3a0f8581b19f6110eab211ee4300
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Windows Shortcut file (LNK) parser
+Tool for dumping DPAPI credentials remotely
 
-https://github.com/Matmaus/LnkParse3
+https://github.com/login-securite/DonPAPI
 ---
- .../python-modules/lnkparse3/default.nix      | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/lnkparse3/default.nix
+ pkgs/by-name/do/donpapi/package.nix | 53 +++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/do/donpapi/package.nix
 
-diff --git a/pkgs/development/python-modules/lnkparse3/default.nix b/pkgs/development/python-modules/lnkparse3/default.nix
+diff --git a/pkgs/by-name/do/donpapi/package.nix b/pkgs/by-name/do/donpapi/package.nix
 new file mode 100644
-index 000000000000..255466a22b7c
+index 000000000000..1271d67d398f
 --- /dev/null
-+++ b/pkgs/development/python-modules/lnkparse3/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/do/donpapi/package.nix
+@@ -0,0 +1,53 @@
 +{ lib
-+, buildPythonPackage
++, python3
 +, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "lnkparse3";
-+  version = "1.3.3";
++python3.pkgs.buildPythonApplication rec {
++  pname = "donpapi";
++  version = "1.2.0";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
-+
 +  src = fetchFromGitHub {
-+    owner = "Matmaus";
-+    repo = "LnkParse3";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Ej2Tv1RViHqm2z1EG/cAkImcvtJcwSc3I0DxIL/q8FI=";
++    owner = "login-securite";
++    repo = "DonPAPI";
++    rev = "refs/tags/V${version}";
++    hash = "sha256-60aGnsr36X3mf91nH9ud0xyLBqKgzZ4ALucrLGpAuzQ=";
 +  };
 +
-+  nativeBuildInputs = [
++  pythonRelaxDeps = [
++    "cryptography"
++    "impacket"
++    "pyasn1"
++  ];
++
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    cryptography
++    impacket
++    lnkparse3
++    pyasn1
++    pyjwt
 +    setuptools
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
++  # Project has no tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "LnkParse3"
++    "donpapi"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Windows Shortcut file (LNK) parser";
-+    homepage = "https://github.com/Matmaus/LnkParse3";
-+    changelog = "https://github.com/Matmaus/LnkParse3/blob/${version}/CHANGELOG.md";
-+    license = licenses.mit;
++    description = "Tool for dumping DPAPI credentials remotely";
++    homepage = "https://github.com/login-securite/DonPAPI";
++    changelog = "https://github.com/login-securite/DonPAPI/releases/tag/V${version}";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ fab ];
++    mainProgram = "donpapi";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 49bf6892a03f..66523625f767 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6777,6 +6777,8 @@ self: super: with self; {
- 
-   lmtpd = callPackage ../development/python-modules/lmtpd { };
- 
-+  lnkparse3 = callPackage ../development/python-modules/lnkparse3 { };
-+
-   loca = callPackage ../development/python-modules/loca { };
- 
-   localimport = callPackage ../development/python-modules/localimport { };

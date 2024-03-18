@@ -1,29 +1,16 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "hugolgst" <hugolgst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
-Date: Mon, 18 Mar 2024 13:18:24 +0000
-Message-ID: <296679.rc1528514437@nixpkgs.nixlore.dev>
-In-Reply-To: <296679@nixpkgs.nixlore.dev>
-References: <296679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymc-marketing: init at 0.4.2
+Date: Mon, 18 Mar 2024 13:19:25 +0000
+Message-ID: <296688.c2003886752@nixpkgs.nixlore.dev>
+In-Reply-To: <296688@nixpkgs.nixlore.dev>
+References: <296688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#discussion_r1528514437
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296688#issuecomment-2003886752
+X-GitHub-Login: hugolgst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oc/ocis/package.nix b/pkgs/by-name/oc/ocis/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +    sha256 =
-> +      if stdenv.isLinux && stdenv.isAarch64 then
-> +        "cb872723f3465619577532681fc5a779117133558c60014a8d543fb48ee0dbb4"
-> +      else if stdenv.isLinux && stdenv.isx86_64 then
-> +        "c33e2055359d98c36dfa953b56a7a556d911169db27f0f829c9eb41cf37ff615"
-> +      else
-> +        "";
-
-What happens if this value is reached?
-
-Consider using `builtins.throw` to create a meaningful error message.
+should be of the format `pkgname: init at version`
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions

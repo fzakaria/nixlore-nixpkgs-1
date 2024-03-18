@@ -1,15 +1,17 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scrutiny: 0.7.3 -> 0.8.0
-Date: Mon, 18 Mar 2024 08:47:50 +0000
-Message-ID: <295813.c2003220226@nixpkgs.nixlore.dev>
-In-Reply-To: <295813@nixpkgs.nixlore.dev>
-References: <295813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-player: 0.17.0 -> 0.17.1
+Date: Mon, 18 Mar 2024 08:56:38 +0000
+Message-ID: <295677.r1942300331@nixpkgs.nixlore.dev>
+In-Reply-To: <295677@nixpkgs.nixlore.dev>
+References: <295677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295813#issuecomment-2003220226
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295677#pullrequestreview-1942300331
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen Did a rebase, that seems to have solved it from what I can see :+1:
+Approved.
+
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>

@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bearer: 1.42.0 -> 1.43.0
-Date: Mon, 18 Mar 2024 08:49:32 +0000
-Message-ID: <296830.merged.1710751772@nixpkgs.nixlore.dev>
-In-Reply-To: <296830@nixpkgs.nixlore.dev>
-References: <296830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.apkinspector: 1.2.1 -> 1.2.2
+Date: Mon, 18 Mar 2024 08:49:39 +0000
+Message-ID: <296834.merged.1710751779@nixpkgs.nixlore.dev>
+In-Reply-To: <296834@nixpkgs.nixlore.dev>
+References: <296834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296834
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2abd5c2e189ea3c0e0aeacd8216a7a1ef95644d5.
+Merged into master as d74a59c1ef81819d9d8a2aa961a0fdbfc325023e.

@@ -1,51 +1,93 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gphoto2: Add option for group name
-Date: Mon, 18 Mar 2024 07:06:40 +0000
-Message-ID: <296832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gphoto2: Format files using nixfmt-rfc-style
+Date: Mon, 18 Mar 2024 07:06:41 +0000
+Message-ID: <296832.patch.2f32591c87fe@nixpkgs.nixlore.dev>
+In-Reply-To: <296832@nixpkgs.nixlore.dev>
+References: <296832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296832/commits/2f32591c87feed6ddb30271e02851c3485f72989
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enables referencing it in configuration dynamically, rather than with a magic string.
-
-Closes #294871.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/gphoto2.nix     |  9 +++++--
+ pkgs/by-name/li/libgphoto2/package.nix | 36 ++++++++++++--------------
+ 2 files changed, 24 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296832
-base-commit: e809d5d9353019b995eb3e5995f18d7172c1d929
+diff --git a/nixos/modules/programs/gphoto2.nix b/nixos/modules/programs/gphoto2.nix
+index d9f09483f63c..1099241a5486 100644
+--- a/nixos/modules/programs/gphoto2.nix
++++ b/nixos/modules/programs/gphoto2.nix
+@@ -1,4 +1,9 @@
+-{ config, lib, pkgs, ... }:
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
+ 
+ {
+   meta.maintainers = [ lib.maintainers.league ];
+@@ -23,6 +28,6 @@
+   config = lib.mkIf config.programs.gphoto2.enable {
+     services.udev.packages = [ pkgs.libgphoto2 ];
+     environment.systemPackages = [ pkgs.gphoto2 ];
+-    users.groups.camera = {};
++    users.groups.camera = { };
+   };
+ }
+diff --git a/pkgs/by-name/li/libgphoto2/package.nix b/pkgs/by-name/li/libgphoto2/package.nix
+index 31f4130d663d..e3101400b22c 100644
+--- a/pkgs/by-name/li/libgphoto2/package.nix
++++ b/pkgs/by-name/li/libgphoto2/package.nix
+@@ -1,18 +1,19 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, buildPackages
+-, autoreconfHook
+-, pkg-config
+-, gettext
+-, libusb1
+-, libtool
+-, libexif
+-, libgphoto2
+-, libjpeg
+-, curl
+-, libxml2
+-, gd
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  buildPackages,
++  autoreconfHook,
++  pkg-config,
++  gettext,
++  libusb1,
++  libtool,
++  libexif,
++  libgphoto2,
++  libjpeg,
++  curl,
++  libxml2,
++  gd,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -56,10 +57,7 @@ stdenv.mkDerivation rec {
+   postInstall =
+     let
+       executablePrefix =
+-        if stdenv.buildPlatform == stdenv.hostPlatform then
+-          "$out"
+-        else
+-          buildPackages.libgphoto2;
++        if stdenv.buildPlatform == stdenv.hostPlatform then "$out" else buildPackages.libgphoto2;
+     in
+     ''
+       mkdir -p $out/lib/udev/{rules.d,hwdb.d}

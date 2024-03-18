@@ -1,33 +1,42 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Package] Added DITA-OT Package
-Date: Mon, 18 Mar 2024 20:42:45 +0000
-Message-ID: <295432.rc1529248867@nixpkgs.nixlore.dev>
-In-Reply-To: <295432.r1944153811@nixpkgs.nixlore.dev>
-References: <295432@nixpkgs.nixlore.dev> <295432.r1944153811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] go_1_20: remove; unpin depending packages, fix or mark broken
+Date: Mon, 18 Mar 2024 20:51:49 +0000
+Message-ID: <295077.c2004965936@nixpkgs.nixlore.dev>
+In-Reply-To: <295077@nixpkgs.nixlore.dev>
+References: <295077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295432#discussion_r1529248867
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295077#issuecomment-2004965936
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dita-ot/package.nix b/pkgs/by-name/di/dita-ot/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +, bash
-> +, jdk17
-> +, nix
-> +, coreutils
-> +, lib
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+Result of `nixpkgs-review pr 295077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Could use `finalAttrs` here instead of `rec`:
+  5 packages marked as broken and skipped:
 
-```suggestion
-stdenv.mkDerivation (finalAttrs: {
-```
+- butler
+- go-libp2p-daemon
+- itch
+- magnetico
+- norouter
 
-This means you need to change `version` below to `finalAttrs.version`. [Relevant manual section](https://nixos.org/manual/nixpkgs/stable/#mkderivation-recursive-attributes).
+  16 packages built:
+
+- dcrwallet
+- envoy
+- goconvey
+- gomacro
+- gost
+- labctl
+- pomerium
+- qv2ray
+- sing-geosite
+- trezor-suite
+- trezord
+- v2ray
+- v2ray-geoip
+- v2raya
+- xray
+- zincsearch

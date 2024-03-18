@@ -1,12 +1,12 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Improve SDL setup hook
-Date: Mon, 18 Mar 2024 15:04:39 +0000
-Message-ID: <296015.rc1528740721@nixpkgs.nixlore.dev>
-In-Reply-To: <296015.patch.8b2816a1b011@nixpkgs.nixlore.dev>
-References: <296015@nixpkgs.nixlore.dev> <296015.patch.8b2816a1b011@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2024 15:05:40 +0000
+Message-ID: <296015.rc1528742317@nixpkgs.nixlore.dev>
+In-Reply-To: <296015.rc1528740721@nixpkgs.nixlore.dev>
+References: <296015@nixpkgs.nixlore.dev> <296015.rc1528740721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296015#discussion_r1528740721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296015#discussion_r1528742317
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # However the SDL_LIB_PATH is consumed by SDL itself and serves to locate
 > +    # libraries like SDL2_mixer, SDL2_image, etc which are not split-package
 
-`sdl2-mixer` has `out` and `dev` however `sdl-mixer` doesn't
-
-and there's no `sdl-*` which have split outputs `fd --type d 'sdl_' pkgs/development/libraries | xargs -I {} cat "{}/default.nix" | grep outputs`
-
-https://github.com/NixOS/nixpkgs/pull/296919
+Maybe the lib file names could be matched for `sdl`? that could work with split outputs

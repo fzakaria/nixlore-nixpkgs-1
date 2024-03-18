@@ -1,80 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python311Packages.red-black-tree-mod: init at 1.22
-Date: Mon, 18 Mar 2024 09:37:28 +0000
-Message-ID: <296859.patch.c64f8984addb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python311Packages.rtfde: init at 0.1.1
+Date: Mon, 18 Mar 2024 09:37:29 +0000
+Message-ID: <296859.patch.6a611883d6ce@nixpkgs.nixlore.dev>
 In-Reply-To: <296859@nixpkgs.nixlore.dev>
 References: <296859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296859/commits/c64f8984addb6629537c81d8efc20c75017e88c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296859/commits/6a611883d6ce5764963e9a40ddf1316b8d445821
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flexible python implementation of red black trees
+Library for extracting encapsulated HTML and plain text content from the RTF bodies
 
-https://stromberg.dnsalias.org/~strombrg/red-black-tree-mod/
+https://github.com/seamustuohy/RTFDE
 ---
- .../red-black-tree-mod/default.nix            | 38 +++++++++++++++++++
+ .../python-modules/rtfde/default.nix          | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/red-black-tree-mod/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rtfde/default.nix
 
-diff --git a/pkgs/development/python-modules/red-black-tree-mod/default.nix b/pkgs/development/python-modules/red-black-tree-mod/default.nix
+diff --git a/pkgs/development/python-modules/rtfde/default.nix b/pkgs/development/python-modules/rtfde/default.nix
 new file mode 100644
-index 000000000000..dd17a45bc8ea
+index 000000000000..c986d7b0c5e3
 --- /dev/null
-+++ b/pkgs/development/python-modules/red-black-tree-mod/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/rtfde/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, lark
++, lxml
++, oletools
 +, pytestCheckHook
 +, pythonOlder
 +, setuptools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "red-black-tree-mod";
-+  version = "1.22";
++  pname = "rtfde";
++  version = "0.1.1";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-OONlKQOiv5Y3nCfCCCygt7kFFYZi3X7wyX9P2TqaqQg=";
++  src = fetchFromGitHub {
++    owner = "seamustuohy";
++    repo = "RTFDE";
++    rev = "refs/tags/${version}";
++    hash = "sha256-ai9JQ3gphY/IievBNdHiblIpc0IPS9wp7CVvBIRzG/4=";
 +  };
 +
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-+  # Module has no test
-+  doCheck = false;
++  propagatedBuildInputs = [
++    lark
++    oletools
++  ];
++
++  nativeCheckInputs = [
++    lxml
++    pytestCheckHook
++  ];
 +
 +  pythonImportsCheck = [
-+    "red_black_dict_mod"
++    "RTFDE"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Flexible python implementation of red black trees";
-+    homepage = "https://stromberg.dnsalias.org/~strombrg/red-black-tree-mod/";
-+    license = licenses.mit;
++    description = "Library for extracting encapsulated HTML and plain text content from the RTF bodies";
++    homepage = "https://github.com/seamustuohy/RTFDE";
++    changelog = "https://github.com/seamustuohy/RTFDE/releases/tag/${version}";
++    license = licenses.lgpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b3df767ab461..bea24bcc8a59 100644
+index bea24bcc8a59..b0214b5d0436 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12774,6 +12774,8 @@ self: super: with self; {
+@@ -6929,6 +6929,8 @@ self: super: with self; {
  
-   recursive-pth-loader = toPythonModule (callPackage ../development/python-modules/recursive-pth-loader { });
+   mailmanclient = callPackage ../development/python-modules/mailmanclient { };
  
-+  red-black-tree-mod = callPackage ../development/python-modules/red-black-tree-mod { };
++  rtfde = callPackage ../development/python-modules/rtfde { };
 +
-   redbaron = callPackage ../development/python-modules/redbaron { };
+   rtfunicode = callPackage ../development/python-modules/rtfunicode { };
  
-   redis = callPackage ../development/python-modules/redis { };
+   rtmixer = callPackage ../development/python-modules/rtmixer { };

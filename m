@@ -1,49 +1,53 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "Rutherther" <rutherther@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: Add libnotify to fix notifications
-Date: Mon, 18 Mar 2024 18:20:36 +0000
-Message-ID: <296971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: add libnotify runtime dependency
+Date: Mon, 18 Mar 2024 18:20:37 +0000
+Message-ID: <296971.patch.0ce12029c8e5@nixpkgs.nixlore.dev>
+In-Reply-To: <296971@nixpkgs.nixlore.dev>
+References: <296971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296971/commits/0ce12029c8e52979c53f89327c3fafd8919c580f
 X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes notifications of element-desktop not showing up due to missing libnotify as a runtime dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/element/element-desktop.nix     | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296971
-base-commit: 70d7abc09c7bc6264ca3927db0e2eb03d94346e9
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+index 46a7f821446c..ffbee0f25f82 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+@@ -16,6 +16,7 @@
+ , AppKit
+ , CoreServices
+ , desktopToDarwinBundle
++, libnotify
+ , useKeytar ? true
+ }:
+ 
+@@ -77,7 +78,13 @@ stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
+     runHook postBuild
+   '';
+ 
+-  installPhase = ''
++  installPhase =
++    let
++      libPath = lib.makeLibraryPath [
++        libnotify
++      ];
++    in
++  ''
+     runHook preInstall
+ 
+     # resources
+@@ -104,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
+     # LD_PRELOAD workaround for sqlcipher not found: https://github.com/matrix-org/seshat/issues/102
+     makeWrapper '${electron}/bin/electron' "$out/bin/${executableName}" \
+       --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher.so \
++      --set LD_LIBRARY_PATH "${libPath}" \
+       --add-flags "$out/share/element/electron" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+ 

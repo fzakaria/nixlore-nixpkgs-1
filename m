@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pterodactyl-wings and nixos/pterodactyl-wings: init at 1.11.8
-Date: Mon, 18 Mar 2024 03:51:21 +0000
-Message-ID: <290495.c2002880212@nixpkgs.nixlore.dev>
-In-Reply-To: <290495@nixpkgs.nixlore.dev>
-References: <290495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nethack: enable curses on darwin
+Date: Mon, 18 Mar 2024 04:58:00 +0000
+Message-ID: <290200.c2002929904@nixpkgs.nixlore.dev>
+In-Reply-To: <290200@nixpkgs.nixlore.dev>
+References: <290200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290495#issuecomment-2002880212
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290200#issuecomment-2002929904
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3651
+@ofborg build nethack nethack.passthru.tests

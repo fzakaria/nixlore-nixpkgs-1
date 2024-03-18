@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-plugins.matrix-synapse-s3-storage-provider: 1.3.0 -> 1.4.0
-Date: Mon, 18 Mar 2024 13:34:32 +0000
-Message-ID: <296907.patch.8f34f2c2c448@nixpkgs.nixlore.dev>
-In-Reply-To: <296907@nixpkgs.nixlore.dev>
-References: <296907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
+Date: Mon, 18 Mar 2024 13:36:55 +0000
+Message-ID: <296867.rc1528553564@nixpkgs.nixlore.dev>
+In-Reply-To: <296867.rc1528323806@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev> <296867.rc1528323806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296907/commits/8f34f2c2c44837e63b003e80647f2043b9089037
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#discussion_r1528553564
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/plugins/s3-storage-provider.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -832,7 +949,10 @@ let
+>        # Enable initrd support.
+>        BLK_DEV_INITRD    = yes;
+>  
+> -      PM_TRACE_RTC         = no; # Disable some expensive (?) features.
+> +      # Allows debugging systems that get stuck during suspend/resume
+> +      PM_TRACE             = yes;
+> +      PM_TRACE_RTC         = yes;
 
-diff --git a/pkgs/servers/matrix-synapse/plugins/s3-storage-provider.nix b/pkgs/servers/matrix-synapse/plugins/s3-storage-provider.nix
-index 8999c6982577..59549d6e6670 100644
---- a/pkgs/servers/matrix-synapse/plugins/s3-storage-provider.nix
-+++ b/pkgs/servers/matrix-synapse/plugins/s3-storage-provider.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "matrix-synapse-s3-storage-provider";
--  version = "1.3.0";
-+  version = "1.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "matrix-org";
-     repo = "synapse-s3-storage-provider";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2mQjhZk3NsbjiGWoa/asGjhaKM3afXsCl633p6ZW0DY=";
-+    hash = "sha256-LOkSsgxHoABiiVtqssBaWYUroQBzzaJ3SclYcEMm2Mk=";
-   };
- 
-   postPatch = ''
+Yes, that's a feature. The idea is that debugging information is stored in the RTC, and can be recovered if the machine is locked up. Systemd will revert the RTC to the correct value if the suspend/resume succeeds.

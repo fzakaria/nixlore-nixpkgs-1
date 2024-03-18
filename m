@@ -1,19 +1,25 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "stalkerhumanoid" <stalkerhumanoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/phosh: check phosh-mobile-settings starts
-Date: Mon, 18 Mar 2024 09:01:56 +0000
-Message-ID: <296557.r1942312821@nixpkgs.nixlore.dev>
-In-Reply-To: <296557@nixpkgs.nixlore.dev>
-References: <296557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets-unstable: unstable-2024-10-26 -> unstable-2024-03-16
+Date: Mon, 18 Mar 2024 12:05:12 +0000
+Message-ID: <296664.c2003735354@nixpkgs.nixlore.dev>
+In-Reply-To: <296664@nixpkgs.nixlore.dev>
+References: <296664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296557#pullrequestreview-1942312821
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296664#issuecomment-2003735354
+X-GitHub-Login: stalkerhumanoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+4 packages built:
+beets-unstable beets-unstable.dist beets-unstable.doc beets-unstable.man
 
-Good idea
+Result of `nixpkgs-review pr 296664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: rvl <rvl@users.noreply.github.com>
+  4 packages built:
+
+- beets-unstable (beetsPackages.beets-unstable)
+- beets-unstable.dist (beetsPackages.beets-unstable.dist)
+- beets-unstable.doc (beetsPackages.beets-unstable.doc)
+- beets-unstable.man (beetsPackages.beets-unstable.man)

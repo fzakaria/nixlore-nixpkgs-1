@@ -1,48 +1,77 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] copyq: 7.1.0 -> 8.0.0
-Date: Mon, 18 Mar 2024 05:55:34 +0000
-Message-ID: <296823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] copyq: 7.1.0 -> 8.0.0
+Date: Mon, 18 Mar 2024 05:55:35 +0000
+Message-ID: <296823.patch.1914c8af3e4f@nixpkgs.nixlore.dev>
+In-Reply-To: <296823@nixpkgs.nixlore.dev>
+References: <296823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296823/commits/1914c8af3e4f8ea19018caafa8714f15a47b7b13
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-close: https://github.com/NixOS/nixpkgs/issues/296649
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/copyq/default.nix | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296823
-base-commit: 3d837aa34b6915a95efb9e117cf6529500304920
+diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
+index dacb6c3af93d..79472e3840a4 100644
+--- a/pkgs/applications/misc/copyq/default.nix
++++ b/pkgs/applications/misc/copyq/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch2
+ , cmake
+ , ninja
+ , extra-cmake-modules
+@@ -14,32 +13,24 @@
+ , qtwayland
+ , wayland
+ , wrapQtAppsHook
++, kdePackages
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "CopyQ";
+-  version = "7.1.0";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hluk";
+     repo = "CopyQ";
+     rev = "v${version}";
+-    hash = "sha256-aAmpFKIIFZLPWUaOcf4V1d/wVQ7xRcnXFsqFjROsabg=";
++    hash = "sha256-Ewunl4k9f0aDjilhKAsVxwR3S6uSZ1xwtu6ccNsNOgk=";
+   };
+ 
+-  patches = [
+-    # itemfakevim: fix build with qt 6.6.0
+-    # https://github.com/hluk/CopyQ/pull/2508
+-    (fetchpatch2 {
+-      url = "https://github.com/hluk/CopyQ/commit/a20bfff0d78296b334ff8cabb047ab5d842b7311.patch";
+-      hash = "sha256-F/6cQ8+O1Ttd4EFFxQas5ES6U+qxWdmYqUWRQLsVMa4=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
+-    extra-cmake-modules
++    kdePackages.extra-cmake-modules
+     wrapQtAppsHook
+   ];
+ 
+@@ -52,6 +43,9 @@ stdenv.mkDerivation rec {
+     libXtst
+     qtwayland
+     wayland
++    kdePackages.kconfig
++    kdePackages.kstatusnotifieritem
++    kdePackages.knotifications
+   ];
+ 
+   postPatch = ''

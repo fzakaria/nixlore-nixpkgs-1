@@ -1,17 +1,19 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wleave: 0.4.0 -> 0.4.1
-Date: Mon, 18 Mar 2024 17:22:09 +0000
-Message-ID: <296956.r1943736678@nixpkgs.nixlore.dev>
-In-Reply-To: <296956@nixpkgs.nixlore.dev>
-References: <296956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubefirst: 2.4.0 -> 2.4.2
+Date: Mon, 18 Mar 2024 17:23:10 +0000
+Message-ID: <296951.c2004515238@nixpkgs.nixlore.dev>
+In-Reply-To: <296951@nixpkgs.nixlore.dev>
+References: <296951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296956#pullrequestreview-1943736678
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296951#issuecomment-2004515238
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 296951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>
+  1 package built:
+
+- kubefirst

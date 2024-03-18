@@ -1,19 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] vesktop: update tsx dependency to ^4.6.1
-Date: Mon, 18 Mar 2024 17:47:56 +0000
-Message-ID: <295540.r1943790644@nixpkgs.nixlore.dev>
-In-Reply-To: <295540@nixpkgs.nixlore.dev>
-References: <295540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tree-sitter: 0.20.9 -> 0.22.1
+Date: Mon, 18 Mar 2024 18:07:24 +0000
+Message-ID: <295321.c2004603639@nixpkgs.nixlore.dev>
+In-Reply-To: <295321@nixpkgs.nixlore.dev>
+References: <295321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295540#pullrequestreview-1943790644
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295321#issuecomment-2004603639
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Not happy with this as we require that hydra has the source cached, but okay for me as it's an improvement to before
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+I would rather have the treesitter maintainers do it. I know there has been new maintainers in the treesitter repo so this might have enough changes to be careful. It's not critical though so if no maintainer steps up within a week and a nixpkgs-review shows this is not apocalypse, I can merge it.

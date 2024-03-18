@@ -1,39 +1,37 @@
 From: "Tony Zorman" <soliditsallgood@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: slotThe
-Date: Mon, 18 Mar 2024 18:41:56 +0000
-Message-ID: <296977.patch.83a41502b402@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskellPackages: add slotThe as a maintainer
+Date: Mon, 18 Mar 2024 18:41:57 +0000
+Message-ID: <296977.patch.c98506fa1034@nixpkgs.nixlore.dev>
 In-Reply-To: <296977@nixpkgs.nixlore.dev>
 References: <296977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296977/commits/83a41502b402e6965ab70df70366a5e65f615261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296977/commits/c98506fa103493ac6a038703136ebdf483e6acfb
 X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/main.yaml   | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9dca180063e3..52e8bbb4dc8f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18044,6 +18044,16 @@
-     githubId = 12828415;
-     name = "Michel Weitbrecht";
-   };
-+  slotThe = {
-+    name = "Tony Zorman";
-+    email = "tonyzorman@mailbox.org";
-+    github= "slotThe";
-+    matrix = "@slot-:matrix.org";
-+    githubId = 50166980;
-+    keys = [{
-+      fingerprint = "4896 FB6C 9528 46C3 414C 2475 C927 DE8C 7DFD 57B8";
-+    }];
-+  };
-   slwst = {
-     email = "email@slw.st";
-     github = "slwst";
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index f3e1aba526dd..384136f22a9e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -357,6 +357,14 @@ package-maintainers:
+   shlok:
+     - streamly-archive
+     - streamly-lmdb
++  slotThe:
++    - X11
++    - X11-xft
++    - html-parse-util
++    - optparse-applicative-cmdline-util
++    - xmonad
++    - xmonad-contrib
++    - xmonad-extras
+   sorki:
+     - cayenne-lpp
+     - blockfrost-client

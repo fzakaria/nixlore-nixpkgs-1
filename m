@@ -1,19 +1,18 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update pkgs/build-support/coq/default.nix to match new best practices
-Date: Mon, 18 Mar 2024 12:34:13 +0000
-Message-ID: <294372.c2003794164@nixpkgs.nixlore.dev>
-In-Reply-To: <294372@nixpkgs.nixlore.dev>
-References: <294372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] andromeda-gtk-theme: init at version 0-unstable-2024-03-04
+Date: Mon, 18 Mar 2024 13:42:57 +0000
+Message-ID: <294436.c2003945759@nixpkgs.nixlore.dev>
+In-Reply-To: <294436@nixpkgs.nixlore.dev>
+References: <294436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294372#issuecomment-2003794164
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294436#issuecomment-2003945759
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> currently the most concrete guide is [a page on nix.dev](https://nix.dev/guides/best-practices#with-scopes). i've been working on adding a more concrete guide to nixpkgs itself, but that hasn't been approved yet.
+Just one final suggestion: rebase keeping only two commits:
 
-Thanks for providing this link. I have two questions about this: a general one and a technical one.
-1. How and why is this the new best practice guide for nixpkgs? Who designed it and by whom is it endorsed? I would expect to see a reference in the main nixpkgs [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) if it were the official best practice.
-2. I see in this guide that the only given example of toplevel with is the one for nixpkgs, which makes a lot of sense because it is a moving target, and may be overriden extensively by local derivations with the same names. However with the stability and complementarity between lib and builtins, it looks sensible to use a general with as a way of importing library functions from either (intentionally blurring the difference between the two because functions might jump from one to the other and it looks sensible not to break script just because they do). So if there were an official channel for best practices, I would put this in the balance.
+- one adding you to the maintainer list,
+- and another adding the new package, with the commit message _andromeda-gtk-theme: init at version 0-unstable-2024-03-04_

@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smlfut: 1.2.0 -> 1.3.0
-Date: Mon, 18 Mar 2024 19:58:19 +0000
-Message-ID: <296597.merged.1710791899@nixpkgs.nixlore.dev>
-In-Reply-To: <296597@nixpkgs.nixlore.dev>
-References: <296597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtest_vulkan: init at 0.5.0
+Date: Mon, 18 Mar 2024 19:59:50 +0000
+Message-ID: <296594.c2004829570@nixpkgs.nixlore.dev>
+In-Reply-To: <296594@nixpkgs.nixlore.dev>
+References: <296594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296594#issuecomment-2004829570
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bec5577ece0bc446fead1882b126f135e3e3c319.
+Build is failing on non x86_64-linux platforms.

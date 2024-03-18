@@ -1,54 +1,91 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] irods: 4.3.0 -> 4.3.1 + fix pam auth
-Date: Mon, 18 Mar 2024 15:44:04 +0000
-Message-ID: <296938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] irods: 4.3.0 -> 4.3.1 + fix pam auth
+Date: Mon, 18 Mar 2024 15:44:05 +0000
+Message-ID: <296938.patch.4de36aba89a8@nixpkgs.nixlore.dev>
+In-Reply-To: <296938@nixpkgs.nixlore.dev>
+References: <296938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296938/commits/4de36aba89a8403c0b2bc3eba149dc8aba24cb02
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Pam authentication was not working because of libpam not being linked.
-+ upgrade to 4.3.1
-
-Changelog: https://irods.org/2023/10/irods-4-3-1-is-released/
-
-Tested on a production system, with pam authentication
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/irods/common.nix  |  1 +
+ pkgs/tools/filesystems/irods/default.nix | 14 +++++++-------
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296938
-base-commit: c740c98fc17401d49fbd9bae474d0919f212ea0a
+diff --git a/pkgs/tools/filesystems/irods/common.nix b/pkgs/tools/filesystems/irods/common.nix
+index 27825fdcbeac..33edc0e4a05b 100644
+--- a/pkgs/tools/filesystems/irods/common.nix
++++ b/pkgs/tools/filesystems/irods/common.nix
+@@ -26,6 +26,7 @@
+     "-DIRODS_LINUX_DISTRIBUTION_VERSION_MAJOR=1.0"
+     "-DCPACK_GENERATOR=TGZ"
+     "-DCMAKE_CXX_FLAGS=-I${lib.getDev libcxx}/include/c++/v1"
++    "-DPAM_LIBRARY=${pam}/lib/libpam.so"
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/tools/filesystems/irods/default.nix b/pkgs/tools/filesystems/irods/default.nix
+index 0b25f45c910d..ccae722059e9 100644
+--- a/pkgs/tools/filesystems/irods/default.nix
++++ b/pkgs/tools/filesystems/irods/default.nix
+@@ -19,14 +19,14 @@ rec {
+ 
+   # irods: libs and server package
+   irods = stdenv.mkDerivation (finalAttrs: common // {
+-    version = "4.3.0";
++    version = "4.3.1";
+     pname = "irods";
+ 
+     src = fetchFromGitHub {
+       owner = "irods";
+       repo = "irods";
+       rev = finalAttrs.version;
+-      sha256 = "sha256-rceDGFpfoFIByzDOtgNIo9JRoVd0syM21MjEKoZUQaE=";
++      sha256 = "sha256-gWgNY8+zD2lRCV5ydOTF0qAgZ1dlQSQKxtdw+U235vg=";
+       fetchSubmodules = true;
+     };
+ 
+@@ -35,10 +35,10 @@ rec {
+ 
+     postPatch = common.postPatch + ''
+       patchShebangs ./test
+-      substituteInPlace plugins/database/CMakeLists.txt --replace "COMMAND cpp" "COMMAND ${gcc.cc}/bin/cpp"
++      substituteInPlace plugins/database/CMakeLists.txt --replace-fail "COMMAND cpp" "COMMAND ${gcc.cc}/bin/cpp"
+       for file in unit_tests/cmake/test_config/*.cmake
+       do
+-        substituteInPlace $file --replace "CATCH2}/include" "CATCH2}/include/catch2"
++        substituteInPlace $file --replace-quiet "CATCH2}/include" "CATCH2}/include/catch2"
+       done
+       export cmakeFlags="$cmakeFlags
+         -DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,$out/lib
+@@ -46,7 +46,7 @@ rec {
+         -DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,$out/lib
+         "
+ 
+-      substituteInPlace server/auth/CMakeLists.txt --replace SETUID ""
++      substituteInPlace server/auth/CMakeLists.txt --replace-fail SETUID ""
+     '';
+ 
+     meta = common.meta // {
+@@ -57,14 +57,14 @@ rec {
+ 
+   # icommands (CLI) package, depends on the irods package
+   irods-icommands = stdenv.mkDerivation (finalAttrs: common // {
+-    version = "4.3.0";
++    version = "4.3.1";
+     pname = "irods-icommands";
+ 
+     src = fetchFromGitHub {
+       owner = "irods";
+       repo = "irods_client_icommands";
+       rev = finalAttrs.version;
+-      sha256 = "sha256-90q1GPkoEUoiQXM6cA+DWwth7g8v93V471r9jm+l9aw=";
++      sha256 = "sha256-BjBg13KrCGRLOtGnp23qXOLudLctvu2gJ7wxHFjM5Ug=";
+     };
+ 
+     buildInputs = common.buildInputs ++ [ irods ];

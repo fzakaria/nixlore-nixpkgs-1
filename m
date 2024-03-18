@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python/hooks/setuptools-build-hook.sh:_use_`--p?= =?utf-8?q?arallel`_flag_only_for=E2=80=A6?=
-Date: Sat, 16 Mar 2024 18:00:09 +0000
-Message-ID: <288407.c2002066236@nixpkgs.nixlore.dev>
-In-Reply-To: <288407@nixpkgs.nixlore.dev>
-References: <288407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libredwg: 0.12.5.6313 -> 0.13.3
+Date: Mon, 18 Mar 2024 04:29:11 +0000
+Message-ID: <288144.c2002907855@nixpkgs.nixlore.dev>
+In-Reply-To: <288144@nixpkgs.nixlore.dev>
+References: <288144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288407#issuecomment-2002066236
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288144#issuecomment-2002907855
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 288144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3641
+  4 packages built:
+
+- freecad
+- libredwg
+- python311Packages.libredwg
+- python312Packages.libredwg

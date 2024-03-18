@@ -1,90 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] top-level: use callPackages where inheriting packages
-Date: Mon, 18 Mar 2024 22:54:47 +0000
-Message-ID: <297051.patch.bdb2a9901912@nixpkgs.nixlore.dev>
-In-Reply-To: <297051@nixpkgs.nixlore.dev>
-References: <297051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pympler: normalize pname
+Date: Mon, 18 Mar 2024 22:56:20 +0000
+Message-ID: <297052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297051/commits/bdb2a990191208b41bb4c5d29b1133d8b627f689
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297052
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- otherwise those packages cannot be overriden
+## Description of changes
 
- Resubmition because of revert in #281932
+part of #245383
 
-(cherry picked from commit a276e8b09bf0eb21ff2f46cf8680edc16cc517c2)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c40dd8c5b55..3d3e16c47205 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1017,7 +1017,7 @@ with pkgs;
- 
-   fetchpijul = callPackage ../build-support/fetchpijul { };
- 
--  inherit (callPackage ../build-support/node/fetch-yarn-deps { })
-+  inherit (callPackages ../build-support/node/fetch-yarn-deps { })
-     prefetch-yarn-deps
-     fetchYarnDeps;
- 
-@@ -1882,7 +1882,7 @@ with pkgs;
- 
-   immich-cli = callPackage ../tools/misc/immich-cli { };
- 
--  inherit (callPackage ../tools/networking/ivpn/default.nix {}) ivpn ivpn-service;
-+  inherit (callPackages ../tools/networking/ivpn/default.nix {}) ivpn ivpn-service;
- 
-   jobber = callPackage ../tools/system/jobber { };
- 
-@@ -4378,7 +4378,7 @@ with pkgs;
-   buttercup-desktop = callPackage ../tools/security/buttercup-desktop { };
- 
-   charles = charles4;
--  inherit (callPackage ../applications/networking/charles {})
-+  inherit (callPackages ../applications/networking/charles {})
-     charles3
-     charles4
-   ;
-@@ -4750,7 +4750,7 @@ with pkgs;
- 
-   copyright-update = callPackage ../tools/text/copyright-update { };
- 
--  inherit (callPackage ../tools/misc/coreboot-utils { })
-+  inherit (callPackages ../tools/misc/coreboot-utils { })
-     msrtool
-     cbmem
-     ifdtool
-@@ -8485,7 +8485,7 @@ with pkgs;
- 
-   gaphor = python3Packages.callPackage ../tools/misc/gaphor { };
- 
--  inherit (callPackage ../tools/filesystems/garage {
-+  inherit (callPackages ../tools/filesystems/garage {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   })
-     garage
-@@ -11212,7 +11212,7 @@ with pkgs;
- 
-   grocy = callPackage ../servers/grocy { };
- 
--  inherit (callPackage ../servers/nextcloud {})
-+  inherit (callPackages ../servers/nextcloud {})
-     nextcloud25 nextcloud26 nextcloud27 nextcloud28;
- 
-   nextcloud25Packages = throw "Nextcloud25 is EOL!";
-@@ -11248,7 +11248,7 @@ with pkgs;
- 
-   noip = callPackage ../tools/networking/noip { };
- 
--  inherit (callPackage ../applications/networking/cluster/nomad { })
-+  inherit (callPackages ../applications/networking/cluster/nomad { })
-     nomad
-     nomad_1_4
-     nomad_1_5
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297052
+base-commit: 28e51c9d1009582a665a87eb67aae6b53dcc16d2

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ballerina: 2201.8.5 -> 2201.8.6
-Date: Mon, 18 Mar 2024 04:49:11 +0000
-Message-ID: <295596.merged.1710737351@nixpkgs.nixlore.dev>
-In-Reply-To: <295596@nixpkgs.nixlore.dev>
-References: <295596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scrutiny: 0.7.3 -> 0.8.0
+Date: Mon, 18 Mar 2024 06:14:56 +0000
+Message-ID: <295813.c2003006066@nixpkgs.nixlore.dev>
+In-Reply-To: <295813@nixpkgs.nixlore.dev>
+References: <295813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295596
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295813#issuecomment-2003006066
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04552b10a1dfb49a696ed428ab5307a555ce4f43.
+> Related: #296463
+
+CI is still failing, maybe rebase so we get the changes of this PR?

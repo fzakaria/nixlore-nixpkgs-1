@@ -1,41 +1,15 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/timesyncd: further document services.timesyncd.servers
-Date: Mon, 18 Mar 2024 15:25:39 +0000
-Message-ID: <296924.patch.78d8e2ca119e@nixpkgs.nixlore.dev>
-In-Reply-To: <296924@nixpkgs.nixlore.dev>
-References: <296924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surge-xt: fix shifting hash
+Date: Mon, 18 Mar 2024 15:28:38 +0000
+Message-ID: <296917.c2004219981@nixpkgs.nixlore.dev>
+In-Reply-To: <296917@nixpkgs.nixlore.dev>
+References: <296917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296924/commits/78d8e2ca119e4019415006ac5ea553e62c8e70c4
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296917#issuecomment-2004219981
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running systemd-timesyncd with an empty list of timeservers to sync from
-does not work.
-
-In case an empty list is configured here, systemd will fall back to its
-compiled-in defaults, which NixOS sets to `{0..4}.nixos.pool.ntp.org`,
-as per https://github.com/systemd/systemd/blob/main/docs/DISTRO_PORTING.md#ntp-pool
-
-This has caused some confusion. Explicitly document this, and describe
-how to disable timesyncd.
----
- nixos/modules/system/boot/timesyncd.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
-index 2666e4cd6b28..ef17c1481abb 100644
---- a/nixos/modules/system/boot/timesyncd.nix
-+++ b/nixos/modules/system/boot/timesyncd.nix
-@@ -21,6 +21,9 @@ with lib;
-         type = types.listOf types.str;
-         description = lib.mdDoc ''
-           The set of NTP servers from which to synchronise.
-+          Note if this is set to an empty list, the defaults systemd itself is
-+          compiled with ({0..4}.nixos.pool.ntp.org) apply,
-+          In case you want to disable timesyncd altogether, use the `enable` option.
-         '';
-       };
-       extraConfig = mkOption {
+This builds and runs fine for me, just could you please change the name of the commit to something like `surge-xt: fix shifting hash`, as we expect commit names to start with the name of the program they are changing? (needed for instance by bots as far as I know)

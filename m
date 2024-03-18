@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.prometheus-client: 0.19.0 -> 0.20.0
-Date: Sun, 17 Mar 2024 08:19:54 +0000
-Message-ID: <289963.closed.1710663594@nixpkgs.nixlore.dev>
-In-Reply-To: <289963@nixpkgs.nixlore.dev>
-References: <289963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certificate-ripper: 2.2.0 -> 2.3.0
+Date: Mon, 18 Mar 2024 08:41:53 +0000
+Message-ID: <290023.r1942269496@nixpkgs.nixlore.dev>
+In-Reply-To: <290023@nixpkgs.nixlore.dev>
+References: <290023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289963
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290023#pullrequestreview-1942269496
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

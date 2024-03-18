@@ -1,30 +1,20 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferretdb: add changelog link
-Date: Mon, 18 Mar 2024 10:20:29 +0000
-Message-ID: <296870.patch.f9ab7d775339@nixpkgs.nixlore.dev>
-In-Reply-To: <296870@nixpkgs.nixlore.dev>
-References: <296870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gotosocial: skip more flakey tests
+Date: Mon, 18 Mar 2024 10:21:21 +0000
+Message-ID: <296871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296870/commits/f9ab7d7753391bdc3e67aa422de710aeddc4791a
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296871
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/ferretdb/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-23.11`, triggered by a label in #296069.
 
-diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-index 526253c7b67f..d18bab57faae 100644
---- a/pkgs/servers/nosql/ferretdb/default.nix
-+++ b/pkgs/servers/nosql/ferretdb/default.nix
-@@ -39,6 +39,7 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     description = "A truly Open Source MongoDB alternative";
-+    changelog = "https://github.com/FerretDB/FerretDB/releases/tag/v${version}";
-     homepage = "https://www.ferretdb.io/";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ dit7ya noisersup julienmalka ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/296871
+base-commit: ff46bec688ef39f207b955adea7367b82c406762

@@ -1,35 +1,24 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agdaPackages.agda-categories: remove heap size increase
-Date: Mon, 18 Mar 2024 16:34:33 +0000
-Message-ID: <296947.patch.f0bced107083@nixpkgs.nixlore.dev>
-In-Reply-To: <296947@nixpkgs.nixlore.dev>
-References: <296947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
+Date: Mon, 18 Mar 2024 16:36:57 +0000
+Message-ID: <296867.rc1528893690@nixpkgs.nixlore.dev>
+In-Reply-To: <296867.patch.f6dc8ef448e5@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev> <296867.patch.f6dc8ef448e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296947/commits/f0bced1070836489cf118c553ac8f2e7cb290464
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#discussion_r1528893690
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maximum heap size was removed in Agda 2.6.4.2
-https://github.com/agda/agda/issues/7070
----
- pkgs/development/libraries/agda/agda-categories/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -85,6 +101,31 @@ let
+>        # depends on HAVE_VIRT_CPU_ACCOUNTING_GEN depends on 64BIT,
+>        # so we can't force-enable this
+>        RCU_LAZY                         = whenAtLeast "6.2" (option yes);
+> +
+> +      # Auto suspend Bluetooth devices at idle
+> +      BT_HCIBTUSB_AUTOSUSPEND          = yes;
 
-diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
-index 11c129badd64..311bdd595c68 100644
---- a/pkgs/development/libraries/agda/agda-categories/default.nix
-+++ b/pkgs/development/libraries/agda/agda-categories/default.nix
-@@ -26,10 +26,6 @@ mkDerivation rec {
-     find src -name '*.agda' | sed -e 's|^src/[/]*|import |' -e 's|/|.|g' -e 's/.agda//' -e '/import Everything/d' | LC_COLLATE='C' sort > Everything.agda
-   '';
- 
--  # agda: Heap exhausted;
--  # agda: Current maximum heap size is 4294967296 bytes (4096 MB).
--  GHCRTS = "-M5G";
--
-   buildInputs = [ standard-library ];
- 
-   meta = with lib; {
+Oh yesssssss

@@ -1,33 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] python311Packages.nats-py: disable failing tests
-Date: Mon, 18 Mar 2024 15:34:49 +0000
-Message-ID: <296931.patch.a5e78b356d06@nixpkgs.nixlore.dev>
-In-Reply-To: <296931@nixpkgs.nixlore.dev>
-References: <296931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 1.2.0 -> 1.3.0
+Date: Mon, 18 Mar 2024 15:36:45 +0000
+Message-ID: <296922.c2004240899@nixpkgs.nixlore.dev>
+In-Reply-To: <296922@nixpkgs.nixlore.dev>
+References: <296922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296931/commits/a5e78b356d063506061f84db1390a462a29d7811
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296922#issuecomment-2004240899
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nats-py/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 296922` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/nats-py/default.nix b/pkgs/development/python-modules/nats-py/default.nix
-index 5861f1c332a8..7102d87286bb 100644
---- a/pkgs/development/python-modules/nats-py/default.nix
-+++ b/pkgs/development/python-modules/nats-py/default.nix
-@@ -52,6 +52,10 @@ buildPythonPackage rec {
-       "test_fetch_n"
-       "test_subscribe_no_echo"
-       "test_stream_management"
-+      # Tests fail on hydra, often Time-out
-+      "test_subscribe_iterate_next_msg"
-+      "test_ordered_consumer_larger_streams"
-+      "test_object_file_basics"
-     ]
-     ++ lib.optionals stdenv.isDarwin [
-       "test_subscribe_iterate_next_msg"
+  2 packages built:
+
+- nix-update
+- nix-update.dist

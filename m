@@ -1,47 +1,77 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mpv-osc-modern, modernx, modernx-zydezu: init
-Date: Mon, 18 Mar 2024 07:17:15 +0000
-Message-ID: <296835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mpvScripts.modernx: init at 0.6.0
+Date: Mon, 18 Mar 2024 07:17:16 +0000
+Message-ID: <296835.patch.8871be39b157@nixpkgs.nixlore.dev>
+In-Reply-To: <296835@nixpkgs.nixlore.dev>
+References: <296835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296835/commits/8871be39b15763ded437771e21ca936d85f1ad0e
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/mpv/scripts/default.nix             |  1 +
+ .../video/mpv/scripts/modernx.nix             | 39 +++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/video/mpv/scripts/modernx.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296835
-base-commit: 0f150faf98c9e5d9709bfb63fc9c23f45399baef
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index 68ccc3b139d1..6d36e0241d91 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -68,6 +68,7 @@ let
+     convert = callPackage ./convert.nix { };
+     cutter = callPackage ./cutter.nix { };
+     inhibit-gnome = callPackage ./inhibit-gnome.nix { };
++    modernx = callPackage ./modernx.nix { };
+     mpris = callPackage ./mpris.nix { };
+     mpv-cheatsheet = callPackage ./mpv-cheatsheet.nix { };
+     mpv-playlistmanager = callPackage ./mpv-playlistmanager.nix { };
+diff --git a/pkgs/applications/video/mpv/scripts/modernx.nix b/pkgs/applications/video/mpv/scripts/modernx.nix
+new file mode 100644
+index 000000000000..e6e9ec6110c4
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/modernx.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildLua
++, fetchFromGitHub
++, makeFontsConf
++, nix-update-script
++}:
++buildLua (finalAttrs: {
++  pname = "modernx";
++  version = "0.6.0";
++
++  scriptPath = "modernx.lua";
++  src = fetchFromGitHub {
++    owner = "cyl0";
++    repo = "ModernX";
++    rev = finalAttrs.version;
++    hash = "sha256-Gpofl529VbmdN7eOThDAsNfNXNkUDDF82Rd+csXGOQg=";
++  };
++
++  postInstall = ''
++    mkdir -p $out/share/fonts
++    cp -r *.ttf $out/share/fonts
++  '';
++  passthru.extraWrapperArgs = [
++    "--set"
++    "FONTCONFIG_FILE"
++    (toString (makeFontsConf {
++      fontDirectories = [ "${finalAttrs.finalPackage}/share/fonts" ];
++    }))
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "A modern OSC UI replacement for MPV that retains the functionality of the default OSC";
++    homepage = "https://github.com/cyl0/ModernX";
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ Guanran928 ];
++  };
++})

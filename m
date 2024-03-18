@@ -1,47 +1,110 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/davfs2: Convert extraConfig to freeform type (RFC42)
-Date: Mon, 18 Mar 2024 21:02:54 +0000
-Message-ID: <297014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/davfs2: Convert extraConfig to freeform type
+Date: Mon, 18 Mar 2024 21:02:55 +0000
+Message-ID: <297014.patch.8616aca59a9c@nixpkgs.nixlore.dev>
+In-Reply-To: <297014@nixpkgs.nixlore.dev>
+References: <297014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297014/commits/8616aca59a9c283b19d7c611461b7377412398b8
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2405.section.md   |  2 +
+ .../services/network-filesystems/davfs2.nix   | 49 +++++++++++++++++--
+ 2 files changed, 47 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297014
-base-commit: 54f9e016e97dbc03839b5c8eca0a1326d40f2e02
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 1a86beaba73f..59159c2d8a5c 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -175,6 +175,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - `paperless`' `services.paperless.extraConfig` setting has been removed and converted to the freeform type and option named `services.paperless.settings`.
+ 
++- `davfs2`' `services.davfs2.extraConfig` setting has been deprecated and converted to the freeform type option named `services.davfs2.settings` according to RFC42.
++
+ - `services.homepage-dashboard` now takes it's configuration using native Nix expressions, rather than dumping templated configurations into `/var/lib/homepage-dashboard` where they were previously managed manually. There are now new options which allow the configuration of bookmarks, services, widgets and custom CSS/JS natively in Nix.
+ 
+ - `hare` may now be cross-compiled. For that to work, however, `haredoc` needed to stop being built together with it. Thus, the latter is now its own package with the name of `haredoc`.
+diff --git a/nixos/modules/services/network-filesystems/davfs2.nix b/nixos/modules/services/network-filesystems/davfs2.nix
+index 8024cfba08be..90bb5ee5e66c 100644
+--- a/nixos/modules/services/network-filesystems/davfs2.nix
++++ b/nixos/modules/services/network-filesystems/davfs2.nix
+@@ -3,14 +3,22 @@
+ with lib;
+ 
+ let
++  toStr = value:
++    if true == value then "yes"
++    else if false == value then "no"
++    else toString value;
++
+   cfg = config.services.davfs2;
+-  cfgFile = pkgs.writeText "davfs2.conf" ''
+-    dav_user ${cfg.davUser}
+-    dav_group ${cfg.davGroup}
++  format = pkgs.formats.toml { };
++  configFile = let
++    settings = mapAttrsToList (n: v: "${n} = ${toStr v}") cfg.settings;
++  in pkgs.writeText "davfs2.conf" ''
++    ${concatStringsSep "\n" settings}
+     ${cfg.extraConfig}
+   '';
+ in
+ {
++
+   options.services.davfs2 = {
+     enable = mkOption {
+       type = types.bool;
+@@ -49,13 +57,46 @@ in
+       '';
+       description = lib.mdDoc ''
+         Extra lines appended to the configuration of davfs2.
++        See {manpage}`davfs2.conf(5)` for available settings.
++
++        **Note**: Please pass structured settings via
++        {option}`settings` instead, this option
++        will get deprecated in the future.
++      ''  ;
++    };
++
++    settings = mkOption {
++      type = types.submodule {
++        freeformType = format.type;
++      };
++      default = {};
++      example = literalExpression ''
++        {
++          kernel_fs = "coda";
++          proxy = "foo.bar:8080";
++          use_locks = 0;
++        }
++      '';
++      description = lib.mdDoc ''
++        Extra settings appended to the configuration of davfs2.
++        See {manpage}`davfs2.conf(5)` for available settings.
+       ''  ;
+     };
+   };
+ 
+   config = mkIf cfg.enable {
++
++    warnings = lib.optional (cfg.extraConfig != null) ''
++      services.davfs2.extraConfig will be deprecated in future releases, please use the settings option now.
++    '';
++
+     environment.systemPackages = [ pkgs.davfs2 ];
+-    environment.etc."davfs2/davfs2.conf".source = cfgFile;
++    environment.etc."davfs2/davfs2.conf".source = configFile;
++
++    services.davfs2.settings = {
++      dav_user = cfg.davUser;
++      dav_group = cfg.davGroup;
++    };
+ 
+     users.groups = optionalAttrs (cfg.davGroup == "davfs2") {
+       davfs2.gid = config.ids.gids.davfs2;

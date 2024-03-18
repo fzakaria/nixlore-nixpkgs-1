@@ -1,19 +1,17 @@
-From: "Djabx" <Djabx@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [solved] Unable to mount partition with specific UID since 6.8
-Date: Mon, 18 Mar 2024 09:33:21 +0000
-Message-ID: <296851.c2003331283@nixpkgs.nixlore.dev>
-In-Reply-To: <296851@nixpkgs.nixlore.dev>
-References: <296851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: set idle timeout to 10s for sound cards
+Date: Mon, 18 Mar 2024 09:33:48 +0000
+Message-ID: <296841.r1942408490@nixpkgs.nixlore.dev>
+In-Reply-To: <296841@nixpkgs.nixlore.dev>
+References: <296841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296851#issuecomment-2003331283
-X-GitHub-Login: Djabx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296841#pullrequestreview-1942408490
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it work without the UID setting?
+Approved.
 
-Yes it does. That what is strange for me.
-
-Note: My BTRFS Partitions are on a LUKS partitions; but it work properly in 6.7*
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>

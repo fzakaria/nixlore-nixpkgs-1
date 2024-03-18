@@ -1,56 +1,18 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.setuptools-dso: refactor
-Date: Mon, 18 Mar 2024 22:17:42 +0000
-Message-ID: <297047.patch.2685c876a71a@nixpkgs.nixlore.dev>
-In-Reply-To: <297047@nixpkgs.nixlore.dev>
-References: <297047@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tinymist
+Date: Mon, 18 Mar 2024 22:17:54 +0000
+Message-ID: <296943.c2005143311@nixpkgs.nixlore.dev>
+In-Reply-To: <296943@nixpkgs.nixlore.dev>
+References: <296943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297047/commits/2685c876a71ade348591e40ee2368d7866eb43e3
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296943#issuecomment-2005143311
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/setuptools-dso/default.nix       | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+Sorry, I didn't actually finish building the package when I posted my previous message, but it had been going on for a while uninterrupted, so I thought it would be OK. However, it has finished now and I got some test failures.
+Here are the logs: https://gist.github.com/TomaSajt/97e3a70b906a7961a1e1157b05501eac
 
-diff --git a/pkgs/development/python-modules/setuptools-dso/default.nix b/pkgs/development/python-modules/setuptools-dso/default.nix
-index fe46b3ba30c8..c33a89deabf6 100644
---- a/pkgs/development/python-modules/setuptools-dso/default.nix
-+++ b/pkgs/development/python-modules/setuptools-dso/default.nix
-@@ -2,13 +2,14 @@
- , buildPythonPackage
- , fetchPypi
- , nose2
-+, pytestCheckHook
- , setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "setuptools-dso";
-   version = "2.10";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "setuptools_dso";
-@@ -16,15 +17,9 @@ buildPythonPackage rec {
-     hash = "sha256-sjAZ9enOw3vF3zqXNbhu45SM5/sv2kIwfKC6SWJdG0Q=";
-   };
- 
--  propagatedBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  nativeCheckInputs = [ nose2 ];
--
--  checkPhase = ''
--    runHook preCheck
--    nose2 -v
--    runHook postCheck
--  '';
-+  nativeCheckInputs = [ nose2 pytestCheckHook ];
- 
-   meta = with lib; {
-     description = "setuptools extension for building non-Python Dynamic Shared Objects";
+You could perhaps disable these checks.

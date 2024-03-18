@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.apsimx: fixed build
-Date: Sun, 17 Mar 2024 22:12:26 +0000
-Message-ID: <289818.merged.1710713546@nixpkgs.nixlore.dev>
-In-Reply-To: <289818@nixpkgs.nixlore.dev>
-References: <289818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
+Date: Mon, 18 Mar 2024 02:03:01 +0000
+Message-ID: <289587.c2002746034@nixpkgs.nixlore.dev>
+In-Reply-To: <289587@nixpkgs.nixlore.dev>
+References: <289587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289818
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-2002746034
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48d1d027a3f238d67d3805a02e1b37bedf0550e5.
+Curious as to what the status of this is since I know someone who is wanting this in LLVM 18. If this is merged before 18 is merged then I can merge this into 18 and git.

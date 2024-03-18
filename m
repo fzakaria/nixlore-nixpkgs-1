@@ -1,15 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typst-preview: 0.10.8 -> 0.11.1
-Date: Mon, 18 Mar 2024 09:03:57 +0000
-Message-ID: <296848.c2003256412@nixpkgs.nixlore.dev>
-In-Reply-To: <296848@nixpkgs.nixlore.dev>
-References: <296848@nixpkgs.nixlore.dev>
+Subject: buildNpmPackage/fetch-npm-deps: support pnpm-lock.yaml files
+Date: Mon, 18 Mar 2024 09:04:00 +0000
+Message-ID: <296849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296848#issuecomment-2003256412
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296849
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wait, I think I got it.
+I'd like to build [this project](https://github.com/bash-lsp/bash-language-server) using `buildNpmPackage` with an `npmDepsHash`. I noticed it doesn't track a `package-lock.json`, but it tracks a `pnpm-lock.yaml` file, which seems to be of the same concept. It would have been ideal if this was supported seemlesly out of the box - without the user having to look up whether upstream uses this or the other file.
+
+cc @lilyinstarlight .
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/296849

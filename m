@@ -1,15 +1,17 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde/plasma/systemsettings: add some dependencies
-Date: Mon, 18 Mar 2024 05:31:45 +0000
-Message-ID: <296619.c2002961555@nixpkgs.nixlore.dev>
-In-Reply-To: <296619@nixpkgs.nixlore.dev>
-References: <296619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.67 -> 0.9.68
+Date: Mon, 18 Mar 2024 05:51:16 +0000
+Message-ID: <296629.r1942025468@nixpkgs.nixlore.dev>
+In-Reply-To: <296629@nixpkgs.nixlore.dev>
+References: <296629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296619#issuecomment-2002961555
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296629#pullrequestreview-1942025468
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whether we add qtsvg to qt6 apps is a question that we can discuss later. Would you consider approving this PR?
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

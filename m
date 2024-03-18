@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.36.0 -> 0.37.1, hyprlandPlugins.hy3: 0.36.0 -> 0.36.0-unstable-2024-03-06
-Date: Mon, 18 Mar 2024 05:29:45 +0000
-Message-ID: <296446.c2002959579@nixpkgs.nixlore.dev>
-In-Reply-To: <296446@nixpkgs.nixlore.dev>
-References: <296446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] backport idb-companion: init at 1.1.8
+Date: Mon, 18 Mar 2024 06:20:19 +0000
+Message-ID: <296440.merged.1710742819@nixpkgs.nixlore.dev>
+In-Reply-To: <296440@nixpkgs.nixlore.dev>
+References: <296440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296446#issuecomment-2002959579
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296440
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hy3 need update: https://github.com/outfoxxed/hy3/commit/a392bfd13caf865ccf6b9df6917b67cc3a054b82
+Merged into release-23.11 as 5d39f83d536ca7b0cc495691c9b77a5a91389b6c.

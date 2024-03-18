@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ospd-openvas: 22.6.2 -> 22.7.0
-Date: Mon, 18 Mar 2024 21:09:26 +0000
-Message-ID: <296518.r1944206223@nixpkgs.nixlore.dev>
-In-Reply-To: <296518@nixpkgs.nixlore.dev>
-References: <296518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.argparse: enable tests
+Date: Mon, 18 Mar 2024 21:14:09 +0000
+Message-ID: <296528.merged.1710796449@nixpkgs.nixlore.dev>
+In-Reply-To: <296528@nixpkgs.nixlore.dev>
+References: <296528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296518#pullrequestreview-1944206223
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296528
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 5fc8e8d7c46a506f149908b9d9fc381a48d2e65e.

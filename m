@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre2k: source is now tagged
-Date: Mon, 18 Mar 2024 21:55:25 +0000
-Message-ID: <297030.c2005114013@nixpkgs.nixlore.dev>
-In-Reply-To: <297030@nixpkgs.nixlore.dev>
-References: <297030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala: 0.56.14 -> 0.56.16
+Date: Mon, 18 Mar 2024 21:56:09 +0000
+Message-ID: <297008.c2005115053@nixpkgs.nixlore.dev>
+In-Reply-To: <297008@nixpkgs.nixlore.dev>
+References: <297008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297030#issuecomment-2005114013
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297008#issuecomment-2005115053
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is already in #291339. `gobject-introspection` is only needed with 0.56, so it probably shouldn't be included unconditionally, not that this would avoid many rebuilds now.
 
-  2 packages built:
-
-- pre2k
-- pre2k.dist
+Actually this made me look, we probably can finally drop having multiple versions of vala. `0.48` is at least still supported, but `0.54` is out of support and unused.

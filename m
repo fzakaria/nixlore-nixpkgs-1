@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tf-summarize: 0.3.8 -> 0.3.9
-Date: Mon, 18 Mar 2024 20:33:15 +0000
-Message-ID: <296862.merged.1710793995@nixpkgs.nixlore.dev>
-In-Reply-To: <296862@nixpkgs.nixlore.dev>
-References: <296862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.prayer-times-calculator: 0.0.10 -> 0.0.12
+Date: Mon, 18 Mar 2024 20:33:42 +0000
+Message-ID: <296858.merged.1710794022@nixpkgs.nixlore.dev>
+In-Reply-To: <296858@nixpkgs.nixlore.dev>
+References: <296858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296858
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 313bbe59cb11de20c36b20adc0bf85ece6fd1f9a.
+Merged into master as bc95dfa2cd774d98a07506b63de5e6f30b755cc5.

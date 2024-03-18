@@ -1,36 +1,17 @@
-From: "Celibistrial" <Celibistrial@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nbfc-linux: init at 0.1.15
-Date: Mon, 18 Mar 2024 06:48:31 +0000
-Message-ID: <296199.rc1527933192@nixpkgs.nixlore.dev>
-In-Reply-To: <296199.rc1527521111@nixpkgs.nixlore.dev>
-References: <296199@nixpkgs.nixlore.dev> <296199.rc1527521111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: Fix substituting to many `git` occurrences
+Date: Mon, 18 Mar 2024 07:33:04 +0000
+Message-ID: <296261.c2003102903@nixpkgs.nixlore.dev>
+In-Reply-To: <296261@nixpkgs.nixlore.dev>
+References: <296261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296199#discussion_r1527933192
-X-GitHub-Login: Celibistrial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296261#issuecomment-2003102903
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nb/nbfc-linux/package.nix b/pkgs/by-name/nb/nbfc-linux/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  hello,
-> +  fetchgit,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: let
-> +  buildFlags = ["PREFIX=$(out)" "confdir=/etc"];
-> +  installFlags = ["PREFIX=$out" "confdir=$out/etc"];
-> +in rec {
-> +  inherit buildFlags;
+> wouldn't a more proper fix be using `makeWrapper`?
 
-the buildFlags are needed, without them nbfc looks into /usr/local/share/nbfc/configs/  instead of $out/etc/nbfc/configs
-
-Without buildFlags
-```
-Mar 18 12:15:35 hp-pav systemd[1]: Started NoteBook FanControl service.
-Mar 18 12:15:35 hp-pav nbfc_service-start[96144]: Using 'HP Pavilion dk15' as model config
-Mar 18 12:15:35 hp-pav nbfc_service-start[96144]: /usr/local/share/nbfc/configs/HP Pavilion dk15.json: No such file or directory
-Mar 18 12:15:35 hp-pav systemd[1]: nbfc_service.service: Main process exited, code=exited, status=3/NOTIMPLEMENTED
-Mar 18 12:15:35 hp-pav systemd[1]: nbfc_service.service: Failed with result 'exit-code'.
-```
+I may be misremembering, but I don't think that works for this, as it's a plugin that's sourced, rather than a script that's executed. (Compare `zsh-forgit`, where there's a script that can be wrapped, that's separate to the plugin file: https://github.com/NixOS/nixpkgs/blob/master/pkgs/shells/zsh/zsh-forgit/default.nix#L42-L44)

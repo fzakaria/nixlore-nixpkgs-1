@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.macfsevents: normalize pname
-Date: Mon, 18 Mar 2024 23:50:55 +0000
-Message-ID: <297025.merged.1710805855@nixpkgs.nixlore.dev>
-In-Reply-To: <297025@nixpkgs.nixlore.dev>
-References: <297025@nixpkgs.nixlore.dev>
+Subject: Re: Electron apps to be built from source
+Date: Mon, 18 Mar 2024 23:52:24 +0000
+Message-ID: <296939.c2005342840@nixpkgs.nixlore.dev>
+In-Reply-To: <296939@nixpkgs.nixlore.dev>
+References: <296939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297025
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296939#issuecomment-2005342840
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e9880c6bc63e0d5baaf757c17ac15e7a9f46fdd.
+how did you obtain this list? quite sure there's a lot more than just the listed

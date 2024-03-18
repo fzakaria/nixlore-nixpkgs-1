@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] microcodeIntel: 20231114 -> 20240312
-Date: Mon, 18 Mar 2024 22:01:27 +0000
-Message-ID: <297043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microcodeIntel: 20231114 -> 20240312
+Date: Mon, 18 Mar 2024 22:01:28 +0000
+Message-ID: <297043.patch.921912aa8a34@nixpkgs.nixlore.dev>
+In-Reply-To: <297043@nixpkgs.nixlore.dev>
+References: <297043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297043/commits/921912aa8a34c8d25afed129ab347f7082bb6fe4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #295467.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6df0b0cb96754ea3353264501c82ff15d65a69bb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/297043
-base-commit: d5fa63a2c098c174ccbb8b4d32ed9a06ee052410
+ pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+index de51beb2cc18..6953bbca8963 100644
+--- a/pkgs/os-specific/linux/microcode/intel.nix
++++ b/pkgs/os-specific/linux/microcode/intel.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "microcode-intel";
+-  version = "20231114";
++  version = "20240312";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${version}";
+-    hash = "sha256-cZ7APDjwjarPCzk1HWxqIXdGwNOl6HG0KSCtffmEhx0=";
++    hash = "sha256-4ZSA+LVczfjZINXhImmFOCc/6kKNrrUQvrXPdOvMM8g=";
+   };
+ 
+   nativeBuildInputs = [ iucode-tool libarchive ];

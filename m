@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cilium-cli: 0.15.22 -> 0.15.23
-Date: Sun, 17 Mar 2024 22:51:30 +0000
-Message-ID: <290219.merged.1710715890@nixpkgs.nixlore.dev>
-In-Reply-To: <290219@nixpkgs.nixlore.dev>
-References: <290219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pterodactyl-wings and nixos/pterodactyl-wings: init at 1.11.8
+Date: Mon, 18 Mar 2024 03:51:21 +0000
+Message-ID: <290495.c2002880212@nixpkgs.nixlore.dev>
+In-Reply-To: <290495@nixpkgs.nixlore.dev>
+References: <290495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290219
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290495#issuecomment-2002880212
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaf57081ae24566870f3064dc9e0df5b8117af39.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3651

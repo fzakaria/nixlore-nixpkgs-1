@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.azure-mgmt-datafactory: 6.0.0 -> 6.1.0
-Date: Mon, 18 Mar 2024 15:34:14 +0000
-Message-ID: <296929.patch.7b52191a5671@nixpkgs.nixlore.dev>
-In-Reply-To: <296929@nixpkgs.nixlore.dev>
-References: <296929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: 1.0.31 -> 1.0.33
+Date: Mon, 18 Mar 2024 15:34:19 +0000
+Message-ID: <296689.c2004234011@nixpkgs.nixlore.dev>
+In-Reply-To: <296689@nixpkgs.nixlore.dev>
+References: <296689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296929/commits/7b52191a56712353e14b7adcb74d343df553008d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296689#issuecomment-2004234011
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-datafactory_6.1.0/sdk/datafactory/azure-mgmt-datafactory
----
- .../python-modules/azure-mgmt-datafactory/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+![image](https://github.com/NixOS/nixpkgs/assets/7442383/f802fe8e-ae06-4ba2-9570-cb58e37494e7)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-index 748f1423e59e..7f760eecf397 100644
---- a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-datafactory";
--  version = "6.0.0";
-+  version = "6.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0B+K8u9M/z3edwlc8LNR8DeqV9y6vIVCmevoUIWN0YM=";
-+    hash = "sha256-9WMsfVh9ca/nbbTPVuj1BwhIv6kGZlPbTzqzhvadBps=";
-   };
- 
-   nativeBuildInputs = [
+uhm okay 😂

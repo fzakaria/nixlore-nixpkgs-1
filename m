@@ -1,40 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.azure-mgmt-batch: 17.2.0 -> 17.3.0
-Date: Mon, 18 Mar 2024 15:34:37 +0000
-Message-ID: <296932.patch.21ca99d88265@nixpkgs.nixlore.dev>
-In-Reply-To: <296932@nixpkgs.nixlore.dev>
-References: <296932@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/20] python312Packages.grpclib: 0.4.4 -> 0.4.7
+Date: Mon, 18 Mar 2024 15:34:38 +0000
+Message-ID: <296931.patch.2a95659c3804@nixpkgs.nixlore.dev>
+In-Reply-To: <296931@nixpkgs.nixlore.dev>
+References: <296931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296932/commits/21ca99d882653f897d165649ccf2624ef5c142d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296931/commits/2a95659c3804ae27d6fb475b178ba83e4014d23c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/tree/azure-mgmt-batch_17.3.0/sdk/batch/azure-mgmt-batch
+Diff: https://github.com/vmagamedov/grpclib/compare/refs/tags/v0.4.4...v0.4.7
+
+Changelog: https://github.com/vmagamedov/grpclib/blob/v0.4.7/docs/changelog/index.rst
 ---
- pkgs/development/python-modules/azure-mgmt-batch/default.nix | 4 ++--
+ pkgs/development/python-modules/grpclib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-batch/default.nix b/pkgs/development/python-modules/azure-mgmt-batch/default.nix
-index 189aa05c8056..64cfffff110a 100644
---- a/pkgs/development/python-modules/azure-mgmt-batch/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-batch/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/grpclib/default.nix b/pkgs/development/python-modules/grpclib/default.nix
+index b60c1c83fb97..d88500f6a296 100644
+--- a/pkgs/development/python-modules/grpclib/default.nix
++++ b/pkgs/development/python-modules/grpclib/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-batch";
--  version = "17.2.0";
-+  version = "17.3.0";
+   pname = "grpclib";
+-  version = "0.4.4";
++  version = "0.4.7";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ihXjijfW5OzilXPegIxaiSdsmfJSDqHzUrhqcEyJhY0=";
-+    hash = "sha256-/JSIGmrNuKlTPzcbb3stPq6heJ65VQFLJKkI1t/nWZE=";
+   disabled = pythonOlder "3.7";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "vmagamedov";
+     repo = "grpclib";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-bCLyBfsNdIGdpz9l/r2iYIQ5TitKmsctekeOthIkXhw=";
++    hash = "sha256-5221hVjD0TynCsTdruiUZkTsb7uOi49tZ8M/YqdWreE=";
    };
  
-   nativeBuildInputs = [
+   build-system = [ setuptools ];

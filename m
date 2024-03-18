@@ -1,15 +1,15 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtsvg: add mingw support
-Date: Mon, 18 Mar 2024 18:24:20 +0000
-Message-ID: <296184.c2004636848@nixpkgs.nixlore.dev>
-In-Reply-To: <296184@nixpkgs.nixlore.dev>
-References: <296184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: Fix substituting to many `git` occurrences
+Date: Mon, 18 Mar 2024 20:24:33 +0000
+Message-ID: <296261.c2004909987@nixpkgs.nixlore.dev>
+In-Reply-To: <296261@nixpkgs.nixlore.dev>
+References: <296261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296184#issuecomment-2004636848
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296261#issuecomment-2004909987
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgs.pkgsCross.mingwW64.qt6.qtsvg
+@deejayem perhaps #293076 could be useful to replace commands in a way that is aware of syntax?

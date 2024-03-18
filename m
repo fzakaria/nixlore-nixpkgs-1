@@ -1,40 +1,30 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdwarf: 0.9.0 -> 0.9.2
-Date: Mon, 18 Mar 2024 22:29:00 +0000
-Message-ID: <297049.patch.933dd4ce289d@nixpkgs.nixlore.dev>
-In-Reply-To: <297049@nixpkgs.nixlore.dev>
-References: <297049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coapthon3: normalize pname
+Date: Mon, 18 Mar 2024 22:31:21 +0000
+Message-ID: <297021.c2005161145@nixpkgs.nixlore.dev>
+In-Reply-To: <297021@nixpkgs.nixlore.dev>
+References: <297021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297049/commits/933dd4ce289d68505018f79baa09052344850138
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297021#issuecomment-2005161145
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-2002 (DW202402-002), DW202402-001, DW202402-003
-and DW202403-001.
+Result of `nixpkgs-review pr 297021` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changes:
-https://github.com/davea42/libdwarf-code/releases/tag/v0.9.1
-https://github.com/davea42/libdwarf-code/releases/tag/v0.9.2
----
- pkgs/development/libraries/libdwarf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  12 packages built:
 
-diff --git a/pkgs/development/libraries/libdwarf/default.nix b/pkgs/development/libraries/libdwarf/default.nix
-index 006933a4de03..b4bccdf30ef3 100644
---- a/pkgs/development/libraries/libdwarf/default.nix
-+++ b/pkgs/development/libraries/libdwarf/default.nix
-@@ -4,9 +4,9 @@
- }:
- 
- callPackage ./common.nix rec {
--  version = "0.9.0";
-+  version = "0.9.2";
-   url = "https://www.prevanders.net/libdwarf-${version}.tar.xz";
--  hash = "sha512-KC2Q38nacE62SkuhFB8q5mD+6xS78acjdzhmmOMSSSi0SmkU2OiOYUGrCINc5yOtCQqFOtV9vLQ527pXJV+1iQ==";
-+  hash = "sha512-9QK22kuW1ZYtoRl8SuUiv9soWElsSvGYEJ2ETgAhMYyypevJyM+fwuRDmZfKlUXGUMpPKPDZbLZrBcm4m5jy+A==";
-   buildInputs = [ zlib zstd ];
-   knownVulnerabilities = [];
- }
+- python311Packages.coapthon3
+- python311Packages.coapthon3.dist
+- python311Packages.py-air-control
+- python311Packages.py-air-control-exporter
+- python311Packages.py-air-control-exporter.dist
+- python311Packages.py-air-control.dist
+- python312Packages.coapthon3
+- python312Packages.coapthon3.dist
+- python312Packages.py-air-control
+- python312Packages.py-air-control-exporter
+- python312Packages.py-air-control-exporter.dist
+- python312Packages.py-air-control.dist

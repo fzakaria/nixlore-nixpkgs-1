@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.stpphawkes: fixed build
-Date: Sun, 17 Mar 2024 22:11:43 +0000
-Message-ID: <289309.merged.1710713503@nixpkgs.nixlore.dev>
-In-Reply-To: <289309@nixpkgs.nixlore.dev>
-References: <289309@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: workDir doesn't work
+Date: Mon, 18 Mar 2024 07:14:31 +0000
+Message-ID: <289422.c2003076499@nixpkgs.nixlore.dev>
+In-Reply-To: <289422@nixpkgs.nixlore.dev>
+References: <289422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289309
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289422#issuecomment-2003076499
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec2d0b8d88d0c10c45b95a2bc70a0f46d205ba16.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/github-runner-seeking-advice/41719/1

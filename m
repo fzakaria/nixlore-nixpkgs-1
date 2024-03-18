@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pacu: init at 1.5.2
-Date: Mon, 18 Mar 2024 21:33:10 +0000
-Message-ID: <296955.merged.1710797590@nixpkgs.nixlore.dev>
-In-Reply-To: <296955@nixpkgs.nixlore.dev>
-References: <296955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.oracledb: 2.0.1 -> 2.1.0
+Date: Mon, 18 Mar 2024 21:33:53 +0000
+Message-ID: <296995.merged.1710797633@nixpkgs.nixlore.dev>
+In-Reply-To: <296995@nixpkgs.nixlore.dev>
+References: <296995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296995
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48e8eee7122b2da8683bc5c6ff2796fba0065382.
+Merged into master as 8dc6323e07c3eaca3fb82170e329fd336324aeb1.

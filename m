@@ -1,56 +1,21 @@
-From: "K900" <me@0upti.me>
+From: "kane50613" <kane50613@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corectrl: 1.3.11 -> 1.4.0
-Date: Mon, 18 Mar 2024 16:07:40 +0000
-Message-ID: <296941.patch.91d4f204591c@nixpkgs.nixlore.dev>
-In-Reply-To: <296941@nixpkgs.nixlore.dev>
-References: <296941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: 1.0.31 -> 1.0.33
+Date: Mon, 18 Mar 2024 16:07:49 +0000
+Message-ID: <296689.c2004337204@nixpkgs.nixlore.dev>
+In-Reply-To: <296689@nixpkgs.nixlore.dev>
+References: <296689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296941/commits/91d4f204591ce9a05bbc73f896656ff966705d92
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296689#issuecomment-2004337204
+X-GitHub-Login: kane50613
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/corectrl/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> > releasing faster than approving 💀
+> 
+> well, someone has to spare ones free time to review this :D and even then it takes some time to make its way to unstable
+> 
+> But it's quite funny how the sorting on the Bun blog broke by these releases
 
-diff --git a/pkgs/applications/misc/corectrl/default.nix b/pkgs/applications/misc/corectrl/default.nix
-index 117bd24152e6..a7397da8d7cf 100644
---- a/pkgs/applications/misc/corectrl/default.nix
-+++ b/pkgs/applications/misc/corectrl/default.nix
-@@ -9,6 +9,8 @@
- , glxinfo
- , polkit
- , procps
-+, pugixml
-+, spdlog
- , util-linux
- , vulkan-tools
- , qtbase
-@@ -23,13 +25,13 @@
- 
- stdenv.mkDerivation rec{
-   pname = "corectrl";
--  version = "1.3.11";
-+  version = "1.4.0";
- 
-   src = fetchFromGitLab {
-     owner = "corectrl";
-     repo = "corectrl";
-     rev = "v${version}";
--    sha256 = "sha256-yca9qzYJlOQak6IMNewgUe+KSUUypj/lLUGGw6R90Ws=";
-+    sha256 = "sha256-zTH7iSPN7VIhXvWFndOulvGnfUZ+uGWnW53WcnSW+e4=";
-   };
-   patches = [
-     ./polkit-dir.patch
-@@ -47,6 +49,8 @@ stdenv.mkDerivation rec{
-     glxinfo
-     polkit
-     procps
-+    pugixml
-+    spdlog
-     util-linux
-     vulkan-tools
-     qtbase
+im just joking 😄 thanks you guys making this awesome project to let us ship faster ❤️

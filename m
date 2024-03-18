@@ -1,20 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-update: 1.2.0 -> 1.3.0
-Date: Mon, 18 Mar 2024 15:42:53 +0000
-Message-ID: <296922.c2004266011@nixpkgs.nixlore.dev>
-In-Reply-To: <296922@nixpkgs.nixlore.dev>
-References: <296922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surge-xt: fix shifting hash
+Date: Mon, 18 Mar 2024 15:43:05 +0000
+Message-ID: <296917.r1943474443@nixpkgs.nixlore.dev>
+In-Reply-To: <296917@nixpkgs.nixlore.dev>
+References: <296917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296922#issuecomment-2004266011
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296917#pullrequestreview-1943474443
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296922` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+This is good for me, tested the standalone binaries and they run fine, and this also fixes correctly the shifting hash issue.
 
-- nix-update
-- nix-update.dist
+Reviewed-by: tobiasBora <tobiasBora@users.noreply.github.com>

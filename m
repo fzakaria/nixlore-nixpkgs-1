@@ -1,29 +1,23 @@
 From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] engelsystem: cleanup
-Date: Mon, 18 Mar 2024 16:04:45 +0000
-Message-ID: <296921.rc1528845953@nixpkgs.nixlore.dev>
-In-Reply-To: <296921.rc1528840072@nixpkgs.nixlore.dev>
-References: <296921@nixpkgs.nixlore.dev> <296921.rc1528840072@nixpkgs.nixlore.dev>
+Date: Mon, 18 Mar 2024 16:04:59 +0000
+Message-ID: <296921.rc1528846382@nixpkgs.nixlore.dev>
+In-Reply-To: <296921.rc1528836931@nixpkgs.nixlore.dev>
+References: <296921@nixpkgs.nixlore.dev> <296921.rc1528836931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296921#discussion_r1528845953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296921#discussion_r1528846382
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/engelsystem/default.nix b/pkgs/servers/web-apps/engelsystem/default.nix
-> @@ -39,13 +41,13 @@ stdenv.mkDerivation rec {
-> [...]
->      description =
->        "Coordinate your volunteers in teams, assign them to work shifts or let them decide for themselves when and where they want to help with what";
->      homepage = "https://engelsystem.de";
-> -    changelog = "https://github.com/engelsystem/engelsystem/releases/tag/v${version}";
->      license = licenses.gpl2;
-> -    maintainers = with maintainers; [ kloenk ];
->      mainProgram = "migrate";
-> +    maintainers = with maintainers; [ kloenk ];
+> diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
+> @@ -101,7 +99,7 @@ in {
+>        '';
+>  
+>      services.phpfpm.pools.engelsystem = {
+> -      phpPackage = phpExt;
+> +      phpPackage = pkgs.php;
 
-If you say so :)
-
-Removed.
+You are right! Removed.

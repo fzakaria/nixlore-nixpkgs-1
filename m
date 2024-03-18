@@ -1,89 +1,111 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] python311Packages.sigstore: format with nixfmt
-Date: Mon, 18 Mar 2024 15:34:46 +0000
-Message-ID: <296931.patch.5d6600423984@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] python311Packages.nats-py: format with nixfmt
+Date: Mon, 18 Mar 2024 15:34:47 +0000
+Message-ID: <296931.patch.77502bb56ecc@nixpkgs.nixlore.dev>
 In-Reply-To: <296931@nixpkgs.nixlore.dev>
 References: <296931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296931/commits/5d660042398435e5436fcc39857e7681b92d758a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296931/commits/77502bb56ecc6aec14dc2bc02fde1858ed08132b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sigstore/default.nix       | 49 +++++++++----------
- 1 file changed, 23 insertions(+), 26 deletions(-)
+ .../python-modules/nats-py/default.nix        | 67 +++++++++----------
+ 1 file changed, 30 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sigstore/default.nix b/pkgs/development/python-modules/sigstore/default.nix
-index 0bdfb0e83af4..804e2fb69d89 100644
---- a/pkgs/development/python-modules/sigstore/default.nix
-+++ b/pkgs/development/python-modules/sigstore/default.nix
-@@ -1,23 +1,24 @@
+diff --git a/pkgs/development/python-modules/nats-py/default.nix b/pkgs/development/python-modules/nats-py/default.nix
+index 93cb33f9fd07..24c844550213 100644
+--- a/pkgs/development/python-modules/nats-py/default.nix
++++ b/pkgs/development/python-modules/nats-py/default.nix
+@@ -1,15 +1,16 @@
 -{ lib
--, appdirs
+-, stdenv
+-, aiohttp
 -, buildPythonPackage
--, cryptography
+-, ed25519
 -, fetchFromGitHub
--, flit-core
--, id
--, importlib-resources
--, pretend
--, pydantic
--, pyjwt
--, pyopenssl
+-, nats-server
+-, nkeys
 -, pytestCheckHook
 -, pythonOlder
--, requests
--, rich
--, securesystemslib
--, sigstore-protobuf-specs
--, sigstore-rekor-types
--, tuf
+-, setuptools
+-, uvloop
 +{
 +  lib,
-+  appdirs,
++  stdenv,
++  aiohttp,
 +  buildPythonPackage,
-+  cryptography,
++  ed25519,
 +  fetchFromGitHub,
-+  flit-core,
-+  id,
-+  importlib-resources,
-+  pretend,
-+  pydantic,
-+  pyjwt,
-+  pyopenssl,
++  nats-server,
++  nkeys,
 +  pytestCheckHook,
 +  pythonOlder,
-+  requests,
-+  rich,
-+  securesystemslib,
-+  sigstore-protobuf-specs,
-+  sigstore-rekor-types,
-+  tuf,
++  setuptools,
++  uvloop,
  }:
  
  buildPythonPackage rec {
-@@ -34,9 +35,7 @@ buildPythonPackage rec {
-     hash = "sha256-lqmrM4r1yPVCcvWNC9CKYMyryuIyliI2Y+TAYgAwA1Y=";
+@@ -26,21 +27,13 @@ buildPythonPackage rec {
+     hash = "sha256-5lvdt1JbOmdts0CYU00bSmv0LsMQsOe//yUgyevBULE=";
    };
  
--  build-system = [
--    flit-core
+-  nativeBuildInputs = [
+-    setuptools
 -  ];
-+  build-system = [ flit-core ];
++  nativeBuildInputs = [ setuptools ];
  
-   dependencies = [
-     appdirs
-@@ -63,9 +62,7 @@ buildPythonPackage rec {
-     export HOME=$(mktemp -d)
-   '';
+-  propagatedBuildInputs = [
+-    ed25519
+-  ];
++  propagatedBuildInputs = [ ed25519 ];
+ 
+   passthru.optional-dependencies = {
+-    aiohttp = [
+-      aiohttp
+-    ];
+-    nkeys = [
+-      nkeys
+-    ];
++    aiohttp = [ aiohttp ];
++    nkeys = [ nkeys ];
+     # fast_parse = [
+     #   fast-mail-parser
+     # ];
+@@ -52,20 +45,20 @@ buildPythonPackage rec {
+     uvloop
+   ];
+ 
+-  disabledTests = [
+-    # AssertionError: assert 5 == 0
+-    "test_pull_subscribe_limits"
+-    "test_fetch_n"
+-    "test_subscribe_no_echo"
+-    "test_stream_management"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    "test_subscribe_iterate_next_msg"
+-    "test_buf_size_force_flush_timeout"
+-  ];
++  disabledTests =
++    [
++      # AssertionError: assert 5 == 0
++      "test_pull_subscribe_limits"
++      "test_fetch_n"
++      "test_subscribe_no_echo"
++      "test_stream_management"
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      "test_subscribe_iterate_next_msg"
++      "test_buf_size_force_flush_timeout"
++    ];
  
 -  pythonImportsCheck = [
--    "sigstore"
+-    "nats"
 -  ];
-+  pythonImportsCheck = [ "sigstore" ];
++  pythonImportsCheck = [ "nats" ];
  
-   disabledTests = [
-     # Tests require network access
+   meta = with lib; {
+     description = "Python client for NATS.io";

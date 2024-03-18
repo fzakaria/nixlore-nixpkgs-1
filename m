@@ -1,22 +1,27 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.greatfet: normalize pname
-Date: Mon, 18 Mar 2024 22:45:05 +0000
-Message-ID: <297023.c2005180286@nixpkgs.nixlore.dev>
-In-Reply-To: <297023@nixpkgs.nixlore.dev>
-References: <297023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ltpycld2: normalize pname
+Date: Mon, 18 Mar 2024 22:47:36 +0000
+Message-ID: <297024.c2005187302@nixpkgs.nixlore.dev>
+In-Reply-To: <297024@nixpkgs.nixlore.dev>
+References: <297024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297023#issuecomment-2005180286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297024#issuecomment-2005187302
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297023` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 297024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
 
   4 packages built:
 
-- python311Packages.greatfet
-- python311Packages.greatfet.dist
-- python312Packages.greatfet
-- python312Packages.greatfet.dist
+- python311Packages.ltpycld2
+- python311Packages.ltpycld2.dist
+- python312Packages.ltpycld2
+- python312Packages.ltpycld2.dist

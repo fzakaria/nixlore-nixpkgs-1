@@ -1,19 +1,26 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/garage: add env-var wrapper for admin cli
-Date: Mon, 18 Mar 2024 20:39:14 +0000
-Message-ID: <294542.r1944144513@nixpkgs.nixlore.dev>
-In-Reply-To: <294542@nixpkgs.nixlore.dev>
-References: <294542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.clickhouse-driver: 0.2.5 -> 0.2.7, add support for python 3.12
+Date: Mon, 18 Mar 2024 21:13:52 +0000
+Message-ID: <294106.c2005001698@nixpkgs.nixlore.dev>
+In-Reply-To: <294106@nixpkgs.nixlore.dev>
+References: <294106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294542#pullrequestreview-1944144513
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294106#issuecomment-2005001698
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 294106` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have some few comments here and there to address, other than that, LGTM.
+  8 packages built:
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+- python311Packages.clickhouse-cityhash
+- python311Packages.clickhouse-cityhash.dist
+- python311Packages.clickhouse-driver
+- python311Packages.clickhouse-driver.dist
+- python312Packages.clickhouse-cityhash
+- python312Packages.clickhouse-cityhash.dist
+- python312Packages.clickhouse-driver
+- python312Packages.clickhouse-driver.dist

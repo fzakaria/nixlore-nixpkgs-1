@@ -1,33 +1,27 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Mon, 18 Mar 2024 17:03:23 +0000
-Message-ID: <293058.rc1528941758@nixpkgs.nixlore.dev>
-In-Reply-To: <293058.rc1527563030@nixpkgs.nixlore.dev>
-References: <293058@nixpkgs.nixlore.dev> <293058.rc1527563030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] srgn: init at 0.10.2
+Date: Mon, 18 Mar 2024 20:42:13 +0000
+Message-ID: <293076.rc1529248231@nixpkgs.nixlore.dev>
+In-Reply-To: <293076.patch.4c8c30b01663@nixpkgs.nixlore.dev>
+References: <293076@nixpkgs.nixlore.dev> <293076.patch.4c8c30b01663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1528941758
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293076#discussion_r1529248231
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-> @@ -0,0 +1,120 @@
+> diff --git a/pkgs/by-name/sr/srgn/package.nix b/pkgs/by-name/sr/srgn/package.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  # The CMakeList has relative directory paths that cause malformation of the path. https://github.com/Meumeu/WiVRn/issues/47
-> +  # What it is: ../../..//nix/store/...
-> +  # What it should be: ../../../../nix/store/...
-> +  # Details about the required path here (Section 3): https://monado.freedesktop.org/valve-index-setup.html
-> +  patchPhase = ''
-> +    substituteInPlace ./server/CMakeLists.txt \
-> +      --replace "../../../" "../../../.."
-> +  '';
+> +    hash = "sha256-qUkuE0Tws7pl0Hd9Dsi6+V74ErCv+BwdvTdCbvAjgIc=";
+> +  };
+> +
+> +  cargoHash = "sha256-B0epxhyPoImoclQRQHVgKPxnEdb8ER2mjJgse7FtgqU=";
+> +
+> +  meta = with lib; {
+> +    description = "A code surgeon for precise text and code transplantation.";
+> +    homepage = "https://github.com/NixOS/nixpkgs/issues/293066";
 
-> Is it a steam game? `/etc` is being overridden by a container. Home dir is passed through, and WiVRn sets the active_runtime there once a client is connected and Monado is started.
-
-Yep, any game run through Steam.
-
-Running xrgears from the CLI works fine with the /etc path.
-
-I guess because this module technically does as it should, this is something that would need to be patched on the Steam side.
+i'm not sure this is the right website 🤔

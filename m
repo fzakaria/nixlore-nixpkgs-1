@@ -1,38 +1,58 @@
 From: "Casey Link" <unnamedrambler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add ramblurr
-Date: Mon, 18 Mar 2024 09:10:51 +0000
-Message-ID: <296852.patch.ab7e0e63841e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] microsocks: init at 1.0.4
+Date: Mon, 18 Mar 2024 09:10:52 +0000
+Message-ID: <296852.patch.4d16584c4140@nixpkgs.nixlore.dev>
 In-Reply-To: <296852@nixpkgs.nixlore.dev>
 References: <296852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852/commits/ab7e0e63841e4019a690d4c23f4ab30c697eef20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852/commits/4d16584c41403847d2e9689e6a2f28a96e26fe9b
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/mi/microsocks/package.nix | 33 ++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/mi/microsocks/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 425b7352172a..efa9064bab50 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16173,6 +16173,15 @@
-     githubId = 104558;
-     name = "Benjamin Saunders";
-   };
-+  ramblurr = {
-+    name = "Casey Link";
-+    email = "nix@caseylink.com";
-+    github = "Ramblurr";
-+    githubId = 14830;
-+    keys = [{
-+      fingerprint = "978C 4D08 058B A26E B97C  B518 2078 2DBC ACFA ACDA";
-+    }];
+diff --git a/pkgs/by-name/mi/microsocks/package.nix b/pkgs/by-name/mi/microsocks/package.nix
+new file mode 100644
+index 000000000000..8c773bc1c3fe
+--- /dev/null
++++ b/pkgs/by-name/mi/microsocks/package.nix
+@@ -0,0 +1,33 @@
++{ stdenv,
++  fetchFromGitHub,
++  lib,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "microsocks";
++  version = "1.0.4";
++
++  src = fetchFromGitHub {
++    owner = "rofl0r";
++    repo = "microsocks";
++    rev = "v${version}";
++    hash = "sha256-cB2XMWjoZ1zLAmAfl/nqjdOyBDKZ+xtlEmqsZxjnFn0=";
 +  };
-   ramkromberg = {
-     email = "ramkromberg@mail.com";
-     github = "RamKromberg";
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm 755 microsocks -t $out/bin/
++
++    runHook postInstall
++  '';
++
++  meta = {
++    changelog = "https://github.com/rofl0r/microsocks/releases/tag/v${version}";
++    description = "Tiny, portable SOCKS5 server with very moderate resource usage";
++    homepage = "https://github.com/rofl0r/microsocks";
++    license = lib.licenses.mit;
++    mainProgram = "microsocks";
++    maintainers = with lib.maintainers; [ ramblurr ];
++  };
++}

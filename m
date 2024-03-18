@@ -1,31 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastqc: init at 0.12.1
-Date: Mon, 18 Mar 2024 15:21:31 +0000
-Message-ID: <294891.rc1528768812@nixpkgs.nixlore.dev>
-In-Reply-To: <294891.patch.00af52229ec3@nixpkgs.nixlore.dev>
-References: <294891@nixpkgs.nixlore.dev> <294891.patch.00af52229ec3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] citrix_workspace: 23.11.0.82 -> 24.2.0.65; remove EOL versions
+Date: Mon, 18 Mar 2024 18:16:02 +0000
+Message-ID: <294920.c2004621226@nixpkgs.nixlore.dev>
+In-Reply-To: <294920@nixpkgs.nixlore.dev>
+References: <294920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294891#discussion_r1528768812
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294920#issuecomment-2004621226
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastqc/package.nix b/pkgs/by-name/fa/fastqc/package.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +    # Freedesktop doesn't support windows ICO files. Use imagemagick to convert it to PNG
-> +    convert $out/FastQC/fastqc_icon.ico $out/share/icons/fastqc.png
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  preFixup = ''
-> +    makeWrapper $out/FastQC/fastqc $out/bin/fastqc --prefix PATH : ${jre}/bin
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    makeWrapper $out/FastQC/fastqc $out/bin/fastqc --set JAVA_HOME ${jre}
-```
-Looking at other packages, it seems common to set `JAVA_HOME`.
-Besides this, LGTM.
+https://discourse.nixos.org/t/i-am-unable-to-load-latest-version-of-citrix-workspace-package/41765/1

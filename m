@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-datafactory: 6.0.0 -> 6.1.0
-Date: Mon, 18 Mar 2024 16:18:52 +0000
-Message-ID: <296929.c2004361629@nixpkgs.nixlore.dev>
-In-Reply-To: <296929@nixpkgs.nixlore.dev>
-References: <296929@nixpkgs.nixlore.dev>
+Subject: Re: asusd-user service fails to start - core dump
+Date: Mon, 18 Mar 2024 16:19:54 +0000
+Message-ID: <296743.c2004364017@nixpkgs.nixlore.dev>
+In-Reply-To: <296743@nixpkgs.nixlore.dev>
+References: <296743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296929#issuecomment-2004361629
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296743#issuecomment-2004364017
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.azure-mgmt-datafactory
-- python311Packages.azure-mgmt-datafactory.dist
-- python312Packages.azure-mgmt-datafactory
-- python312Packages.azure-mgmt-datafactory.dist
+That is absolutely not going to work. asusd only works on laptops. The desktop motherboards are not in scope for it.

@@ -1,26 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyduotecno: 2024.1.2 -> 2024.3.0
-Date: Mon, 18 Mar 2024 17:46:07 +0000
-Message-ID: <296758.c2004561901@nixpkgs.nixlore.dev>
-In-Reply-To: <296758@nixpkgs.nixlore.dev>
-References: <296758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
+Date: Mon, 18 Mar 2024 17:47:10 +0000
+Message-ID: <296867.rc1529003568@nixpkgs.nixlore.dev>
+In-Reply-To: <296867.patch.f6dc8ef448e5@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev> <296867.patch.f6dc8ef448e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296758#issuecomment-2004561901
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#discussion_r1529003568
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296758` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -62,10 +62,26 @@ let
+> [...]
+> +
+> +      # Export known printks in debugfs
+> +      PRINTK_INDEX              = whenAtLeast "5.15" yes;
+>      };
+>  
+>      power-management = {
+> -      CPU_FREQ_DEFAULT_GOV_PERFORMANCE = yes;
+> +      CPU_FREQ_DEFAULT_GOV_SCHEDUTIL   = yes;
 
-  1 package failed to build:
-
-- home-assistant-component-tests.duotecno
-
-  4 packages built:
-
-- python311Packages.pyduotecno
-- python311Packages.pyduotecno.dist
-- python312Packages.pyduotecno
-- python312Packages.pyduotecno.dist
+This seems upstream default now anyway, so probably a good change.

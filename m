@@ -1,28 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bpemb: init at 0.3.5
-Date: Mon, 18 Mar 2024 15:34:35 +0000
-Message-ID: <295263.rc1528790622@nixpkgs.nixlore.dev>
-In-Reply-To: <295263.patch.ec76cd9f7821@nixpkgs.nixlore.dev>
-References: <295263@nixpkgs.nixlore.dev> <295263.patch.ec76cd9f7821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nawk: 20230911 -> 20240311
+Date: Mon, 18 Mar 2024 15:41:27 +0000
+Message-ID: <295425.rc1528805452@nixpkgs.nixlore.dev>
+In-Reply-To: <295425.rc1528241386@nixpkgs.nixlore.dev>
+References: <295425@nixpkgs.nixlore.dev> <295425.rc1528241386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295263#discussion_r1528790622
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295425#discussion_r1528805452
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bpemb/default.nix b/pkgs/development/python-modules/bpemb/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/by-name/na/nawk/package.nix b/pkgs/by-name/na/nawk/package.nix
+> @@ -8,13 +8,13 @@
 > [...]
-> +    numpy
-> +    requests
-> +    sentencepiece
-> +    tqdm
-> +  ];
-> +
-> +  # pypi builds no tests...
-> +  doCheck = false;
+>    pname = "nawk";
+> -  version = "20230911";
+> +  version = "20240311";
+>  
+>    src = fetchFromGitHub {
+>      owner = "onetrueawk";
+>      repo = "awk";
+>      rev = "2ndEdition";
 
-Can we fetch the source from GitHub?
-It would be a good idea to suggest to upstream to add git tag if necessary.
+Ohai @yayayayaka 👋😃 Thanks for catching this!

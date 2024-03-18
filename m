@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aadcg" <aadcg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosa: init at 1.2.35
-Date: Sun, 17 Mar 2024 23:04:35 +0000
-Message-ID: <279891.rc1527635927@nixpkgs.nixlore.dev>
-In-Reply-To: <279891.patch.4cb5b43a566e@nixpkgs.nixlore.dev>
-References: <279891@nixpkgs.nixlore.dev> <279891.patch.4cb5b43a566e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_flatpak-builder_1.2.3_=E2=86=92_1.4.0?=
+Date: Mon, 18 Mar 2024 08:55:15 +0000
+Message-ID: <279784.c2003233271@nixpkgs.nixlore.dev>
+In-Reply-To: <279784@nixpkgs.nixlore.dev>
+References: <279784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279891#discussion_r1527635927
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279784#issuecomment-2003233271
+X-GitHub-Login: aadcg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rosa/package.nix b/pkgs/by-name/ro/rosa/package.nix
-> @@ -0,0 +1,38 @@
-> +{ lib, buildGoModule, fetchFromGitHub, installShellFiles, stdenv, testers, rosa, go }:
-
-```suggestion
-{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, rosa }:
-```
+Closed by #280152.

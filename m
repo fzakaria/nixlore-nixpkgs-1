@@ -1,22 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-compute: 30.5.0 -> 30.6.0
-Date: Mon, 18 Mar 2024 17:23:13 +0000
-Message-ID: <296927.c2004515354@nixpkgs.nixlore.dev>
-In-Reply-To: <296927@nixpkgs.nixlore.dev>
-References: <296927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.hardhat-nvim: add dependencies
+Date: Mon, 18 Mar 2024 17:25:53 +0000
+Message-ID: <296902.rc1528975041@nixpkgs.nixlore.dev>
+In-Reply-To: <296902.patch.bd3d46a43c8a@nixpkgs.nixlore.dev>
+References: <296902@nixpkgs.nixlore.dev> <296902.patch.bd3d46a43c8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296927#issuecomment-2004515354
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296902#discussion_r1528975041
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -668,6 +668,10 @@
+>      dependencies = with self; [ guard-collection ];
+>    };
+>  
+> +  hardhat-nvim = super.hardhat-nvim.overrideAttrs {
+> +    dependencies = with self; [ plenary-nvim ];
 
-  4 packages built:
-
-- python311Packages.azure-mgmt-compute
-- python311Packages.azure-mgmt-compute.dist
-- python312Packages.azure-mgmt-compute
-- python312Packages.azure-mgmt-compute.dist
+self.plenary-nvim would have been better

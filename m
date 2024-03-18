@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.cry: 1.0.2 -> 1.0.3
-Date: Mon, 18 Mar 2024 17:49:47 +0000
-Message-ID: <296967.patch.8362f8da098a@nixpkgs.nixlore.dev>
-In-Reply-To: <296967@nixpkgs.nixlore.dev>
-References: <296967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
+Date: Mon, 18 Mar 2024 17:50:05 +0000
+Message-ID: <296867.rc1529006857@nixpkgs.nixlore.dev>
+In-Reply-To: <296867.patch.f6dc8ef448e5@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev> <296867.patch.f6dc8ef448e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296967/commits/8362f8da098ac0075bd8c18ce7d2adf9c4a62aaf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#discussion_r1529006857
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/cry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -136,6 +180,16 @@ let
+> [...]
+> +
+> +      # Collect ECC errors and retire pages that fail too often
+> +      RAS_CEC                   = yes;
+> +    } // optionalAttrs (stdenv.is32bit) {
+> +      # Enable access to the full memory range (aka PAE) on 32-bit architectures
+> +      # This check isn't super accurate but it's close enough
+> +      HIGHMEM                   = option yes;
+> +      BOUNCE                    = option yes;
 
-diff --git a/pkgs/development/ocaml-modules/cry/default.nix b/pkgs/development/ocaml-modules/cry/default.nix
-index e4339ef7563b..83a1d269060e 100644
---- a/pkgs/development/ocaml-modules/cry/default.nix
-+++ b/pkgs/development/ocaml-modules/cry/default.nix
-@@ -2,13 +2,13 @@
- 
- buildDunePackage rec {
-   pname = "cry";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-cry";
-     rev = "v${version}";
--    hash = "sha256-wtilYOUOHElW8ZVxolMNomvT//ho2tACmoubEvU2bpQ=";
-+    hash = "sha256-ea6f2xTVmYekPmzAKasA9mNG4Voxw2MCkfZ9LB9gwbo=";
-   };
- 
-   postPatch = ''
+Do these even do anything? At least `BOUNCE` seems to be upstream default anyway if I understand the kconfig files correctly.

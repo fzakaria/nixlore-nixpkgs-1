@@ -1,52 +1,63 @@
-From: "pks-t" <pks-t@users.noreply.github.com>
+From: "Patrick Steinhardt" <ps@pks.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar: fix build without cava support
-Date: Mon, 18 Mar 2024 10:03:51 +0000
-Message-ID: <296865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar: fix build without cava support
+Date: Mon, 18 Mar 2024 10:03:52 +0000
+Message-ID: <296865.patch.6e3e40e68b72@nixpkgs.nixlore.dev>
+In-Reply-To: <296865@nixpkgs.nixlore.dev>
+References: <296865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296865/commits/6e3e40e68b72269ea5c9148066aaef0b9483bc08
 X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+With Waybar v0.10.0 a new "pipewire" module was added that will display
+whether certain PipeWire features are certainly in use. Naturally, this
+option requires libpipewire to be present. And by default it is getting
+pulled in indeed via "cava" support flag. But when disabling that flag
+then building Waybar will break due to the missing dependency.
 
-## Description of changes
-
-With Waybar v0.10.0 a new "pipewire" module was added that will display whether certain PipeWire features are certainly in use. Naturally, this option requires libpipewire to be present. And by default it is getting pulled in indeed via "cava" support flag. But when disabling that flag then building Waybar will break due to the missing dependency.
-
-Fix this by wiring up a new `pipewireSupport` flag. If either that flag or the `cavaSupport` flag are set then we will pull in the "pipewire" library.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fix this by wiring up a new `pipewireSupport` flag. If either that flag
+or the `cavaSupport` flag are set then we will pull in the "pipewire"
+library.
 ---
+ pkgs/applications/misc/waybar/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/296865
-base-commit: f3f1228b4407942847b196241a0b871b562fbc56
+diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
+index 823cf7fa75ec..47071c60f294 100644
+--- a/pkgs/applications/misc/waybar/default.nix
++++ b/pkgs/applications/misc/waybar/default.nix
+@@ -51,6 +51,7 @@
+ , mpdSupport ? true
+ , mprisSupport ? stdenv.isLinux
+ , nlSupport ? true
++, pipewireSupport ? true
+ , pulseSupport ? true
+ , rfkillSupport ? true
+ , runTests ? true
+@@ -122,7 +123,6 @@ stdenv.mkDerivation (finalAttrs: {
+     fftw
+     iniparser
+     ncurses
+-    pipewire
+     portaudio
+   ]
+   ++ lib.optional evdevSupport libevdev
+@@ -139,6 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional udevSupport udev
+   ++ lib.optional upowerSupport upower
+   ++ lib.optional wireplumberSupport wireplumber
++  ++ lib.optional (cavaSupport || pipewireSupport) pipewire
+   ++ lib.optional (!stdenv.isLinux) libinotify-kqueue;
+ 
+   nativeCheckInputs = [ catch2_3 ];
+@@ -154,6 +155,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "man-pages" = true;
+     "mpd" = mpdSupport;
+     "mpris" = mprisSupport;
++    "pipewire" = pipewireSupport;
+     "pulseaudio" = pulseSupport;
+     "rfkill" = rfkillSupport;
+     "sndio" = sndioSupport;

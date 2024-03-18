@@ -1,18 +1,18 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ltpycld2: normalize pname
-Date: Mon, 18 Mar 2024 22:47:36 +0000
-Message-ID: <297024.c2005187302@nixpkgs.nixlore.dev>
-In-Reply-To: <297024@nixpkgs.nixlore.dev>
-References: <297024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.morfessor: normalize pname
+Date: Mon, 18 Mar 2024 22:48:33 +0000
+Message-ID: <297026.c2005190913@nixpkgs.nixlore.dev>
+In-Reply-To: <297026@nixpkgs.nixlore.dev>
+References: <297026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297024#issuecomment-2005187302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297026#issuecomment-2005190913
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 297026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages failed to build:
 
@@ -21,7 +21,7 @@ Result of `nixpkgs-review pr 297024` run on x86_64-linux [1](https://github.com/
 
   4 packages built:
 
-- python311Packages.ltpycld2
-- python311Packages.ltpycld2.dist
-- python312Packages.ltpycld2
-- python312Packages.ltpycld2.dist
+- python311Packages.morfessor
+- python311Packages.morfessor.dist
+- python312Packages.morfessor
+- python312Packages.morfessor.dist

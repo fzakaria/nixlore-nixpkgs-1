@@ -1,29 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Avoid top-level `with` in `pkgs/build-support`
-Date: Mon, 18 Mar 2024 15:44:16 +0000
-Message-ID: <295946.rc1528809617@nixpkgs.nixlore.dev>
-In-Reply-To: <295946.rc1527187174@nixpkgs.nixlore.dev>
-References: <295946@nixpkgs.nixlore.dev> <295946.rc1527187174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.editdistpy: init at 0.1.3
+Date: Mon, 18 Mar 2024 15:52:41 +0000
+Message-ID: <295879.r1943509443@nixpkgs.nixlore.dev>
+In-Reply-To: <295879@nixpkgs.nixlore.dev>
+References: <295879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295946#discussion_r1528809617
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295879#pullrequestreview-1943509443
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
-> @@ -1,10 +1,33 @@
->  { lib, stdenv, coqPackages, coq, which, fetchzip }@args:
-> -let lib = import ./extra-lib.nix {inherit (args) lib;}; in
-> -with builtins; with lib;
-> +
->  let
-> +  lib = import ./extra-lib.nix {
-> +    inherit (args) lib;
+Approved.
 
-Funny -- that's exactly what I started with, then moved to this to imitate the previous naming.
+LGTM
 
-In a very real sense, since `extra-lib` uses `recursiveUpdate lib`, this _is_ the nixpkgs lib, just with some updates. I'm not a fan of the pattern, since it means that there's two things going under the same name, but it appears to be the way the Coq section of nixpkgs wants to do things.
-
-If I do the transformation from `lib` to `extra-lib`, every use of `lib` below here needs to change to `extra-lib`. In my eyes, that motivates keeping the overlapping name.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

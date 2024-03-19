@@ -1,15 +1,17 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_authelia_4.37.5_=E2=86=92_4.38.2?=
-Date: Tue, 19 Mar 2024 21:02:02 +0000
-Message-ID: <296502.c2008129036@nixpkgs.nixlore.dev>
-In-Reply-To: <296502@nixpkgs.nixlore.dev>
-References: <296502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: enable ROCm support
+Date: Tue, 19 Mar 2024 21:24:08 +0000
+Message-ID: <296468.r1947425142@nixpkgs.nixlore.dev>
+In-Reply-To: <296468@nixpkgs.nixlore.dev>
+References: <296468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296502#issuecomment-2008129036
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296468#pullrequestreview-1947425142
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the nixpkgs-update bot is trying to update it but fails to do so : https://r.ryantm.com/log/authelia/2024-03-17.log
+Approved.
+
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>

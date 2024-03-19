@@ -1,15 +1,17 @@
-From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Package] Added DITA-OT Package
-Date: Tue, 19 Mar 2024 13:52:52 +0000
-Message-ID: <295432.c2007240359@nixpkgs.nixlore.dev>
-In-Reply-To: <295432@nixpkgs.nixlore.dev>
-References: <295432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] go_1_20: remove; unpin depending packages, fix or mark broken
+Date: Tue, 19 Mar 2024 16:12:59 +0000
+Message-ID: <295077.r1946742958@nixpkgs.nixlore.dev>
+In-Reply-To: <295077@nixpkgs.nixlore.dev>
+References: <295077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295432#issuecomment-2007240359
-X-GitHub-Login: judgeNotFound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295077#pullrequestreview-1946742958
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(For information: the previous commits were squashed to have a single properly formatted commit)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

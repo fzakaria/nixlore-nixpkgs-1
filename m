@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: 123.0.1 -> 124.0; firefox-esr: 115.8.0esr -> 115.9.0esr
-Date: Tue, 19 Mar 2024 14:07:31 +0000
-Message-ID: <296975.c2007279308@nixpkgs.nixlore.dev>
-In-Reply-To: <296975@nixpkgs.nixlore.dev>
-References: <296975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] little_boxes: init at 1.10.0
+Date: Tue, 19 Mar 2024 14:09:56 +0000
+Message-ID: <296973.rc1530448981@nixpkgs.nixlore.dev>
+In-Reply-To: <296973.rc1529076231@nixpkgs.nixlore.dev>
+References: <296973@nixpkgs.nixlore.dev> <296973.rc1529076231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296975#issuecomment-2007279308
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296973#discussion_r1530448981
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes are up.
+> diff --git a/pkgs/by-name/li/little_boxes/package.nix b/pkgs/by-name/li/little_boxes/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    hash = "sha256-Quh09K5meiA39ih/orJWF2WfkuZdymxub1dZvns/q3E=";
+> +  };
+> +
+> +  cargoVendorDir = "vendor";
+> +
+> +  # Install manpages/completions
+> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = ''
+
+Well, then there are more serious problems, since
+
+```
+extrasPath=$(ls -d target/*/release/build/little_boxes-*/out/)
+```
+
+is not reliable. It should have better ways to do this.

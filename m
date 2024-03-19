@@ -1,27 +1,15 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nvtop 3.10 + refactoring
-Date: Tue, 19 Mar 2024 14:16:44 +0000
-Message-ID: <291305.rc1530464297@nixpkgs.nixlore.dev>
-In-Reply-To: <291305.rc1530357316@nixpkgs.nixlore.dev>
-References: <291305@nixpkgs.nixlore.dev> <291305.rc1530357316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] opshin: init at 0.20.0
+Date: Tue, 19 Mar 2024 14:54:09 +0000
+Message-ID: <291245.merged.1710860049@nixpkgs.nixlore.dev>
+In-Reply-To: <291245@nixpkgs.nixlore.dev>
+References: <291245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291305#discussion_r1530464297
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291245
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/nvtop/build-nvtop.nix b/pkgs/tools/system/nvtop/build-nvtop.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    hash = "sha256-MkkBY2PR6FZnmRMqv9MWqwPWRgixfkUQW5TWJtHEzwA=";
-> +  };
-> +
-> +  cmakeFlags = with lib.strings; [
-> +    "-DBUILD_TESTING=ON"
-> +    "-DUSE_LIBUDEV_OVER_LIBSYSTEMD=ON"
-> +    (cmakeBool "AMDGPU_SUPPORT" amd)
-> +    (cmakeBool "NVIDIA_SUPPORT" amd)
-
-Fixed, thanks!
+Merged into master as 8e90afb61f99b1e2f3ccf1418ae88ed03cc528a1.

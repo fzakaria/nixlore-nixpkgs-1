@@ -1,38 +1,27 @@
-From: "QJoly" <github@thoughtless.eu>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cilium-cli: 0.16.0 -> 0.16.3
-Date: Tue, 19 Mar 2024 22:26:50 +0000
-Message-ID: <297277.patch.1dc0d9d29bbd@nixpkgs.nixlore.dev>
-In-Reply-To: <297277@nixpkgs.nixlore.dev>
-References: <297277@nixpkgs.nixlore.dev>
+Subject: recurseIntoAttrs redefined several times
+Date: Tue, 19 Mar 2024 22:35:30 +0000
+Message-ID: <297278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297277/commits/1dc0d9d29bbd686079fde2b04c104ced5e024543
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297278
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/cilium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/cluster/cilium/default.nix b/pkgs/applications/networking/cluster/cilium/default.nix
-index 2174bd7bc658..c9052133e5d9 100644
---- a/pkgs/applications/networking/cluster/cilium/default.nix
-+++ b/pkgs/applications/networking/cluster/cilium/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cilium-cli";
--  version = "0.16.0";
-+  version = "0.16.3";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-RJJETvgLdE/fJtd1LMShJ7Hm8/s1zUybhec6YPT44wg=";
-+    hash = "sha256-WD0CUPl9Qkalhog2IbefMkiLiVZFW59X21sYH4hUqZs=";
-   };
- 
-   vendorHash = null;
+[release-outpaths.nix](https://github.com/NixOS/nixpkgs/blob/fadc1d7ef25cba8580cc0380f07e686b1ad2fe49/pkgs/top-level/release-outpaths.nix#L61) and [rebuild-amount.sh](https://github.com/NixOS/nixpkgs/blob/fadc1d7ef25cba8580cc0380f07e686b1ad2fe49/maintainers/scripts/rebuild-amount.sh#L51) repeat the entire definition of this function instead of just referencing it.
+
+additionally, it is aliased to `pkgs.recurseIntoAttrs`, `pkgs.lib.recurseIntoAttrs`, and `pkgs.lib.attrsets.recurseIntoAttrs`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297278

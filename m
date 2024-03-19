@@ -1,28 +1,54 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vidmerger: init at 0.3.2
-Date: Tue, 19 Mar 2024 23:36:29 +0000
-Message-ID: <297266.rc1531260990@nixpkgs.nixlore.dev>
-In-Reply-To: <297266.patch.eedaca8ef1b0@nixpkgs.nixlore.dev>
-References: <297266@nixpkgs.nixlore.dev> <297266.patch.eedaca8ef1b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hydra_unstable: strip to remove reference to build time only inputs
+Date: Tue, 19 Mar 2024 23:36:34 +0000
+Message-ID: <297295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297266#discussion_r1531260990
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297295
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vidmerger/package.nix b/pkgs/by-name/vi/vidmerger/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  buildInputs = [
-> +    ffmpeg
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Merge video & audio files via CLI ";
-> +    homepage = "https://github.com/TGotwig/vidmerger";
-> +    license = licenses.unfree;
+## Description of changes
+```
+boehm-gc: -255.7 KiB
+civetweb: -101.8 KiB
+gnumake: -1541.7 KiB
+hydra: -30043.8 KiB
+nix: -660.7 KiB
+prometheus-cpp: -59.4 KiB
+```
+## Things done
 
-The README claims it's MIT-licensed, this should be verified:
-https://github.com/tgotwig/vidmerger?tab=readme-ov-file#-licensing
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297295
+base-commit: 0e63f8539383b371a776bfb2160646ab4c7cfc88

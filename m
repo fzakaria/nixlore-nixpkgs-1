@@ -1,23 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add meta.repository field
-Date: Tue, 19 Mar 2024 15:40:12 +0000
-Message-ID: <294347.rc1530636711@nixpkgs.nixlore.dev>
-In-Reply-To: <294347.rc1526922256@nixpkgs.nixlore.dev>
-References: <294347@nixpkgs.nixlore.dev> <294347.rc1526922256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] clevis: 19 -> 20
+Date: Tue, 19 Mar 2024 16:07:27 +0000
+Message-ID: <294314.rc1530683527@nixpkgs.nixlore.dev>
+In-Reply-To: <294314.patch.45131772f94c@nixpkgs.nixlore.dev>
+References: <294314@nixpkgs.nixlore.dev> <294314.patch.45131772f94c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#discussion_r1530636711
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294314#discussion_r1530683527
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
-> @@ -71,7 +71,8 @@ in
->            if version == "8.11.0+0.11.1" then version
->            else builtins.replaceStrings [ "+" ] [ "." ] version
->          }.tbz";
-> -    sha256 = release."${version}".sha256;
-> +    # abort/syntax error will fail package set eval, but throw is "fine"
+> diff --git a/pkgs/by-name/cl/clevis/package.nix b/pkgs/by-name/cl/clevis/package.nix
+> @@ -67,24 +72,43 @@ stdenv.mkDerivation rec {
+> [...]
+> +      tpm2-tools
+> +    ];
+> +    # We wrap the main clevis binary entrypoint - but not the sub-command
+> +    # binaries
+> +  in ''
+> +    patchShebangs --host $out/bin/clevis
+> +    wrapProgram $out/bin/clevis \
+> +      --prefix PATH ':' "${binPath}:${placeholder "out"}/bin"
 
-@AndersonTorres If you want your criticism to be meaningful I'd suggest not leaving it up for interpretation.
+Can't placeholder "out" be added to makeBinPath, too?

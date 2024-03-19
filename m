@@ -1,17 +1,15 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat-uos: init at 1.0.0.238
-Date: Tue, 19 Mar 2024 06:47:14 +0000
-Message-ID: <293730.c2005967879@nixpkgs.nixlore.dev>
-In-Reply-To: <293730@nixpkgs.nixlore.dev>
-References: <293730@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: surge-XT
+Date: Tue, 19 Mar 2024 07:20:20 +0000
+Message-ID: <293558.c2006065379@nixpkgs.nixlore.dev>
+In-Reply-To: <293558@nixpkgs.nixlore.dev>
+References: <293558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293730#issuecomment-2005967879
-X-GitHub-Login: pokon548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293558#issuecomment-2006065379
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Failed to input chinese with `fcitix-5` + `i3`
-
-I have tried to fix this by adding `qt5compat` into dependency. Can you verify whether this fix works for you?
+See https://github.com/NixOS/nixpkgs/pull/296917 for a fix.

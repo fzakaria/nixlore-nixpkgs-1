@@ -1,58 +1,83 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/67] Avoid top-level `with ...;` in pkgs/development/tools/reno/default.nix
-Date: Tue, 19 Mar 2024 23:08:14 +0000
-Message-ID: <297289.patch.ef9091a7ffac@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/67] Avoid top-level `with ...;` in pkgs/development/tools/skjold/default.nix
+Date: Tue, 19 Mar 2024 23:08:15 +0000
+Message-ID: <297289.patch.e3f451b470e9@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/ef9091a7ffac3a297cba5ad53ae5f88f8d5b76bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/e3f451b470e94b03cfd201202e91114363f8eda7
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/reno/default.nix | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+ pkgs/development/tools/skjold/default.nix | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/reno/default.nix b/pkgs/development/tools/reno/default.nix
-index f687583888f2..51831e3ecbfe 100644
---- a/pkgs/development/tools/reno/default.nix
-+++ b/pkgs/development/tools/reno/default.nix
-@@ -5,7 +5,25 @@
- , fetchPypi
+diff --git a/pkgs/development/tools/skjold/default.nix b/pkgs/development/tools/skjold/default.nix
+index e827e727a957..926b862af0f1 100644
+--- a/pkgs/development/tools/skjold/default.nix
++++ b/pkgs/development/tools/skjold/default.nix
+@@ -4,6 +4,8 @@
  }:
  
--with python3Packages; buildPythonApplication rec {
-+let
+ let
 +  inherit (lib) licenses maintainers;
 +
-+  inherit (python3Packages)
-+    buildPythonApplication
-+    docutils
-+    dulwich
-+    fixtures
-+    pbr
-+    pytestCheckHook
-+    pyyaml
-+    setuptools
-+    sphinx
-+    testscenarios
-+    testtools
-+    ;
-+in
+   py = python3.override {
+     packageOverrides = self: super: {
+       packaging = super.packaging.overridePythonAttrs (oldAttrs: rec {
+@@ -17,8 +19,19 @@ let
+       });
+     };
+   };
 +
-+buildPythonApplication rec {
-   pname = "reno";
-   version = "3.1.0";
++  inherit (py.pkgs)
++    buildPythonApplication
++    click
++    packaging
++    poetry-core
++    pytestCheckHook
++    pytest-mock
++    pytest-watch
++    pyyaml
++    toml
++    ;
+ in
+-with py.pkgs;
  
-@@ -50,7 +68,7 @@ with python3Packages; buildPythonApplication rec {
-     $out/bin/reno -h
-   '';
+ buildPythonApplication rec {
+   pname = "skjold";
+@@ -32,18 +45,18 @@ buildPythonApplication rec {
+     hash = "sha256-rsdstzNZvokYfTjEyPrWR+0SJpf9wL0HAesq8+A+tPY=";
+   };
+ 
+-  nativeBuildInputs = with py.pkgs; [
++  nativeBuildInputs = [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = with py.pkgs; [
++  propagatedBuildInputs = [
+     click
+     packaging
+     pyyaml
+     toml
+   ];
+ 
+-  nativeCheckInputs = with py.pkgs; [
++  nativeCheckInputs = [
+     pytest-mock
+     pytest-watch
+     pytestCheckHook
+@@ -71,7 +84,7 @@ buildPythonApplication rec {
+     "skjold"
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Release Notes Manager";
-     mainProgram = "reno";
-     homepage = "https://docs.openstack.org/reno/latest";
+     description = "Tool to Python dependencies against security advisory databases";
+     homepage = "https://github.com/twu/skjold";
+     changelog = "https://github.com/twu/skjold/releases/tag/v${version}";

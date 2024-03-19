@@ -1,43 +1,56 @@
 From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fish: 3.7.0 -> 3.7.1
-Date: Tue, 19 Mar 2024 06:54:08 +0000
-Message-ID: <297119.patch.ce9d71e62b53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fish: fix passthru tests for darwin
+Date: Tue, 19 Mar 2024 06:54:09 +0000
+Message-ID: <297119.patch.f3a20533b7f7@nixpkgs.nixlore.dev>
 In-Reply-To: <297119@nixpkgs.nixlore.dev>
 References: <297119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297119/commits/ce9d71e62b5374ed9e4328d093e45da4a6c0da7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297119/commits/f3a20533b7f75b03f350ef3b4d51b0b829b1d33d
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fish-shell/fish-shell/compare/3.7.0...3.7.1
-Changelog: https://github.com/fish-shell/fish-shell/releases/tag/3.7.1
 Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
- pkgs/shells/fish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/fish/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index 3703644a73ae..91b3ce0b0eb9 100644
+index 91b3ce0b0eb9..0013c205f31f 100644
 --- a/pkgs/shells/fish/default.nix
 +++ b/pkgs/shells/fish/default.nix
-@@ -135,7 +135,7 @@ let
+@@ -308,7 +308,7 @@ let
+     passthru = {
+       shellPath = "/bin/fish";
+       tests = {
+-        nixos = nixosTests.fish;
++        nixos = lib.optionalAttrs stdenv.isLinux nixosTests.fish;
  
-   fish = stdenv.mkDerivation rec {
-     pname = "fish";
--    version = "3.7.0";
-+    version = "3.7.1";
+         # Test the fish_config tool by checking the generated splash page.
+         # Since the webserver requires a port to run, it is not started.
+@@ -322,18 +322,17 @@ let
+             # if we don't set `delete=False`, the file will get cleaned up
+             # automatically (leading the test to fail because there's no
+             # tempfile to check)
+-            sed -e 's@, mode="w"@, mode="w", delete=False@' -i webconfig.py
++            ${lib.getExe gnused} -e 's@, mode="w"@, mode="w", delete=False@' -i webconfig.py
  
-     src = fetchurl {
-       # There are differences between the release tarball and the tarball GitHub
-@@ -145,7 +145,7 @@ let
-       # --version`), as well as the local documentation for all builtins (and
-       # maybe other things).
-       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${pname}-${version}.tar.xz";
--      hash = "sha256-3xtzeLcU8GkLKF7Z5OWK/icKyY28nKWDlYnBr8yjOrE=";
-+      hash = "sha256-YUyfVkPNB5nfOROV+mu8NklCe7g5cizjsRTTu8GjslA=";
-     };
+             # we delete everything after the fileurl is assigned
+-            sed -e '/fileurl =/q' -i webconfig.py
++            ${lib.getExe gnused} -e '/fileurl =/q' -i webconfig.py
+             echo "print(fileurl)" >> webconfig.py
  
-     # Fix FHS paths in tests
+             # and check whether the message appears on the page
+-            cat (${python3}/bin/python ./webconfig.py \
+-              | tail -n1 | sed -ne 's|.*\(/build/.*\)|\1|p' \
+-            ) | grep 'a href="http://localhost.*Start the Fish Web config'
+-
+             # cannot test the http server because it needs a localhost port
++            cat (${python3}/bin/python ./webconfig.py \
++              | tail -n1 | ${lib.getExe gnused} -e 's|file://||' \
++            ) | ${lib.getExe gnugrep} -q 'a href="http://localhost.*Start the Fish Web config'
+           '';
+           in
+           runCommand "test-web-config" { } ''

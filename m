@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crust: init at 0.6
-Date: Tue, 19 Mar 2024 14:41:27 +0000
-Message-ID: <279769.rc1530513400@nixpkgs.nixlore.dev>
-In-Reply-To: <279769.patch.5241a5ea4149@nixpkgs.nixlore.dev>
-References: <279769@nixpkgs.nixlore.dev> <279769.patch.5241a5ea4149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flet: fix out of the box experience
+Date: Tue, 19 Mar 2024 18:18:41 +0000
+Message-ID: <279936.rc1530873587@nixpkgs.nixlore.dev>
+In-Reply-To: <279936.rc1523911959@nixpkgs.nixlore.dev>
+References: <279936@nixpkgs.nixlore.dev> <279936.rc1523911959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279769#discussion_r1530513400
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279936#discussion_r1530873587
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/crust/default.nix b/pkgs/misc/crust/default.nix
-> @@ -0,0 +1,87 @@
+> diff --git a/pkgs/development/compilers/dart/package-source-builders/media_kit_libs_linux/default.nix b/pkgs/development/compilers/dart/package-source-builders/media_kit_libs_linux/default.nix
+> @@ -0,0 +1,21 @@
 > [...]
-> +      };
+> +  doBuild = false;
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +      depsBuildBuild = [ buildPackages.stdenv.cc ];
-> +
-> +      nativeBuildInputs = [ flex bison swig pkgsCross.or1k.stdenv.cc ];
-> +
-> +      patches = [
-> +      ] ++ extraPatches;
+> +    mkdir -p "$out"
+> +    cp -r '${src}'/* "$out"
+> +    chmod -R 777 $out/linux/CMakeLists.txt
+> +    cp ${./CMakeLists.txt} $out/linux/CMakeLists.txt
 
-```suggestion
-      patches = extraPatches;
-```
+I did with awk. Much simpler and awk is already in the stdenv so no extra deps.

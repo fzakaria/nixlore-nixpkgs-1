@@ -1,19 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: build against wireplumber-0.4
-Date: Tue, 19 Mar 2024 13:02:08 +0000
-Message-ID: <297158.r1946150362@nixpkgs.nixlore.dev>
-In-Reply-To: <297158@nixpkgs.nixlore.dev>
-References: <297158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.0.7 -> 1.0.8
+Date: Tue, 19 Mar 2024 13:02:22 +0000
+Message-ID: <297179.r1946150869@nixpkgs.nixlore.dev>
+In-Reply-To: <297179@nixpkgs.nixlore.dev>
+References: <297179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297158#pullrequestreview-1946150362
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297179#pullrequestreview-1946150869
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM resolves issue from https://github.com/NixOS/nixpkgs/commit/823897dde8c9ed8ae8f6080efa2d416ea3cb33d0 bump... no PR or breaking change checks run it seems..
+LGTM. Verified that deps.nix update is not needed
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Reviewed-by: witchof0x20 <witchof0x20@users.noreply.github.com>

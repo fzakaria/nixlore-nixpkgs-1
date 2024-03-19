@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "running-grass" <running-grass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.luksroot: fix assertion message to name correct option
-Date: Mon, 18 Mar 2024 21:46:12 +0000
-Message-ID: <293591.merged.1710798372@nixpkgs.nixlore.dev>
-In-Reply-To: <293591@nixpkgs.nixlore.dev>
-References: <293591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat-uos: init at 1.0.0.238
+Date: Tue, 19 Mar 2024 03:32:13 +0000
+Message-ID: <293730.c2005689233@nixpkgs.nixlore.dev>
+In-Reply-To: <293730@nixpkgs.nixlore.dev>
+References: <293730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293591
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293730#issuecomment-2005689233
+X-GitHub-Login: running-grass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57f69255d7fa7e2ed143a021952260740de8fa57.
+> Failed to input chinese with `fcitix-5` + `i3`  
+
+I can be used on `hyprland`(xwayland) + `fcitx5`

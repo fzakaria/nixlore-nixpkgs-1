@@ -1,60 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "katrinafyi" <katrinafyi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sish: 2.12.0 -> 2.14.0
-Date: Tue, 19 Mar 2024 06:32:01 +0000
-Message-ID: <297116.patch.18448d24a859@nixpkgs.nixlore.dev>
-In-Reply-To: <297116@nixpkgs.nixlore.dev>
-References: <297116@nixpkgs.nixlore.dev>
+Subject: Update request: ocamlPackages.bap 2.5.0 -> unstable?
+Date: Tue, 19 Mar 2024 06:41:26 +0000
+Message-ID: <297117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297116/commits/18448d24a8599aaa02e70e8994dc91ab422163ec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297117
+X-GitHub-Login: katrinafyi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/antoniomika/sish/releases/tag/v2.14.0
----
- pkgs/tools/networking/sish/default.nix | 8 ++++----
- pkgs/top-level/all-packages.nix        | 4 +++-
- 2 files changed, 7 insertions(+), 5 deletions(-)
+Although 2.5.0 is the latest officially-marked release, the upstream project has seen notable development in the past 2 years. Some of the most important are a migration to Dune (away from a bespoke Makefile-based system), and compatibility with recent LLVM versions (15, 16, 17). The pace of development has slowed recently, so it is not clear when a new release would be made.
 
-diff --git a/pkgs/tools/networking/sish/default.nix b/pkgs/tools/networking/sish/default.nix
-index afac612d0604..3cf5b6a509ab 100644
---- a/pkgs/tools/networking/sish/default.nix
-+++ b/pkgs/tools/networking/sish/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "sish";
--  version = "2.12.0";
-+  version = "2.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "antoniomika";
--    repo = pname;
-+    repo = "sish";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dn64M/DGnyaoEtbdeytpRsKCXQPvR+dJDI7yFt2IqU0=";
-+    hash = "sha256-nDmmq8Yv+iCZPor7sLdJWqWudb3yxrllZgPH4d9mP38=";
-   };
- 
--  vendorHash = "sha256-P5Y5DwF9Tb9j098XiEJZaEGZhT2Ce2emnV2SawElosI=";
-+  vendorHash = "sha256-4HcWD/u7aCEzQ3tYRmFwvdjPuv5eyHlCVHtxA6cBiW0=";
- 
-   ldflags = [
-     "-s"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 69566459ad6d..c0672656dd26 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34779,7 +34779,9 @@ with pkgs;
- 
-   siproxd = callPackage ../applications/networking/siproxd { };
- 
--  sish = callPackage ../tools/networking/sish { };
-+  sish = callPackage ../tools/networking/sish {
-+    buildGoModule = buildGo122Module;
-+  };
- 
-   sky = libsForQt5.callPackage ../applications/networking/instant-messengers/sky {
-     libjpeg_turbo = libjpeg8;
+Upgrading should make building and packaging much simpler, and (optimistically) it might fix dynamic linking errors arising from their current custom plugin system.
+
+Is there interest in such an upgrade? Maybe both stable and unstable BAP versions can be maintained..? I can also help with this.
+
+https://github.com/BinaryAnalysisPlatform/bap
+
+https://github.com/BinaryAnalysisPlatform/bap/compare/v2.5.0...master
+
+- Package name: ocamlPackages.bap
+- Latest released version: 2.5.0
+
+- Current version on the unstable channel: 2.5.0
+- Current version on the stable/release channel: 2.5.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@maurer
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297117

@@ -1,42 +1,45 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "Tony Zorman" <soliditsallgood@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.optparse-applicative-cmdline-util: unbreak
-Date: Tue, 19 Mar 2024 17:56:55 +0000
-Message-ID: <297239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.optparse-applicative-cmdline-util: unbreak
+Date: Tue, 19 Mar 2024 17:56:56 +0000
+Message-ID: <297239.patch.f622969b9aa5@nixpkgs.nixlore.dev>
+In-Reply-To: <297239@nixpkgs.nixlore.dev>
+References: <297239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297239/commits/f622969b9aa5f49270e42e22955d1a41061fd007
 X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixed upstream (with new Hackage release)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/297239
-base-commit: 1125177568a762024d594d04e4924521511134b3
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index ced72a5d30be..06ce4b63faec 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4233,7 +4233,6 @@ broken-packages:
+   - optimization # failure in job https://hydra.nixos.org/build/233191078 at 2023-09-02
+   - optional # failure in job https://hydra.nixos.org/build/233241818 at 2023-09-02
+   - options-time # failure in job https://hydra.nixos.org/build/233194289 at 2023-09-02
+-  - optparse-applicative-cmdline-util # failure in job https://hydra.nixos.org/build/252739738 at 2024-03-16
+   - optparse-applicative-simple # failure in job https://hydra.nixos.org/build/233236802 at 2023-09-02
+   - optparse-declarative # failure in job https://hydra.nixos.org/build/252718969 at 2024-03-16
+   - optparse-helper # failure in job https://hydra.nixos.org/build/233248522 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 8fc642301a75..fdda1b3836bb 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -222736,9 +222736,7 @@ self: {
+        ];
+        description = "Utility functions for working with optparse-applicative";
+        license = lib.licenses.agpl3Only;
+-       hydraPlatforms = lib.platforms.none;
+        maintainers = [ lib.maintainers.slotThe ];
+-       broken = true;
+      }) {};
+ 
+   "optparse-applicative-simple" = callPackage

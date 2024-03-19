@@ -1,51 +1,88 @@
-From: "panda2134" <panda2134@users.noreply.github.com>
+From: "panda2134" <me@panda2134.site>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] jetbrains.*: add installCheckPhase tests for remote-dev servers
-Date: Tue, 19 Mar 2024 16:35:50 +0000
-Message-ID: <297216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] jetbrains: fix remote development server
+Date: Tue, 19 Mar 2024 16:35:51 +0000
+Message-ID: <297216.patch.266ae22523a2@nixpkgs.nixlore.dev>
+In-Reply-To: <297216@nixpkgs.nixlore.dev>
+References: <297216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297216/commits/266ae22523a2eaadea3d3d6cc044d06fec940048
 X-GitHub-Login: panda2134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-To check if the remote-dev correctly runs, an installCheck phase is added for all jetbrains IDEs that support remote development.
-
-The current version in nixpkgs fails the tests, and https://github.com/NixOS/nixpkgs/pull/284857 fixed it. Preferably that PR should be merged first.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/NixOS/nixpkgs/issues/153335#issuecomment-1859223732 for details
 ---
+ .../patches/jetbrains-remote-dev.patch        | 52 ++++++++++++++++++-
+ 1 file changed, 50 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297216
-base-commit: a5bee07d3f2cb750f99b1514ac06cf097dce3a98
+diff --git a/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch b/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
+index e525512fe495..2d986e0f76bd 100644
+--- a/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
++++ b/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
+@@ -1,6 +1,42 @@
+ --- a/plugins/remote-dev-server/bin/launcher.sh
+ +++ b/plugins/remote-dev-server/bin/launcher.sh
+-@@ -327,6 +327,8 @@
++@@ -213,35 +213,6 @@
++   exit 1
++ fi
++
++-# ---------------------------------------------------------------------
++-# Configure fonts and fontconfig
++-# ---------------------------------------------------------------------
++-if [ $IS_DARWIN -ne 1 ]; then
++-  FONTS_CONFIGURATION_SOURCE_PATH="$REMOTE_DEV_SERVER_DIR/selfcontained/fontconfig"
++-  if [ ! -d "$FONTS_CONFIGURATION_SOURCE_PATH" ]; then
++-    echo "ERROR! Unable to locate font configuration source directory in self-contained distribution: '$FONTS_CONFIGURATION_SOURCE_PATH'." 1>&2
++-    exit 1
++-  fi
++-
++-  export INTELLIJ_ORIGINAL_ENV_FONTCONFIG_PATH="${FONTCONFIG_PATH:-}"
++-  if [ -z "${FONTCONFIG_PATH:-}" ]; then
++-    export FONTCONFIG_PATH="$FONTS_CONFIGURATION_SOURCE_PATH"
++-  else
++-    export FONTCONFIG_PATH="$FONTCONFIG_PATH:$FONTS_CONFIGURATION_SOURCE_PATH"
++-  fi
++-
++-  export INTELLIJ_ORIGINAL_ENV_XDG_DATA_DIRS="${XDG_DATA_DIRS:-}"
++-  # fontconfig checks default fonts in "$XDG_DATA_HOME/fonts" path.
++-  # Set this variable to use self-contained default fonts in case no others exist.
++-  # Note: XDG_DATA_HOME specify a single path entry that could be re-used in IDEs.
++-  #       Use XDG_DATA_DIRS variable to combine with existing paths.
++-  if [ -z "${XDG_DATA_DIRS:-}" ]; then
++-    export XDG_DATA_DIRS="$FONTS_CONFIGURATION_SOURCE_PATH"
++-  else
++-    export XDG_DATA_DIRS="$XDG_DATA_DIRS:$FONTS_CONFIGURATION_SOURCE_PATH"
++-  fi
++-fi
++-
++ # Handle old names of these vars
++ REMOTE_DEV_NON_INTERACTIVE="${REMOTE_DEV_NON_INTERACTIVE:-${CWM_NON_INTERACTIVE:-}}"
++ REMOTE_DEV_TRUST_PROJECTS="${REMOTE_DEV_TRUST_PROJECTS:-${CWM_TRUST_PROJECTS:-}}"
++@@ -339,6 +339,8 @@
+    REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS=1
+  fi
+  
+@@ -9,7 +45,19 @@
+  if [ $REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS -eq 1 ]; then
+    SELFCONTAINED_LIBS="$REMOTE_DEV_SERVER_DIR/selfcontained/lib"
+    if [ ! -d "$SELFCONTAINED_LIBS" ]; then
+-@@ -568,3 +570,5 @@
++@@ -573,11 +544,6 @@
++ # Run the IDE.
++ # ---------------------------------------------------------------------
++
++-if [ $IS_DARWIN -ne 1 ]; then
++-  # will get a crash otherwise due to fontconfig paths being relative
++-  cd "$FONTS_CONFIGURATION_SOURCE_PATH" || exit 1
++-fi
++-
++ if [ $IS_DARWIN -eq 1 ]; then
++   LAUNCHER="$IDE_BIN_DIR/../MacOS/$IDE_SCRIPT_NAME"
++ else
++@@ -596,3 +570,5 @@
+      "$LAUNCHER" "$STARTER_COMMAND" "$PROJECT_PATH" "$@"
+      ;;
+  esac

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scope-tui: init at 0-unstable-2024-03-16
-Date: Tue, 19 Mar 2024 00:44:32 +0000
-Message-ID: <296435.c2005502375@nixpkgs.nixlore.dev>
-In-Reply-To: <296435@nixpkgs.nixlore.dev>
-References: <296435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lib/strings: Add makeIncludePath
+Date: Tue, 19 Mar 2024 01:52:00 +0000
+Message-ID: <296237.c2005597030@nixpkgs.nixlore.dev>
+In-Reply-To: <296237@nixpkgs.nixlore.dev>
+References: <296237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296435#issuecomment-2005502375
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237#issuecomment-2005597030
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1535
+i think `C_INCLUDE_PATH` should be automatically setup by stdenv, but i suppose it could be useful to have more precise control, especially when working with programs that parse c headers at runtime for ffi.

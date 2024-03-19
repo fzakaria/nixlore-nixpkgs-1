@@ -1,37 +1,63 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/67] Avoid top-level `with ...;` in pkgs/development/tools/misc/ctags/wrapped.nix
-Date: Tue, 19 Mar 2024 23:08:05 +0000
-Message-ID: <297289.patch.11aeb6e3b042@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/67] Avoid top-level `with ...;` in pkgs/development/tools/misc/nrfutil/default.nix
+Date: Tue, 19 Mar 2024 23:08:06 +0000
+Message-ID: <297289.patch.e9aa90553501@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/11aeb6e3b0424cf4c40579b1ec8ab10d73c5f37f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/e9aa9055350182e96c2655d82433959d8f266911
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/ctags/wrapped.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ .../tools/misc/nrfutil/default.nix            | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/ctags/wrapped.nix b/pkgs/development/tools/misc/ctags/wrapped.nix
-index 2bc3aa5ecf4f..adf09ae53348 100644
---- a/pkgs/development/tools/misc/ctags/wrapped.nix
-+++ b/pkgs/development/tools/misc/ctags/wrapped.nix
-@@ -1,6 +1,13 @@
- { pkgs, ctags }:
+diff --git a/pkgs/development/tools/misc/nrfutil/default.nix b/pkgs/development/tools/misc/nrfutil/default.nix
+index e0b65b4ccc75..d4944f9570c6 100644
+--- a/pkgs/development/tools/misc/nrfutil/default.nix
++++ b/pkgs/development/tools/misc/nrfutil/default.nix
+@@ -1,10 +1,29 @@
+ { lib
+-, stdenv
+ , fetchFromGitHub
+ , python3
+ }:
  
--with pkgs.lib;
+-with python3.pkgs;
 +let
-+  inherit (pkgs.lib)
-+    concatLists
-+    concatStringsSep
-+    escapeShellArg
-+    makeOverridable
++  inherit (lib) licenses maintainers platforms;
++
++  inherit (python3.pkgs)
++    behave
++    buildPythonApplication
++    click
++    crcmod
++    ecdsa
++    intelhex
++    libusb1
++    nose
++    pc-ble-driver-py
++    piccata
++    protobuf
++    pyserial
++    pyspinel
++    pyyaml
++    tqdm
 +    ;
 +in
  
- # define some ctags wrappers adding support for some not that common languages
- # customization:
+ buildPythonApplication rec {
+   pname = "nrfutil";
+@@ -45,7 +64,7 @@ buildPythonApplication rec {
+       --replace "protobuf >=3.17.3, < 4.0.0" "protobuf"
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Device Firmware Update tool for nRF chips";
+     homepage = "https://github.com/NordicSemiconductor/pc-nrfutil";
+     license = licenses.unfreeRedistributable;

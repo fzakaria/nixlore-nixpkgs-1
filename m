@@ -1,59 +1,53 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbclPackages.nyxt-gtk: 3.11.4 -> 3.11.5
-Date: Tue, 19 Mar 2024 10:58:01 +0000
-Message-ID: <297149.patch.8aee8b68f2a8@nixpkgs.nixlore.dev>
-In-Reply-To: <297149@nixpkgs.nixlore.dev>
-References: <297149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] duckdb: 0.10.0 -> 0.10.1
+Date: Tue, 19 Mar 2024 11:00:08 +0000
+Message-ID: <297150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297149/commits/8aee8b68f2a8e4c8d244b948971890fb405c1ede
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297150
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules/packages.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+- **duckdb: 0.10.0 -> 0.10.1**
+- **duckdb: skip test that uses the internet**
+- **duckdb: patch version too**
 
-diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 2b26ba64c15b..73cc1f35c657 100644
---- a/pkgs/development/lisp-modules/packages.nix
-+++ b/pkgs/development/lisp-modules/packages.nix
-@@ -362,7 +362,7 @@ let
- 
-   nyxt-gtk = build-asdf-system {
-     pname = "nyxt";
--    version = "3.11.4";
-+    version = "3.11.5";
- 
-     lispLibs = (with super; [
-       alexandria
-@@ -445,6 +445,8 @@ let
-                     "slynk/profiler" "slynk/stickers" "slynk/indentation"
-                     "slynk/retro" ];
-       }))
-+      iterate
-+      symbol-munger
-     ]) ++ (with self; [
-       history-tree
-       nhooks
-@@ -457,7 +459,6 @@ let
-       nfiles
-       cl-containers
-       # remove this override after quicklisp one is updated.
--      # Because of building failure with new sbcl, the slime version is different from the nyxt pinned one
-       (swank.overrideAttrs (final: prev: {
-         src = pkgs.fetchFromGitHub {
-           owner = "slime";
-@@ -472,8 +473,8 @@ let
-     src = pkgs.fetchFromGitHub {
-       owner = "atlas-engineer";
-       repo = "nyxt";
--      rev = "3.11.4";
--      hash = "sha256-5LhpcuQTioOXZtzwN9B1vWo/xsYXxn9fSKRCdhSPM7A=";
-+      rev = "3.11.5";
-+      hash = "sha256-l3igC4jfCvx7Q0WO2Zf2ByWLz7sCteYdW1rNvwrc97g=";
-     };
- 
-     nativeBuildInputs = [ pkgs.makeWrapper ];
+## Description of changes
+
+Bumps duckdb from 0.10.0 to 0.10.1.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297150
+base-commit: 721901cf20e147ebba7873e399f1b3f9f87a4dee

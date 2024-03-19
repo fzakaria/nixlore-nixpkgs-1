@@ -1,22 +1,22 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/repart-image: refactor to use mkDerivation instead of runCommand
-Date: Tue, 19 Mar 2024 17:39:13 +0000
-Message-ID: <297224.rc1530821301@nixpkgs.nixlore.dev>
-In-Reply-To: <297224.patch.d9264d056893@nixpkgs.nixlore.dev>
-References: <297224@nixpkgs.nixlore.dev> <297224.patch.d9264d056893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.fused-effects: jailbreak + unbreak dependents
+Date: Tue, 19 Mar 2024 17:39:23 +0000
+Message-ID: <297228.rc1530821517@nixpkgs.nixlore.dev>
+In-Reply-To: <297228.rc1530820659@nixpkgs.nixlore.dev>
+References: <297228@nixpkgs.nixlore.dev> <297228.rc1530820659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297224#discussion_r1530821301
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297228#discussion_r1530821517
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-> @@ -211,6 +211,15 @@ in
->        '';
->      };
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -204,6 +204,8 @@ self: super: {
+>    # Too strict bounds on optparse-applicative
+>    weeder = lib.warnIf (lib.versionAtLeast super.weeder.version "2.8.0") "jailbreak on weeder may be obsolete" doJailbreak super.weeder;
 >  
-> +    finalPartitions = lib.mkOption {
+> +  fused-effects = doJailbreak (markUnbroken super.fused-effects);
 
-What's the benefit of making this an option over exposing it via `passthru`?
+Also, a comment as to why you jailbreak would be welcome. Ideally with a link to an upstream issue.

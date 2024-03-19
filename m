@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groonga: 13.1.1 -> 14.0.1
-Date: Tue, 19 Mar 2024 00:13:01 +0000
-Message-ID: <297059.patch.61b26fea0aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <297059@nixpkgs.nixlore.dev>
-References: <297059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] mkalias: init at 1.0.0
+Date: Tue, 19 Mar 2024 00:17:17 +0000
+Message-ID: <297060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297059/commits/61b26fea0aaa703eaf7267a3b40c8cc905ed0a71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297060
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/groonga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #296325.
 
-diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
-index 07f86a9ae808..e9bd1a2ae58e 100644
---- a/pkgs/servers/search/groonga/default.nix
-+++ b/pkgs/servers/search/groonga/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "groonga";
--  version = "13.1.1";
-+  version = "14.0.1";
- 
-   src = fetchurl {
-     url = "https://packages.groonga.org/source/groonga/groonga-${finalAttrs.version}.tar.gz";
--    hash = "sha256-eggMegWTpv+WIbzYq2GjSD66+Tj7zcvVUcbD2EkrFO8=";
-+    hash = "sha256-zXiDXYSvdyQ2HBZHUZaYHtZMs7BjzHJaix1ShLbkWtA=";
-   };
- 
-   patches = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297060
+base-commit: 74425b6df917d20e568f43ab9c6cc0b82e32cb40

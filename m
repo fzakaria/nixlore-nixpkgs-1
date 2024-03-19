@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-gammarelay-rs: 0.3.2 -> 0.4.1
-Date: Tue, 19 Mar 2024 22:20:05 +0000
-Message-ID: <297163.c2008252188@nixpkgs.nixlore.dev>
-In-Reply-To: <297163@nixpkgs.nixlore.dev>
-References: <297163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fido2luks: move to by-name & fix build
+Date: Tue, 19 Mar 2024 22:20:06 +0000
+Message-ID: <297238.c2008252223@nixpkgs.nixlore.dev>
+In-Reply-To: <297238@nixpkgs.nixlore.dev>
+References: <297238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297163#issuecomment-2008252188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297238#issuecomment-2008252223
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

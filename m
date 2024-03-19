@@ -1,26 +1,22 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gdtoolkit_4: init at 4.2.2
-Date: Tue, 19 Mar 2024 09:52:05 +0000
-Message-ID: <291040.rc1530045205@nixpkgs.nixlore.dev>
-In-Reply-To: <291040.patch.471f48a215b6@nixpkgs.nixlore.dev>
-References: <291040@nixpkgs.nixlore.dev> <291040.patch.471f48a215b6@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2024 09:52:36 +0000
+Message-ID: <291040.rc1530045957@nixpkgs.nixlore.dev>
+In-Reply-To: <291040.patch.c01927fc82a0@nixpkgs.nixlore.dev>
+References: <291040@nixpkgs.nixlore.dev> <291040.patch.c01927fc82a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291040#discussion_r1530045205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291040#discussion_r1530045957
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gd/gdtoolkit_3/package.nix b/pkgs/by-name/gd/gdtoolkit_3/package.nix
-> @@ -23,15 +22,15 @@ let
->    };
->  in
->  python.pkgs.buildPythonApplication rec {
-> -  pname = "gdtoolkit";
-> -  version = "3.3.1";
-> +  pname = "gdtoolkit_3";
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -414,6 +414,8 @@ mapAliases ({
+>    godot-headless = throw "godot-headless has been renamed to godot3-headless to distinguish from version 4"; # Added 2023-07-16
+>    godot-server = throw "godot-server has been renamed to godot3-server to distinguish from version 4"; # Added 2023-07-16
+>  
+> +  gdtoolkit = throw "gdtoolkit has been renamed to gdtoolkit_3 to distinguish from version 4"; # Added 2024-02-17
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
-
-`The pname attribute should be identical to the upstream package name.`
+whats the justification for now having this toplevel attribute ?

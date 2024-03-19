@@ -1,49 +1,15 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-unwrapped: 1.102.0 -> 1.103.0
-Date: Tue, 19 Mar 2024 16:22:10 +0000
-Message-ID: <297211.patch.77e418f4cb3b@nixpkgs.nixlore.dev>
-In-Reply-To: <297211@nixpkgs.nixlore.dev>
-References: <297211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.budgie: Split run dialog subtest
+Date: Tue, 19 Mar 2024 16:28:10 +0000
+Message-ID: <297208.merged.1710865690@nixpkgs.nixlore.dev>
+In-Reply-To: <297208@nixpkgs.nixlore.dev>
+References: <297208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297211/commits/77e418f4cb3bef4de46b7c51530767a98f7d1941
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297208
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.103.0
-
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 2370dbc94349..7e2944a5f70a 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.102.0";
-+  version = "1.103.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-RJsuvNqqUiiVw6uKkG81rqo1ZoszUHK4UIJh8MReFqo=";
-+    hash = "sha256-NwHX4pOM2PUf2MldaPTOzP9gOcTmILxM1Sx2HPkLBcw=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-PoPJnSZ9QpcpVbqDMlqwgAqu0K8oornpihErLHXb6Gc=";
-+    hash = "sha256-AyV0JPPJkJ4jdaw0FUXPqGF3Qkce1+RK70FkXAw+bLA=";
-   };
- 
-   postPatch = ''
+Merged into master as a5bee07d3f2cb750f99b1514ac06cf097dce3a98.

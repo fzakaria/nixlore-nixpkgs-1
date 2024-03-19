@@ -1,20 +1,19 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbclPackages.nyxt-gtk: 3.11.4 -> 3.11.5
-Date: Tue, 19 Mar 2024 11:01:22 +0000
-Message-ID: <297149.c2006850961@nixpkgs.nixlore.dev>
-In-Reply-To: <297149@nixpkgs.nixlore.dev>
-References: <297149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.13.0 -> 0.13.1
+Date: Tue, 19 Mar 2024 11:02:05 +0000
+Message-ID: <297098.r1945858026@nixpkgs.nixlore.dev>
+In-Reply-To: <297098@nixpkgs.nixlore.dev>
+References: <297098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297149#issuecomment-2006850961
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297098#pullrequestreview-1945858026
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+LGTM 🐯
 
-- nyxt
-- sbclPackages.nyxt
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

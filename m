@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_vimUtils.neovimRequireCheckHook:_fix_hook_by_ad?= =?utf-8?q?ding_plugin_dependenci=E2=80=A6?=
-Date: Tue, 19 Mar 2024 19:55:27 +0000
-Message-ID: <297054.c2008005375@nixpkgs.nixlore.dev>
-In-Reply-To: <297054@nixpkgs.nixlore.dev>
-References: <297054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 1.2.0 -> 1.3.0
+Date: Tue, 19 Mar 2024 19:58:43 +0000
+Message-ID: <296922.merged.1710878323@nixpkgs.nixlore.dev>
+In-Reply-To: <296922@nixpkgs.nixlore.dev>
+References: <296922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297054#issuecomment-2008005375
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296922
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't  conditionally include the hook since toVimPlugin is called too early. It might be possible to create a fix point but I would rather do it in a separate PR with buildVimPlugin cleanup for instance.
-This PR mkaes vimPlugins mre testable and already helped find missing dependencies in those very plugins.
+Merged into master as fd6871114e5d296456c8483c279dfd4a3f34e25f.

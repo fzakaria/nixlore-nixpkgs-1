@@ -1,19 +1,15 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "nicomem" <nicomem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrio-desktop: 8.0.0 -> 9.0.0
-Date: Tue, 19 Mar 2024 20:44:30 +0000
-Message-ID: <296454.r1947353695@nixpkgs.nixlore.dev>
-In-Reply-To: <296454@nixpkgs.nixlore.dev>
-References: <296454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_authelia_4.37.5_=E2=86=92_4.38.2?=
+Date: Tue, 19 Mar 2024 21:02:02 +0000
+Message-ID: <296502.c2008129036@nixpkgs.nixlore.dev>
+In-Reply-To: <296502@nixpkgs.nixlore.dev>
+References: <296502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#pullrequestreview-1947353695
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296502#issuecomment-2008129036
+X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, I'll try building it later
-
-Reviewed-by: wackbyte <wackbyte@users.noreply.github.com>
+It seems that the nixpkgs-update bot is trying to update it but fails to do so : https://r.ryantm.com/log/authelia/2024-03-17.log

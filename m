@@ -1,18 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages: update to latest
-Date: Tue, 19 Mar 2024 16:32:20 +0000
-Message-ID: <290138.c2007638186@nixpkgs.nixlore.dev>
-In-Reply-To: <290138@nixpkgs.nixlore.dev>
-References: <290138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/boot: move name overwrite to pkgs.aggregateModules to option
+Date: Tue, 19 Mar 2024 16:58:18 +0000
+Message-ID: <290061.c2007687948@nixpkgs.nixlore.dev>
+In-Reply-To: <290061@nixpkgs.nixlore.dev>
+References: <290061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290138#issuecomment-2007638186
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290061#issuecomment-2007687948
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest, I'm not interested in most of the packages.
-Most of them can't be migrated, especially the packages that use pnpm-lock.yaml.
-
-Sometimes, someone has to sacrifice to update them.
+Can we merge this? I've been using this for a month now without issues.

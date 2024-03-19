@@ -1,47 +1,115 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "Florian Engel" <engelflorian@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/monetdb: Init nixos test
-Date: Tue, 19 Mar 2024 20:56:29 +0000
-Message-ID: <297262@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/monetdb: Init nixos test
+Date: Tue, 19 Mar 2024 20:56:30 +0000
+Message-ID: <297262.patch.1cd1834ec09f@nixpkgs.nixlore.dev>
+In-Reply-To: <297262@nixpkgs.nixlore.dev>
+References: <297262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297262/commits/1cd1834ec09f99e31d812e7544eb9b5009e1dac0
 X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/monetdb.nix   | 77 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 nixos/tests/monetdb.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297262
-base-commit: bedc1d0dd55d9c25133c07cb3367145f707abffc
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index dd6c744a79ce..1917e19ff264 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -542,6 +542,7 @@ in {
+   mod_perl = handleTest ./mod_perl.nix {};
+   molly-brown = handleTest ./molly-brown.nix {};
+   monado = handleTest ./monado.nix {};
++  monetdb = handleTest ./monetdb.nix {};
+   monica = handleTest ./web-apps/monica.nix {};
+   mongodb = handleTest ./mongodb.nix {};
+   moodle = handleTest ./moodle.nix {};
+diff --git a/nixos/tests/monetdb.nix b/nixos/tests/monetdb.nix
+new file mode 100644
+index 000000000000..acbf01f76975
+--- /dev/null
++++ b/nixos/tests/monetdb.nix
+@@ -0,0 +1,77 @@
++import ./make-test-python.nix ({ pkgs, ...} :
++  let creds = pkgs.writeText ".monetdb" ''
++        user=monetdb
++        password=monetdb
++      '';
++      createUser = pkgs.writeText "createUser.sql" ''
++        CREATE USER "voc" WITH PASSWORD 'voc' NAME 'VOC Explorer' SCHEMA "sys";
++        CREATE SCHEMA "voc" AUTHORIZATION "voc";
++        ALTER USER "voc" SET SCHEMA "voc";
++      '';
++      credsVoc = pkgs.writeText ".monetdb" ''
++        user=voc
++        password=voc
++      '';
++      transaction = pkgs.writeText "transaction" ''
++        START TRANSACTION;
++        CREATE TABLE test (id int, data varchar(30));
++        ROLLBACK;
++      '';
++      vocData = pkgs.fetchzip {
++        url = "https://dev.monetdb.org/Assets/VOC/voc_dump.zip";
++        hash = "sha256-sQ5acTsSAiXQfOgt2PhN7X7Z9TZGZtLrPPxgQT2pCGQ=";
++      };
++      onboardPeople = pkgs.writeText "onboardPeople" ''
++        CREATE VIEW onboard_people AS
++        SELECT * FROM (
++        SELECT 'craftsmen' AS type, craftsmen.* FROM craftsmen
++        UNION ALL
++        SELECT 'impotenten' AS type, impotenten.* FROM impotenten
++        UNION ALL
++        SELECT 'passengers' AS type, passengers.* FROM passengers
++        UNION ALL
++        SELECT 'seafarers' AS type, seafarers.* FROM seafarers
++        UNION ALL
++        SELECT 'soldiers' AS type, soldiers.* FROM soldiers
++        UNION ALL
++        SELECT 'total' AS type, total.* FROM total
++        ) AS onboard_people_table;
++        SELECT type, COUNT(*) AS total
++        FROM onboard_people GROUP BY type ORDER BY type;
++      '';
++      onboardExpected = pkgs.lib.strings.replaceStrings ["\n"] ["\\n"] ''
++        +------------+-------+
++        | type       | total |
++        +============+=======+
++        | craftsmen  |  2349 |
++        | impotenten |   938 |
++        | passengers |  2813 |
++        | seafarers  |  4468 |
++        | soldiers   |  4177 |
++        | total      |  2467 |
++        +------------+-------+
++      '';
++  in {
++    name = "monetdb";
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ StillerHarpo ];
++    };
++    nodes.machine.services.monetdb.enable = true;
++    testScript = ''
++      machine.start()
++      machine.wait_for_unit("monetdb")
++      machine.succeed("monetdbd create mydbfarm")
++      machine.succeed("monetdbd start mydbfarm")
++      machine.succeed("monetdb create voc")
++      machine.succeed("monetdb release voc")
++      machine.succeed("cp ${creds} ./.monetdb")
++      assert "hello world" in machine.succeed("mclient -d voc -s \"SELECT 'hello world'\"")
++      machine.succeed("mclient -d voc ${createUser}")
++      machine.succeed("cp ${credsVoc} ./.monetdb")
++      machine.succeed("mclient -d voc ${transaction}")
++      machine.succeed("mclient -d voc ${vocData}/voc_dump.sql")
++      assert "8131" in machine.succeed("mclient -d voc -s \"SELECT count(*) FROM voyages\"")
++      assert "${onboardExpected}" in machine.succeed("mclient -d voc ${onboardPeople}")
++
++  '';
++  })

@@ -1,123 +1,50 @@
-From: "ony" <ony@users.noreply.github.com>
+From: "amalgame21" <amalgame21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jdt-language-server fails to initialize Gradle workspace
-Date: Tue, 19 Mar 2024 12:55:08 +0000
-Message-ID: <297180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodiPackages.jellycon: init at 0.8.0
+Date: Tue, 19 Mar 2024 12:56:28 +0000
+Message-ID: <297181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297180
-X-GitHub-Login: ony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297181
+X-GitHub-Login: amalgame21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`jdt-language-server` is not fully usable in NixOS 23.11 as Gradle fails due to Java version incompatibility.
+## Description of changes
+Add kodi addon [jellyCon](https://github.com/jellyfin/jellycon/), which is a lightweight kodi addon for Jellyfin [compared to Jellyfin for Kodi](https://jellyfin.org/docs/general/clients/kodi/#add-on-repository).
+It does not sync metadata to local Kodi database, behaving more like a standard Kodi streaming add-on.
+It also allows easier switching between multiple Jellyfin servers or users.
 
-Eclipse JDT language server configured to use `jdk`
+## Things done
 
-https://github.com/NixOS/nixpkgs/blob/79baff8812a0d68e24a836df0a364c678089e2c7/pkgs/development/tools/language-servers/jdt-language-server/default.nix#L5
-
-And it is by default `jdk19` as per
-
-https://github.com/NixOS/nixpkgs/blob/79baff8812a0d68e24a836df0a364c678089e2c7/pkgs/top-level/all-packages.nix#L16469
-
-And there are no overrides for `jdt-language-server` in `top-level/all-packages.nix`
-
-https://github.com/NixOS/nixpkgs/blob/79baff8812a0d68e24a836df0a364c678089e2c7/pkgs/top-level/all-packages.nix#L18377
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Using home-manager try to configure `nvim-jdtls`
-    ```nix
-    programs.neovim.plugins = with pkgs.vimPlugins; [
-      nvim-jdtls  # rest configuration in ftplugin/java.lua
-    ];
-    home.packages = with pkgs; [ jdk gradle jdt-language-server ];
-    ```
-    ```lua
-    -- ftplugin/java.lua
-    local config = {
-      cmd = {
-        'jdt-language-server',
-        "-configuration", vim.fn.expand("$HOME/.cache/jdtls/config"),
-        "-data", vim.fn.expand("$HOME/.cache/jdtls/workspace"),
-      },
-      root_dir = vim.fs.dirname(vim.fs.find({'gradlew', '.git', 'mvnw'}, { upward = true })[1]),
-    }
-    require('jdtls').start_or_attach(config)
-    ```
-2. Clear Gradle and JDT cache to ensure previous setup is not interfering. E.g. `rm -rvf ~/.cache/jdtls ~/.gradle`.
-2. Open some simple Java file and wait for a bit. For me last message shown was "80% Starting Java Language Server".
-3. Check logs via `:JdtShowLogs`
-4. In opened `~/.cache/jdtls/workspace/.metadata/.log` notice errors
-```
-!MESSAGE Importing Gradle project(s)
-...
-!MESSAGE Initialization failed 
-!STACK 0
-org.eclipse.core.runtime.AssertionFailedException: assertion failed: Marker property value is too long: org.gradle.tooling.BuildActionFailureException: The supplied phased action failed with an exception.
-	at org.gradle.tooling.internal.consumer.connection.PhasedActionAwareConsumerConnection.run(PhasedActionAwareConsumerConnection.java:58)
-	at org.gradle.tooling.internal.consumer.connection.ParameterValidatingConsumerConnection.run(ParameterValidatingConsumerConnection.java:62)
-	at org.gradle.tooling.internal.consumer.DefaultPhasedBuildActionExecuter$1.run(DefaultPhasedBuildActionExecuter.java:78)
-...
-!MESSAGE Error occured while building workspace. Details: 
- message: The supplied phased action failed with an exception.
-Could not open init generic class cache for initialization script '/home/mykola/.cache/jdtls/config/org.eclipse.osgi/51/0/.cp/gradle/init/init.gradle' (/home/mykola/.gradle/caches/7.4.2/scripts/7s4n1zerenary6wu67e7f3xej).
-Could not compile initialization script '/home/mykola/.cache/jdtls/config/org.eclipse.osgi/51/0/.cp/gradle/init/init.gradle'.
-startup failed:
-General error during conversion: Unsupported class file major version 63
-java.lang.IllegalArgumentException: Unsupported class file major version 63
-	at groovyjarjarasm.asm.ClassReader.<init>(ClassReader.java:199)
-...
-```
-Note that major version 63 corresponds to Java 19.
-
-### Expected behavior
-
-A clear and concise description of what you expected to happen.
-```
-...
-!MESSAGE Initializing Java Language Server 1.26.0.202307271613
-...
-!MESSAGE Importing Gradle project(s)
-...
-!MESSAGE Workspace initialized in 4098ms
-...
-```
-*(no errors)*
-
-### Additional context
-
-Overriding `jdk` to use `jdk17` (matching Gradle version) makes it work
-```nix
-        # Gradle only supports JDK 8/11/17
-        # switching versions may require: rm -rf ~/.cache/jdtls ~/.gradle
-        (jdt-language-server.override { jdk = jdk17; })
-```
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```sh
-nix shell nixpkgs\#nix-info --command nix-info -m
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.18, NixOS, 23.11 (Tapir), 23.11.20240301.79baff8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-21.11.334684.1158f346391"`
- - channels(mykola): `"nixpkgs-unstable-21.11pre310022.14b0f20fa1f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Latest update of `nixpkgs` for home manger: `79baff8812a0d68e24a836df0a364c678089e2c7` 2024-03-01T17:18:46 CET
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/297180
+GitHub: https://github.com/NixOS/nixpkgs/pull/297181
+base-commit: 2fe0900189c7e9561b9fffac0ad8b007244c13bc

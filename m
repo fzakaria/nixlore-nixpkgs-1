@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-tui: dynamically link libsixel on darwin
-Date: Tue, 19 Mar 2024 12:30:21 +0000
-Message-ID: <297078.c2007054449@nixpkgs.nixlore.dev>
-In-Reply-To: <297078@nixpkgs.nixlore.dev>
-References: <297078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-copilot: init at 0.5.4-beta
+Date: Tue, 19 Mar 2024 12:41:08 +0000
+Message-ID: <297073.rc1530285712@nixpkgs.nixlore.dev>
+In-Reply-To: <297073.patch.96157bbc2fe7@nixpkgs.nixlore.dev>
+References: <297073@nixpkgs.nixlore.dev> <297073.patch.96157bbc2fe7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297078#issuecomment-2007054449
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297073#discussion_r1530285712
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #297169
+> diff --git a/pkgs/by-name/gh/gh-copilot/package.nix b/pkgs/by-name/gh/gh-copilot/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    name = "gh-copilot";
+> +    url = "https://github.com/github/gh-copilot/releases/download/v${version}/${systemToBinary.${system}.name}";
+> +    sha256 = systemToBinary.${system}.hash;
+> +  };
+> +
+> +  phases = [ "installPhase" ];
+
+```suggestion
+```
+Changing phases in packages is not something normal packages should do.

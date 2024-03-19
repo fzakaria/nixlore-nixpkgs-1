@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pterodactyl-wings and nixos/pterodactyl-wings: init at 1.11.8
-Date: Tue, 19 Mar 2024 17:33:17 +0000
-Message-ID: <290495.rc1530812513@nixpkgs.nixlore.dev>
-In-Reply-To: <290495.patch.0fceeb127701@nixpkgs.nixlore.dev>
-References: <290495@nixpkgs.nixlore.dev> <290495.patch.0fceeb127701@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2024 18:38:09 +0000
+Message-ID: <290495.rc1530905913@nixpkgs.nixlore.dev>
+In-Reply-To: <290495.rc1530800700@nixpkgs.nixlore.dev>
+References: <290495@nixpkgs.nixlore.dev> <290495.rc1530800700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290495#discussion_r1530812513
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290495#discussion_r1530905913
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pt/pterodactyl-wings/package.nix b/pkgs/by-name/pt/pterodactyl-wings/package.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/nixos/modules/services/games/pterodactyl-wings.nix b/nixos/modules/services/games/pterodactyl-wings.nix
+> @@ -0,0 +1,214 @@
 > [...]
-> +, fetchFromGitHub
-> +, buildGoModule
-> +}:
-> +buildGoModule rec {
-> +  name = "pterodactyl-wings";
-> +  version = "1.11.8";
-> +
-> +  meta = with lib; {
+> +        See [reference](https://github.com/pterodactyl/wings/blob/develop/config/config.go)
+> +        for all options.
+> +      '';
+> +      default = {};
+> +      example = {
+> +        remote = "https://example.com";
+> +        uuid = "e851b74c-2e88-4d5c-8c6e-381218c7119d";
+> +        token_id = "fdZUuYH0k4aa8OGJ";
 
-Meta should be last in the derivativion
+No, the actual token is the only secret.

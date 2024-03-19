@@ -1,46 +1,60 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/67] Avoid top-level `with ...;` in pkgs/development/lisp-modules-obsolete/openssl-lib-marked.nix
-Date: Tue, 19 Mar 2024 23:07:36 +0000
-Message-ID: <297289.patch.06cb841ba8e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/67] Avoid top-level `with ...;` in pkgs/development/lua-modules/aliases.nix
+Date: Tue, 19 Mar 2024 23:07:37 +0000
+Message-ID: <297289.patch.4fe2d1025494@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/06cb841ba8e03bd1010cee354d2cb3cb8fdbc2cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/4fe2d102549474fb135525c814e029811dd4fba0
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lisp-modules-obsolete/openssl-lib-marked.nix  | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ pkgs/development/lua-modules/aliases.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/lisp-modules-obsolete/openssl-lib-marked.nix b/pkgs/development/lisp-modules-obsolete/openssl-lib-marked.nix
-index 186ef14b4068..e190aaa36688 100644
---- a/pkgs/development/lisp-modules-obsolete/openssl-lib-marked.nix
-+++ b/pkgs/development/lisp-modules-obsolete/openssl-lib-marked.nix
-@@ -1,12 +1,19 @@
--with import ../../../default.nix {};
+diff --git a/pkgs/development/lua-modules/aliases.nix b/pkgs/development/lua-modules/aliases.nix
+index 4f5beb317611..168cb66f8c9b 100644
+--- a/pkgs/development/lua-modules/aliases.nix
++++ b/pkgs/development/lua-modules/aliases.nix
+@@ -7,31 +7,31 @@ lib: self: super:
+ ### Use `./remove-attr.py [attrname]` in this directory to remove your alias
+ ### from the `luaPackages` set without regenerating the entire file.
+ 
+-with self;
+-
+ let
++  inherit (lib) dontDistribute hasAttr isDerivation mapAttrs;
 +
-+let
-+  pkgs = import ../../../default.nix {};
-+
-+  inherit (pkgs) openssl runCommand;
-+  inherit (pkgs.lib) getLib getVersion;
-+in
-+
- runCommand "openssl-lib-marked" {} ''
-   mkdir -p "$out/lib"
-   for lib in ssl crypto; do
--    version="${lib.getVersion openssl}"
--    ln -s "${lib.getLib openssl}/lib/lib$lib.so" "$out/lib/lib$lib.so.$version"
-+    version="${getVersion openssl}"
-+    ln -s "${getLib openssl}/lib/lib$lib.so" "$out/lib/lib$lib.so.$version"
-     version="$(echo "$version" | sed -re 's/[a-z]+$//')"
-     while test -n "$version"; do
--      ln -sfT "${lib.getLib openssl}/lib/lib$lib.so" "$out/lib/lib$lib.so.$version"
-+      ln -sfT "${getLib openssl}/lib/lib$lib.so" "$out/lib/lib$lib.so.$version"
-       nextversion="''${version%.*}"
-       if test "$version" = "$nextversion"; then
-         version=
+   # Removing recurseForDerivation prevents derivations of aliased attribute
+   # set to appear while listing all the packages available.
+-  removeRecurseForDerivations = alias: with lib;
++  removeRecurseForDerivations = alias:
+     if alias.recurseForDerivations or false
+     then removeAttrs alias ["recurseForDerivations"]
+     else alias;
+ 
+   # Disabling distribution prevents top-level aliases for non-recursed package
+   # sets from building on Hydra.
+-  removeDistribute = alias: with lib;
++  removeDistribute = alias:
+     if isDerivation alias then
+       dontDistribute alias
+     else alias;
+ 
+   # Make sure that we are not shadowing something from node-packages.nix.
+   checkInPkgs = n: alias:
+-    if builtins.hasAttr n super
++    if hasAttr n super
+     then throw "Alias ${n} is still in generated.nix"
+     else alias;
+ 
+   mapAliases = aliases:
+-    lib.mapAttrs (n: alias:
++    mapAttrs (n: alias:
+       removeDistribute
+         (removeRecurseForDerivations
+           (checkInPkgs n alias)))

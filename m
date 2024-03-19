@@ -1,43 +1,47 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spark: 3.5.0->3.5.1
-Date: Tue, 19 Mar 2024 17:36:04 +0000
-Message-ID: <297234.patch.1c24f2780eb5@nixpkgs.nixlore.dev>
-In-Reply-To: <297234@nixpkgs.nixlore.dev>
-References: <297234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] linuxKernel.kernels.linux_zen: 6.8-zen1 -> 6.8.1-zen1 ; linuxKernel.kernels.linux_lqx: 6.7.9-lqx1 -> 6.7.10-lqx1
+Date: Tue, 19 Mar 2024 17:37:05 +0000
+Message-ID: <297235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297234/commits/1c24f2780eb5f403335b216d4d1cc19635bec96e
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297235
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/spark/default.nix             | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
-index 80f642f9360b..d3c0e1fd3f20 100644
---- a/pkgs/applications/networking/cluster/spark/default.nix
-+++ b/pkgs/applications/networking/cluster/spark/default.nix
-@@ -62,10 +62,18 @@ let
-     });
- in
- {
-+  # A note on EOL and removing old versions:
-+  # According to spark's versioning policy (https://spark.apache.org/versioning-policy.html),
-+  # minor releases are generally maintained with bugfixes for 18 months. But it doesn't
-+  # make sense to remove a given minor version the moment it crosses this threshold.
-+  # For example, spark 3.3.0 was released on 2022-06-09. It would have to be removed on 2023-12-09 if
-+  # we strictly adhere to the EOL timeline, despite 3.3.4 being released one day before (2023-12-08).
-+  # A better policy is to keep these versions around, and clean up EOL versions just before
-+  # a new NixOS release.
-   spark_3_5 = spark rec {
-     pname = "spark";
--    version = "3.5.0";
--    hash = "sha256-f+a4a23aOM0GCDoZlZ7WNXs0Olzyh3yMtO8ZmEoYvZ4=";
-+    version = "3.5.1";
-+    hash = "sha256-ez6Hm8Ss3nl4mxOHyh67ugYH81/thNRMCja6MQ+9Tpg=";
-   };
-   spark_3_4 = spark rec {
-     pname = "spark";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297235
+base-commit: 48f9437cd149432dc817bac7c625fb56aceb0250

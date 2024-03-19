@@ -1,27 +1,27 @@
 From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] vidmerger : init at 0.3.2
-Date: Tue, 19 Mar 2024 07:49:08 +0000
-Message-ID: <296636.rc1529879372@nixpkgs.nixlore.dev>
-In-Reply-To: <296636.patch.a64fe1f98749@nixpkgs.nixlore.dev>
-References: <296636@nixpkgs.nixlore.dev> <296636.patch.a64fe1f98749@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2024 07:49:50 +0000
+Message-ID: <296636.rc1529880097@nixpkgs.nixlore.dev>
+In-Reply-To: <296636.patch.f6a2293c893f@nixpkgs.nixlore.dev>
+References: <296636@nixpkgs.nixlore.dev> <296636.patch.f6a2293c893f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296636#discussion_r1529879372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296636#discussion_r1529880097
 X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2948,6 +2948,12 @@
+> diff --git a/pkgs/by-name/vi/vidmerger/package.nix b/pkgs/by-name/vi/vidmerger/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
->      name = "Brian Choy";
->    };
-> +  ByteSudoer = {
-> +    email = "bytesudoer@gmail.com";
-> +    github = "bytesudoer";
-> +    githubId = 88513682;
-> +    name = "ByteSudoer";
 > +  };
+> +
+> +  postPatch = ''
+> +    cp ${./Cargo.lock} Cargo.lock
+> +  '';
+> +
+> +  # Running cargo test -- . fails
+> +  doCheck = false;
 
-This needs to be a separate commit; `maintainers: add ByteSudoer`
+This needs more context. Why are they failing, and is it reasonable to leave them as such?

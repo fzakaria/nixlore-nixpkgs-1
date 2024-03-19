@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciiquarium-transparent: unstable-2023-02-19 -> 1.3
-Date: Tue, 19 Mar 2024 12:11:52 +0000
-Message-ID: <296976.c2007019028@nixpkgs.nixlore.dev>
-In-Reply-To: <296976@nixpkgs.nixlore.dev>
-References: <296976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centrifugo: 5.2.2 -> 5.3.0
+Date: Tue, 19 Mar 2024 12:12:24 +0000
+Message-ID: <296820.r1946023107@nixpkgs.nixlore.dev>
+In-Reply-To: <296820@nixpkgs.nixlore.dev>
+References: <296820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296976#issuecomment-2007019028
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296820#pullrequestreview-1946023107
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3653
+LGTM
+
+Reviewed-by: tie <tie@users.noreply.github.com>

@@ -1,15 +1,32 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] namespace-cli: 0.0.350 -> 0.0.351
-Date: Tue, 19 Mar 2024 13:12:10 +0000
-Message-ID: <297114.merged.1710853930@nixpkgs.nixlore.dev>
-In-Reply-To: <297114@nixpkgs.nixlore.dev>
-References: <297114@nixpkgs.nixlore.dev>
+Subject: Package request: tree-sitter-languages
+Date: Tue, 19 Mar 2024 13:12:22 +0000
+Message-ID: <297184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297114
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297184
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e78974f80be38c7def2bcec113e33926bdfd6da6.
+**Project description**
+
+Binary Python wheels for all tree sitter languages.
+
+**Metadata**
+
+* homepage URL: https://pypi.org/project/tree-sitter-languages/
+* source URL: https://github.com/grantjenks/py-tree-sitter-languages
+* license: mit, Apache-2.0
+* platforms: Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297184

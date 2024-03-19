@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lukaslihotzki" <lukaslihotzki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resorter: init at 0-unstable-2023-07-14
-Date: Tue, 19 Mar 2024 16:05:55 +0000
-Message-ID: <291453.rc1530681239@nixpkgs.nixlore.dev>
-In-Reply-To: <291453.patch.661165e502a3@nixpkgs.nixlore.dev>
-References: <291453@nixpkgs.nixlore.dev> <291453.patch.661165e502a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kicad: 7.0.10 -> 8.0.1
+Date: Tue, 19 Mar 2024 16:16:04 +0000
+Message-ID: <291134.c2007604029@nixpkgs.nixlore.dev>
+In-Reply-To: <291134@nixpkgs.nixlore.dev>
+References: <291134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291453#discussion_r1530681239
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291134#issuecomment-2007604029
+X-GitHub-Login: lukaslihotzki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resorter/package.nix b/pkgs/by-name/re/resorter/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    mkdir -pv $out/bin/
-> +    cp -v resorter.r $out/bin/resorter
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "A tool to sort a list of items based on pairwise comparisons";
+I can confirm that the Kicad (both 8.0.1 and testing 2024-03-16) GUI works fine on aarch64 NixOS. I disabled the tests completely (`doInstallCheck = false;`). Although this should be independent of `qa_cli` which checks the `kicad-cli` CLI tool.
 
-```suggestion
-    description = "Tool to sort a list of items based on pairwise comparisons";
-```
+Additionally, I get this build error when doing `nixpkgs-review pr 291134`: `ModuleNotFoundError: No module named 'distutils'` when building `python3.12-wxpython-4.2.1`.

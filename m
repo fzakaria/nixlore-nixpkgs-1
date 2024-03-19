@@ -1,38 +1,67 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/67] Avoid top-level `with ...;` in pkgs/development/coq-modules/coq-elpi/default.nix
-Date: Tue, 19 Mar 2024 23:07:14 +0000
-Message-ID: <297289.patch.4b1ee565ed4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/67] Avoid top-level `with ...;` in pkgs/development/coq-modules/mathcomp-analysis/default.nix
+Date: Tue, 19 Mar 2024 23:07:15 +0000
+Message-ID: <297289.patch.8e5f972305dc@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/4b1ee565ed4ffa19e723efa9b59170ad0e2de110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/8e5f972305dccdadbfd9c58df5902b252d4fdb62
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/coq-elpi/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../coq-modules/mathcomp-analysis/default.nix | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/coq-elpi/default.nix b/pkgs/development/coq-modules/coq-elpi/default.nix
-index db82458f4a20..76fea08130cd 100644
---- a/pkgs/development/coq-modules/coq-elpi/default.nix
-+++ b/pkgs/development/coq-modules/coq-elpi/default.nix
-@@ -1,7 +1,13 @@
- { lib, mkCoqDerivation, which, coq, version ? null }:
- 
--with builtins; with lib; let
--  elpi = coq.ocamlPackages.elpi.override (lib.switch coq.coq-version [
-+let
+diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+index 3703eee0e588..e9b7c50143a4 100644
+--- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
++++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+@@ -4,8 +4,25 @@
+   hierarchy-builder,
+   single ? false,
+   coqPackages, coq, version ? null }@args:
+-with builtins // lib;
++
+ let
 +  inherit (lib)
++    elem
++    genAttrs
++    head
 +    licenses
 +    maintainers
++    optionalAttrs
++    optionals
++    pred
++    recurseIntoAttrs
++    splitList
 +    switch
++    versions
 +    ;
 +
-+  elpi = coq.ocamlPackages.elpi.override (switch coq.coq-version [
-     { case = "8.11"; out = { version = "1.11.4"; };}
-     { case = "8.12"; out = { version = "1.12.0"; };}
-     { case = "8.13"; out = { version = "1.13.7"; };}
++  inherit (lib.versions) range;
++
+   repo  = "analysis";
+   owner = "math-comp";
+ 
+@@ -28,7 +45,7 @@ let
+   release."0.3.1".sha256 = "1iad288yvrjv8ahl9v18vfblgqb1l5z6ax644w49w9hwxs93f2k8";
+   release."0.2.3".sha256 = "0p9mr8g1qma6h10qf7014dv98ln90dfkwn76ynagpww7qap8s966";
+ 
+-  defaultVersion = with versions; lib.switch [ coq.version mathcomp.version ]  [
++  defaultVersion = switch [ coq.version mathcomp.version ]  [
+       { cases = [ (range "8.17" "8.19") (range "2.0.0" "2.2.0") ]; out = "1.0.0"; }
+       { cases = [ (range "8.17" "8.19") (range "1.17.0" "1.19.0") ]; out = "0.7.0"; }
+       { cases = [ (range "8.17" "8.18") (range "1.15.0" "1.18.0") ]; out = "0.6.7"; }
+@@ -50,7 +67,7 @@ let
+   mathcomp_ = package: let
+       classical-deps = [ mathcomp.algebra mathcomp-finmap ];
+       analysis-deps = [ mathcomp.field mathcomp-bigenough ];
+-      intra-deps = lib.optionals (package != "single") (map mathcomp_ (head (splitList (lib.pred.equal package) packages)));
++      intra-deps = optionals (package != "single") (map mathcomp_ (head (splitList (pred.equal package) packages)));
+       pkgpath = if package == "single" then "."
+         else if package == "analysis" then "theories" else "${package}";
+       pname = if package == "single" then "mathcomp-analysis-single"

@@ -1,67 +1,50 @@
 From: "Chris Pick" <chris@chrispick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/macos-builder add cores and hostAddress options
-Date: Tue, 19 Mar 2024 17:28:17 +0000
-Message-ID: <297229.patch.439419a530af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/macos-builder add allowRoot option
+Date: Tue, 19 Mar 2024 17:28:18 +0000
+Message-ID: <297229.patch.05c6e399a7e7@nixpkgs.nixlore.dev>
 In-Reply-To: <297229@nixpkgs.nixlore.dev>
 References: <297229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297229/commits/439419a530af305940a8c5e139fe37c35378dab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297229/commits/05c6e399a7e7787bfb95ee6a1994911d4f40edb8
 X-GitHub-Login: cpick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow the builder to use more than one of the host's CPUs.
-
-Support binding to a particular IP on the host.  For example, binding to
-"127.0.0.1" will prevent the builder from accepting connections from
-outside localhost.
+Allow the builder's "builder" user to become root via `sudo`.
 ---
- nixos/modules/profiles/macos-builder.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ nixos/modules/profiles/macos-builder.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/nixos/modules/profiles/macos-builder.nix b/nixos/modules/profiles/macos-builder.nix
-index 6c2602881d6b..3d688a3c84ce 100644
+index 3d688a3c84ce..5c6b6d2861a3 100644
 --- a/nixos/modules/profiles/macos-builder.nix
 +++ b/nixos/modules/profiles/macos-builder.nix
-@@ -40,6 +40,12 @@ in
-       example = 8192;
-       description = "The runner's memory in MB";
+@@ -89,6 +89,14 @@ in
+         The localhost host port to forward TCP to the guest port.
+       '';
      };
-+    cores = mkOption {
-+      default = 1;
-+      type = types.int;
-+      example = 4;
-+      description = "The runner's number of CPU cores";
-+    };
-     min-free = mkOption {
-       default = 1024 * 1024 * 1024;
-       type = types.int;
-@@ -67,6 +73,14 @@ in
-          as part of a flake will need to be set to a non read-only filesystem.
-        '';
-     };
-+    hostAddress = mkOption {
-+      default = "";
-+      type = types.str;
-+      example = "127.0.0.1";
++    allowRoot = mkOption {
++      default = false;
++      type = types.bool;
++      example = true;
 +      description = ''
-+        The localhost host IPv4 address to bind to and forward TCP to the guest.
++        Allow the user to become root.
 +      '';
 +    };
-     hostPort = mkOption {
-       default = 31022;
-       type = types.int;
-@@ -222,8 +236,10 @@ in
+   };
  
-       memorySize = cfg.memorySize;
+   config = {
+@@ -217,8 +225,11 @@ in
  
-+      cores = cfg.cores;
+     users.users."${user}" = {
+       isNormalUser = true;
++      extraGroups = lib.mkIf cfg.allowRoot [ "wheel" ];
+     };
+ 
++    security.sudo.wheelNeedsPassword = !cfg.allowRoot;
 +
-       forwardPorts = [
--        { from = "host"; guest.port = 22; host.port = cfg.hostPort; }
-+        { from = "host"; guest.port = 22; host.address = cfg.hostAddress; host.port = cfg.hostPort; }
-       ];
+     security.polkit.enable = true;
  
-       # Disable graphics for the builder since users will likely want to run it
+     security.polkit.extraConfig = ''

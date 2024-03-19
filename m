@@ -1,27 +1,15 @@
-From: "hennk" <hennk@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poetryPlugins.poetry-plugin-poeblix: init at 0.10.0
-Date: Mon, 18 Mar 2024 23:34:10 +0000
-Message-ID: <295651.rc1529457640@nixpkgs.nixlore.dev>
-In-Reply-To: <295651.rc1527630395@nixpkgs.nixlore.dev>
-References: <295651@nixpkgs.nixlore.dev> <295651.rc1527630395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add cmake-tools.nvim to vimPlugins
+Date: Tue, 19 Mar 2024 00:00:24 +0000
+Message-ID: <295893.merged.1710806424@nixpkgs.nixlore.dev>
+In-Reply-To: <295893@nixpkgs.nixlore.dev>
+References: <295893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295651#discussion_r1529457640
-X-GitHub-Login: hennk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295893
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/poetry/plugins/poetry-plugin-poeblix.nix b/pkgs/tools/package-management/poetry/plugins/poetry-plugin-poeblix.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +, fetchFromGitHub
-> +, poetry-core
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "poetry-plugin-poeblix";
-> +  version = "0.10.0";
-> +  format = "pyproject";
-
-Changed, thanks
+Merged into master as e0d7b921c6f66dd77b8f7c479677ee661742fede.

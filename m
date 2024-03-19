@@ -1,55 +1,37 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/67] Avoid top-level `with ...;` in pkgs/development/tools/check-jsonschema/default.nix
-Date: Tue, 19 Mar 2024 23:07:59 +0000
-Message-ID: <297289.patch.542513b95269@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/67] Avoid top-level `with ...;` in pkgs/development/tools/clpm/default.nix
+Date: Tue, 19 Mar 2024 23:08:00 +0000
+Message-ID: <297289.patch.a1215f89803e@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/542513b95269bb7796eed95f7efd5e1f79aa75b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/a1215f89803e95088858ff6ccb4183aefb2dcae4
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/check-jsonschema/default.nix        | 20 +++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ pkgs/development/tools/clpm/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/check-jsonschema/default.nix b/pkgs/development/tools/check-jsonschema/default.nix
-index 06a0abbf5562..54c75aa6174e 100644
---- a/pkgs/development/tools/check-jsonschema/default.nix
-+++ b/pkgs/development/tools/check-jsonschema/default.nix
-@@ -1,6 +1,22 @@
- { lib, fetchFromGitHub, python3 }:
- 
--with python3.pkgs;
+diff --git a/pkgs/development/tools/clpm/default.nix b/pkgs/development/tools/clpm/default.nix
+index 1a6262913aa4..7f11a70a12af 100644
+--- a/pkgs/development/tools/clpm/default.nix
++++ b/pkgs/development/tools/clpm/default.nix
+@@ -9,12 +9,11 @@
+ # Broken on newer versions:
+ # "https://gitlab.common-lisp.net/clpm/clpm/-/issues/51". Once that bug is
+ # fixed, remove this, and all 2.1.9 references from the SBCL build file.
+-with rec {
 +let
-+  inherit (lib) licenses maintainers;
-+
-+  inherit (python3.pkgs)
-+    buildPythonApplication
-+    click
-+    jsonschema
-+    pytestCheckHook
-+    pytest-xdist
-+    pythonOlder
-+    regress
-+    requests
-+    responses
-+    ruamel-yaml
-+    setuptools
-+    ;
+   sbcl_2_1_9 = sbcl.override (_: {
+     version = "2.1.9";
+   });
+-};
+-
 +in
  
- buildPythonApplication rec {
-   pname = "check-jsonschema";
-@@ -39,7 +55,7 @@ buildPythonApplication rec {
-     "test_schemaloader_yaml_data"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "A jsonschema CLI and pre-commit hook";
-     mainProgram = "check-jsonschema";
-     homepage = "https://github.com/python-jsonschema/check-jsonschema";
+ stdenv.mkDerivation rec {
+   pname = "clpm";

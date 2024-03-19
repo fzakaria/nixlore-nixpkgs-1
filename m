@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.msldap: 0.5.9 -> 0.5.10
-Date: Tue, 19 Mar 2024 18:01:37 +0000
-Message-ID: <297226.closed.1710871297@nixpkgs.nixlore.dev>
-In-Reply-To: <297226@nixpkgs.nixlore.dev>
-References: <297226@nixpkgs.nixlore.dev>
+Subject: Re: plasma-browser-integration does not work in chrome or firefox
+Date: Tue, 19 Mar 2024 18:01:43 +0000
+Message-ID: <297230.closed.1710871303@nixpkgs.nixlore.dev>
+In-Reply-To: <297230@nixpkgs.nixlore.dev>
+References: <297230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297226
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297230
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

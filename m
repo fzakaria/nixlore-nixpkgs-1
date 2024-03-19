@@ -1,47 +1,129 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basicswap: init at 0.14.3
-Date: Tue, 19 Mar 2024 09:04:23 +0000
-Message-ID: <297134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] basicswap: init at 0.14.3
+Date: Tue, 19 Mar 2024 09:04:24 +0000
+Message-ID: <297134.patch.e49163e2aaad@nixpkgs.nixlore.dev>
+In-Reply-To: <297134@nixpkgs.nixlore.dev>
+References: <297134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297134/commits/e49163e2aaad0d78499f739d941505c55d173d3a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/basicswap/package.nix | 104 ++++++++++++++++++++++++++
+ 1 file changed, 104 insertions(+)
+ create mode 100644 pkgs/by-name/ba/basicswap/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297134
-base-commit: ed0a2a8aabf6c9b8f0a9e7ed75fc37c85d07233a
+diff --git a/pkgs/by-name/ba/basicswap/package.nix b/pkgs/by-name/ba/basicswap/package.nix
+new file mode 100644
+index 000000000000..e8ecd5a406db
+--- /dev/null
++++ b/pkgs/by-name/ba/basicswap/package.nix
+@@ -0,0 +1,104 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  linkFarm,
++  secp256k1,
++  particl-core,
++  bitcoind,
++  namecoind,
++  monero-cli,
++  wownero,
++}:
++
++let
++  secp256k1_anonswap = secp256k1.overrideAttrs (old: {
++    src = fetchFromGitHub {
++      owner = "tecnovert";
++      repo = "secp256k1";
++      rev = "fd8b63ccf8bcb48358a42c456f34e2488a55a688";
++      hash = "sha256-/bmKZRBBjirI4YqRKfzoxdAt6UVoWHmrNQQHX7l+eH8=";
++    };
++    configureFlags = old.configureFlags ++ [
++      "--enable-experimental"
++      "--enable-module-ed25519"
++      "--enable-module-generator"
++      "--enable-module-dleag"
++      "--enable-module-ecdsaotves"
++    ];
++  });
++  coincurve-anonswap =
++    (python3Packages.coincurve.override {
++      secp256k1 = secp256k1_anonswap;
++    }).overrideAttrs
++      (old: {
++        src = fetchFromGitHub {
++          owner = "tecnovert";
++          repo = "coincurve";
++          rev = "932366c9d4d8e487162b5c1b2a2d9693e24e0483";
++          hash = "sha256-zOekPmP1zR/S+zxq/7OrEz24k8SInlsB+wJ8kPlmqe4=";
++        };
++      });
++  bindir = linkFarm "bindir" (
++    lib.mapAttrs (_: p: "${lib.getBin p}/bin") {
++      particl = particl-core;
++      bitcoin = bitcoind;
++      namecoin = namecoind;
++      monero = monero-cli;
++      wownero = wownero;
++      #TODO: add pivx after it's not broken
++    }
++  );
++in
++python3Packages.buildPythonApplication rec {
++  pname = "basicswap";
++  version = "0.14.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "basicswap";
++    repo = "basicswap";
++    tag = "v${version}";
++    hash = "sha256-Ay7MQJdbPDjbtfaIWsegu01KIjlKQqdqH3MomYW7KGc=";
++  };
++
++  postPatch = ''
++    substituteInPlace basicswap/config.py --replace-fail 'os.path.join("~", ".basicswap", "bin")' '"${bindir}"'
++    substituteInPlace basicswap/bin/prepare.py \
++      --replace-fail "bin_dir = None" "bin_dir = '${bindir}'" \
++      --replace-fail "no_cores = False" "no_cores = True"
++  '';
++
++  build-system = with python3Packages; [
++    hatchling
++  ];
++
++  dependencies = with python3Packages; [
++    coincurve-anonswap
++    wheel
++    pyzmq
++    protobuf
++    sqlalchemy_1_4
++    python-gnupg
++    jinja2
++    pycryptodome
++    pysocks
++    mnemonic
++  ];
++
++  postInstall = ''
++    install -Dm755 scripts/createoffers.py $out/bin/basicswap-createoffers
++  '';
++
++  doCheck = false;
++
++  passthru.bindir = bindir;
++
++  meta = with lib; {
++    description = "Basic Atomic Swap Proof of Concept";
++    homepage = "https://basicswapdex.com";
++    license = licenses.mit;
++    maintainers = with maintainers; [ linsui ];
++    mainProgram = "basicswap-run";
++  };
++}

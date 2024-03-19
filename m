@@ -1,52 +1,64 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nzbget: 21.4-rc2 -> 23.0
-Date: Tue, 19 Mar 2024 02:13:30 +0000
-Message-ID: <297080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nzbget: 21.4-rc2 -> 23.0
+Date: Tue, 19 Mar 2024 02:13:31 +0000
+Message-ID: <297080.patch.64be3870f4dd@nixpkgs.nixlore.dev>
+In-Reply-To: <297080@nixpkgs.nixlore.dev>
+References: <297080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297080/commits/64be3870f4dd7bff39e5505fc60c7a9f0c67538b
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- migrate package from https://github.com/nzbget-ng/nzbget (no longer maintained) to https://github.com/nzbgetcom/nzbget from per deprecation note from `nzbget-ng`
-- bump package version
-- add `boost` dependency
-- add devusb to maintainers
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/nzbget/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297080
-base-commit: c8e784035b0c2a935a36e1a23c6254ed133c66d2
+diff --git a/pkgs/tools/networking/nzbget/default.nix b/pkgs/tools/networking/nzbget/default.nix
+index 2c698ae6c831..792366ed86ae 100644
+--- a/pkgs/tools/networking/nzbget/default.nix
++++ b/pkgs/tools/networking/nzbget/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , autoreconfHook
++, boost
+ , pkg-config
+ , gnutls
+ , libgcrypt
+@@ -17,18 +18,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nzbget-ng";
+-  version = "21.4-rc2";
++  version = "23.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "nzbget-ng";
++    owner = "nzbgetcom";
+     repo = "nzbget";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-JJML5mtAog5xC7DkthCtoyn5QeC2Z+fdzSuEa/Te0Ew=";
++    hash = "sha256-JqC82zpsIqRYB7128gTSOQMWJFR/t63NJXlPgGqP0jE=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   buildInputs = [
++    boost
+     gnutls
+     libgcrypt
+     libpar2
+@@ -49,8 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.tests = { inherit (nixosTests) nzbget; };
+ 
+   meta = with lib; {
+-    homepage = "https://nzbget-ng.github.io/";
+-    changelog = "https://github.com/nzbget-ng/nzbget/releases/tag/v${finalAttrs.version}";
++    homepage = "https://nzbget.com/";
++    changelog = "https://github.com/nzbgetcom/nzbget/releases/tag/v${finalAttrs.version}";
+     license = licenses.gpl2Plus;
+     description = "A command line tool for downloading files from news servers";
+     maintainers = with maintainers; [ pSub ];

@@ -1,54 +1,79 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] haskellPackages.aeson-better-errors: unbreak
-Date: Tue, 19 Mar 2024 21:22:11 +0000
-Message-ID: <297265.patch.73aeb193869b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] haskellPackages.cheapskate: unbreak
+Date: Tue, 19 Mar 2024 21:22:12 +0000
+Message-ID: <297265.patch.eaf992fa4513@nixpkgs.nixlore.dev>
 In-Reply-To: <297265@nixpkgs.nixlore.dev>
 References: <297265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297265/commits/73aeb193869b5c0973c6ac0818b86415813e9312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297265/commits/eaf992fa45136a6b695ae17128400b07d0899ee1
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix         | 12 +++++++++++-
- .../configuration-hackage2nix/broken.yaml            |  1 -
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-common.nix  |  6 +++++
+ .../configuration-hackage2nix/broken.yaml     |  1 -
+ .../patches/cheapskate-mtl-2-3-support.patch  | 23 +++++++++++++++++++
+ 3 files changed, 29 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/haskell-modules/patches/cheapskate-mtl-2-3-support.patch
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0e57c783bd86..1fe4b6f2f466 100644
+index 1fe4b6f2f466..756cac1f4c62 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -181,7 +181,17 @@ self: super: {
+@@ -1695,6 +1695,12 @@ self: super: {
+     (appendPatches [./patches/pattern-arrows-add-fix-import.patch])
+   ];
  
-   # Allow aeson == 2.1.*
-   # https://github.com/hdgarrood/aeson-better-errors/issues/23
--  aeson-better-errors = doJailbreak super.aeson-better-errors;
-+  aeson-better-errors = lib.pipe super.aeson-better-errors [
++  # 2024-03-19: Fix for mtl >= 2.3
++  cheapskate = lib.pipe super.cheapskate [
 +    doJailbreak
-+    (appendPatches [
-+      # https://github.com/hdgarrood/aeson-better-errors/pull/25
-+      (fetchpatch {
-+        name = "mtl-2-3.patch";
-+        url = "https://github.com/hdgarrood/aeson-better-errors/commit/1ec49ab7d1472046b680b5a64ae2930515b47714.patch";
-+        hash = "sha256-xuuocWxSoBDclVp0bJ9UrDamVcDVOAFgJIi/un1xBvk=";
-+      })
-+    ])
++    (appendPatches [./patches/cheapskate-mtl-2-3-support.patch])
 +  ];
- 
-   # 2023-08-09: Jailbreak because of vector < 0.13
-   # 2023-11-09: don't check because of https://github.com/tweag/monad-bayes/pull/326
++
+   # 2020-06-24: Tests are broken in hackage distribution.
+   # See: https://github.com/robstewart57/rdf4h/issues/39
+   rdf4h = dontCheck super.rdf4h;
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 0f2bb4a62ee8..662e147a00ae 100644
+index 662e147a00ae..7d846b9d4572 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -71,7 +71,6 @@ broken-packages:
-   - adtrees # failure in job https://hydra.nixos.org/build/233192320 at 2023-09-02
-   - AERN-Basics # failure in job https://hydra.nixos.org/build/233246999 at 2023-09-02
-   - aeson-applicative # failure in job https://hydra.nixos.org/build/233213824 at 2023-09-02
--  - aeson-better-errors # failure in job https://hydra.nixos.org/build/252717339 at 2024-03-16
-   - aeson-bson # failure in job https://hydra.nixos.org/build/233201964 at 2023-09-02
-   - aeson-commit # failure in job https://hydra.nixos.org/build/233198515 at 2023-09-02
-   - aeson-compat # failure in job https://hydra.nixos.org/build/233208257 at 2023-09-02
+@@ -745,7 +745,6 @@ broken-packages:
+   - chatty-text # failure in job https://hydra.nixos.org/build/233199498 at 2023-09-02
+   - chatty-utils # failure in job https://hydra.nixos.org/build/252710715 at 2024-03-16
+   - chatwork # failure in job https://hydra.nixos.org/build/233240489 at 2023-09-02
+-  - cheapskate # failure in job https://hydra.nixos.org/build/233197892 at 2023-09-02
+   - check-cfg-ambiguity # failure in job https://hydra.nixos.org/build/233251852 at 2023-09-02
+   - checked # failure in job https://hydra.nixos.org/build/233223182 at 2023-09-02
+   - Checked # failure in job https://hydra.nixos.org/build/233257598 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/patches/cheapskate-mtl-2-3-support.patch b/pkgs/development/haskell-modules/patches/cheapskate-mtl-2-3-support.patch
+new file mode 100644
+index 000000000000..de376ea8726c
+--- /dev/null
++++ b/pkgs/development/haskell-modules/patches/cheapskate-mtl-2-3-support.patch
+@@ -0,0 +1,23 @@
++diff --git a/Cheapskate/Parse.hs b/Cheapskate/Parse.hs
++index b90d8e5..2925132 100644
++--- a/Cheapskate/Parse.hs
+++++ b/Cheapskate/Parse.hs
++@@ -1,4 +1,5 @@
++ {-# LANGUAGE OverloadedStrings #-}
+++{-# LANGUAGE CPP #-}
++ module Cheapskate.Parse (
++          markdown
++        ) where
++@@ -21,6 +22,12 @@ import Control.Applicative
++ import qualified Data.Map as M
++ import Data.List (intercalate)
++ 
+++#if MIN_VERSION_mtl(2, 3, 0)
+++import Control.Monad (guard, unless, replicateM)
+++#else
+++#endif
+++
+++
++ import Debug.Trace
++ 
++ -- | Parses the input as a markdown document.  Note that 'Doc' is an instance

@@ -1,15 +1,17 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox NixExtensions no longer works after upgrading to 23.11
-Date: Tue, 19 Mar 2024 01:26:34 +0000
-Message-ID: <273509.c2005566000@nixpkgs.nixlore.dev>
-In-Reply-To: <273509@nixpkgs.nixlore.dev>
-References: <273509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests.trivial-builders.references: provide passthru attributes and override interface on non-Linux platforms
+Date: Tue, 19 Mar 2024 08:54:40 +0000
+Message-ID: <273183.rc1529963744@nixpkgs.nixlore.dev>
+In-Reply-To: <273183.patch.507db5e1958b@nixpkgs.nixlore.dev>
+References: <273183@nixpkgs.nixlore.dev> <273183.patch.507db5e1958b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273509#issuecomment-2005566000
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273183#discussion_r1529963744
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KiaraGrouwstra Here is the solution I came up with but with that you'll be compiling Firefox so its not a great experience - https://github.com/jshcmpbll/jsh-nix/blob/efbf8e238fa71033be31d7de7929e46685ddb792/dots/pkgs.nix#L3-L41
+> diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
+
+I'd rather suggest to keep static attribute names, but set `meta.platforms` so that the attributes aren't evaluated outside linux

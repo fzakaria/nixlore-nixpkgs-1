@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/repart-image: refactor to use mkDerivation instead of runCommand
-Date: Tue, 19 Mar 2024 16:57:41 +0000
-Message-ID: <297224.c2007686720@nixpkgs.nixlore.dev>
-In-Reply-To: <297224@nixpkgs.nixlore.dev>
-References: <297224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 254.6 -> 254.10
+Date: Tue, 19 Mar 2024 16:58:31 +0000
+Message-ID: <297091.merged.1710867511@nixpkgs.nixlore.dev>
+In-Reply-To: <297091@nixpkgs.nixlore.dev>
+References: <297091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297224#issuecomment-2007686720
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297091
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test appliance-repart-image
+Merged into staging-23.11 as 67ee144c658d9d0adb9d10ed854bc9a6be26734f.

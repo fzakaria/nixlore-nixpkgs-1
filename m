@@ -1,78 +1,57 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/67] Avoid top-level `with ...;` in pkgs/development/node-packages/aliases.nix
-Date: Tue, 19 Mar 2024 23:07:38 +0000
-Message-ID: <297289.patch.bf1e2765a5ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/67] Avoid top-level `with ...;` in pkgs/development/python-modules/asn1crypto/default.nix
+Date: Tue, 19 Mar 2024 23:07:39 +0000
+Message-ID: <297289.patch.59bd2afd21c7@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/bf1e2765a5ba79327aad6a9f39017b36cf247fd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/59bd2afd21c7f58cd90fb2ad19738c8a707e24a2
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/node-packages/aliases.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../python-modules/asn1crypto/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
-index 34751db8f193..fdf7f6f808ef 100644
---- a/pkgs/development/node-packages/aliases.nix
-+++ b/pkgs/development/node-packages/aliases.nix
-@@ -6,31 +6,31 @@ pkgs: lib: self: super:
- ### Use `./remove-attr.py [attrname]` in this directory to remove your alias
- ### from the `nodePackages` set without regenerating the entire file.
+diff --git a/pkgs/development/python-modules/asn1crypto/default.nix b/pkgs/development/python-modules/asn1crypto/default.nix
+index 426116f5775a..a10ad81c1823 100644
+--- a/pkgs/development/python-modules/asn1crypto/default.nix
++++ b/pkgs/development/python-modules/asn1crypto/default.nix
+@@ -13,8 +13,8 @@
+ # Switch version based on python version, as the situation isn't easy:
+ #   https://github.com/wbond/asn1crypto/issues/269
+ #   https://github.com/MatthiasValvekens/certomancer/issues/12
+-with (
+-  if lib.versionOlder python.version "3.12" then rec {
++let
++  provenance = if lib.versionOlder python.version "3.12" then rec {
+     version = "1.5.1";
+     rev = version;
+     hash = "sha256-M8vASxhaJPgkiTrAckxz7gk/QHkrFlNz7fFbnLEBT+M=";
+@@ -22,19 +22,19 @@ with (
+     version = "1.5.1-unstable-2023-11-03";
+     rev = "b763a757bb2bef2ab63620611ddd8006d5e9e4a2";
+     hash = "sha256-11WajEDtisiJsKQjZMSd5sDog3DuuBzf1PcgSY+uuXY=";
+-  }
+-);
++  };
++in
  
--with self;
--
- let
-+  inherit (lib) dontDistribute hasAttr isDerivation mapAttrs;
-+
-   # Removing recurseForDerivation prevents derivations of aliased attribute
-   # set to appear while listing all the packages available.
--  removeRecurseForDerivations = alias: with lib;
-+  removeRecurseForDerivations = alias:
-     if alias.recurseForDerivations or false
-     then removeAttrs alias ["recurseForDerivations"]
-     else alias;
+ buildPythonPackage rec {
+   pname = "asn1crypto";
+   pyproject = true;
+-  inherit version;
++  inherit (provenance) version;
  
-   # Disabling distribution prevents top-level aliases for non-recursed package
-   # sets from building on Hydra.
--  removeDistribute = alias: with lib;
-+  removeDistribute = alias:
-     if isDerivation alias then
-       dontDistribute alias
-     else alias;
+   # Pulling from Github to run tests
+   src = fetchFromGitHub {
+     owner = "wbond";
+     repo = "asn1crypto";
+-    inherit rev hash;
++    inherit (provenance) rev hash;
+   };
  
-   # Make sure that we are not shadowing something from node-packages.nix.
-   checkInPkgs = n: alias:
--    if builtins.hasAttr n super
-+    if hasAttr n super
-     then throw "Alias ${n} is still in node-packages.nix"
-     else alias;
- 
-   mapAliases = aliases:
--    lib.mapAttrs (n: alias:
-+    mapAttrs (n: alias:
-       removeDistribute
-         (removeRecurseForDerivations
-           (checkInPkgs n alias)))
-@@ -99,7 +99,7 @@ mapAliases {
-   inherit (pkgs) jake; # added 2023-08-19
-   inherit (pkgs) javascript-typescript-langserver; # added 2023-08-19
-   karma = pkgs.karma-runner; # added 2023-07-29
--  leetcode-cli = vsc-leetcode-cli; # added 2023-08-31
-+  leetcode-cli = self.vsc-leetcode-cli; # added 2023-08-31
-   manta = pkgs.node-manta; # Added 2023-05-06
-   markdownlint-cli = pkgs.markdownlint-cli; # added 2023-07-29
-   inherit (pkgs) markdownlint-cli2; # added 2023-08-22
-@@ -111,7 +111,7 @@ mapAliases {
-   node-inspector = throw "node-inspector was removed because it was broken"; # added 2023-08-21
-   inherit (pkgs) npm-check-updates; # added 2023-08-22
-   ocaml-language-server = throw "ocaml-language-server was removed because it was abandoned upstream"; # added 2023-09-04
--  parcel-bundler = parcel; # added 2023-09-04
-+  parcel-bundler = self.parcel; # added 2023-09-04
-   pkg = pkgs.vercel-pkg; # added 2023-10-04
-   inherit (pkgs) pm2; # added 2024-01-22
-   prettier_d_slim = pkgs.prettier-d-slim; # added 2023-09-14
+   nativeBuildInputs = [

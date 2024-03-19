@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_surrealdb:_1.2.1_=E2=86=92_1.3.1?=
-Date: Mon, 18 Mar 2024 23:23:23 +0000
-Message-ID: <296379.merged.1710804203@nixpkgs.nixlore.dev>
-In-Reply-To: <296379@nixpkgs.nixlore.dev>
-References: <296379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtsvg: add mingw support
+Date: Tue, 19 Mar 2024 00:04:03 +0000
+Message-ID: <296184.r1944577257@nixpkgs.nixlore.dev>
+In-Reply-To: <296184@nixpkgs.nixlore.dev>
+References: <296184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296379
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296184#pullrequestreview-1944577257
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6bf74e26a1292ca83a65a8bb27b2b22224dcb26.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

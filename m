@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] riffdiff: 3.0.1 -> 3.1.0
-Date: Tue, 19 Mar 2024 21:42:04 +0000
-Message-ID: <297269.patch.7204dd33e9c9@nixpkgs.nixlore.dev>
-In-Reply-To: <297269@nixpkgs.nixlore.dev>
-References: <297269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskellPackages.{pattern-arrows,cheapskate,aeson-better-errors:}: unbreak
+Date: Tue, 19 Mar 2024 21:43:40 +0000
+Message-ID: <297265.r1947452806@nixpkgs.nixlore.dev>
+In-Reply-To: <297265@nixpkgs.nixlore.dev>
+References: <297265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297269/commits/7204dd33e9c9a7db9b3779afeed2f9d9ece492c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297265#pullrequestreview-1947452806
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/riffdiff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/text/riffdiff/default.nix b/pkgs/tools/text/riffdiff/default.nix
-index a15644d59111..1db7967d0f57 100644
---- a/pkgs/tools/text/riffdiff/default.nix
-+++ b/pkgs/tools/text/riffdiff/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "riffdiff";
--  version = "3.0.1";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = "riff";
-     rev = version;
--    hash = "sha256-MHsbwtoiaMBWZi/UHbuhG3VuSSvuQtvxPB9EMMti80A=";
-+    hash = "sha256-ASIB7+ZyvMsaRdvJcWT/sR0JLyt4v/gytAIi8Yajlzg=";
-   };
- 
--  cargoHash = "sha256-pEXGUIrWZGJoYdNoufXEJ+eeIEhm5JhIUlHRisD4qWc=";
-+  cargoHash = "sha256-NGTWBlg5xvodK02RtFuCe7KsFm4z2aEpbcx3UqH9G/o=";
- 
-   meta = with lib; {
-     description = "A diff filter highlighting which line parts have changed";
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>

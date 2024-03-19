@@ -1,27 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-copilot: init at 0.5.4-beta
-Date: Tue, 19 Mar 2024 13:17:40 +0000
-Message-ID: <297073.rc1530351022@nixpkgs.nixlore.dev>
-In-Reply-To: <297073.rc1530287968@nixpkgs.nixlore.dev>
-References: <297073@nixpkgs.nixlore.dev> <297073.rc1530287968@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ollama when specifying acceleration as rocm
+Date: Tue, 19 Mar 2024 13:47:12 +0000
+Message-ID: <297081.c2007226734@nixpkgs.nixlore.dev>
+In-Reply-To: <297081@nixpkgs.nixlore.dev>
+References: <297081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297073#discussion_r1530351022
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297081#issuecomment-2007226734
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-copilot/package.nix b/pkgs/by-name/gh/gh-copilot/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "gh-copilot";
-> +  version = "0.5.4-beta";
-> +
-> +  src = fetchurl {
-> +    name = "gh-copilot";
-> +    url = "https://github.com/github/gh-copilot/releases/download/v${version}/${systemToBinary.${system}.name}";
-> +    sha256 = systemToBinary.${system}.hash;
+To be clear, that was simply my guess influenced by a vague error message mentioning rocm 6. I'm now more inclined to believe that the changes to ollama's build script prevented it from properly detecting rocm libraries on nix, though I have very little information to go on at the moment.
 
-Done, and also replaced hashes with base64 variant
+I'll try to figure this out, but it will take some time, and I may not find a solution at all. Unfortunately, you'll have to disable gpu support for now (or use an older version of nixpkgs).

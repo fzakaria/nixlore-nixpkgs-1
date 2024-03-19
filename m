@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
-Date: Tue, 19 Mar 2024 22:07:16 +0000
-Message-ID: <296950.c2008223239@nixpkgs.nixlore.dev>
-In-Reply-To: <296950@nixpkgs.nixlore.dev>
-References: <296950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
+Date: Tue, 19 Mar 2024 22:15:17 +0000
+Message-ID: <296867.r1947500416@nixpkgs.nixlore.dev>
+In-Reply-To: <296867@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950#issuecomment-2008223239
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#pullrequestreview-1947500416
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For now, just one thing: verify if it builds with `strictDeps = true`. If it fails, mark as false and comment why the failure.
+Reminder that this probably should go to staging (due to 2500+ rebuilds).

@@ -1,15 +1,15 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] a52dec: 0.7.4 -> 0.8.0
-Date: Mon, 18 Mar 2024 23:59:15 +0000
-Message-ID: <296889.c2005362837@nixpkgs.nixlore.dev>
-In-Reply-To: <296889@nixpkgs.nixlore.dev>
-References: <296889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.14.0+20240314git7ff57f373 -> 1.14.0+20240315gita7bdc1e0e
+Date: Tue, 19 Mar 2024 00:06:43 +0000
+Message-ID: <296877.merged.1710806803@nixpkgs.nixlore.dev>
+In-Reply-To: <296877@nixpkgs.nixlore.dev>
+References: <296877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296889#issuecomment-2005362837
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296877
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually tried bumping this a week back and I was facing atleast 8 build failures, though some looked unrelated. Didn't have to investigate further. Just thought should let you know.
+Merged into master as b06025f1533a1e07b6db3e75151caa155d1c7eb3.

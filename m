@@ -1,17 +1,15 @@
-From: "sayanarijit" <sayanarijit@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.21.5 -> 0.21.7
-Date: Tue, 19 Mar 2024 03:14:57 +0000
-Message-ID: <297018.r1945083526@nixpkgs.nixlore.dev>
-In-Reply-To: <297018@nixpkgs.nixlore.dev>
-References: <297018@nixpkgs.nixlore.dev>
+Subject: Re: imagemagick_light fails to build on x86_64-darwin
+Date: Tue, 19 Mar 2024 03:58:34 +0000
+Message-ID: <297041.c2005709733@nixpkgs.nixlore.dev>
+In-Reply-To: <297041@nixpkgs.nixlore.dev>
+References: <297041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297018#pullrequestreview-1945083526
-X-GitHub-Login: sayanarijit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297041#issuecomment-2005709733
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sayanarijit <sayanarijit@users.noreply.github.com>
+Most likely a sandboxing issue.

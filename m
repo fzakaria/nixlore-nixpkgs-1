@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dub: 1.33.0 -> 1.38.0
-Date: Tue, 19 Mar 2024 20:01:31 +0000
-Message-ID: <293624.c2008015792@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2024 20:04:59 +0000
+Message-ID: <293624.c2008023699@nixpkgs.nixlore.dev>
 In-Reply-To: <293624@nixpkgs.nixlore.dev>
 References: <293624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293624#issuecomment-2008015792
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293624#issuecomment-2008023699
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@jtbx can you rebase to resolve conflicts ?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1537
+![image](https://github.com/NixOS/nixpkgs/assets/12160/5a8e2d26-829f-423b-9c92-c4ceccaa587f)

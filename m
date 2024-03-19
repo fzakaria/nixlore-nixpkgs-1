@@ -1,45 +1,47 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renode: 1.14.0 -> 1.15.0
-Date: Tue, 19 Mar 2024 12:35:40 +0000
-Message-ID: <297172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renode: 1.14.0 -> 1.15.0
+Date: Tue, 19 Mar 2024 12:35:41 +0000
+Message-ID: <297172.patch.4bb2a7c78500@nixpkgs.nixlore.dev>
+In-Reply-To: <297172@nixpkgs.nixlore.dev>
+References: <297172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297172/commits/4bb2a7c78500a5bc0874fbf420ff173fba88d1ad
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
+ pkgs/by-name/re/renode/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297172
-base-commit: dbdb1f1b8b37ea37793eb596f4081dc0920821f8
+diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+index 33646daac8c5..7ea55e0fff98 100644
+--- a/pkgs/by-name/re/renode/package.nix
++++ b/pkgs/by-name/re/renode/package.nix
+@@ -23,11 +23,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "renode";
+-  version = "1.14.0";
++  version = "1.15.0";
+ 
+   src = fetchurl {
+-    url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
+-    hash = "sha256-1wfVHtCYc99ACz8m2XEg1R0nIDh9xP4ffV/vxeeEHxE=";
++    url = "https://github.com/renode/renode/releases/download/v${finalAttrs.version}/renode-${finalAttrs.version}.linux-portable.tar.gz";
++    hash = "sha256-w3HKYctW1LmiAse/27Y1Gmz9hDprQ1CK7+TXIexCrkg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Virtual development framework for complex embedded systems";
+-    homepage = "https://renode.org";
++    homepage = "https://renode.io";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ otavio ];
+     platforms = [ "x86_64-linux" ];

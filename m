@@ -1,15 +1,19 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron apps to be built from source
-Date: Tue, 19 Mar 2024 10:22:44 +0000
-Message-ID: <296939.c2006711573@nixpkgs.nixlore.dev>
-In-Reply-To: <296939@nixpkgs.nixlore.dev>
-References: <296939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neotest-gtest: add plenary-nvim dependency
+Date: Tue, 19 Mar 2024 10:25:48 +0000
+Message-ID: <296905.c2006722711@nixpkgs.nixlore.dev>
+In-Reply-To: <296905@nixpkgs.nixlore.dev>
+References: <296905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296939#issuecomment-2006711573
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296905#issuecomment-2006722711
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A grep followed by manual pruning. (I also tried `nixpkgs-review`, but the grep quickly brought up some it missed.) If an expression looked like it was downloading a Git repo rather than a `.deb`, I omitted it. So it's definitely possible that I made a mistake.
+Result of `nixpkgs-review pr 296905` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vimPlugins.neotest-gtest

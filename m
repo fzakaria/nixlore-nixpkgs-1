@@ -1,27 +1,25 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nvtop 3.10 + refactoring
-Date: Tue, 19 Mar 2024 10:57:42 +0000
-Message-ID: <291305.rc1530144023@nixpkgs.nixlore.dev>
-In-Reply-To: <291305.rc1522574218@nixpkgs.nixlore.dev>
-References: <291305@nixpkgs.nixlore.dev> <291305.rc1522574218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] opshin: init at 0.20.0
+Date: Tue, 19 Mar 2024 11:05:35 +0000
+Message-ID: <291245.rc1530154064@nixpkgs.nixlore.dev>
+In-Reply-To: <291245.rc1529227829@nixpkgs.nixlore.dev>
+References: <291245@nixpkgs.nixlore.dev> <291245.rc1529227829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291305#discussion_r1530144023
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291245#discussion_r1530154064
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -24069,31 +24069,7 @@ with pkgs;
-> [...]
-> -  }).overrideAttrs { pname = "nvtop-msm"; };
-> -  nvtop-nvidia = (callPackage ../tools/system/nvtop {
-> -    amd = false;
-> -    intel = false;
-> -    msm = false;
-> -    nvidia = true;
-> -  }).overrideAttrs { pname = "nvtop-nvidia"; };
-> +  nvtopPackages = import ../tools/system/nvtop { inherit callPackage; };
+> diff --git a/pkgs/development/python-modules/frozenlist2/default.nix b/pkgs/development/python-modules/frozenlist2/default.nix
+> @@ -0,0 +1,32 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, buildPythonPackage
+> +, setuptools
+> +}:
+> +
+> +buildPythonPackage rec {
 
-Added recurseIntoAttrs and validated that nix search . nvtop works.
+ok, thanks

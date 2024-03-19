@@ -1,19 +1,17 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rvvm: 0.5 -> 0.6
-Date: Tue, 19 Mar 2024 16:13:55 +0000
-Message-ID: <296981.c2007599685@nixpkgs.nixlore.dev>
-In-Reply-To: <296981@nixpkgs.nixlore.dev>
-References: <296981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Get GHC 9.8 working on M3 macs
+Date: Tue, 19 Mar 2024 16:22:53 +0000
+Message-ID: <296909.c2007618480@nixpkgs.nixlore.dev>
+In-Reply-To: <296909@nixpkgs.nixlore.dev>
+References: <296909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296981#issuecomment-2007599685
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296909#issuecomment-2007618480
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> It compiled but the resulting GHC binary couldn't successfully link any haskell program.
 
-  1 package built:
-
-- rvvm
+Which GHC binary?

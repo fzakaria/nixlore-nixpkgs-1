@@ -1,45 +1,15 @@
-From: "Tony Zorman" <soliditsallgood@mailbox.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.optparse-applicative-cmdline-util: unbreak
-Date: Tue, 19 Mar 2024 17:56:56 +0000
-Message-ID: <297239.patch.f622969b9aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <297239@nixpkgs.nixlore.dev>
-References: <297239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.msldap: 0.5.9 -> 0.5.10
+Date: Tue, 19 Mar 2024 17:59:39 +0000
+Message-ID: <297226.c2007813269@nixpkgs.nixlore.dev>
+In-Reply-To: <297226@nixpkgs.nixlore.dev>
+References: <297226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297239/commits/f622969b9aa5f49270e42e22955d1a41061fd007
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297226#issuecomment-2007813269
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index ced72a5d30be..06ce4b63faec 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4233,7 +4233,6 @@ broken-packages:
-   - optimization # failure in job https://hydra.nixos.org/build/233191078 at 2023-09-02
-   - optional # failure in job https://hydra.nixos.org/build/233241818 at 2023-09-02
-   - options-time # failure in job https://hydra.nixos.org/build/233194289 at 2023-09-02
--  - optparse-applicative-cmdline-util # failure in job https://hydra.nixos.org/build/252739738 at 2024-03-16
-   - optparse-applicative-simple # failure in job https://hydra.nixos.org/build/233236802 at 2023-09-02
-   - optparse-declarative # failure in job https://hydra.nixos.org/build/252718969 at 2024-03-16
-   - optparse-helper # failure in job https://hydra.nixos.org/build/233248522 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 8fc642301a75..fdda1b3836bb 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -222736,9 +222736,7 @@ self: {
-        ];
-        description = "Utility functions for working with optparse-applicative";
-        license = lib.licenses.agpl3Only;
--       hydraPlatforms = lib.platforms.none;
-        maintainers = [ lib.maintainers.slotThe ];
--       broken = true;
-      }) {};
- 
-   "optparse-applicative-simple" = callPackage
+Duplicate of #295743

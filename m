@@ -1,15 +1,22 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/repart-image: refactor to use mkDerivation instead of runCommand
-Date: Tue, 19 Mar 2024 17:45:07 +0000
-Message-ID: <297224.r1946955085@nixpkgs.nixlore.dev>
-In-Reply-To: <297224@nixpkgs.nixlore.dev>
-References: <297224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.fused-effects: jailbreak + unbreak dependents
+Date: Tue, 19 Mar 2024 17:49:51 +0000
+Message-ID: <297228.rc1530836826@nixpkgs.nixlore.dev>
+In-Reply-To: <297228.rc1530820659@nixpkgs.nixlore.dev>
+References: <297228@nixpkgs.nixlore.dev> <297228.rc1530820659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297224#pullrequestreview-1946955085
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297228#discussion_r1530836826
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! This will improve overridability immensely.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -204,6 +204,8 @@ self: super: {
+>    # Too strict bounds on optparse-applicative
+>    weeder = lib.warnIf (lib.versionAtLeast super.weeder.version "2.8.0") "jailbreak on weeder may be obsolete" doJailbreak super.weeder;
+>  
+> +  fused-effects = doJailbreak (markUnbroken super.fused-effects);
+
+Thank you, will do! ❤️

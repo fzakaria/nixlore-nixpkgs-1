@@ -1,19 +1,17 @@
-From: "roosemberth" <roosemberth@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcm: 202401 -> 202403
-Date: Tue, 19 Mar 2024 05:59:13 +0000
-Message-ID: <296668.r1945259070@nixpkgs.nixlore.dev>
-In-Reply-To: <296668@nixpkgs.nixlore.dev>
-References: <296668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meilisearch: 1.6.2 -> 1.7.1
+Date: Tue, 19 Mar 2024 06:34:49 +0000
+Message-ID: <296653.rc1529806676@nixpkgs.nixlore.dev>
+In-Reply-To: <296653.rc1527571665@nixpkgs.nixlore.dev>
+References: <296653@nixpkgs.nixlore.dev> <296653.rc1527571665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296668#pullrequestreview-1945259070
-X-GitHub-Login: roosemberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296653#discussion_r1529806676
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/search/meilisearch/default.nix b/pkgs/servers/search/meilisearch/default.nix
 
-Tested `pcm` and `pcm-core` tool on an i7-8565U. Works as expected.
-
-Reviewed-by: roosemberth <roosemberth@users.noreply.github.com>
+Well this seems like a mistake, I can't imagine a single reason they'd need `nvidia-smi` in the build environment

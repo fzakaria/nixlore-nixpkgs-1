@@ -1,75 +1,34 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 60/67] Avoid top-level `with ...;` in pkgs/development/tools/pipenv/default.nix
-Date: Tue, 19 Mar 2024 23:08:11 +0000
-Message-ID: <297289.patch.778a8b125a55@nixpkgs.nixlore.dev>
+Subject: [PATCH 61/67] Avoid top-level `with ...;` in pkgs/development/tools/pylint-exit/default.nix
+Date: Tue, 19 Mar 2024 23:08:12 +0000
+Message-ID: <297289.patch.3a490b584ca5@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/778a8b125a559a1833e3ff5b43a38b4fbcf69a7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/3a490b584ca5763153929db1dcb82be6c3f8f36c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/pipenv/default.nix | 24 ++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ pkgs/development/tools/pylint-exit/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/pipenv/default.nix b/pkgs/development/tools/pipenv/default.nix
-index c8e4d0e20069..b7ac8c12239d 100644
---- a/pkgs/development/tools/pipenv/default.nix
-+++ b/pkgs/development/tools/pipenv/default.nix
-@@ -5,9 +5,23 @@
- , installShellFiles
- }:
+diff --git a/pkgs/development/tools/pylint-exit/default.nix b/pkgs/development/tools/pylint-exit/default.nix
+index 6bd5591b57e9..13960832e80a 100644
+--- a/pkgs/development/tools/pylint-exit/default.nix
++++ b/pkgs/development/tools/pylint-exit/default.nix
+@@ -1,6 +1,10 @@
+ { lib, fetchFromGitHub, python3Packages }:
  
--with python3.pkgs;
--
- let
-+  inherit (lib)
-+    licenses
-+    maintainers
-+    optionals
-+    platforms
-+    ;
+-with python3Packages; buildPythonApplication rec {
++let
++  inherit (python3Packages) buildPythonApplication m2r python;
++in
 +
-+  # This file is a bit special due to runtimeDeps below.
-+  inherit (python3.pkgs)
-+    buildPythonApplication
-+    mock
-+    pytestCheckHook
-+    pytest-xdist
-+    pytz
-+    requests
-+    ;
++buildPythonApplication rec {
+   pname = "pylint-exit";
+   version = "1.2.0";
  
-   runtimeDeps = ps: with ps; [
-     certifi
-@@ -16,7 +30,7 @@ let
-     virtualenv
-     virtualenv-clone
-   ]
--  ++ lib.optionals stdenv.hostPlatform.isAndroid [
-+  ++ optionals stdenv.hostPlatform.isAndroid [
-     pyjnius
-   ];
- 
-@@ -36,7 +50,7 @@ in buildPythonApplication rec {
- 
-   env.LC_ALL = "en_US.UTF-8";
- 
--  nativeBuildInputs = [
-+  nativeBuildInputs = with python3.pkgs; [
-     installShellFiles
-     setuptools
-     wheel
-@@ -81,7 +95,7 @@ in buildPythonApplication rec {
-       --fish <(_PIPENV_COMPLETE=fish_source $out/bin/pipenv)
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python Development Workflow for Humans";
-     license = licenses.mit;
-     platforms = platforms.all;

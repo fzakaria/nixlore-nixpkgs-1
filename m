@@ -1,40 +1,50 @@
 From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_soupault:_4.8.0_=E2=86=92_4.9.0?=
-Date: Tue, 19 Mar 2024 14:59:11 +0000
-Message-ID: <297200.patch.626756df9a41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] soupault: support both code forge mirrors
+Date: Tue, 19 Mar 2024 14:59:12 +0000
+Message-ID: <297200.patch.74f8b246cbcc@nixpkgs.nixlore.dev>
 In-Reply-To: <297200@nixpkgs.nixlore.dev>
 References: <297200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297200/commits/626756df9a41c971c407029d1b0bc8dad785d67f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297200/commits/74f8b246cbcc3a67f65cccbc9e7ef1e561e207dc
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Acknowledge the open source, nonprofit forge while prefer using the
+bandwidth for downloading from the corporate, proprietary forge.
+Nixpkgs should be like Soupault; Nixpkgs needs a mirror that isn’t
+locked behind a proprietary, for-profit vendor.
 ---
- pkgs/tools/typesetting/soupault/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/typesetting/soupault/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
-index 82ea1e6f5979..fcfe87f7e8a3 100644
+index fcfe87f7e8a3..639af4136729 100644
 --- a/pkgs/tools/typesetting/soupault/default.nix
 +++ b/pkgs/tools/typesetting/soupault/default.nix
-@@ -8,7 +8,7 @@
- let
-   pname = "soupault";
+@@ -1,5 +1,5 @@
+ { lib
+-, fetchFromGitea
++, fetchzip
+ , ocamlPackages
+ , soupault
+ , testers
+@@ -15,11 +15,11 @@ ocamlPackages.buildDunePackage {
  
--  version = "4.8.0";
-+  version = "4.9.0";
- in
- ocamlPackages.buildDunePackage {
-   inherit pname version;
-@@ -20,7 +20,7 @@ ocamlPackages.buildDunePackage {
-     owner = "PataphysicalSociety";
-     repo = pname;
-     rev = version;
--    hash = "sha256-/QpT0zgrfMgRKjHyLHugaAlICpPkqaQ7f8fFAL0P02Y=";
-+    hash = "sha256-vGTJUbAeYs/EYFykNSmCc4c9G66/Lz3BsUYnZQ8feFo=";
+   minimalOCamlVersion = "4.13";
+ 
+-  src = fetchFromGitea {
+-    domain = "codeberg.org";
+-    owner = "PataphysicalSociety";
+-    repo = pname;
+-    rev = version;
++  src = fetchzip {
++    urls = [
++      "https://github.com/PataphysicalSociety/soupault/archive/${version}.tar.gz"
++      "https://codeberg.org/PataphysicalSociety/soupault/archive/${version}.tar.gz"
++    ];
+     hash = "sha256-vGTJUbAeYs/EYFykNSmCc4c9G66/Lz3BsUYnZQ8feFo=";
    };
  
-   buildInputs = with ocamlPackages; [

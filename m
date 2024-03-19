@@ -1,49 +1,60 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.HaskellNet-SSL: Unbreak
-Date: Tue, 19 Mar 2024 10:56:27 +0000
-Message-ID: <297148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.HaskellNet-SSL: Unbreak Use crypton-connection instead of connection and jailbreak on GHC9.8
+Date: Tue, 19 Mar 2024 10:56:28 +0000
+Message-ID: <297148.patch.ab616a241e2c@nixpkgs.nixlore.dev>
+In-Reply-To: <297148@nixpkgs.nixlore.dev>
+References: <297148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297148/commits/ab616a241e2c41182f9073ebe4f28bc6e2c83bc7
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Use crypton-connection instead of connection and jailbreak on GHC9.8
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
+ .../haskell-modules/configuration-ghc-9.8.x.nix            | 1 +
+ .../configuration-hackage2nix/transitive-broken.yaml       | 1 -
+ 3 files changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297148
-base-commit: bf6cae8d5d2ddb1267c6fc5508efcd2570abf78c
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 20c983669500..e61c8d1dd4b2 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2977,4 +2977,11 @@ self: super: {
+     };
+   } (super.haskell-to-elm.override { generics-sop = self.generics-sop_0_5_1_4; } );
+ 
++  # https://github.com/dpwright/HaskellNet-SSL/pull/33 Use crypton-connection instead of connection
++  HaskellNet-SSL = appendPatch (pkgs.fetchpatch {
++    name = "HaskellNet-SSL-crypton-connection.patch";
++    url = "https://github.com/dpwright/HaskellNet-SSL/pull/34/commits/cab639143efb65acf96abb35ae6c48db8d37867c.patch";
++    hash = "sha256-hT4IZw70DxTw6iMofQHjPycz6IE6U76df72ftR2UB6Q=";
++  }) (super.HaskellNet-SSL.override { connection = self.crypton-connection; });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index ae0747c26d7a..7f74f3029292 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -78,6 +78,7 @@ self: super: {
+   # Too strict bound on base, believe it or not.
+   # https://github.com/judah/terminfo/pull/55#issuecomment-1876894232
+   terminfo_0_4_1_6 = doJailbreak super.terminfo_0_4_1_6;
++  HaskellNet-SSL = doJailbreak super.HaskellNet-SSL; # bytestring >=0.9 && <0.12
+ 
+   #
+   # Test suite issues
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 9f91890c8867..0a47f2a2767d 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -212,7 +212,6 @@ dont-distribute-packages:
+  - Haschoo
+  - Hashell
+  - HaskRel
+- - HaskellNet-SSL
+  - Hate
+  - Hawk
+  - Hayoo

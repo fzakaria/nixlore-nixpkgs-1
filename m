@@ -1,15 +1,27 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdlauncher-carbon: init at 2.0.20
-Date: Tue, 19 Mar 2024 21:53:58 +0000
-Message-ID: <297096.c2008197951@nixpkgs.nixlore.dev>
-In-Reply-To: <297096@nixpkgs.nixlore.dev>
-References: <297096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-terminal-exec: unstable-2023-12-08 -> 0.9.0
+Date: Tue, 19 Mar 2024 21:53:59 +0000
+Message-ID: <297260.rc1531163670@nixpkgs.nixlore.dev>
+In-Reply-To: <297260.patch.b1d1eaa36a05@nixpkgs.nixlore.dev>
+References: <297260@nixpkgs.nixlore.dev> <297260.patch.b1d1eaa36a05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297096#issuecomment-2008197951
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297260#discussion_r1531163670
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Man I thought I fixed that with my recent force pushes, can you check to see if the icons were installed in the right folders?
+> diff --git a/pkgs/by-name/xd/xdg-terminal-exec/package.nix b/pkgs/by-name/xd/xdg-terminal-exec/package.nix
+> @@ -21,6 +22,12 @@ stdenvNoCC.mkDerivation {
+>      runHook postInstall
+>    '';
+>  
+> +  dontPatchShebangs = true;
+> +  postFixup = ''
+> +    substituteInPlace $out/bin/xdg-terminal-exec \
+> +      --replace-fail '#!/bin/sh' '#!${dash}/bin/dash'
+
+```suggestion
+      --replace-fail '#!/bin/sh' '#!${lib.getExe dash}'
+```

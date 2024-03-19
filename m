@@ -1,17 +1,22 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obsidian: 1.5.8 -> 1.5.11
-Date: Tue, 19 Mar 2024 18:11:46 +0000
-Message-ID: <297215.r1947023371@nixpkgs.nixlore.dev>
-In-Reply-To: <297215@nixpkgs.nixlore.dev>
-References: <297215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/repart-image: refactor to use mkDerivation instead of runCommand
+Date: Tue, 19 Mar 2024 18:11:52 +0000
+Message-ID: <297224.rc1530864819@nixpkgs.nixlore.dev>
+In-Reply-To: <297224.rc1530821301@nixpkgs.nixlore.dev>
+References: <297224@nixpkgs.nixlore.dev> <297224.rc1530821301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297215#pullrequestreview-1947023371
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297224#discussion_r1530864819
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+> @@ -211,6 +211,15 @@ in
+>        '';
+>      };
+>  
+> +    finalPartitions = lib.mkOption {
 
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+I don't think there is any. This way seems more intuitive to me, specifying an option as a single source of truth and referencing that where needed. The difference from a user perspective would be `config.image.repart.finalPartitions` vs. `config.image.repart.image.passthru.finalPartitions`. I don't see any strong argument for either approach %)

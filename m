@@ -1,47 +1,51 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.haskell-to-elm: Unbroken
-Date: Tue, 19 Mar 2024 08:01:00 +0000
-Message-ID: <297127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.haskell-to-elm: Unbroken
+Date: Tue, 19 Mar 2024 08:01:01 +0000
+Message-ID: <297127.patch.fbd5aa08d981@nixpkgs.nixlore.dev>
+In-Reply-To: <297127@nixpkgs.nixlore.dev>
+References: <297127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297127/commits/fbd5aa08d98168614bc43b3dd0712745757139f6
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix          | 11 +++++++++++
+ .../configuration-hackage2nix/broken.yaml             |  1 -
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297127
-base-commit: b0982d712bec04f4de43f77ee143e58c7d461427
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2d9c8139fa33..c41bb14e3372 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2948,4 +2948,15 @@ self: super: {
+     #   repa-query, repa-scalar, repa-store, repa-stream
+   ;
+ 
++  # Use recent git version as the hackage version is outdated and not building on recent GHC versions
++  haskell-to-elm = overrideSrc {
++    version = "unstable-2023-12-02";
++    src = pkgs.fetchFromGitHub {
++      owner = "haskell-to-elm";
++      repo = "haskell-to-elm";
++      rev = "52ab086a320a14051aa38d0353d957fb6b2525e9";
++      hash = "sha256-j6F4WplJy7NyhTAuiDd/tHT+Agk1QdyPjOEkceZSxq8=";
++    };
++  } (super.haskell-to-elm.override { generics-sop = self.generics-sop_0_5_1_4; } );
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index ee8d910a9319..4537882855ae 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -2350,7 +2350,6 @@ broken-packages:
+   - haskell-src-match # failure in job https://hydra.nixos.org/build/233233529 at 2023-09-02
+   - haskell-src-meta-mwotton # failure in job https://hydra.nixos.org/build/233251914 at 2023-09-02
+   - haskell-stack-trace-plugin # failure in job https://hydra.nixos.org/build/233231305 at 2023-09-02
+-  - haskell-to-elm # failure in job https://hydra.nixos.org/build/233210318 at 2023-09-02
+   - HaskellTorrent # failure in job https://hydra.nixos.org/build/233231874 at 2023-09-02
+   - HaskellTutorials # failure in job https://hydra.nixos.org/build/233209605 at 2023-09-02
+   - haskell-type-exts # failure in job https://hydra.nixos.org/build/233209731 at 2023-09-02

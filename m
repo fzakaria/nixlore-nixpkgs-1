@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] go_1_20: remove; unpin depending packages, fix or mark broken
-Date: Tue, 19 Mar 2024 10:11:11 +0000
-Message-ID: <295077.c2006669239@nixpkgs.nixlore.dev>
-In-Reply-To: <295077@nixpkgs.nixlore.dev>
-References: <295077@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: glibc-locales
+Date: Tue, 19 Mar 2024 10:32:25 +0000
+Message-ID: <295433.c2006746800@nixpkgs.nixlore.dev>
+In-Reply-To: <295433@nixpkgs.nixlore.dev>
+References: <295433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295077#issuecomment-2006669239
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295433#issuecomment-2006746800
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you rebase on master?
-
-Done. :)
+@leomeinel : `/build` comes from [here](https://nixos.org/manual/nix/stable/command-ref/conf-file#conf-sandbox-build-dir). It's a path that only exists within the build sandbox and is used as the working directory.

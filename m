@@ -1,21 +1,15 @@
 From: "pks-t" <pks-t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] waybar: fix build without cava support
-Date: Tue, 19 Mar 2024 15:39:32 +0000
-Message-ID: <296865.c2007522466@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2024 15:44:44 +0000
+Message-ID: <296865.c2007535092@nixpkgs.nixlore.dev>
 In-Reply-To: <296865@nixpkgs.nixlore.dev>
 References: <296865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296865#issuecomment-2007522466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296865#issuecomment-2007535092
 X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  This may be related to something else: wireplumber as waybar does compile when overriden with `wireplumberSupport = false`.
-
-@foolnotion Curious. I didn't explicitly set the `wireplumberSupport` variable, so it should default to `true` and thus not compile on my machine, either. It does work for me though.
-
-One thing I noticed is that Waybar explicitly checks for `wireplumber-0.4`, but Nix packages have v0.5. So that mismatch might explain why it fails for you. I don't quite get why it works on my machine though.
-
-In any case, as you say, this looks like an unrelated issue to the one I fixed here. So we should likely move that discussion into a new issue or, even better, a new merge request that fixes it.
+Ah, I see it now. Wireplumber was upgraded to v0.5 in 7cf4cfa8fe18f887dae60030d3bd17d43e8cc843, which has only been merged to `master` yesterday. So that upgrade breaks Waybar. This was fixed later via 49f83b701e7939079c529f378c79fa8544f4db72.

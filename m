@@ -1,68 +1,54 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] haskellPackages.pattern-arrows: unbreak
-Date: Tue, 19 Mar 2024 21:22:10 +0000
-Message-ID: <297265.patch.9a4adbf49639@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] haskellPackages.aeson-better-errors: unbreak
+Date: Tue, 19 Mar 2024 21:22:11 +0000
+Message-ID: <297265.patch.73aeb193869b@nixpkgs.nixlore.dev>
 In-Reply-To: <297265@nixpkgs.nixlore.dev>
 References: <297265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297265/commits/9a4adbf49639ba11b97a25213d54829872787898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297265/commits/73aeb193869b5c0973c6ac0818b86415813e9312
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix         |  6 ++++++
+ .../haskell-modules/configuration-common.nix         | 12 +++++++++++-
  .../configuration-hackage2nix/broken.yaml            |  1 -
- .../patches/pattern-arrows-add-fix-import.patch      | 12 ++++++++++++
- 3 files changed, 18 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/haskell-modules/patches/pattern-arrows-add-fix-import.patch
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index ec0545a89281..0e57c783bd86 100644
+index 0e57c783bd86..1fe4b6f2f466 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1679,6 +1679,12 @@ self: super: {
-   # Upstream issue: https://github.com/kowainik/trial/issues/62
-   trial = doJailbreak super.trial;
+@@ -181,7 +181,17 @@ self: super: {
  
-+  # 2024-03-19: Fix for mtl >= 2.3
-+  pattern-arrows = lib.pipe super.pattern-arrows [
+   # Allow aeson == 2.1.*
+   # https://github.com/hdgarrood/aeson-better-errors/issues/23
+-  aeson-better-errors = doJailbreak super.aeson-better-errors;
++  aeson-better-errors = lib.pipe super.aeson-better-errors [
 +    doJailbreak
-+    (appendPatches [./patches/pattern-arrows-add-fix-import.patch])
++    (appendPatches [
++      # https://github.com/hdgarrood/aeson-better-errors/pull/25
++      (fetchpatch {
++        name = "mtl-2-3.patch";
++        url = "https://github.com/hdgarrood/aeson-better-errors/commit/1ec49ab7d1472046b680b5a64ae2930515b47714.patch";
++        hash = "sha256-xuuocWxSoBDclVp0bJ9UrDamVcDVOAFgJIi/un1xBvk=";
++      })
++    ])
 +  ];
-+
-   # 2020-06-24: Tests are broken in hackage distribution.
-   # See: https://github.com/robstewart57/rdf4h/issues/39
-   rdf4h = dontCheck super.rdf4h;
+ 
+   # 2023-08-09: Jailbreak because of vector < 0.13
+   # 2023-11-09: don't check because of https://github.com/tweag/monad-bayes/pull/326
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 3d63f4c2ae13..0f2bb4a62ee8 100644
+index 0f2bb4a62ee8..662e147a00ae 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4357,7 +4357,6 @@ broken-packages:
-   - path-sing # failure in job https://hydra.nixos.org/build/237234354 at 2023-10-21
-   - PathTree # failure in job https://hydra.nixos.org/build/233216203 at 2023-09-02
-   - patronscraper # failure in job https://hydra.nixos.org/build/233258571 at 2023-09-02
--  - pattern-arrows # failure in job https://hydra.nixos.org/build/252718352 at 2024-03-16
-   - pattern-trie # failure in job https://hydra.nixos.org/build/233237252 at 2023-09-02
-   - paynow-zw # failure in job https://hydra.nixos.org/build/233221916 at 2023-09-02
-   - paypal-adaptive-hoops # failure in job https://hydra.nixos.org/build/233244557 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/patches/pattern-arrows-add-fix-import.patch b/pkgs/development/haskell-modules/patches/pattern-arrows-add-fix-import.patch
-new file mode 100644
-index 000000000000..de2e9ce9f30a
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/pattern-arrows-add-fix-import.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/Control/PatternArrows.hs b/src/Control/PatternArrows.hs
-+index d382c19..0b067dd 100644
-+--- a/src/Control/PatternArrows.hs
-++++ b/src/Control/PatternArrows.hs
-+@@ -23,6 +23,7 @@ import qualified Control.Category as C
-+ import Control.Category ((>>>))
-+ import qualified Control.Arrow as A
-+ import Control.Arrow ((***), (<+>))
-++import Data.Function (fix)
-+ 
-+ -- |
-+ -- A first-order pattern match
+@@ -71,7 +71,6 @@ broken-packages:
+   - adtrees # failure in job https://hydra.nixos.org/build/233192320 at 2023-09-02
+   - AERN-Basics # failure in job https://hydra.nixos.org/build/233246999 at 2023-09-02
+   - aeson-applicative # failure in job https://hydra.nixos.org/build/233213824 at 2023-09-02
+-  - aeson-better-errors # failure in job https://hydra.nixos.org/build/252717339 at 2024-03-16
+   - aeson-bson # failure in job https://hydra.nixos.org/build/233201964 at 2023-09-02
+   - aeson-commit # failure in job https://hydra.nixos.org/build/233198515 at 2023-09-02
+   - aeson-compat # failure in job https://hydra.nixos.org/build/233208257 at 2023-09-02

@@ -1,15 +1,17 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgpiod: support interactive mode
-Date: Tue, 19 Mar 2024 22:17:19 +0000
-Message-ID: <297274.c2008249258@nixpkgs.nixlore.dev>
-In-Reply-To: <297274@nixpkgs.nixlore.dev>
-References: <297274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-gammarelay-rs: 0.3.2 -> 0.4.1
+Date: Tue, 19 Mar 2024 22:20:05 +0000
+Message-ID: <297163.c2008252188@nixpkgs.nixlore.dev>
+In-Reply-To: <297163@nixpkgs.nixlore.dev>
+References: <297163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297274#issuecomment-2008249258
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297163#issuecomment-2008252188
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1 Ping for review.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3655

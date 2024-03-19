@@ -1,17 +1,107 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.budgie: Extend the test
-Date: Tue, 19 Mar 2024 15:54:27 +0000
-Message-ID: <296347.c2007556715@nixpkgs.nixlore.dev>
-In-Reply-To: <296347@nixpkgs.nixlore.dev>
-References: <296347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.textual: refactor
+Date: Tue, 19 Mar 2024 16:56:55 +0000
+Message-ID: <296248.c2007685222@nixpkgs.nixlore.dev>
+In-Reply-To: <296248@nixpkgs.nixlore.dev>
+References: <296248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296347#issuecomment-2007556715
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296248#issuecomment-2007685222
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The b-c-c test is probably flaky, considering that I didn't actually ensure the inputbox focused before typing https://hydra.nixos.org/build/253473303/nixlog/37, instead of another hacky `xdotool`, I guess I will just split the run dialog subtest out
+Result of `nixpkgs-review pr 296248` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Edit:  #297208
+  6 packages failed to build:
+
+- dooit
+- dooit.dist
+- oterm
+- oterm.dist
+- textual-paint
+- textual-paint.dist
+
+  80 packages built:
+
+- browsr
+- browsr.dist
+- frogmouth
+- frogmouth.dist
+- python311Packages.clarifai
+- python311Packages.clarifai.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.manifestoo
+- python311Packages.manifestoo.dist
+- python311Packages.pytest-textual-snapshot
+- python311Packages.pytest-textual-snapshot.dist
+- python311Packages.textual
+- python311Packages.textual-dev
+- python311Packages.textual-dev.dist
+- python311Packages.textual-universal-directorytree
+- python311Packages.textual-universal-directorytree.dist
+- python311Packages.textual.dist
+- python311Packages.tree-sitter
+- python311Packages.tree-sitter-languages
+- python311Packages.tree-sitter-languages.dist
+- python311Packages.tree-sitter.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tree-sitter
+- python312Packages.tree-sitter-languages
+- python312Packages.tree-sitter-languages.dist
+- python312Packages.tree-sitter.dist
+- rich-cli
+- rich-cli.dist
+- tftui
+- tftui.dist
+- upiano
+- upiano.dist
+- zeekscript
+- zeekscript.dist

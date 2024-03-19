@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "jakedevs" <jakedevs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/garage: add env-var wrapper for admin cli
-Date: Mon, 18 Mar 2024 23:10:16 +0000
-Message-ID: <294542.merged.1710803416@nixpkgs.nixlore.dev>
-In-Reply-To: <294542@nixpkgs.nixlore.dev>
-References: <294542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] andromeda-gtk-theme: init at version 0-unstable-2024-03-04
+Date: Tue, 19 Mar 2024 00:43:31 +0000
+Message-ID: <294436.c2005499725@nixpkgs.nixlore.dev>
+In-Reply-To: <294436@nixpkgs.nixlore.dev>
+References: <294436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294542
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294436#issuecomment-2005499725
+X-GitHub-Login: jakedevs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3c0bb42552a77f73ce6a74637b7e53b6d68ef30.
+Okay, I think I figured it out.

@@ -1,15 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get GHC 9.8 working on M3 macs
-Date: Tue, 19 Mar 2024 11:37:46 +0000
-Message-ID: <296909.c2006953584@nixpkgs.nixlore.dev>
-In-Reply-To: <296909@nixpkgs.nixlore.dev>
-References: <296909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onagre: 1.0.0-alpha.0 -> 1.1.0
+Date: Tue, 19 Mar 2024 11:40:04 +0000
+Message-ID: <296846.c2006957431@nixpkgs.nixlore.dev>
+In-Reply-To: <296846@nixpkgs.nixlore.dev>
+References: <296846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296909#issuecomment-2006953584
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296846#issuecomment-2006957431
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have very much knowledge about darwin or GHC bootstrapping, but I doubt we want to use a non-binary distribution for bootstrapping on darwin. Why not simply update the 9.6.3 binary to 9.6.4?
+Result of `nixpkgs-review pr 296846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- onagre

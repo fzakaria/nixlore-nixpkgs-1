@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ShaddyDC" <ShaddyDC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_vimUtils.neovimRequireCheckHook:_fix_hook_by_ad?= =?utf-8?q?ding_plugin_dependenci=E2=80=A6?=
-Date: Tue, 19 Mar 2024 10:20:42 +0000
-Message-ID: <297054.c2006704500@nixpkgs.nixlore.dev>
-In-Reply-To: <297054@nixpkgs.nixlore.dev>
-References: <297054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openusd: normalize pname
+Date: Tue, 19 Mar 2024 10:20:57 +0000
+Message-ID: <297028.r1945756720@nixpkgs.nixlore.dev>
+In-Reply-To: <297028@nixpkgs.nixlore.dev>
+References: <297028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297054#issuecomment-2006704500
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297028#pullrequestreview-1945756720
+X-GitHub-Login: ShaddyDC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-arf the conditional include doesn't work, I might as well put it in pkgs/applications/editors/vim/plugins/./build-vim-plugin.nix and check finalAttrs.finalPackage instead.
+Approved.
+
+LGTM!
+
+Reviewed-by: ShaddyDC <ShaddyDC@users.noreply.github.com>

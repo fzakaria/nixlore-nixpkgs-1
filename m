@@ -1,51 +1,87 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [staging] autoAddDriverRunpathHook: init
-Date: Tue, 19 Mar 2024 06:08:42 +0000
-Message-ID: <297106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] autoAddDriverRunpathHook: init
+Date: Tue, 19 Mar 2024 06:08:43 +0000
+Message-ID: <297106.patch.7a6ad67bef66@nixpkgs.nixlore.dev>
+In-Reply-To: <297106@nixpkgs.nixlore.dev>
+References: <297106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297106/commits/7a6ad67bef6684c686c0c2141a90ebfecb1b5974
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Move this hook out of `cudaPackages` into `pkgs` top scope.
-
-Similar to #275241
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../auto-add-driver-runpath-hook.sh           | 34 +++++++++++++++++++
+ .../auto-add-driver-runpath-hook/default.nix  |  6 ++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 42 insertions(+)
+ create mode 100644 pkgs/build-support/auto-add-driver-runpath-hook/auto-add-driver-runpath-hook.sh
+ create mode 100644 pkgs/build-support/auto-add-driver-runpath-hook/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297106
-base-commit: c29338005866af03510880c0c71d5abff4921a74
+diff --git a/pkgs/build-support/auto-add-driver-runpath-hook/auto-add-driver-runpath-hook.sh b/pkgs/build-support/auto-add-driver-runpath-hook/auto-add-driver-runpath-hook.sh
+new file mode 100644
+index 000000000000..41f77ba98c4e
+--- /dev/null
++++ b/pkgs/build-support/auto-add-driver-runpath-hook/auto-add-driver-runpath-hook.sh
+@@ -0,0 +1,34 @@
++# shellcheck shell=bash
++# Run addDriverRunpath on all dynamically linked, ELF files
++echo "Sourcing auto-add-driver-runpath-hook"
++
++elfHasDynamicSection() {
++    patchelf --print-rpath "$1" >& /dev/null
++}
++
++autoAddDriverRunpathPhase() (
++  local outputPaths
++  mapfile -t outputPaths < <(for o in $(getAllOutputNames); do echo "${!o}"; done)
++  find "${outputPaths[@]}" -type f -print0  | while IFS= read -rd "" f; do
++    if isELF "$f"; then
++      # patchelf returns an error on statically linked ELF files
++      if elfHasDynamicSection "$f" ; then
++        echo "autoAddDriverRunpathHook: patching $f"
++        addDriverRunpath "$f"
++      elif (( "${NIX_DEBUG:-0}" >= 1 )) ; then
++        echo "autoAddDriverRunpathHook: skipping a statically-linked ELF file $f"
++      fi
++    fi
++  done
++)
++
++# Emit warning during build that this has been renamed
++if [ -n "${dontUseAutoAddOpenGLRunpath-}" ]; then
++    echo "dontUseAutoAddOpenGLRunpath has been deprecated, please use dontUseAutoAddDriverRunpath instead"
++fi
++
++# Respect old toggle value to allow for people to gracefully transition
++if [ -z "${dontUseAutoAddDriverRunpath-}" -a -z "${dontUseAutoAddOpenGLRunpath-}" ]; then
++  echo "Using autoAddDriverRunpathPhase"
++  postFixupHooks+=(autoAddDriverRunpathPhase)
++fi
+diff --git a/pkgs/build-support/auto-add-driver-runpath-hook/default.nix b/pkgs/build-support/auto-add-driver-runpath-hook/default.nix
+new file mode 100644
+index 000000000000..8a057569796c
+--- /dev/null
++++ b/pkgs/build-support/auto-add-driver-runpath-hook/default.nix
+@@ -0,0 +1,6 @@
++{ addDriverRunpath, makeSetupHook }:
++
++makeSetupHook {
++  name = "auto-add-driver-runpath-hook";
++  propagatedBuildInputs = [ addDriverRunpath ];
++} ./auto-add-driver-runpath-hook.sh
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5acedb801dbe..4f53be06b3b6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -232,6 +232,8 @@ with pkgs;
+   # many more scenarios than just opengl now.
+   addDriverRunpath = callPackage ../build-support/add-driver-runpath { };
+ 
++  autoAddDriverRunpathHook = callPackage ../build-support/auto-add-driver-runpath-hook/default.nix { };
++
+   # addOpenGLRunpath should be added to aliases.nix after the 24.05 branch-off.
+   # Post 24.11 branch-off, this should throw an error in aliases.nix.
+   addOpenGLRunpath = callPackage ../build-support/add-opengl-runpath { };

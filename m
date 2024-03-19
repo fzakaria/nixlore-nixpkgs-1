@@ -1,12 +1,12 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.minio-hs: Use crypton-connection instead of unmaintained connection
-Date: Tue, 19 Mar 2024 09:17:35 +0000
-Message-ID: <297120.c2006451493@nixpkgs.nixlore.dev>
-In-Reply-To: <297120@nixpkgs.nixlore.dev>
-References: <297120@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_haskellPackages.smtp-mail:_Use_crypton-connecti?= =?utf-8?q?on_instead_of_unmainta=E2=80=A6?=
+Date: Tue, 19 Mar 2024 09:17:52 +0000
+Message-ID: <297123.c2006452411@nixpkgs.nixlore.dev>
+In-Reply-To: <297123@nixpkgs.nixlore.dev>
+References: <297123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297120#issuecomment-2006451493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297123#issuecomment-2006452411
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

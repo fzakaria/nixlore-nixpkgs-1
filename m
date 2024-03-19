@@ -1,49 +1,48 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "Sean Link" <sean.link@lightdeckdx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.qtdeclarative: add mingw support
-Date: Tue, 19 Mar 2024 17:02:50 +0000
-Message-ID: <297225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.qtdeclarative: add mingw support Part of a larger effort to add mingw support for qtmultimedia.
+Date: Tue, 19 Mar 2024 17:02:51 +0000
+Message-ID: <297225.patch.75dd5faddc36@nixpkgs.nixlore.dev>
+In-Reply-To: <297225@nixpkgs.nixlore.dev>
+References: <297225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297225/commits/75dd5faddc36442214bb4ec88c6c58819091e09e
 X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of a larger effort to add mingw support for qtmultimedia.
-Relevant for https://github.com/NixOS/nixpkgs/issues/274274
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/qt-6/modules/qtdeclarative.nix           | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297225
-base-commit: 9a747326c4b37ce60918aeb4747322c538d921f1
+diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
+index 697556e30edc..9c862f9f0489 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
+@@ -3,16 +3,24 @@
+ , qtlanguageserver
+ , qtshadertools
+ , openssl
++, stdenv
+ , python3
++, lib
++, pkgsBuildBuild
+ }:
+ 
+ qtModule {
+   pname = "qtdeclarative";
+-  propagatedBuildInputs = [ qtbase qtlanguageserver qtshadertools openssl python3 ];
++  propagatedBuildInputs = [ qtbase qtlanguageserver qtshadertools openssl ];
++  nativeBuildInputs = [ python3 ];
+   patches = [
+     # prevent headaches from stale qmlcache data
+     ../patches/qtdeclarative-default-disable-qmlcache.patch
+     # add version specific QML import path
+     ../patches/qtdeclarative-qml-paths.patch
+   ];
++  cmakeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
++    "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
++  ];
+ }

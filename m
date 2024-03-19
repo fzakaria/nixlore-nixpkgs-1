@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.mediafile: 0.10.1 -> 0.12.0
-Date: Tue, 19 Mar 2024 09:57:41 +0000
-Message-ID: <291184.c2006597707@nixpkgs.nixlore.dev>
-In-Reply-To: <291184@nixpkgs.nixlore.dev>
-References: <291184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nvtop 3.10 + refactoring
+Date: Tue, 19 Mar 2024 10:53:23 +0000
+Message-ID: <291305.rc1530138159@nixpkgs.nixlore.dev>
+In-Reply-To: <291305.rc1522501526@nixpkgs.nixlore.dev>
+References: <291305@nixpkgs.nixlore.dev> <291305.rc1522501526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291184#issuecomment-2006597707
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291305#discussion_r1530138159
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->        For full logs, run 'nix log /nix/store/9bpavjz02ja94i4lmqwlldwm7dpq8gqg-beets-1.6.0.drv'.
+> diff --git a/pkgs/tools/system/nvtop/build-nvtop.nix b/pkgs/tools/system/nvtop/build-nvtop.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    "-DAPPLE_SUPPORT=${onOff apple}"
+> +    "-DMSM_SUPPORT=${onOff msm}"
+> +    "-DPANFROST_SUPPORT=${onOff panfrost}"
+> +    "-DPANTHOR_SUPPORT=${onOff panthor}"
+> +    "-DASCEND_SUPPORT=${onOff ascend}"
+> +  ] ++ lib.optionals nvidia [
+> +    "-DNVML_INCLUDE_DIRS=${cudatoolkit}/include"
+> +    "-DNVML_LIBRARIES=${cudatoolkit}/targets/x86_64-linux/lib/stubs/libnvidia-ml.so"
 
-Please always post the relevant parts of the full log. Just posting the summary often cuts of important pieces.
+Nice catch. I deleted this part and full package builds fine. Though I can't confirm that nvidia reporting actually work because I don't have nvidia GPU

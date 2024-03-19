@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] storj-uplink: 1.100.2 -> 1.100.3
-Date: Tue, 19 Mar 2024 13:12:58 +0000
-Message-ID: <297094.merged.1710853978@nixpkgs.nixlore.dev>
-In-Reply-To: <297094@nixpkgs.nixlore.dev>
-References: <297094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] youtube-tui: dynamically link libsixel on darwin
+Date: Tue, 19 Mar 2024 13:14:11 +0000
+Message-ID: <297169.r1946181933@nixpkgs.nixlore.dev>
+In-Reply-To: <297169@nixpkgs.nixlore.dev>
+References: <297169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297094
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297169#pullrequestreview-1946181933
+X-GitHub-Login: Ruixi-rebirth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4669d793943f557847104831691c0c36d867c2be.
+Approved.
+
+Reviewed-by: Ruixi-rebirth <Ruixi-rebirth@users.noreply.github.com>

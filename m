@@ -1,27 +1,26 @@
 From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Nvtop 3.10 + refactoring
-Date: Tue, 19 Mar 2024 10:56:24 +0000
-Message-ID: <291305.rc1530142269@nixpkgs.nixlore.dev>
-In-Reply-To: <291305.rc1522573437@nixpkgs.nixlore.dev>
-References: <291305@nixpkgs.nixlore.dev> <291305.rc1522573437@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2024 10:56:57 +0000
+Message-ID: <291305.rc1530143015@nixpkgs.nixlore.dev>
+In-Reply-To: <291305.rc1522574680@nixpkgs.nixlore.dev>
+References: <291305@nixpkgs.nixlore.dev> <291305.rc1522574680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291305#discussion_r1530142269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291305#discussion_r1530143015
 X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/nvtop/build-nvtop.nix b/pkgs/tools/system/nvtop/build-nvtop.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ cmake gtest ] ++ lib.optional nvidia addOpenGLRunpath;
-> +
-> +  buildInputs = with lib; [ ncurses udev ]
-> +    ++ optional nvidia cudatoolkit
-> +    ++ optional needDrm libdrm
-> +  ;
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -768,6 +768,11 @@ mapAliases ({
+>    noto-fonts-extra = noto-fonts; # Added 2023-04-08
+>    NSPlist = nsplist; # Added 2024-01-05
+>    nvidia-thrust = throw "nvidia-thrust has been removed because the project was deprecated; use cudaPackages.cuda_cccl";
+> +  nvtop = throw "nvtop has been renamed to nvtopPackages.full"; # Added 2024-02-25
+> +  nvtop-amd = throw "nvtop-amd has been renamed to nvtopPackages.amd"; # Added 2024-02-25
+> +  nvtop-nvidia = throw "nvtop-nvidia has been renamed to nvtopPackages.nvidia"; # Added 2024-02-25
+> +  nvtop-intel = throw "nvtop-intel has been renamed to nvtopPackages.intel"; # Added 2024-02-25
+> +  nvtop-msm = throw "nvtop-msm has been renamed to nvtopPackages.msm"; # Added 2024-02-25
 
-I'm using nixpkgs-fmt for formatting, IMO the file is readable enough. Let's wait for official formatting validation and then fix any discrepancies that will be found.
+Replaced throw with lib.warn

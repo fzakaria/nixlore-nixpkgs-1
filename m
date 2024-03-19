@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] renode-unstable: 1.14.0+20240314git7ff57f373 -> 1.14.0+20240315gita7bdc1e0e
-Date: Tue, 19 Mar 2024 02:04:36 +0000
-Message-ID: <297055.merged.1710813876@nixpkgs.nixlore.dev>
-In-Reply-To: <297055@nixpkgs.nixlore.dev>
-References: <297055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mycelium: init
+Date: Tue, 19 Mar 2024 02:24:01 +0000
+Message-ID: <296949.rc1529600928@nixpkgs.nixlore.dev>
+In-Reply-To: <296949.rc1528913275@nixpkgs.nixlore.dev>
+References: <296949@nixpkgs.nixlore.dev> <296949.rc1528913275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297055
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296949#discussion_r1529600928
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 5e5432ace5142be3c791c05276bd326f514864cf.
+> diff --git a/nixos/modules/services/networking/mycelium.nix b/nixos/modules/services/networking/mycelium.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +  cfg = config.services.mycelium;
+> +in
+> +{
+> +  options.services.mycelium = {
+> +    enable = lib.mkEnableOption "mycelium network";
+> +    peers = lib.mkOption {
+> +      type = lib.types.listOf lib.types.str;
+> +      description = "List of peers to connect to";
+
+I still think peers is clearer. since extraPeers seems like peers but with more noise?

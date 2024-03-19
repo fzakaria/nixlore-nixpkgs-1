@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchmetrics: 1.3.1 -> 1.3.2
-Date: Tue, 19 Mar 2024 12:37:12 +0000
-Message-ID: <296911.merged.1710851832@nixpkgs.nixlore.dev>
-In-Reply-To: <296911@nixpkgs.nixlore.dev>
-References: <296911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] microcodeIntel: 20231114 -> 20240312
+Date: Tue, 19 Mar 2024 12:46:29 +0000
+Message-ID: <297043.merged.1710852389@nixpkgs.nixlore.dev>
+In-Reply-To: <297043@nixpkgs.nixlore.dev>
+References: <297043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296911
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297043
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fd38221c0e0c328bfed0fcc20fc4b31e27ba7ea.
+Merged into release-23.11 as 78dab977c2ea40d4231d2cf9f9d66fb2624969af.

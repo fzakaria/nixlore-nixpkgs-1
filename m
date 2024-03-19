@@ -1,28 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: add aarch64-linux support
-Date: Tue, 19 Mar 2024 18:48:41 +0000
-Message-ID: <297244.c2007899320@nixpkgs.nixlore.dev>
-In-Reply-To: <297244@nixpkgs.nixlore.dev>
-References: <297244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.0.7 -> 1.0.8
+Date: Tue, 19 Mar 2024 18:56:45 +0000
+Message-ID: <297179.r1947122348@nixpkgs.nixlore.dev>
+In-Reply-To: <297179@nixpkgs.nixlore.dev>
+References: <297179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297244#issuecomment-2007899320
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297179#pullrequestreview-1947122348
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
-and getting notifications for everything in this pull request. Unfortunately, they
-cannot be automatically unsubscribed from the issue (removing review request does not
-unsubscribe), therefore development cannot continue in this pull request anymore.
+Approved.
 
-Please create a new pull request, link back to this one and ping the
-people actually involved in here over there. For the next time, remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
+builds, runs, launches, injects (with net8 and entrypoint injection, at least), all that good stuff
 
-In order to avoid this in the future, there are instructions for how to properly
-rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
-Setting your pull request to draft prior to rebasing is strongly recommended.
-In draft status, you can preview the list of people that are about to be requested
-for review, which allows you to sidestep this issue.
-This is not a bulletproof method, though, as OfBorg still does review requests even on draft PRs.
+probably this won't work but I wanna see what happens:
+
+@NixOS/nixpkgs-merge-bot merge
+
+Result of `nixpkgs-review pr 297179` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- xivlauncher
+
+Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>

@@ -1,48 +1,32 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.withPackages: do not override .out, .all attributes
-Date: Tue, 19 Mar 2024 22:54:50 +0000
-Message-ID: <296751.c2008298980@nixpkgs.nixlore.dev>
-In-Reply-To: <296751@nixpkgs.nixlore.dev>
-References: <296751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
+Date: Tue, 19 Mar 2024 23:36:53 +0000
+Message-ID: <296867.c2008347033@nixpkgs.nixlore.dev>
+In-Reply-To: <296867@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296751#issuecomment-2008298980
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#issuecomment-2008347033
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296751` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Kernel changes doesn't go via staging usually.
 
-  30 packages built:
+Le mar. 19 mars 2024, 15:15, Bjørn Forsman ***@***.***> a
+écrit :
 
-- texliveBasic
-- texliveBasic.info
-- texliveBasic.man
-- texliveBookPub
-- texliveBookPub.info
-- texliveBookPub.man
-- texliveConTeXt
-- texliveConTeXt.info
-- texliveConTeXt.man
-- texliveFull
-- texliveFull.info
-- texliveFull.man
-- texliveGUST
-- texliveGUST.info
-- texliveGUST.man
-- texliveInfraOnly
-- texliveInfraOnly.info
-- texliveInfraOnly.man
-- texliveMedium
-- texliveMedium.info
-- texliveMedium.man
-- texliveMinimal
-- texliveMinimal.info
-- texliveMinimal.man
-- texliveSmall
-- texliveSmall.info
-- texliveSmall.man
-- texliveTeTeX
-- texliveTeTeX.info
-- texliveTeTeX.man
+> ***@***.**** requested changes on this pull request.
+>
+> Reminder that this probably should go to staging (due to 2500+ rebuilds).
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/296867#pullrequestreview-1947500416>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AACMZRFWU5CVU7AT4VYODKTYZC2IVAVCNFSM6AAAAABE3INZOWVHI2DSMVQWIX3LMV43YUDVNRWFEZLROVSXG5CSMV3GSZLXHMYTSNBXGUYDANBRGY>
+> .
+> You are receiving this because your review was requested.Message ID:
+> ***@***.***>
+>

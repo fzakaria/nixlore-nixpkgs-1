@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.21.5 -> 0.21.7
-Date: Tue, 19 Mar 2024 13:02:38 +0000
-Message-ID: <297018.merged.1710853358@nixpkgs.nixlore.dev>
-In-Reply-To: <297018@nixpkgs.nixlore.dev>
-References: <297018@nixpkgs.nixlore.dev>
+Subject: Re: plasma6: kcm modules broken outside plasma desktop
+Date: Tue, 19 Mar 2024 13:07:00 +0000
+Message-ID: <296999.c2007131882@nixpkgs.nixlore.dev>
+In-Reply-To: <296999@nixpkgs.nixlore.dev>
+References: <296999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297018
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296999#issuecomment-2007131882
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aeeb671fbc3360e6000c732dff0287d5c16ac99f.
+I think kcmutils needs to propagate kirigamiaddons. What do you think @K900 ?

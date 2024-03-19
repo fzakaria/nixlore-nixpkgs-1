@@ -1,28 +1,28 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/67] Avoid top-level `with ...;` in pkgs/development/lua-modules/aliases.nix
-Date: Tue, 19 Mar 2024 23:07:37 +0000
-Message-ID: <297289.patch.4fe2d1025494@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/67] Avoid top-level `with ...;` in pkgs/development/node-packages/aliases.nix
+Date: Tue, 19 Mar 2024 23:07:38 +0000
+Message-ID: <297289.patch.bf1e2765a5ba@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/4fe2d102549474fb135525c814e029811dd4fba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/bf1e2765a5ba79327aad6a9f39017b36cf247fd1
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/aliases.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/node-packages/aliases.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/lua-modules/aliases.nix b/pkgs/development/lua-modules/aliases.nix
-index 4f5beb317611..168cb66f8c9b 100644
---- a/pkgs/development/lua-modules/aliases.nix
-+++ b/pkgs/development/lua-modules/aliases.nix
-@@ -7,31 +7,31 @@ lib: self: super:
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index 34751db8f193..fdf7f6f808ef 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -6,31 +6,31 @@ pkgs: lib: self: super:
  ### Use `./remove-attr.py [attrname]` in this directory to remove your alias
- ### from the `luaPackages` set without regenerating the entire file.
+ ### from the `nodePackages` set without regenerating the entire file.
  
 -with self;
 -
@@ -49,7 +49,7 @@ index 4f5beb317611..168cb66f8c9b 100644
    checkInPkgs = n: alias:
 -    if builtins.hasAttr n super
 +    if hasAttr n super
-     then throw "Alias ${n} is still in generated.nix"
+     then throw "Alias ${n} is still in node-packages.nix"
      else alias;
  
    mapAliases = aliases:
@@ -58,3 +58,21 @@ index 4f5beb317611..168cb66f8c9b 100644
        removeDistribute
          (removeRecurseForDerivations
            (checkInPkgs n alias)))
+@@ -99,7 +99,7 @@ mapAliases {
+   inherit (pkgs) jake; # added 2023-08-19
+   inherit (pkgs) javascript-typescript-langserver; # added 2023-08-19
+   karma = pkgs.karma-runner; # added 2023-07-29
+-  leetcode-cli = vsc-leetcode-cli; # added 2023-08-31
++  leetcode-cli = self.vsc-leetcode-cli; # added 2023-08-31
+   manta = pkgs.node-manta; # Added 2023-05-06
+   markdownlint-cli = pkgs.markdownlint-cli; # added 2023-07-29
+   inherit (pkgs) markdownlint-cli2; # added 2023-08-22
+@@ -111,7 +111,7 @@ mapAliases {
+   node-inspector = throw "node-inspector was removed because it was broken"; # added 2023-08-21
+   inherit (pkgs) npm-check-updates; # added 2023-08-22
+   ocaml-language-server = throw "ocaml-language-server was removed because it was abandoned upstream"; # added 2023-09-04
+-  parcel-bundler = parcel; # added 2023-09-04
++  parcel-bundler = self.parcel; # added 2023-09-04
+   pkg = pkgs.vercel-pkg; # added 2023-10-04
+   inherit (pkgs) pm2; # added 2024-01-22
+   prettier_d_slim = pkgs.prettier-d-slim; # added 2023-09-14

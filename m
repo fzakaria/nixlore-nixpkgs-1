@@ -1,17 +1,26 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.maturinBuildHook: specify the output directory
-Date: Mon, 18 Mar 2024 21:21:18 +0000
-Message-ID: <291025.c2005012900@nixpkgs.nixlore.dev>
-In-Reply-To: <291025@nixpkgs.nixlore.dev>
-References: <291025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gdtoolkit_4: init at 4.2.2
+Date: Tue, 19 Mar 2024 09:52:05 +0000
+Message-ID: <291040.rc1530045205@nixpkgs.nixlore.dev>
+In-Reply-To: <291040.patch.471f48a215b6@nixpkgs.nixlore.dev>
+References: <291040@nixpkgs.nixlore.dev> <291040.patch.471f48a215b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291025#issuecomment-2005012900
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291040#discussion_r1530045205
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just tried `buildAntTestSubdir` since the documentation says to set it when using the cargo workspace. I'm not familiar with rust packaging, but if it doesn't break other packages that use `maturinBuildHook`, the change looks good.
+> diff --git a/pkgs/by-name/gd/gdtoolkit_3/package.nix b/pkgs/by-name/gd/gdtoolkit_3/package.nix
+> @@ -23,15 +22,15 @@ let
+>    };
+>  in
+>  python.pkgs.buildPythonApplication rec {
+> -  pname = "gdtoolkit";
+> -  version = "3.3.1";
+> +  pname = "gdtoolkit_3";
 
-I did try that one, but it failed (IIRC it looked like it picked up the wrong workspace lock file, which was inconsistent with the cargoDeps one). But okay.
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
+
+`The pname attribute should be identical to the upstream package name.`

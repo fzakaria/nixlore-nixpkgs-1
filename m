@@ -1,17 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: migrate lib.attrsets to use doc-comments
-Date: Tue, 19 Mar 2024 21:30:50 +0000
-Message-ID: <296186.c2008169827@nixpkgs.nixlore.dev>
-In-Reply-To: <296186@nixpkgs.nixlore.dev>
-References: <296186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chess-tui: init at 1.2.0
+Date: Tue, 19 Mar 2024 21:38:06 +0000
+Message-ID: <296287.closed.1710884286@nixpkgs.nixlore.dev>
+In-Reply-To: <296287@nixpkgs.nixlore.dev>
+References: <296287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296186#issuecomment-2008169827
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296287
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil @DanielSidhion I think this PR should be ready to merge. If you'd give it a rough review.
-
-I need to fix this in nixdoc: https://github.com/nix-community/nixdoc/issues/113 but shouldn't be a blocker.
+Closed without merging.

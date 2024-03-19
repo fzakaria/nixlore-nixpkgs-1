@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txr: 293 -> 294
-Date: Tue, 19 Mar 2024 13:13:22 +0000
-Message-ID: <297064.r1946178758@nixpkgs.nixlore.dev>
-In-Reply-To: <297064@nixpkgs.nixlore.dev>
-References: <297064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-copilot: init at 0.5.4-beta
+Date: Tue, 19 Mar 2024 13:16:21 +0000
+Message-ID: <297073.rc1530346084@nixpkgs.nixlore.dev>
+In-Reply-To: <297073.rc1530285712@nixpkgs.nixlore.dev>
+References: <297073@nixpkgs.nixlore.dev> <297073.rc1530285712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297064#pullrequestreview-1946178758
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297073#discussion_r1530346084
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gh/gh-copilot/package.nix b/pkgs/by-name/gh/gh-copilot/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    name = "gh-copilot";
+> +    url = "https://github.com/github/gh-copilot/releases/download/v${version}/${systemToBinary.${system}.name}";
+> +    sha256 = systemToBinary.${system}.hash;
+> +  };
+> +
+> +  phases = [ "installPhase" ];
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Added this because of `do not know how to unpack source archive` error, just found `dontUnpack` option and used it.

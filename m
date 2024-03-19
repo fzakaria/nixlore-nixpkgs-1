@@ -1,160 +1,51 @@
-From: "huantian" <davidtianli@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gdlauncher-carbon: init at 2.0.20
-Date: Tue, 19 Mar 2024 04:07:15 +0000
-Message-ID: <297096.patch.19ddaceb6068@nixpkgs.nixlore.dev>
-In-Reply-To: <297096@nixpkgs.nixlore.dev>
-References: <297096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.1.21 -> 0.1.22
+Date: Tue, 19 Mar 2024 04:07:55 +0000
+Message-ID: <297097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297096/commits/19ddaceb60684c14c239b59df5830f810e920652
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297097
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gd/gdlauncher-carbon/package.nix | 135 ++++++++++++++++++
- 1 file changed, 135 insertions(+)
- create mode 100644 pkgs/by-name/gd/gdlauncher-carbon/package.nix
+Diff: https://github.com/astral-sh/uv/compare/0.1.21...0.1.22
 
-diff --git a/pkgs/by-name/gd/gdlauncher-carbon/package.nix b/pkgs/by-name/gd/gdlauncher-carbon/package.nix
-new file mode 100644
-index 000000000000..b76ff180ac76
---- /dev/null
-+++ b/pkgs/by-name/gd/gdlauncher-carbon/package.nix
-@@ -0,0 +1,135 @@
-+{
-+  lib,
-+  stdenv,
-+  appimageTools,
-+  fetchurl,
-+  graphicsmagick,
-+  makeWrapper,
-+  copyDesktopItems,
-+  autoPatchelfHook,
-+  xorg,
-+  libpulseaudio,
-+  libGL,
-+  udev,
-+  xdg-utils,
-+  electron,
-+  addDriverRunpath,
-+  makeDesktopItem,
-+
-+  jdk8,
-+  jdk17,
-+  jdk21,
-+  jdks ? [
-+    jdk8
-+    jdk17
-+    jdk21
-+  ],
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gdlauncher-carbon";
-+  version = "2.0.20";
-+
-+  src = appimageTools.extract {
-+    inherit (finalAttrs) pname version;
-+    src = fetchurl {
-+      url = "https://cdn-raw.gdl.gg/launcher/GDLauncher__${finalAttrs.version}__linux__x64.AppImage";
-+      hash = "sha256-tI9RU8qO3MHbImOGw2Wl1dksNbhqrYFyGemqms8aAio=";
-+    };
-+  };
-+
-+  nativeBuildInputs = [
-+    graphicsmagick
-+    makeWrapper
-+    copyDesktopItems
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    xorg.libxcb
-+    stdenv.cc.cc.lib
-+  ];
-+
-+  strictDeps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/gdlauncher-carbon/resources
-+    cp -r $src/resources/{binaries,app.asar} $out/share/gdlauncher-carbon/resources/
-+
-+    # The provided icon is a bit large for some systems, so make smaller ones
-+    for size in 48 96 128 256 512; do
-+      gm convert $src/@gddesktop.png -resize ''${size}x''${size} icon_$size.png
-+      install -D icon_$size.png $out/share/icons/hicolor/''${size}x''${size}/apps/gdlauncher-carbon.png
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  postConfigure =
-+    let
-+      libPath = lib.makeLibraryPath [
-+        xorg.libX11
-+        xorg.libXext
-+        xorg.libXcursor
-+        xorg.libXrandr
-+        xorg.libXxf86vm
-+
-+        # lwjgl
-+        libpulseaudio
-+        libGL
-+        stdenv.cc.cc.lib
-+
-+        # oshi
-+        udev
-+      ];
-+      binPath = lib.makeBinPath [
-+        # Used for opening directories and URLs in the electron app
-+        xdg-utils
-+
-+        # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
-+        xorg.xrandr
-+      ];
-+    in
-+    ''
-+      makeWrapper '${lib.getExe electron}' $out/bin/gdlauncher-carbon \
-+        --prefix GDL_JAVA_PATH : ${lib.makeSearchPath "" jdks} \
-+        --set LD_LIBRARY_PATH ${addDriverRunpath.driverLink}/lib:${libPath} \
-+        --suffix PATH : "${binPath}" \
-+        --set ELECTRON_FORCE_IS_PACKAGED 1 \
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-+        --add-flags $out/share/gdlauncher-carbon/resources/app.asar
-+    '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      # Note the desktop file name should be GDLauncher to match the window's
-+      # client id for window icon purposes on wayland.
-+      name = "GDLauncher";
-+      exec = "gdlauncher-carbon";
-+      icon = "gdlauncher-carbon";
-+      desktopName = "GDLauncher";
-+      comment = finalAttrs.meta.description;
-+      categories = [ "Game" ];
-+      keywords = [
-+        "launcher"
-+        "mod manager"
-+        "minecraft"
-+      ];
-+      mimeTypes = [ "x-scheme-handler/gdlauncher" ];
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Simple, yet powerful Minecraft custom launcher with a strong focus on the user experience";
-+    homepage = "https://gdlauncher.com/";
-+    license = lib.licenses.bsl11;
-+    maintainers = with lib.maintainers; [
-+      huantian
-+      TsubakiDev
-+    ];
-+    platforms = lib.platforms.linux;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+})
+Changelog: https://github.com/astral-sh/uv/blob/0.1.22/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297097
+base-commit: ced4e31b4a3a96ca7805546c1ffa03f730a356df

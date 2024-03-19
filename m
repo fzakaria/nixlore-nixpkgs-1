@@ -1,27 +1,32 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] unstableGitUpdater: Use stableVersion, update to new format, offer hardcoded 0 version
-Date: Mon, 18 Mar 2024 22:34:53 +0000
-Message-ID: <280501.rc1529376769@nixpkgs.nixlore.dev>
-In-Reply-To: <280501.patch.c4019f81b741@nixpkgs.nixlore.dev>
-References: <280501@nixpkgs.nixlore.dev> <280501.patch.c4019f81b741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ranger: 1.9.3 -> 1.9.3-unstable-2023-08-23
+Date: Tue, 19 Mar 2024 07:30:17 +0000
+Message-ID: <280143.r1945392656@nixpkgs.nixlore.dev>
+In-Reply-To: <280143@nixpkgs.nixlore.dev>
+References: <280143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501#discussion_r1529376769
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280143#pullrequestreview-1945392656
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/common-updater/unstable-updater.nix b/pkgs/common-updater/unstable-updater.nix
-> @@ -10,114 +10,159 @@
-> [...]
-> -    # ${coreutils}/bin/rm -rf "$tmpdir"
-> +              if [[ -z "$last_tag" ]]; then
-> +                  # To be extra sure, check if full history helps with finding a tag
-> +                  git fetch --tags
-> +                  last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
-> +              fi
-> +          else
-> +              last_tag="$(git describe --tags --abbrev=0 --match "''${tag_format}" 2> /dev/null || true)"
+Approved.
 
-the one thing that feels a bit sloppy is the fact that this long `git describe` command is repeated several times, but i don't think that's bad enough to block a PR over.
+Sorry for the late reply,
+I didn't notice the PR got changed from draft to regular pr.
+
+Result of `nixpkgs-review pr 280143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  2 packages built:
+
+- ranger
+- ranger.dist
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

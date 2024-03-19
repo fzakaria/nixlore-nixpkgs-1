@@ -1,27 +1,34 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/repart-image: refactor to use mkDerivation instead of runCommand
-Date: Tue, 19 Mar 2024 18:12:58 +0000
-Message-ID: <297224.rc1530866019@nixpkgs.nixlore.dev>
-In-Reply-To: <297224.rc1530827285@nixpkgs.nixlore.dev>
-References: <297224@nixpkgs.nixlore.dev> <297224.rc1530827285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix: Fix example for `nix.settings` option
+Date: Tue, 19 Mar 2024 18:16:07 +0000
+Message-ID: <297241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297224#discussion_r1530866019
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297241
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
-> @@ -92,39 +88,65 @@ runCommand imageFileBasename
-> [...]
-> -  unshare --map-root-user fakeroot systemd-repart \
-> -    ''${systemdRepartFlags[@]} \
-> -    ${imageFileBasename}.raw \
-> -    | tee repart-output.json
-> -
-> -  # Compression is implemented in the same derivation as opposed to in a
-> -  # separate derivation to allow users to save disk space. Disk images are
-> -  # already very space intensive so we want to allow users to mitigate this.
+## Description of changes
 
-My mistake, I dropped this when I was copy-pasting from runCommand to mkDerivation
+Attribute sets aren't valid option values, needs to be a list.
+In the future we could also adjust the module to accept attribute sets as well, but for now let's just have a correct example.
+
+This was discovered [in Nix Hour 66](https://www.youtube.com/live/BX4rUwglszo?feature=shared&t=1774) :)
+
+## Things done
+
+- Built the NixOS manual successfully and checked that it looks correct
+- Verified that the example works
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297241
+base-commit: f4fb648799ae71ac118a2a1c8b92698f2a01e246

@@ -1,47 +1,47 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_haskellPackages.smtp-mail:_Use_crypton-connection_i?= =?utf-8?q?nstead_of_unmainta=E2=80=A6?=
-Date: Tue, 19 Mar 2024 07:29:14 +0000
-Message-ID: <297123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.smtp-mail: Use crypton-connection instead of unmaintained connection
+Date: Tue, 19 Mar 2024 07:29:15 +0000
+Message-ID: <297123.patch.56761d4a8c24@nixpkgs.nixlore.dev>
+In-Reply-To: <297123@nixpkgs.nixlore.dev>
+References: <297123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297123/commits/56761d4a8c24c9a2cc156ae2288a949165b50906
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix  | 7 +++++++
+ .../configuration-hackage2nix/transitive-broken.yaml       | 1 -
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297123
-base-commit: bdb68882081bb45ca4e68b82acd61d95f435bbb6
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2d9c8139fa33..26b7f194b572 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2948,4 +2948,11 @@ self: super: {
+     #   repa-query, repa-scalar, repa-store, repa-stream
+   ;
+ 
++  # https://github.com/jhickner/smtp-mail/pull/41 Use crypton-connection instead of connection
++  smtp-mail = appendPatch (pkgs.fetchpatch {
++    name = "smtp-mail-crypton-connection.patch";
++    url = "https://github.com/jhickner/smtp-mail/commit/4c724c80814ab1da7c37256a6c10e04c88b9af95.patch";
++    hash = "sha256-rCyY4rB/wLspeAbLw1jji5BykYFLnmTjLiUyNkiEXmw";
++  }) (super.smtp-mail.override { connection = self.crypton-connection; });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 5768fb0c48bb..d9371f8ca308 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -3748,7 +3748,6 @@ dont-distribute-packages:
+  - smtlib2-pipe
+  - smtlib2-quickcheck
+  - smtlib2-timing
+- - smtp-mail
+  - smtp2mta
+  - snap-auth-cli
+  - snap-elm

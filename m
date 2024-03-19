@@ -1,85 +1,89 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/67] Avoid top-level `with ...;` in pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-Date: Tue, 19 Mar 2024 23:07:27 +0000
-Message-ID: <297289.patch.70fd6b76f211@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/67] Avoid top-level `with ...;` in pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+Date: Tue, 19 Mar 2024 23:07:28 +0000
+Message-ID: <297289.patch.02ad2807f1c2@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/70fd6b76f211aae0f2e97cf64f5a9ac73dc58f65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/02ad2807f1c2d327272a8a00ef08a03c42181065
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hoisted `jailbreakForCurrentVersion` into the outer `let` block since it didn't bind `self` or `super`, and other GHC configuration files had it in that position.
 ---
- .../configuration-ghc-9.4.x.nix               | 37 ++++++++++++++-----
- 1 file changed, 27 insertions(+), 10 deletions(-)
+ .../configuration-ghc-9.6.x.nix               | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 653187007b31..82952f3dea3a 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -1,18 +1,35 @@
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index e46a36dea4bc..ccd79f63b84c 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -1,18 +1,28 @@
  { pkgs, haskellLib }:
  
+-with haskellLib;
+-
  let
--  inherit (pkgs) fetchpatch lib;
-+  inherit (pkgs) fetchpatch;
-+
-+  inherit (pkgs.lib) dontRecurseIntoAttrs mapAttrs throw;
+-  inherit (pkgs) lib;
++  inherit (pkgs.lib) dontRecurseIntoAttrs mapAttrs optionalAttrs versionOlder;
 +
 +  inherit (pkgs.lib.strings) compareVersions;
 +
 +  inherit (haskellLib)
-+    addBuildDepends
-+    allowInconsistentDependencies
++    appendConfigureFlag
++    appendPatch
++    appendPatches
 +    doDistribute
 +    doJailbreak
 +    dontCheck
-+    dontHaddock
-+    enableSeparateBinOutput
-+    generateOptparseApplicativeCompletions
 +    overrideCabal
-+    unmarkBroken
 +    ;
-+
+ 
+   jailbreakWhileRevision = rev:
+     overrideCabal (old: {
+       jailbreak = assert old.revision or "0" == toString rev; true;
+     });
    checkAgainAfter = pkg: ver: msg: act:
 -    if builtins.compareVersions pkg.version ver <= 0 then act
 +    if compareVersions pkg.version ver <= 0 then act
      else
 -      builtins.throw "Check if '${msg}' was resolved in ${pkg.pname} ${pkg.version} and update or remove this";
--in
 +      throw "Check if '${msg}' was resolved in ${pkg.pname} ${pkg.version} and update or remove this";
- 
--with haskellLib;
--self: super: let
    jailbreakForCurrentVersion = p: v: checkAgainAfter p v "bad bounds" (doJailbreak p);
--in {
+ 
+   # Workaround for a ghc-9.6 issue: https://gitlab.haskell.org/ghc/ghc/-/issues/23392
+@@ -20,7 +30,7 @@ let
+ in
+ 
+ self: super: {
 -  llvmPackages = lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
-+in
-+
-+self: super: {
 +  llvmPackages = dontRecurseIntoAttrs self.ghc.llvmPackages;
  
-   # Disable GHC core libraries.
+   # Disable GHC core libraries
    array = null;
-@@ -112,7 +129,7 @@ in {
-           Cabal-syntax = lself.Cabal-syntax_3_10_2_0;
-         };
-       in
--      lib.mapAttrs (_: pkg: doDistribute (pkg.overrideScope hls_overlay)) {
-+      mapAttrs (_: pkg: doDistribute (pkg.overrideScope hls_overlay)) {
-         haskell-language-server = allowInconsistentDependencies super.haskell-language-server;
-         fourmolu = super.fourmolu;
-         ormolu = super.ormolu;
-@@ -129,7 +146,7 @@ in {
+@@ -117,7 +127,7 @@ self: super: {
+   # https://github.com/kowainik/relude/issues/436
+   relude = dontCheck (doJailbreak super.relude);
  
-   # Packages which need compat library for GHC < 9.6
-   inherit
--    (lib.mapAttrs
-+    (mapAttrs
-       (_: addBuildDepends [ self.foldable1-classes-compat ])
-       super)
-     indexed-traversable
+-  inherit (pkgs.lib.mapAttrs (_: doJailbreak ) super)
++  inherit (mapAttrs (_: doJailbreak ) super)
+     hls-cabal-plugin
+     ghc-trace-events
+     gi-cairo-connector          # mtl <2.3
+@@ -183,12 +193,12 @@ self: super: {
+   }) super.ConfigFile;
+ }
+ # super.ghc is required to break infinite recursion as Nix is strict in the attrNames
+-// lib.optionalAttrs (pkgs.stdenv.hostPlatform.isAarch64 && lib.versionOlder super.ghc.version "9.6.4") {
++// optionalAttrs (pkgs.stdenv.hostPlatform.isAarch64 && versionOlder super.ghc.version "9.6.4") {
+   # The NCG backend for aarch64 generates invalid jumps in some situations,
+   # the workaround on 9.6 is to revert to the LLVM backend (which is used
+   # for these sorts of situations even on 9.2 and 9.4).
+   # https://gitlab.haskell.org/ghc/ghc/-/issues/23746#note_525318
+-  inherit (lib.mapAttrs (_: self.forceLlvmCodegenBackend) super)
++  inherit (mapAttrs (_: self.forceLlvmCodegenBackend) super)
+     tls
+     mmark
+     ;

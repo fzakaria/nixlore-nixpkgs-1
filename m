@@ -1,48 +1,64 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-sysusers: make uid/gid allocation stable
-Date: Tue, 19 Mar 2024 19:07:17 +0000
-Message-ID: <297250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-sysusers: make uid/gid allocation stable
+Date: Tue, 19 Mar 2024 19:07:18 +0000
+Message-ID: <297250.patch.e339f0a1fbf7@nixpkgs.nixlore.dev>
+In-Reply-To: <297250@nixpkgs.nixlore.dev>
+References: <297250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297250/commits/e339f0a1fbf7463ca9d11d9878c01a5efd9957b8
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Implements the idea described in https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-1906287004, not thoroughly tested.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/system/boot/systemd/sysusers.nix  | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297250
-base-commit: a5c530979994172ab3d266f058c644836e129567
+diff --git a/nixos/modules/system/boot/systemd/sysusers.nix b/nixos/modules/system/boot/systemd/sysusers.nix
+index c619c2d91eb0..9eda862f0003 100644
+--- a/nixos/modules/system/boot/systemd/sysusers.nix
++++ b/nixos/modules/system/boot/systemd/sysusers.nix
+@@ -12,7 +12,7 @@ let
+     ${lib.concatLines (lib.mapAttrsToList
+       (username: opts:
+         let
+-          uid = if opts.uid == null then "-" else toString opts.uid;
++          uid = if opts.uid == null then "/var/lib/nixos/uid/${username}" else toString opts.uid;
+         in
+           ''u ${username} ${uid}:${opts.group} "${opts.description}" ${opts.home} ${utils.toShellPath opts.shell}''
+       )
+@@ -21,7 +21,7 @@ let
+ 
+     # Groups
+     ${lib.concatLines (lib.mapAttrsToList
+-      (groupname: opts: ''g ${groupname} ${if opts.gid == null then "-" else toString opts.gid}'') userCfg.groups)
++      (groupname: opts: ''g ${groupname} ${if opts.gid == null then "/var/lib/nixos/gid/${groupname}" else toString opts.gid}'') userCfg.groups)
+     }
+ 
+     # Group membership
+@@ -106,6 +106,23 @@ in
+             };
+           })
+           (lib.filterAttrs (_username: opts: opts.home != "/var/empty") userCfg.users);
++
++        # Create uid/gid marker files for those without an explicit id
++        tmpfiles.settings.nixos-uid = lib.mapAttrs'
++          (username: opts: lib.nameValuePair "/var/lib/nixos/uid/${username}" {
++            f = {
++              user = username;
++            };
++          })
++          (lib.filterAttrs (_username: opts: opts.uid == null) userCfg.users);
++
++        tmpfiles.settings.nixos-gid = lib.mapAttrs'
++          (groupname: opts: lib.nameValuePair "/var/lib/nixos/gid/${groupname}" {
++            f = {
++              group = groupname;
++            };
++          })
++          (lib.filterAttrs (_groupname: opts: opts.gid == null) userCfg.groups);
+       })
+ 
+       (lib.mkIf config.users.mutableUsers {

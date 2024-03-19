@@ -1,15 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: add main program to metadata
+Subject: Re: [PATCH 0/1] luaPackages.mimetypes: init at 1.0.0-3
 Date: Tue, 19 Mar 2024 22:03:37 +0000
-Message-ID: <297101.merged.1710885817@nixpkgs.nixlore.dev>
-In-Reply-To: <297101@nixpkgs.nixlore.dev>
-References: <297101@nixpkgs.nixlore.dev>
+Message-ID: <297258.c2008212814@nixpkgs.nixlore.dev>
+In-Reply-To: <297258@nixpkgs.nixlore.dev>
+References: <297258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297101
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297258#issuecomment-2008212814
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 857c76e0322d0a7ce35087edb67b0f523233506e.
+where do you see that ? I read 
+```
+/* pkgs/development/lua-modules/generated-packages.nix is an auto-generated file -- DO NOT EDIT!
+Regenerate it with: nix run nixpkgs#update-luarocks-packages
+You can customize the generated packages in pkgs/development/lua-modules/overrides.nix
+*/
+```

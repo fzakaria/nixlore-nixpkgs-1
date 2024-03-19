@@ -1,17 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] rocmPackages_6: init at 6.0.2(?)
-Date: Tue, 19 Mar 2024 14:03:34 +0000
-Message-ID: <289187.c2007269013@nixpkgs.nixlore.dev>
-In-Reply-To: <289187@nixpkgs.nixlore.dev>
-References: <289187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app: init at 0.7.1
+Date: Tue, 19 Mar 2024 14:49:02 +0000
+Message-ID: <289149.c2007384882@nixpkgs.nixlore.dev>
+In-Reply-To: <289149@nixpkgs.nixlore.dev>
+References: <289149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289187#issuecomment-2007269013
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289149#issuecomment-2007384882
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I'm currently trying to use this with Ollama, rocblas seems to just get stuck forever on `4 warnings generated when compiling for gfx942`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm also running a `nixpkgs-review` on this PR and at least `rocmlir-rock`and `rocmlir` are broken
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3654

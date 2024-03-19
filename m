@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] argc: 1.14.0 -> 1.17.0
-Date: Tue, 19 Mar 2024 02:27:27 +0000
-Message-ID: <292869.rc1529602775@nixpkgs.nixlore.dev>
-In-Reply-To: <292869.patch.1bbaa82fbe89@nixpkgs.nixlore.dev>
-References: <292869@nixpkgs.nixlore.dev> <292869.patch.1bbaa82fbe89@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2024 02:28:15 +0000
+Message-ID: <292869.rc1529603258@nixpkgs.nixlore.dev>
+In-Reply-To: <292869.rc1529602775@nixpkgs.nixlore.dev>
+References: <292869@nixpkgs.nixlore.dev> <292869.rc1529602775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292869#discussion_r1529602775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292869#discussion_r1529603258
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  nativeBuildInputs = [ installShellFiles ];
 > +  nativeBuildInputs = [installShellFiles];
 
-```suggestion
-  nativeBuildInputs = [ installShellFiles ];
-```
+Please use nixpkgs-fmt or `nixfmt` (which should be available) https://github.com/NixOS/rfcs/pull/166

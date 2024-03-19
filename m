@@ -1,17 +1,17 @@
-From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obsidian: 1.5.8 -> 1.5.11
-Date: Tue, 19 Mar 2024 20:35:38 +0000
-Message-ID: <297215.c2008083057@nixpkgs.nixlore.dev>
-In-Reply-To: <297215@nixpkgs.nixlore.dev>
-References: <297215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages/aliases: init
+Date: Tue, 19 Mar 2024 20:36:40 +0000
+Message-ID: <297218.c2008084610@nixpkgs.nixlore.dev>
+In-Reply-To: <297218@nixpkgs.nixlore.dev>
+References: <297218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297215#issuecomment-2008083057
-X-GitHub-Login: mihaimaruseac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297218#issuecomment-2008084610
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It is lacking the darwin hash update which I hopefully got right. Also, this pr was opened before that pr existed.
+> The idea being that autoAddOpenGLRunpathHook will be an eventual entry in aliases.nix?
 
-Agreed. I just wanted to link them so reviewers of one know about the other. This seems more complete
+Yes, sorry, should have had this in the PR summary

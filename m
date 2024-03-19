@@ -1,47 +1,103 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rp2: init at 1.5.0
-Date: Tue, 19 Mar 2024 12:04:49 +0000
-Message-ID: <297164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rp2: init at 1.5.0
+Date: Tue, 19 Mar 2024 12:04:50 +0000
+Message-ID: <297164.patch.4f2ff352c128@nixpkgs.nixlore.dev>
+In-Reply-To: <297164@nixpkgs.nixlore.dev>
+References: <297164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297164/commits/4f2ff352c128056d6e5245cb937f12ff70025a03
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/by-name/rp/rp2/package.nix | 77 +++++++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/rp/rp2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297164
-base-commit: cd42480049d3d6f1180cdc5548d987add0cc529f
+diff --git a/pkgs/by-name/rp/rp2/package.nix b/pkgs/by-name/rp/rp2/package.nix
+new file mode 100644
+index 000000000000..762ca09aacf1
+--- /dev/null
++++ b/pkgs/by-name/rp/rp2/package.nix
+@@ -0,0 +1,77 @@
++{ lib
++, python3
++, fetchFromGitHub
++, fetchPypi
++
++, python3Packages
++}:
++
++let
++  prezzemolo = python3.pkgs.buildPythonPackage rec {
++    pname = "prezzemolo";
++    version = "0.0.4";
++    format = "setuptools";
++
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "sha256-0/SOHpOLSGTzuuinxTzFs6POShIrnMUbA95chaWgErU=";
++    };
++  };
++
++  pyexcel-ezodf = python3.pkgs.buildPythonPackage rec {
++    pname = "pyexcel-ezodf";
++    version = "0.3.4";
++    format = "setuptools";
++
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "sha256-ly7uqbDkurYN/FzctzeMx7peBwoLcoJ0bAGCxd4BH/E=";
++    };
++
++    propagatedBuildInputs = with python3Packages; [
++      wheel
++      lxml
++      nose
++    ];
++  };
++in
++python3.pkgs.buildPythonApplication rec {
++  pname = "rp2";
++  version = "1.5.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "eprbell";
++    repo = "rp2";
++    rev = version;
++    hash = "sha256-lNi2BBOZ5jX4NVufen0d+h2VZEwT51+B6nwM2xLPo7M=";
++  };
++
++  nativeBuildInputs = with python3Packages; [ setuptools ];
++
++  propagatedBuildInputs = with python3Packages; [
++   babel
++   jsonschema
++   prezzemolo
++   python-dateutil
++   pyexcel-ezodf
++  ];
++
++  meta = with lib; {
++    description = "Privacy-focused, free, open-source cryptocurrency tax calculator for multiple countries";
++    longDescription = ''
++      Privacy-focused, free, open-source cryptocurrency tax calculator for
++      multiple countries: it handles multiple coins/exchanges and computes
++      long/short-term capital gains, cost bases, in/out lot
++      relationships/fractioning, and account balances. It supports FIFO and it
++      generates output in form 8949 format. It has a programmable plugin
++      architecture.
++    '';
++    homepage = "https://github.com/eprbell/rp2";
++    license = licenses.asl20;
++    mainProgram = "rp2";
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ matthiasbeyer ];
++  };
++}
++

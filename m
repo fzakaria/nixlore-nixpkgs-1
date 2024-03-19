@@ -1,17 +1,19 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/strings: Add makeIncludePath
-Date: Tue, 19 Mar 2024 19:08:37 +0000
-Message-ID: <296237.c2007932423@nixpkgs.nixlore.dev>
-In-Reply-To: <296237@nixpkgs.nixlore.dev>
-References: <296237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-desktop: init at 1.0.1
+Date: Tue, 19 Mar 2024 20:10:52 +0000
+Message-ID: <296127.r1947283254@nixpkgs.nixlore.dev>
+In-Reply-To: <296127@nixpkgs.nixlore.dev>
+References: <296127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237#issuecomment-2007932423
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296127#pullrequestreview-1947283254
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i think `C_INCLUDE_PATH` should be automatically setup by stdenv, but i suppose it could be useful to have more precise control, especially when working with programs that parse c headers at runtime for ffi.
+Approved.
 
-the ffi gem seems to manage headers and libs loading itself
+Good first start, using it like this since a bit 👍🏻
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

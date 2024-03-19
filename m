@@ -1,19 +1,27 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "kintrix007" <kintrix007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onagre: 1.0.0-alpha.0 -> 1.1.0
-Date: Tue, 19 Mar 2024 11:40:04 +0000
-Message-ID: <296846.c2006957431@nixpkgs.nixlore.dev>
-In-Reply-To: <296846@nixpkgs.nixlore.dev>
-References: <296846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
+Date: Tue, 19 Mar 2024 11:42:55 +0000
+Message-ID: <296950.rc1530206718@nixpkgs.nixlore.dev>
+In-Reply-To: <296950.rc1530185057@nixpkgs.nixlore.dev>
+References: <296950@nixpkgs.nixlore.dev> <296950.rc1530185057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296846#issuecomment-2006957431
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950#discussion_r1530206718
+X-GitHub-Login: kintrix007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/vl/vlc-bittorrent/package.nix b/pkgs/by-name/vl/vlc-bittorrent/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    autoconf-archive
+> +    autoreconfHook
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    boost
+> +    libtool
 
-  1 package built:
-
-- onagre
+Apparently it builds and works just fine without explicitly adding it anywhere. It seems `libtool` is already included by `autoreconfHook`.

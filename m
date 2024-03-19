@@ -1,15 +1,29 @@
-From: "KyleOndy" <KyleOndy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sanoid: add missing support for pruning
-Date: Tue, 19 Mar 2024 01:29:31 +0000
-Message-ID: <279877.closed.1710811771@nixpkgs.nixlore.dev>
-In-Reply-To: <279877@nixpkgs.nixlore.dev>
-References: <279877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crust: init at 0.6
+Date: Tue, 19 Mar 2024 14:41:27 +0000
+Message-ID: <279769.rc1530513400@nixpkgs.nixlore.dev>
+In-Reply-To: <279769.patch.5241a5ea4149@nixpkgs.nixlore.dev>
+References: <279769@nixpkgs.nixlore.dev> <279769.patch.5241a5ea4149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279877
-X-GitHub-Login: KyleOndy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279769#discussion_r1530513400
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/misc/crust/default.nix b/pkgs/misc/crust/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +      };
+> +
+> +      depsBuildBuild = [ buildPackages.stdenv.cc ];
+> +
+> +      nativeBuildInputs = [ flex bison swig pkgsCross.or1k.stdenv.cc ];
+> +
+> +      patches = [
+> +      ] ++ extraPatches;
+
+```suggestion
+      patches = extraPatches;
+```

@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agda: Remove `--local-interfaces` workaround
-Date: Mon, 18 Mar 2024 23:04:11 +0000
-Message-ID: <292126.merged.1710803051@nixpkgs.nixlore.dev>
-In-Reply-To: <292126@nixpkgs.nixlore.dev>
-References: <292126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [backport 23.11] patch2pr: init at 0.22.0
+Date: Tue, 19 Mar 2024 08:54:33 +0000
+Message-ID: <292263.merged.1710838473@nixpkgs.nixlore.dev>
+In-Reply-To: <292263@nixpkgs.nixlore.dev>
+References: <292263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292126
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292263
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as df9412397bf46c8f694729e104f9db1bf40325c7.
+Merged into release-23.11 as fa9f817df522ac294016af3d40ccff82f5fd3a63.

@@ -1,27 +1,33 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] flet: fix out of the box experience
-Date: Tue, 19 Mar 2024 18:18:41 +0000
-Message-ID: <279936.rc1530873587@nixpkgs.nixlore.dev>
-In-Reply-To: <279936.rc1523911959@nixpkgs.nixlore.dev>
-References: <279936@nixpkgs.nixlore.dev> <279936.rc1523911959@nixpkgs.nixlore.dev>
+Date: Tue, 19 Mar 2024 18:27:24 +0000
+Message-ID: <279936.c2007861378@nixpkgs.nixlore.dev>
+In-Reply-To: <279936@nixpkgs.nixlore.dev>
+References: <279936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279936#discussion_r1530873587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279936#issuecomment-2007861378
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/package-source-builders/media_kit_libs_linux/default.nix b/pkgs/development/compilers/dart/package-source-builders/media_kit_libs_linux/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +  doBuild = false;
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p "$out"
-> +    cp -r '${src}'/* "$out"
-> +    chmod -R 777 $out/linux/CMakeLists.txt
-> +    cp ${./CMakeLists.txt} $out/linux/CMakeLists.txt
+Result of `nixpkgs-review pr 279936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I did with awk. Much simpler and awk is already in the stdenv so no extra deps.
+  15 packages built:
+
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- python311Packages.flet
+- python311Packages.flet-core
+- python311Packages.flet-core.dist
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python311Packages.flet.dist
+- python312Packages.flet
+- python312Packages.flet-core
+- python312Packages.flet-core.dist
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist
+- python312Packages.flet.dist

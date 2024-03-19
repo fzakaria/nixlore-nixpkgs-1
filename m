@@ -1,33 +1,34 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/67] Avoid top-level `with ...;` in pkgs/development/coq-modules/mathcomp/default.nix
-Date: Tue, 19 Mar 2024 23:07:16 +0000
-Message-ID: <297289.patch.5dc51bd210cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/67] Avoid top-level `with ...;` in pkgs/development/coq-modules/metacoq/default.nix
+Date: Tue, 19 Mar 2024 23:07:17 +0000
+Message-ID: <297289.patch.adcda5a78fec@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/5dc51bd210cc3831e2a315ae41754d9727cd4596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/adcda5a78fec923dfeae639e24f08cb409402b81
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../coq-modules/mathcomp/default.nix          | 24 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 3 deletions(-)
+ .../coq-modules/metacoq/default.nix           | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
-index 50fc63de4cc4..5f7928289689 100644
---- a/pkgs/development/coq-modules/mathcomp/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp/default.nix
-@@ -13,12 +13,30 @@
- { lib, ncurses, graphviz, lua, fetchzip,
-   mkCoqDerivation, recurseIntoAttrs, withDoc ? false, single ? false,
-   coqPackages, coq, hierarchy-builder, version ? null }@args:
+diff --git a/pkgs/development/coq-modules/metacoq/default.nix b/pkgs/development/coq-modules/metacoq/default.nix
+index 5695bcf2ee99..6f4df8396937 100644
+--- a/pkgs/development/coq-modules/metacoq/default.nix
++++ b/pkgs/development/coq-modules/metacoq/default.nix
+@@ -1,11 +1,28 @@
+ { lib, fetchzip,
+   mkCoqDerivation, recurseIntoAttrs,  single ? false,
+   coqPackages, coq, equations, version ? null }@args:
 -with builtins // lib;
 +
  let
 +  inherit (lib)
++    elem
 +    genAttrs
 +    head
 +    licenses
@@ -40,25 +41,22 @@ index 50fc63de4cc4..5f7928289689 100644
 +    recurseIntoAttrs
 +    splitList
 +    switch
-+    versions
++    versionAtLeast
 +    ;
 +
-+  inherit (lib.versions) range;
-+
-   repo  = "math-comp";
-   owner = "math-comp";
-   withDoc = single && (args.withDoc or false);
--  defaultVersion = with versions; lib.switch coq.coq-version [
+   repo  = "metacoq";
+   owner = "MetaCoq";
+-  defaultVersion = with versions; switch coq.coq-version [
 +  defaultVersion = switch coq.coq-version [
-       { case = range "8.19" "8.19"; out = "1.19.0"; }
-       { case = range "8.17" "8.18"; out = "1.18.0"; }
-       { case = range "8.15" "8.18"; out = "1.17.0"; }
-@@ -63,7 +81,7 @@ let
-   packages = [ "ssreflect" "fingroup" "algebra" "solvable" "field" "character" "all" ];
+       { case = "8.11"; out = "1.0-beta2-8.11"; }
+       { case = "8.12"; out = "1.0-beta2-8.12"; }
+       # Do not provide 8.13 because it does not compile with equations 1.3 provided by default (only 1.2.3)
+@@ -39,7 +56,7 @@ let
+   template-coq = metacoq_ "template-coq";
  
-   mathcomp_ = package: let
--      mathcomp-deps = lib.optionals (package != "single") (map mathcomp_ (head (splitList (lib.pred.equal package) packages)));
-+      mathcomp-deps = optionals (package != "single") (map mathcomp_ (head (splitList (pred.equal package) packages)));
-       pkgpath = if package == "single" then "mathcomp" else "mathcomp/${package}";
-       pname = if package == "single" then "mathcomp" else "mathcomp-${package}";
+   metacoq_ = package: let
+-      metacoq-deps = lib.optionals (package != "single") (map metacoq_ (head (splitList (lib.pred.equal package) packages)));
++      metacoq-deps = optionals (package != "single") (map metacoq_ (head (splitList (pred.equal package) packages)));
+       pkgpath = if package == "single" then "./" else "./${package}";
+       pname = if package == "all" then "metacoq" else "metacoq-${package}";
        pkgallMake = ''

@@ -1,129 +1,29 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] basicswap: init at 0.14.3
-Date: Tue, 19 Mar 2024 09:04:24 +0000
-Message-ID: <297134.patch.e49163e2aaad@nixpkgs.nixlore.dev>
-In-Reply-To: <297134@nixpkgs.nixlore.dev>
-References: <297134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.minio-hs: Use crypton-connection instead of unmaintained connection
+Date: Tue, 19 Mar 2024 09:06:09 +0000
+Message-ID: <297120.rc1529979547@nixpkgs.nixlore.dev>
+In-Reply-To: <297120.patch.feb6862d5058@nixpkgs.nixlore.dev>
+References: <297120@nixpkgs.nixlore.dev> <297120.patch.feb6862d5058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297134/commits/e49163e2aaad0d78499f739d941505c55d173d3a
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297120#discussion_r1529979547
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/basicswap/package.nix | 104 ++++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/ba/basicswap/package.nix
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2409,11 +2409,19 @@ self: super: {
+> [...]
+>    minio-hs = overrideCabal (drv: {
+>      testFlags = [
+>        "-p" "!/Test mkSelectRequest/"
+>      ] ++ drv.testFlags or [];
+> -  }) super.minio-hs;
+> +    patches = drv.patches or [ ] ++ [
+> +      (pkgs.fetchpatch {
+> +        name = "use-crypoton-connection.patch";
 
-diff --git a/pkgs/by-name/ba/basicswap/package.nix b/pkgs/by-name/ba/basicswap/package.nix
-new file mode 100644
-index 000000000000..e8ecd5a406db
---- /dev/null
-+++ b/pkgs/by-name/ba/basicswap/package.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  linkFarm,
-+  secp256k1,
-+  particl-core,
-+  bitcoind,
-+  namecoind,
-+  monero-cli,
-+  wownero,
-+}:
-+
-+let
-+  secp256k1_anonswap = secp256k1.overrideAttrs (old: {
-+    src = fetchFromGitHub {
-+      owner = "tecnovert";
-+      repo = "secp256k1";
-+      rev = "fd8b63ccf8bcb48358a42c456f34e2488a55a688";
-+      hash = "sha256-/bmKZRBBjirI4YqRKfzoxdAt6UVoWHmrNQQHX7l+eH8=";
-+    };
-+    configureFlags = old.configureFlags ++ [
-+      "--enable-experimental"
-+      "--enable-module-ed25519"
-+      "--enable-module-generator"
-+      "--enable-module-dleag"
-+      "--enable-module-ecdsaotves"
-+    ];
-+  });
-+  coincurve-anonswap =
-+    (python3Packages.coincurve.override {
-+      secp256k1 = secp256k1_anonswap;
-+    }).overrideAttrs
-+      (old: {
-+        src = fetchFromGitHub {
-+          owner = "tecnovert";
-+          repo = "coincurve";
-+          rev = "932366c9d4d8e487162b5c1b2a2d9693e24e0483";
-+          hash = "sha256-zOekPmP1zR/S+zxq/7OrEz24k8SInlsB+wJ8kPlmqe4=";
-+        };
-+      });
-+  bindir = linkFarm "bindir" (
-+    lib.mapAttrs (_: p: "${lib.getBin p}/bin") {
-+      particl = particl-core;
-+      bitcoin = bitcoind;
-+      namecoin = namecoind;
-+      monero = monero-cli;
-+      wownero = wownero;
-+      #TODO: add pivx after it's not broken
-+    }
-+  );
-+in
-+python3Packages.buildPythonApplication rec {
-+  pname = "basicswap";
-+  version = "0.14.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "basicswap";
-+    repo = "basicswap";
-+    tag = "v${version}";
-+    hash = "sha256-Ay7MQJdbPDjbtfaIWsegu01KIjlKQqdqH3MomYW7KGc=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace basicswap/config.py --replace-fail 'os.path.join("~", ".basicswap", "bin")' '"${bindir}"'
-+    substituteInPlace basicswap/bin/prepare.py \
-+      --replace-fail "bin_dir = None" "bin_dir = '${bindir}'" \
-+      --replace-fail "no_cores = False" "no_cores = True"
-+  '';
-+
-+  build-system = with python3Packages; [
-+    hatchling
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    coincurve-anonswap
-+    wheel
-+    pyzmq
-+    protobuf
-+    sqlalchemy_1_4
-+    python-gnupg
-+    jinja2
-+    pycryptodome
-+    pysocks
-+    mnemonic
-+  ];
-+
-+  postInstall = ''
-+    install -Dm755 scripts/createoffers.py $out/bin/basicswap-createoffers
-+  '';
-+
-+  doCheck = false;
-+
-+  passthru.bindir = bindir;
-+
-+  meta = with lib; {
-+    description = "Basic Atomic Swap Proof of Concept";
-+    homepage = "https://basicswapdex.com";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ linsui ];
-+    mainProgram = "basicswap-run";
-+  };
-+}
+```suggestion
+        name = "use-crypton-connection.patch";
+```

@@ -1,48 +1,43 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/67] Avoid top-level `with ...;` in pkgs/development/skaware-packages/sdnotify-wrapper/default.nix
-Date: Tue, 19 Mar 2024 23:07:53 +0000
-Message-ID: <297289.patch.1b7dc92d8840@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/67] Avoid top-level `with ...;` in pkgs/development/skaware-packages/skalibs/default.nix
+Date: Tue, 19 Mar 2024 23:07:54 +0000
+Message-ID: <297289.patch.70995b66229a@nixpkgs.nixlore.dev>
 In-Reply-To: <297289@nixpkgs.nixlore.dev>
 References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/1b7dc92d8840af5958a8dbd255727d9187116647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289/commits/70995b66229affeaa4b949767be3bb396256b164
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../skaware-packages/sdnotify-wrapper/default.nix    | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/skaware-packages/skalibs/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/sdnotify-wrapper/default.nix b/pkgs/development/skaware-packages/sdnotify-wrapper/default.nix
-index e86f6ab12679..cedc7b4207bd 100644
---- a/pkgs/development/skaware-packages/sdnotify-wrapper/default.nix
-+++ b/pkgs/development/skaware-packages/sdnotify-wrapper/default.nix
-@@ -1,8 +1,10 @@
- { stdenv, lib, runCommandCC, skawarePackages }:
+diff --git a/pkgs/development/skaware-packages/skalibs/default.nix b/pkgs/development/skaware-packages/skalibs/default.nix
+index aecbceda7506..db9b460e7cec 100644
+--- a/pkgs/development/skaware-packages/skalibs/default.nix
++++ b/pkgs/development/skaware-packages/skalibs/default.nix
+@@ -4,7 +4,10 @@
+ , pkgs
+ }:
  
 -with skawarePackages;
--
- let
-+  inherit (lib) licenses maintainers platforms;
-+
-+  inherit (skawarePackages) sdnotify-wrapper skalibs;
-+
-   # From https://skarnet.org/software/misc/sdnotify-wrapper.c,
-   # which is unversioned.
-   src = ./sdnotify-wrapper.c;
-@@ -15,9 +17,9 @@ in runCommandCC "sdnotify-wrapper" {
-      homepage = "https://skarnet.org/software/misc/sdnotify-wrapper.c";
-      description = "Use systemd sd_notify without having to link against libsystemd";
-      mainProgram = "sdnotify-wrapper";
--     platforms = lib.platforms.linux;
--     license = lib.licenses.isc;
--     maintainers = with lib.maintainers; [ Profpatsch ];
-+     platforms = platforms.linux;
-+     license = licenses.isc;
-+     maintainers = with maintainers; [ Profpatsch ];
-    };
++let
++  inherit (lib) optionals;
++  inherit (skawarePackages) buildPackage skalibs;
++in
  
- } ''
+ buildPackage {
+   pname = "skalibs";
+@@ -26,7 +29,7 @@ buildPackage {
+     # It would be set when PATH is empty. This hurts hermeticity.
+     "--with-default-path="
+ 
+-  ] ++ lib.optionals (stdenv.buildPlatform.config != stdenv.hostPlatform.config) [
++  ] ++ optionals (stdenv.buildPlatform.config != stdenv.hostPlatform.config) [
+     # ./configure: sysdep posixspawnearlyreturn cannot be autodetected
+     # when cross-compiling. Please manually provide a value with the
+     # --with-sysdep-posixspawnearlyreturn=yes|no|... option.

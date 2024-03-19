@@ -1,49 +1,56 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.minio-hs: Use crypton-connection instead of unmaintained connection
-Date: Tue, 19 Mar 2024 07:15:06 +0000
-Message-ID: <297120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.minio-hs: Use crypton-connection instead of unmaintained connection
+Date: Tue, 19 Mar 2024 07:15:07 +0000
+Message-ID: <297120.patch.feb6862d5058@nixpkgs.nixlore.dev>
+In-Reply-To: <297120@nixpkgs.nixlore.dev>
+References: <297120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297120/commits/feb6862d50589895b64d7749eb5beeb175d7d5fe
 X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build of `minio-hs` by applying the patch of https://github.com/minio/minio-hs/pull/191
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix           | 10 +++++++++-
+ .../configuration-hackage2nix/transitive-broken.yaml   |  1 -
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297120
-base-commit: 11c9a7e4d3a7f41060f475d2c28d06fedf920a22
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2d9c8139fa33..15c3912fe9a8 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2409,11 +2409,19 @@ self: super: {
+     ] ++ drv.testFlags or [];
+   }) super.hschema-aeson;
+   # https://github.com/minio/minio-hs/issues/165
++  # https://github.com/minio/minio-hs/pull/191 Use crypton-connection instead of unmaintained connection
+   minio-hs = overrideCabal (drv: {
+     testFlags = [
+       "-p" "!/Test mkSelectRequest/"
+     ] ++ drv.testFlags or [];
+-  }) super.minio-hs;
++    patches = drv.patches or [ ] ++ [
++      (pkgs.fetchpatch {
++        name = "use-crypton-connection.patch";
++        url = "https://github.com/minio/minio-hs/commit/786cf1881f0b62b7539e63547e76afc3c1ade36a.patch";
++        sha256 = "sha256-zw0/jhKzShpqV1sUyxWTl73sQOzm6kA/yQOZ9n0L1Ag";
++      })
++    ];
++  }) (super.minio-hs.override { connection = self.crypton-connection; });
+ 
+   # Invalid CPP in test suite: https://github.com/cdornan/memory-cd/issues/1
+   memory-cd = dontCheck super.memory-cd;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 5768fb0c48bb..c59fa8518b6f 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -2778,7 +2778,6 @@ dont-distribute-packages:
+  - minilight
+  - minilight-lua
+  - minimung
+- - minio-hs
+  - minioperational
+  - minirotate
+  - mismi-kernel

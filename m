@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.102.0 -> 1.103.0
-Date: Tue, 19 Mar 2024 18:24:32 +0000
-Message-ID: <297211.c2007856899@nixpkgs.nixlore.dev>
-In-Reply-To: <297211@nixpkgs.nixlore.dev>
-References: <297211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fido2luks: move to by-name & fix build
+Date: Tue, 19 Mar 2024 18:24:43 +0000
+Message-ID: <297238.c2007857193@nixpkgs.nixlore.dev>
+In-Reply-To: <297238@nixpkgs.nixlore.dev>
+References: <297238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297211#issuecomment-2007856899
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297238#issuecomment-2007857193
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Result of `nixpkgs-review pr 297238` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fido2luks

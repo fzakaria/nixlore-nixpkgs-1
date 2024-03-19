@@ -1,32 +1,28 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix: Fix example for `nix.settings` option
-Date: Tue, 19 Mar 2024 18:16:08 +0000
-Message-ID: <297241.patch.372019addb0a@nixpkgs.nixlore.dev>
-In-Reply-To: <297241@nixpkgs.nixlore.dev>
-References: <297241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/repart-image: refactor to use mkDerivation instead of runCommand
+Date: Tue, 19 Mar 2024 18:16:14 +0000
+Message-ID: <297224.rc1530870245@nixpkgs.nixlore.dev>
+In-Reply-To: <297224.rc1530823811@nixpkgs.nixlore.dev>
+References: <297224@nixpkgs.nixlore.dev> <297224.rc1530823811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297241/commits/372019addb0a875c4e9800caf27b2db710be0e06
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297224#discussion_r1530870245
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attribute sets aren't valid option values, needs to be a list
----
- nixos/modules/config/nix.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
+> @@ -79,10 +74,11 @@ let
+> [...]
+>  in
+>  
+> -runCommand imageFileBasename
+> -{
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+>    __structuredAttrs = true;
+>  
+> +  name = imageFileBasename;
 
-diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-index bce6fd5e5028..a40953a3a3c9 100644
---- a/nixos/modules/config/nix.nix
-+++ b/nixos/modules/config/nix.nix
-@@ -352,7 +352,7 @@ in
-             show-trace = true;
- 
-             system-features = [ "big-parallel" "kvm" "recursive-nix" ];
--            sandbox-paths = { "/bin/sh" = "''${pkgs.busybox-sandbox-shell.out}/bin/busybox"; };
-+            sandbox-paths = [ "/bin/sh=''${pkgs.busybox-sandbox-shell.out}/bin/busybox" ];
-           }
-         '';
-         description = lib.mdDoc ''
+Are you suggesting to use `system.image.id` + `system.image.version` as `pname` and `version` respectively? How should `version == null` be handled? 
+edit: Maybe just as an empty string as before?

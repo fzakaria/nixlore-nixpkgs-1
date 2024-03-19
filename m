@@ -1,16 +1,16 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <willibutz@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/repart-image: refactor to use mkDerivation instead of runCommand
-Date: Tue, 19 Mar 2024 16:57:20 +0000
-Message-ID: <297224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/repart-image: refactor to use mkDerivation
+Date: Tue, 19 Mar 2024 16:57:21 +0000
+Message-ID: <297224.patch.d7ef2defdadd@nixpkgs.nixlore.dev>
+In-Reply-To: <297224@nixpkgs.nixlore.dev>
+References: <297224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297224/commits/d7ef2defdadd066beaa81c82206dc23217402ef6
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 As a follow-up to https://github.com/NixOS/nixpkgs/pull/294096 this
 should further improve the flexibility around building OS images with
@@ -37,33 +37,184 @@ Aside from this, the build is now executed in the build directory, rather
 than `$out`. This allows references to relative paths in the build
 environment to be used, especially for `--definitions`, which previously
 required an absolute path.
-
-Also `finalPartitions` is now accessible through an internal option and
-I added myself as maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/297224
-base-commit: 3f559f01aa21be0d22c276778cff1466e23ee46f
+ nixos/modules/image/repart-image.nix | 85 +++++++++++++++++++---------
+ nixos/modules/image/repart.nix       |  6 +-
+ 2 files changed, 62 insertions(+), 29 deletions(-)
+
+diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
+index 5ae523c43f58..83e766268cf0 100644
+--- a/nixos/modules/image/repart-image.nix
++++ b/nixos/modules/image/repart-image.nix
+@@ -2,8 +2,8 @@
+ # NixOS module that can be imported.
+ 
+ { lib
++, stdenvNoCC
+ , runCommand
+-, runCommandLocal
+ , python3
+ , black
+ , ruff
+@@ -26,15 +26,18 @@
+ , xz
+ 
+   # arguments
++, name
++, version
+ , imageFileBasename
+ , compression
+ , fileSystems
+-, partitions
++, partitionsJSON
+ , split
+ , seed
+ , definitionsDirectory
+ , sectorSize
+ , mkfsEnv ? {}
++, createEmpty ? true
+ }:
+ 
+ let
+@@ -52,11 +55,6 @@ let
+     mypy --strict $out
+   '';
+ 
+-  amendedRepartDefinitions = runCommandLocal "amended-repart.d" {} ''
+-    definitions=$(${amendRepartDefinitions} ${partitions} ${definitionsDirectory})
+-    cp -r $definitions $out
+-  '';
+-
+   fileSystemToolMapping = {
+     "vfat" = [ dosfstools mtools ];
+     "ext4" = [ e2fsprogs.bin ];
+@@ -78,53 +76,88 @@ let
+     "xz" = "xz --keep --verbose --threads=0 -${toString compression.level}";
+   }."${compression.algorithm}";
+ in
+-
+-runCommand imageFileBasename
+-{
++  stdenvNoCC.mkDerivation (finalAttrs:
++  (if (version != null)
++  then { pname = name; inherit version; }
++  else { inherit name;  }
++  ) // {
+   __structuredAttrs = true;
+ 
+   nativeBuildInputs = [
+     systemd
+     fakeroot
+     util-linux
++  ] ++ lib.optionals (compression.enable) [
+     compressionPkg
+   ] ++ fileSystemTools;
+ 
+   env = mkfsEnv;
+ 
++  inherit partitionsJSON definitionsDirectory;
++
++  # relative path to the repart definitions that are read by systemd-repart
++  finalRepartDefinitions = "repart.d";
++
+   systemdRepartFlags = [
+     "--dry-run=no"
+-    "--empty=create"
+     "--size=auto"
+     "--seed=${seed}"
+-    "--definitions=${amendedRepartDefinitions}"
++    "--definitions=${finalAttrs.finalRepartDefinitions}"
+     "--split=${lib.boolToString split}"
+     "--json=pretty"
++  ] ++ lib.optionals createEmpty [
++    "--empty=create"
+   ] ++ lib.optionals (sectorSize != null) [
+     "--sector-size=${toString sectorSize}"
+   ];
+ 
+-  passthru = {
+-    inherit amendRepartDefinitions amendedRepartDefinitions;
+-  };
+-} ''
+-  mkdir -p $out
+-  cd $out
++  dontUnpack = true;
++  dontConfigure = true;
++  doCheck = false;
++
++  patchPhase = ''
++    runHook prePatch
++
++    amendedRepartDefinitionsDir=$(${amendRepartDefinitions} $partitionsJSON $definitionsDirectory)
++    ln -vs $amendedRepartDefinitionsDir $finalRepartDefinitions
+ 
+-  echo "Building image with systemd-repart..."
+-  unshare --map-root-user fakeroot systemd-repart \
+-    ''${systemdRepartFlags[@]} \
+-    ${imageFileBasename}.raw \
+-    | tee repart-output.json
++    runHook postPatch
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    echo "Building image with systemd-repart..."
++    unshare --map-root-user fakeroot systemd-repart \
++      ''${systemdRepartFlags[@]} \
++      ${imageFileBasename}.raw \
++      | tee repart-output.json
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
+ 
++    mkdir -p $out
++  ''
+   # Compression is implemented in the same derivation as opposed to in a
+   # separate derivation to allow users to save disk space. Disk images are
+   # already very space intensive so we want to allow users to mitigate this.
+-  if ${lib.boolToString compression.enable}; then
++  + lib.optionalString compression.enable
++  ''
+     for f in ${imageFileBasename}*; do
+       echo "Compressing $f with ${compression.algorithm}..."
+       # Keep the original file when compressing and only delete it afterwards
+       ${compressionCommand} $f && rm $f
+     done
+-  fi
+-''
++  '' + ''
++    mv -v repart-output.json ${imageFileBasename}* $out
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    inherit amendRepartDefinitions;
++  };
++})
+diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+index 90c9c7e51dfa..aa5426cef076 100644
+--- a/nixos/modules/image/repart.nix
++++ b/nixos/modules/image/repart.nix
+@@ -266,14 +266,14 @@ in
+           format
+           (lib.mapAttrs (_n: v: { Partition = v.repartConfig; }) finalPartitions);
+ 
+-        partitions = pkgs.writeText "partitions.json" (builtins.toJSON finalPartitions);
++        partitionsJSON = pkgs.writeText "partitions.json" (builtins.toJSON finalPartitions);
+ 
+         mkfsEnv = mkfsOptionsToEnv cfg.mkfsOptions;
+       in
+       pkgs.callPackage ./repart-image.nix {
+         systemd = cfg.package;
+-        inherit (cfg) imageFileBasename compression split seed sectorSize;
+-        inherit fileSystems definitionsDirectory partitions mkfsEnv;
++        inherit (cfg) name version imageFileBasename compression split seed sectorSize;
++        inherit fileSystems definitionsDirectory partitionsJSON mkfsEnv;
+       };
+ 
+     meta.maintainers = with lib.maintainers; [ nikstur ];

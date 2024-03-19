@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: 1.6.2 -> 1.7.1
-Date: Tue, 19 Mar 2024 07:01:58 +0000
-Message-ID: <296653.rc1529829865@nixpkgs.nixlore.dev>
-In-Reply-To: <296653.patch.b0b91133dc59@nixpkgs.nixlore.dev>
-References: <296653@nixpkgs.nixlore.dev> <296653.patch.b0b91133dc59@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vidmerger : init at 0.3.2
+Date: Tue, 19 Mar 2024 07:49:08 +0000
+Message-ID: <296636.rc1529879372@nixpkgs.nixlore.dev>
+In-Reply-To: <296636.patch.a64fe1f98749@nixpkgs.nixlore.dev>
+References: <296636@nixpkgs.nixlore.dev> <296636.patch.a64fe1f98749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296653#discussion_r1529829865
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296636#discussion_r1529879372
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/meilisearch/default.nix b/pkgs/servers/search/meilisearch/default.nix
-> @@ -18,31 +21,31 @@ rustPlatform.buildRustPackage {
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2948,6 +2948,12 @@
 > [...]
->    ];
->  
-> +  # Default features include mini dashboard which downloads something from the internet.
-> +  buildNoDefaultFeatures = true;
-> +
-> +  # WIP
-> +  # buildFeatures = lib.optional cudaSupport ["cuda"];
-> +  # env.CUDA_ROOT = lib.optionalString cudaSupport "${cudaPackages}";
+>      name = "Brian Choy";
+>    };
+> +  ByteSudoer = {
+> +    email = "bytesudoer@gmail.com";
+> +    github = "bytesudoer";
+> +    githubId = 88513682;
+> +    name = "ByteSudoer";
+> +  };
 
-This will probably be `symlinkJoin { ...; paths = with cudaPackages; [ (forBuild cuda_nvcc) cuda_cudart ... ]; }` where `forBuild = p: p.__spliced.pkgsBuildHost or p`
+This needs to be a separate commit; `maintainers: add ByteSudoer`

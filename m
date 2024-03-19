@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.optuna: 3.5.0 -> 3.6.0
-Date: Tue, 19 Mar 2024 15:12:53 +0000
-Message-ID: <297202.patch.e247ca20298f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.optuna: refactor
+Date: Tue, 19 Mar 2024 15:12:54 +0000
+Message-ID: <297202.patch.6f9e7fe71b97@nixpkgs.nixlore.dev>
 In-Reply-To: <297202@nixpkgs.nixlore.dev>
 References: <297202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297202/commits/e247ca20298f4d7d3b3466798fed873c25c2f733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297202/commits/6f9e7fe71b979e8136989fb1d69c112b235cf88d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/optuna/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/optuna/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/optuna/default.nix b/pkgs/development/python-modules/optuna/default.nix
-index daf5a27e97a7..ea6bb6b25a48 100644
+index ea6bb6b25a48..6965d339ef77 100644
 --- a/pkgs/development/python-modules/optuna/default.nix
 +++ b/pkgs/development/python-modules/optuna/default.nix
-@@ -43,7 +43,7 @@
- 
+@@ -44,7 +44,7 @@
  buildPythonPackage rec {
    pname = "optuna";
--  version = "3.5.0";
-+  version = "3.6.0";
-   format = "pyproject";
+   version = "3.6.0";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -52,7 +52,7 @@ buildPythonPackage rec {
-     owner = "optuna";
-     repo = "optuna";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lNurMkZZKpKXXQoqhuRUv8LCbdSi1ryj3kYYioYZPF0=";
-+    hash = "sha256-KYSefIVGBUsN+A7nOWPBJyD4a+Wa+pO9WLyTpg8Cuy4=";
-   };
  
-   nativeBuildInputs = [
+@@ -132,10 +132,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "A hyperparameter optimization framework";
+-    mainProgram = "optuna";
+     homepage = "https://optuna.org/";
+-    changelog = "https://github.com/optuna/optuna/releases/tag/${src.rev}";
++    changelog = "https://github.com/optuna/optuna/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ natsukium ];
++    mainProgram = "optuna";
+   };
+ }

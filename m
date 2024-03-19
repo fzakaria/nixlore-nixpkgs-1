@@ -1,54 +1,54 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] confd: 0.16.0 -> 0.16-unstable-2023-12-09
-Date: Tue, 19 Mar 2024 04:00:06 +0000
-Message-ID: <297095.patch.41c43941eeba@nixpkgs.nixlore.dev>
-In-Reply-To: <297095@nixpkgs.nixlore.dev>
-References: <297095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gdlauncher-carbon: init at 2.0.20
+Date: Tue, 19 Mar 2024 04:07:13 +0000
+Message-ID: <297096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297095/commits/41c43941eeba57e0660ee92dcc0500bb2ed6af85
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297096
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/confd/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+## Description of changes
+Package request issue: #269067
 
-diff --git a/pkgs/tools/system/confd/default.nix b/pkgs/tools/system/confd/default.nix
-index bdbba9bc9f21..5d4ebbed7d74 100644
---- a/pkgs/tools/system/confd/default.nix
-+++ b/pkgs/tools/system/confd/default.nix
-@@ -1,20 +1,23 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub }:
- 
--buildGoPackage rec {
-+buildGoModule {
-   pname = "confd";
--  version = "0.16.0";
--  rev = "v${version}";
-+  version = "0.16-unstable-2023-12-09";
- 
--  goPackagePath = "github.com/kelseyhightower/confd";
--  subPackages = [ "./" ];
- 
-   src = fetchFromGitHub {
--    inherit rev;
-     owner = "kelseyhightower";
-     repo = "confd";
--    sha256 = "0q7r6dkgirnmqi3rhqdaai88jqzw52l6jdrrwsf2qq0hva09961p";
-+    rev = "919444eb6cf721d198b2bb18581d0f0b3734d107";
-+    hash = "sha256-/HlL+vxERSOUKIxdtlZDZrpYjGXon3KMwoYUcp8iOug=";
-   };
- 
-+  vendorHash = null;
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [ "-s" "-w" ];
-+
-   meta = {
-     description = "Manage local application configuration files using templates and data from etcd or consul";
-     homepage = "https://github.com/kelseyhightower/confd";
+Packaged by extracting `app.asar` as well as binary blob from provided AppImage, and wrapping with our own electron.
+
+Haven't done much testing, so putting this as a draft for now, just to get some eyes on this. I also haven't added any of the libraries that MC itself needs. I wonder if we could borrow some code from `prismlauncher`.
+
+If wanted, we could also provide a derivation built from source; however as mentioned in the request issue thread, it won't have all the features as the pre-built version comes with an API key for their own servers.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297096
+base-commit: 668076265780cc9aad3c0091a1f4e342336e8519

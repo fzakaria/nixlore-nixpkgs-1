@@ -1,31 +1,22 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.distrax: mark as broken
-Date: Tue, 19 Mar 2024 10:42:53 +0000
-Message-ID: <297146.patch.fb7f0dad50ff@nixpkgs.nixlore.dev>
-In-Reply-To: <297146@nixpkgs.nixlore.dev>
-References: <297146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aiocurrencylayer: 1.0.5 -> 1.0.6
+Date: Tue, 19 Mar 2024 10:48:17 +0000
+Message-ID: <297145.c2006804078@nixpkgs.nixlore.dev>
+In-Reply-To: <297145@nixpkgs.nixlore.dev>
+References: <297145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297146/commits/fb7f0dad50ff4fcea97615ee038f35a3b34835c4
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297145#issuecomment-2006804078
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/distrax/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 297145` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/distrax/default.nix b/pkgs/development/python-modules/distrax/default.nix
-index cc667cc6bf19..bdd443356a8c 100644
---- a/pkgs/development/python-modules/distrax/default.nix
-+++ b/pkgs/development/python-modules/distrax/default.nix
-@@ -82,5 +82,8 @@ buildPythonPackage rec {
-     homepage = "https://github.com/deepmind/distrax";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ onny ];
-+    # Several tests fail with:
-+    # AssertionError: [Chex] Assertion assert_type failed: Error in type compatibility check
-+    broken = true;
-   };
- }
+  4 packages built:
+
+- python311Packages.aiocurrencylayer
+- python311Packages.aiocurrencylayer.dist
+- python312Packages.aiocurrencylayer
+- python312Packages.aiocurrencylayer.dist

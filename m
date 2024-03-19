@@ -1,51 +1,177 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audible-cli: 0.2.6 -> 0.3.1
-Date: Tue, 19 Mar 2024 22:23:37 +0000
-Message-ID: <297276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audible-cli: 0.2.6 -> 0.3.1
+Date: Tue, 19 Mar 2024 22:23:38 +0000
+Message-ID: <297276.patch.2c6585657cf7@nixpkgs.nixlore.dev>
+In-Reply-To: <297276@nixpkgs.nixlore.dev>
+References: <297276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297276/commits/2c6585657cf7ab0c093582a6042702fa825d7a26
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also adds an update script for the future
-
-This release fixes some issues with downloading big audiobooks
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/au/audible-cli/package.nix | 65 +++++++++++++++++++++++++
+ pkgs/tools/misc/audible-cli/default.nix | 64 ------------------------
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 65 insertions(+), 66 deletions(-)
+ create mode 100644 pkgs/by-name/au/audible-cli/package.nix
+ delete mode 100644 pkgs/tools/misc/audible-cli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297276
-base-commit: 66e2e75c671f9a674a28d340e59a0157efb6f905
+diff --git a/pkgs/by-name/au/audible-cli/package.nix b/pkgs/by-name/au/audible-cli/package.nix
+new file mode 100644
+index 000000000000..7e78e2a8d395
+--- /dev/null
++++ b/pkgs/by-name/au/audible-cli/package.nix
+@@ -0,0 +1,65 @@
++{ lib, python3Packages, fetchFromGitHub, installShellFiles, nix-update-script }:
++
++python3Packages.buildPythonApplication rec {
++  pname = "audible-cli";
++  version = "0.3.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mkb79";
++    repo = "audible-cli";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-AYL7lcYYY7gK12Id94aHRWRlCiznnF4r+lpI5VFpAWY=";
++  };
++
++  nativeBuildInputs = with python3Packages; [
++    pythonRelaxDepsHook
++    setuptools
++  ] ++ [
++    installShellFiles
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    aiofiles
++    audible
++    click
++    httpx
++    packaging
++    pillow
++    questionary
++    setuptools
++    tabulate
++    toml
++    tqdm
++  ];
++
++  pythonRelaxDeps = [
++    "httpx"
++  ];
++
++  postInstall = ''
++    export PATH=$out/bin:$PATH
++    installShellCompletion --cmd audible \
++      --bash <(source utils/code_completion/audible-complete-bash.sh) \
++      --fish <(source utils/code_completion/audible-complete-zsh-fish.sh) \
++      --zsh <(source utils/code_completion/audible-complete-zsh-fish.sh)
++  '';
++
++  # upstream has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "audible_cli"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "A command line interface for audible package. With the cli you can download your Audible books, cover, chapter files";
++    license = licenses.agpl3Only;
++    homepage = "https://github.com/mkb79/audible-cli";
++    changelog = "https://github.com/mkb79/audible-cli/blob/${src.rev}/CHANGELOG.md";
++    maintainers = with maintainers; [ jvanbruegge ];
++    mainProgram = "audible";
++  };
++}
+diff --git a/pkgs/tools/misc/audible-cli/default.nix b/pkgs/tools/misc/audible-cli/default.nix
+deleted file mode 100644
+index 4d0134e8eaee..000000000000
+--- a/pkgs/tools/misc/audible-cli/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{ lib, python3Packages, fetchFromGitHub, installShellFiles }:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "audible-cli";
+-  version = "0.2.6";
+-  pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "mkb79";
+-    repo = "audible-cli";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-J81RcehFokOpsQBJLvmeihSrlMyX0geHPl3PPxvGjmY=";
+-  };
+-
+-  nativeBuildInputs = with python3Packages; [
+-    pythonRelaxDepsHook
+-    setuptools
+-  ] ++ [
+-    installShellFiles
+-  ];
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    aiofiles
+-    audible
+-    click
+-    httpx
+-    packaging
+-    pillow
+-    questionary
+-    setuptools
+-    tabulate
+-    toml
+-    tqdm
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "httpx"
+-    "audible"
+-  ];
+-
+-  postInstall = ''
+-    export PATH=$out/bin:$PATH
+-    installShellCompletion --cmd audible \
+-      --bash <(source utils/code_completion/audible-complete-bash.sh) \
+-      --fish <(source utils/code_completion/audible-complete-zsh-fish.sh) \
+-      --zsh <(source utils/code_completion/audible-complete-zsh-fish.sh)
+-  '';
+-
+-  # upstream has no tests
+-  doCheck = false;
+-
+-  pythonImportsCheck = [
+-    "audible_cli"
+-  ];
+-
+-  meta = with lib; {
+-    description = "A command line interface for audible package. With the cli you can download your Audible books, cover, chapter files";
+-    license = licenses.agpl3Only;
+-    homepage = "https://github.com/mkb79/audible-cli";
+-    changelog = "https://github.com/mkb79/audible-cli/blob/${src.rev}/CHANGELOG.md";
+-    maintainers = with maintainers; [ jvanbruegge ];
+-    mainProgram = "audible";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fe33a9967639..9d7c7952e816 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1711,8 +1711,6 @@ with pkgs;
+ 
+   arubaotp-seed-extractor = callPackage ../tools/security/arubaotp-seed-extractor { };
+ 
+-  audible-cli = callPackage ../tools/misc/audible-cli { };
+-
+   auditwheel = with python3Packages; toPythonApplication auditwheel;
+ 
+   amidst = callPackage ../tools/games/minecraft/amidst { };

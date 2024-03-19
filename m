@@ -1,54 +1,40 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_soupault:_4.8.0_=E2=86=92_4.9.0_+_mirrors_+_by-name?=
-Date: Tue, 19 Mar 2024 14:59:10 +0000
-Message-ID: <297200@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_soupault:_4.8.0_=E2=86=92_4.9.0?=
+Date: Tue, 19 Mar 2024 14:59:11 +0000
+Message-ID: <297200.patch.626756df9a41@nixpkgs.nixlore.dev>
+In-Reply-To: <297200@nixpkgs.nixlore.dev>
+References: <297200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297200/commits/626756df9a41c971c407029d1b0bc8dad785d67f
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This type of mirror update has been approved in the past @ https://github.com/NixOS/nixpkgs/pull/286124/commits/f0ccbfb33109ac65d09792cc3df8b5be348c149a
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/soupault/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project.
-I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297200
-base-commit: 2dcadb7087e38314cebb15af65f8f2a15d2940cc
+diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+index 82ea1e6f5979..fcfe87f7e8a3 100644
+--- a/pkgs/tools/typesetting/soupault/default.nix
++++ b/pkgs/tools/typesetting/soupault/default.nix
+@@ -8,7 +8,7 @@
+ let
+   pname = "soupault";
+ 
+-  version = "4.8.0";
++  version = "4.9.0";
+ in
+ ocamlPackages.buildDunePackage {
+   inherit pname version;
+@@ -20,7 +20,7 @@ ocamlPackages.buildDunePackage {
+     owner = "PataphysicalSociety";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-/QpT0zgrfMgRKjHyLHugaAlICpPkqaQ7f8fFAL0P02Y=";
++    hash = "sha256-vGTJUbAeYs/EYFykNSmCc4c9G66/Lz3BsUYnZQ8feFo=";
+   };
+ 
+   buildInputs = with ocamlPackages; [

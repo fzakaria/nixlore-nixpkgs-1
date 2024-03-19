@@ -1,15 +1,17 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get GHC 9.8 working on M3 macs
-Date: Tue, 19 Mar 2024 11:29:00 +0000
-Message-ID: <296909.c2006937204@nixpkgs.nixlore.dev>
-In-Reply-To: <296909@nixpkgs.nixlore.dev>
-References: <296909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] a52dec: 0.7.4 -> 0.8.0
+Date: Tue, 19 Mar 2024 11:30:11 +0000
+Message-ID: <296889.c2006939141@nixpkgs.nixlore.dev>
+In-Reply-To: <296889@nixpkgs.nixlore.dev>
+References: <296889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296909#issuecomment-2006937204
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296889#issuecomment-2006939141
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ncfavier maybe you can take a look at this one as well. This makes GHC9.8 work on macs. Not sure whether this is the best approach, but it made the build work locally
+> I actually tried bumping this a week back and I was facing atleast 8 build failures, though some looked unrelated. Didn't have to investigate further. Just thought should let you know.
+
+None of the failures are related. I ~haven't~ have opened a PR for each of them ~, though~.

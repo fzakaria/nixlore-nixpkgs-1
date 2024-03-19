@@ -1,49 +1,42 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "John Rinehart" <johnrichardrinehart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgpiod: support interactive mode
-Date: Tue, 19 Mar 2024 22:16:35 +0000
-Message-ID: <297274@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgpiod: support interactive mode
+Date: Tue, 19 Mar 2024 22:16:36 +0000
+Message-ID: <297274.patch.a6bab7d84f47@nixpkgs.nixlore.dev>
+In-Reply-To: <297274@nixpkgs.nixlore.dev>
+References: <297274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297274/commits/a6bab7d84f47524f702bf4653fd10f801e0f7714
 X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`libgpiod` supports an interactive mode if enabled at `configure`-time. It's a relatively small feature addition and this seems to build and work on `x86_64-linux`. I don't see a reason for conditionally-enabling since it only adds one `buildInput` (`libedit`) and only changes the size of `gpioset` (not `gpioinfo`, `gpiodetect`, etc.) and only by ~13.5 KiB (~37 KiB before and ~50.5 KiB after). It doesn't change runtime behavior unless `--interactive` is opted into by the user.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgpiod/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297274
-base-commit: b0f45b48373a0c9cdfaea5c20892d1009502a134
+diff --git a/pkgs/development/libraries/libgpiod/default.nix b/pkgs/development/libraries/libgpiod/default.nix
+index 519448b72e3d..8b463051dd89 100644
+--- a/pkgs/development/libraries/libgpiod/default.nix
++++ b/pkgs/development/libraries/libgpiod/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, autoreconfHook, autoconf-archive, pkg-config
+-, enable-tools ? true }:
++, libedit, enable-tools ? true }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgpiod";
+@@ -16,9 +16,12 @@ stdenv.mkDerivation rec {
+     autoreconfHook
+   ];
+ 
++  buildInputs = [ libedit ];
++
+   configureFlags = [
+     "--enable-tools=${if enable-tools then "yes" else "no"}"
+     "--enable-bindings-cxx"
++    "--enable-gpioset-interactive"
+   ];
+ 
+   meta = with lib; {

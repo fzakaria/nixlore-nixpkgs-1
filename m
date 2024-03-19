@@ -1,51 +1,35 @@
-From: "j1nxie" <j1nxie@users.noreply.github.com>
+From: "j1nxie" <rylieeeeexd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ntfs2btrfs: init at 20240115
-Date: Tue, 19 Mar 2024 11:05:07 +0000
-Message-ID: <297152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add j1nxie
+Date: Tue, 19 Mar 2024 11:05:08 +0000
+Message-ID: <297152.patch.b3d4e19a087a@nixpkgs.nixlore.dev>
+In-Reply-To: <297152@nixpkgs.nixlore.dev>
+References: <297152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297152/commits/b3d4e19a087a5b262ab0127902ca98d30d0381ef
 X-GitHub-Login: j1nxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Ntfs2btrfs is a tool which does in-place conversion of Microsoft's NTFS filesystem to the open-source filesystem Btrfs, much as btrfs-convert does for ext2.
-
-(original GitHub page: https://github.com/maharmstone/ntfs2btrfs)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297152
-base-commit: edeff1bd7d6adb42f66c1372b12078957eb23051
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ffc6768fea01..7932c93c5b3f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8602,6 +8602,12 @@
+     github = "j0xaf";
+     githubId = 932697;
+   };
++  j1nxie = {
++    email = "rylie@rylie.moe";
++    name = "Nguyen Pham Quoc An";
++    github = "j1nxie";
++    githubId = 52886388;
++  };
+   j4m3s = {
+     name = "James Landrein";
+     email = "github@j4m3s.eu";

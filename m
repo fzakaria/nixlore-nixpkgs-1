@@ -1,27 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trexio: init at 2.4.2
-Date: Tue, 19 Mar 2024 08:45:23 +0000
-Message-ID: <296940.rc1529950928@nixpkgs.nixlore.dev>
-In-Reply-To: <296940.rc1529164061@nixpkgs.nixlore.dev>
-References: <296940@nixpkgs.nixlore.dev> <296940.rc1529164061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
+Date: Tue, 19 Mar 2024 08:45:47 +0000
+Message-ID: <296950.rc1529951422@nixpkgs.nixlore.dev>
+In-Reply-To: <296950.rc1528962858@nixpkgs.nixlore.dev>
+References: <296950@nixpkgs.nixlore.dev> <296950.rc1528962858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296940#discussion_r1529950928
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950#discussion_r1529951422
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trexio/package.nix b/pkgs/by-name/tr/trexio/package.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/vl/vlc-bittorrent/package.nix b/pkgs/by-name/vl/vlc-bittorrent/package.nix
+> @@ -0,0 +1,66 @@
 > [...]
-> +,
-> +}:
+> +  installPhase = ''
+> +    make install
+> +  '';
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "trexio";
-> +  version = "2.4.2";
-> +
-> +  # TRex IO contains some generated code, which is part of the source tarball
+> +  meta = with lib; {
+> +    description = "A bittorrent plugin for VLC.";
+> +    homepage = "https://github.com/johang/vlc-bittorrent";
+> +    license = licenses.gpl3;
 
-Hm yes but as far as I understood the documentation I requires Emacs? Also, the `.devel` file needs to be removed and I thought if it it isn't necessary to depend on python, then why do it? :)
+It should be mentioned in the license file, something like "or later" appears in the text.

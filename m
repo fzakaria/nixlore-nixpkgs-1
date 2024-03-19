@@ -1,58 +1,145 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] astral: make deterministic and clean up
-Date: Tue, 19 Mar 2024 08:25:10 +0000
-Message-ID: <297131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] astral: make deterministic and clean up
+Date: Tue, 19 Mar 2024 08:25:11 +0000
+Message-ID: <297131.patch.25ea922a4b5b@nixpkgs.nixlore.dev>
+In-Reply-To: <297131@nixpkgs.nixlore.dev>
+References: <297131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297131/commits/25ea922a4b5bc87df4e4c20d25947acd1b2902df
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/278518
-
-This PR adds a patch to the `astral` package which makes it deterministic.
-Recently https://github.com/NixOS/nixpkgs/pull/296549 was merged which would provide a way to strip `.jar` files automatically of their timestamps. However this package also provides a distribution zip file in its outputs, which contains a the a jar file inside. The `patchJavaArchivesHook` cannot see this jar file, so it doesn't patch it.
-Internally the hook uses `strip-nondeterminism`. The new patch utilizes this tool to strip the `.jar` file right after building and it strips the `.zip` file as well.
-
-The other changes in this PR include the following:
-- use `finalAttrs` instead of `rec`
-  - the `${version}` expressions became a bit long. If anyone has an issue with this, I'll change it to use `*`
-- use `hash` instead of `sha256` in the fetcher
-- remove `jre` from `nativeBuildInputs`
-- add missing `runHook` calls
-- use `install` instead of `mkdir` and `cp` where possible
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/biology/astral/default.nix        | 50 +++++++++++++------
+ .../biology/astral/make-deterministic.patch   | 21 ++++++++
+ 2 files changed, 55 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/applications/science/biology/astral/make-deterministic.patch
 
-Add a :+1: reaction to pull requests you find important.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297131
-base-commit: 0c34530a34d6c45ba4eb20bdedfe72c5e04fc5a2
+diff --git a/pkgs/applications/science/biology/astral/default.nix b/pkgs/applications/science/biology/astral/default.nix
+index ffe0326239cc..34077949b97d 100644
+--- a/pkgs/applications/science/biology/astral/default.nix
++++ b/pkgs/applications/science/biology/astral/default.nix
+@@ -2,49 +2,67 @@
+ , stdenvNoCC
+ , fetchFromGitHub
+ , jdk8
+-, makeWrapper
+ , jre8
++, strip-nondeterminism
++, makeWrapper
+ , zip
+ }:
++
+ let
+   jdk = jdk8;
+   jre = jre8;
+ in
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "astral";
+   version = "5.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "smirarab";
+     repo = "ASTRAL";
+-    rev = "v${version}";
+-    sha256 = "043w2z6gbrisqirdid022f4b8jps1pp5syi344krv2bis1gjq5sn";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-VhcsX9BxiZ0nISN6Xe4N+kq0iBMCtNhyxDrm9cwXfBA=";
+   };
+ 
+-  nativeBuildInputs = [ jdk makeWrapper jre zip ];
++  patches = [
++    # we can't use stripJavaArchivesHook here, because the build process puts a .jar file into a zip file
++    # this patch calls strip-nondeterminism manually
++    ./make-deterministic.patch
++  ];
++
++  nativeBuildInputs = [
++    jdk
++    zip
++    strip-nondeterminism
++    makeWrapper
++  ];
+ 
+   buildPhase = ''
++    runHook preBuild
+     patchShebangs ./make.sh
+     ./make.sh
++    runHook postBuild
+   '';
+ 
+   doCheck = true;
+ 
+   checkPhase = ''
+     runHook preCheck
+-    java -jar astral.${version}.jar -i main/test_data/song_primates.424.gene.tre
++    java -jar astral.${finalAttrs.version}.jar -i main/test_data/song_primates.424.gene.tre
+     runHook postCheck
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/share/lib
+-    mkdir -p $out/bin
+-    mv astral.${version}.jar $out/share/
+-    mv lib/*.jar $out/share/lib
+-    mv Astral.${version}.zip $out/share/
+-    cp -a  main/test_data $out/share/
++    runHook preInstall
++
++    install -Dm644 astral.${finalAttrs.version}.jar -t $out/share
++    install -Dm644 lib/*.jar -t $out/share/lib
++    install -Dm644 Astral.${finalAttrs.version}.zip -t $out/share
++    cp -a main/test_data $out/share
++
+     makeWrapper ${jre}/bin/java $out/bin/astral \
+-        --add-flags "-jar $out/share/astral.${version}.jar"
++        --add-flags "-jar $out/share/astral.${finalAttrs.version}.jar"
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+@@ -53,9 +71,9 @@ stdenvNoCC.mkDerivation rec {
+     mainProgram = "astral";
+     sourceProvenance = with sourceTypes; [
+       fromSource
+-      binaryBytecode  # source bundles dependencies as jars
++      binaryBytecode # source bundles dependencies as jars
+     ];
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ bzizou ];
++    maintainers = with maintainers; [ bzizou tomasajt ];
+   };
+-}
++})
+diff --git a/pkgs/applications/science/biology/astral/make-deterministic.patch b/pkgs/applications/science/biology/astral/make-deterministic.patch
+new file mode 100644
+index 000000000000..940182e2f49f
+--- /dev/null
++++ b/pkgs/applications/science/biology/astral/make-deterministic.patch
+@@ -0,0 +1,21 @@
++diff --git a/make.sh b/make.sh
++index 3ff6529..937b1a2 100644
++--- a/make.sh
+++++ b/make.sh
++@@ -17,6 +17,8 @@ jar cvfm ../astral.$version.jar ../manifest.text phylonet/util/BitSet.* phylonet
++ 
++ cd ..
++ 
+++strip-nondeterminism --type jar astral.$version.jar
+++
++ chmod +x astral.$version.jar
++ sed -e "s/__astral.jar__/astral.$version.jar/g" -e "s/__astral.zip__/Astral.$version.zip/g" README.template.md > README.md
++ sed -e "s/__astral.jar__/astral.$version.jar/g" -e "s/__astral.zip__/Astral.$version.zip/g" astral-tutorial-template.md > astral-tutorial.md
++@@ -32,6 +34,7 @@ ln -s ../astral-tutorial.pdf .
++ cd ..
++ rm -f Astral.$version.zip
++ zip -r Astral.$version.zip Astral 
+++strip-nondeterminism --type zip Astral.$version.zip
++ 
++ set +x
++ echo "

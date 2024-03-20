@@ -1,49 +1,106 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xca: 2.4.0 -> 2.6.0
-Date: Wed, 20 Mar 2024 08:58:24 +0000
-Message-ID: <297413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xca: 2.4.0 -> 2.6.0
+Date: Wed, 20 Mar 2024 08:58:25 +0000
+Message-ID: <297413.patch.43793d7745b9@nixpkgs.nixlore.dev>
+In-Reply-To: <297413@nixpkgs.nixlore.dev>
+References: <297413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297413/commits/43793d7745b9ef6069a43990ae42e3648c63ad06
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump and build with qt6 instead of qt5. Also does autotools -> cmake.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/xca/default.nix | 52 +++++++++++++++-----------
+ pkgs/top-level/all-packages.nix        |  2 +-
+ 2 files changed, 31 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297413
-base-commit: d44b87d86f64b756e65cbf89506ca738a7204788
+diff --git a/pkgs/applications/misc/xca/default.nix b/pkgs/applications/misc/xca/default.nix
+index 7b339a868002..19b5a8e3ec2d 100644
+--- a/pkgs/applications/misc/xca/default.nix
++++ b/pkgs/applications/misc/xca/default.nix
+@@ -1,26 +1,35 @@
+-{ stdenv, mkDerivation, lib, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config
+-, libtool, openssl, qtbase, qttools, sphinx }:
+-
+-mkDerivation rec {
++{ stdenv
++, lib
++, fetchFromGitHub
++, wrapQtAppsHook
++, cmake
++, pkg-config
++, openssl
++, qtbase
++, qttools
++, sphinx
++}:
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "xca";
+-  version = "2.4.0";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+-    owner  = "chris2511";
+-    repo   = "xca";
+-    rev    = "RELEASE.${version}";
+-    sha256 = "04z0mmjsry72nvib4icmwh1717y4q9pf2gr68ljrzln4vv4ckpwk";
++    owner = "chris2511";
++    repo = "xca";
++    rev = "RELEASE.${finalAttrs.version}";
++    hash = "sha256-E0Ap+JDK/oYTG+uaRHsdOxyLIywlYJ01T4ANQhNH220=";
+   };
+ 
+-  # Adaptions to stay OpenSSL 3.0 compatible
+-  patches = [ (fetchpatch {
+-    url = "https://github.com/chris2511/xca/commit/f5ac099e948ea354deac75ff9fa09d51453476e1.patch";
+-    hash = "sha256-4rRO2y9hZq879HTsgBgbXGRYEcgfG4niJKyK3l3PMZ8=";
+-  }) ];
+-
+-  buildInputs = [ libtool openssl qtbase ];
++  buildInputs = [ openssl qtbase ];
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config qttools sphinx ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qttools
++    sphinx
++    wrapQtAppsHook
++  ];
+ 
+   # Needed for qcollectiongenerator (see https://github.com/NixOS/nixpkgs/pull/92710)
+   QT_PLUGIN_PATH = "${qtbase}/${qtbase.qtPluginPrefix}";
+@@ -28,12 +37,11 @@ mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "An x509 certificate generation tool, handling RSA, DSA and EC keys, certificate signing requests (PKCS#10) and CRLs";
+     mainProgram = "xca";
+-    homepage    = "https://hohnstaedt.de/xca/";
+-    license     = licenses.bsd3;
++    homepage = "https://hohnstaedt.de/xca/";
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ offline peterhoeg ];
+-    platforms   = platforms.all;
++    inherit (qtbase.meta) platforms;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4df592288812..a95504e507ba 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36059,7 +36059,7 @@ with pkgs;
+ 
+   kodi-cli = callPackage ../tools/misc/kodi-cli { };
+ 
+-  xca = libsForQt5.callPackage ../applications/misc/xca { };
++  xca = qt6Packages.callPackage ../applications/misc/xca { };
+ 
+   xcalib = callPackage ../tools/X11/xcalib { };
+ 

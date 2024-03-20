@@ -1,53 +1,39 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] chromium: 122.0.6261.128 -> 123.0.6312.58
-Date: Wed, 20 Mar 2024 21:42:26 +0000
-Message-ID: <297543.patch.8cf9a30cf987@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] chromium: unbreak build by using a newer rustc version
+Date: Wed, 20 Mar 2024 21:42:27 +0000
+Message-ID: <297543.patch.bad7d0f1faba@nixpkgs.nixlore.dev>
 In-Reply-To: <297543@nixpkgs.nixlore.dev>
 References: <297543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297543/commits/8cf9a30cf9872b8f384f494a941272d46adfcd85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297543/commits/bad7d0f1fabaa4dd0dc6a97a51fd2ac1efe5d9dd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/03/stable-channel-update-for-desktop_19.html
+As it turns out, rustc 1.73 is too old for chromium `123.0.6312.58`.
 
-This update includes 12 security fixes.
-
-CVEs:
-CVE-2024-2625 CVE-2024-2626 CVE-2024-2627 CVE-2024-2628 CVE-2024-2629
-CVE-2024-2630 CVE-2024-2631
-
-(cherry picked from commit ae3aa417e366011abf7557690326ab685c1fd57b)
+rustc 1.76 from 35efb6aad204a74d11755b94aa0eda405669ee4c matches the
+version currently present in unstable, so we opt-into that instead as a
+workaround and hope this is the first and last time we need to do this
+until 23.11 is EOL.
 ---
- .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 8ddbafb675db..c2f21bd8b700 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -9,15 +9,15 @@
-     };
-     deps = {
-       gn = {
--        hash = "sha256-UhdDsq9JyP0efGpAaJ/nLp723BbjM6pkFPcAnQbgMKY=";
--        rev = "f99e015ac35f689cfdbf46e4eb174e5d2da78d8e";
-+        hash = "sha256-JvilCnnb4laqwq69fay+IdAujYC1EHD7uWpkF/C8tBw=";
-+        rev = "d4f94f9a6c25497b2ce0356bb99a8d202c8c1d32";
-         url = "https://gn.googlesource.com/gn";
--        version = "2024-01-22";
-+        version = "2024-02-19";
-       };
-     };
--    hash = "sha256-BzLSwDQrmKavh4s2uOSfP935NnB5+Hw7oD7YDbSWp2g=";
--    hash_deb_amd64 = "sha256-SxdYfWhV3ZpiGWmagOM6JUfjAmU9pzFGDQDinXrweas=";
--    version = "122.0.6261.128";
-+    hash = "sha256-GrCYCUjxV16tinqrIqW4DQD51dKIgKNu2fLLz9Yqq7k=";
-+    hash_deb_amd64 = "sha256-z+UC7wUsWAX7kPIgk8S9ujW2n6HlUp0m3zHTvsAiTps=";
-+    version = "123.0.6312.58";
-   };
-   ungoogled-chromium = {
-     deps = {
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 438e142995ea..0dd1248e6ebc 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -66,6 +66,10 @@ let
+         };
+       });
+       recompressTarball = callPackage ./recompress-tarball.nix { };
++      # nixpkgs stable's rustc points to rustPackages_1_73.rustc, which is too old for chromium.
++      # To work around this we use rustc from rustPackages_1_76, which has been backported from
++      # unstable specifically for chromium.
++      buildPackages = buildPackages // { inherit (buildPackages.rustPackages_1_76) rustc; } ;
+     });
+ 
+     browser = callPackage ./browser.nix {

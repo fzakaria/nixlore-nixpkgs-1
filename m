@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvtop-amd: 3.0.2 -> 3.1.0
-Date: Wed, 20 Mar 2024 13:25:03 +0000
-Message-ID: <291846.closed.1710941103@nixpkgs.nixlore.dev>
-In-Reply-To: <291846@nixpkgs.nixlore.dev>
-References: <291846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvtop-msm: 3.0.2 -> 3.1.0
+Date: Wed, 20 Mar 2024 13:25:04 +0000
+Message-ID: <291847.closed.1710941104@nixpkgs.nixlore.dev>
+In-Reply-To: <291847@nixpkgs.nixlore.dev>
+References: <291847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291847
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

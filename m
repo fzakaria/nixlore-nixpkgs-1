@@ -1,16 +1,22 @@
-From: "MoritzR" <MoritzR@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: fix darwin signing failure
-Date: Wed, 20 Mar 2024 13:28:08 +0000
-Message-ID: <297089.c2009566572@nixpkgs.nixlore.dev>
-In-Reply-To: <297089@nixpkgs.nixlore.dev>
-References: <297089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gurobipy: 7.5.2 -> 11.0.1 (darwin)
+Date: Wed, 20 Mar 2024 13:28:47 +0000
+Message-ID: <297437.c2009567988@nixpkgs.nixlore.dev>
+In-Reply-To: <297437@nixpkgs.nixlore.dev>
+References: <297437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297089#issuecomment-2009566572
-X-GitHub-Login: MoritzR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297437#issuecomment-2009567988
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `nixpkgs-review pr 297089` was was able to build and run drawio on my mac.
-So for me this PR works well! 👍
+Result of `nixpkgs-review pr 297437` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.gurobipy
+- python311Packages.gurobipy.dist
+- python312Packages.gurobipy
+- python312Packages.gurobipy.dist

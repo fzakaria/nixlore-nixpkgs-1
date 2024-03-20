@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: write improved documentation for nixosOptionsDoc
-Date: Wed, 20 Mar 2024 07:13:03 +0000
-Message-ID: <295279.rc1531594448@nixpkgs.nixlore.dev>
-In-Reply-To: <295279.rc1531545048@nixpkgs.nixlore.dev>
-References: <295279@nixpkgs.nixlore.dev> <295279.rc1531545048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.llama-index-vector-stores-chroma: 0.10.18 -> 0.10.20
+Date: Wed, 20 Mar 2024 07:13:20 +0000
+Message-ID: <295493.closed.1710918800@nixpkgs.nixlore.dev>
+In-Reply-To: <295493@nixpkgs.nixlore.dev>
+References: <295493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279#discussion_r1531594448
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295493
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
-> @@ -1,20 +1,106 @@
-> [...]
-> +
-> +  deprecated since 23.11 and will be removed in 24.05.
-> +
-> +  ## optionsAsciiDoc
-> +
-> +  Documentation rendered as AsciiDoc. This is useful for e.g. man pages.
-> +
-> +  > Note: NixOS uses this to build the man-pages available via `man configuration.nix` on every NixOS machine.
-
-Yeah, that's probably better.
+Closed without merging.

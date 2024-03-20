@@ -1,27 +1,15 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.jellycon: init at 0.8.0
-Date: Wed, 20 Mar 2024 19:05:41 +0000
-Message-ID: <297181.rc1532660975@nixpkgs.nixlore.dev>
-In-Reply-To: <297181.rc1531428848@nixpkgs.nixlore.dev>
-References: <297181@nixpkgs.nixlore.dev> <297181.rc1531428848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add mingw support qt6 qtmultimedia staging
+Date: Wed, 20 Mar 2024 19:15:43 +0000
+Message-ID: <297499.c2010420725@nixpkgs.nixlore.dev>
+In-Reply-To: <297499@nixpkgs.nixlore.dev>
+References: <297499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297181#discussion_r1532660975
-X-GitHub-Login: amalgame21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297499#issuecomment-2010420725
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/jellycon/default.nix b/pkgs/applications/video/kodi/addons/jellycon/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    signals
-> +    websocket
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/jellyfin/jellycon";
-> +    description = "A lightweight Kodi add-on for Jellyfin";
-> +    longDdescription = ''
-
-oops thanks for the correction
+Closing and reopening so ofborg attempts to evaluate again

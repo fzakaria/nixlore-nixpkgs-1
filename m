@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb-zed: 0.16.4 -> 0.17.0
-Date: Wed, 20 Mar 2024 23:01:26 +0000
-Message-ID: <297394.merged.1710975686@nixpkgs.nixlore.dev>
-In-Reply-To: <297394@nixpkgs.nixlore.dev>
-References: <297394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Wed, 20 Mar 2024 23:03:13 +0000
+Message-ID: <297434.rc1533015444@nixpkgs.nixlore.dev>
+In-Reply-To: <297434.rc1532464929@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev> <297434.rc1532464929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297394
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#discussion_r1533015444
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59e0d4c97052694bd462c74b3bd3ccfcee8cf4f9.
+> diff --git a/nixos/tests/ly.nix b/nixos/tests/ly.nix
+> @@ -0,0 +1,39 @@
+> +{ system ? builtins.currentSystem,
+
+I find that neither sddm and lightdm set `passthru.tests`, and the tests is for nixos, I don't think it should be added for the package.

@@ -1,15 +1,20 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lua*Packages.mimetypes
-Date: Wed, 20 Mar 2024 18:04:06 +0000
-Message-ID: <297143.c2010278809@nixpkgs.nixlore.dev>
-In-Reply-To: <297143@nixpkgs.nixlore.dev>
-References: <297143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] ocenaudio: fix url
+Date: Wed, 20 Mar 2024 18:05:58 +0000
+Message-ID: <297506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297143#issuecomment-2010278809
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297506
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as for rest-nvim not tested yet as it might be missing the httpResult grammar https://github.com/NixOS/nixpkgs/pull/297505
+Bot-based backport to `release-23.11`, triggered by a label in #287500.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297506
+base-commit: f091af045dff8347d66d186a62d42aceff159456

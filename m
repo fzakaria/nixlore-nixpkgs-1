@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: Refine howto for adding a new maintainer
-Date: Wed, 20 Mar 2024 00:22:42 +0000
-Message-ID: <285253.rc1531304426@nixpkgs.nixlore.dev>
-In-Reply-To: <285253.rc1531223157@nixpkgs.nixlore.dev>
-References: <285253@nixpkgs.nixlore.dev> <285253.rc1531223157@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 00:25:01 +0000
+Message-ID: <285253.rc1531306423@nixpkgs.nixlore.dev>
+In-Reply-To: <285253.patch.1273d4830e36@nixpkgs.nixlore.dev>
+References: <285253@nixpkgs.nixlore.dev> <285253.patch.1273d4830e36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285253#discussion_r1531304426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285253#discussion_r1531306423
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,8 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +      * When adding a new maintainer, be aware of the current commit conventions:
 > +        https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.
 
-> while also providing a handy link if you're not currently sitting inside an editor.
-
-Like, huh, a web browser?
-
-But your argument has some basis. Let's reword it.
+```suggestion
+    When adding a new maintainer, be aware of the current commit conventions 
+    documented at [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) 
+    file located in the root of the Nixpkgs repo.
+```

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python311Packages.parsel: 1.8.1 -> 1.9.0
-Date: Wed, 20 Mar 2024 07:32:02 +0000
-Message-ID: <296360.c2008948967@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 09:51:02 +0000
+Message-ID: <296360.c2009156687@nixpkgs.nixlore.dev>
 In-Reply-To: <296360@nixpkgs.nixlore.dev>
 References: <296360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296360#issuecomment-2008948967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296360#issuecomment-2009156687
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

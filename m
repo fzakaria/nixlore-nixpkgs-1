@@ -1,19 +1,34 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/34] cudaPackages: enable cross-compilation (take two)
-Date: Wed, 20 Mar 2024 11:25:34 +0000
-Message-ID: <279952.c2009346013@nixpkgs.nixlore.dev>
-In-Reply-To: <279952@nixpkgs.nixlore.dev>
-References: <279952@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 11:29:06 +0000
+Message-ID: <279952.rc1531920543@nixpkgs.nixlore.dev>
+In-Reply-To: <279952.patch.0fa534c40570@nixpkgs.nixlore.dev>
+References: <279952@nixpkgs.nixlore.dev> <279952.patch.0fa534c40570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952#issuecomment-2009346013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952#discussion_r1531920543
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Likely for ease of implementation, NVCC is used as a way to inject dependencies on setup hooks. If that's the case, it falls apart when cross-compiling, as our setup hooks need to be able to run on the build platform rather than the host/target.
+> diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+> @@ -195,14 +193,21 @@ backendStdenv.mkDerivation (
+> [...]
+>        # See its documentation in ./setup-hooks/extension.nix.
+> -      autoAddCudaCompatRunpath
+> +      # NOTE(@connorbaker): Because autoAddCudaCompatRunpath is in nativeBuildInputs, it tries to use toolchains
+> +      # from buildPlatform, but that's not what we want. We want to use our host/target toolchains!
+> +      # To overcome this, we access the `__spliced` attribute and choose the `hostTarget` attribute.
+> +      # In the case the `__spliced` attribute doesn't exist, we just use the hook directly (because we're not
+> +      # cross-compiling).
+> +      autoAddCudaCompatRunpath.__spliced.hostTarget or autoAddCudaCompatRunpath
 
-This just has to do with the fact that `cuda_nvcc` (if it's ever to work) should actually depend on two `src`s: one  for the host platform (`bin/nvcc`, `cicc`, `ptxas`, etc) and one from the target platform (`.a`, `.so`). 
+I was wondering if we should introduce primitives like
 
-Since we'll always be taking `nvcc` and `setupCudaHook` from the `pkgsBuildHost` slice, it'll have the executables for the build platform and the libraries for the host platform
+```
+forPlatform = offsets: p: p.__spliced."pkgs${offsets}" or p;
+forBuildHost = forPlatform "BuildHost";
+forHostTarget = forPlatform "HostTarget";
+# etc
+```

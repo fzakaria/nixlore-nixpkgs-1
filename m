@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fcast-receiver: init at 1.0.14; nixos/fcast-receiver: init module
-Date: Tue, 19 Mar 2024 16:08:40 +0000
-Message-ID: <283513.rc1530685348@nixpkgs.nixlore.dev>
-In-Reply-To: <283513.patch.642a1dd450a2@nixpkgs.nixlore.dev>
-References: <283513@nixpkgs.nixlore.dev> <283513.patch.642a1dd450a2@nixpkgs.nixlore.dev>
+Subject: Re: stdenvAdapters.useLibsFrom: consider reverting or changing the interface
+Date: Wed, 20 Mar 2024 15:54:47 +0000
+Message-ID: <283517.c2009914197@nixpkgs.nixlore.dev>
+In-Reply-To: <283517@nixpkgs.nixlore.dev>
+References: <283517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283513#discussion_r1530685348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283517#issuecomment-2009914197
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcast-receiver/package.nix b/pkgs/by-name/fc/fcast-receiver/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +    rev = "b13d0f7e8150c279d377a78f89d338b7fc0f5539";
-> +    hash = "sha256-NqOQFEP5MWFNWHj6ZpNCVh8D/4YlNhqA/Db6hdAXepo=";
-> +  };
-> +
-> +  sourceRoot = "${src.name}/receivers/electron";
-> +
-> +  makeCacheWritable = true;
-> +  dontPatchELF = true;
+@SomeoneSerge raised an excellent point in https://github.com/NixOS/nixpkgs/pull/281371#discussion_r1531904258:
 
-Why not?
+> I agree with switching to `.override` now, but I'd like to emphasize that the issue is relevant in the short term (1mo) too because it'll be harder to delete the adapter after `24.05`
+
+Is there a way to track this issue as something which should be addressed prior to 24.05?

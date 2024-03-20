@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyprosegur: 0.0.9 -> 0.0.10
-Date: Wed, 20 Mar 2024 22:06:26 +0000
-Message-ID: <297521.c2010727682@nixpkgs.nixlore.dev>
-In-Reply-To: <297521@nixpkgs.nixlore.dev>
-References: <297521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davinci-resolve: 18.6.5 -> 18.6.6
+Date: Wed, 20 Mar 2024 22:06:52 +0000
+Message-ID: <297489.c2010728538@nixpkgs.nixlore.dev>
+In-Reply-To: <297489@nixpkgs.nixlore.dev>
+References: <297489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297521#issuecomment-2010727682
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297489#issuecomment-2010728538
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.prosegur
-- python311Packages.pyprosegur
-- python311Packages.pyprosegur.dist
-- python312Packages.pyprosegur
-- python312Packages.pyprosegur.dist
+Thanks! @amarshall I'm hoping to add an update script here soon to hopefully keep up with new releases but I really appreciate you being on top of this. I really haven't had much of a use for davinci-resolve in the past couple of years so its kinda fallen off my radar 😞

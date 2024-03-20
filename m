@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmoji-color,openmoji-black: 14.0.0 -> 15.0.0
-Date: Tue, 19 Mar 2024 13:39:51 +0000
-Message-ID: <275871.merged.1710855591@nixpkgs.nixlore.dev>
-In-Reply-To: <275871@nixpkgs.nixlore.dev>
-References: <275871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw: 5.19 -> 6.7
+Date: Wed, 20 Mar 2024 21:49:47 +0000
+Message-ID: <275964.c2010701705@nixpkgs.nixlore.dev>
+In-Reply-To: <275964@nixpkgs.nixlore.dev>
+References: <275964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275871
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275964#issuecomment-2010701705
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3da286dbe26ba67cc30065cfad0eade9aeda1ddd.
+I was unfortunately inactive for quite a while and @viric probably also had other priorities.
+This package should also get a new maintainer (or better multiple maintainers) as I'm not really using it anymore.
+I might be able to test and merge it this weekend.

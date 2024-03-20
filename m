@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.oci: 2.124.1 -> 2.124.2
-Date: Wed, 20 Mar 2024 10:34:53 +0000
-Message-ID: <297428.patch.77a76870b209@nixpkgs.nixlore.dev>
-In-Reply-To: <297428@nixpkgs.nixlore.dev>
-References: <297428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stackit-cli: init at 0.1.0-prerelease.2
+Date: Wed, 20 Mar 2024 10:35:07 +0000
+Message-ID: <297245.c2009237131@nixpkgs.nixlore.dev>
+In-Reply-To: <297245@nixpkgs.nixlore.dev>
+References: <297245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297428/commits/77a76870b209d100705b893bd3e772f7fd9c24e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297245#issuecomment-2009237131
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oci/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
-index f385d5a7c8a5..c57a77771098 100644
---- a/pkgs/development/python-modules/oci/default.nix
-+++ b/pkgs/development/python-modules/oci/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "oci";
--  version = "2.124.1";
-+  version = "2.124.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "oracle";
-     repo = "oci-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tiTtBJIohUW80PLMGkdgsC8m4QF0lzmfqErNNb0Ede4=";
-+    hash = "sha256-IYINga1qCCmdu1j6ix2GcZtx6twPwfHCxU8fPOqF4eE=";
-   };
- 
-   pythonRelaxDeps = [
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3661

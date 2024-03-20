@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: 1.24.2 -> 1.25.3
-Date: Wed, 20 Mar 2024 13:46:00 +0000
-Message-ID: <296944.merged.1710942360@nixpkgs.nixlore.dev>
-In-Reply-To: <296944@nixpkgs.nixlore.dev>
-References: <296944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rvvm: 0.5 -> 0.6
+Date: Wed, 20 Mar 2024 13:48:46 +0000
+Message-ID: <296981.merged.1710942526@nixpkgs.nixlore.dev>
+In-Reply-To: <296981@nixpkgs.nixlore.dev>
+References: <296981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296981
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08608687b04759e03d778370f0693a75a205907c.
+Merged into master as fbef26df7dde4308991c196fd3914ee8e832a55b.

@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/67] Avoid top-level `with` in `pkgs/development`
-Date: Wed, 20 Mar 2024 23:53:52 +0000
-Message-ID: <297289.closed.1710978832@nixpkgs.nixlore.dev>
-In-Reply-To: <297289@nixpkgs.nixlore.dev>
-References: <297289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: document name binding for buildPythonPackage
+Date: Wed, 20 Mar 2024 23:57:40 +0000
+Message-ID: <297347.c2010933925@nixpkgs.nixlore.dev>
+In-Reply-To: <297347@nixpkgs.nixlore.dev>
+References: <297347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297347#issuecomment-2010933925
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You could write that the name binding is here, and the implementation is there.

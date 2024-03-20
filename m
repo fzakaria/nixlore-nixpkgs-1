@@ -1,31 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fernglas: init at 0.2.1
-Date: Wed, 20 Mar 2024 09:54:26 +0000
-Message-ID: <297416.rc1531785530@nixpkgs.nixlore.dev>
-In-Reply-To: <297416.patch.a9a37884b41e@nixpkgs.nixlore.dev>
-References: <297416@nixpkgs.nixlore.dev> <297416.patch.a9a37884b41e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.56.2 -> 1.57.0
+Date: Wed, 20 Mar 2024 10:01:43 +0000
+Message-ID: <297319.r1948424607@nixpkgs.nixlore.dev>
+In-Reply-To: <297319@nixpkgs.nixlore.dev>
+References: <297319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297416#discussion_r1531785530
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297319#pullrequestreview-1948424607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fernglas/package.nix b/pkgs/by-name/fe/fernglas/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  ];
-> +
-> +  preBuild = ''
-> +    python3 contrib/print_communities.py $nlnog_communities/communities | jq . > src/communities.json
-> +
-> +    pushd frontend
-> +
-> +    export HOME=/tmp
+Approved.
 
-https://nixos.org/manual/nix/stable/command-ref/env-common#env-TMPDIR
-
-on non sandbox env's it can be different
-
-edit: comment is that hard coded value shouldn't be used
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

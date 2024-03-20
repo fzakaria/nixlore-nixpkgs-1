@@ -1,19 +1,39 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add nixos/ly module and package update
-Date: Wed, 20 Mar 2024 16:55:02 +0000
-Message-ID: <297434.rc1532464929@nixpkgs.nixlore.dev>
-In-Reply-To: <297434.patch.0849e0fe7a9c@nixpkgs.nixlore.dev>
-References: <297434@nixpkgs.nixlore.dev> <297434.patch.0849e0fe7a9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mkdocs-autolinks-plugin: init at 0.7.1
+Date: Wed, 20 Mar 2024 16:57:12 +0000
+Message-ID: <297453.rc1532468108@nixpkgs.nixlore.dev>
+In-Reply-To: <297453.patch.c0c089e8c615@nixpkgs.nixlore.dev>
+References: <297453@nixpkgs.nixlore.dev> <297453.patch.c0c089e8c615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#discussion_r1532464929
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297453#discussion_r1532468108
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ly.nix b/nixos/tests/ly.nix
-> @@ -0,0 +1,39 @@
-> +{ system ? builtins.currentSystem,
+> diff --git a/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix b/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +, fetchFromGitHub
+> +, mkdocs
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "mkdocs-autolinks-plugin";
+> +  version = "0.7.1";
+> +  format = "setuptools";
 
-Please add this test to `ly`'s `passthru.tests` so a bump from r-ryantm also runs this test.
+`format` is deprecated.
+
+```suggestion
+  pyproject = true;
+```
+
+and then 
+
+```
+  nativeBuildInputs = [
+    setuptools
+  ];
+```

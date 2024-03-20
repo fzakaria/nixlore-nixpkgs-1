@@ -1,38 +1,37 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] openrocket: make deterministic
-Date: Wed, 20 Mar 2024 23:27:17 +0000
-Message-ID: <297566.patch.335d0f2977d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] processing: make deterministic
+Date: Wed, 20 Mar 2024 23:27:18 +0000
+Message-ID: <297566.patch.209e418d861e@nixpkgs.nixlore.dev>
 In-Reply-To: <297566@nixpkgs.nixlore.dev>
 References: <297566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297566/commits/335d0f2977d66a467cdb003decac30c659cca61a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297566/commits/209e418d861e4c5b0c076d0924ed469512d6bbea
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openrocket/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/graphics/processing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/openrocket/package.nix b/pkgs/by-name/op/openrocket/package.nix
-index 92b179bd36f2..384d84d9fa45 100644
---- a/pkgs/by-name/op/openrocket/package.nix
-+++ b/pkgs/by-name/op/openrocket/package.nix
-@@ -4,6 +4,7 @@
- , ant
- , jdk17
- , makeWrapper
-+, stripJavaArchivesHook
- }:
- 
+diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
+index 3df5013cc078..5fa438ef975d 100644
+--- a/pkgs/applications/graphics/processing/default.nix
++++ b/pkgs/applications/graphics/processing/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchurl, ant, unzip, makeWrapper, jdk, jogl, rsync, ffmpeg, batik, wrapGAppsHook, libGL }:
++{ lib, stdenv, fetchFromGitHub, fetchurl, ant, unzip, makeWrapper, jdk, jogl, rsync, ffmpeg, batik, stripJavaArchivesHook, wrapGAppsHook, libGL }:
  let
-@@ -25,6 +26,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     ant
-     jdk
-     makeWrapper
-+    stripJavaArchivesHook
-   ];
+   buildNumber = "1293";
+   vaqua = fetchurl {
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-SzQemZ6iZ9o89/doV8YMv7DmyPSDyckJl3oyxJyfrm0=";
+   };
  
-   buildPhase = ''
+-  nativeBuildInputs = [ ant unzip makeWrapper wrapGAppsHook ];
++  nativeBuildInputs = [ ant unzip makeWrapper stripJavaArchivesHook wrapGAppsHook ];
+   buildInputs = [ jdk jogl ant rsync ffmpeg batik ];
+ 
+   dontWrapGApps = true;

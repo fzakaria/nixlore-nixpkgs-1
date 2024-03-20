@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-{tonic,prost,prost-{serde,crate}}: * -> latest
-Date: Wed, 20 Mar 2024 00:50:27 +0000
-Message-ID: <296892.c2008462186@nixpkgs.nixlore.dev>
-In-Reply-To: <296892@nixpkgs.nixlore.dev>
-References: <296892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.inputstream-adaptive: 20.3.16 -> 20.3.18
+Date: Wed, 20 Mar 2024 01:32:56 +0000
+Message-ID: <296875.c2008533523@nixpkgs.nixlore.dev>
+In-Reply-To: <296875@nixpkgs.nixlore.dev>
+References: <296875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296892#issuecomment-2008462186
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296875#issuecomment-2008533523
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would probably be easier to update all of these packages in a single MR. It might even avoid compatibility issues between the different versions.
+the bot has logic to automatically update packages that use `fetchFromGitHub` iirc

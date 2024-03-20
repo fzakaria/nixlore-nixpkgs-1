@@ -1,77 +1,49 @@
-From: "Slime90" <Slime90@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add GPU support to btop
-Date: Wed, 20 Mar 2024 19:27:00 +0000
-Message-ID: <297487.c2010454119@nixpkgs.nixlore.dev>
-In-Reply-To: <297487@nixpkgs.nixlore.dev>
-References: <297487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.symspellpy: init at 6.7.6
+Date: Wed, 20 Mar 2024 19:33:08 +0000
+Message-ID: <297516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297487#issuecomment-2010454119
-X-GitHub-Login: Slime90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297516
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I missed that since it was in Master but not Unstable/Stable.
+## Description of changes
+https://github.com/mammothb/symspellpy
+Python port of SymSpell: 1 million times faster spelling correction & fuzzy search through Symmetric Delete spelling correction algorithm
 
-I wrote an overlay for Master and tried updating, but it did not allow me to add gpu0
+## Things done
 
-I discovered that the compile flags in the docs to enable were not applied by adding `nixpkgs.config.rocmSupport` so I overrode them as well:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-  programs = {
-    btop = {
-      enable = true;
-      package = pkgs.master.btop.overrideAttrs (oldAttrs: rec {
-        cmakeFlags = (oldAttrs.cmakeFlags or [ ]) ++ [
-          "-DBTOP_RSMI_STATIC=ON"
-          "-DBTOP_GPU=ON"
-        ];
-      });
-```
+---
 
-Now though, when it tries to compile, it complains that the library path isn't available
+Add a :+1: [reaction] to [pull requests you find important].
 
-```.
-building '/nix/store/lzdk9zb2vpqr1ibzhcvc9b0cbr03pm55-btop-1.3.2.drv'...
-btop> Running phase: unpackPhase
-btop> unpacking source archive /nix/store/q1z7rn4sgjfms2gg31nl9crqlfxpd3g2-source
-btop> source root is source
-btop> Running phase: patchPhase
-btop> Running phase: updateAutotoolsGnuConfigScriptsPhase
-btop> Running phase: configurePhase
-btop> fixing cmake files...
-btop> cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/share/doc/btop -DCMAKE_INSTALL_INFODIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/share/man -DCMAKE_INSTALL_OLDINCLUDEDIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/include -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/include -DCMAKE_INSTALL_SBINDIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_SYSROOT= -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/qhpw32pz39y6i30b3vrbw5fw6zv5549f-gcc-wrapper-13.2.0/bin/strip -DCMAKE_RANLIB=/nix/store/qhpw32pz39y6i30b3vrbw5fw6zv5549f-gcc-wrapper-13.2.0/bin/ranlib-DCMAKE_AR=/nix/store/qhpw32pz39y6i30b3vrbw5fw6zv5549f-gcc-wrapper-13.2.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/yq0fpm8503mcl6i8yk7vqlv01wy6jsmb-btop-1.3.2 -DBTOP_RSMI_STATIC=ON -DBTOP_GPU=ON
-btop> -- The CXX compiler identification is GNU 13.2.0
-btop> -- Detecting CXX compiler ABI info
-btop> -- Detecting CXX compiler ABI info - done
-btop> -- Check for working CXX compiler: /nix/store/qhpw32pz39y6i30b3vrbw5fw6zv5549f-gcc-wrapper-13.2.0/bin/g++ - skipped
-btop> -- Detecting CXX compile features
-btop> -- Detecting CXX compile features - done
-btop> -- Looking for C++ include ranges
-btop> -- Looking for C++ include ranges - found
-btop> -- Performing Test HAS_FSTACK_PROTECTOR
-btop> -- Performing Test HAS_FSTACK_PROTECTOR - Success
-btop> -- Performing Test HAS_FCF_PROTECTION
-btop> -- Performing Test HAS_FCF_PROTECTION - Success
-btop> -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
-btop> -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
-btop> -- Found Threads: TRUE
-btop> CMake Error at CMakeLists.txt:145 (add_subdirectory):
-btop>   add_subdirectory given source "lib/rocm_smi_lib" which is not an existing
-btop>   directory.
-btop>
-btop> -- Configuring incomplete, errors occurred!
-error: builder for '/nix/store/lzdk9zb2vpqr1ibzhcvc9b0cbr03pm55-btop-1.3.2.drv' failed with exit code 1
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Correct me if I am wrong, but doesn't this conditional  to include the library path occurring too late in the stages?
-
-```
-  postPhases = lib.optionals rocmSupport [ "postPatchelf" ];
-  postPatchelf = lib.optionalString rocmSupport ''
-    patchelf --add-rpath ${lib.getLib rocmPackages.rocm-smi}/lib $out/bin/btop
-  '';
-```
-
-This path is needed before patchelf by the compiler......
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297516
+base-commit: 468417b7f3037f9a18fbcbd754237e3b9352a5e6

@@ -1,21 +1,24 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: envsubst segfaults on startup
-Date: Wed, 20 Mar 2024 07:08:54 +0000
-Message-ID: <297339.c2008918187@nixpkgs.nixlore.dev>
-In-Reply-To: <297339@nixpkgs.nixlore.dev>
-References: <297339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aws-encryption-sdk: 3.1.1 -> 3.2.0
+Date: Wed, 20 Mar 2024 07:09:27 +0000
+Message-ID: <297139.c2008921239@nixpkgs.nixlore.dev>
+In-Reply-To: <297139@nixpkgs.nixlore.dev>
+References: <297139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297339#issuecomment-2008918187
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297139#issuecomment-2008921239
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > What is your platform?
-> 
-> x86_64
+Result of `nixpkgs-review pr 297139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-x86_64-linux?
+  6 packages built:
 
-Does your build produce the same path?
+- aws-encryption-sdk-cli
+- aws-encryption-sdk-cli.dist
+- python311Packages.aws-encryption-sdk
+- python311Packages.aws-encryption-sdk.dist
+- python312Packages.aws-encryption-sdk
+- python312Packages.aws-encryption-sdk.dist

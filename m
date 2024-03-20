@@ -1,15 +1,17 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backblaze-b2: don't print full binary path in help message
-Date: Tue, 19 Mar 2024 16:58:01 +0000
-Message-ID: <288256.closed.1710867481@nixpkgs.nixlore.dev>
-In-Reply-To: <288256@nixpkgs.nixlore.dev>
-References: <288256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] _86Box: bring roms together
+Date: Wed, 20 Mar 2024 13:15:21 +0000
+Message-ID: <288072.c2009542895@nixpkgs.nixlore.dev>
+In-Reply-To: <288072@nixpkgs.nixlore.dev>
+References: <288072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288256
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288072#issuecomment-2009542895
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-testing-and-already-tested/9591/5

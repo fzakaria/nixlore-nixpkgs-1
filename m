@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.llama-index-cli: 0.10.18 -> 0.10.20
-Date: Wed, 20 Mar 2024 05:32:20 +0000
-Message-ID: <297378.patch.d015e3575a1e@nixpkgs.nixlore.dev>
-In-Reply-To: <297378@nixpkgs.nixlore.dev>
-References: <297378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 10.8.0 -> 10.8.2
+Date: Wed, 20 Mar 2024 05:34:47 +0000
+Message-ID: <297372.c2008687591@nixpkgs.nixlore.dev>
+In-Reply-To: <297372@nixpkgs.nixlore.dev>
+References: <297372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297378/commits/d015e3575a1e219638d096592bb1d6150ebd9c92
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297372#issuecomment-2008687591
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 297372` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 8a71591eb27d..df6e3b92e289 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.18";
-+  version = "0.10.20";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xNPvaXODY159x8Fl3HRdYCdYeFNIieX5TsLTfup8Dtg=";
-+    hash = "sha256-F7k5gtmhFdn369Ws5PSJ/xTid6ONstoWPotk+DmDtLw=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
+  1 package built:
+
+- cnspec

@@ -1,38 +1,40 @@
 From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@univ-grenoble-alpes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.astropy-healpix: 1.0.1 -> 1.0.2
-Date: Wed, 20 Mar 2024 16:23:23 +0000
-Message-ID: <297485.patch.515f3e9f6740@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.reproject: fix build
+Date: Wed, 20 Mar 2024 16:23:24 +0000
+Message-ID: <297485.patch.14b854c7ffc2@nixpkgs.nixlore.dev>
 In-Reply-To: <297485@nixpkgs.nixlore.dev>
 References: <297485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297485/commits/515f3e9f674057246e8cd33a27aad4b350b3777e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297485/commits/14b854c7ffc2e67a6fca4fe3950c3c89d3a76111
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/astropy-healpix/default.nix | 4 ++--
+ pkgs/development/python-modules/reproject/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/astropy-healpix/default.nix b/pkgs/development/python-modules/astropy-healpix/default.nix
-index b25fb6e9eb43..23db660f951b 100644
---- a/pkgs/development/python-modules/astropy-healpix/default.nix
-+++ b/pkgs/development/python-modules/astropy-healpix/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "astropy-healpix";
--  version = "1.0.1";
-+  version = "1.0.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = lib.replaceStrings ["-"] ["_"] pname;
--    hash = "sha256-74k4vfcpdXw4CowXNHlNc3StAOB2f8Si+mOma+8SYkI=";
-+    hash = "sha256-BW+m7ZOWvtx3HTdNh3zeg9lGCj9ip4/gXb+boDlAMjo=";
-   };
+diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
+index 488a045211a1..68f5cc9f8fc4 100644
+--- a/pkgs/development/python-modules/reproject/default.nix
++++ b/pkgs/development/python-modules/reproject/default.nix
+@@ -4,7 +4,7 @@
+ , astropy-healpix
+ , buildPythonPackage
+ , cloudpickle
+-, cython
++, cython_3
+ , dask
+ , fetchPypi
+ , fsspec
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
  
    nativeBuildInputs = [
+     astropy-extension-helpers
+-    cython
++    cython_3
+     numpy
+     oldest-supported-numpy
+     setuptools-scm

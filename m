@@ -1,15 +1,19 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] marimo: init at 0.3.3
-Date: Wed, 20 Mar 2024 14:44:18 +0000
-Message-ID: <294793.c2009744053@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 14:47:08 +0000
+Message-ID: <294793.r1949116560@nixpkgs.nixlore.dev>
 In-Reply-To: <294793@nixpkgs.nixlore.dev>
 References: <294793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294793#issuecomment-2009744053
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294793#pullrequestreview-1949116560
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Applied
+Approved.
+
+LGTM. verified github ids match. will merge once tests complete (i verified aarch64-darwin)
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

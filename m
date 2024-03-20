@@ -1,23 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages/aliases: init
-Date: Wed, 20 Mar 2024 06:43:17 +0000
-Message-ID: <297218.rc1531566816@nixpkgs.nixlore.dev>
-In-Reply-To: <297218.rc1530904254@nixpkgs.nixlore.dev>
-References: <297218@nixpkgs.nixlore.dev> <297218.rc1530904254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.lnkparse3: 1.3.3 -> 1.4.0
+Date: Wed, 20 Mar 2024 06:43:23 +0000
+Message-ID: <297380.c2008741477@nixpkgs.nixlore.dev>
+In-Reply-To: <297380@nixpkgs.nixlore.dev>
+References: <297380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297218#discussion_r1531566816
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297380#issuecomment-2008741477
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-> @@ -108,7 +109,9 @@ let
->      })
->      (callPackage ../development/cuda-modules/cuda-samples/extension.nix {inherit cudaVersion;})
->      (callPackage ../development/cuda-modules/cuda-library-samples/extension.nix {})
-> -  ];
-> +  ] ++ lib.optionals (config.allowAliases or true) [
+Result of `nixpkgs-review pr 297380` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-applied
+  6 packages built:
+
+- donpapi
+- donpapi.dist
+- python311Packages.lnkparse3
+- python311Packages.lnkparse3.dist
+- python312Packages.lnkparse3
+- python312Packages.lnkparse3.dist

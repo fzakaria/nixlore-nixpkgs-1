@@ -1,23 +1,21 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: envsubst segfaults on startup
-Date: Wed, 20 Mar 2024 08:01:56 +0000
-Message-ID: <297339.c2008984428@nixpkgs.nixlore.dev>
-In-Reply-To: <297339@nixpkgs.nixlore.dev>
-References: <297339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages/aliases: init
+Date: Wed, 20 Mar 2024 08:03:11 +0000
+Message-ID: <297218.c2008985939@nixpkgs.nixlore.dev>
+In-Reply-To: <297218@nixpkgs.nixlore.dev>
+References: <297218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297339#issuecomment-2008984428
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297218#issuecomment-2008985939
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without deleting the store path I get
-```
-> nix build --rebuild .#envsubst
-error: derivation '/nix/store/3a3m6g7km57scksjc3mdxcqwg35n4df0-envsubst-1.4.2.drv' may not be deterministic: output '/nix/store/cr7yw91iin64frbwaa8mq9j97b5y84lx-envsubst-1.4.2' differs
-```
+> Support for aliasing introduces complexity to cudaPackages for users and maintainers. Introducing a dependency on a new binary config flag doubles the total number configuration settings that we must support.
 
-...And after deleting and rebuilding I also get your SHA256, and a working binary.
+The flag is used elsewhere in Nixpkgs
 
-This is on a machine with ECC memory and ZFS raidz2, so it is pretty strange that this happened.
+>     It will make us lazy and reduce pressure to complete the migration to autoAddDriverRunpathHook.
+
+About this. How do the top-level `aliases.nix` work that they show warnings and Ofborg doens't mind them? The point of aliases is to make it so that the deprecated attribute can be evaluated and it doesn't matter if it shows a warning, but if you get the warning when evaluating something _else_ - that's an error

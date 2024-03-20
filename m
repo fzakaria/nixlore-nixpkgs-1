@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.toml-adapt: 0.3.2 -> 0.3.3
-Date: Wed, 20 Mar 2024 00:25:31 +0000
-Message-ID: <297301.patch.0ec9d7e65edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.toml-adapt: refactor
+Date: Wed, 20 Mar 2024 00:25:32 +0000
+Message-ID: <297301.patch.1f3a7e419226@nixpkgs.nixlore.dev>
 In-Reply-To: <297301@nixpkgs.nixlore.dev>
 References: <297301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297301/commits/0ec9d7e65edf4c03ab32dbda9472b980d4f473b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297301/commits/1f3a7e4192264ed273f4ea07f61761f4c0d69dfc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/toml-adapt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/toml-adapt/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/toml-adapt/default.nix b/pkgs/development/python-modules/toml-adapt/default.nix
-index 4ae78a71ea07..20e164052734 100644
+index 20e164052734..6af7f0940ed2 100644
 --- a/pkgs/development/python-modules/toml-adapt/default.nix
 +++ b/pkgs/development/python-modules/toml-adapt/default.nix
-@@ -10,7 +10,7 @@
- 
+@@ -11,13 +11,13 @@
  buildPythonPackage rec {
    pname = "toml-adapt";
--  version = "0.3.2";
-+  version = "0.3.3";
-   format = "pyproject";
+   version = "0.3.3";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "firefly-cpp";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Za2v1Mon6e0mmGGTNXf1bCV5CIL8hrl7jGz4Lk3N8xc=";
-+    hash = "sha256-KD5dTr/wxFbDg3AbfE0jUbgNjvxqDmbHwjY5Dmp6JFI=";
-   };
  
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "firefly-cpp";
+-    repo = pname;
++    repo = "toml-adapt";
+     rev = "refs/tags/${version}";
+     hash = "sha256-KD5dTr/wxFbDg3AbfE0jUbgNjvxqDmbHwjY5Dmp6JFI=";
+   };
+@@ -41,9 +41,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "A simple Command-line interface for manipulating toml files";
+-    mainProgram = "toml-adapt";
+     homepage = "https://github.com/firefly-cpp/toml-adapt";
++    changelog = "https://github.com/firefly-cpp/toml-adapt/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ firefly-cpp ];
++    mainProgram = "toml-adapt";
+   };
+ }

@@ -1,26 +1,23 @@
-From: "MangoIV" <MangoIV@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.fused-effects: jailbreak + unbreak dependents
-Date: Wed, 20 Mar 2024 14:42:07 +0000
-Message-ID: <297228.rc1532211033@nixpkgs.nixlore.dev>
-In-Reply-To: <297228.rc1532087680@nixpkgs.nixlore.dev>
-References: <297228@nixpkgs.nixlore.dev> <297228.rc1532087680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: fix build by downgrading jdk
+Date: Wed, 20 Mar 2024 14:46:28 +0000
+Message-ID: <297291.rc1532218466@nixpkgs.nixlore.dev>
+In-Reply-To: <297291.rc1532118792@nixpkgs.nixlore.dev>
+References: <297291@nixpkgs.nixlore.dev> <297291.rc1532118792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297228#discussion_r1532211033
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297291#discussion_r1532218466
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-> @@ -108,6 +108,11 @@ self: super: {
->    # Jailbreaks for servant <0.20
->    servant-lucid = doJailbreak super.servant-lucid;
-> 
-> +  # support for transformers >= 0.6
-> +  fused-effects-random = doJailbreak super.fused-effects-random;
-> +  fused-effects-readline = doJailbreak super.fused-effects-readline;
-> +  fused-effects-exceptions = doJailbreak super.fused-effects-exceptions;
-> +
+> diff --git a/pkgs/applications/misc/sweethome3d/default.nix b/pkgs/applications/misc/sweethome3d/default.nix
+> @@ -3,7 +3,7 @@
+>  , fetchurl
+>  , makeWrapper
+>  , makeDesktopItem
+> -, jdk
+> +, jdk19
 
-alright, will adjust accordingly
+that would work, too

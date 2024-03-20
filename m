@@ -1,27 +1,17 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] payme: fix version number string
-Date: Wed, 20 Mar 2024 15:46:07 +0000
-Message-ID: <297480.rc1532337421@nixpkgs.nixlore.dev>
-In-Reply-To: <297480.patch.39b733e65229@nixpkgs.nixlore.dev>
-References: <297480@nixpkgs.nixlore.dev> <297480.patch.39b733e65229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/67] Avoid top-level `with` in `pkgs/development`
+Date: Wed, 20 Mar 2024 15:46:36 +0000
+Message-ID: <297289.c2009893061@nixpkgs.nixlore.dev>
+In-Reply-To: <297289@nixpkgs.nixlore.dev>
+References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297480#discussion_r1532337421
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289#issuecomment-2009893061
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/payme/package.nix b/pkgs/by-name/pa/payme/package.nix
-> @@ -13,6 +13,13 @@ buildGoModule rec {
->  
->    vendorHash = null;
->  
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.gitRefName=v${version}"
-> +    "-X main.gitCommit=416d53e3f518898a0411889a5af08e8d9858e70e"
+> It does _not_ correspond to the previous semantics – otherwise this change would be pointless. With this change the “imported” symbols will shadow existing symbols of the same name when they didn't before. It needs to be verified that this isn't the case anywhere. Notably, the other approach wouldn't have this problem (but the inflated diff you mention).
 
-I'm not sure if hard coding the commit here is a great idea.
-This is probably pretty easy to overlook and probably (i'm not sure on that?) can't get updated by r-ryantm
+Yeah, this change in meaning is exactly the point of this pr, isn’t it? I think both approaches need to verify that no shadowing is happening. In the one approach we need to check that no inherit statement introduces shadowing in the other approach we need to check that we nowhere use `bar.foo` even though there is also `foo` in scope. The inherit statement has the slight advantage that we only need to check it for that statement while in theory the qualified approach needs to be checked at every usage site.

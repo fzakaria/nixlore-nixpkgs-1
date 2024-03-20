@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igir: 2.5.2 -> 2.6.0
-Date: Wed, 20 Mar 2024 02:08:06 +0000
-Message-ID: <297332.patch.fb6044c8d262@nixpkgs.nixlore.dev>
-In-Reply-To: <297332@nixpkgs.nixlore.dev>
-References: <297332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.systemd-initrd-luks-fido2: fix test on aarch64-linux
+Date: Wed, 20 Mar 2024 02:12:21 +0000
+Message-ID: <297308.c2008566673@nixpkgs.nixlore.dev>
+In-Reply-To: <297308@nixpkgs.nixlore.dev>
+References: <297308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297332/commits/fb6044c8d2624261522becdaebf8ab280ccd8cf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297308#issuecomment-2008566673
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is the error message on fail:
+> `qemu-system-aarch64: -device canokey,file=/tmp/canokey-file: Warning: speed mismatch trying to attach usb device "CanoKey QEMU" (full speed) to bus "usb0.0", port "3" (high speed)`
 
-diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-index 892b18414630..83be2d8c5097 100644
---- a/pkgs/by-name/ig/igir/package.nix
-+++ b/pkgs/by-name/ig/igir/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "igir";
--  version = "2.5.2";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "emmercm";
-     repo = "igir";
-     rev = "v${version}";
--    hash = "sha256-z70oPKUTVKWQ/BME2ourQZWNmFYRTvSRs+2mKVfoIh8=";
-+    hash = "sha256-yW2lInIUfexFvIeiadM2A9qXmWOVClh1pVXS93pbH8I=";
-   };
- 
--  npmDepsHash = "sha256-lTqAUtUv0WmS/TUkPZQyCOYhY5BFz4ZCXqJN5I6l/cI=";
-+  npmDepsHash = "sha256-5Xp3vRW0tZXEN0n1IqrnPXYnMM+25diSKrG1ba/ZWns=";
- 
-   # I have no clue why I have to do this
-   postPatch = ''
+https://logs.ofborg.org/?key=nixos/nixpkgs.97238&attempt_id=1159be80-378f-4fd0-8831-3bb50ab4680b
+
+My Understanding of the Issue is: The test failed because `qemu-system-aarch64` apparently has different USB controllers enabled by default, resulting in a "speed mismatch" between the USB controller and CanoKey that only occurred on aarch64.
+I could reproduce the issue on x86_64 by enabling the EHCI controller and then fix the issue by specifying which USB bus to use for the CanoKey.
+This didn't fully fix the issue on my first attempt, because the UCHI controller enabled by `-usb` doesn't have the same bus name on `aarch64` and `x86_64`. While `bus=usb-bus.0` worked on `x86_64`, 
+> `qemu-system-aarch64: -device canokey,bus=usb-bus.0,file=/tmp/canokey-file: Bus 'usb-bus.0' not found`
+
+https://logs.ofborg.org/?attempt_id=cdeb56ee-920d-4755-b173-9ae78d61ce68&key=nixos%2Fnixpkgs.297238
+
+The final solution now manually enables the OHCI controller (which is similar UHCI, idk) and assigns it the `id` aka bus name `usb-bus`, so it works the same under both architectures.

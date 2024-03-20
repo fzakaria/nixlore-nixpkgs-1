@@ -1,33 +1,17 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "nueidris" <nueidris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: migrate lib.trivial to use doc-comments
-Date: Wed, 20 Mar 2024 01:19:32 +0000
-Message-ID: <297270.rc1531416072@nixpkgs.nixlore.dev>
-In-Reply-To: <297270.patch.79c438e65a6f@nixpkgs.nixlore.dev>
-References: <297270@nixpkgs.nixlore.dev> <297270.patch.79c438e65a6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mozjpeg-lossless-optimization: init at 1.1.3
+Date: Wed, 20 Mar 2024 01:23:58 +0000
+Message-ID: <297297.c2008509174@nixpkgs.nixlore.dev>
+In-Reply-To: <297297@nixpkgs.nixlore.dev>
+References: <297297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297270#discussion_r1531416072
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297297#issuecomment-2008509174
+X-GitHub-Login: nueidris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -329,36 +645,70 @@ in {
-> [...]
-> +
-> +    : 1\. Function argument
-> +
-> +    `msg`
-> +
-> +    : 2\. Function argument
-> +
-> +    # Type
+> Thanks for the contribution! Please note that the maintainer commit should be a separate commit (that comes first), with the message `maintainers: add neuidris`. Also some feedback below:
 
-```suggestion
-    `val`
-
-    : Value to return as-is.
-
-    # Type
-```
+Thank you for your fast response. Changes made.

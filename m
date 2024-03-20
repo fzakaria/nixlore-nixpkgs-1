@@ -1,43 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.whoosh: normalize pname
-Date: Wed, 20 Mar 2024 08:39:07 +0000
-Message-ID: <297016.c2009037184@nixpkgs.nixlore.dev>
-In-Reply-To: <297016@nixpkgs.nixlore.dev>
-References: <297016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciiquarium-transparent: unstable-2023-02-19 -> 1.3
+Date: Wed, 20 Mar 2024 09:04:12 +0000
+Message-ID: <296976.merged.1710925452@nixpkgs.nixlore.dev>
+In-Reply-To: <296976@nixpkgs.nixlore.dev>
+References: <296976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297016#issuecomment-2009037184
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296976
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  25 packages built:
-
-- agda-pkg
-- agda-pkg.dist
-- datalad
-- datalad.dist
-- mailman-web
-- mailman-web.dist
-- paperless-ngx
-- paperwork
-- paperwork.dist
-- papis (python311Packages.papis)
-- papis.dist (python311Packages.papis.dist)
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python311Packages.paperwork-backend
-- python311Packages.paperwork-backend.dist
-- python311Packages.paperwork-shell
-- python311Packages.paperwork-shell.dist
-- python311Packages.ponywhoosh
-- python311Packages.ponywhoosh.dist
-- python311Packages.whoosh
-- python311Packages.whoosh.dist
-- python312Packages.papis
-- python312Packages.papis.dist
-- python312Packages.whoosh
-- python312Packages.whoosh.dist
+Merged into master as 8a6a0609a0aa61f46fa36e8a628862ebbddc729f.

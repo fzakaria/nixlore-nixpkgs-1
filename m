@@ -1,31 +1,49 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ddcci-driver
-Date: Wed, 20 Mar 2024 10:10:56 +0000
-Message-ID: <297312.c2009193890@nixpkgs.nixlore.dev>
-In-Reply-To: <297312@nixpkgs.nixlore.dev>
-References: <297312@nixpkgs.nixlore.dev>
+Subject: Build failure: firefox (-devedition) with ca-derivations and contentAddressedByDefault
+Date: Wed, 20 Mar 2024 10:11:42 +0000
+Message-ID: <297423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297312#issuecomment-2009193890
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297423
+X-GitHub-Login: pillowtrucker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/ddcci-driver-linux/ddcci-driver-linux/-/merge_requests/15/diffs
-This should do. Build works. Still have to try the result.
-@Krutonium, you can try the fix with this and tell me if it works, if you want:
-```nix
-  boot.extraModulePackages = with config.boot.kernelPackages; [
-    (
-      ddcci-driver.overrideAttrs (old: {
-        patches = [
-          (pkgs.fetchpatch {
-            url = "https://gitlab.com/Sweenu/ddcci-driver-linux/-/commit/7f851f5fb8fbcd7b3a93aaedff90b27124e17a7e.patch";
-            hash = "sha256-Y1ktYaJTd9DtT/mwDqtjt/YasW9cVm0wI43wsQhl7Bg=";
-          })
-        ];
-      })
-    )
-  ];
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. nixpkgs.config.contentAddressedByDefault = true;
+2. programs.firefox.package = pkgs.wrapFirefox pkgs.firefox-devedition-unwrapped {};
+3. try to build
+
+### Build log
+
 ```
+error: derivation contains an illegal reference specifier '/1bvljsyksz1ppvcn25gs1jbdbb0qp0a3j65js5vhc7hmd22pwp1a
+```
+
+### Additional context
+I also have march/mtune set and can't/won't use firefox-bin
+```nix
+  nixpkgs.hostPlatform = {
+    gcc.arch = "znver3";
+    gcc.tune = "znver3";
+    system = "x86_64-linux";
+  };
+```
+
+### Notify maintainers
+@jopejoe1 @mweinelt @lovesegfault 
+
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297423

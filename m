@@ -1,29 +1,21 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vidmerger: init at 0.3.2
-Date: Tue, 19 Mar 2024 23:56:47 +0000
-Message-ID: <297266.rc1531287536@nixpkgs.nixlore.dev>
-In-Reply-To: <297266.rc1531260990@nixpkgs.nixlore.dev>
-References: <297266@nixpkgs.nixlore.dev> <297266.rc1531260990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clangbuildanalyzer: init at 1.5.0
+Date: Wed, 20 Mar 2024 00:00:50 +0000
+Message-ID: <297102.r1947635334@nixpkgs.nixlore.dev>
+In-Reply-To: <297102@nixpkgs.nixlore.dev>
+References: <297102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297266#discussion_r1531287536
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297102#pullrequestreview-1947635334
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vidmerger/package.nix b/pkgs/by-name/vi/vidmerger/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  buildInputs = [
-> +    ffmpeg
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Merge video & audio files via CLI ";
-> +    homepage = "https://github.com/TGotwig/vidmerger";
-> +    license = licenses.unfree;
+Approved.
 
-@eclairevoyant I already changed the `license` to `mit`. I searched where this package is already available on other package managers and registries and I found it's marked as MIT in `crates.io` and in the `aur` it' s also marked as MIT (As shown in the provided in the screenshot bellow).
+Looks lovely and I manually confirmed aarch64-darwin build (since ofborg has not yet gotten to it)
 
-![image](https://github.com/NixOS/nixpkgs/assets/88513682/2d147ea3-b313-470f-9874-51fa1a2b08df)
+Thank you!
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>

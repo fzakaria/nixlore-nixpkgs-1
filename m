@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.botocore-stubs: 1.34.66 -> 1.34.67
-Date: Wed, 20 Mar 2024 21:35:11 +0000
-Message-ID: <297540.patch.6a34e873ae47@nixpkgs.nixlore.dev>
-In-Reply-To: <297540@nixpkgs.nixlore.dev>
-References: <297540@nixpkgs.nixlore.dev>
+Subject: Re: mopidy-with-extensions has a package collision
+Date: Wed, 20 Mar 2024 21:37:29 +0000
+Message-ID: <297539.c2010684022@nixpkgs.nixlore.dev>
+In-Reply-To: <297539@nixpkgs.nixlore.dev>
+References: <297539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297540/commits/6a34e873ae472ca131d5e6ecedb48467e0a341cd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297539#issuecomment-2010684022
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This has nothing to do with my commit, which has 0 rebuilds (see #233976).
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index c0de8899a4b3..8a07d01a7a09 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.34.66";
-+  version = "1.34.67";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-paoSQMPIzMYtQ5FjlZQ4lq+oE5ncXUIDEnzA/7og+Zk=";
-+    hash = "sha256-ventoBzkmDwt3pQ68lRo6lb2dxUapTOqo5du41xuN7c=";
-   };
- 
-   nativeBuildInputs = [
+For the error log, I wonder why there are `-aarch64-unknown-linux-gnu` suffixes on an `x86_64-linux` system. I'm not a `deploy-rs` user, but it's possible that there are exotic configurations there that don't work.

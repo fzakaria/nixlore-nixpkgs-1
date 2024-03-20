@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 1.2.296 -> 1.2.297
-Date: Wed, 20 Mar 2024 07:41:58 +0000
-Message-ID: <297404.patch.f5f9c5bee794@nixpkgs.nixlore.dev>
-In-Reply-To: <297404@nixpkgs.nixlore.dev>
-References: <297404@nixpkgs.nixlore.dev>
+Subject: Verify font configuration
+Date: Wed, 20 Mar 2024 07:51:23 +0000
+Message-ID: <297405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297404/commits/f5f9c5bee7948ec3eb37076e8e6acbbb0eb865d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297405
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/werf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index 85b97faabd3d..27e527b97066 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "werf";
--  version = "1.2.296";
-+  version = "1.2.297";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    hash = "sha256-D0bWva6Y0x9uMdKMONsiGC3SV2ktGPzfMq9BELqgk3E=";
-+    hash = "sha256-AFuEpMSsfwjqoiLCiSyXecIe/UA72BEHs+kUaUtZU2U=";
-   };
- 
--  vendorHash = "sha256-6q13vMxu0iQgaXS+Z6V0jjSIhxMscw6sLANzK07gAlI=";
-+  vendorHash = "sha256-mOHrNXaLnTt0WRVJI8GD48pxLvbSa6oWoxa4YFaIA6Y=";
- 
-   proxyVendor = true;
- 
+Currently there does not seem to be any way to ensure that a font configuration is valid. For example, setting `fonts.fontconfig.defaultFonts.serif = ["DeijaVu Sans"]` (note the extra "i") will presumably break the configuration in hard-to-debug ways. It would be good if options like this were tied more strongly to the actual names of the fonts, such that these issues could be caught at build time.
+
+A couple of ways this could be done:
+
+- Each font in a font package could have naming information which could be referenced in the configuration, for example `pkgs.dejavu_fonts.dejavu_sans.name` or `pkgs.dejavu_fonts.names.dejavu_sans`. This would allow users to avoid magic values, but would leave open the possibility of having an invalid configuration.
+- After compiling the fontconfig configuration, the builder could verify that each font referenced is valid. This would force fixing any invalid configuration, but would not (on its own) avoid magic values.
+
+Since the above are complementary, they would both improve the situation, either singly or together.
+
+### Steps to reproduce
+
+See above.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.22, NixOS, 24.05 (Uakari), 24.05pre598085.c75037bbf909`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297405

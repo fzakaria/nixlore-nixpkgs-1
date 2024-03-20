@@ -1,8 +1,8 @@
 From: "Stzx" <Stzx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] protoc-gen-{tonic,prost,prost-{serde,crate}}: * -> latest
-Date: Wed, 20 Mar 2024 10:35:11 +0000
-Message-ID: <296892.closed.1710930911@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 10:47:44 +0000
+Message-ID: <296892.reopened.1710931664@nixpkgs.nixlore.dev>
 In-Reply-To: <296892@nixpkgs.nixlore.dev>
 References: <296892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

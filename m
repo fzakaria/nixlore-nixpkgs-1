@@ -1,78 +1,48 @@
-From: "Lucas DE ANGELIS" <deangelis.lucas@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.mkdocs-autolinks-plugin: init at 0.7.1
-Date: Wed, 20 Mar 2024 13:05:27 +0000
-Message-ID: <297453.patch.c0c089e8c615@nixpkgs.nixlore.dev>
-In-Reply-To: <297453@nixpkgs.nixlore.dev>
-References: <297453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] upiano: allow later textual releases
+Date: Wed, 20 Mar 2024 13:09:13 +0000
+Message-ID: <297454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297453/commits/c0c089e8c6153b4c21fad5b60d9187df5c8cccfb
-X-GitHub-Login: lucas-deangelis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297454
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mkdocs-autolinks-plugin/default.nix       | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix
+## Description of changes
+Fix build (https://hydra.nixos.org/build/252537236)
 
-diff --git a/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix b/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix
-new file mode 100644
-index 000000000000..35d3e5c9cc16
---- /dev/null
-+++ b/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, mkdocs
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mkdocs-autolinks-plugin";
-+  version = "0.7.1";
-+  pyproject = true;
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "zachhannum";
-+    repo = "mkdocs-autolinks-plugin";
-+    # The commit messages mention version 0.7.1, but the tag is v_071.
-+    rev = "e2b649eb4db23459bcec121838f27c92c81f9ce1";
-+    hash = "sha256-mEbuB9VwK7po1TqtJfBSkItOVlI3/W3nD2LYRHgPpTA=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [ mkdocs ];
-+
-+  # Module has no tests.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "mkdocs_autolinks_plugin" ];
-+
-+  meta = with lib; {
-+    description = "An MkDocs plugin that simplifies relative linking between documents";
-+    homepage = "https://github.com/zachhannum/mkdocs-autolinks-plugin";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ lucas-deangelis ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e54f1468353..cdb4fa64d123 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7324,6 +7324,7 @@ self: super: with self; {
-   mizani = callPackage ../development/python-modules/mizani { };
- 
-   mkdocs = callPackage ../development/python-modules/mkdocs { };
-+  mkdocs-autolinks-plugin = callPackage ../development/python-modules/mkdocs-autolinks-plugin { };
-   mkdocs-autorefs = callPackage ../development/python-modules/mkdocs-autorefs { };
-   mkdocs-drawio-exporter = callPackage ../development/python-modules/mkdocs-drawio-exporter { };
-   mkdocs-exclude = callPackage ../development/python-modules/mkdocs-exclude { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297454
+base-commit: 66e2e75c671f9a674a28d340e59a0157efb6f905

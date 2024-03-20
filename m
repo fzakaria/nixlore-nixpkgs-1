@@ -1,49 +1,108 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] logisim,logisim-evolution,mars-mips: add darwin bundle
-Date: Wed, 20 Mar 2024 05:38:57 +0000
-Message-ID: <297381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] logisim-evolution: add darwin bundle
+Date: Wed, 20 Mar 2024 05:38:58 +0000
+Message-ID: <297381.patch.c87d0c29eeb4@nixpkgs.nixlore.dev>
+In-Reply-To: <297381@nixpkgs.nixlore.dev>
+References: <297381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297381/commits/c87d0c29eeb42f5b9349c32b317cff885f2e123b
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Minor refactors as well
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../logic/logisim-evolution/default.nix       | 56 ++++++++++++-------
+ 1 file changed, 36 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297381
-base-commit: 3181ad45184990360683f81242d1a1a95868ca85
+diff --git a/pkgs/applications/science/logic/logisim-evolution/default.nix b/pkgs/applications/science/logic/logisim-evolution/default.nix
+index b83302b6ea37..3d86c8cafdbc 100644
+--- a/pkgs/applications/science/logic/logisim-evolution/default.nix
++++ b/pkgs/applications/science/logic/logisim-evolution/default.nix
+@@ -1,25 +1,45 @@
+-{ lib, stdenv, fetchurl, jre, makeWrapper, copyDesktopItems, makeDesktopItem, unzip }:
++{ lib
++, stdenv
++, fetchurl
++, jre
++, makeBinaryWrapper
++, copyDesktopItems
++, makeDesktopItem
++, desktopToDarwinBundle
++, unzip
++}:
+ 
+-stdenv.mkDerivation rec {
++let
++  icon = fetchurl {
++    url = "https://github.com/logisim-evolution/logisim-evolution/raw/9e0afa3cd6a8bfa75dab61830822cde83c70bb4b/artwork/logisim-evolution-icon.svg";
++    hash = "sha256-DNRimhNFt6jLdjqv7o2cNz38K6XnevxD0rGymym3xBs=";
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "logisim-evolution";
+   version = "3.8.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/logisim-evolution/logisim-evolution/releases/download/v${version}/logisim-evolution-${version}-all.jar";
+-    sha256 = "sha256-TFm+fa3CMp0OMhnKBc6cLIWGQbIG/OpOOCG7ea7wbCw=";
++    url = "https://github.com/logisim-evolution/logisim-evolution/releases/download/v${finalAttrs.version}/logisim-evolution-${finalAttrs.version}-all.jar";
++    hash = "sha256-TFm+fa3CMp0OMhnKBc6cLIWGQbIG/OpOOCG7ea7wbCw=";
+   };
+-
+   dontUnpack = true;
+ 
+-  nativeBuildInputs = [ makeWrapper copyDesktopItems unzip ];
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    copyDesktopItems
++    unzip
++  ] ++ lib.optionals stdenv.isDarwin [
++    desktopToDarwinBundle
++  ];
+ 
+   desktopItems = [
+     (makeDesktopItem {
+-      name = pname;
++      name = "logisim-evolution";
+       desktopName = "Logisim-evolution";
+       exec = "logisim-evolution";
+       icon = "logisim-evolution";
+-      comment = meta.description;
++      comment = finalAttrs.meta.description;
+       categories = [ "Education" ];
+     })
+   ];
+@@ -29,23 +49,19 @@ stdenv.mkDerivation rec {
+ 
+     mkdir -p $out/bin
+     makeWrapper ${jre}/bin/java $out/bin/logisim-evolution --add-flags "-jar $src"
+-
+-    # Create icons
+-    unzip $src "resources/logisim/img/*"
+-    for size in 16 32 48 128 256; do
+-      install -D "./resources/logisim/img/logisim-icon-$size.png" "$out/share/icons/hicolor/''${size}x''${size}/apps/logisim-evolution.png"
+-    done
++    install -Dm444 ${icon} $out/share/icons/hicolor/scalable/apps/logisim-evolution.svg
+ 
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/logisim-evolution/logisim-evolution/releases/tag/v${finalAttrs.version}";
+     homepage = "https://github.com/logisim-evolution/logisim-evolution";
+     description = "Digital logic designer and simulator";
+     mainProgram = "logisim-evolution";
+-    maintainers = with maintainers; [ emilytrau ];
+-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
++    maintainers = with lib.maintainers; [ emilytrau ];
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.unix;
+   };
+-}
++})

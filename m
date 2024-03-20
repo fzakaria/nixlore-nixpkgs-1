@@ -1,25 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages/aliases: init
-Date: Wed, 20 Mar 2024 06:40:56 +0000
-Message-ID: <297218.c2008739597@nixpkgs.nixlore.dev>
-In-Reply-To: <297218@nixpkgs.nixlore.dev>
-References: <297218@nixpkgs.nixlore.dev>
+Subject: Re: envsubst segfaults on startup
+Date: Wed, 20 Mar 2024 06:41:12 +0000
+Message-ID: <297339.c2008739813@nixpkgs.nixlore.dev>
+In-Reply-To: <297339@nixpkgs.nixlore.dev>
+References: <297339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297218#issuecomment-2008739597
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297339#issuecomment-2008739813
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It will make us lazy and reduce pressure to complete the migration to autoAddDriverRunpathHook.
+I cannot reproduce this on x86_64-linux for the commit you've bisected nor on 30bbf09a961aa1f9a96536fec438f8e37c3e34be.
+On both commits I get the following path:
+```
+$ nix-build -A envsubst
+/nix/store/cr7yw91iin64frbwaa8mq9j97b5y84lx-envsubst-1.4.2
+```
+which was build with Go 1.21.8:
+```sh
+$ nix run .#go -- version result/bin/envsubst 
+result/bin/envsubst: go1.21.8
+```
+and does not panic when invoked:
+```sh
+$ ./result/bin/envsubst 
+Usage: envsubst [options...] <input>
+Options:
+  -i         Specify file input, otherwise use last argument as input file.
+             If no input file is specified, read from stdin.
+  -o         Specify file output. If none is specified, write to stdout.
+  -no-digit  Do not replace variables starting with a digit. e.g. $1 and ${1}
+  -no-unset  Fail if a variable is not set.
+  -no-empty  Fail if a variable is set but empty.
+  -fail-fast Fail on first error otherwise display all failures if restrictions are set.
+```
+What is your platform?
 
-I'm fully committed to seeing this through
-
-> While in the midst of completing this migration, someone may come upon aliases.nix and start adding other things to it, extending the lifespan of scaffolding that ought to be temporary.
-
-This is also necessary for out-of-tree code.
-
-> Support for aliasing introduces complexity to cudaPackages for users and maintainers. Introducing a dependency on a new binary config flag doubles the total number configuration settings that we must support.
-
-Agreed. But it's a necessary evil.
+Also, please provide the full error output.

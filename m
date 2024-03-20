@@ -1,15 +1,15 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zeek 6.0.2 on Darwin aarch64
-Date: Tue, 19 Mar 2024 22:56:32 +0000
-Message-ID: <289960.closed.1710888992@nixpkgs.nixlore.dev>
-In-Reply-To: <289960@nixpkgs.nixlore.dev>
-References: <289960@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build flutter app with flutter 3.19 new Gradle structure
+Date: Wed, 20 Mar 2024 09:18:41 +0000
+Message-ID: <289936.c2009098399@nixpkgs.nixlore.dev>
+In-Reply-To: <289936@nixpkgs.nixlore.dev>
+References: <289936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289960
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289936#issuecomment-2009098399
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@FlafyDev Did you find anything to fix the problem?

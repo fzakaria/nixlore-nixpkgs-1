@@ -1,49 +1,16 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "MoritzR" <MoritzR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.batchspawner: enable tests
-Date: Wed, 20 Mar 2024 13:26:06 +0000
-Message-ID: <297455.patch.f888753776bc@nixpkgs.nixlore.dev>
-In-Reply-To: <297455@nixpkgs.nixlore.dev>
-References: <297455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: fix darwin signing failure
+Date: Wed, 20 Mar 2024 13:28:08 +0000
+Message-ID: <297089.c2009566572@nixpkgs.nixlore.dev>
+In-Reply-To: <297089@nixpkgs.nixlore.dev>
+References: <297089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297455/commits/f888753776bccfcc8616e400aac823c651fb83ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297089#issuecomment-2009566572
+X-GitHub-Login: MoritzR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/batchspawner/default.nix         | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/batchspawner/default.nix b/pkgs/development/python-modules/batchspawner/default.nix
-index 9e54f054e005..87c6aa2cafbf 100644
---- a/pkgs/development/python-modules/batchspawner/default.nix
-+++ b/pkgs/development/python-modules/batchspawner/default.nix
-@@ -6,6 +6,8 @@
- , jinja2
- , jupyterhub
- , pythonOlder
-+, pytest-asyncio
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -32,8 +34,15 @@ buildPythonPackage rec {
-     jupyterhub
-   ];
- 
--  # Tests require a job scheduler e.g. slurm, pbs, etc.
--  doCheck = false;
-+  preCheck = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "--cov=batchspawner" ""
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "batchspawner"
+With `nixpkgs-review pr 297089` was was able to build and run drawio on my mac.
+So for me this PR works well! 👍

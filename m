@@ -1,49 +1,90 @@
-From: "tsunaminoai" <tsunaminoai@users.noreply.github.com>
+From: "Tsunami Noai" <spam@falseblue.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Taskopen: 1.1.5 -> 2.0.1
-Date: Wed, 20 Mar 2024 14:52:40 +0000
-Message-ID: <297473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update taskopen to version v2.0.1 using nim
+Date: Wed, 20 Mar 2024 14:52:41 +0000
+Message-ID: <297473.patch.45983b35460a@nixpkgs.nixlore.dev>
+In-Reply-To: <297473@nixpkgs.nixlore.dev>
+References: <297473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297473/commits/45983b35460a016ccc01dfdef55f99b41e8105f6
 X-GitHub-Login: tsunaminoai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated taskopen to v2.0.1 which is written in nim. Also updated package homepage to reflect code maintainer's new github URL.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/taskopen/default.nix | 45 ++++++++++++---------
+ 1 file changed, 25 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297473
-base-commit: 16b73e86cf4af72b8d530e77f04ebfcbc7b5cfe1
+diff --git a/pkgs/applications/misc/taskopen/default.nix b/pkgs/applications/misc/taskopen/default.nix
+index ee40e19261a9..540003c88e59 100644
+--- a/pkgs/applications/misc/taskopen/default.nix
++++ b/pkgs/applications/misc/taskopen/default.nix
+@@ -1,42 +1,47 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, which, perl, perlPackages }:
+-
+-stdenv.mkDerivation rec {
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  makeWrapper,
++  darwin,
++}:
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "taskopen";
+-  version = "1.1.5";
++
++  version = "v2.0.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "ValiValpas";
++    owner = "jschlatow";
+     repo = "taskopen";
+-    rev = "v${version}";
+-    sha256 = "sha256-/xf7Ph2KKiZ5lgLKk95nCgw/z9wIBmuWf3QGaNebgHg=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Gy0QS+FCpg5NGSctVspw+tNiBnBufw28PLqKxnaEV7I=";
+   };
+ 
++  sourceRoot = "${finalAttrs.src.name}/";
++
+   postPatch = ''
+     # We don't need a DESTDIR and an empty string results in an absolute path
+     # (due to the trailing slash) which breaks the build.
+     sed 's|$(DESTDIR)/||' -i Makefile
+   '';
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ which ]
+-    ++ (with perlPackages; [ JSON perl ]);
++  nativeBuildInputs = [makeWrapper];
++  buildInputs = [nim git];
+ 
+-  installPhase = ''
+-    make PREFIX=$out
+-    make PREFIX=$out install
++  buildPhase = ''
++    export HOME=$(pwd)
+   '';
+ 
+-  postFixup = ''
+-    wrapProgram $out/bin/taskopen \
+-         --set PERL5LIB "$PERL5LIB"
++  installPhase = ''
++    make PREFIX=$out install
+   '';
+ 
+   meta = with lib; {
+     description = "Script for taking notes and open urls with taskwarrior";
+     mainProgram = "taskopen";
+-    homepage = "https://github.com/ValiValpas/taskopen";
+-    platforms = platforms.linux;
++    homepage = "https://github.com/jschlatow/taskopen";
++    platforms = platforms.linux ++ platforms.darwin;
+     license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.winpat ];
++    maintainers = [maintainers.winpat];
+   };
+-}
++})

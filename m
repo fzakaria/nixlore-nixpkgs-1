@@ -1,17 +1,15 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercure: 0.15.9 -> 0.15.10
-Date: Wed, 20 Mar 2024 09:44:41 +0000
-Message-ID: <297357.r1948380108@nixpkgs.nixlore.dev>
-In-Reply-To: <297357@nixpkgs.nixlore.dev>
-References: <297357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] primecount: 7.10 -> 7.11
+Date: Wed, 20 Mar 2024 09:44:55 +0000
+Message-ID: <297271.c2009145666@nixpkgs.nixlore.dev>
+In-Reply-To: <297271@nixpkgs.nixlore.dev>
+References: <297271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297357#pullrequestreview-1948380108
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297271#issuecomment-2009145666
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gaelreyrol <gaelreyrol@users.noreply.github.com>
+Please Darwin users I need help

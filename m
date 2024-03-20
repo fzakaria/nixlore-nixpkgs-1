@@ -1,26 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.fused-effects: jailbreak + unbreak dependents
-Date: Wed, 20 Mar 2024 13:32:31 +0000
-Message-ID: <297228.rc1532087680@nixpkgs.nixlore.dev>
-In-Reply-To: <297228@nixpkgs.nixlore.dev>
-References: <297228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: fix darwin signing failure
+Date: Wed, 20 Mar 2024 13:32:36 +0000
+Message-ID: <297089.merged.1710941556@nixpkgs.nixlore.dev>
+In-Reply-To: <297089@nixpkgs.nixlore.dev>
+References: <297089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297228#discussion_r1532087680
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297089
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-> @@ -108,6 +108,11 @@ self: super: {
->    # Jailbreaks for servant <0.20
->    servant-lucid = doJailbreak super.servant-lucid;
-> 
-> +  # support for transformers >= 0.6
-> +  fused-effects-random = doJailbreak super.fused-effects-random;
-> +  fused-effects-readline = doJailbreak super.fused-effects-readline;
-> +  fused-effects-exceptions = doJailbreak super.fused-effects-exceptions;
-> +
-
-Is there a reason not to put this in configuration-common.nix? I guess it would also be needed in future ghc versions.
+Merged into master as c22bcf97e26a3b79353ea5097b2b6e7ae293cb34.

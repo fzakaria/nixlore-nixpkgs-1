@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.tyxml:_4.5.0_=E2=86=92_4.6.0?=
-Date: Wed, 20 Mar 2024 06:01:43 +0000
-Message-ID: <295591.merged.1710914503@nixpkgs.nixlore.dev>
-In-Reply-To: <295591@nixpkgs.nixlore.dev>
-References: <295591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sddm: add support for kwin_wayland
+Date: Wed, 20 Mar 2024 06:02:48 +0000
+Message-ID: <295839.c2008708997@nixpkgs.nixlore.dev>
+In-Reply-To: <295839@nixpkgs.nixlore.dev>
+References: <295839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295591
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295839#issuecomment-2008708997
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f224bf319635a9fc4339683f5f7fa06602a899a8.
+Seems to work fine here. Let's try it.

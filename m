@@ -1,17 +1,19 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.signify: 0.5.2 -> 0.6.0
-Date: Wed, 20 Mar 2024 02:05:16 +0000
-Message-ID: <296693.r1947843079@nixpkgs.nixlore.dev>
-In-Reply-To: <296693@nixpkgs.nixlore.dev>
-References: <296693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-03-15
+Date: Wed, 20 Mar 2024 05:23:17 +0000
+Message-ID: <296789.r1947964407@nixpkgs.nixlore.dev>
+In-Reply-To: <296789@nixpkgs.nixlore.dev>
+References: <296789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296693#pullrequestreview-1947843079
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296789#pullrequestreview-1947964407
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: baloo <baloo@users.noreply.github.com>
+Lts variant lgtm
+
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

@@ -1,57 +1,59 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] logisim: add darwin bundle
-Date: Wed, 20 Mar 2024 05:38:59 +0000
-Message-ID: <297381.patch.0d9610c56f50@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mars-mips: add darwin bundle
+Date: Wed, 20 Mar 2024 05:39:00 +0000
+Message-ID: <297381.patch.52be0c1eb8d5@nixpkgs.nixlore.dev>
 In-Reply-To: <297381@nixpkgs.nixlore.dev>
 References: <297381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297381/commits/0d9610c56f50310b165d10c9a93f164875a8418e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297381/commits/52be0c1eb8d5f77f831fdc5c06fe68f22cae1fc0
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/logisim/default.nix         | 44 ++++++++++++-------
- 1 file changed, 29 insertions(+), 15 deletions(-)
+ pkgs/development/tools/mars-mips/default.nix | 64 +++++++++++++-------
+ 1 file changed, 42 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/logisim/default.nix b/pkgs/applications/science/logic/logisim/default.nix
-index 7d298b3c98ad..d278f1e78468 100644
---- a/pkgs/applications/science/logic/logisim/default.nix
-+++ b/pkgs/applications/science/logic/logisim/default.nix
-@@ -1,25 +1,39 @@
--{ lib, stdenv, fetchurl, jre, makeWrapper, copyDesktopItems, makeDesktopItem, unzip }:
+diff --git a/pkgs/development/tools/mars-mips/default.nix b/pkgs/development/tools/mars-mips/default.nix
+index 80f80ca73418..66b9684175c3 100644
+--- a/pkgs/development/tools/mars-mips/default.nix
++++ b/pkgs/development/tools/mars-mips/default.nix
+@@ -1,25 +1,42 @@
+-{ lib, stdenvNoCC, fetchurl, makeWrapper, copyDesktopItems, makeDesktopItem, unzip, imagemagick, jre }:
 +{ lib
 +, stdenv
 +, fetchurl
-+, jre
 +, makeBinaryWrapper
 +, copyDesktopItems
 +, makeDesktopItem
 +, desktopToDarwinBundle
 +, unzip
++, imagemagick
++, jre
 +}:
  
--stdenv.mkDerivation rec {
+-stdenvNoCC.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "logisim";
-   version = "2.7.1";
+   pname = "mars-mips";
+   version = "4.5";
  
    src = fetchurl {
--    url = "mirror://sourceforge/project/circuit/${lib.versions.majorMinor version}.x/${version}/logisim-generic-${version}.jar";
--    sha256 = "1hkvc9zc7qmvjbl9579p84hw3n8wl3275246xlzj136i5b0phain";
-+    url = "mirror://sourceforge/project/circuit/${lib.versions.majorMinor finalAttrs.version}.x/${finalAttrs.version}/logisim-generic-${finalAttrs.version}.jar";
-+    hash = "sha256-Nip4wSrRjCA/7YaIcsSgHNnBIUE3nZLokrviw35ie8I=";
+-    url = "https://courses.missouristate.edu/KenVollmar/MARS/MARS_${lib.replaceStrings ["."] ["_"] version}_Aug2014/Mars${lib.replaceStrings ["."] ["_"] version}.jar";
+-    sha256 = "15kh1fahkkbbf4wvb6ijzny4fi5dh4pycxyzp5325dm2ddkhnd5c";
++    url = "https://courses.missouristate.edu/KenVollmar/MARS/MARS_${lib.replaceStrings ["."] ["_"] finalAttrs.version}_Aug2014/Mars${lib.replaceStrings ["."] ["_"] finalAttrs.version}.jar";
++    hash = "sha256-rDQLZ2uitiJGud935i+BrURHvP0ymrU5cWvNCZULcJY=";
    };
--
+ 
    dontUnpack = true;
  
--  nativeBuildInputs = [ makeWrapper copyDesktopItems unzip ];
+-  nativeBuildInputs = [ makeWrapper copyDesktopItems unzip imagemagick ];
 +  nativeBuildInputs = [
 +    makeBinaryWrapper
 +    copyDesktopItems
 +    unzip
++    imagemagick
 +  ] ++ lib.optionals stdenv.isDarwin [
 +    desktopToDarwinBundle
 +  ];
@@ -59,39 +61,56 @@ index 7d298b3c98ad..d278f1e78468 100644
    desktopItems = [
      (makeDesktopItem {
 -      name = pname;
-+      name = "logisim";
-       desktopName = "Logisim";
-       exec = "logisim";
-       icon = "logisim";
--      comment = meta.description;
++      name = "mars";
+       desktopName = "MARS";
+-      exec = "mars-mips";
+-      icon = "mars-mips";
+-      comment = "An IDE for programming in MIPS assembly language";
++      exec = "Mars";
++      icon = "mars";
 +      comment = finalAttrs.meta.description;
-       categories = [ "Education" ];
+       categories = [ "Development" "IDE" ];
      })
    ];
-@@ -34,19 +48,19 @@ stdenv.mkDerivation rec {
-     unzip $src "resources/logisim/img/*"
-     for size in 16 20 24 48 64 128
-     do
--      install -D "./resources/logisim/img/logisim-icon-$size.png" "$out/share/icons/hicolor/''${size}x''${size}/apps/logisim.png"
-+      install -Dm444 "./resources/logisim/img/logisim-icon-$size.png" "$out/share/icons/hicolor/''${size}x''${size}/apps/logisim.png"
-     done
+@@ -27,25 +44,28 @@ stdenvNoCC.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    export JAR=$out/share/java/${pname}/${pname}.jar
+-    install -D $src $JAR
+-    makeWrapper ${jre}/bin/java $out/bin/${pname} \
++    export JAR=$out/share/java/mars/Mars.jar
++    install -Dm444 $src $JAR
++    makeWrapper ${jre}/bin/java $out/bin/Mars \
+       --add-flags "-jar $JAR"
+ 
+-    unzip ${src} images/MarsThumbnail.gif
+-    mkdir -p $out/share/pixmaps
+-    convert images/MarsThumbnail.gif $out/share/pixmaps/mars-mips.png
++    unzip $src images/MarsThumbnail.gif
++    for size in 16 24 32 48 64 128 256 512
++    do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      convert -resize "$size"x"$size" images/MarsThumbnail.gif $out/share/icons/hicolor/"$size"x"$size"/apps/mars.png
++    done
  
      runHook postInstall
    '';
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "http://www.cburch.com/logisim/";
-     description = "Educational tool for designing and simulating digital logic circuits";
-     mainProgram = "logisim";
--    maintainers = with maintainers; [ emilytrau ];
+     description = "An IDE for programming in MIPS assembly language intended for educational-level use";
+-    mainProgram = "mars-mips";
++    mainProgram = "Mars";
+     homepage = "https://courses.missouristate.edu/KenVollmar/MARS/";
 -    sourceProvenance = with sourceTypes; [ binaryBytecode ];
--    license = licenses.gpl2Plus;
--    platforms = platforms.unix;
-+    maintainers = with lib.maintainers; [ emilytrau ];
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ emilytrau ];
+-    platforms = platforms.all;
 +    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.unix;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ emilytrau ];
++    platforms = lib.platforms.all;
    };
 -}
 +})

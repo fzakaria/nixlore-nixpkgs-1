@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.linkify-it-py: 2.0.2 -> 2.0.3
-Date: Wed, 20 Mar 2024 06:00:55 +0000
-Message-ID: <297385.patch.1f8ee1b6e2f8@nixpkgs.nixlore.dev>
-In-Reply-To: <297385@nixpkgs.nixlore.dev>
-References: <297385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] got: add openssh as input and fix path to the ssh(1) executable
+Date: Wed, 20 Mar 2024 06:04:02 +0000
+Message-ID: <297154.r1947996264@nixpkgs.nixlore.dev>
+In-Reply-To: <297154@nixpkgs.nixlore.dev>
+References: <297154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297385/commits/1f8ee1b6e2f84caf90ad856e3408927d540c41ca
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297154#pullrequestreview-1947996264
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tsutsu3/linkify-it-py/compare/refs/tags/v2.0.2...v2.0.3
+Great find @omar-polo!!
 
-Changelog: https://github.com/tsutsu3/linkify-it-py/blob/v2.0.3/CHANGELOG.md
----
- pkgs/development/python-modules/linkify-it-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Happy to report that the proposed changes work and indeed use ssh from nixpkgs on my aarch64-darwin machine, even though macOS provides ssh at the got hard-coded path `/usr/bin/ssh`.
 
-diff --git a/pkgs/development/python-modules/linkify-it-py/default.nix b/pkgs/development/python-modules/linkify-it-py/default.nix
-index a1bf7547bc6d..cdfacf8f2197 100644
---- a/pkgs/development/python-modules/linkify-it-py/default.nix
-+++ b/pkgs/development/python-modules/linkify-it-py/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "linkify-it-py";
--  version = "2.0.2";
-+  version = "2.0.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "tsutsu3";
-     repo = "linkify-it-py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-e3k2RblqvzWSSIrJL6ib2dxFw7T5vXlN8DrCV1qEr6w=";
-+    hash = "sha256-BLwIityUZDVdSbvTpLf6QUlZUavWzG/45Nfffn18/vU=";
-   };
- 
-   nativeBuildInputs = [
+Unfortunately I do not have a clear answer regarding your question about whether `openssh` should be added to `buildInputs` (or maybe `propagatedBuildInputs`?) or not.
+
+@vcunat, @wegank as folks who have contributed/committed to the `got` or `openssh` package could you provide some guidance here or involve folks you think would be able to offer advice?

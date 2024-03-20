@@ -1,53 +1,49 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "Cabia Rangris" <cab@cab.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/pipewire: raopOpenFirewall option
-Date: Wed, 20 Mar 2024 15:24:32 +0000
-Message-ID: <297479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/pipewire: raopOpenFirewall option
+Date: Wed, 20 Mar 2024 15:24:33 +0000
+Message-ID: <297479.patch.eaf6b7436678@nixpkgs.nixlore.dev>
+In-Reply-To: <297479@nixpkgs.nixlore.dev>
+References: <297479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297479/commits/eaf6b743667823d1ccc2fcd27f7daf4e0a80a8a5
 X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 RAOP requires UDP/6001-6002 for timing
 information, and won't work with apple devices if
 firewall is enabled.
-
-We can also check if config has `libpipewire-module-raop-discover` in `context.modules`, and enable it automatically, but I've decided to first do MVP and hear opinion of module maintainers <3
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:`
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/desktops/pipewire/pipewire.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297479
-base-commit: aad53103805ce4258a904fca8450d2d59180ceec
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+index 09448833620c..182615cd4d6c 100644
+--- a/nixos/modules/services/desktops/pipewire/pipewire.nix
++++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
+@@ -95,6 +95,14 @@ in {
+         enable = mkEnableOption (lib.mdDoc "JACK audio emulation");
+       };
+ 
++      raopOpenFirewall = mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Opens UDP/6001-6002, required by RAOP/Airplay for timing and control data.
++        '';
++      };
++
+       pulse = {
+         enable = mkEnableOption (lib.mdDoc "PulseAudio server emulation");
+       };
+@@ -371,6 +379,8 @@ in {
+     environment.sessionVariables.LD_LIBRARY_PATH =
+       lib.mkIf cfg.jack.enable [ "${cfg.package.jack}/lib" ];
+ 
++    networking.firewall.allowedUDPPorts = lib.mkIf cfg.raopOpenFirewall [ 6001 6002 ];
++
+     users = lib.mkIf cfg.systemWide {
+       users.pipewire = {
+         uid = config.ids.uids.pipewire;

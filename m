@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: Add needed rocm libraries to rocmPath
-Date: Wed, 20 Mar 2024 12:27:49 +0000
-Message-ID: <297447.c2009452453@nixpkgs.nixlore.dev>
-In-Reply-To: <297447@nixpkgs.nixlore.dev>
-References: <297447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.py-tree-sitter: remove, python311Packages.tree-sitter: 0.20.4 -> 0.21.1
+Date: Wed, 20 Mar 2024 12:35:21 +0000
+Message-ID: <297420.merged.1710938121@nixpkgs.nixlore.dev>
+In-Reply-To: <297420@nixpkgs.nixlore.dev>
+References: <297420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297447#issuecomment-2009452453
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297420
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297447` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as 66e2e75c671f9a674a28d340e59a0157efb6f905.

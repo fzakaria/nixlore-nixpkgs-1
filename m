@@ -1,15 +1,17 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metals: 1.2.1 -> 1.2.2
-Date: Wed, 20 Mar 2024 10:10:37 +0000
-Message-ID: <296012.merged.1710929437@nixpkgs.nixlore.dev>
-In-Reply-To: <296012@nixpkgs.nixlore.dev>
-References: <296012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protonmail-bridge-gui: init at 3.9.1
+Date: Wed, 20 Mar 2024 10:30:48 +0000
+Message-ID: <295600.r1948484587@nixpkgs.nixlore.dev>
+In-Reply-To: <295600@nixpkgs.nixlore.dev>
+References: <295600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296012
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295600#pullrequestreview-1948484587
+X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f7e3343e3de9e8d05d8316262a95409a390c83b.
+Approved.
+
+Reviewed-by: MrFreezeex <MrFreezeex@users.noreply.github.com>

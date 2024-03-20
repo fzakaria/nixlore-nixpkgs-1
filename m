@@ -1,31 +1,17 @@
-From: "Chito" <chitochi@proton.me>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update chito.email
-Date: Wed, 20 Mar 2024 16:03:05 +0000
-Message-ID: <297482.patch.31f1a5b67556@nixpkgs.nixlore.dev>
-In-Reply-To: <297482@nixpkgs.nixlore.dev>
-References: <297482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] renode-dts2repl: unstable-2024-03-12 -> unstable-2024-03-19
+Date: Wed, 20 Mar 2024 16:03:59 +0000
+Message-ID: <297461.r1949358022@nixpkgs.nixlore.dev>
+In-Reply-To: <297461@nixpkgs.nixlore.dev>
+References: <297461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297482/commits/31f1a5b6755636d42b5f34b9f36b88caf224a705
-X-GitHub-Login: chitochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297461#pullrequestreview-1949358022
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 443c41dbb98f..d649618aebfc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3433,7 +3433,7 @@
-     name = "Philipp Dargel";
-   };
-   chito = {
--    email = "iamchito@protonmail.com";
-+    email = "chitochi@proton.me";
-     github = "chitochi";
-     githubId = 153365419;
-     matrix = "@chito:nichijou.dev";
+Reviewed-by: otavio <otavio@users.noreply.github.com>

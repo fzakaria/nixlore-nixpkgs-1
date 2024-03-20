@@ -1,19 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satty: 0.11.2 -> 0.11.3
-Date: Wed, 20 Mar 2024 14:09:05 +0000
-Message-ID: <297408.r1949001107@nixpkgs.nixlore.dev>
-In-Reply-To: <297408@nixpkgs.nixlore.dev>
-References: <297408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.111.0 -> 3.111.1
+Date: Wed, 20 Mar 2024 14:09:47 +0000
+Message-ID: <297388.merged.1710943787@nixpkgs.nixlore.dev>
+In-Reply-To: <297388@nixpkgs.nixlore.dev>
+References: <297388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297408#pullrequestreview-1949001107
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297388
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Merged into master as 096519d8b741799b4ef508927e8af473bba70386.

@@ -1,27 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
-Date: Wed, 20 Mar 2024 00:32:30 +0000
-Message-ID: <293498.rc1531319862@nixpkgs.nixlore.dev>
-In-Reply-To: <293498.rc1531279908@nixpkgs.nixlore.dev>
-References: <293498@nixpkgs.nixlore.dev> <293498.rc1531279908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.12
+Date: Wed, 20 Mar 2024 00:33:21 +0000
+Message-ID: <293058.rc1531323165@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.rc1527563030@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.rc1527563030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#discussion_r1531319862
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1531323165
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/bartender/default.nix b/pkgs/os-specific/darwin/bartender/default.nix
-> @@ -1,48 +1,31 @@
+> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+> @@ -0,0 +1,120 @@
 > [...]
-> -, stdenvNoCC
->  , fetchurl
-> -, _7zz
-> +, darwin
->  }:
->  
-> -stdenvNoCC.mkDerivation (finalAttrs: {
-> +darwin.installBinaryPackage rec {
+> +  # The CMakeList has relative directory paths that cause malformation of the path. https://github.com/Meumeu/WiVRn/issues/47
+> +  # What it is: ../../..//nix/store/...
+> +  # What it should be: ../../../../nix/store/...
+> +  # Details about the required path here (Section 3): https://monado.freedesktop.org/valve-index-setup.html
+> +  patchPhase = ''
+> +    substituteInPlace ./server/CMakeLists.txt \
+> +      --replace "../../../" "../../../.."
+> +  '';
 
-Makes sense, thanks.
+That wouldn't work because `PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn_comp_ipc` has to be defined to use WiVRn

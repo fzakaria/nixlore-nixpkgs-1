@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser: 13.0.11 -> 13.0.12, mullvad-browser: 13.0.10 -> 13.0.12
-Date: Wed, 20 Mar 2024 11:11:56 +0000
-Message-ID: <297310.merged.1710933116@nixpkgs.nixlore.dev>
-In-Reply-To: <297310@nixpkgs.nixlore.dev>
-References: <297310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] tor-browser: 13.0.11 -> 13.0.12, mullvad-browser: 13.0.10 -> 13.0.12
+Date: Wed, 20 Mar 2024 11:12:30 +0000
+Message-ID: <297433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297310
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297433
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d61044bd31920d4020677f0bcc71c15fcf82a582.
+Bot-based backport to `release-23.11`, triggered by a label in #297310.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297433
+base-commit: 0754322c1741a035a033751a2d63a742816592b6

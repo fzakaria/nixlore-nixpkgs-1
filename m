@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.croniter: 2.0.2 -> 2.0.3
-Date: Wed, 20 Mar 2024 17:46:30 +0000
-Message-ID: <297502.patch.a08dfdfb99b9@nixpkgs.nixlore.dev>
-In-Reply-To: <297502@nixpkgs.nixlore.dev>
-References: <297502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: 2.56.0 -> 2.58.0
+Date: Wed, 20 Mar 2024 17:48:12 +0000
+Message-ID: <297495.c2010237960@nixpkgs.nixlore.dev>
+In-Reply-To: <297495@nixpkgs.nixlore.dev>
+References: <297495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297502/commits/a08dfdfb99b9b87b7870b44686dd2ea15674b3e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297495#issuecomment-2010237960
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/croniter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>Not sure if there was a better way to do this. Let me know if I missed a tool or something, I'm always keen to learn!
 
-diff --git a/pkgs/development/python-modules/croniter/default.nix b/pkgs/development/python-modules/croniter/default.nix
-index 03f7c636393b..8db83b619969 100644
---- a/pkgs/development/python-modules/croniter/default.nix
-+++ b/pkgs/development/python-modules/croniter/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "croniter";
--  version = "2.0.2";
-+  version = "2.0.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-i/8Wya9O8ftvBUFpc7j3y1SZfALy+DZSUfm/Hd7ZGGY=";
-+    hash = "sha256-KHY605xAThWRQIdPCAEM/YoY9MKnzqHOc+lQakOAz8E=";
-   };
- 
-   nativeBuildInputs = [
+Unfortunately, upstream doesn't make this super easy to translate for Nix. Alternative would be to move it out of nixpkgs into NUR, using something like poetry2nix which would be less of a maintenance burden, but less useful for mainstream consumption.

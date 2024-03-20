@@ -1,15 +1,17 @@
-From: "kintrix007" <kintrix007@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
-Date: Wed, 20 Mar 2024 13:35:11 +0000
-Message-ID: <296950.c2009581517@nixpkgs.nixlore.dev>
-In-Reply-To: <296950@nixpkgs.nixlore.dev>
-References: <296950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel/common-config: enable a whole bunch of stuff
+Date: Wed, 20 Mar 2024 13:38:59 +0000
+Message-ID: <296867.c2009589912@nixpkgs.nixlore.dev>
+In-Reply-To: <296867@nixpkgs.nixlore.dev>
+References: <296867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950#issuecomment-2009581517
-X-GitHub-Login: kintrix007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296867#issuecomment-2009589912
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much for the explanation. I genuinely thought the two are separated by default. And so I assumed `strictDeps` does something else. Enabled it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/battery-life-still-isnt-great/41188/12

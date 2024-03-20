@@ -1,54 +1,241 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] python310Packages.aiohttp: add patch for CVE-2024-23334
-Date: Wed, 20 Mar 2024 21:55:42 +0000
-Message-ID: <297547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.aiohttp: add patch for CVE-2024-23334
+Date: Wed, 20 Mar 2024 21:55:43 +0000
+Message-ID: <297547.patch.003f8ccc461f@nixpkgs.nixlore.dev>
+In-Reply-To: <297547@nixpkgs.nixlore.dev>
+References: <297547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297547/commits/003f8ccc461f461534e27e911885a3bbd75befaf
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2024-23334
-https://www.bleepingcomputer.com/news/security/hackers-exploit-aiohttp-bug-to-find-vulnerable-networks/
-
-unstable already bumped past fix.
-
-Built all packages `python3{10,11}Packages.*aiohttp*` on indicated platforms successfully.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../aiohttp/3.8.6-CVE-2024-23334.patch        | 203 ++++++++++++++++++
+ .../python-modules/aiohttp/default.nix        |   1 +
+ 2 files changed, 204 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiohttp/3.8.6-CVE-2024-23334.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297547
-base-commit: 04da675e2cecdc36ea083a7d9e8371ce5b04ff3c
+diff --git a/pkgs/development/python-modules/aiohttp/3.8.6-CVE-2024-23334.patch b/pkgs/development/python-modules/aiohttp/3.8.6-CVE-2024-23334.patch
+new file mode 100644
+index 000000000000..b76671ae6983
+--- /dev/null
++++ b/pkgs/development/python-modules/aiohttp/3.8.6-CVE-2024-23334.patch
+@@ -0,0 +1,203 @@
++Based on upstream 1c335944d6a8b1298baf179b7c0b3069f10c514b with a couple
++of type hints removed from the added tests because they refer to type
++aliases that don't exist in 3.8.6
++
++diff --git a/CHANGES/8079.bugfix.rst b/CHANGES/8079.bugfix.rst
++new file mode 100644
++index 00000000..57bc8bfe
++--- /dev/null
+++++ b/CHANGES/8079.bugfix.rst
++@@ -0,0 +1 @@
+++Improved validation of paths for static resources -- by :user:`bdraco`.
++diff --git a/aiohttp/web_urldispatcher.py b/aiohttp/web_urldispatcher.py
++index 5942e355..e8a8023e 100644
++--- a/aiohttp/web_urldispatcher.py
+++++ b/aiohttp/web_urldispatcher.py
++@@ -593,9 +593,14 @@ class StaticResource(PrefixResource):
++             url = url / filename
++ 
++         if append_version:
+++            unresolved_path = self._directory.joinpath(filename)
++             try:
++-                filepath = self._directory.joinpath(filename).resolve()
++-                if not self._follow_symlinks:
+++                if self._follow_symlinks:
+++                    normalized_path = Path(os.path.normpath(unresolved_path))
+++                    normalized_path.relative_to(self._directory)
+++                    filepath = normalized_path.resolve()
+++                else:
+++                    filepath = unresolved_path.resolve()
++                     filepath.relative_to(self._directory)
++             except (ValueError, FileNotFoundError):
++                 # ValueError for case when path point to symlink
++@@ -660,8 +665,13 @@ class StaticResource(PrefixResource):
++                 # /static/\\machine_name\c$ or /static/D:\path
++                 # where the static dir is totally different
++                 raise HTTPForbidden()
++-            filepath = self._directory.joinpath(filename).resolve()
++-            if not self._follow_symlinks:
+++            unresolved_path = self._directory.joinpath(filename)
+++            if self._follow_symlinks:
+++                normalized_path = Path(os.path.normpath(unresolved_path))
+++                normalized_path.relative_to(self._directory)
+++                filepath = normalized_path.resolve()
+++            else:
+++                filepath = unresolved_path.resolve()
++                 filepath.relative_to(self._directory)
++         except (ValueError, FileNotFoundError) as error:
++             # relatively safe
++diff --git a/docs/web_advanced.rst b/docs/web_advanced.rst
++index 3a98b78a..51293970 100644
++--- a/docs/web_advanced.rst
+++++ b/docs/web_advanced.rst
++@@ -136,12 +136,22 @@ instead could be enabled with ``show_index`` parameter set to ``True``::
++ 
++    web.static('/prefix', path_to_static_folder, show_index=True)
++ 
++-When a symlink from the static directory is accessed, the server responses to
++-client with ``HTTP/404 Not Found`` by default. To allow the server to follow
++-symlinks, parameter ``follow_symlinks`` should be set to ``True``::
+++When a symlink that leads outside the static directory is accessed, the server
+++responds to the client with ``HTTP/404 Not Found`` by default. To allow the server to
+++follow symlinks that lead outside the static root, the parameter ``follow_symlinks``
+++should be set to ``True``::
++ 
++    web.static('/prefix', path_to_static_folder, follow_symlinks=True)
++ 
+++.. caution::
+++
+++   Enabling ``follow_symlinks`` can be a security risk, and may lead to
+++   a directory transversal attack. You do NOT need this option to follow symlinks
+++   which point to somewhere else within the static directory, this option is only
+++   used to break out of the security sandbox. Enabling this option is highly
+++   discouraged, and only expected to be used for edge cases in a local
+++   development setting where remote users do not have access to the server.
+++
++ When you want to enable cache busting,
++ parameter ``append_version`` can be set to ``True``
++ 
++diff --git a/docs/web_reference.rst b/docs/web_reference.rst
++index a156f47d..b1006764 100644
++--- a/docs/web_reference.rst
+++++ b/docs/web_reference.rst
++@@ -1836,9 +1836,15 @@ Router is any object that implements :class:`~aiohttp.abc.AbstractRouter` interf
++                               by default it's not allowed and HTTP/403 will
++                               be returned on directory access.
++ 
++-      :param bool follow_symlinks: flag for allowing to follow symlinks from
++-                              a directory, by default it's not allowed and
++-                              HTTP/404 will be returned on access.
+++      :param bool follow_symlinks: flag for allowing to follow symlinks that lead
+++                              outside the static root directory, by default it's not allowed and
+++                              HTTP/404 will be returned on access.  Enabling ``follow_symlinks``
+++                              can be a security risk, and may lead to a directory transversal attack.
+++                              You do NOT need this option to follow symlinks which point to somewhere
+++                              else within the static directory, this option is only used to break out
+++                              of the security sandbox. Enabling this option is highly discouraged,
+++                              and only expected to be used for edge cases in a local development
+++                              setting where remote users do not have access to the server.
++ 
++       :param bool append_version: flag for adding file version (hash)
++                               to the url query string, this value will
++diff --git a/tests/test_web_urldispatcher.py b/tests/test_web_urldispatcher.py
++index f24f451e..6b8381c0 100644
++--- a/tests/test_web_urldispatcher.py
+++++ b/tests/test_web_urldispatcher.py
++@@ -123,6 +123,97 @@ async def test_follow_symlink(tmp_dir_path, aiohttp_client) -> None:
++     assert (await r.text()) == data
++ 
++ 
+++async def test_follow_symlink_directory_traversal(
+++    tmp_path: pathlib.Path, aiohttp_client
+++) -> None:
+++    # Tests that follow_symlinks does not allow directory transversal
+++    data = "private"
+++
+++    private_file = tmp_path / "private_file"
+++    private_file.write_text(data)
+++
+++    safe_path = tmp_path / "safe_dir"
+++    safe_path.mkdir()
+++
+++    app = web.Application()
+++
+++    # Register global static route:
+++    app.router.add_static("/", str(safe_path), follow_symlinks=True)
+++    client = await aiohttp_client(app)
+++
+++    await client.start_server()
+++    # We need to use a raw socket to test this, as the client will normalize
+++    # the path before sending it to the server.
+++    reader, writer = await asyncio.open_connection(client.host, client.port)
+++    writer.write(b"GET /../private_file HTTP/1.1\r\n\r\n")
+++    response = await reader.readuntil(b"\r\n\r\n")
+++    assert b"404 Not Found" in response
+++    writer.close()
+++    await writer.wait_closed()
+++    await client.close()
+++
+++
+++async def test_follow_symlink_directory_traversal_after_normalization(
+++    tmp_path: pathlib.Path, aiohttp_client
+++) -> None:
+++    # Tests that follow_symlinks does not allow directory transversal
+++    # after normalization
+++    #
+++    # Directory structure
+++    # |-- secret_dir
+++    # |   |-- private_file (should never be accessible)
+++    # |   |-- symlink_target_dir
+++    # |       |-- symlink_target_file (should be accessible via the my_symlink symlink)
+++    # |       |-- sandbox_dir
+++    # |           |-- my_symlink -> symlink_target_dir
+++    #
+++    secret_path = tmp_path / "secret_dir"
+++    secret_path.mkdir()
+++
+++    # This file is below the symlink target and should not be reachable
+++    private_file = secret_path / "private_file"
+++    private_file.write_text("private")
+++
+++    symlink_target_path = secret_path / "symlink_target_dir"
+++    symlink_target_path.mkdir()
+++
+++    sandbox_path = symlink_target_path / "sandbox_dir"
+++    sandbox_path.mkdir()
+++
+++    # This file should be reachable via the symlink
+++    symlink_target_file = symlink_target_path / "symlink_target_file"
+++    symlink_target_file.write_text("readable")
+++
+++    my_symlink_path = sandbox_path / "my_symlink"
+++    pathlib.Path(str(my_symlink_path)).symlink_to(str(symlink_target_path), True)
+++
+++    app = web.Application()
+++
+++    # Register global static route:
+++    app.router.add_static("/", str(sandbox_path), follow_symlinks=True)
+++    client = await aiohttp_client(app)
+++
+++    await client.start_server()
+++    # We need to use a raw socket to test this, as the client will normalize
+++    # the path before sending it to the server.
+++    reader, writer = await asyncio.open_connection(client.host, client.port)
+++    writer.write(b"GET /my_symlink/../private_file HTTP/1.1\r\n\r\n")
+++    response = await reader.readuntil(b"\r\n\r\n")
+++    assert b"404 Not Found" in response
+++    writer.close()
+++    await writer.wait_closed()
+++
+++    reader, writer = await asyncio.open_connection(client.host, client.port)
+++    writer.write(b"GET /my_symlink/symlink_target_file HTTP/1.1\r\n\r\n")
+++    response = await reader.readuntil(b"\r\n\r\n")
+++    assert b"200 OK" in response
+++    response = await reader.readuntil(b"readable")
+++    assert response == b"readable"
+++    writer.close()
+++    await writer.wait_closed()
+++    await client.close()
+++
+++
++ @pytest.mark.parametrize(
++     "dir_name,filename,data",
++     [
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index ebbcf6ea82a4..75d2421c56b0 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -48,6 +48,7 @@ buildPythonPackage rec {
+       url = "https://github.com/aio-libs/aiohttp/commit/7dcc235cafe0c4521bbbf92f76aecc82fee33e8b.patch";
+       hash = "sha256-ZzhlE50bmA+e2XX2RH1FuWQHZIAa6Dk/hZjxPoX5t4g=";
+     })
++    ./3.8.6-CVE-2024-23334.patch
+   ];
+ 
+   postPatch = ''

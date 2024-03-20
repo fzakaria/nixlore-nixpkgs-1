@@ -1,19 +1,19 @@
-From: "selfuryon" <selfuryon@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eigenlayer: 0.6.2 -> 0.6.3
-Date: Wed, 20 Mar 2024 16:52:36 +0000
-Message-ID: <297486.r1949500729@nixpkgs.nixlore.dev>
-In-Reply-To: <297486@nixpkgs.nixlore.dev>
-References: <297486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jnv: init at 0.1.2
+Date: Wed, 20 Mar 2024 16:53:12 +0000
+Message-ID: <297476.c2010048889@nixpkgs.nixlore.dev>
+In-Reply-To: <297476@nixpkgs.nixlore.dev>
+References: <297476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297486#pullrequestreview-1949500729
-X-GitHub-Login: selfuryon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297476#issuecomment-2010048889
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 297476` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-lgtm
+  1 package built:
 
-Reviewed-by: selfuryon <selfuryon@users.noreply.github.com>
+- jnv

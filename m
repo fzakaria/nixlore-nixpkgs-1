@@ -1,15 +1,26 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] tor-browser: 13.0.11 -> 13.0.12, mullvad-browser: 13.0.10 -> 13.0.12
-Date: Wed, 20 Mar 2024 16:13:29 +0000
-Message-ID: <297433.merged.1710951209@nixpkgs.nixlore.dev>
-In-Reply-To: <297433@nixpkgs.nixlore.dev>
-References: <297433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] payme: fix version number string
+Date: Wed, 20 Mar 2024 16:13:39 +0000
+Message-ID: <297480.rc1532390198@nixpkgs.nixlore.dev>
+In-Reply-To: <297480.rc1532337421@nixpkgs.nixlore.dev>
+References: <297480@nixpkgs.nixlore.dev> <297480.rc1532337421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297433
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297480#discussion_r1532390198
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 945c8b12cbee57da2b778a9e3bd886f4c6b9720d.
+> diff --git a/pkgs/by-name/pa/payme/package.nix b/pkgs/by-name/pa/payme/package.nix
+> @@ -13,6 +13,13 @@ buildGoModule rec {
+>  
+>    vendorHash = null;
+>  
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.gitRefName=v${version}"
+> +    "-X main.gitCommit=416d53e3f518898a0411889a5af08e8d9858e70e"
+
+Good catch, this won't be updated. We should just hardcode this to a dummy value

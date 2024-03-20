@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-toml: 2.1.1 -> 2.2.0
-Date: Wed, 20 Mar 2024 00:17:09 +0000
-Message-ID: <297281.merged.1710893829@nixpkgs.nixlore.dev>
-In-Reply-To: <297281@nixpkgs.nixlore.dev>
-References: <297281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/67] Avoid top-level `with` in `pkgs/development`
+Date: Wed, 20 Mar 2024 00:20:50 +0000
+Message-ID: <297289.c2008391080@nixpkgs.nixlore.dev>
+In-Reply-To: <297289@nixpkgs.nixlore.dev>
+References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297281
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289#issuecomment-2008391080
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d34a98666913267786d9ab4aa803a1fc75f81f4d.
+Still, I agree it's too much responsibility and too much of a cognitive burden to focus on endless pages of code to make sure no nonsense snuck in. I also recommend splitting it into easy-to-digest PRs.

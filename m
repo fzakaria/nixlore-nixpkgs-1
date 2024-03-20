@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 535.154.05 -> 550.67
-Date: Wed, 20 Mar 2024 18:46:08 +0000
-Message-ID: <297237.merged.1710960368@nixpkgs.nixlore.dev>
-In-Reply-To: <297237@nixpkgs.nixlore.dev>
-References: <297237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pillow-heif: disable time based decode test
+Date: Wed, 20 Mar 2024 18:47:52 +0000
+Message-ID: <297382.c2010352186@nixpkgs.nixlore.dev>
+In-Reply-To: <297382@nixpkgs.nixlore.dev>
+References: <297382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297237
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297382#issuecomment-2010352186
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fe0900189c7e9561b9fffac0ad8b007244c13bc.
+@ofborg build python311Packages.pillow-heif python311Packages.pillow-heif.passthru.tests python312Packages.pillow-heif python312Packages.pillow-heif.passthru.tests

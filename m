@@ -1,47 +1,56 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Quantenzitrone" <nix@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.systemd-initrd-luks-fido2: fix test on aarch64-linux
-Date: Wed, 20 Mar 2024 00:39:24 +0000
-Message-ID: <297308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.systemd-initrd-luks-fido2: fix test on aarch64-linux
+Date: Wed, 20 Mar 2024 00:39:25 +0000
+Message-ID: <297308.patch.2521bebbf26a@nixpkgs.nixlore.dev>
+In-Reply-To: <297308@nixpkgs.nixlore.dev>
+References: <297308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297308/commits/2521bebbf26a516b966b5ff7b365ceb0c9156514
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This is the error message on fail:
 
-## Things done
+> qemu-system-aarch64: -device canokey,file=/tmp/canokey-file: Warning:
+>   speed mismatch trying to attach usb device "CanoKey QEMU" (full
+>   speed) to bus "usb0.0", port "3" (high speed)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+My Understanding of the Issue is: The test failed because
+qemu-system-aarch64 apparently has different USB controllers enabled by
+default, resulting in a "speed mismatch" between the USB controller and
+CanoKey that only occurred on aarch64.
+I could reproduce the issue on x86_64 by enabling the EHCI controller
+and then fix the issue by specifying which USB bus to use for the
+CanoKey.
+This didn't fully fix the issue on my first attempt, because the UCHI
+controller enabled by -usb doesn't have the same bus name on aarch64
+and x86_64.
+While bus=usb-bus.0 worked on x86_64, on aarch64 i get this message:
 
+> qemu-system-aarch64: -device canokey,bus=usb-bus.0,file=
+>   /tmp/canokey-file: Bus 'usb-bus.0' not found
+
+The final solution now manually enables the OHCI controller (which may
+be similar to UHCI, but i really have no idea other than it works) and
+assigns it the id aka bus name "usb-bus", so it works the same under
+both architectures.
 ---
+ nixos/tests/systemd-initrd-luks-fido2.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297308
-base-commit: 6472cda7cfb409223f443c50dd20a86dd364ba1e
+diff --git a/nixos/tests/systemd-initrd-luks-fido2.nix b/nixos/tests/systemd-initrd-luks-fido2.nix
+index 207f51f4dd9b..4441ad061ee4 100644
+--- a/nixos/tests/systemd-initrd-luks-fido2.nix
++++ b/nixos/tests/systemd-initrd-luks-fido2.nix
+@@ -9,7 +9,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }: {
+       # Booting off the encrypted disk requires having a Nix store available for the init script
+       mountHostNixStore = true;
+       useEFIBoot = true;
+-      qemu.options = [ "-device canokey,file=/tmp/canokey-file" ];
++      qemu.options = [ "-device pci-ohci,id=usb-bus" "-device canokey,bus=usb-bus.0,file=/tmp/canokey-file" ];
+     };
+     boot.loader.systemd-boot.enable = true;
+ 

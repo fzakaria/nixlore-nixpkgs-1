@@ -1,27 +1,49 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ocenaudio fails to build on NixOS 23.11
-Date: Wed, 20 Mar 2024 18:01:26 +0000
-Message-ID: <297504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua51Packages.rest-nvim: 0.2-1 -> 2.0.1-1
+Date: Wed, 20 Mar 2024 18:02:51 +0000
+Message-ID: <297505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297504
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297505
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ocenaudio` fails to build on `NixOS 23.11`
+big update plus changed license to GPL \o/
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/zsb3s3qqs1rrr2bzwzvcics6gj5k2llh-ocenaudio_debian9_64.deb?version=3.13.4.drv':
-         specified: sha256-vE+xwwkBXIksy+6oygLDsrT8mFfHYIGcb6+8KMZe0no=
-            got:    sha256-9eDDllf6D2hAhjztPhi1MrUky7zQfiE4uLAbfRDx+7s=
-error: 1 dependencies of derivation '/nix/store/kv6pqb662kvbbf38cfjpzggwxis849s3-ocenaudio-3.13.4.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/9xk1w5wf6ll80incr13q5hc0i0sbjpdn-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/aly864jnq0j5w3kp2qxafgzxxslz7rq8-nixos-system-i7-4770T-23.11.5474.fa9f817df522.drv' failed to build
-```
+## Description of changes
 
-![image](https://github.com/NixOS/nixpkgs/assets/4227548/5c2715f4-2496-4ba3-a3eb-477fbc711f09)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/297504
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297505
+base-commit: 761426d33e10ee8972e3482aa0bcf634605c96b2

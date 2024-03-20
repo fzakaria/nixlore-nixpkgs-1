@@ -1,25 +1,15 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/sddm: allow running on wayland without xserver enabled
-Date: Wed, 20 Mar 2024 14:29:48 +0000
-Message-ID: <291913.r1949060898@nixpkgs.nixlore.dev>
-In-Reply-To: <291913@nixpkgs.nixlore.dev>
-References: <291913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: 5.1.6 -> 5.2.0, drop legacy builder
+Date: Wed, 20 Mar 2024 15:30:23 +0000
+Message-ID: <291646.c2009852050@nixpkgs.nixlore.dev>
+In-Reply-To: <291646@nixpkgs.nixlore.dev>
+References: <291646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291913#pullrequestreview-1949060898
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291646#issuecomment-2009852050
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I get the following error:
-```
-       error: attribute 'setupCommands' missing
-       at /nix/store/zbxf8dvm2mv47d41n80b4frszsz7skgw-nixpkgs/nixos/modules/services/display-managers/sddm.nix:24:7:
-           23|     ${cfg.setupScript}
-           24|     ${dmcfg.setupCommands}
-             |       ^
-           25|   '';
-```
+I found [a patch from FreeBSD](https://lists.freebsd.org/archives/dev-commits-ports-all/2024-February/101616.html) which also fixes an issue related to what error is showing on the tests. Hopefully this will fix the checks here as well.

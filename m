@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-23.11] chromedriver,chromium: 122.0.6261.128 -> 123.0.6312.58
-Date: Wed, 20 Mar 2024 21:42:24 +0000
-Message-ID: <297543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chromedriver: 122.0.6261.128 -> 123.0.6312.58
+Date: Wed, 20 Mar 2024 21:42:25 +0000
+Message-ID: <297543.patch.949038a16dcd@nixpkgs.nixlore.dev>
+In-Reply-To: <297543@nixpkgs.nixlore.dev>
+References: <297543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297543/commits/949038a16dcddb482517d00a21c7d9a504ad6dd0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #297459.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 19dc69aec751487f2654bd5ab51412282b292a3a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/297543
-base-commit: f091af045dff8347d66d186a62d42aceff159456
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index ad3913aedb2b..8ddbafb675db 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,11 +1,11 @@
+ {
+   stable = {
+     chromedriver = {
+-      hash_darwin = "sha256-QdL9KamluVX6kIIY6F7zxKL5l7clhsE7QWGWw4YRUtM=";
++      hash_darwin = "sha256-yRLbe3xl0L/PfRcVB4LA6JeDvLpgUhtKZiAfyB2v/ZE=";
+       hash_darwin_aarch64 =
+-        "sha256-GKqk6GMitz0uud65iPCUMdOtIEhmWyHPbtrO+V2f8XU=";
+-      hash_linux = "sha256-QKr2BjydiP5D3T5becwQHeFmK0LMrIFhbssDELqSEQM=";
+-      version = "122.0.6261.128";
++        "sha256-TMreCFF9Lo+9gy7kzZWd9Mjep0CYa3Cxn4kr9BNTdkE=";
++      hash_linux = "sha256-rM2usA0zDZ1aXvkbvm+l0xalViEJIxu8ZYZvoTkNiis=";
++      version = "123.0.6312.58";
+     };
+     deps = {
+       gn = {

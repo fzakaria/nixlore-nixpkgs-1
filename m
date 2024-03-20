@@ -1,15 +1,15 @@
-From: "gruve-p" <gruve-p@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-grs 4.4.4 -> 4.5.4
-Date: Wed, 20 Mar 2024 08:16:03 +0000
-Message-ID: <297254.c2009003668@nixpkgs.nixlore.dev>
-In-Reply-To: <297254@nixpkgs.nixlore.dev>
-References: <297254@nixpkgs.nixlore.dev>
+Subject: Re: envsubst segfaults on startup
+Date: Wed, 20 Mar 2024 08:21:01 +0000
+Message-ID: <297339.c2009010469@nixpkgs.nixlore.dev>
+In-Reply-To: <297339@nixpkgs.nixlore.dev>
+References: <297339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297254#issuecomment-2009003668
-X-GitHub-Login: gruve-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297339#issuecomment-2009010469
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @SuperSandro2000
+@sbourdeauducq should we close the issue then?

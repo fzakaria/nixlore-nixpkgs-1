@@ -1,20 +1,53 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "codingcoffee" <codingcoffee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages/aliases: init
-Date: Wed, 20 Mar 2024 03:18:46 +0000
-Message-ID: <297218.c2008603551@nixpkgs.nixlore.dev>
-In-Reply-To: <297218@nixpkgs.nixlore.dev>
-References: <297218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usbguard: fix policy enums
+Date: Wed, 20 Mar 2024 03:19:28 +0000
+Message-ID: <297346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297218#issuecomment-2008603551
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297346
+X-GitHub-Login: codingcoffee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not opposed to this PR outright, but I would prefer if we could just skip the whole aliasing mess and just do a few PRs to handle the migration without introducing a framework for obsolete aliases in `cudaPackages`. I envision that we could write one PR introducing `autoAddDriverRunpathHook` and adding a one-off deprecation warning to `autoAddOpenGLRunpathHook`. Follow up PRs could then migrate each package that currently uses `autoAddOpenGLRunpathHook`. Finally we could remove `autoAddOpenGLRunpathHook` from `cudaPackages`.
 
-Concerns with introducing a framework for aliasing in `cudaPackages`: 
-* It will make us lazy and reduce pressure to complete the migration to `autoAddDriverRunpathHook`. 
-* While in the midst of completing this migration, someone may come upon `aliases.nix` and start adding other things to it, extending the lifespan of scaffolding that ought to be temporary.
-* Support for aliasing introduces complexity to `cudaPackages` for users and maintainers. Introducing a dependency on a new binary `config` flag doubles the total number configuration settings that we must support.
+## Description of changes
+
+The available policies for `InsertedDevicePolicy` and `ImplicitPolicyTarget` differ from the defined policy enum. This change is to prevent users from configuring incorrect policies for `usbguard`
+
+Related `usbguard` documentation
+https://usbguard.github.io/documentation/configuration.html
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297346
+base-commit: b8bd37d306f4bc86a0441c5a42cd5b1af71f792a

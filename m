@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.uplc: 0.6.9 -> 1.0.3
-Date: Wed, 20 Mar 2024 00:38:33 +0000
-Message-ID: <297307.patch.03dd3326b602@nixpkgs.nixlore.dev>
-In-Reply-To: <297307@nixpkgs.nixlore.dev>
-References: <297307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vidmerger: init at 0.3.2
+Date: Wed, 20 Mar 2024 00:39:23 +0000
+Message-ID: <297266.rc1531340912@nixpkgs.nixlore.dev>
+In-Reply-To: <297266.rc1531260990@nixpkgs.nixlore.dev>
+References: <297266@nixpkgs.nixlore.dev> <297266.rc1531260990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297307/commits/03dd3326b6026dcfc8b8be1e70be3000402013b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297266#discussion_r1531340912
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uplc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/vi/vidmerger/package.nix b/pkgs/by-name/vi/vidmerger/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  buildInputs = [
+> +    ffmpeg
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Merge video & audio files via CLI ";
+> +    homepage = "https://github.com/TGotwig/vidmerger";
+> +    license = licenses.unfree;
 
-diff --git a/pkgs/development/python-modules/uplc/default.nix b/pkgs/development/python-modules/uplc/default.nix
-index a3aa8d10e7ad..369ecb4dbd67 100644
---- a/pkgs/development/python-modules/uplc/default.nix
-+++ b/pkgs/development/python-modules/uplc/default.nix
-@@ -15,15 +15,15 @@
- 
- buildPythonPackage rec {
-   pname = "uplc";
--  version = "0.6.9";
-+  version = "1.0.3";
- 
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "OpShin";
-     repo = "uplc";
--    rev = version;
--    hash = "sha256-djJMNXijMVzMVzw8NZSe3YFRGyAPqdvr0P374Za5XkU=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-t1X2qdr6GNfSqy8PtDjR2U977xSFrloqUkbOi0o7Jak=";
-   };
- 
-   nativeBuildInputs = [
+In that case we should include the specific license here (Commons Clause is itself an unfree licensing clause). I'd add the Commons Clause to licenses.nix as it could be used by other projects.

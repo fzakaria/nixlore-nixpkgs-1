@@ -1,56 +1,39 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] treewide: use stripJavaArchivesHook in trivial cases
-Date: Wed, 20 Mar 2024 23:27:15 +0000
-Message-ID: <297566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] arduino-core-unwrapped: make deterministic
+Date: Wed, 20 Mar 2024 23:27:16 +0000
+Message-ID: <297566.patch.48f45999b329@nixpkgs.nixlore.dev>
+In-Reply-To: <297566@nixpkgs.nixlore.dev>
+References: <297566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297566/commits/48f45999b329fea816445685aad191960139e1bb
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/278518
-
-In this PR I tried to find as many java-based packages as possible, which weren't deterministic and added `stripJavaArchivesHook` to them.
-I'll only do this to packages for which I am not planning to create separate cleanup PR. (Either because it's already clean or because it's too much of a mess)
-
-I'll try to add more packages in the following days
-
-Should I squash the commits?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/embedded/arduino/arduino-core/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297566
-base-commit: 0c14ba3fd5eb0ad1c7fd590dc2f36176d7f7743c
+diff --git a/pkgs/development/embedded/arduino/arduino-core/default.nix b/pkgs/development/embedded/arduino/arduino-core/default.nix
+index e82396669787..cf9e014310df 100644
+--- a/pkgs/development/embedded/arduino/arduino-core/default.nix
++++ b/pkgs/development/embedded/arduino/arduino-core/default.nix
+@@ -4,6 +4,7 @@
+ , fetchurl
+ , jdk
+ , ant
++, stripJavaArchivesHook
+ , libusb-compat-0_1
+ , libusb1
+ , unzip
+@@ -112,7 +113,7 @@ stdenv.mkDerivation rec {
+   # the glib setup hook will populate GSETTINGS_SCHEMAS_PATH,
+   # wrapGAppHooks (among other things) adds it to XDG_DATA_DIRS
+   # so 'save as...' works:
+-  nativeBuildInputs = [ glib wrapGAppsHook unzip ];
++  nativeBuildInputs = [ glib stripJavaArchivesHook wrapGAppsHook unzip ];
+   buildInputs = [
+     jdk
+     ant

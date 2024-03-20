@@ -1,49 +1,69 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] realesrgan-ncnn-vulkan: fix build for glslang 14.1.0
-Date: Wed, 20 Mar 2024 03:32:08 +0000
-Message-ID: <297349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] realesrgan-ncnn-vulkan: fix build for glslang 14.1.0
+Date: Wed, 20 Mar 2024 03:32:09 +0000
+Message-ID: <297349.patch.b962fbf0fb8e@nixpkgs.nixlore.dev>
+In-Reply-To: <297349@nixpkgs.nixlore.dev>
+References: <297349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297349/commits/b962fbf0fb8eda357ea0f788b76f3d10587dc911
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The update to glslang 14.1.0 broke the build due to changes in glslang's cmake's directory.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../realesrgan-ncnn-vulkan/cmakelists.patch   | 22 ++++++++++++++-----
+ .../realesrgan-ncnn-vulkan/default.nix        |  2 +-
+ 2 files changed, 18 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297349
-base-commit: ff66b79bd78a180e36381c83e2b9c63f54f45a19
+diff --git a/pkgs/tools/graphics/realesrgan-ncnn-vulkan/cmakelists.patch b/pkgs/tools/graphics/realesrgan-ncnn-vulkan/cmakelists.patch
+index 19453e8912a9..bf51aec6367e 100644
+--- a/pkgs/tools/graphics/realesrgan-ncnn-vulkan/cmakelists.patch
++++ b/pkgs/tools/graphics/realesrgan-ncnn-vulkan/cmakelists.patch
+@@ -1,15 +1,27 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 1e7b71a..e743ab0 100644
++index 1e7b71a..2ac2826 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -106,9 +106,9 @@ if(USE_SYSTEM_NCNN)
++@@ -106,20 +106,13 @@ if(USE_SYSTEM_NCNN)
+          message(STATUS "Using glslang install located at ${GLSLANG_TARGET_DIR}")
+-
++ 
+          find_package(Threads)
+++        find_package(glslang REQUIRED)
+ +        find_package(SPIRV-Tools-opt REQUIRED)
+-
+-         include("${GLSLANG_TARGET_DIR}/OSDependentTargets.cmake")
++ 
++-        include("${GLSLANG_TARGET_DIR}/OSDependentTargets.cmake")
+ -        include("${GLSLANG_TARGET_DIR}/OGLCompilerTargets.cmake")
+          if(EXISTS "${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
+              # hlsl support can be optional
+              include("${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
++         endif()
++-        include("${GLSLANG_TARGET_DIR}/glslangTargets.cmake")
++-        include("${GLSLANG_TARGET_DIR}/SPIRVTargets.cmake")
++-
++-        if (NOT TARGET glslang OR NOT TARGET SPIRV)
++-            message(WARNING "glslang or SPIRV target not found! USE_SYSTEM_NCNN will be turned off.")
++-            set(USE_SYSTEM_NCNN OFF)
++-        endif()
++     endif()
++ endif()
++ 
+diff --git a/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix b/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix
+index c7f9817326b8..59c2753011d3 100644
+--- a/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix
++++ b/pkgs/tools/graphics/realesrgan-ncnn-vulkan/default.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     cp -r ${models}/models $out/share
+   '';
+ 
+-  postFixup = ''
++  postFixup = lib.optionalString stdenv.isLinux ''
+     patchelf $out/bin/realesrgan-ncnn-vulkan --add-needed libvulkan.so
+   '';
+ 

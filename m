@@ -1,22 +1,211 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_18: init
-Date: Wed, 20 Mar 2024 03:32:45 +0000
-Message-ID: <296284.rc1531475560@nixpkgs.nixlore.dev>
-In-Reply-To: <296284.rc1531288714@nixpkgs.nixlore.dev>
-References: <296284@nixpkgs.nixlore.dev> <296284.rc1531288714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] texlive: 2023.20240114 -> 2023-final
+Date: Wed, 20 Mar 2024 04:45:08 +0000
+Message-ID: <296453.c2008654056@nixpkgs.nixlore.dev>
+In-Reply-To: <296453@nixpkgs.nixlore.dev>
+References: <296453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296284#discussion_r1531475560
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296453#issuecomment-2008654056
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/18/openmp/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/18/openmp/gnu-install-dirs.patch
-> @@ -0,0 +1,22 @@
-> +diff --git a/CMakeLists.txt b/CMakeLists.txt
+Result of `nixpkgs-review pr 296453` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-it might be fine to remove. it looks the the base of this patch came in at:
-`pkgs/development/compilers/llvm/15/clang/gnu-install-dirs.patch`
+  10 packages marked as broken and skipped:
 
-and i'd guess that the code around it got removed but the patch was modified to add it back and it probably is not required.
+- frescobaldi
+- frescobaldi.dist
+- python311Packages.pytikz-allefeld
+- python311Packages.pytikz-allefeld.dist
+- python312Packages.pytikz-allefeld
+- python312Packages.pytikz-allefeld.dist
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+
+  30 packages failed to build:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- dwarf-fortress-packages.dwarf-therapist
+- dwarf-fortress-packages.dwarf-therapist-original
+- gap
+- gap-full
+- gap-minimal
+- gfan
+- giac
+- giac.doc
+- gnu-cobol
+- gnu-cobol.bin
+- gnu-cobol.dev
+- gnu-cobol.lib
+- herwig
+- pynac
+- python311Packages.cnvkit
+- python311Packages.cnvkit.dist
+- python311Packages.pplpy
+- python311Packages.pplpy.dist
+- python311Packages.pplpy.doc
+- python312Packages.abjad
+- python312Packages.abjad.dist
+- python312Packages.pplpy
+- python312Packages.pplpy.dist
+- python312Packages.pplpy.doc
+- singular
+- thepeg
+- therion
+
+  147 packages built:
+
+- R
+- R.tex
+- advi
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- asymptote
+- asymptote.doc
+- asymptote.info
+- asymptote.man
+- asymptote.tex
+- auctex
+- auctex.tex
+- auto-multiple-choice
+- blahtexml
+- blahtexml.doc
+- catdvi
+- catdvi.dev
+- cddlib
+- dblatex
+- dblatexFull
+- dot2tex (python311Packages.dot2tex)
+- dot2tex.dist (python311Packages.dot2tex.dist)
+- eclib
+- extractpdfmark
+- gp2c
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- kakounePlugins.rep
+- latte-integrale
+- lcalc
+- lilypond
+- lilypond-unstable
+- lilypond-unstable-with-fonts
+- lilypond-with-fonts
+- ne
+- nuweb
+- ocamlPackages.ocaml-r
+- pari
+- postgresql12JitPackages.plr
+- postgresql12Packages.plr
+- postgresql13JitPackages.plr
+- postgresql13Packages.plr
+- postgresql14JitPackages.plr
+- postgresql14Packages.plr
+- postgresql15JitPackages.plr
+- postgresql15Packages.plr
+- postgresql16JitPackages.plr
+- postgresql16Packages.plr
+- python311Packages.abjad
+- python311Packages.abjad.dist
+- python311Packages.cypari2
+- python311Packages.cypari2.dist
+- python311Packages.cysignals
+- python311Packages.cysignals.dist
+- python311Packages.fpylll
+- python311Packages.fpylll.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python311Packages.primecountpy
+- python311Packages.primecountpy.dist
+- python311Packages.pylatex
+- python311Packages.pylatex.dist
+- python311Packages.pypandoc
+- python311Packages.pypandoc.dist
+- python311Packages.radian
+- python311Packages.radian.dist
+- python311Packages.rchitect
+- python311Packages.rchitect.dist
+- recoll (python311Packages.recoll)
+- rivet (python311Packages.rivet)
+- python311Packages.rpy2
+- python311Packages.rpy2.dist
+- python311Packages.sphinxcontrib-bayesnet
+- python311Packages.sphinxcontrib-bayesnet.dist
+- python311Packages.sphinxcontrib-tikz
+- python311Packages.sphinxcontrib-tikz.dist
+- python311Packages.unstructured
+- python311Packages.unstructured.dist
+- python312Packages.cypari2
+- python312Packages.cypari2.dist
+- python312Packages.cysignals
+- python312Packages.cysignals.dist
+- python312Packages.dot2tex
+- python312Packages.dot2tex.dist
+- python312Packages.fpylll
+- python312Packages.fpylll.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist
+- python312Packages.primecountpy
+- python312Packages.primecountpy.dist
+- python312Packages.pylatex
+- python312Packages.pylatex.dist
+- python312Packages.pypandoc
+- python312Packages.pypandoc.dist
+- python312Packages.radian
+- python312Packages.radian.dist
+- python312Packages.rchitect
+- python312Packages.rchitect.dist
+- python312Packages.recoll
+- python312Packages.rivet
+- python312Packages.rpy2
+- python312Packages.rpy2.dist
+- python312Packages.sphinxcontrib-bayesnet
+- python312Packages.sphinxcontrib-bayesnet.dist
+- python312Packages.sphinxcontrib-tikz
+- python312Packages.sphinxcontrib-tikz.dist
+- python312Packages.unstructured
+- python312Packages.unstructured.dist
+- quarto
+- rWrapper
+- radianWrapper
+- sherpa
+- skribilo
+- spark
+- spark_3_3
+- spark_3_4
+- texliveBasic
+- texliveBasic.info (texliveBookPub.info ,texliveConTeXt.info ,texliveMinimal.info ,texliveSmall.info)
+- texliveBasic.man
+- texliveBookPub
+- texliveBookPub.man
+- texliveConTeXt
+- texliveConTeXt.man
+- texliveFull
+- texliveFull.info
+- texliveFull.man
+- texliveGUST
+- texliveGUST.info
+- texliveGUST.man
+- texliveInfraOnly
+- texliveInfraOnly.info
+- texliveInfraOnly.man
+- texliveMedium
+- texliveMedium.info
+- texliveMedium.man
+- texliveMinimal
+- texliveMinimal.man
+- texliveSmall
+- texliveSmall.man
+- texliveTeTeX
+- texliveTeTeX.info
+- texliveTeTeX.man
+- texmacs
+- wayback-machine-archiver
+- wayback-machine-archiver.dist

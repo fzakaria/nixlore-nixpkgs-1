@@ -1,13 +1,13 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc: write improved documentation for nixosOptionsDoc
-Date: Wed, 20 Mar 2024 07:11:31 +0000
-Message-ID: <295279.rc1531593278@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 07:13:03 +0000
+Message-ID: <295279.rc1531594448@nixpkgs.nixlore.dev>
 In-Reply-To: <295279.rc1531545048@nixpkgs.nixlore.dev>
 References: <295279@nixpkgs.nixlore.dev> <295279.rc1531545048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279#discussion_r1531593278
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279#discussion_r1531594448
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  > Note: NixOS uses this to build the man-pages available via `man configuration.nix` on every NixOS machine.
 
-Ok. I still would like to use "man page" because its a technical term. manual page could be confused with the web page.
+Yeah, that's probably better.

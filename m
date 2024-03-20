@@ -1,48 +1,258 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yabai: refactor derivation
-Date: Wed, 20 Mar 2024 02:16:18 +0000
-Message-ID: <297334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yabai: refactor derivation
+Date: Wed, 20 Mar 2024 02:16:19 +0000
+Message-ID: <297334.patch.491e08ccdd26@nixpkgs.nixlore.dev>
+In-Reply-To: <297334@nixpkgs.nixlore.dev>
+References: <297334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297334/commits/491e08ccdd2623f4e69849da1cebbad151a869c7
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Currently, yabai doesn't show up in nixos package search and, maintainers dont get notified on pull requests. Reorganizing derivation to resolve.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Currently, yabai doesn't show up in nixos package search
+and, maintainers dont get notified on pull requests.
+Reorganizing derivation to resolve.
 ---
+ pkgs/os-specific/darwin/yabai/default.nix | 195 +++++++++-------------
+ 1 file changed, 82 insertions(+), 113 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297334
-base-commit: b8bd37d306f4bc86a0441c5a42cd5b1af71f792a
+diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
+index fa8067d8d478..052e064276a6 100644
+--- a/pkgs/os-specific/darwin/yabai/default.nix
++++ b/pkgs/os-specific/darwin/yabai/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
+-, stdenvNoCC
+ , fetchFromGitHub
+ , fetchzip
+ , installShellFiles
+@@ -8,23 +7,90 @@
+ , yabai
+ , xxd
+ , xcodebuild
+-  # These all need to be from SDK 11.0 or later starting with yabai 5.0.0
+ , Carbon
+ , Cocoa
+ , ScriptingBridge
+ , SkyLight
+ }:
+ 
+-let
++stdenv.mkDerivation (finalAttrs: {
+   pname = "yabai";
+   version = "7.0.2";
+ 
+-  test-version = testers.testVersion {
++  src =
++    # Unfortunately compiling yabai from source on aarch64-darwin is a bit complicated. We use the precompiled binary instead for now.
++    # See the comments on https://github.com/NixOS/nixpkgs/pull/188322 for more information.
++    if stdenv.isAarch64 then
++      (fetchzip {
++        url = "https://github.com/koekeishiya/yabai/releases/download/v${finalAttrs.version}/yabai-v${finalAttrs.version}.tar.gz";
++        hash = "sha256-FeNiJJM5vdzFT9s7N9cTjLYxKEfzZnKE9br13lkQhJo=";
++      })
++    else if stdenv.isx86_64 then
++      (fetchFromGitHub {
++        owner = "koekeishiya";
++        repo = "yabai";
++        rev = "v${finalAttrs.version}";
++        hash = "sha256-/MOAKsY7MlRWdvUQwHeITTeGJbCUdX7blZZAl2zXuic=";
++      })
++    else (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  env = {
++    # silence service.h error
++    NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ]
++  ++ lib.optionals stdenv.isx86_64 [
++    xcodebuild
++    xxd
++  ];
++
++  buildInputs = [ ] ++ lib.optionals stdenv.isx86_64 [
++    Carbon
++    Cocoa
++    ScriptingBridge
++    SkyLight
++  ];
++
++  dontConfigure = true;
++  dontBuild = stdenv.isAarch64;
++  enableParallelBuilding = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share/icons/hicolor/scalable/apps}
++
++    cp ./bin/yabai $out/bin/yabai
++    ${lib.optionalString stdenv.isx86_64 "cp ./assets/icon/icon.svg $out/share/icons/hicolor/scalable/apps/yabai.svg"}
++    installManPage ./doc/yabai.1
++
++    runHook postInstall
++  '';
++
++  postPatch = lib.optionalString stdenv.isx86_64 /* bash */ ''
++    # aarch64 code is compiled on all targets, which causes our Apple SDK headers to error out.
++    # Since multilib doesnt work on darwin i dont know of a better way of handling this.
++    substituteInPlace makefile \
++    --replace "-arch arm64e" "" \
++    --replace "-arch arm64" "" \
++    --replace "clang" "${stdenv.cc.targetPrefix}clang"
++
++    # `NSScreen::safeAreaInsets` is only available on macOS 12.0 and above, which frameworks arent packaged.
++    # When a lower OS version is detected upstream just returns 0, so we can hardcode that at compiletime.
++    # https://github.com/koekeishiya/yabai/blob/v4.0.2/src/workspace.m#L109
++    substituteInPlace src/workspace.m \
++    --replace 'return screen.safeAreaInsets.top;' 'return 0;'
++  '';
++
++  passthru.tests.version = testers.testVersion {
+     package = yabai;
+-    version = "yabai-v${version}";
++    version = "yabai-v${finalAttrs.version}";
+   };
+ 
+-  _meta = with lib; {
++  meta = {
+     description = "A tiling window manager for macOS based on binary space partitioning";
+     longDescription = ''
+       yabai is a window management utility that is designed to work as an extension to the built-in
+@@ -33,119 +99,22 @@ let
+       using skhd and other third-party software.
+     '';
+     homepage = "https://github.com/koekeishiya/yabai";
+-    changelog = "https://github.com/koekeishiya/yabai/blob/v${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    platforms = platforms.darwin;
++    changelog = "https://github.com/koekeishiya/yabai/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.darwin;
+     mainProgram = "yabai";
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       cmacrae
+       shardy
+       ivar
+       khaneliman
+     ];
+-  };
+-in
+-{
+-  # Unfortunately compiling yabai from source on aarch64-darwin is a bit complicated. We use the precompiled binary instead for now.
+-  # See the comments on https://github.com/NixOS/nixpkgs/pull/188322 for more information.
+-  aarch64-darwin = stdenvNoCC.mkDerivation {
+-    inherit pname version;
+-
+-    src = fetchzip {
+-      url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
+-      hash = "sha256-FeNiJJM5vdzFT9s7N9cTjLYxKEfzZnKE9br13lkQhJo=";
+-    };
+-
+-    nativeBuildInputs = [
+-      installShellFiles
++    sourceProvenance = with lib.sourceTypes; [ ]
++      ++ lib.optionals stdenv.isx86_64 [
++      fromSource
++    ] ++ lib.optionals stdenv.isAarch64 [
++      binaryNativeCode
+     ];
+-
+-    dontConfigure = true;
+-    dontBuild = true;
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out
+-      cp -r ./bin $out
+-      installManPage ./doc/yabai.1
+-
+-      runHook postInstall
+-    '';
+-
+-    passthru.tests.version = test-version;
+-
+-    meta = _meta // {
+-      sourceProvenance = with lib.sourceTypes; [
+-        binaryNativeCode
+-      ];
+-    };
+   };
++})
+ 
+-  x86_64-darwin = stdenv.mkDerivation {
+-    inherit pname version;
+-
+-    src = fetchFromGitHub {
+-      owner = "koekeishiya";
+-      repo = "yabai";
+-      rev = "v${version}";
+-      hash = "sha256-/MOAKsY7MlRWdvUQwHeITTeGJbCUdX7blZZAl2zXuic=";
+-    };
+-
+-    nativeBuildInputs = [
+-      installShellFiles
+-      xcodebuild
+-      xxd
+-    ];
+-
+-    buildInputs = [
+-      Carbon
+-      Cocoa
+-      ScriptingBridge
+-      SkyLight
+-    ];
+-
+-    dontConfigure = true;
+-    enableParallelBuilding = true;
+-
+-    env = {
+-      # silence service.h error
+-      NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
+-    };
+-
+-    postPatch = ''
+-      # aarch64 code is compiled on all targets, which causes our Apple SDK headers to error out.
+-      # Since multilib doesnt work on darwin i dont know of a better way of handling this.
+-      substituteInPlace makefile \
+-        --replace "-arch arm64e" "" \
+-        --replace "-arch arm64" "" \
+-        --replace "clang" "${stdenv.cc.targetPrefix}clang"
+-
+-      # `NSScreen::safeAreaInsets` is only available on macOS 12.0 and above, which frameworks arent packaged.
+-      # When a lower OS version is detected upstream just returns 0, so we can hardcode that at compiletime.
+-      # https://github.com/koekeishiya/yabai/blob/v4.0.2/src/workspace.m#L109
+-      substituteInPlace src/workspace.m \
+-        --replace 'return screen.safeAreaInsets.top;' 'return 0;'
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out/{bin,share/icons/hicolor/scalable/apps}
+-
+-      cp ./bin/yabai $out/bin/yabai
+-      cp ./assets/icon/icon.svg $out/share/icons/hicolor/scalable/apps/yabai.svg
+-      installManPage ./doc/yabai.1
+-
+-      runHook postInstall
+-    '';
+-
+-    passthru.tests.version = test-version;
+-
+-    meta = _meta // {
+-      sourceProvenance = with lib.sourceTypes; [
+-        fromSource
+-      ];
+-    };
+-  };
+-}.${stdenv.hostPlatform.system} or (throw "Unsupported platform ${stdenv.hostPlatform.system}")

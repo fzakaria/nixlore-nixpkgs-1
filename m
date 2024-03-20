@@ -1,90 +1,48 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Eggflaw" <Eggflaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cc-wrapper: Workaround gnuabielfv{1,2} support deficiency on Clang
-Date: Wed, 20 Mar 2024 10:29:35 +0000
-Message-ID: <297425.patch.07bce58d9c4c@nixpkgs.nixlore.dev>
-In-Reply-To: <297425@nixpkgs.nixlore.dev>
-References: <297425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] luau-lsp: init at 1.28.1
+Date: Wed, 20 Mar 2024 10:30:22 +0000
+Message-ID: <297426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297425/commits/07bce58d9c4c7a3be573688ff62f750b24fceacd
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297426
+X-GitHub-Login: Eggflaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clang cannot handle the gnuabielfv{1,2} ABI specification in the triplet properly. It used to parse it as just "gnu", disregarding the ABI version in it and defaulting to ELFv1. Now, it completely fails to parse such target triplet:
+## Description of changes
+[luau-lsp](https://github.com/JohnnyMorganz/luau-lsp) is a language server for Luau
 
-> clang: error: version 'abielfv1' in target triple 'powerpc64-unknown-linux-gnuabielfv1' is invalid
+## Things done
 
-So when it comes time to passing the target triplet to Clang, handle this support deficiency:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-1. If the triplet ends in gnuabielfv*, shorten it to just gnu. This makes it get parsed properly.
-2. After the above, re-add the ABI via the separate -mabi option. This makes it use the correct ABI for the platform.
 ---
- .../cc-wrapper/add-clang-cc-cflags-before.sh  |  4 +++
- pkgs/build-support/cc-wrapper/default.nix     | 26 ++++++++++++++-----
- 2 files changed, 24 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
-index b56bb39c97a9..2b7cd00783a5 100644
---- a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
-+++ b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
-@@ -30,4 +30,8 @@ if $targetPassed && [[ "$targetValue" != "@defaultTarget@" ]] && (( "${NIX_CC_WR
-     echo "Warning: supplying the --target $targetValue != @defaultTarget@ argument to a nix-wrapped compiler may not work correctly - cc-wrapper is currently not designed with multi-target compilers in mind. You may want to use an un-wrapped compiler instead." >&2
- elif [[ $0 != *cpp ]]; then
-     extraBefore+=(-target @defaultTarget@ @machineFlags@)
-+
-+    if [[ "@explicitAbiValue@" != "" ]]; then
-+        extraBefore+=(-mabi=@explicitAbiValue@)
-+    fi
- fi
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index eecaacbd6fea..5aa688ebd6ba 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -94,12 +94,14 @@ let
-     getLib
-     getName
-     getVersion
-+    hasPrefix
-     mapAttrsToList
-     optional
-     optionalAttrs
-     optionals
-     optionalString
-     removePrefix
-+    removeSuffix
-     replaceStrings
-     toList
-     versionAtLeast
-@@ -900,12 +902,24 @@ stdenvNoCC.mkDerivation {
-     ## General Clang support
-     ## Needs to go after ^ because the for loop eats \n and makes this file an invalid script
-     ##
--    + optionalString isClang ''
--      # Escape twice: once for this script, once for the one it gets substituted into.
--      export machineFlags=${escapeShellArg (escapeShellArgs machineFlags)}
--      export defaultTarget=${targetPlatform.config}
--      substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
--    ''
-+    + optionalString isClang (
-+      let
-+        hasUnsupportedGnuSuffix = hasPrefix "gnuabielfv" targetPlatform.parsed.abi.name;
-+        clangCompatibleConfig =
-+          if hasUnsupportedGnuSuffix then
-+            removeSuffix (removePrefix "gnu" targetPlatform.parsed.abi.name) targetPlatform.config
-+          else
-+            targetPlatform.config;
-+        explicitAbiValue = if hasUnsupportedGnuSuffix then targetPlatform.parsed.abi.abi else "";
-+      in
-+      ''
-+        # Escape twice: once for this script, once for the one it gets substituted into.
-+        export machineFlags=${escapeShellArg (escapeShellArgs machineFlags)}
-+        export defaultTarget=${clangCompatibleConfig}
-+        export explicitAbiValue=${explicitAbiValue}
-+        substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
-+      ''
-+    )
- 
-     ##
-     ## Extra custom steps
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297426
+base-commit: b85364a528b13e2619659e9c994ea967a2b4df36

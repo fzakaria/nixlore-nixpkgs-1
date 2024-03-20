@@ -1,15 +1,15 @@
-From: "catarial" <catarial@users.noreply.github.com>
+From: "gabysbrain" <gabysbrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge branch 'NixOS:master' into cmp-vimtex
-Date: Wed, 20 Mar 2024 22:12:24 +0000
-Message-ID: <297549.patch.8fee236066d2@nixpkgs.nixlore.dev>
-In-Reply-To: <297549@nixpkgs.nixlore.dev>
-References: <297549@nixpkgs.nixlore.dev>
+Subject: Re: mopidy-with-extensions has a package collision
+Date: Wed, 20 Mar 2024 22:17:12 +0000
+Message-ID: <297539.c2010744989@nixpkgs.nixlore.dev>
+In-Reply-To: <297539@nixpkgs.nixlore.dev>
+References: <297539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297549/commits/8fee236066d23845fcdcfeefc418dd6c78242241
-X-GitHub-Login: catarial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297539#issuecomment-2010744989
+X-GitHub-Login: gabysbrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8fee236066d23845fcdcfeefc418dd6c78242241 is a merge and has no patch of its own.]
+I'm cross compiling for a raspberry pi target. But you are right, I just tried setting up mopidy on my local system and it worked fine. I'll have to play around with this tomorrow to see if I can isolate the problem.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unrar: 6.2.12 -> 7.0.6
-Date: Thu, 29 Feb 2024 19:27:01 +0000
-Message-ID: <266998.closed.1709234821@nixpkgs.nixlore.dev>
-In-Reply-To: <266998@nixpkgs.nixlore.dev>
-References: <266998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: Add koka
+Date: Wed, 20 Mar 2024 02:04:46 +0000
+Message-ID: <267000.c2008562178@nixpkgs.nixlore.dev>
+In-Reply-To: <267000@nixpkgs.nixlore.dev>
+References: <267000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266998
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267000#issuecomment-2008562178
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This language has been integrated into helix (see https://github.com/helix-editor/helix/commit/2e4653ea312dcb69d2453eccaa7c0f873cce6aa5), so I think it is ready to get merged. Thank you for your patient work, @mtoohey31 and others!

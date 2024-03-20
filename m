@@ -1,18 +1,19 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/check-meta: Make `checkValidity` only check validity
-Date: Wed, 20 Mar 2024 04:13:20 +0000
-Message-ID: <297353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/check-meta: Make `checkValidity` only check validity
+Date: Wed, 20 Mar 2024 04:13:21 +0000
+Message-ID: <297353.patch.000f61a61044@nixpkgs.nixlore.dev>
+In-Reply-To: <297353@nixpkgs.nixlore.dev>
+References: <297353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297353/commits/000f61a61044f20b53d8c4b11c70008dd98dded9
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-checkValidity has the responsibility to check if a derivation's attributes are valid. Previously it also had the overloaded task of creating a subset of meta attributes:
+checkValidity has the responsibility to check if a derivation's attributes are valid.
+Previously it also had the overloaded task of creating a subset of meta attributes:
 - unfree
 - broken
 - unsupported
@@ -23,37 +24,79 @@ Not only is this overloading strange, these attributes were only ever consumed b
 This change makes checkValidity _only_ check for validity, and removes the creation of any meta attributes from `checkValidity` and moves them to `commonMeta`.
 
 This is technically a breaking change but I don't expect any external nixpkgs consumers to rely on these implementation details.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/check-meta.nix | 37 +++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297353
-base-commit: 213b1a46b6575d065f036056524fddba5d86b7f3
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 1cd1ae6dd72e..bcb2ca249ddf 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -390,22 +390,24 @@ let
+   # reason is one of "unfree", "blocklisted", "broken", "insecure", ...
+   # !!! reason strings are hardcoded into OfBorg, make sure to keep them in sync
+   # Along with a boolean flag for each reason
+-  checkValidity = attrs:
++  checkValidity =
++    let
++      validYes = {
++        valid = "yes";
++        handled = true;
++      };
++    in
++    attrs:
+     # Check meta attribute types first, to make sure it is always called even when there are other issues
+     # Note that this is not a full type check and functions below still need to by careful about their inputs!
+-    let res = checkMeta (attrs.meta or {}); in if res != [] then
+-      { valid = "no"; reason = "unknown-meta"; errormsg = "has an invalid meta attrset:${concatMapStrings (x: "\n  - " + x) res}\n";
+-        unfree = false; nonSource = false; broken = false; unsupported = false; insecure = false;
+-      }
+-    else {
+-      unfree = hasUnfreeLicense attrs;
+-      nonSource = hasNonSourceProvenance attrs;
+-      broken = isMarkedBroken attrs;
+-      unsupported = hasUnsupportedPlatform attrs;
+-      insecure = isMarkedInsecure attrs;
+-    } // (
++    let
++      res = checkMeta (attrs.meta or {});
++    in
++    if res != [] then
++      { valid = "no"; reason = "unknown-meta"; errormsg = "has an invalid meta attrset:${concatMapStrings (x: "\n  - " + x) res}\n"; }
++
+     # --- Put checks that cannot be ignored here ---
+-    if checkOutputsToInstall attrs then
++    else if checkOutputsToInstall attrs then
+       { valid = "no"; reason = "broken-outputs"; errormsg = "has invalid meta.outputsToInstall"; }
+ 
+     # --- Put checks that can be ignored here ---
+@@ -438,7 +440,7 @@ let
+     else if hasNoMaintainers attrs then
+       { valid = "warn"; reason = "maintainerless"; errormsg = "has no maintainers"; }
+     # -----
+-    else { valid = "yes"; });
++    else validYes;
+ 
+ 
+   # The meta attribute is passed in the resulting attribute set,
+@@ -485,7 +487,10 @@ let
+       position = pos.file + ":" + toString pos.line;
+     } // {
+       # Expose the result of the checks for everyone to see.
+-      inherit (validity) unfree broken unsupported insecure;
++      unfree = hasUnfreeLicense attrs;
++      broken = isMarkedBroken attrs;
++      unsupported = hasUnsupportedPlatform attrs;
++      insecure = isMarkedInsecure attrs;
+ 
+       available = validity.valid != "no"
+       && (if config.checkMetaRecursively or false
+@@ -496,7 +501,7 @@ let
+   assertValidity = { meta, attrs }: let
+       validity = checkValidity attrs;
+       inherit (validity) valid;
+-  in validity // {
++  in if validity ? handled then validity else validity // {
+       # Throw an error if trying to evaluate a non-valid derivation
+       # or, alternatively, just output a warning message.
+       handled =

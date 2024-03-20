@@ -1,43 +1,25 @@
-From: "Mauritius Clemens" <131599858+pillowtrucker@users.noreply.github.com>
+From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Wed, 20 Mar 2024 14:25:15 +0000
-Message-ID: <297466.patch.306be6af9fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <297466@nixpkgs.nixlore.dev>
-References: <297466@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: firefox (-devedition) with ca-derivations and contentAddressedByDefault
+Date: Wed, 20 Mar 2024 14:25:32 +0000
+Message-ID: <297423.c2009701168@nixpkgs.nixlore.dev>
+In-Reply-To: <297423@nixpkgs.nixlore.dev>
+References: <297423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297466/commits/306be6af9fc0777f0b2b4bd3917766a805e96f0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297423#issuecomment-2009701168
 X-GitHub-Login: pillowtrucker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think my fix worked https://github.com/NixOS/nixpkgs/pull/297466
+```zsh
+ wrath@JustinMohnsIPod  ~ 
+ ❯ ls -lFh /run/current-system/sw/bin/firefox                                                                                                                                     [15:21:10]
+lrwxrwxrwx 1 root root 71 Jan  1  1970 /run/current-system/sw/bin/firefox -> /nix/store/ik2jqns8hdds948zbbdj3mbyh3vdnq38-firefox-124.0b9/bin/firefox*
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 1278f7439bb3..0f62075439c5 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -239,7 +239,7 @@ let
-               };
-             }));
- 
--      nativeBuildInputs = [ makeWrapper lndir jq removeReferencesTo];
-+      nativeBuildInputs = [ makeWrapper lndir jq removeReferencesTo ];
-       buildInputs = [ browser.gtk3 ];
- 
- 
-@@ -415,8 +415,8 @@ let
- 
-       disallowedRequisites = [ stdenv.cc ];
-       postInstall = ''
--      find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
--    '';
-+        find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
-+      '';
-       meta = browser.meta // {
-         inherit (browser.meta) description;
-         mainProgram = launcherName;
+ wrath@JustinMohnsIPod  ~ 
+ ❯ sudo -i                                                                                                                                                                        [15:21:17]
+root@JustinMohnsIPod:~/ > nix path-info --sigs /nix/store/ik2jqns8hdds948zbbdj3mbyh3vdnq38-firefox-124.0b9
+/nix/store/ik2jqns8hdds948zbbdj3mbyh3vdnq38-firefox-124.0b9     ultimate ca:fixed:r:sha256:1zfqifssi8pdhja4rrn1snccpjsyzwkz787si426y617fffld34j
+```

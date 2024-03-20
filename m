@@ -1,130 +1,176 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add nixos/ly module and package update
-Date: Wed, 20 Mar 2024 11:12:57 +0000
-Message-ID: <297434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ly: 0.6.0 -> 1.0.2
+Date: Wed, 20 Mar 2024 11:12:58 +0000
+Message-ID: <297434.patch.45b9a98849ac@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434/commits/45b9a98849ac6f68a4d574a59f37409fed7ded66
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Tow notes:
-1. I updated ly to the unstable one due to the fixes of config reading.
-2. I made a wrapper for all ly necessary files which is linked into `/run/current-system/sw/` due to the line length restriction of configator used by ly.
-
-### Test method
-#### NixOS Test
-`nix-build -A nixosTests.ly <your nixpkgs repo on this pr>`
-
-This is successed.
-
-#### NixOS VM
-An example flake is here:
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:Vonfry/nixpkgs/init-ly-module";
-  };
-  outputs = { self, nixpkgs }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs { localSystem = system; };
-      flakeSpecialConfig = { pkgs, ... }: {
-        nix = {
-          package = pkgs.nixFlakes;
-          registry = {
-            sys.flake = nixpkgs;
-            nixpkgs.flake = nixpkgs;
-            nixos.flake = nixpkgs;
-          };
-          channel.enable = false;
-          nixPath = [ "nixos-config=${./.}" "nixpkgs=${nixpkgs}" ];
-          extraOptions = ''
-            flake-registry = /etc/nix/registry.json
-            experimental-features = nix-command flakes
-          '';
-        };
-      };
-
-      nixosConfig = { ... }: {
-        nixpkgs.hostPlatform = "x86_64-linux";
-
-        users.users.alice = {
-          isNormalUser = true;
-          description = "Alice Foobar";
-          password = "foobar";
-          uid = 1000;
-          extraGroups = [ "wheel" ];
-        };
-
-        i18n.defaultLocale = "en_US.UTF-8";
-        time.timeZone = "Asia/Shanghai";
-        console.keyMap = "dvorak-programmer";
-
-        virtualisation.vmVariant.virtualisation.cores = 8;
-        virtualisation.vmVariant.virtualisation.memorySize = 8192;
-        services.xserver.enable = true;
-        services.xserver.displayManager.ly.enable = true;
-        services.xserver.displayManager.ly.settings = {
-          load = false;
-          save = false;
-        };
-        services.xserver.displayManager.defaultSession = "none+icewm";
-        services.xserver.windowManager.icewm.enable = true;
-
-        environment.systemPackages = with pkgs; [ vim ];
-      };
-      nixosOutputs = {
-        nixosConfigurations.nixos-desktop = nixpkgs.lib.nixosSystem {
-          modules = [
-            flakeSpecialConfig
-            nixosConfig
-          ];
-        };
-      };
-    in nixosOutputs // {
-      devShells."${system}".default = pkgs.mkShell {
-        packages = [ ];
-        SHARED_DIR = "/tmp/shared";
-        NIX_DISK_IMAGE = "/tmp/nixos.qcow2";
-      };
-    };
-}
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../display-managers/ly/default.nix           |  20 ++--
+ .../applications/display-managers/ly/deps.nix | 112 ++++++++++++++++++
+ 2 files changed, 121 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/applications/display-managers/ly/deps.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297434
-base-commit: 84eede11329d8f96dc6c9c10cb2943a3a90fe87d
+diff --git a/pkgs/applications/display-managers/ly/default.nix b/pkgs/applications/display-managers/ly/default.nix
+index 9376dc476dec..41ecfd40f4b5 100644
+--- a/pkgs/applications/display-managers/ly/default.nix
++++ b/pkgs/applications/display-managers/ly/default.nix
+@@ -1,24 +1,22 @@
+-{ stdenv, lib, fetchFromGitHub, git, linux-pam, libxcb }:
++{ stdenv, lib, fetchFromGitHub, linux-pam, libxcb, makeBinaryWrapper, zig_0_12
++, callPackage }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "ly";
+-  version = "0.6.0";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "fairyglade";
+     repo = "ly";
+-    rev = "v${version}";
+-    hash = "sha256-78XD6DK9aQi8hITWJWnFZ3U9zWTcuw3vtRiU3Lhu7O4=";
+-    fetchSubmodules = true;
++    rev = "v1.0.2";
++    hash = "sha256-VUtNEL7Te/ba+wvL0SsUHlyv2NPmkYKs76TnW8r3ysw=";
+   };
+ 
+-  hardeningDisable = [ "all" ];
+-  nativeBuildInputs = [ git ];
++  nativeBuildInputs = [ makeBinaryWrapper zig_0_12.hook ];
+   buildInputs = [ libxcb linux-pam ];
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp bin/ly $out/bin
++  postPatch = ''
++    ln -s ${callPackage ./deps.nix { }} $ZIG_GLOBAL_CACHE_DIR/p
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/display-managers/ly/deps.nix b/pkgs/applications/display-managers/ly/deps.nix
+new file mode 100644
+index 000000000000..0269a8e8190a
+--- /dev/null
++++ b/pkgs/applications/display-managers/ly/deps.nix
+@@ -0,0 +1,112 @@
++# generated by zon2nix (https://github.com/Cloudef/zig2nix)
++
++{
++  lib,
++  linkFarm,
++  fetchurl,
++  fetchgit,
++  runCommandLocal,
++  zig,
++  name ? "zig-packages",
++}:
++
++with lib;
++
++let
++  unpackZigArtifact =
++    { name, artifact }:
++    runCommandLocal name { nativeBuildInputs = [ zig ]; } ''
++      hash="$(zig fetch --global-cache-dir "$TMPDIR" ${artifact})"
++      mv "$TMPDIR/p/$hash" "$out"
++      chmod 755 "$out"
++    '';
++
++  fetchZig =
++    {
++      name,
++      url,
++      hash,
++    }:
++    let
++      artifact = fetchurl { inherit url hash; };
++    in
++    unpackZigArtifact { inherit name artifact; };
++
++  fetchGitZig =
++    {
++      name,
++      url,
++      hash,
++    }:
++    let
++      parts = splitString "#" url;
++      base = elemAt parts 0;
++      rev = elemAt parts 1;
++    in
++    fetchgit {
++      inherit name rev hash;
++      url = base;
++      deepClone = false;
++    };
++
++  fetchZigArtifact =
++    {
++      name,
++      url,
++      hash,
++    }:
++    let
++      parts = splitString "://" url;
++      proto = elemAt parts 0;
++      path = elemAt parts 1;
++      fetcher = {
++        "git+http" = fetchGitZig {
++          inherit name hash;
++          url = "http://${path}";
++        };
++        "git+https" = fetchGitZig {
++          inherit name hash;
++          url = "https://${path}";
++        };
++        http = fetchZig {
++          inherit name hash;
++          url = "http://${path}";
++        };
++        https = fetchZig {
++          inherit name hash;
++          url = "https://${path}";
++        };
++        file = unpackZigArtifact {
++          inherit name;
++          artifact = /. + path;
++        };
++      };
++    in
++    fetcher.${proto};
++in
++linkFarm name [
++  {
++    name = "122014e73fd712190e109950837b97f6143f02d7e2b6986e1db70b6f4aadb5ba6a0d";
++    path = fetchZigArtifact {
++      name = "clap";
++      url = "https://github.com/Hejsil/zig-clap/archive/8c98e6404b22aafc0184e999d8f068b81cc22fa1.tar.gz";
++      hash = "sha256-3P9LyIlq4eNMOe+/jdVJgECfzveSUuRzTf9yhT4t8Zo=";
++    };
++  }
++  {
++    name = "12209b971367b4066d40ecad4728e6fdffc4cc4f19356d424c2de57f5b69ac7a619a";
++    path = fetchZigArtifact {
++      name = "zigini";
++      url = "https://github.com/Kawaii-Ash/zigini/archive/0bba97a12582928e097f4074cc746c43351ba4c8.tar.gz";
++      hash = "sha256-OdaJ5tqmk2MPwaAbpK4HRD/CcQCN+Cjj8U63BqUcFMs=";
++    };
++  }
++  {
++    name = "1220b0979ea9891fa4aeb85748fc42bc4b24039d9c99a4d65d893fb1c83e921efad8";
++    path = fetchZigArtifact {
++      name = "ini";
++      url = "https://github.com/ziglibs/ini/archive/e18d36665905c1e7ba0c1ce3e8780076b33e3002.tar.gz";
++      hash = "sha256-RQ6OPJBqqH7PCL+xiI58JT7vnIo6zbwpLWn+byZO5iM=";
++    };
++  }
++]

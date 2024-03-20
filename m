@@ -1,31 +1,19 @@
-From: "lcoogan" <lcoogan@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: LMMS Alpha Version (1.3.0)
-Date: Wed, 20 Mar 2024 20:29:29 +0000
-Message-ID: <297527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] structorizer: 3.32-17 -> 3.32-18
+Date: Wed, 20 Mar 2024 20:30:13 +0000
+Message-ID: <297429.r1950086988@nixpkgs.nixlore.dev>
+In-Reply-To: <297429@nixpkgs.nixlore.dev>
+References: <297429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297527
-X-GitHub-Login: lcoogan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297429#pullrequestreview-1950086988
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-LMMS 1.2.2 is already packaged for NixOS and it works fine, but the alpha version is far superior. It'd be nice to provide both.
+Approved.
 
-**Metadata**
+tested it, works just like previously.
 
-* homepage URL: https://lmms.io
-* source URL: https://github.com/LMMS/lmms
-* license: glp2+
-* platforms: linux, win, macos
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/297527
+Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>

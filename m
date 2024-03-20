@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.11] expat: 2.5.0 -> 2.6.2
-Date: Wed, 20 Mar 2024 13:14:12 +0000
-Message-ID: <295859.c2009541271@nixpkgs.nixlore.dev>
-In-Reply-To: <295859@nixpkgs.nixlore.dev>
-References: <295859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sddm: add support for kwin_wayland
+Date: Wed, 20 Mar 2024 13:46:18 +0000
+Message-ID: <295839.c2009606483@nixpkgs.nixlore.dev>
+In-Reply-To: <295839@nixpkgs.nixlore.dev>
+References: <295839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295859#issuecomment-2009541271
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295839#issuecomment-2009606483
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe we've already had even a buggy security-only patch from expat upstream.
+@peterhoeg do we need to set the input method from https://invent.kde.org/plasma/plasma-workspace/-/blob/master/sddm-wayland-session/plasma-wayland.conf#L7 ?
+
+Also we should link that for documentation purposes.

@@ -1,12 +1,12 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] perl538Packages.FFICStat: 0.02 -> 0.03
-Date: Wed, 20 Mar 2024 17:58:17 +0000
-Message-ID: <297503.patch.321d71bd40bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] perl538Packages.ParallelLoops: 0.10 -> 0.12
+Date: Wed, 20 Mar 2024 17:58:18 +0000
+Message-ID: <297503.patch.5e9b193815d8@nixpkgs.nixlore.dev>
 In-Reply-To: <297503@nixpkgs.nixlore.dev>
 References: <297503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297503/commits/321d71bd40bc24e195b2d439ef952eeed2e3cb8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297503/commits/5e9b193815d82f3113d8bf7c6e25ad56f395df72
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 718153801014..164d9339d5d3 100644
+index 164d9339d5d3..6b9bfbef2704 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9463,10 +9463,10 @@ with self; {
+@@ -19814,10 +19814,10 @@ with self; {
  
-   FFICStat = buildPerlPackage {
-     pname = "FFI-C-Stat";
--    version = "0.02";
-+    version = "0.03";
+   ParallelLoops = buildPerlPackage {
+     pname = "Parallel-Loops";
+-    version = "0.10";
++    version = "0.12";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/P/PL/PLICEASE/FFI-C-Stat-0.02.tar.gz";
--      hash = "sha256-ThXY9vn5hAfGUtnTE7URUHcTkgGOBx18GShDrILBvlk=";
-+      url = "mirror://cpan/authors/id/P/PL/PLICEASE/FFI-C-Stat-0.03.tar.gz";
-+      hash = "sha256-YOjveCyLs0cFXJ49ov1BTzX2EP5P77eNBzncyiQoQx4=";
+-      url = "mirror://cpan/authors/id/P/PM/PMORCH/Parallel-Loops-0.10.tar.gz";
+-      hash = "sha256-b5Z7RuejY7FocbmZHDWeFC3Dsigc/psa85kEcEyL0qo=";
++      url = "mirror://cpan/authors/id/P/PM/PMORCH/Parallel-Loops-0.12.tar.gz";
++      hash = "sha256-tmyP4v1RmHPIp7atHRoE3yAmkSJZteKKQeUdnJsVQVA=";
      };
-     buildInputs = [ Filechdir PathTiny Test2Suite TestScript ];
-     propagatedBuildInputs = [ FFIPlatypus RefUtil ];
+     propagatedBuildInputs = [ ParallelForkManager ];
+     meta = {

@@ -1,24 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gdtoolkit_4: init at 4.2.2
-Date: Tue, 19 Mar 2024 19:18:27 +0000
-Message-ID: <291040.rc1530956070@nixpkgs.nixlore.dev>
-In-Reply-To: <291040.rc1530045205@nixpkgs.nixlore.dev>
-References: <291040@nixpkgs.nixlore.dev> <291040.rc1530045205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codefresh: init at 0.87.3
+Date: Wed, 20 Mar 2024 09:42:05 +0000
+Message-ID: <290861.c2009140013@nixpkgs.nixlore.dev>
+In-Reply-To: <290861@nixpkgs.nixlore.dev>
+References: <290861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291040#discussion_r1530956070
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290861#issuecomment-2009140013
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gd/gdtoolkit_3/package.nix b/pkgs/by-name/gd/gdtoolkit_3/package.nix
-> @@ -23,15 +22,15 @@ let
->    };
->  in
->  python.pkgs.buildPythonApplication rec {
-> -  pname = "gdtoolkit";
-> -  version = "3.3.1";
-> +  pname = "gdtoolkit_3";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/pull/177578
+https://discourse.nixos.org/t/adding-new-nixpkg-checkmeta-error-in-pr/41875/1

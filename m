@@ -1,49 +1,49 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/check-meta: Remove outputsToInstall list concat from common meta
-Date: Wed, 20 Mar 2024 03:33:52 +0000
-Message-ID: <297350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/check-meta: Remove outputsToInstall list concat from common meta
+Date: Wed, 20 Mar 2024 03:33:53 +0000
+Message-ID: <297350.patch.1e2f8f2a84f4@nixpkgs.nixlore.dev>
+In-Reply-To: <297350@nixpkgs.nixlore.dev>
+References: <297350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297350/commits/1e2f8f2a84f459719c5e9d33df9c9ed1cc31df41
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Normally either of "bin" or "out" will hit first so we can avoid dynamic looping altogether.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/check-meta.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297350
-base-commit: 698e8e843e2d7a0af9a5d78bde549d28d6509cc8
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 63c853e3dc31..4f6011a3d5cb 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -443,6 +443,7 @@ let
+   commonMeta = { validity, attrs, pos ? null, references ? [ ] }:
+     let
+       outputs = attrs.outputs or [ "out" ];
++      hasOutput = out: builtins.elem out outputs;
+     in
+     {
+       # `name` derivation attribute includes cross-compilation cruft,
+@@ -461,10 +462,13 @@ let
+       #   Services and users should specify outputs explicitly,
+       #   unless they are comfortable with this default.
+       outputsToInstall =
+-        let
+-          hasOutput = out: builtins.elem out outputs;
+-        in
+-        [ (findFirst hasOutput null ([ "bin" "out" ] ++ outputs)) ]
++        [
++          (
++            if hasOutput "bin" then "bin"
++            else if hasOutput "out" then "out"
++            else findFirst hasOutput null outputs
++          )
++        ]
+         ++ optional (hasOutput "man") "man";
+     }
+     // attrs.meta or { }

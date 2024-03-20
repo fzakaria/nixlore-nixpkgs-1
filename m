@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra_unstable: 2023-12-24 -> 2024-03-08, use nix_2_20
-Date: Wed, 20 Mar 2024 17:07:09 +0000
-Message-ID: <297392.c2010088675@nixpkgs.nixlore.dev>
-In-Reply-To: <297392@nixpkgs.nixlore.dev>
-References: <297392@nixpkgs.nixlore.dev>
+Subject: Re: Add GPU support to btop
+Date: Wed, 20 Mar 2024 17:08:08 +0000
+Message-ID: <297487.c2010092888@nixpkgs.nixlore.dev>
+In-Reply-To: <297487@nixpkgs.nixlore.dev>
+References: <297487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297392#issuecomment-2010088675
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297487#issuecomment-2010092888
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not completely sure what you mean. The change for foreman? Or did something else change that I missed?
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/btop/default.nix#L10-13 you can override the package to enable support for the needed GPU(s)

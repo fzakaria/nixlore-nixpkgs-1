@@ -1,17 +1,39 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dipc: init at 1.0.0
-Date: Wed, 20 Mar 2024 00:24:08 +0000
-Message-ID: <296404.c2008393625@nixpkgs.nixlore.dev>
-In-Reply-To: <296404@nixpkgs.nixlore.dev>
-References: <296404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: migrate lib.attrsets to use doc-comments
+Date: Wed, 20 Mar 2024 00:30:07 +0000
+Message-ID: <296186.rc1531315940@nixpkgs.nixlore.dev>
+In-Reply-To: <296186.patch.d784fc138dd3@nixpkgs.nixlore.dev>
+References: <296186@nixpkgs.nixlore.dev> <296186.patch.d784fc138dd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296404#issuecomment-2008393625
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296186#discussion_r1531315940
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -342,96 +479,198 @@ rec {
+> [...]
+>  
+> -  /* Collect each attribute named `attr` from a list of attribute
+> -     sets.  Sets that don't contain the named attribute are ignored.
+> +  /**
+> +    Collect each attribute named `attr` from a list of attribute
+> +    sets.  Sets that don't contain the named attribute are ignored.
+> +
+> +    # Type
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3656
+```suggestion
+    # Inputs
+    
+    `attr`
+    
+    : The attribute name to get out of the sets.
+    
+    `list`
+    
+    : The list of attribute sets to go through
+    
+    # Type
+```

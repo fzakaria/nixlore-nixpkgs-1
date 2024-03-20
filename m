@@ -1,13 +1,13 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_00/33]_rocmPackages.*_5.7.1=E2=86=92_6.0.2?=
-Date: Tue, 19 Mar 2024 22:49:44 +0000
-Message-ID: <287846.rc1531219472@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 06:25:40 +0000
+Message-ID: <287846.rc1531555423@nixpkgs.nixlore.dev>
 In-Reply-To: <287846.rc1531173834@nixpkgs.nixlore.dev>
 References: <287846@nixpkgs.nixlore.dev> <287846.rc1531173834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846#discussion_r1531219472
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846#discussion_r1531555423
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +
 
-Good catch. I will verify that it builds with gcc 13 and remove this if it does.
+I have a good machine for building things so let me know if you want me to test something

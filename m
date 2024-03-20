@@ -1,19 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update chito.email
-Date: Wed, 20 Mar 2024 16:16:13 +0000
-Message-ID: <297482.r1949397766@nixpkgs.nixlore.dev>
-In-Reply-To: <297482@nixpkgs.nixlore.dev>
-References: <297482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jnv: init at 0.1.2
+Date: Wed, 20 Mar 2024 16:17:32 +0000
+Message-ID: <297476.rc1532396267@nixpkgs.nixlore.dev>
+In-Reply-To: <297476.patch.623abc9470a2@nixpkgs.nixlore.dev>
+References: <297476@nixpkgs.nixlore.dev> <297476.patch.623abc9470a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297482#pullrequestreview-1949397766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297476#discussion_r1532396267
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/jn/jnv/package.nix b/pkgs/by-name/jn/jnv/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    autoconf
+> +    automake
+> +    clang
+> +    libclang
+> +    libtool
+> +  ];
+> +
+> +  LIBCLANG_PATH = "${libclang.lib}/lib";
 
-Reword the commit, referring to yourself in third person:
-
-`maintainers: update chito.email`
+```suggestion
+  env.LIBCLANG_PATH = "${lib.getLib libclang}/lib";
+```

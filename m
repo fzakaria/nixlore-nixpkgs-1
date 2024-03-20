@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obinskit: remove
-Date: Wed, 20 Mar 2024 16:59:48 +0000
-Message-ID: <296146.merged.1710953988@nixpkgs.nixlore.dev>
-In-Reply-To: <296146@nixpkgs.nixlore.dev>
-References: <296146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-desktop: init at 1.0.1
+Date: Wed, 20 Mar 2024 18:39:24 +0000
+Message-ID: <296127.r1949759705@nixpkgs.nixlore.dev>
+In-Reply-To: <296127@nixpkgs.nixlore.dev>
+References: <296127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296146
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296127#pullrequestreview-1949759705
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1357b820aac78044f911e2638cf1ba40fff8d230.
+Approved.
+
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

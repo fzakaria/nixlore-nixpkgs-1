@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
-Date: Tue, 19 Mar 2024 23:50:23 +0000
-Message-ID: <293498.rc1531279908@nixpkgs.nixlore.dev>
-In-Reply-To: <293498@nixpkgs.nixlore.dev>
-References: <293498@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 00:24:43 +0000
+Message-ID: <293498.rc1531306156@nixpkgs.nixlore.dev>
+In-Reply-To: <293498.rc1531279908@nixpkgs.nixlore.dev>
+References: <293498@nixpkgs.nixlore.dev> <293498.rc1531279908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#discussion_r1531279908
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#discussion_r1531306156
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -stdenvNoCC.mkDerivation (finalAttrs: {
 > +darwin.installBinaryPackage rec {
 
-thought it was preferred to use the finalAttrs pattern over rec, why switch?
+Based on my understanding, [`mkDerivation`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/make-derivation.nix#L46) takes either an attrset or a function (the `finalAttrs` pattern) as argument.
+
+This PR introduces `installBinaryPackage` to simplify the process of packaging macOS apps and reduces the overuse of `mkDerivation` (code duplication in general). It takes an attrset as argument, i.e. the `finalAttrs` pattern is not applicable here.

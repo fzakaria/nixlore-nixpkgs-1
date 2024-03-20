@@ -1,19 +1,20 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yabai: refactor derivation
-Date: Wed, 20 Mar 2024 02:32:26 +0000
-Message-ID: <297334.c2008577848@nixpkgs.nixlore.dev>
-In-Reply-To: <297334@nixpkgs.nixlore.dev>
-References: <297334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] xivlauncher: 1.0.7 -> 1.0.8
+Date: Wed, 20 Mar 2024 02:32:38 +0000
+Message-ID: <297338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297334#issuecomment-2008577848
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297338
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297334` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #297179.
 
-  1 package built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- yabai
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297338
+base-commit: bf1829609b9513f636bb881188f0d903b204844e

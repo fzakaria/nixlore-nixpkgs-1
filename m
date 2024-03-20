@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.internetarchive: 3.6.0 -> 3.7.0
-Date: Wed, 20 Mar 2024 07:08:13 +0000
-Message-ID: <297305.r1948089279@nixpkgs.nixlore.dev>
-In-Reply-To: <297305@nixpkgs.nixlore.dev>
-References: <297305@nixpkgs.nixlore.dev>
+Subject: Re: envsubst segfaults on startup
+Date: Wed, 20 Mar 2024 07:08:54 +0000
+Message-ID: <297339.c2008918187@nixpkgs.nixlore.dev>
+In-Reply-To: <297339@nixpkgs.nixlore.dev>
+References: <297339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297305#pullrequestreview-1948089279
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297339#issuecomment-2008918187
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > What is your platform?
+> 
+> x86_64
 
-Change looks good to me.
+x86_64-linux?
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Does your build produce the same path?

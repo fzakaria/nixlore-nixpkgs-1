@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.py-tree-sitter: remove, python311Packages.tree-sitter: 0.20.4 -> 0.21.1
-Date: Wed, 20 Mar 2024 12:05:31 +0000
-Message-ID: <297420.c2009413257@nixpkgs.nixlore.dev>
-In-Reply-To: <297420@nixpkgs.nixlore.dev>
-References: <297420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.mimetypes: init at 1.0.0-3
+Date: Wed, 20 Mar 2024 12:08:02 +0000
+Message-ID: <297258.merged.1710936482@nixpkgs.nixlore.dev>
+In-Reply-To: <297258@nixpkgs.nixlore.dev>
+References: <297258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297420#issuecomment-2009413257
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297258
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures will be addressed by https://github.com/NixOS/nixpkgs/pull/296248.
+Merged into master as 11fc7cb8d9d429c06710de725ff893b873b9cd22.

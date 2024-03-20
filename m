@@ -1,17 +1,22 @@
-From: "kintrix007" <kintrix007@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
-Date: Wed, 20 Mar 2024 10:59:18 +0000
-Message-ID: <296950.c2009298827@nixpkgs.nixlore.dev>
-In-Reply-To: <296950@nixpkgs.nixlore.dev>
-References: <296950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-{tonic,prost,prost-{serde,crate}}: * -> latest
+Date: Wed, 20 Mar 2024 11:31:50 +0000
+Message-ID: <296892.c2009355926@nixpkgs.nixlore.dev>
+In-Reply-To: <296892@nixpkgs.nixlore.dev>
+References: <296892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950#issuecomment-2009298827
-X-GitHub-Login: kintrix007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296892#issuecomment-2009355926
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For now, just one thing: verify if it builds with `strictDeps = true`. If it fails, mark as false and comment why the failure.
+Result of `nixpkgs-review pr 296892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Seems to build just fine with `strictDeps = true`. Not entirely sure what that does. Would it be better if it was enabled in this package?
+  4 packages built:
+
+- protoc-gen-prost
+- protoc-gen-prost-crate
+- protoc-gen-prost-serde
+- protoc-gen-tonic

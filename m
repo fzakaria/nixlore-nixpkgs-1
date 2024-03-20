@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenvAdapters.useLibsFrom: use targetStdenv.cc.override
-Date: Wed, 20 Mar 2024 11:19:19 +0000
-Message-ID: <281371.rc1531905971@nixpkgs.nixlore.dev>
-In-Reply-To: <281371.patch.e871fcf85965@nixpkgs.nixlore.dev>
-References: <281371@nixpkgs.nixlore.dev> <281371.patch.e871fcf85965@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 16:02:31 +0000
+Message-ID: <281371.rc1532368303@nixpkgs.nixlore.dev>
+In-Reply-To: <281371.rc1531905971@nixpkgs.nixlore.dev>
+References: <281371@nixpkgs.nixlore.dev> <281371.rc1531905971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281371#discussion_r1531905971
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281371#discussion_r1532368303
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      /* NOTE(@connorbaker):
 > +       * This assumes targetStdenv.cc is a wrapped stdenv. */
 
-```suggestion
-       * This assumes targetStdenv.cc is a cc-wrapper. */
-```
+Fixed in latest

@@ -1,49 +1,91 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nixos-containers: require mounts for bind mount host paths
-Date: Wed, 20 Mar 2024 19:33:40 +0000
-Message-ID: <297517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixos-containers: require mounts for bind mount host paths
+Date: Wed, 20 Mar 2024 19:33:41 +0000
+Message-ID: <297517.patch.7f3643bef645@nixpkgs.nixlore.dev>
+In-Reply-To: <297517@nixpkgs.nixlore.dev>
+References: <297517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297517/commits/7f3643bef645d0c64317fe8c7c34a2ee74a04022
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes starting containers before required bind mount host paths are mounted.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes starting containers before bind mount host paths are mounted
 ---
+ .../virtualisation/nixos-containers.nix       |  5 ++-
+ nixos/tests/all-tests.nix                     |  1 +
+ .../tests/containers-require-bind-mounts.nix  | 35 +++++++++++++++++++
+ 3 files changed, 40 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/containers-require-bind-mounts.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297517
-base-commit: 86485bebac06ae466369b93fce9f92198895ccfc
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index d4fa707b2dd5..8db578353c6f 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -828,7 +828,10 @@ in
+               script = startScript containerConfig;
+               postStart = postStartScript containerConfig;
+               serviceConfig = serviceDirectives containerConfig;
+-              unitConfig.RequiresMountsFor = lib.optional (!containerConfig.ephemeral) "${stateDirectory}/%i";
++              unitConfig.RequiresMountsFor = lib.optional (!containerConfig.ephemeral) "${stateDirectory}/%i"
++                ++ builtins.map
++                  (d: if d.hostPath != null then d.hostPath else d.mountPoint)
++                  (builtins.attrValues cfg.bindMounts);
+               environment.root = if containerConfig.ephemeral then "/run/nixos-containers/%i" else "${stateDirectory}/%i";
+             } // (
+             optionalAttrs containerConfig.autoStart
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index dd6c744a79ce..d714c7842a33 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -219,6 +219,7 @@ in {
+   containers-physical_interfaces = handleTest ./containers-physical_interfaces.nix {};
+   containers-portforward = handleTest ./containers-portforward.nix {};
+   containers-reloadable = handleTest ./containers-reloadable.nix {};
++  containers-require-bind-mounts = handleTest ./containers-require-bind-mounts.nix {};
+   containers-restart_networking = handleTest ./containers-restart_networking.nix {};
+   containers-tmpfs = handleTest ./containers-tmpfs.nix {};
+   containers-unified-hierarchy = handleTest ./containers-unified-hierarchy.nix {};
+diff --git a/nixos/tests/containers-require-bind-mounts.nix b/nixos/tests/containers-require-bind-mounts.nix
+new file mode 100644
+index 000000000000..5f986fd3e280
+--- /dev/null
++++ b/nixos/tests/containers-require-bind-mounts.nix
+@@ -0,0 +1,35 @@
++import ./make-test-python.nix ({ lib, ... }: {
++  name = "containers-require-bind-mounts";
++  meta.maintainers = with lib.maintainers; [ kira-bruneau ];
++
++  nodes.machine = {
++    containers.require-bind-mounts = {
++      bindMounts = { "/srv/data" = {}; };
++      config = {};
++    };
++
++    virtualisation.fileSystems = {
++      "/srv/data" = {
++        fsType = "tmpfs";
++        options = [ "noauto" ];
++      };
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("default.target")
++
++    assert "require-bind-mounts" in machine.succeed("nixos-container list")
++    assert "down" in machine.succeed("nixos-container status require-bind-mounts")
++    assert "inactive" in machine.fail("systemctl is-active srv-data.mount")
++
++    with subtest("bind mount host paths must be mounted to run container"):
++      machine.succeed("nixos-container start require-bind-mounts")
++      assert "up" in machine.succeed("nixos-container status require-bind-mounts")
++      assert "active" in machine.succeed("systemctl status srv-data.mount")
++
++      machine.succeed("systemctl stop srv-data.mount")
++      assert "down" in machine.succeed("nixos-container status require-bind-mounts")
++      assert "inactive" in machine.fail("systemctl is-active srv-data.mount")
++    '';
++})

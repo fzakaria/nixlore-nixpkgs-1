@@ -1,50 +1,48 @@
-From: "RaXorX" <RaXorX@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Issues with Nemo in Budgie DE
-Date: Wed, 20 Mar 2024 23:34:48 +0000
-Message-ID: <297570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strictdoc: remove old directory
+Date: Wed, 20 Mar 2024 23:36:20 +0000
+Message-ID: <297571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297570
-X-GitHub-Login: RaXorX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297571
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-In Budgie DE, with the Nemo file explorer, the options Open in Terminal and Open as Root does nothing at all.
+## Description of changes
+Forgot to remove the old `pkgs/applications/science/engineering/strictdoc` folder when migration.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install NixOS with Budgie DE
-2. Open Nemo File explorer
-3. Use the Open in Terminal or Open as Root options
+## Things done
 
-### Expected behavior
-Open in Terminal opens a terminal with the current directory that it was opened from.
-Open as Root opens Nemo with elevated perms.
-
-### Screenshots
-![VirtualBoxVM_piLI86oowe](https://github.com/NixOS/nixpkgs/assets/44987810/51135b98-5a64-4c76-b4ee-f112b818d4f5)
-
-### Additional context
-For the Open as Root, seems like it's not able to pass the arguments properly.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-![image](https://github.com/NixOS/nixpkgs/assets/44987810/22924b36-6b95-4134-8d02-dca25c59b2c9)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/297570
+GitHub: https://github.com/NixOS/nixpkgs/pull/297571
+base-commit: 08843b8113aaea451c5903e5b2cc4354aea661a9

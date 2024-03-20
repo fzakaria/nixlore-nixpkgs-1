@@ -1,51 +1,39 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Mathew Polzin" <mpolzin@workwithopal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idris2: prefer chez 10 over chez-racket
-Date: Wed, 20 Mar 2024 03:28:25 +0000
-Message-ID: <297348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idris2: prefer chez 10 over chez-racket
+Date: Wed, 20 Mar 2024 03:28:26 +0000
+Message-ID: <297348.patch.b46cee679f69@nixpkgs.nixlore.dev>
+In-Reply-To: <297348@nixpkgs.nixlore.dev>
+References: <297348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297348/commits/b46cee679f6904b0854c68c901372d0bc2237d84
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Prior to version 10.0.0, Chez Scheme did not support aarch64. This led to Idris 2 bootstrapping with the Racket fork of Chez Scheme on Darwin and arm64 Linux platforms. As of v10.0.0, Chez Scheme has upstreamed enough of the Racket fork that the Racket team has stated it will not need to maintain the fork going forward.
-
-This PR switches to using Chez Scheme for all platforms as long as v10.0.0+ is available.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/idris2/idris2.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297348
-base-commit: 698e8e843e2d7a0af9a5d78bde549d28d6509cc8
+diff --git a/pkgs/development/compilers/idris2/idris2.nix b/pkgs/development/compilers/idris2/idris2.nix
+index 421fb93cf03b..452e9da97c35 100644
+--- a/pkgs/development/compilers/idris2/idris2.nix
++++ b/pkgs/development/compilers/idris2/idris2.nix
+@@ -17,10 +17,12 @@
+ # NOTICE: An `idris2WithPackages` is available at: https://github.com/claymager/idris2-pkgs
+ 
+ let
+-  # Taken from Idris2/idris2/flake.nix. Check if the idris2 project does it this
+-  # way, still, every now and then.
+-  platformChez = if stdenv.system == "x86_64-linux" then chez else chez-racket;
+-# Uses scheme to bootstrap the build of idris2
++  platformChez =
++    if (stdenv.system == "x86_64-linux") || (lib.versionAtLeast chez.version "10.0.0")
++      then
++        chez
++      else
++        chez-racket;
+ in stdenv.mkDerivation rec {
+   pname = "idris2";
+   version = "0.7.0";

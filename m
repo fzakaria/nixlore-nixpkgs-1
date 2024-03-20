@@ -1,49 +1,65 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-kea-exporter: 0.5.1 -> 0.6.1
-Date: Wed, 20 Mar 2024 00:36:30 +0000
-Message-ID: <297306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-kea-exporter: 0.5.1 -> 0.6.1
+Date: Wed, 20 Mar 2024 00:36:31 +0000
+Message-ID: <297306.patch.a466aaa70c48@nixpkgs.nixlore.dev>
+In-Reply-To: <297306@nixpkgs.nixlore.dev>
+References: <297306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297306/commits/a466aaa70c489346f5aa9f433b919a9e37bc887f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mweinelt/kea-exporter/blob/v0.6.1/HISTORY
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../monitoring/prometheus/kea-exporter.nix      | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297306
-base-commit: d34a98666913267786d9ab4aa803a1fc75f81f4d
+diff --git a/pkgs/servers/monitoring/prometheus/kea-exporter.nix b/pkgs/servers/monitoring/prometheus/kea-exporter.nix
+index 8270de4d9347..721f69763fc0 100644
+--- a/pkgs/servers/monitoring/prometheus/kea-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/kea-exporter.nix
+@@ -1,22 +1,28 @@
+-{ lib, python3Packages, fetchPypi, nixosTests }:
++{ lib
++, python3Packages
++, fetchPypi
++, nixosTests
++}:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "kea-exporter";
+-  version = "0.5.1";
++  version = "0.6.1";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-rNGA5XEx9xVUP1SeDPgXcaqgDhgX6JFhRX9GM454P5A=";
++    pname = "kea_exporter";
++    inherit version;
++    hash = "sha256-PyNFSTDqT+PBY7d9NSG1FVhN+Y3ID13T6859kBYsFzU=";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [
+-    pdm-pep517
++    pdm-backend
+   ];
+ 
+   propagatedBuildInputs = with python3Packages; [
+     click
+     prometheus-client
++    requests
+   ];
+ 
+   checkPhase = ''
+@@ -29,6 +35,7 @@ python3Packages.buildPythonApplication rec {
+   };
+ 
+   meta = with lib; {
++    changelog = "https://github.com/mweinelt/kea-exporter/blob/v${version}/HISTORY";
+     description = "Export Kea Metrics in the Prometheus Exposition Format";
+     mainProgram = "kea-exporter";
+     homepage = "https://github.com/mweinelt/kea-exporter";

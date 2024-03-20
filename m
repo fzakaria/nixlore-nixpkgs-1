@@ -1,16 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gitlab: 16.8.1 -> 16.9.2; nixos/gitlab: switch to sidekiq-cluster
-Date: Tue, 19 Mar 2024 12:48:32 +0000
-Message-ID: <287101.c2007088197@nixpkgs.nixlore.dev>
-In-Reply-To: <287101@nixpkgs.nixlore.dev>
-References: <287101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweethome3d.*: use fetchzip instead of fetchurl with unzip
+Date: Wed, 20 Mar 2024 23:01:59 +0000
+Message-ID: <287280.c2010850933@nixpkgs.nixlore.dev>
+In-Reply-To: <287280@nixpkgs.nixlore.dev>
+References: <287280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287101#issuecomment-2007088197
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287280#issuecomment-2010850933
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #297174
+> Other small fixes:
+>
+>   * Fix hashes to use hash instead of sha256
+>   * Change license from gpl2 to gpl2Plus for the last remaining unchanged license.
+>   * Remove unused d2u function.
+
+Good description, please put in commit message body.

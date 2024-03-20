@@ -1,17 +1,31 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: Refine howto for adding a new maintainer
-Date: Wed, 20 Mar 2024 00:26:27 +0000
-Message-ID: <285253.r1947684651@nixpkgs.nixlore.dev>
-In-Reply-To: <285253@nixpkgs.nixlore.dev>
-References: <285253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bicep: init at 0.26.54
+Date: Wed, 20 Mar 2024 06:40:24 +0000
+Message-ID: <285440.rc1531565039@nixpkgs.nixlore.dev>
+In-Reply-To: <285440.patch.1f6ad19df490@nixpkgs.nixlore.dev>
+References: <285440@nixpkgs.nixlore.dev> <285440.patch.1f6ad19df490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285253#pullrequestreview-1947684651
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285440#discussion_r1531565039
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/bi/bicep/package.nix b/pkgs/by-name/bi/bicep/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +buildDotnetModule rec {
+> +  pname = "bicep";
+> +  version = "0.26.54";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Azure";
+> +    repo = pname;
 
-Now squash the commits according to the [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) file located in the root of the Nixpkgs repo.
+Please don't use this.
+
+`repo = pname;` is nice for DRY but creates a binding that goes too far.
+
+See further information about this here: https://github.com/nix-community/nixpkgs-lint/issues/21

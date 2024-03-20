@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obinskit: remove
-Date: Wed, 20 Mar 2024 16:40:44 +0000
-Message-ID: <296146.r1949469789@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 16:59:48 +0000
+Message-ID: <296146.merged.1710953988@nixpkgs.nixlore.dev>
 In-Reply-To: <296146@nixpkgs.nixlore.dev>
 References: <296146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296146#pullrequestreview-1949469789
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296146
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as 1357b820aac78044f911e2638cf1ba40fff8d230.

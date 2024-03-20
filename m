@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jfchevrette" <jfchevrette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra_unstable: 2023-12-24 -> 2024-03-08, use nix_2_20
-Date: Wed, 20 Mar 2024 17:26:57 +0000
-Message-ID: <297392.c2010166312@nixpkgs.nixlore.dev>
-In-Reply-To: <297392@nixpkgs.nixlore.dev>
-References: <297392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: 2.56.0 -> 2.58.0
+Date: Wed, 20 Mar 2024 17:27:22 +0000
+Message-ID: <297495.c2010167833@nixpkgs.nixlore.dev>
+In-Reply-To: <297495@nixpkgs.nixlore.dev>
+References: <297495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297392#issuecomment-2010166312
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297495#issuecomment-2010167833
+X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not completely sure what you mean. The change for foreman? Or did something else change that I missed?
+Result of `nixpkgs-review pr 297495` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The package itself is now in a [separate file](https://github.com/NixOS/hydra/blob/master/package.nix), and some of the dependencies were cleaned up.
+  2 packages built:
+
+- azure-cli
+- azure-cli.dist

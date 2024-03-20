@@ -1,38 +1,19 @@
-From: "arthsmn" <arthsmn@proton.me>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dissent: 0.0.21 -> 0.0.22
-Date: Wed, 20 Mar 2024 19:48:44 +0000
-Message-ID: <297519.patch.f00172fa5cec@nixpkgs.nixlore.dev>
-In-Reply-To: <297519@nixpkgs.nixlore.dev>
-References: <297519@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg on darwin (aarch64) can't encode libaom-av1
+Date: Wed, 20 Mar 2024 19:49:46 +0000
+Message-ID: <297478.c2010498176@nixpkgs.nixlore.dev>
+In-Reply-To: <297478@nixpkgs.nixlore.dev>
+References: <297478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297519/commits/f00172fa5cec413253148552b830b428c6e28fb9
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297478#issuecomment-2010498176
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dissent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+That sounds like a bug in libaom, not ffmpeg. Keep in mind that ffmpeg is merely the tool to cobble together independent AV libraries into one unified interface.
 
-diff --git a/pkgs/by-name/di/dissent/package.nix b/pkgs/by-name/di/dissent/package.nix
-index 50db40835972..efcb1b946ce0 100644
---- a/pkgs/by-name/di/dissent/package.nix
-+++ b/pkgs/by-name/di/dissent/package.nix
-@@ -18,13 +18,13 @@
- 
- buildGoModule rec {
-   pname = "dissent";
--  version = "0.0.21";
-+  version = "0.0.22";
- 
-   src = fetchFromGitHub {
-     owner = "diamondburned";
-     repo = "dissent";
-     rev = "v${version}";
--    hash = "sha256-stItrULEO4AAl77ykmxmUYZXrHsC8/sBv8tTHqq9/E0=";
-+    hash = "sha256-HNNTF/a+sLFp+HCxltYRuDssoLnIhzEXuDLKTPxWzeM=";
-   };
- 
-   nativeBuildInputs = [
+libx264 had a similar issue a while back, could be a similar cause: https://github.com/NixOS/nixpkgs/issues/271313
+
+cc @reckenrode

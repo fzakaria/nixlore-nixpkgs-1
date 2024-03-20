@@ -1,17 +1,17 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: update stackage and hackage
-Date: Wed, 20 Mar 2024 02:09:19 +0000
-Message-ID: <296524.c2008565002@nixpkgs.nixlore.dev>
-In-Reply-To: <296524@nixpkgs.nixlore.dev>
-References: <296524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add the conda package manager
+Date: Wed, 20 Mar 2024 04:43:50 +0000
+Message-ID: <296461.c2008653415@nixpkgs.nixlore.dev>
+In-Reply-To: <296461@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296524#issuecomment-2008565002
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#issuecomment-2008653415
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fixing `mailctl` seems to be blocked on [alexmingoia/twain#5](https://github.com/alexmingoia/twain/issues/5), which you opened a few months ago.
+Thanks for improving the conda package.  As you can probably tell, I haven't been using it much so its maintenance has fallen off.  (I'm able to do everything via pure nix these days.)
 
-Oh, no.  I may have to remove `mailctl`, then, because I don't have the skill to try submitting a fix upstream.
+I probably won't have the time to do a proper review, but I figured I'd comment that I'm perfectly happy with you rewriting it to be better and taking over maintaining it!

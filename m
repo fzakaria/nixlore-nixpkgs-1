@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoAddDriverRunpathHook: init
-Date: Wed, 20 Mar 2024 22:56:48 +0000
-Message-ID: <297212.c2010837139@nixpkgs.nixlore.dev>
-In-Reply-To: <297212@nixpkgs.nixlore.dev>
-References: <297212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: Add needed rocm libraries to rocmPath
+Date: Wed, 20 Mar 2024 22:57:20 +0000
+Message-ID: <297447.r1950390311@nixpkgs.nixlore.dev>
+In-Reply-To: <297447@nixpkgs.nixlore.dev>
+References: <297447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297212#issuecomment-2010837139
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297447#pullrequestreview-1950390311
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @SomeoneSerge , this will also allow for me to update packages using focused, easy to review, PRs to respective packages.
+Approved.
+
+Reviewed-by: abysssol <abysssol@users.noreply.github.com>

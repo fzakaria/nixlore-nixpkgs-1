@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anydesk: 6.3.0 -> 6.3.1
-Date: Wed, 20 Mar 2024 21:39:10 +0000
-Message-ID: <297542.patch.a7e26c594971@nixpkgs.nixlore.dev>
-In-Reply-To: <297542@nixpkgs.nixlore.dev>
-References: <297542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromedriver,chromium: 122.0.6261.128 -> 123.0.6312.58
+Date: Wed, 20 Mar 2024 21:40:36 +0000
+Message-ID: <297459.c2010688777@nixpkgs.nixlore.dev>
+In-Reply-To: <297459@nixpkgs.nixlore.dev>
+References: <297459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297542/commits/a7e26c5949710061c5ee1cb61829b254f432739c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297459#issuecomment-2010688777
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/anydesk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 297459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
-index 5155e29a0bda..08e428b18b07 100644
---- a/pkgs/applications/networking/remote/anydesk/default.nix
-+++ b/pkgs/applications/networking/remote/anydesk/default.nix
-@@ -7,14 +7,14 @@ let
-   description = "Desktop sharing application, providing remote support and online meetings";
- in stdenv.mkDerivation rec {
-   pname = "anydesk";
--  version = "6.3.0";
-+  version = "6.3.1";
- 
-   src = fetchurl {
-     urls = [
-       "https://download.anydesk.com/linux/anydesk-${version}-amd64.tar.gz"
-       "https://download.anydesk.com/linux/generic-linux/anydesk-${version}-amd64.tar.gz"
-     ];
--    hash = "sha256-seMzfTXOGa+TljgpmIsgFOis+79r0bWt+4vH3Nb+5FI=";
-+    hash = "sha256-qVksva6+EfAQiOexP8NlDSCR5Ab2WGsuCG4BD87rlag=";
-   };
- 
-   buildInputs = [
+  22 packages built:
+
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- sitespeed-io
+- vhs
+- wayback
+
+---
+
+~~~bash
+# git describe --abbrev=40
+24.05-pre-48182-gfbef26df7dde4308991c196fd3914ee8e832a55b
+# nix-build nixos/tests/chromium.nix -A stable
+/nix/store/qr4l2bgbfa0xslx8rj3a3gvhxpisgdp2-vm-test-run-chromium-stable
+~~~

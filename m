@@ -1,33 +1,32 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fcitx5: fix warning about plasma6 option
-Date: Wed, 20 Mar 2024 14:19:27 +0000
-Message-ID: <297464.patch.061b88c7f458@nixpkgs.nixlore.dev>
-In-Reply-To: <297464@nixpkgs.nixlore.dev>
-References: <297464@nixpkgs.nixlore.dev>
+Subject: Package request: manuscriptum
+Date: Wed, 20 Mar 2024 14:19:38 +0000
+Message-ID: <297465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297464/commits/061b88c7f458f163491582b579b838752b3fb2f3
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297465
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/i18n/input-method/fcitx5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
-index ee8d2652b1c7..755336220520 100644
---- a/nixos/modules/i18n/input-method/fcitx5.nix
-+++ b/nixos/modules/i18n/input-method/fcitx5.nix
-@@ -32,8 +32,8 @@ in
-       };
-       plasma6Support = mkOption {
-         type = types.bool;
--        default = config.services.xserver.desktopManager.plasma6.enable;
--        defaultText = literalExpression "config.services.xserver.desktopManager.plasma6.enable";
-+        default = config.services.desktopManager.plasma6.enable;
-+        defaultText = literalExpression "config.services.desktopManager.plasma6.enable";
-         description = lib.mdDoc ''
-           Use qt6 versions of fcitx5 packages.
-           Required for configuring fcitx5 in KDE System Settings.
+> Unnoficial open source compliment for brilliant [Supernote®](https://supernote.com/) tablet.
+
+**Metadata**
+
+* homepage URL: https://gitlab.com/manuscriptum
+* source URL: https://gitlab.com/manuscriptum/linux https://gitlab.com/manuscriptum/macos
+* license: agpl3Plus
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297465

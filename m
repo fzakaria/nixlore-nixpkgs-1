@@ -1,19 +1,27 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 7.0.2 -> 7.1.0
-Date: Wed, 20 Mar 2024 15:59:11 +0000
-Message-ID: <295615.c2009924022@nixpkgs.nixlore.dev>
-In-Reply-To: <295615@nixpkgs.nixlore.dev>
-References: <295615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] devtoolbox: init at 1.1.1 (and dependencies)
+Date: Wed, 20 Mar 2024 16:20:09 +0000
+Message-ID: <295583.rc1532400350@nixpkgs.nixlore.dev>
+In-Reply-To: <295583.rc1532342477@nixpkgs.nixlore.dev>
+References: <295583@nixpkgs.nixlore.dev> <295583.rc1532342477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295615#issuecomment-2009924022
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295583#discussion_r1532400350
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OfBorg seems happy with the tests
+> diff --git a/pkgs/by-name/de/devtoolbox/package.nix b/pkgs/by-name/de/devtoolbox/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +      cc0
+> +      lgpl3Only
+> +      mit
+> +      unlicense
+> +    ];
+> +    mainProgram = "devtoolbox";
+> +    maintainers = with maintainers; [ aleksana ];
+> +    platforms = platforms.linux; # webkitgtk_6_0 is broken on darwin
 
-Well, it failed for x86 and arm64 darwin... I don't know if we should care about that?
-
-From a quick glance, the changes look good. Thanks!
+Related: https://github.com/NixOS/nixpkgs/pull/295645#discussion_r1525323300

@@ -1,22 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.gurobipy: 7.5.2 -> 11.0.1 (darwin)
-Date: Wed, 20 Mar 2024 12:59:34 +0000
-Message-ID: <297437.c2009512815@nixpkgs.nixlore.dev>
-In-Reply-To: <297437@nixpkgs.nixlore.dev>
-References: <297437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] slimserver: 8.4.0 -> 8.5.0
+Date: Wed, 20 Mar 2024 13:00:57 +0000
+Message-ID: <297452.rc1532040055@nixpkgs.nixlore.dev>
+In-Reply-To: <297452.patch.b2f79605c3ca@nixpkgs.nixlore.dev>
+References: <297452@nixpkgs.nixlore.dev> <297452.patch.b2f79605c3ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297437#issuecomment-2009512815
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297452#discussion_r1532040055
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297437` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/sl/slimserver/package.nix b/pkgs/by-name/sl/slimserver/package.nix
+> @@ -6,7 +6,7 @@
+>  , makeWrapper
+>  , monkeysAudio
+>  , nixosTests
+> -, perl538Packages
+> +, perlPackages
 
-  4 packages built:
-
-- python311Packages.gurobipy
-- python311Packages.gurobipy.dist
-- python312Packages.gurobipy
-- python312Packages.gurobipy.dist
+5.38 is the default now

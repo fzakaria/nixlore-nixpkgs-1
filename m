@@ -1,44 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wttrbar: 0.9.3 -> 0.9.4
-Date: Wed, 20 Mar 2024 21:07:12 +0000
-Message-ID: <297535.patch.1e0a5d7d084e@nixpkgs.nixlore.dev>
-In-Reply-To: <297535@nixpkgs.nixlore.dev>
-References: <297535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add mingw support qt6 qtmultimedia staging
+Date: Wed, 20 Mar 2024 21:08:06 +0000
+Message-ID: <297499.rc1532876983@nixpkgs.nixlore.dev>
+In-Reply-To: <297499.patch.249e5d41d249@nixpkgs.nixlore.dev>
+References: <297499@nixpkgs.nixlore.dev> <297499.patch.249e5d41d249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297535/commits/1e0a5d7d084e59df064f862d555103bd0c5a7e20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297499#discussion_r1532876983
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/wttrbar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
+> @@ -3,16 +3,24 @@
+> [...]
+>      # prevent headaches from stale qmlcache data
+>      ../patches/qtdeclarative-default-disable-qmlcache.patch
+>      # add version specific QML import path
+>      ../patches/qtdeclarative-qml-paths.patch
+>    ];
+> +  cmakeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+> +    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
+> +    "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
 
-diff --git a/pkgs/applications/misc/wttrbar/default.nix b/pkgs/applications/misc/wttrbar/default.nix
-index 743400047974..3d74cdf35c22 100644
---- a/pkgs/applications/misc/wttrbar/default.nix
-+++ b/pkgs/applications/misc/wttrbar/default.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wttrbar";
--  version = "0.9.3";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "bjesus";
-     repo = "wttrbar";
-     rev = version;
--    hash = "sha256-9qAluu9W6OG/G1SmAEOe97mUS83PZL/oLYUsIJNunwY=";
-+    hash = "sha256-kRrVqUfkrSK/9z3Hj4J+mKcdV7JdTzjhxlVRa/kf8sw=";
-   };
- 
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [ Security SystemConfiguration ]);
- 
--  cargoHash = "sha256-AVlI2Yi3Gx9jCgP2O5NfaTvUFHdw6HPRmsMqbPFvxf8=";
-+  cargoHash = "sha256-HxSyGME95FWR5VwodmrMUX0jPlfE9SJV0WBbICuuTok=";
- 
-   meta = {
-     description = "A simple but detailed weather indicator for Waybar using wttr.in";
+I think this is also correct when stdenv.buildPlatform.canExecute stdenv.hostPlatform so this could be made unconditional. Making this kind of statement unconditional helps prevent bit-rot. you can leave a comment that this is required for cross, though, so that people don't remove it thinking it's not necessary.

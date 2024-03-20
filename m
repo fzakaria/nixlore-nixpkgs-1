@@ -1,15 +1,26 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin: installBinaryPackage init and refactoring of darwin apps
-Date: Wed, 20 Mar 2024 06:18:48 +0000
-Message-ID: <293498.c2008722290@nixpkgs.nixlore.dev>
-In-Reply-To: <293498@nixpkgs.nixlore.dev>
-References: <293498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] technitium-dns-server: init at 12.1
+Date: Wed, 20 Mar 2024 06:54:19 +0000
+Message-ID: <293326.rc1531578499@nixpkgs.nixlore.dev>
+In-Reply-To: <293326.rc1531118180@nixpkgs.nixlore.dev>
+References: <293326@nixpkgs.nixlore.dev> <293326.rc1531118180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293498#issuecomment-2008722290
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326#discussion_r1531578499
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow! Thanks for your detailed comments and suggestions, @ShamrockLee, very much appreciated!! I'm a bit busy until the middle of calendar week 13, so please allow me some time to get back to you on this 🙂
+> diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
+> @@ -0,0 +1,43 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchurl,
+> +  makeWrapper,
+> +  dotnet-sdk_8,
+> +}:
+> +stdenv.mkDerivation rec {
+
+Great, thanks! I hadn't heard about that before, it's nice to learn new things! Fixed this.

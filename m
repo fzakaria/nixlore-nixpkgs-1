@@ -1,36 +1,31 @@
 From: "Qusic" <qusicx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] st: 0.9 -> 0.9.1
-Date: Wed, 20 Mar 2024 14:51:28 +0000
-Message-ID: <297472.patch.f92b33896fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] st: add qusic to maintainers
+Date: Wed, 20 Mar 2024 14:51:29 +0000
+Message-ID: <297472.patch.96e575af2f96@nixpkgs.nixlore.dev>
 In-Reply-To: <297472@nixpkgs.nixlore.dev>
 References: <297472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297472/commits/f92b33896fb4049cb80e0eee51aabce7b9430abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297472/commits/96e575af2f963e3e8f248196ea025bfd965070a9
 X-GitHub-Login: Qusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/terminal-emulators/st/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/terminal-emulators/st/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/terminal-emulators/st/default.nix b/pkgs/applications/terminal-emulators/st/default.nix
-index 86b0657e0c03..086a6f0fb646 100644
+index 086a6f0fb646..823777abe898 100644
 --- a/pkgs/applications/terminal-emulators/st/default.nix
 +++ b/pkgs/applications/terminal-emulators/st/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "st";
--  version = "0.9";
-+  version = "0.9.1";
- 
-   src = fetchurl {
-     url = "https://dl.suckless.org/st/st-${finalAttrs.version}.tar.gz";
--    hash = "sha256-82NZeZc06ueFvss3QGPwvoM88i+ItPFpzSUbmTJOCOc=";
-+    hash = "sha256-FvQ7lDOt6dcNYIXDH5/Znyg16q3jEiECDyIUMDXfwNI=";
+@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://st.suckless.org/";
+     description = "Simple Terminal for X from Suckless.org Community";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ andsild ];
++    maintainers = with maintainers; [ andsild qusic ];
+     platforms = platforms.unix;
+     mainProgram = "st";
    };
- 
-   outputs = [ "out" "terminfo" ];

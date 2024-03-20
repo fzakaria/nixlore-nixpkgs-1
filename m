@@ -1,21 +1,19 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: envsubst segfaults on startup
-Date: Wed, 20 Mar 2024 07:07:12 +0000
-Message-ID: <297339.c2008905740@nixpkgs.nixlore.dev>
-In-Reply-To: <297339@nixpkgs.nixlore.dev>
-References: <297339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.internetarchive: 3.6.0 -> 3.7.0
+Date: Wed, 20 Mar 2024 07:08:13 +0000
+Message-ID: <297305.r1948089279@nixpkgs.nixlore.dev>
+In-Reply-To: <297305@nixpkgs.nixlore.dev>
+References: <297305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297339#issuecomment-2008905740
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297305#pullrequestreview-1948089279
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is your platform?
+Approved.
 
-x86_64
+Change looks good to me.
 
-> Also, please provide the full error output.
-
-Just "Segmentation fault". The gdb trace does not show anything useful.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

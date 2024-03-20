@@ -1,49 +1,58 @@
-From: "fd" <fd@users.noreply.github.com>
+From: "Simon Menke" <simon.menke@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rnd-name: init at 1.0.0
-Date: Wed, 20 Mar 2024 17:11:29 +0000
-Message-ID: <297493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rnd-name: init at 1.0.0
+Date: Wed, 20 Mar 2024 17:11:30 +0000
+Message-ID: <297493.patch.f570224278ab@nixpkgs.nixlore.dev>
+In-Reply-To: <297493@nixpkgs.nixlore.dev>
+References: <297493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297493/commits/f570224278abf044f7b03993ba6e584d8958f91b
 X-GitHub-Login: fd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added the `rnd-name` package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rn/rnd-name/package.nix | 33 ++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/rn/rnd-name/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297493
-base-commit: 0a01fb5e2dacb69f4718f8b1cc73c638546919d2
+diff --git a/pkgs/by-name/rn/rnd-name/package.nix b/pkgs/by-name/rn/rnd-name/package.nix
+new file mode 100644
+index 000000000000..6a60add9b9b3
+--- /dev/null
++++ b/pkgs/by-name/rn/rnd-name/package.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++}:
++let
++  version = "1.0.0";
++in
++buildGoModule {
++  inherit version;
++  pname = "rnd-name";
++
++  src = fetchFromGitHub {
++    owner = "mrhenry";
++    repo = "rnd-name";
++    rev = "v${version}";
++    hash = "sha256-o3A7VDH6rpJmCBu8ZPfPllMm1rAN1tNrz2eUyd2Tjjs=";
++  };
++
++  vendorHash = null;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    platforms = lib.platforms.all;
++    mainProgram = "rnd-name";
++    description = "Random strings that are easy to recognize";
++    homepage = "https://github.com/mrhenry/rnd-name";
++    changelog = "https://github.com/mrhenry/rnd-name/releases/tag/v${version}";
++    license = lib.licenses.mit0;
++    maintainers = with lib.maintainers; [ fd ];
++  };
++}

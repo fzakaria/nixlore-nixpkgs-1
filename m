@@ -1,21 +1,17 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrio-desktop: 8.0.0 -> 9.0.0
-Date: Wed, 20 Mar 2024 01:15:01 +0000
-Message-ID: <296454.c2008485921@nixpkgs.nixlore.dev>
-In-Reply-To: <296454@nixpkgs.nixlore.dev>
-References: <296454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: update stackage and hackage
+Date: Wed, 20 Mar 2024 02:09:19 +0000
+Message-ID: <296524.c2008565002@nixpkgs.nixlore.dev>
+In-Reply-To: <296524@nixpkgs.nixlore.dev>
+References: <296524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#issuecomment-2008485921
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296524#issuecomment-2008565002
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296454` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Fixing `mailctl` seems to be blocked on [alexmingoia/twain#5](https://github.com/alexmingoia/twain/issues/5), which you opened a few months ago.
 
-  1 package built:
-
-- tetrio-desktop
-
-It runs :+1:
+Oh, no.  I may have to remove `mailctl`, then, because I don't have the skill to try submitting a fix upstream.

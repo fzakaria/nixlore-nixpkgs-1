@@ -1,50 +1,131 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] perlPackages.Tirex: 0.7.0 -> 0.7.1
-Date: Wed, 20 Mar 2024 23:46:53 +0000
-Message-ID: <297573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] perlPackages.Tirex: move to pkgs/development/perl-modules
+Date: Wed, 20 Mar 2024 23:46:54 +0000
+Message-ID: <297573.patch.08a4a478bd52@nixpkgs.nixlore.dev>
+In-Reply-To: <297573@nixpkgs.nixlore.dev>
+References: <297573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297573/commits/08a4a478bd52e249bec045fa29ecbedda19147bf
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-* https://github.com/openstreetmap/tirex/compare/v0.7.0...v0.7.1
-* Moved to pkgs/development/perl-modules
-* Added passthru.updateScript
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../perl-modules/Tirex/default.nix            | 52 +++++++++++++++++++
+ pkgs/top-level/perl-packages.nix              | 42 +--------------
+ 2 files changed, 53 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/development/perl-modules/Tirex/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297573
-base-commit: 7b24f700affcc69d77c5584c28fff5ccff453be5
+diff --git a/pkgs/development/perl-modules/Tirex/default.nix b/pkgs/development/perl-modules/Tirex/default.nix
+new file mode 100644
+index 000000000000..3fffc0927df5
+--- /dev/null
++++ b/pkgs/development/perl-modules/Tirex/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, buildPerlPackage
++, fetchFromGitHub
++, fetchpatch
++, GD
++, IPCShareLite
++, JSON
++, LWP
++, mapnik
++}:
++
++buildPerlPackage rec {
++  pname = "Tirex";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "openstreetmap";
++    repo = "tirex";
++    rev = "v${version}";
++    hash = "sha256-0QbPfCPBdNBbUiZ8Ppg2zao98+Ddl3l+yX6y1/J50rg=";
++  };
++
++  patches = [
++    # https://github.com/openstreetmap/tirex/pull/54
++    (fetchpatch {
++      url = "https://github.com/openstreetmap/tirex/commit/da0c5db926bc0939c53dd902a969b689ccf9edde.patch";
++      hash = "sha256-bnL1ZGy8ZNSZuCRbZn59qRVLg3TL0GjFYnhRKroeVO0=";
++    })
++  ];
++
++  buildInputs = [
++    GD
++    IPCShareLite
++    JSON
++    LWP
++    mapnik
++  ] ++ mapnik.buildInputs;
++
++  installPhase = ''
++    install -m 755 -d $out/usr/libexec
++    make install DESTDIR=$out INSTALLOPTS=""
++    mv $out/$out/lib $out/$out/share $out
++    rmdir $out/$out $out/nix/store $out/nix
++  '';
++
++  meta = {
++    description = "Tools for running a map tile server";
++    homepage = "https://wiki.openstreetmap.org/wiki/Tirex";
++    maintainers = with lib.maintainers; [ jglukasik ];
++    license = with lib.licenses; [ gpl2Only ];
++  };
++}
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2594ee3f2b83..7e0a2f84d8eb 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -27460,47 +27460,7 @@ with self; {
+     };
+   };
+ 
+-  Tirex = buildPerlPackage rec {
+-    pname = "Tirex";
+-    version = "0.7.0";
+-
+-    src = fetchFromGitHub {
+-      owner = "openstreetmap";
+-      repo = "tirex";
+-      rev = "v${version}";
+-      hash = "sha256-0QbPfCPBdNBbUiZ8Ppg2zao98+Ddl3l+yX6y1/J50rg=";
+-    };
+-
+-    patches = [
+-      # https://github.com/openstreetmap/tirex/pull/54
+-      (fetchpatch {
+-        url = "https://github.com/openstreetmap/tirex/commit/da0c5db926bc0939c53dd902a969b689ccf9edde.patch";
+-        hash = "sha256-bnL1ZGy8ZNSZuCRbZn59qRVLg3TL0GjFYnhRKroeVO0=";
+-      })
+-    ];
+-
+-    buildInputs = [
+-      GD
+-      IPCShareLite
+-      JSON
+-      LWP
+-      pkgs.mapnik
+-    ] ++ pkgs.mapnik.buildInputs;
+-
+-    installPhase = ''
+-      install -m 755 -d $out/usr/libexec
+-      make install DESTDIR=$out INSTALLOPTS=""
+-      mv $out/$out/lib $out/$out/share $out
+-      rmdir $out/$out $out/nix/store $out/nix
+-    '';
+-
+-    meta = {
+-      description = "Tools for running a map tile server";
+-      homepage = "https://wiki.openstreetmap.org/wiki/Tirex";
+-      maintainers = with maintainers; [ jglukasik ];
+-      license = with lib.licenses; [ gpl2Only ];
+-    };
+-  };
++  Tirex = callPackage ../development/perl-modules/Tirex { };
+ 
+   Tk = buildPerlPackage {
+     pname = "Tk";

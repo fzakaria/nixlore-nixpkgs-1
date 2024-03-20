@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport staging-23.11] apparmor-utils: fix aa-remove-unknown read check
-Date: Wed, 20 Mar 2024 13:11:08 +0000
-Message-ID: <294777.merged.1710940268@nixpkgs.nixlore.dev>
-In-Reply-To: <294777@nixpkgs.nixlore.dev>
-References: <294777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncpg: fix build and bump minimum Python version
+Date: Wed, 20 Mar 2024 13:27:04 +0000
+Message-ID: <294645.c2009564278@nixpkgs.nixlore.dev>
+In-Reply-To: <294645@nixpkgs.nixlore.dev>
+References: <294645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294777
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294645#issuecomment-2009564278
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as 9fb45bbbac9210e4adbbd8df363dc43ef25359eb.
+@ofborg build python3Packages.asyncpg

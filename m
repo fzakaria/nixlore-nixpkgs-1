@@ -1,27 +1,27 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: init at 0.12
-Date: Wed, 20 Mar 2024 00:33:21 +0000
-Message-ID: <293058.rc1531323165@nixpkgs.nixlore.dev>
-In-Reply-To: <293058.rc1527563030@nixpkgs.nixlore.dev>
-References: <293058@nixpkgs.nixlore.dev> <293058.rc1527563030@nixpkgs.nixlore.dev>
+Date: Wed, 20 Mar 2024 00:34:38 +0000
+Message-ID: <293058.rc1531326378@nixpkgs.nixlore.dev>
+In-Reply-To: <293058.rc1527169536@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev> <293058.rc1527169536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1531323165
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058#discussion_r1531326378
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-> @@ -0,0 +1,120 @@
+> diff --git a/nixos/modules/services/video/wivrn.nix b/nixos/modules/services/video/wivrn.nix
+> @@ -0,0 +1,99 @@
 > [...]
-> +  # The CMakeList has relative directory paths that cause malformation of the path. https://github.com/Meumeu/WiVRn/issues/47
-> +  # What it is: ../../..//nix/store/...
-> +  # What it should be: ../../../../nix/store/...
-> +  # Details about the required path here (Section 3): https://monado.freedesktop.org/valve-index-setup.html
-> +  patchPhase = ''
-> +    substituteInPlace ./server/CMakeLists.txt \
-> +      --replace "../../../" "../../../.."
-> +  '';
+> +    services.wivrn = {
+> +      enable = mkEnableOption "WiVRn, an OpenXR streaming application";
+> +
+> +      package = mkPackageOption pkgs "wivrn" { };
+> +
+> +      openFirewall = mkEnableOption "the default ports in the firewall for the WiVRn server";
+> +
+> +      defaultRuntime = mkEnableOption ''
 
-That wouldn't work because `PRESSURE_VESSEL_FILESYSTEMS_RW=$XDG_RUNTIME_DIR/wivrn_comp_ipc` has to be defined to use WiVRn
+That works, but out of scope for this PR unless @PassiveLemon disagrees.

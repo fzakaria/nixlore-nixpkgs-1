@@ -1,15 +1,27 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.11] doc: fix and simplify stylesheets for the manuals, fix nrd bug
-Date: Thu, 21 Mar 2024 03:37:34 +0000
-Message-ID: <297609.c2011160594@nixpkgs.nixlore.dev>
-In-Reply-To: <297609@nixpkgs.nixlore.dev>
-References: <297609@nixpkgs.nixlore.dev>
+Subject: Proposal: refactor rust programs to remove dependancy on pkg-config
+Date: Thu, 21 Mar 2024 03:45:21 +0000
+Message-ID: <297610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297609#issuecomment-2011160594
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297610
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created this backport release because it didn't occur to me that the original PR would only fix the styling issues with the unstable manuals, and not the stable ones, unless a backport PR was created :smiling_face_with_tear:
+most rust packages depend on `pkg-config` so that the `openssl-sys` crate can find `openssl`.
+
+however, one alternative is to tell it where openssl is directly:
+
+```
+  env = {
+    OPENSSL_DIR = openssl.dev.outPath;
+    OPENSSL_LIB_DIR = openssl.out.outPath + "/lib";
+  };
+```
+
+if this attrset was added as a field on `openssl.passthru`, it could potentially be used by rust crates to speed up the build process a moderate amount.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297610

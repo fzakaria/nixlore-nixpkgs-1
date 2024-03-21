@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.11] pyp: 1.1.0 -> 1.2.0
-Date: Thu, 21 Mar 2024 01:37:02 +0000
-Message-ID: <297597.c2011026701@nixpkgs.nixlore.dev>
-In-Reply-To: <297597@nixpkgs.nixlore.dev>
-References: <297597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhdm: 1.80 -> 1.82
+Date: Thu, 21 Mar 2024 01:39:11 +0000
+Message-ID: <297595.c2011028424@nixpkgs.nixlore.dev>
+In-Reply-To: <297595@nixpkgs.nixlore.dev>
+References: <297595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297597#issuecomment-2011026701
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297595#issuecomment-2011028424
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3664
+https://github.com/NixOS/nixpkgs/issues/290642

@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mpv-osc-modern, modernx, modernx-zydezu: init
-Date: Thu, 21 Mar 2024 17:15:51 +0000
-Message-ID: <296835.rc1534325670@nixpkgs.nixlore.dev>
+Date: Thu, 21 Mar 2024 17:31:18 +0000
+Message-ID: <296835.rc1534347235@nixpkgs.nixlore.dev>
 In-Reply-To: <296835.rc1533435539@nixpkgs.nixlore.dev>
 References: <296835@nixpkgs.nixlore.dev> <296835.rc1533435539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296835#discussion_r1534325670
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296835#discussion_r1534347235
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    availableFontPaths = map (x: "${x}/share/fonts") (builtins.filter (n: builtins.pathExists "${n}/share/fonts") scripts);
 
-> My afterthoughts are multiple OSCs aren't common, and we can always do this in a new PR if wanted :)
-
-Oh Actually I didn't want you to revert this. I really meant what I wrote at the end that "I guess this is OK". I just wanted you to acknowledge that what you were doing is a bit fishy, and wanted to share that thought.
+Actually, I felt like this isn't actually needed. Only OSCs needs those custom fonts and I don't think anyone would use multiple OSCs in one time. And at least [nixpkgs](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+FONTCONFIG+path%3Apkgs%2Fapplications%2Fvideo%2Fmpv&type=code) don't have other scripts (that isn't a OSC) need custom fonts

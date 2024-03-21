@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] rustywind: 0.21.0 -> 0.21.1
-Date: Thu, 21 Mar 2024 15:31:20 +0000
-Message-ID: <297745.patch.151c3f73bc0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] z-lua: 1.8.17 -> 1.8.18
+Date: Thu, 21 Mar 2024 15:31:21 +0000
+Message-ID: <297745.patch.a83b8fa0b125@nixpkgs.nixlore.dev>
 In-Reply-To: <297745@nixpkgs.nixlore.dev>
 References: <297745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/151c3f73bc0fd631b5fca694027fc4a3d3e5e396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/a83b8fa0b12548808e71229535621ed297da5005
 X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/rustywind/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/z-lua/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/rustywind/default.nix b/pkgs/development/tools/misc/rustywind/default.nix
-index 7c664aff4bba..f8281f9ca10c 100644
---- a/pkgs/development/tools/misc/rustywind/default.nix
-+++ b/pkgs/development/tools/misc/rustywind/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/tools/misc/z-lua/default.nix b/pkgs/tools/misc/z-lua/default.nix
+index dca8c865a812..2d8dcc30f33a 100644
+--- a/pkgs/tools/misc/z-lua/default.nix
++++ b/pkgs/tools/misc/z-lua/default.nix
+@@ -2,13 +2,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "rustywind";
--  version = "0.21.0";
-+  version = "0.21.1";
+ stdenv.mkDerivation rec {
+   pname = "z-lua";
+-  version = "1.8.17";
++  version = "1.8.18";
  
    src = fetchFromGitHub {
-     owner = "avencera";
-     repo = "rustywind";
-     rev = "v${version}";
--    hash = "sha256-gcSpifeOWq9kKmOqyO02DbcvR9tyTlE2kVkezpy7D5k=";
-+    hash = "sha256-cRgMTM4u8Nm+5eD3rNsx/1+PdS08+0N53m8NAlzVcXc=";
+     owner = "skywind3000";
+     repo = "z.lua";
+     rev = version;
+-    sha256 = "sha256-zhhrRTteKv6VvTbM7ao2Z3nWRN181nqLLcOA+qi88fc=";
++    sha256 = "sha256-QSwZhdBXO+x4vcwRnZjdYdIdWW0Nfu0oImftUgm4wyo=";
    };
  
--  cargoHash = "sha256-m++IeB0XvfeARkh+yO9WQtc7luz+ThGD5niwwOPobKY=";
-+  cargoHash = "sha256-utqo3w5itQa5pJTDWhEYIRj9OAZ+K6SgrPHXi3WE6+Q=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+   dontBuild = true;

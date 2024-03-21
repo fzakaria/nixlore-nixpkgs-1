@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer-unwrapped: 2024-03-11 -> 2024-03-18
-Date: Thu, 21 Mar 2024 06:07:42 +0000
-Message-ID: <297630.patch.efaacb0f1918@nixpkgs.nixlore.dev>
-In-Reply-To: <297630@nixpkgs.nixlore.dev>
-References: <297630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.45.0 -> 2.46.0
+Date: Thu, 21 Mar 2024 06:11:10 +0000
+Message-ID: <297564.c2011289055@nixpkgs.nixlore.dev>
+In-Reply-To: <297564@nixpkgs.nixlore.dev>
+References: <297564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297630/commits/efaacb0f1918429d69dd7cf0281b83573432d038
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297564#issuecomment-2011289055
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/rust-analyzer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 297564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/rust-analyzer/default.nix b/pkgs/development/tools/rust/rust-analyzer/default.nix
-index bfab5ca7eb52..04bb998ab551 100644
---- a/pkgs/development/tools/rust/rust-analyzer/default.nix
-+++ b/pkgs/development/tools/rust/rust-analyzer/default.nix
-@@ -13,14 +13,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-analyzer-unwrapped";
--  version = "2024-03-11";
--  cargoSha256 = "sha256-fhlz/Yo+UKeG/C5GENyDZYA8O15TF59HpKdUs04qMUE=";
-+  version = "2024-03-18";
-+  cargoSha256 = "sha256-CZC90HtAuK66zXDCHam9YJet9C62psxkHeJ/+1vIjTg=";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rust-analyzer";
-     rev = version;
--    sha256 = "sha256-NfeDjQZUrVb9hzBPcqO19s0p/zSOatD5ZK+J7rZiE3c=";
-+    sha256 = "sha256-Jd6pmXlwKk5uYcjyO/8BfbUVmx8g31Qfk7auI2IG66A=";
-   };
- 
-   cargoBuildFlags = [ "--bin" "rust-analyzer" "--bin" "rust-analyzer-proc-macro-srv" ];
+  1 package built:
+
+- gh (github-cli)
+
+Tested Locally

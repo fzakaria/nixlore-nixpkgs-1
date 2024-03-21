@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pyamg: 5.0.1 -> 5.1.0
-Date: Thu, 21 Mar 2024 05:15:59 +0000
-Message-ID: <297621.patch.9473210e8888@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pyamg: refactor
+Date: Thu, 21 Mar 2024 05:16:00 +0000
+Message-ID: <297621.patch.4e6ed797af5f@nixpkgs.nixlore.dev>
 In-Reply-To: <297621@nixpkgs.nixlore.dev>
 References: <297621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297621/commits/9473210e88887c3b1737b1a5492b281e34a2d7d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297621/commits/4e6ed797af5fd3d924437311097d2d86adc62607
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyamg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyamg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyamg/default.nix b/pkgs/development/python-modules/pyamg/default.nix
-index 4180edaebde3..c638dc400b45 100644
+index c638dc400b45..6c33a2d9ca24 100644
 --- a/pkgs/development/python-modules/pyamg/default.nix
 +++ b/pkgs/development/python-modules/pyamg/default.nix
-@@ -12,14 +12,14 @@
- 
+@@ -13,9 +13,9 @@
  buildPythonPackage rec {
    pname = "pyamg";
--  version = "5.0.1";
-+  version = "5.1.0";
-   format = "setuptools";
+   version = "5.1.0";
+-  format = "setuptools";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-XwSKAXQzQ64NTIYjBgBzhs+5sURTxHrf2tJ363mkbVA=";
-+    hash = "sha256-+Q+d55W04pWJ7dLrRG0R3bRmZ46+gj7TKfzzV1nqOQw=";
+@@ -54,6 +54,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/pyamg/pyamg";
+     changelog = "https://github.com/pyamg/pyamg/blob/v${version}/changelog.md";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ ];
    };
- 
-   nativeBuildInputs = [
+ }

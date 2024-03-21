@@ -1,24 +1,22 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] OVMF: add cloudHypervisorSupport
-Date: Thu, 21 Mar 2024 02:49:57 +0000
-Message-ID: <297475.rc1533182806@nixpkgs.nixlore.dev>
-In-Reply-To: <297475.patch.17afbb81db5b@nixpkgs.nixlore.dev>
-References: <297475@nixpkgs.nixlore.dev> <297475.patch.17afbb81db5b@nixpkgs.nixlore.dev>
+Date: Thu, 21 Mar 2024 02:51:53 +0000
+Message-ID: <297475.rc1533183974@nixpkgs.nixlore.dev>
+In-Reply-To: <297475.r1950656897@nixpkgs.nixlore.dev>
+References: <297475@nixpkgs.nixlore.dev> <297475.r1950656897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297475#discussion_r1533182806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297475#discussion_r1533183974
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-> @@ -152,6 +147,9 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
->    # release notes accordingly.
->    postInstall = ''
->      mkdir -vp $fd/FV
-> +  '' + lib.optionalString (builtins.elem fwPrefix [
-> +    "OVMF" "AAVMF" "RISCV_VIRT"
-> +  ]) ''
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26713,6 +26713,11 @@ with pkgs;
+>      tlsSupport = true;
+>      msVarsTemplate = stdenv.isx86_64 || stdenv.isAarch64;
+>    };
+> +  OVMF-cloud-hypervisor = callPackage ../applications/virtualization/OVMF {
 
-This doesn't appear right to me. The fwPrefix is just being stuck on its own line in this script?
+I'm really not sure what the best way to appease the by-name checker. I guess you could create `by-name/ov/OVMF-cloud-hypervisor.package.nix` that just does the callPackage. 🤷

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spfft: 1.0.6 -> 1.1.0
-Date: Thu, 21 Mar 2024 22:27:44 +0000
-Message-ID: <297855.patch.d8539ab884ec@nixpkgs.nixlore.dev>
-In-Reply-To: <297855@nixpkgs.nixlore.dev>
-References: <297855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tenv: init 1.2.0
+Date: Thu, 21 Mar 2024 22:28:35 +0000
+Message-ID: <297642.rc1534764020@nixpkgs.nixlore.dev>
+In-Reply-To: <297642.patch.0db1831f220b@nixpkgs.nixlore.dev>
+References: <297642@nixpkgs.nixlore.dev> <297642.patch.0db1831f220b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297855/commits/d8539ab884ec697120fac6fedfd55c8b75d0e2a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1534764020
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spfft/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-diff --git a/pkgs/by-name/sp/spfft/package.nix b/pkgs/by-name/sp/spfft/package.nix
-index 832b9d75a5f8..f7e8b3742581 100644
---- a/pkgs/by-name/sp/spfft/package.nix
-+++ b/pkgs/by-name/sp/spfft/package.nix
-@@ -22,13 +22,13 @@ assert builtins.elem gpuBackend [ "none" "cuda" "rocm" ];
- 
- stdenv.mkDerivation rec {
-   pname = "SpFFT";
--  version = "1.0.6";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "eth-cscs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-70fPbIYbW50CoMdRS93hZKSbMEIQvZGFNE+eiRvuw0o=";
-+    hash = "sha256-hZdB/QcjL8rjvR1YZS+CHe5U5zxedpfDq6msMih4Elc=";
-   };
- 
-   nativeBuildInputs = [
+Please remove the Formatting in this File.

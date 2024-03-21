@@ -1,38 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TravisWhitaker" <TravisWhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ft2-clone: 1.78 -> 1.79.2
-Date: Thu, 21 Mar 2024 04:27:43 +0000
-Message-ID: <297615.patch.3d7f72a06ee0@nixpkgs.nixlore.dev>
-In-Reply-To: <297615@nixpkgs.nixlore.dev>
-References: <297615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghc98x: use ghc964 to bootstrap on Darwin
+Date: Thu, 21 Mar 2024 04:32:26 +0000
+Message-ID: <297616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297615/commits/3d7f72a06ee0827075903eeebf00b578a35901c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297616
+X-GitHub-Login: TravisWhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ft2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`haskell.packages.ghc963Binary.shake` fails to build with this (extremely confusing) linker error on Darwin:
 
-diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
-index 5d11cdff03e8..0587fc8d4bbb 100644
---- a/pkgs/applications/audio/ft2-clone/default.nix
-+++ b/pkgs/applications/audio/ft2-clone/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ft2-clone";
--  version = "1.78";
-+  version = "1.79.2";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "ft2-clone";
-     rev = "v${version}";
--    hash = "sha256-tGIjhh6F4ePKpMiBPjnpiUfqy8BSvzyeosVZMecCwxM=";
-+    hash = "sha256-/RZXtSjJ0nRtlMreT4M/IYQpdv/UXjVJaHMld9wwaUw=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```
+[72 of 72] Linking dist/build/shake/shake
+ld: warning: ignoring file /nix/store/9x5cwd0bhsyi79kr7aaygyxkbkymrmxi-clock-0.8.4/lib/ghc-9.6.3/lib/aarch64-osx-ghc-9.6.3/clock-0.8.4-Bnns7LmnhG01nLONJf4lGG/libHSclock-0.8.4-Bnns7LmnhG01nLONJf4lGG.a, building for macOS-arm64 but attempting to link with file built for macOS-arm64
+Undefined symbols for architecture arm64:
+  "_hashablezm1zi4zi3zi0zmA9LFXpiwTxs1MJiRE3ofES_DataziHashableziLowLevel_hashInt_closure", referenced from:
+      _hashablezm1zi4zi3zi0zmA9LFXpiwTxs1MJiRE3ofES_DataziHashableziClass_zdfHashableInt_closure in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+  "_clockzm0zi8zi4zmBnns7LmnhG01nLONJf4lGG_SystemziClock_getTime1_closure", referenced from:
+      _LufAk_srt in libHSextra-1.7.14-C0NyHfWRM5MFtpHgm996cH.a(Extra.o)
+  "_hashablezm1zi4zi3zi0zmA9LFXpiwTxs1MJiRE3ofES_DataziHashableziLowLevel_hashWord64_closure", referenced from:
+      _hashablezm1zi4zi3zi0zmA9LFXpiwTxs1MJiRE3ofES_DataziHashableziClass_zdfHashableWord64_closure in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+  "_clockzm0zi8zi4zmBnns7LmnhG01nLONJf4lGG_SystemziClock_zdwtoNanoSecs_closure", referenced from:
+      _LufAf_srt in libHSextra-1.7.14-C0NyHfWRM5MFtpHgm996cH.a(Extra.o)
+  "_clockzm0zi8zi4zmBnns7LmnhG01nLONJf4lGG_SystemziClock_Monotonic_closure", referenced from:
+      _Lsfp9_info in libHSextra-1.7.14-C0NyHfWRM5MFtpHgm996cH.a(Extra.o)
+      _extrazm1zi7zi14zmC0NyHfWRM5MFtpHgm996cH_SystemziTimeziExtra_duration1_info in libHSextra-1.7.14-C0NyHfWRM5MFtpHgm996cH.a(Extra.o)
+  "_clockzm0zi8zi4zmBnns7LmnhG01nLONJf4lGG_SystemziClock_getTime1_info", referenced from:
+      _Lsfp9_info in libHSextra-1.7.14-C0NyHfWRM5MFtpHgm996cH.a(Extra.o)
+      _extrazm1zi7zi14zmC0NyHfWRM5MFtpHgm996cH_SystemziTimeziExtra_duration1_info in libHSextra-1.7.14-C0NyHfWRM5MFtpHgm996cH.a(Extra.o)
+  "_clockzm0zi8zi4zmBnns7LmnhG01nLONJf4lGG_SystemziClock_zdwtoNanoSecs_info", referenced from:
+      _LcfzD_info in libHSextra-1.7.14-C0NyHfWRM5MFtpHgm996cH.a(Extra.o)
+  "_clockzm0zi8zi4zmBnns7LmnhG01nLONJf4lGG_SystemziClock_zdwnormalizze_info", referenced from:
+      _Lcfzs_info in libHSextra-1.7.14-C0NyHfWRM5MFtpHgm996cH.a(Extra.o)
+  "_ghczuwrapperZC0ZChashablezm1zi4zi3zi0zmA9LFXpiwTxs1MJiRE3ofESZCDataziHashableziLowLevelZChashablezufnvzuhashzuoffset", referenced from:
+      _Lccgd_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      _LcdAH_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      _LcgYU_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      _Lch0Y_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      _Lchlx_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      _Lchnw_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      _Lchpu_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      ...
+  "_hashablezm1zi4zi3zi0zmA9LFXpiwTxs1MJiRE3ofES_DataziHashableziLowLevel_hashInt64_closure", referenced from:
+      _hashablezm1zi4zi3zi0zmA9LFXpiwTxs1MJiRE3ofES_DataziHashableziClass_zdfHashableInt64_closure in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+  "_clockzm0zi8zi4zmBnns7LmnhG01nLONJf4lGG_SystemziClock_zdwnormalizze_closure", referenced from:
+      _LufAg_srt in libHSextra-1.7.14-C0NyHfWRM5MFtpHgm996cH.a(Extra.o)
+  "_ghczuwrapperZC1ZChashablezm1zi4zi3zi0zmA9LFXpiwTxs1MJiRE3ofESZCDataziHashableziLowLevelZChashablezufnvzuhash", referenced from:
+      _LcVe7_info in FileInfo.o
+      _Ls1edD_info in Cloud.o
+      _Ls2zGO_info in Files.o
+      _Ls2xXm_info in Derived.o
+      _Lsa90_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      _LcdzG_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      _Lsb7C_info in libHShashable-1.4.3.0-A9LFXpiwTxs1MJiRE3ofES.a(Class.o)
+      ...
+ld: symbol(s) not found for architecture arm64
+clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
+ghc-9.6.3: `clang' failed in phase `Linker'. (Exit code: 1)
+```
+
+This prevents us from building GHC 9.8.x on Darwin. `haskell.packages.ghc963.shake` has no such issue.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297616
+base-commit: f603cdc2ddf1fe658f1f7a61b28815b7d9b9ab8c

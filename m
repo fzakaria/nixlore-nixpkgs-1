@@ -1,15 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dpdk: 23.07 -> 23.11
-Date: Thu, 21 Mar 2024 23:32:32 +0000
-Message-ID: <297787.c2014046418@nixpkgs.nixlore.dev>
-In-Reply-To: <297787@nixpkgs.nixlore.dev>
-References: <297787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.kornia: 0.7.1 -> 0.7.2
+Date: Thu, 21 Mar 2024 23:33:54 +0000
+Message-ID: <297876.rc1534850904@nixpkgs.nixlore.dev>
+In-Reply-To: <297876.patch.a3d4328fb771@nixpkgs.nixlore.dev>
+References: <297876@nixpkgs.nixlore.dev> <297876.patch.a3d4328fb771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297787#issuecomment-2014046418
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297876#discussion_r1534850904
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we mark it broken for LQX so we don't spend time building it for nothing?
+> diff --git a/pkgs/development/python-modules/kornia-rs/default.nix b/pkgs/development/python-modules/kornia-rs/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +  cargoRoot = "py-kornia";
+> +  cargoDeps = rustPlatform.importCargoLock {
+> +    lockFile = ./Cargo.lock;
+> +  };
+> +
+> +  prePatch = ''
+> +    # The path dependency doesn't vendor the dependencies correctly, so get kornia-rs from crates instead.
+> +    patch -p1 <<END_PATCH
+
+Please use `patches` and `substituteAll`.

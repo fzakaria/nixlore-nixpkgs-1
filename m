@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoAddDriverRunpathHook: init
-Date: Thu, 21 Mar 2024 14:15:16 +0000
-Message-ID: <297212.rc1533998827@nixpkgs.nixlore.dev>
-In-Reply-To: <297212.rc1533049553@nixpkgs.nixlore.dev>
-References: <297212@nixpkgs.nixlore.dev> <297212.rc1533049553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastnetmon-advanced: 2.0.358 -> 2.0.362
+Date: Thu, 21 Mar 2024 14:23:40 +0000
+Message-ID: <297411.merged.1711031020@nixpkgs.nixlore.dev>
+In-Reply-To: <297411@nixpkgs.nixlore.dev>
+References: <297411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297212#discussion_r1533998827
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297411
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autoAddDriverRunpath/auto-add-driver-runpath-hook.sh b/pkgs/by-name/au/autoAddDriverRunpath/auto-add-driver-runpath-hook.sh
-
-To not have eval errors, I would need to update all the references across nixpkgs, then move the cudaPackages variants into aliases
+Merged into master as 94830eaaa100168c87ca95c4ccbbed9887f778cd.

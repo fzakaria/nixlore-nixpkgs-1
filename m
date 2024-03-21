@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.asdf-standard: 1.0.3 -> 1.1.1
-Date: Thu, 21 Mar 2024 10:03:11 +0000
-Message-ID: <294531.closed.1711015391@nixpkgs.nixlore.dev>
-In-Reply-To: <294531@nixpkgs.nixlore.dev>
-References: <294531@nixpkgs.nixlore.dev>
+Subject: Re: sddm Wayland resolution problem on multiple screen with different resolution
+Date: Thu, 21 Mar 2024 12:10:27 +0000
+Message-ID: <294260.c2012108299@nixpkgs.nixlore.dev>
+In-Reply-To: <294260@nixpkgs.nixlore.dev>
+References: <294260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294531
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294260#issuecomment-2012108299
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this still an issue with kwin_wayland?

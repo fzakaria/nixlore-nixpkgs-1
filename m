@@ -1,60 +1,47 @@
 From: "Eric Yen" <eric@ericyen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] added a basic test
-Date: Thu, 21 Mar 2024 04:53:03 +0000
-Message-ID: <297619.patch.1af4d4794b8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] fix build issue with ci
+Date: Thu, 21 Mar 2024 04:53:04 +0000
+Message-ID: <297619.patch.ae4cbe40b818@nixpkgs.nixlore.dev>
 In-Reply-To: <297619@nixpkgs.nixlore.dev>
 References: <297619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619/commits/1af4d4794b8d00be20c66391c354925881673850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619/commits/ae4cbe40b818c655ca1e0378e784af0215c03e83
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/linkwarden.nix | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 nixos/tests/linkwarden.nix
+ nixos/modules/services/web-apps/linkwarden.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/linkwarden.nix b/nixos/tests/linkwarden.nix
-new file mode 100644
-index 000000000000..70b15cfb7bbc
---- /dev/null
-+++ b/nixos/tests/linkwarden.nix
-@@ -0,0 +1,35 @@
-+import ./make-test-python.nix (
-+  { pkgs, ... }:
-+  {
-+    name = "linkwarden";
-+    meta = with pkgs.lib.maintainers; {
-+      maintainers = [ ericthemagician ];
-+    };
-+
-+    nodes.machine =
-+      { ... }:
-+      {
-+        imports = [ ../modules/profiles/minimal.nix ];
-+        services.linkwarden = {
-+          enable = true;
-+          nginx = { };
-+          secret = "secret";
-+          domain = "linkwarden.nix";
-+        };
-+        networking.extraHosts = ''
-+          127.0.0.1 linkwarden.nix
-+        '';
-+      };
-+
-+    testScript = ''
-+      start_all()
-+      machine.wait_for_unit("multi-user.target")
-+      machine.wait_for_unit("linkwarden.service")
-+      # wait for the service to really start
-+      machine.sleep(10)
-+      machine.succeed("curl -s http://localhost:3000")
-+      machine.succeed("curl -s http://linkwarden.nix")
-+      machine.shutdown()
-+    '';
-+  }
-+)
+diff --git a/nixos/modules/services/web-apps/linkwarden.nix b/nixos/modules/services/web-apps/linkwarden.nix
+index 659a7272309f..38f71c49d36f 100644
+--- a/nixos/modules/services/web-apps/linkwarden.nix
++++ b/nixos/modules/services/web-apps/linkwarden.nix
+@@ -59,7 +59,7 @@ in
+       createLocally = mkOption {
+         type = types.bool;
+         default = true;
+-        description = lib.mdDoc "Create the database and database user locally.";
++        description = "Create the database and database user locally.";
+       };
+     };
+     secret = mkOption {
+@@ -75,13 +75,13 @@ in
+     settings = mkOption {
+       type = types.attrs;
+       default = { };
+-      description = lib.mdDoc "Environment variables to pass to linkwarden. See [documentation](https://docs.linkwarden.app/self-hosting/environment-variables)";
++      description = "Environment variables to pass to linkwarden. See [documentation](https://docs.linkwarden.app/self-hosting/environment-variables)";
+     };
+     settingsFile = mkOption {
+       type = types.nullOr types.path;
+       default = null;
+       example = "/run/secrets/linkwarden.env";
+-      description = lib.mdDoc ''
++      description = ''
+         Environment variables to pass to linkwarden. Use this to pass secrets and other sensitive data. See [documentation](https://docs.linkwarden.app/self-hosting/environment-variables)
+       '';
+     };

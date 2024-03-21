@@ -1,55 +1,40 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.catppuccin: 2.1.0 -> 1.3.2
-Date: Thu, 21 Mar 2024 10:07:38 +0000
-Message-ID: <297683.patch.8de1375d5b92@nixpkgs.nixlore.dev>
-In-Reply-To: <297683@nixpkgs.nixlore.dev>
-References: <297683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lacus: init at 1.8.0
+Date: Thu, 21 Mar 2024 10:10:15 +0000
+Message-ID: <297675.c2011820381@nixpkgs.nixlore.dev>
+In-Reply-To: <297675@nixpkgs.nixlore.dev>
+References: <297675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297683/commits/8de1375d5b92a13b0d45def46a4e86a6eba43778
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297675#issuecomment-2011820381
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/catppuccin/default.nix           | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 297675` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/catppuccin/default.nix b/pkgs/development/python-modules/catppuccin/default.nix
-index 8de3429c342f..b3134003cfbd 100644
---- a/pkgs/development/python-modules/catppuccin/default.nix
-+++ b/pkgs/development/python-modules/catppuccin/default.nix
-@@ -10,14 +10,18 @@
- 
- buildPythonPackage rec {
-   pname = "catppuccin";
--  version = "2.1.0";
-+  version = "1.3.2";
-+  # Note: updating to later versions breaks catppuccin-gtk
-+  # It would be ideal to only update this after catppuccin-gtk
-+  # gets support for the newer version
-+
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "catppuccin";
-     repo = "python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/RINDyO0cngDy9APqsFHBFBKi8aDf7Tah/IIFdXQURo=";
-+    hash = "sha256-spPZdQ+x3isyeBXZ/J2QE6zNhyHRfyRQGiHreuXzzik=";
-   };
- 
-   build-system = [
-@@ -34,6 +38,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
-+  # can be removed next version
-+  disabledTestPaths = [
-+    "tests/test_flavour.py" # would download a json to check correctness of flavours
-+  ];
-+
-   pythonImportsCheck = [ "catppuccin" ];
- 
-   meta = {
+  22 packages built:
+
+- lacus
+- lacus.dist
+- python311Packages.defang
+- python311Packages.defang.dist
+- python311Packages.lacuscore
+- python311Packages.lacuscore.dist
+- python311Packages.playwright-stealth
+- python311Packages.playwright-stealth.dist
+- python311Packages.playwrightcapture
+- python311Packages.playwrightcapture.dist
+- python311Packages.speechrecognition
+- python311Packages.speechrecognition.dist
+- python312Packages.defang
+- python312Packages.defang.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.playwright-stealth
+- python312Packages.playwright-stealth.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist

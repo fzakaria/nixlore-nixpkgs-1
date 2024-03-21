@@ -1,25 +1,23 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dartheian" <dartheian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpv-osc-modern, modernx, modernx-zydezu: init
-Date: Thu, 21 Mar 2024 08:39:12 +0000
-Message-ID: <296835.rc1533435539@nixpkgs.nixlore.dev>
-In-Reply-To: <296835@nixpkgs.nixlore.dev>
-References: <296835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: don't conflict pinentry package with DEs
+Date: Thu, 21 Mar 2024 08:53:54 +0000
+Message-ID: <296866.c2011667612@nixpkgs.nixlore.dev>
+In-Reply-To: <296866@nixpkgs.nixlore.dev>
+References: <296866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296835#discussion_r1533435539
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296866#issuecomment-2011667612
+X-GitHub-Login: dartheian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/wrapper.nix b/pkgs/applications/video/mpv/wrapper.nix
-> @@ -33,6 +34,9 @@ let
->      ] ++ lib.optionals mpv.vapoursynthSupport [
->        mpv.vapoursynth.python3
->      ]);
-> +
-> +    availableFontPaths = map (x: "${x}/share/fonts") (builtins.filter (n: builtins.pathExists "${n}/share/fonts") scripts);
-
-Hmm I think this causes "Import from derivation" (IFD) something which Hydra doesn't allow running. It happens when you evaluate a Nix variable, based on the contents of a derivation - meaning you have to build the derivation in order to evaluate the variable - something that the engineers of Hydra didn't want it to experience it. 
-
-However, I think there are other places where this happens in this file where this happens, and most importantly, CI is green. So I guess this is OK.
+Hi, the same is still happening with xfce:
+```bash
+error: The option `programs.gnupg.agent.pinentryPackage' is defined multiple times while it's expected to be unique.
+Definition values:
+- In `/nix/store/zaza7mgggz4m5h6z18kajabf4wciaj47-source/nixos/modules/services/x11/desktop-managers/xfce.nix': <derivation pinentry-gtk2-1.2.1>
+- In `/nix/store/zaza7mgggz4m5h6z18kajabf4wciaj47-source/nixos/modules/services/x11/xserver.nix': <derivation pinentry-gnome3-1.2.1>
+Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
+```
+Will this PR fix the problem?

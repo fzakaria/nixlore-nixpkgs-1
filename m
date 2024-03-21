@@ -1,32 +1,30 @@
 From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kubectl-gadget: match ldflags to upstream
-Date: Thu, 21 Mar 2024 01:58:57 +0000
-Message-ID: <297599.patch.d4da0922e3e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kubectl-gadget: add devusb to maintainers
+Date: Thu, 21 Mar 2024 01:58:58 +0000
+Message-ID: <297599.patch.cedfe2eb40ed@nixpkgs.nixlore.dev>
 In-Reply-To: <297599@nixpkgs.nixlore.dev>
 References: <297599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297599/commits/d4da0922e3e9da5dbb46ea10fa60221a27e35b0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297599/commits/cedfe2eb40edc1c292950fbc3f1f5624f4e89a73
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/networking/cluster/kubectl-gadget/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/kubectl-gadget/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-index 436138d8560d..f1ad3733b11e 100644
+index f1ad3733b11e..ffc4cc761a8d 100644
 --- a/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
 +++ b/pkgs/applications/networking/cluster/kubectl-gadget/default.nix
-@@ -17,7 +17,8 @@ buildGoModule rec {
- 
-   ldflags = [
-     "-s" "-w"
--    "-X main.version=v${version}"
-+    "-X github.com/inspektor-gadget/inspektor-gadget/cmd/common.version=v${version}"
-+    "-X main.gadgetimage=ghcr.io/inspektor-gadget/inspektor-gadget:v${version}"
-     "-extldflags=-static"
-   ];
- 
+@@ -33,6 +33,6 @@ buildGoModule rec {
+     mainProgram = "kubectl-gadget";
+     homepage = "https://inspektor-gadget.io";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ kranurag7 ];
++    maintainers = with maintainers; [ kranurag7 devusb ];
+   };
+ }

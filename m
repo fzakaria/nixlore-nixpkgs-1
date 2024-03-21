@@ -1,15 +1,15 @@
-From: "nonetrix" <nonetrix@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Prismlauncher is using software rendering after update
-Date: Thu, 21 Mar 2024 22:48:30 +0000
-Message-ID: <296277.c2013981480@nixpkgs.nixlore.dev>
-In-Reply-To: <296277@nixpkgs.nixlore.dev>
-References: <296277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: 2022-09-30 -> 2024-03-17
+Date: Thu, 21 Mar 2024 23:35:57 +0000
+Message-ID: <296255.merged.1711064157@nixpkgs.nixlore.dev>
+In-Reply-To: <296255@nixpkgs.nixlore.dev>
+References: <296255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296277#issuecomment-2013981480
-X-GitHub-Login: nonetrix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296255
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Factorio is also effected
+Merged into master as 423716e7ca683215fd564d141c37262c3fc43e44.

@@ -1,19 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.45.0 -> 2.46.0
-Date: Thu, 21 Mar 2024 09:06:06 +0000
-Message-ID: <297564.c2011689296@nixpkgs.nixlore.dev>
-In-Reply-To: <297564@nixpkgs.nixlore.dev>
-References: <297564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frankenphp: 1.1.0 -> 1.1.2
+Date: Thu, 21 Mar 2024 09:07:04 +0000
+Message-ID: <297649.r1951328289@nixpkgs.nixlore.dev>
+In-Reply-To: <297649@nixpkgs.nixlore.dev>
+References: <297649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297564#issuecomment-2011689296
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297649#pullrequestreview-1951328289
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297564` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- gh (github-cli)
+Reviewed-by: shyim <shyim@users.noreply.github.com>

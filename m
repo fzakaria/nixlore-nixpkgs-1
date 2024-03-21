@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cherrytree: 1.0.4 -> 1.1.0
-Date: Thu, 21 Mar 2024 09:21:36 +0000
-Message-ID: <297665.patch.98685bbb5cac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cherrytree: set meta.platforms
+Date: Thu, 21 Mar 2024 09:21:37 +0000
+Message-ID: <297665.patch.4cdc85f7bc25@nixpkgs.nixlore.dev>
 In-Reply-To: <297665@nixpkgs.nixlore.dev>
 References: <297665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297665/commits/98685bbb5cac987b6b1673a57a19949e3c26037b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297665/commits/4cdc85f7bc254c570cf2dd3f91e4c3e67d6140c3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/cherrytree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/cherrytree/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/misc/cherrytree/default.nix b/pkgs/applications/misc/cherrytree/default.nix
-index 74623b544af1..31a8ee716369 100644
+index 31a8ee716369..f6b7e955176e 100644
 --- a/pkgs/applications/misc/cherrytree/default.nix
 +++ b/pkgs/applications/misc/cherrytree/default.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cherrytree";
--  version = "1.0.4";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "giuspen";
-     repo = "cherrytree";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SMx3a0pzhNahRzmenZwPQPCBgqoBGo9n3RcNcimNGBE=";
-+    hash = "sha256-YoHaWc/olJrbV1A4hqDgYOLVlpHBrgI0x2TFr9oeqh4=";
+@@ -66,5 +66,6 @@ stdenv.mkDerivation rec {
+     changelog = "https://raw.githubusercontent.com/giuspen/cherrytree/${version}/changelog.txt";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ ];
++    platforms = platforms.unix;
    };
- 
-   nativeBuildInputs = [
+ }

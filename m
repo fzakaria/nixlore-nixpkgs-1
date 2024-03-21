@@ -1,15 +1,16 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.{ghc98*,ghcHEAD}: bootstrap using source built 9.6
-Date: Thu, 21 Mar 2024 20:00:12 +0000
-Message-ID: <297804.merged.1711051212@nixpkgs.nixlore.dev>
-In-Reply-To: <297804@nixpkgs.nixlore.dev>
-References: <297804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma6: also install base kio5
+Date: Thu, 21 Mar 2024 20:03:51 +0000
+Message-ID: <297697.c2013601877@nixpkgs.nixlore.dev>
+In-Reply-To: <297697@nixpkgs.nixlore.dev>
+References: <297697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297804
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297697#issuecomment-2013601877
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccc08ba453b87d69a5d1be7cd86ea0fa908e55e9.
+I had to turn off "thefuck", which didn't build (but I haven't used it anyway).
+But the issue with gittyup was fixed! Thank you very much!

@@ -1,48 +1,32 @@
-From: "DS" <commits@sidhion.com>
+From: "Daniel Sidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tigerbeetle: 0.14.184 -> 0.15.3
-Date: Thu, 21 Mar 2024 03:27:22 +0000
-Message-ID: <297607.patch.18e6de2f9039@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/by-name/ti/tigerbeetle/package.nix
+Date: Thu, 21 Mar 2024 03:27:23 +0000
+Message-ID: <297607.patch.914a4f3fad46@nixpkgs.nixlore.dev>
 In-Reply-To: <297607@nixpkgs.nixlore.dev>
 References: <297607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297607/commits/18e6de2f9039fd587faca531e7d1e2f4889feced
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297607/commits/914a4f3fad46a307d9375811e956e8021f4cc580
 X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: a-n-n-a-l-e-e <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 ---
- pkgs/by-name/ti/tigerbeetle/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/ti/tigerbeetle/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
-index 028f3deb2cdd..b32cbf962c59 100644
+index b32cbf962c59..80bc95123362 100644
 --- a/pkgs/by-name/ti/tigerbeetle/package.nix
 +++ b/pkgs/by-name/ti/tigerbeetle/package.nix
-@@ -14,21 +14,22 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tigerbeetle";
--  version = "0.14.184";
-+  version = "0.15.3";
- 
-   src = fetchFromGitHub {
-     owner = "tigerbeetle";
-     repo = "tigerbeetle";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-7npd5qYrpE1mR/ZiDqH4sxCmjVAvF+R5bnlb3b/8+sk=";
-+    hash = "sha256-3+uCMoOnyvI//ltEaqTIXytUxxgJrfMnFly11WCh66Q=";
+@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-3+uCMoOnyvI//ltEaqTIXytUxxgJrfMnFly11WCh66Q=";
    };
  
-+  TIGERBEETLE_RELEASE = finalAttrs.version;
-+
+-  TIGERBEETLE_RELEASE = finalAttrs.version;
++  env.TIGERBEETLE_RELEASE = finalAttrs.version;
+ 
    nativeBuildInputs = [ custom_zig_hook ];
  
-   zigBuildFlags = [
-     "-Drelease"
-     "-Dgit-commit=0000000000000000000000000000000000000000"
--    "-Dversion=${finalAttrs.version}"
-   ];
- 
-   passthru = {

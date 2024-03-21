@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/pretix: Fix pdf generation
-Date: Thu, 21 Mar 2024 21:07:22 +0000
-Message-ID: <297737.c2013737819@nixpkgs.nixlore.dev>
-In-Reply-To: <297737@nixpkgs.nixlore.dev>
-References: <297737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tagoio-sdk: 4.2.1 -> 4.3.0
+Date: Thu, 21 Mar 2024 21:09:08 +0000
+Message-ID: <297832.c2013740208@nixpkgs.nixlore.dev>
+In-Reply-To: <297832@nixpkgs.nixlore.dev>
+References: <297832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297737#issuecomment-2013737819
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297832#issuecomment-2013740208
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Took the liberty to apply, so we can get the fix in. I need to update the deployment I have ASAP.
+Result of `nixpkgs-review pr 297832` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.tagoio-sdk
+- python311Packages.tagoio-sdk.dist
+- python312Packages.tagoio-sdk
+- python312Packages.tagoio-sdk.dist

@@ -1,54 +1,51 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "johnnywalker" <johnnywalker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc10StdenvCompat: deprecate
-Date: Thu, 21 Mar 2024 22:45:08 +0000
-Message-ID: <297862.patch.225e55641a11@nixpkgs.nixlore.dev>
-In-Reply-To: <297862@nixpkgs.nixlore.dev>
-References: <297862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prefetch-npm-deps: check response status and fail on error
+Date: Thu, 21 Mar 2024 22:45:25 +0000
+Message-ID: <297863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297862/commits/225e55641a114fd851a6bf54923a90b9ca9e78d6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297863
+X-GitHub-Login: johnnywalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 5 +----
- 2 files changed, 2 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1f53f0ebfe7c..1be8cdf03d71 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -349,6 +349,7 @@ mapAliases ({
-   garage_0_7_3 = throw "garage 0.7.x has been removed as it is EOL. Please upgrade to 0.8 series."; # Added 2023-10-10
-   garmin-plugin = throw "garmin-plugin has been removed, as it is unmaintained upstream and no longer works with modern browsers."; # Added 2024-01-12
-   garmindev = throw "'garmindev' has been removed as the dependent software 'qlandkartegt' has been removed"; # Added 2023-04-17
-+  gcc10StdenvCompat = if stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "11" then gcc10Stdenv else stdenv; # Added 2024-03-21
-   gcl_2_6_13_pre = throw "'gcl_2_6_13_pre' has been removed in favor of 'gcl'"; # Added 2024-01-11
-   geekbench4 = throw "'geekbench4' has been renamed to 'geekbench_4'"; # Added 2023-03-10
-   geekbench5 = throw "'geekbench5' has been renamed to 'geekbench_5'"; # Added 2023-03-10
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8fbc09e2afac..9e109f5747a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15710,9 +15710,6 @@ with pkgs;
-   gcc12Stdenv = overrideCC gccStdenv buildPackages.gcc12;
-   gcc13Stdenv = overrideCC gccStdenv buildPackages.gcc13;
- 
--  # Meant for packages that fail with newer than gcc10.
--  gcc10StdenvCompat = if stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "11" then gcc10Stdenv else stdenv;
--
-   # This is not intended for use in nixpkgs but for providing a faster-running
-   # compiler to nixpkgs users by building gcc with reproducibility-breaking
-   # profile-guided optimizations
-@@ -16639,7 +16636,7 @@ with pkgs;
-   nvidia_cg_toolkit = callPackage ../development/compilers/nvidia-cg-toolkit { };
- 
-   obliv-c = callPackage ../development/compilers/obliv-c {
--    stdenv = gcc10StdenvCompat;
-+    stdenv = gcc10Stdenv;
-     ocamlPackages = ocaml-ng.ocamlPackages_4_14;
-   };
- 
+Check response status when fetching dependencies via `prefetch-npm-deps`. Fail if request is not successful.
+
+Closes https://github.com/NixOS/nixpkgs/issues/297860
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297863
+base-commit: f0ffef50494f1e45800f593c65cb593dcb80b0de

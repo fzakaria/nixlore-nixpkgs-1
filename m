@@ -1,15 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] merge master into gnome-46
-Date: Thu, 21 Mar 2024 15:31:34 +0000
-Message-ID: <297745.closed.1711035094@nixpkgs.nixlore.dev>
-In-Reply-To: <297745@nixpkgs.nixlore.dev>
-References: <297745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diagon: init at 1.1.158
+Date: Thu, 21 Mar 2024 15:31:47 +0000
+Message-ID: <297736.r1952573531@nixpkgs.nixlore.dev>
+In-Reply-To: <297736@nixpkgs.nixlore.dev>
+References: <297736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297736#pullrequestreview-1952573531
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Also split commits into two:
+- adding yourself into maintainer list
+- ading diagon package

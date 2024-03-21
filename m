@@ -1,49 +1,28 @@
-From: "Colin Putney" <colin.putney@vannevarlabs.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Unwrap python scripts when building an environment
-Date: Thu, 21 Mar 2024 05:53:25 +0000
-Message-ID: <297628.patch.96118850f323@nixpkgs.nixlore.dev>
-In-Reply-To: <297628@nixpkgs.nixlore.dev>
-References: <297628@nixpkgs.nixlore.dev>
+Subject: test for nix-env regressions
+Date: Thu, 21 Mar 2024 05:54:14 +0000
+Message-ID: <297629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297628/commits/96118850f323f41c163f1f5a8231128879fb2f2e
-X-GitHub-Login: cwp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297629
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When building a python environment's bin directory, we now detect
-wrapped python scripts from installed packages, and generate unwrapped
-copies with the environment's python executable as the interpreter.
----
- pkgs/development/interpreters/python/wrapper.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+nix-env has a reputation for being unreliable, but i would contend that this is not the fault of nix-env, but instead is the result of three factors:
+1. there are a few pieces of metadata that are vitaly important to the operation of nix-env, but almost entirely irrelevant everywhere else
+2. there is no automated testing done on any of this data
+3. there is very little manual testing of nix-env
 
-diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-index f5f9b03e0fd3..aa568a01b1b0 100644
---- a/pkgs/development/interpreters/python/wrapper.nix
-+++ b/pkgs/development/interpreters/python/wrapper.nix
-@@ -35,6 +35,8 @@ let
-       fi
-       mkdir -p "$out/bin"
- 
-+      rm -f $out/bin/.*-wrapped
-+
-       for path in ${lib.concatStringsSep " " paths}; do
-         if [ -d "$path/bin" ]; then
-           cd "$path/bin"
-@@ -42,7 +44,13 @@ let
-             if [ -f "$prg" ]; then
-               rm -f "$out/bin/$prg"
-               if [ -x "$prg" ]; then
--                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPREFIX "$out" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} ${lib.concatStringsSep " " makeWrapperArgs}
-+                if [ -f ".$prg-wrapped" ]; then
-+                  echo "#!${pythonExecutable}" > "$out/bin/$prg"
-+                  sed -e '1d' -e '3d' ".$prg-wrapped" >> "$out/bin/$prg"
-+                  chmod +x "$out/bin/$prg"
-+                else
-+                  makeWrapper "$path/bin/$prg" "$out/bin/$prg" --inherit-argv0 --resolve-argv0 ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} ${lib.concatStringsSep " " makeWrapperArgs}
-+                fi
-               fi
-             fi
-           done
+point 2 is definitely something that can be addressed.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297629

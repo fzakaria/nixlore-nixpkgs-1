@@ -1,39 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.scmrepo: 3.2.0 -> 3.3.0
-Date: Thu, 21 Mar 2024 20:34:58 +0000
-Message-ID: <297816.c2013679483@nixpkgs.nixlore.dev>
-In-Reply-To: <297816@nixpkgs.nixlore.dev>
-References: <297816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Draft/Dev: protonmail-desktop - electron-forge based source-build
+Date: Thu, 21 Mar 2024 20:35:21 +0000
+Message-ID: <297822.c2013680379@nixpkgs.nixlore.dev>
+In-Reply-To: <297822@nixpkgs.nixlore.dev>
+References: <297822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297816#issuecomment-2013679483
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297822#issuecomment-2013680379
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297816` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  4 packages failed to build:
-
-- python312Packages.gto
-- python312Packages.gto.dist
-- python312Packages.scmrepo
-- python312Packages.scmrepo.dist
-
-  14 packages built:
-
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.gto
-- python311Packages.gto.dist
-- python311Packages.scmrepo
-- python311Packages.scmrepo.dist
+https://discourse.nixos.org/t/build-support-electron-forge-based-applications-e-g-protonmail-desktop-source-build/41974/1

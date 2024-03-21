@@ -1,31 +1,51 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "wfdewith" <wfdewith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: add updateScript
-Date: Thu, 21 Mar 2024 18:08:53 +0000
-Message-ID: <297627.c2013204775@nixpkgs.nixlore.dev>
-In-Reply-To: <297627@nixpkgs.nixlore.dev>
-References: <297627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dpdk: 23.07 -> 23.11
+Date: Thu, 21 Mar 2024 18:11:23 +0000
+Message-ID: <297787.c2013209639@nixpkgs.nixlore.dev>
+In-Reply-To: <297787@nixpkgs.nixlore.dev>
+References: <297787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297627#issuecomment-2013204775
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297787#issuecomment-2013209639
+X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick test with the latest update to the package so there should be no change:
+Result of `nixpkgs-review pr 297787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-nixos/nixpkgs git:(jc/davinci-updateScript)time nix-shell maintainers/scripts/update.nix --argstr package davinci-resolve
+  1 package marked as broken and skipped:
 
-Going to be running update for following packages:
- - davinci-resolve-18.6.6
+- redpanda-server
 
-Press Enter key to continue...
+  3 packages failed to build:
 
-Running update for:
- - davinci-resolve-18.6.6: UPDATING ...
- - davinci-resolve-18.6.6: DONE.
+- linuxKernel.packages.linux_4_19_hardened.dpdk-kmods
+- linuxKernel.packages.linux_5_4_hardened.dpdk-kmods
+- linuxKernel.packages.linux_lqx.dpdk-kmods
 
-Packages updated!
-nix-shell maintainers/scripts/update.nix --argstr package davinci-resolve  3.08s user 1.25s system 71% cpu 6.028 total
-```
+  23 packages built:
+
+- dpdk
+- dpdk.doc
+- linuxKernel.packages.linux_4_19.dpdk-kmods
+- linuxKernel.packages.linux_4_19.odp-dpdk
+- linuxKernel.packages.linux_4_19.pktgen
+- linuxKernel.packages.linux_5_10.dpdk-kmods
+- linuxKernel.packages.linux_5_10_hardened.dpdk-kmods
+- linuxKernel.packages.linux_5_15.dpdk-kmods
+- linuxKernel.packages.linux_5_15_hardened.dpdk-kmods
+- linuxKernel.packages.linux_5_4.dpdk-kmods
+- linuxKernel.packages.linux_6_1.dpdk-kmods
+- linuxKernel.packages.linux_6_1_hardened.dpdk-kmods
+- linuxKernel.packages.linux_6_6.dpdk-kmods
+- linuxKernel.packages.linux_hardened.dpdk-kmods (linuxKernel.packages.linux_6_6_hardened.dpdk-kmods)
+- linuxKernel.packages.linux_6_7.dpdk-kmods
+- linuxKernel.packages.linux_6_7_hardened.dpdk-kmods
+- linuxKernel.packages.linux_6_8.dpdk-kmods
+- linuxKernel.packages.linux_latest_libre.dpdk-kmods
+- linuxKernel.packages.linux_libre.dpdk-kmods
+- linuxKernel.packages.linux_xanmod.dpdk-kmods
+- linuxKernel.packages.linux_xanmod_latest.dpdk-kmods (linuxKernel.packages.linux_xanmod_stable.dpdk-kmods)
+- linuxKernel.packages.linux_zen.dpdk-kmods
+- spdk

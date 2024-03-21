@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Draft/Dev: protonmail-desktop - electron-forge based source-build
-Date: Thu, 21 Mar 2024 20:35:21 +0000
-Message-ID: <297822.c2013680379@nixpkgs.nixlore.dev>
-In-Reply-To: <297822@nixpkgs.nixlore.dev>
-References: <297822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androguard: 4.1.0 -> 3.4.0a1, fix build
+Date: Thu, 21 Mar 2024 20:35:33 +0000
+Message-ID: <297817.c2013680992@nixpkgs.nixlore.dev>
+In-Reply-To: <297817@nixpkgs.nixlore.dev>
+References: <297817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297822#issuecomment-2013680379
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297817#issuecomment-2013680992
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Can you use `git revert` and add a reason to the commit, please?
 
-https://discourse.nixos.org/t/build-support-electron-forge-based-applications-e-g-protonmail-desktop-source-build/41974/1
+Sure, uh, "dependencies not updated for this major bump" good enough?

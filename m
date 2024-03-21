@@ -1,42 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] checkov: 3.2.39 -> 3.2.41
-Date: Thu, 21 Mar 2024 15:30:47 +0000
-Message-ID: <297745.patch.4f6c4742c5c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] kubeshark: 52.1.75 -> 52.1.77
+Date: Thu, 21 Mar 2024 15:30:48 +0000
+Message-ID: <297745.patch.acd409782612@nixpkgs.nixlore.dev>
 In-Reply-To: <297745@nixpkgs.nixlore.dev>
 References: <297745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/4f6c4742c5c8b6daf9a9664d02eaf1049aa57be1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/acd409782612ac51f5399ee6aee64bfa7c85451c
 X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.39...3.2.41
-
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.41
 ---
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
+ pkgs/applications/networking/cluster/kubeshark/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 0eeb59102c5b..ade8ac4dba95 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/applications/networking/cluster/kubeshark/default.nix b/pkgs/applications/networking/cluster/kubeshark/default.nix
+index d798442c0844..412ca8f8a097 100644
+--- a/pkgs/applications/networking/cluster/kubeshark/default.nix
++++ b/pkgs/applications/networking/cluster/kubeshark/default.nix
+@@ -2,13 +2,13 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.39";
-+  version = "3.2.41";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "kubeshark";
+-  version = "52.1.75";
++  version = "52.1.77";
  
    src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-WjCTJKk5n0TPZHu56+PnMNj3tNYjDFSt+dMzbaApwXk=";
-+    hash = "sha256-WKb282LhFjyuGKTJ+N28fi6QzCWrvRi5q6TYoiXnKSs=";
+     owner = "kubeshark";
+     repo = "kubeshark";
+     rev = "v${version}";
+-    hash = "sha256-3DKoYjAOYucK28D68GeM1S1kTxec9eMYFY6zQ8dZKNo=";
++    hash = "sha256-BpixzQ88JfA1cS5bLMHmLhE5Si5UbC9zRf9GAELrJwM=";
    };
  
-   patches = [
+   vendorHash = "sha256-SmvO9DYOXxnmN2dmHPPOguVwEbWSH/xNLBB+idpzopo=";

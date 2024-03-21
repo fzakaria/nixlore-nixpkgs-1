@@ -1,49 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.dvc-http: refactor
-Date: Thu, 21 Mar 2024 20:29:34 +0000
-Message-ID: <297816.patch.9f0055a3c2c7@nixpkgs.nixlore.dev>
-In-Reply-To: <297816@nixpkgs.nixlore.dev>
-References: <297816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androguard: 4.1.0 -> 3.4.0a1, fix build
+Date: Thu, 21 Mar 2024 20:30:04 +0000
+Message-ID: <297817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297816/commits/9f0055a3c2c741ed952e66ffb9f454cbf4e9fbda
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297817
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dvc-http/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/dvc-http/default.nix b/pkgs/development/python-modules/dvc-http/default.nix
-index 787821218cbe..48fb723cbc54 100644
---- a/pkgs/development/python-modules/dvc-http/default.nix
-+++ b/pkgs/development/python-modules/dvc-http/default.nix
-@@ -13,22 +13,22 @@
- buildPythonPackage rec {
-   pname = "dvc-http";
-   version = "2.32.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "iterative";
--    repo = pname;
-+    repo = "dvc-http";
-     rev = "refs/tags/${version}";
-     hash = "sha256-ru/hOFv/RcS/7SBpTJU8xFxdllmaiH4dV1ouS6GGKkY=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp-retry
-     dvc-objects
-     fsspec
+This reverts 76b11df7f5778c37cf76998b4ebd706fb22c2d8f and enables both this package and diffoscope to build.
+
+I tried to fail forward and ran into some hurdles. WIP commit is here: https://github.com/philiptaron/nixpkgs/commit/16a08ea2c8a585beaf23c865fa1a0821a7f0c3d2
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- androguard (python311Packages.androguard)
+- androguard.dist (python311Packages.androguard.dist)
+- apkleaks
+- apkleaks.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- fdroidserver
+- fdroidserver.dist
+- jadx
+- python312Packages.androguard
+- python312Packages.androguard.dist
+- quark-engine
+- quark-engine.dist
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297817
+base-commit: c08b18548481d41187c43580bea8f47c5ffbb922

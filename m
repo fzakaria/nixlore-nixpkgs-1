@@ -1,21 +1,27 @@
-From: "shadowpsi" <shadowpsi@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bambu-studio
-Date: Thu, 21 Mar 2024 00:11:35 +0000
-Message-ID: <293854.c2010946797@nixpkgs.nixlore.dev>
-In-Reply-To: <293854@nixpkgs.nixlore.dev>
-References: <293854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aprx: init at 2.9.1-unstable-2021-09-21
+Date: Thu, 21 Mar 2024 06:33:58 +0000
+Message-ID: <293890.rc1533310403@nixpkgs.nixlore.dev>
+In-Reply-To: <293890.rc1518811676@nixpkgs.nixlore.dev>
+References: <293890@nixpkgs.nixlore.dev> <293890.rc1518811676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293854#issuecomment-2010946797
-X-GitHub-Login: shadowpsi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293890#discussion_r1533310403
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Appears to have been fixed:
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05.20240319.b06025f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/zaza7mgggz4m5h6z18kajabf4wciaj47-source`
+> diff --git a/pkgs/by-name/ap/aprx/package.nix b/pkgs/by-name/ap/aprx/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "A multitalented APRS i-gate / digipeater";
+> +    homepage = "http://thelifeofkenneth.com/aprx";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ sarcasticadmin ];
+> +    mainProgram = "aprx";
+> +    platforms = platforms.linux;
+
+Thanks for checking

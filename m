@@ -1,53 +1,52 @@
 From: "Eric Yen" <eric@ericyen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] add temporary patch to disable ssl verification
-Date: Thu, 21 Mar 2024 04:53:06 +0000
-Message-ID: <297619.patch.05ecb7bccca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] cleanup the nixos module
+Date: Thu, 21 Mar 2024 04:53:07 +0000
+Message-ID: <297619.patch.f70d4f24c7f6@nixpkgs.nixlore.dev>
 In-Reply-To: <297619@nixpkgs.nixlore.dev>
 References: <297619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619/commits/05ecb7bccca9db08fcc7f9e915ae916fa1a43b37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619/commits/f70d4f24c7f6ba4bc276d1dbf12e8c4e1ec72bca
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/linkwarden/package.nix                |  5 ++++-
- .../li/linkwarden/patches/0002.disable-ssl.patch      | 11 +++++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/li/linkwarden/patches/0002.disable-ssl.patch
+ nixos/modules/services/web-apps/linkwarden.nix | 14 +-------------
+ 1 file changed, 1 insertion(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
-index 0fbd2545ef45..3dfb3bcd4fc0 100644
---- a/pkgs/by-name/li/linkwarden/package.nix
-+++ b/pkgs/by-name/li/linkwarden/package.nix
-@@ -29,7 +29,10 @@ let
-       rev = "refs/tags/v${version}";
-       hash = "sha256-J93vfpvg8pYt+cw2jpt33JLNTA3LFxdvPmVEeLs177Q=";
+diff --git a/nixos/modules/services/web-apps/linkwarden.nix b/nixos/modules/services/web-apps/linkwarden.nix
+index 38f71c49d36f..7626899e73b2 100644
+--- a/nixos/modules/services/web-apps/linkwarden.nix
++++ b/nixos/modules/services/web-apps/linkwarden.nix
+@@ -146,28 +146,16 @@ in
+         PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
+         PLAYWRIGHT_NODEJS_PATH = "${pkgs.nodejs}/bin/node";
+         NIXPKGS_PLAYRIGHT_EXECUTABLE_PATH = "${pkgs.playwright-driver.browsers}/chromium-1091/chrome-linux/chrome";
+-        # CRPATH = "${pkgs.chromium}/bin/chromium";
+       } // cfg.settings // optionalAttrs cfg.database.createLocally database_information;
+ 
+-      # preStart = ''
+-      #   rm -f /var/lib/linkwarden/src/data
+-      #   ln -s "${cfg.data_path}" /var/lib/linkwarden/src/data
+-      # '';
+-
+-      # script = ''
+-      #  echo "Starting linkwarden"
+-      #   ${pkgs.yarn}/bin/yarn start
+-      # '';
+-
+       serviceConfig = {
+         DynamicUser = true;
+         StateDirectory = "linkwarden";
+         WorkingDirectory = "/var/lib/linkwarden";
+         PrivateTmp = true;
+-        EnvironmentFile = optional (cfg.settingsFile != null) cfg.settingsFile;
+         ExecStartPre = linkwarden.preStartScript;
+         ExecStart = linkwarden.startScript;
+-      };
++      } // optionalAttrs (cfg.settingsFile != null) { EnvironmentFile = cfg.settingsFile; };
      };
--    patches = [ ./patches/0001.executable.diff ];
-+    patches = [
-+      ./patches/0001.executable.diff
-+      ./patches/0002.disable-ssl.patch
-+    ];
-     pkgConfig = {
-       bcrypt = {
-         nativeBuildInputs = [
-diff --git a/pkgs/by-name/li/linkwarden/patches/0002.disable-ssl.patch b/pkgs/by-name/li/linkwarden/patches/0002.disable-ssl.patch
-new file mode 100644
-index 000000000000..ee85f214334e
---- /dev/null
-+++ b/pkgs/by-name/li/linkwarden/patches/0002.disable-ssl.patch
-@@ -0,0 +1,11 @@
-+--- a/playwright.config.ts	2024-09-15 14:18:10.927734210 -0700
-++++ b/playwright.config.ts	2024-09-15 14:34:16.799689511 -0700
-+@@ -25,6 +25,8 @@
-+ 
-+     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-+     trace: "on-first-retry",
-++
-++    ignoreHTTPSErrors: true,
-+   },
-+ 
-+   /* Configure projects for major browsers */
+     services.postgresql = mkIf cfg.database.createLocally {
+       enable = true;

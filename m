@@ -1,62 +1,87 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.nbstripout: 0.6.1 -> 0.7.1; python311Packages.{cram,pytest-cram}: remove
-Date: Thu, 21 Mar 2024 17:18:13 +0000
-Message-ID: <297772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.cram: remove
+Date: Thu, 21 Mar 2024 17:18:14 +0000
+Message-ID: <297772.patch.93844414d940@nixpkgs.nixlore.dev>
+In-Reply-To: <297772@nixpkgs.nixlore.dev>
+References: <297772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297772/commits/93844414d940d4645af90ce749a62f4e90a53f04
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-nbstripout: 0.6.1 -> 0.7.1
-Changelog: https://github.com/kynan/nbstripout/releases/tag/0.7.1
-Diff: https://github.com/kynan/nbstripout/compare/0.6.1...0.7.1
-
-remove the following packages since they are abandoned.
-
-- python311Packages.cram
-https://github.com/aiiie/cram
-
-- python311Packages.pytest-cram
-https://github.com/tbekolay/pytest-cram
-
-cc @jluttine
-
-closes #230164
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+cram has been removed, as it is abandoned and archived
 ---
+ .../python-modules/cram/default.nix           | 34 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/cram/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297772
-base-commit: 13a8da967119594974797df76e0fbf43194303b1
+diff --git a/pkgs/development/python-modules/cram/default.nix b/pkgs/development/python-modules/cram/default.nix
+deleted file mode 100644
+index 4efc13b53038..000000000000
+--- a/pkgs/development/python-modules/cram/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{stdenv, lib, buildPythonPackage, fetchPypi, bash, which}:
+-
+-buildPythonPackage rec {
+-  version = "0.7";
+-  format = "setuptools";
+-  pname = "cram";
+-
+-  nativeCheckInputs = [ which ];
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0bvz6fwdi55rkrz3f50zsy35gvvwhlppki2yml5bj5ffy9d499vx";
+-  };
+-
+-  postPatch = ''
+-    patchShebangs scripts/cram
+-    substituteInPlace tests/test.t \
+-      --replace "/bin/bash" "${bash}/bin/bash"
+-  '';
+-
+-  checkPhase = ''
+-    scripts/cram tests
+-  '';
+-
+-  meta = {
+-    description = "A simple testing framework for command line applications";
+-    mainProgram = "cram";
+-    homepage = "https://bitheap.org/cram/";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ jluttine ];
+-    # Tests fail on i686: https://hydra.nixos.org/build/52896671/nixlog/4
+-    broken = stdenv.isi686;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index fed4bac69f27..0b9c060892eb 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -91,6 +91,7 @@ mapAliases ({
+   coronavirus = throw "coronavirus was removed, because the source is not providing the data anymore."; # added 2023-05-04
+   covCore = cov-core; # added 2024-01-03
+   cozy = throw "cozy was removed because it was not actually https://pypi.org/project/Cozy/."; # added 2022-01-14
++  cram = throw "cram has been removed, as it is abandoned and archived"; # added 2024-03-22
+   cryptography_vectors = "cryptography_vectors is no longer exposed in python*Packages because it is used for testing cryptography only."; # Added 2022-03-23
+   cx_Freeze = cx-freeze; # added 2023-08-02
+   cx_oracle = cx-oracle; # added 2024-01-03
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3cc1a4a793e6..b4ca308eff24 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2457,8 +2457,6 @@ self: super: with self; {
+ 
+   cpyparsing = callPackage ../development/python-modules/cpyparsing { };
+ 
+-  cram = callPackage ../development/python-modules/cram { };
+-
+   cramjam = callPackage ../development/python-modules/cramjam { };
+ 
+   crashtest = callPackage ../development/python-modules/crashtest { };

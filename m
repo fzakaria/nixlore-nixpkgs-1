@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "EliseZeroTwo" <EliseZeroTwo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.42 -> 3.2.43
-Date: Thu, 21 Mar 2024 20:41:26 +0000
-Message-ID: <297818.c2013691313@nixpkgs.nixlore.dev>
-In-Reply-To: <297818@nixpkgs.nixlore.dev>
-References: <297818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sold: init at 0-unstable-2024-02-22
+Date: Thu, 21 Mar 2024 20:41:39 +0000
+Message-ID: <297741.rc1534651085@nixpkgs.nixlore.dev>
+In-Reply-To: <297741.rc1534245668@nixpkgs.nixlore.dev>
+References: <297741@nixpkgs.nixlore.dev> <297741.rc1534245668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297818#issuecomment-2013691313
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297741#discussion_r1534651085
+X-GitHub-Login: EliseZeroTwo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/so/sold/package.nix b/pkgs/by-name/so/sold/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = pname;
+> +    rev = "a52e8b37661562c866a579ab1164f94694f479a5";
+> +    sha256 = "0iyrgz0ay2453rqrlvxsrla0998l8yq6q3xyqqw5icfvh05ld8i8";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  enableParallelBuilding = true;
+> +
 
-  2 packages built:
-
-- checkov
-- checkov.dist
+Done, thank you!

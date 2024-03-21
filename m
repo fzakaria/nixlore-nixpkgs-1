@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.nvchecker: set passthru.optional-dependencies
-Date: Thu, 21 Mar 2024 17:46:11 +0000
-Message-ID: <297257.merged.1711043171@nixpkgs.nixlore.dev>
-In-Reply-To: <297257@nixpkgs.nixlore.dev>
-References: <297257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.0.7 -> 1.0.8
+Date: Thu, 21 Mar 2024 17:49:38 +0000
+Message-ID: <297179.c2013168683@nixpkgs.nixlore.dev>
+In-Reply-To: <297179@nixpkgs.nixlore.dev>
+References: <297179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297257
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297179#issuecomment-2013168683
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 783b241f949bea90e3347ce516ad8af84bde3126.
+The unstable channel hasn't finished a rebuild and advanced since this was merged into master. It will likely be updated later today.

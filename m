@@ -1,51 +1,65 @@
 From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fend: 1.4.3 -> 1.4.5
-Date: Thu, 21 Mar 2024 00:38:11 +0000
-Message-ID: <297587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fend: 1.4.3 -> 1.4.5
+Date: Thu, 21 Mar 2024 00:38:12 +0000
+Message-ID: <297587.patch.ba193b442db0@nixpkgs.nixlore.dev>
+In-Reply-To: <297587@nixpkgs.nixlore.dev>
+References: <297587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297587/commits/ba193b442db0ff99a8fe873021823889bde32f96
 X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Homepage: https://github.com/printfn/fend
-Changelog: https://github.com/printfn/fend/blob/main/CHANGELOG.md
-This update introduces new dependencies `openssl` and `pkg-config`.
-The project is now licensed under `mit` instead of `GPL3`.
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/fend/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297587
-base-commit: 527e02169ad31ab29f194c329f02e2d664ea0f97
+diff --git a/pkgs/tools/misc/fend/default.nix b/pkgs/tools/misc/fend/default.nix
+index 7e65fe68dfd5..774fe78ec605 100644
+--- a/pkgs/tools/misc/fend/default.nix
++++ b/pkgs/tools/misc/fend/default.nix
+@@ -4,6 +4,8 @@
+ , rustPlatform
+ , darwin
+ , pandoc
++, pkg-config
++, openssl
+ , installShellFiles
+ , copyDesktopItems
+ , makeDesktopItem
+@@ -16,19 +18,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "fend";
+-  version = "1.4.3";
++  version = "1.4.5";
+ 
+   src = fetchFromGitHub {
+     owner = "printfn";
+     repo = "fend";
+     rev = "v${version}";
+-    hash = "sha256-X96r5wN5eq1PZD/JGqnG/0kg6PYEdnj5h9zc+GXQjQM=";
++    hash = "sha256-l4AZpvLMmNuUWHqm5b0ngBxSHh5CV0SMOyKSF4LaxSI=";
+   };
+ 
+-  cargoHash = "sha256-UIZs45OQ1j57VEb6g4P0AwjmEsjMt0am5FUXXDODaWI=";
++  cargoHash = "sha256-mx0KXGbSxn54JUyLVJms/AdPseKA9QH1Ixi7XKydf2w=";
+ 
+-  nativeBuildInputs = [ pandoc installShellFiles copyDesktopItems ];
+-  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
++  nativeBuildInputs = [ pandoc installShellFiles pkg-config copyDesktopItems ];
++  buildInputs = [ pkg-config openssl ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+ 
+   postBuild = ''
+     patchShebangs --build ./documentation/build.sh
+@@ -82,7 +84,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Arbitrary-precision unit-aware calculator";
+     homepage = "https://github.com/printfn/fend";
+     changelog = "https://github.com/printfn/fend/releases/tag/v${version}";
+-    license = licenses.gpl3Plus;
++    license = licenses.mit;
+     maintainers = with maintainers; [ djanatyn liff ];
+     mainProgram = "fend";
+   };

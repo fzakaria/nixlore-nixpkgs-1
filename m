@@ -1,28 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stanc: move to by-name, refactor
-Date: Thu, 21 Mar 2024 17:58:31 +0000
-Message-ID: <297730.c2013185177@nixpkgs.nixlore.dev>
-In-Reply-To: <297730@nixpkgs.nixlore.dev>
-References: <297730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.symspellpy: fix tests for python 3.12
+Date: Thu, 21 Mar 2024 17:58:58 +0000
+Message-ID: <297713.c2013186086@nixpkgs.nixlore.dev>
+In-Reply-To: <297713@nixpkgs.nixlore.dev>
+References: <297713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297730#issuecomment-2013185177
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297713#issuecomment-2013186086
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 297713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages built:
+  4 packages built:
 
-- cmdstan
-- python311Packages.cmdstanpy
-- python311Packages.cmdstanpy.dist
-- python311Packages.prophet
-- python311Packages.prophet.dist
-- python312Packages.cmdstanpy
-- python312Packages.cmdstanpy.dist
-- python312Packages.prophet
-- python312Packages.prophet.dist
-- stanc
+- python311Packages.symspellpy
+- python311Packages.symspellpy.dist
+- python312Packages.symspellpy
+- python312Packages.symspellpy.dist

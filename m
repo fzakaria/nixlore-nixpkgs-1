@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: Add needed rocm libraries to rocmPath
-Date: Thu, 21 Mar 2024 08:35:41 +0000
-Message-ID: <297447.c2011637175@nixpkgs.nixlore.dev>
-In-Reply-To: <297447@nixpkgs.nixlore.dev>
-References: <297447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.trafilatura: 1.7.0 -> 1.8.0
+Date: Thu, 21 Mar 2024 08:39:18 +0000
+Message-ID: <297507.closed.1711010358@nixpkgs.nixlore.dev>
+In-Reply-To: <297507@nixpkgs.nixlore.dev>
+References: <297507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297447#issuecomment-2011637175
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297507
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course ! Thank you !
+Closed without merging.

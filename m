@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenvAdapters.useLibsFrom: use targetStdenv.cc.override
-Date: Wed, 20 Mar 2024 17:14:42 +0000
-Message-ID: <281371.merged.1710954882@nixpkgs.nixlore.dev>
-In-Reply-To: <281371@nixpkgs.nixlore.dev>
-References: <281371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.keras: 3.2.1 -> 3.3.3
+Date: Thu, 21 Mar 2024 09:25:48 +0000
+Message-ID: <281128.c2011729131@nixpkgs.nixlore.dev>
+In-Reply-To: <281128@nixpkgs.nixlore.dev>
+References: <281128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281371
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281128#issuecomment-2011729131
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6959c2de3bd622377faa5b4184c1cbd6fe5a9cc.
+Done in https://github.com/NixOS/nixpkgs/commit/f294722875a82b4041312e4fc57d98e710c4af30?

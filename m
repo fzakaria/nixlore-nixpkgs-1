@@ -1,22 +1,43 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Green-Sky" <Green-Sky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.maestral: fix build
-Date: Thu, 21 Mar 2024 11:38:55 +0000
-Message-ID: <297682.c2012040311@nixpkgs.nixlore.dev>
-In-Reply-To: <297682@nixpkgs.nixlore.dev>
-References: <297682@nixpkgs.nixlore.dev>
+Subject: Documentation: erroneously states steam overrides supports `withJava` option
+Date: Thu, 21 Mar 2024 11:40:24 +0000
+Message-ID: <297694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297682#issuecomment-2012040311
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297694
+X-GitHub-Login: Green-Sky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297682` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Problem
 
-  4 packages built:
+I just spent an hour tracking down why `withJava` fails, but it is actually removed since 23.05.
+wrong doc: https://github.com/NixOS/nixpkgs/blob/master/doc/packages/steam.section.md?plain=1#L43-L55
 
-- maestral (python311Packages.maestral)
-- maestral-gui
-- maestral-gui.dist
-- maestral.dist (python311Packages.maestral.dist)
+## Proposal
+
+**Remove** the section from documentation, since it is no longer necessary.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297694

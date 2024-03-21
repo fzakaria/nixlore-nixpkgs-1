@@ -1,17 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strictdoc: cleanup file after pkgs/by-name move
-Date: Thu, 21 Mar 2024 15:48:49 +0000
-Message-ID: <297738.r1952643670@nixpkgs.nixlore.dev>
-In-Reply-To: <297738@nixpkgs.nixlore.dev>
-References: <297738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.8.8 -> 5.8.12
+Date: Thu, 21 Mar 2024 15:49:10 +0000
+Message-ID: <297659.merged.1711036150@nixpkgs.nixlore.dev>
+In-Reply-To: <297659@nixpkgs.nixlore.dev>
+References: <297659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297738#pullrequestreview-1952643670
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297659
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Merged into master as 653ca38b181dd5fe47dfaa53aae23fcce48abd21.

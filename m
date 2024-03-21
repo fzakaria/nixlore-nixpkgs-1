@@ -1,32 +1,37 @@
-From: "Haseeb Majid" <hello@haseebmajid.dev>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/shells/fish/plugins/git-abbr.nix
-Date: Thu, 21 Mar 2024 23:21:21 +0000
-Message-ID: <297873.patch.a5d9c6fcc275@nixpkgs.nixlore.dev>
-In-Reply-To: <297873@nixpkgs.nixlore.dev>
-References: <297873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dbt-semantic-interfaces: fix build
+Date: Thu, 21 Mar 2024 23:22:14 +0000
+Message-ID: <297869.c2014033707@nixpkgs.nixlore.dev>
+In-Reply-To: <297869@nixpkgs.nixlore.dev>
+References: <297869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297873/commits/a5d9c6fcc275aba5106f37c98a13fb015b7f0eb4
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297869#issuecomment-2014033707
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
----
- pkgs/shells/fish/plugins/git-abbr.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 297869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/shells/fish/plugins/git-abbr.nix b/pkgs/shells/fish/plugins/git-abbr.nix
-index fdbd111d2924..2ec33f6c7976 100644
---- a/pkgs/shells/fish/plugins/git-abbr.nix
-+++ b/pkgs/shells/fish/plugins/git-abbr.nix
-@@ -15,7 +15,7 @@ buildFishPlugin rec {
-   };
- 
-   meta = with lib; {
--    description = "Abbreviations for git for the fish shell 🐟.";
-+    description = "Abbreviations for git for the fish shell 🐟";
-     homepage = "https://github.com/lewisacidic/fish-git-abbr";
-     license = licenses.mit;
-     maintainers = with maintainers; [hmajid2301];
+  10 packages failed to build:
+
+- dbt (python311Packages.dbt-core)
+- dbt.dist (python311Packages.dbt-core.dist)
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.dbt-postgres
+- python311Packages.dbt-postgres.dist
+- python311Packages.dbt-redshift
+- python311Packages.dbt-redshift.dist
+- python311Packages.dbt-snowflake
+- python311Packages.dbt-snowflake.dist
+
+  4 packages built:
+
+- python311Packages.dbt-semantic-interfaces
+- python311Packages.dbt-semantic-interfaces.dist
+- python312Packages.dbt-semantic-interfaces
+- python312Packages.dbt-semantic-interfaces.dist
+
+All failures are due to https://hydra.nixos.org/build/253574478

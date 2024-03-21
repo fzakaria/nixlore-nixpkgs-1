@@ -1,29 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "genevieve-me" <genevieve-me@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.customisation: add makeOverridableGeneric
-Date: Thu, 21 Mar 2024 14:11:16 +0000
-Message-ID: <288431.rc1533991393@nixpkgs.nixlore.dev>
-In-Reply-To: <288431.patch.041b1c6440e8@nixpkgs.nixlore.dev>
-References: <288431@nixpkgs.nixlore.dev> <288431.patch.041b1c6440e8@nixpkgs.nixlore.dev>
+Subject: Re: black (python) is broken due to missing grammars
+Date: Thu, 21 Mar 2024 15:53:40 +0000
+Message-ID: <288380.c2012748357@nixpkgs.nixlore.dev>
+In-Reply-To: <288380@nixpkgs.nixlore.dev>
+References: <288380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288431#discussion_r1533991393
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288380#issuecomment-2012748357
+X-GitHub-Login: genevieve-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -66,6 +66,56 @@ rec {
->          __spliced = {} // (mapAttrs (_: sDrv: overrideDerivation sDrv f) drv.__spliced);
->        });
->  
-> +  makeOverridableGeneric =
-> +    {
-> +      name,
-> +      inner,
-> +      wrap ? [],
+Unfortunately it was so random for me that I'm not sure either. I suspect that as I swapped between environments using nixpkgs 23.11 and unstable, I was switching black versions, and that's why deleting the cache solved it for me. To be honest, it was just a wild guess that prompted me to try that. I haven't had the issue come back since then.
 
-Does this argument enables wrapping existing overriders such as `overrideAttrs` and `override`? If so, how about giving it some sensible default elements`?
-```suggestion
-      wrap ? [ "override" "overrideAttrs" "overrideDerivation" ],
-```
+I did remove the cache before running the black command in my shell (invoked as `black`, not via `python -m`).

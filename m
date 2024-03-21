@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] marimo: init at 0.3.3
-Date: Wed, 20 Mar 2024 15:46:38 +0000
-Message-ID: <294793.merged.1710949598@nixpkgs.nixlore.dev>
-In-Reply-To: <294793@nixpkgs.nixlore.dev>
-References: <294793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpeditor: 6.11.2 -> 7.0.1
+Date: Thu, 21 Mar 2024 08:18:04 +0000
+Message-ID: <294765.c2011608513@nixpkgs.nixlore.dev>
+In-Reply-To: <294765@nixpkgs.nixlore.dev>
+References: <294765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294793
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294765#issuecomment-2011608513
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 804efaf728b99a567e1f28c51430f1f611b9445b.
+Upstream marks it as a pre-release. Why is that?

@@ -1,21 +1,27 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gamescope: Does not work with lutris
-Date: Thu, 21 Mar 2024 05:29:00 +0000
-Message-ID: <292620.c2011248963@nixpkgs.nixlore.dev>
-In-Reply-To: <292620@nixpkgs.nixlore.dev>
-References: <292620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
+Date: Thu, 21 Mar 2024 07:51:27 +0000
+Message-ID: <292667.rc1533377419@nixpkgs.nixlore.dev>
+In-Reply-To: <292667.rc1532217294@nixpkgs.nixlore.dev>
+References: <292667@nixpkgs.nixlore.dev> <292667.rc1532217294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292620#issuecomment-2011248963
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1533377419
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm facing this when trying to set launch options on a game with steam for example:
+> diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  ROCKCHIP_TPL_RK3588 = "bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.16.bin";
+> +
+> +  meta = with lib; {
+> +    description = "Rockchip proprietary bootloader blobs";
+> +    homepage = "https://github.com/rockchip-linux/rkbin";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ thefossguy ];
 
-`gamescope -W 3840 -H 2160 -r 60 -- %command%`
-
-Results in:
-
-`failed to inherit capabilities: Operation not permittedUploaded AppInterfaceStats to Steam`
+Done in #297643.

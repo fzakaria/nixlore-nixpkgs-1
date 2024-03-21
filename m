@@ -1,77 +1,43 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] python311Packages.jupyter-collaboration: 2.0.4 -> 2.0.5
-Date: Thu, 21 Mar 2024 16:09:20 +0000
-Message-ID: <297752.patch.2cc49d750855@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] python311Packages.jupyter-core: 5.7.1 -> 5.7.2
+Date: Thu, 21 Mar 2024 16:09:21 +0000
+Message-ID: <297752.patch.b97116d55864@nixpkgs.nixlore.dev>
 In-Reply-To: <297752@nixpkgs.nixlore.dev>
 References: <297752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297752/commits/2cc49d7508551aca3c11ef922bc50333b2f8f312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297752/commits/b97116d5586467482701e6ac0f81c64ae6c5ad14
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyterlab/jupyter_collaboration/blob/v2.0.5/CHANGELOG.md
----
- .../jupyter-collaboration/default.nix           | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+Diff: https://github.com/jupyter/jupyter_core/compare/refs/tags/v5.7.1...v5.7.2
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration/default.nix b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-index 3f20ac8b4da0..084cf965859b 100644
---- a/pkgs/development/python-modules/jupyter-collaboration/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration/default.nix
-@@ -19,7 +19,7 @@
+Changelog: https://github.com/jupyter/jupyter_core/blob/refs/tags/v5.7.2/CHANGELOG.md
+---
+ pkgs/development/python-modules/jupyter-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyter-core/default.nix b/pkgs/development/python-modules/jupyter-core/default.nix
+index ece119e7b529..799e098920a8 100644
+--- a/pkgs/development/python-modules/jupyter-core/default.nix
++++ b/pkgs/development/python-modules/jupyter-core/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "jupyter-collaboration";
--  version = "2.0.4";
-+  version = "2.0.5";
-   pyproject = true;
+   pname = "jupyter-core";
+-  version = "5.7.1";
++  version = "5.7.2";
+   disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.8";
-@@ -27,21 +27,21 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "jupyter_collaboration";
-     inherit version;
--    hash = "sha256-3N3w6JJ0SHa1EYBED/aU1g0IX9nDHf4iseGPwEK1zpw=";
-+    hash = "sha256-aQYZGiya7E3blwVkWx6w2Hb2M0v/z9dOMU72EGW4aCg=";
+   pyproject = true;
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "jupyter";
+     repo = "jupyter_core";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Uh7slD8mQg2R++wltXrYiPSJnmM5w9tej8GN/0GMBmA=";
++    hash = "sha256-qu25ryZreRPHoubFJTFusGdkTPHbl/yl94g+XU5A5Mc=";
    };
  
-   postPatch = ''
-     sed -i "/^timeout/d" pyproject.toml
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-jupyter-builder
-     hatch-nodejs-version
-     hatchling
-     jupyterlab
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     jsonschema
-     jupyter-events
-     jupyter-server
-@@ -60,14 +60,15 @@ buildPythonPackage rec {
-     "jupyter_collaboration"
-   ];
- 
--  pytestFlagsArray = [
--    "-W" "ignore::DeprecationWarning"
--  ];
--
-   preCheck = ''
-     export HOME=$TEMP
-   '';
- 
-+  disabledTests = [
-+    # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
-+    "test_dirty"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   meta = with lib; {
+   patches = [

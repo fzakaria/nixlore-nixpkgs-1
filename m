@@ -1,15 +1,27 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_jextract_2023-11-27_(JDK_21)_=E2=86=92_22-j?= =?utf-8?q?extract+3-13_(2024/2/21)?=
-Date: Wed, 20 Mar 2024 21:16:09 +0000
-Message-ID: <293102.c2010653796@nixpkgs.nixlore.dev>
-In-Reply-To: <293102@nixpkgs.nixlore.dev>
-References: <293102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] technitium-dns-server: init at 12.1
+Date: Thu, 21 Mar 2024 08:00:41 +0000
+Message-ID: <293326.rc1533390019@nixpkgs.nixlore.dev>
+In-Reply-To: <293326.patch.a080ce59f0bf@nixpkgs.nixlore.dev>
+References: <293326@nixpkgs.nixlore.dev> <293326.patch.a080ce59f0bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293102#issuecomment-2010653796
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293326#discussion_r1533390019
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: There is a PR for JDK 22: https://github.com/NixOS/nixpkgs/pull/295440
+> diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/{bin,share/${pname}-${version}}
+> +    cp -r * $out/share/${pname}-${version}/.
+> +    rm $out/share/${pname}-${version}/start.{sh,bat}
+> +    rm $out/share/${pname}-${version}/DnsServerApp.exe
+> +    rm $out/share/${pname}-${version}/env-vars
+> +    rm $out/share/${pname}-${version}/systemd.service
+
+Should probably install this instead?

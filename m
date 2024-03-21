@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Update apacheHttpdPackages
-Date: Thu, 21 Mar 2024 23:14:43 +0000
-Message-ID: <297846.c2014023209@nixpkgs.nixlore.dev>
-In-Reply-To: <297846@nixpkgs.nixlore.dev>
-References: <297846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.whenever: 0.4.0 -> 0.5.0
+Date: Thu, 21 Mar 2024 23:18:41 +0000
+Message-ID: <297838.merged.1711063121@nixpkgs.nixlore.dev>
+In-Reply-To: <297838@nixpkgs.nixlore.dev>
+References: <297838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297846#issuecomment-2014023209
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297838
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build apacheHttpdPackages.mod_ca apacheHttpdPackages.mod_crl apacheHttpdPackages.csr apacheHttpdPackages.mod_ocsp apacheHttpdPackages.mod_perl apacheHttpdPackages.mod_pkcs12 apacheHttpdPackages.mod_python apacheHttpdPackages.mod_scep apacheHttpdPackages.mod_spkac apacheHttpdPackages.mod_tile apacheHttpdPackages.mod_timestamp apacheHttpdPackages.mod_dnssd
+Merged into master as 129bb9314f81b8867085782ed0055b1742d0659b.

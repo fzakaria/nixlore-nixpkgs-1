@@ -1,33 +1,44 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pyp: remove restriction on 3.10
-Date: Thu, 21 Mar 2024 01:35:03 +0000
-Message-ID: <297597.patch.efd1db87c845@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pyp: update expression according to new guidelines
+Date: Thu, 21 Mar 2024 01:35:04 +0000
+Message-ID: <297597.patch.2caf614765bb@nixpkgs.nixlore.dev>
 In-Reply-To: <297597@nixpkgs.nixlore.dev>
 References: <297597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297597/commits/efd1db87c845541c4d99a8b1ef47b61066e6b94f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297597/commits/2caf614765bb653fc2b3b18dea1343665b43cc89
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5211205ca9a44c3eff29c940d4238bd87aa733fc)
+(cherry picked from commit d6599f77f65c65cfb4dac3dd8eec52f21bd4e6ce)
 ---
- pkgs/top-level/all-packages.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/pyp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c5c16473b2c..fef0d6a77080 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12440,8 +12440,7 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/pyp/default.nix b/pkgs/development/python-modules/pyp/default.nix
+index 48b49ae6ddcc..45ad9832aac0 100644
+--- a/pkgs/development/python-modules/pyp/default.nix
++++ b/pkgs/development/python-modules/pyp/default.nix
+@@ -23,9 +23,9 @@ let
  
-   pywal = with python3Packages; toPythonApplication pywal;
+     pyproject = true;
  
--  # pyp: tests fail on Python 3.11 -- why?
--  pyp = with python310Packages; toPythonApplication pyp;
-+  pyp = with python3Packages; toPythonApplication pyp;
+-    disabled = pythonOlder "3.6";
++    disabled = pythonOlder "3.8";
  
-   pystring = callPackage ../development/libraries/pystring { };
+-    nativeBuildInputs = [
++    build-system = [
+       flit-core
+     ];
+ 
+@@ -35,7 +35,7 @@ let
+       jq
+     ];
+ 
+-    propagatedBuildInputs = lib.optionals (pythonOlder "3.9") [
++    dependencies = lib.optionals (pythonOlder "3.9") [
+       astunparse
+     ];
  

@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.energyflow: 1.3.2 -> 1.3.3
+Subject: [PATCH 1/1] python312Packages.pathlib-abc: 0.1.1 -> 0.2.0
 Date: Thu, 21 Mar 2024 21:46:22 +0000
-Message-ID: <297843.patch.0000fa571a9c@nixpkgs.nixlore.dev>
-In-Reply-To: <297843@nixpkgs.nixlore.dev>
-References: <297843@nixpkgs.nixlore.dev>
+Message-ID: <297844.patch.fd55dc9f8713@nixpkgs.nixlore.dev>
+In-Reply-To: <297844@nixpkgs.nixlore.dev>
+References: <297844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297843/commits/0000fa571a9c6fd76db49ac792353cd8b1406584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297844/commits/fd55dc9f871327ee232e6562ef835ceef85c0293
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/energyflow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pathlib-abc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/energyflow/default.nix b/pkgs/development/python-modules/energyflow/default.nix
-index 41657d403018..7308d0289023 100644
---- a/pkgs/development/python-modules/energyflow/default.nix
-+++ b/pkgs/development/python-modules/energyflow/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/pathlib-abc/default.nix b/pkgs/development/python-modules/pathlib-abc/default.nix
+index 891b6d348561..b048fc3748c1 100644
+--- a/pkgs/development/python-modules/pathlib-abc/default.nix
++++ b/pkgs/development/python-modules/pathlib-abc/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "energyflow";
--  version = "1.3.2";
-+  version = "1.3.3";
+   pname = "pathlib-abc";
+-  version = "0.1.1";
++  version = "0.2.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "pkomiske";
-     repo = "EnergyFlow";
--    rev = "v${version}";
--    hash = "sha256-fjT8c0ZTjdufP334upPzRVdTJDIBs84I7PkFu4CMcQw=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Ioyk0IpyxcDdL2+3zkUa6yydavyphoh4do7GCz5nG60=";
+   disabled = pythonOlder "3.8";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "pathlib_abc";
+     inherit version;
+-    hash = "sha256-CE573ZGbD3d0kUqeZM2GobOYYPgfeB3XJCWGMfKRWr4=";
++    hash = "sha256-ua9rOf1RMhSFZ47DgD0KEeAqIuhp6AUsrLbo9l3nuGI=";
    };
  
-   postPatch = ''
+   build-system = [

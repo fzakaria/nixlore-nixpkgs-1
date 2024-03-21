@@ -1,19 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.nvchecker: set passthru.optional-dependencies
-Date: Thu, 21 Mar 2024 14:32:39 +0000
-Message-ID: <297257.r1952416649@nixpkgs.nixlore.dev>
-In-Reply-To: <297257@nixpkgs.nixlore.dev>
-References: <297257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jnv: init at 0.1.2
+Date: Thu, 21 Mar 2024 14:35:36 +0000
+Message-ID: <297476.c2012467211@nixpkgs.nixlore.dev>
+In-Reply-To: <297476@nixpkgs.nixlore.dev>
+References: <297476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297257#pullrequestreview-1952416649
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297476#issuecomment-2012467211
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you!
-
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+See https://github.com/nealfennimore/nixpkgs/pull/1 for my suggested improvements.

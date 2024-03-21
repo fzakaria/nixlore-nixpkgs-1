@@ -1,19 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add nixos/ly module and package update
-Date: Thu, 21 Mar 2024 01:22:05 +0000
-Message-ID: <297434.c2011015096@nixpkgs.nixlore.dev>
-In-Reply-To: <297434@nixpkgs.nixlore.dev>
-References: <297434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF: add cloudHypervisorSupport
+Date: Thu, 21 Mar 2024 01:27:44 +0000
+Message-ID: <297475.c2011019619@nixpkgs.nixlore.dev>
+In-Reply-To: <297475@nixpkgs.nixlore.dev>
+References: <297475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2011015096
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297475#issuecomment-2011019619
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297434` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
+@RaitoBezarius Thank you for proposing a better way.

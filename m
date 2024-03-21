@@ -1,20 +1,18 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "vetsasai" <vetsasai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _86Box: bring roms together
-Date: Thu, 21 Mar 2024 12:45:07 +0000
-Message-ID: <288072.c2012193175@nixpkgs.nixlore.dev>
-In-Reply-To: <288072@nixpkgs.nixlore.dev>
-References: <288072@nixpkgs.nixlore.dev>
+Subject: Re: black (python) is broken due to missing grammars
+Date: Thu, 21 Mar 2024 14:05:25 +0000
+Message-ID: <288380.c2012391903@nixpkgs.nixlore.dev>
+In-Reply-To: <288380@nixpkgs.nixlore.dev>
+References: <288380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288072#issuecomment-2012193175
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288380#issuecomment-2012391903
+X-GitHub-Login: vetsasai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@genevieve-me I am also facing this issue but very randomly it come and goes. I cant troubleshoot it. 
+Your solution of `rm -r ~/.cache/black/` doesnt work for me as **black** folder is not found. May I know how you arrived at this solution? So that I can also get to it, relevant to my application.
 
-  2 packages built:
-
-- _86Box
-- _86Box-with-roms
+Ofc, my application is not with black but my question here is, at what point did you run the cache removal? Before you start the progam from terminal or you trigger it at different point?

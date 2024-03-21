@@ -1,27 +1,17 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "MordragT" <MordragT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Thu, 21 Mar 2024 07:51:27 +0000
-Message-ID: <292667.rc1533377419@nixpkgs.nixlore.dev>
-In-Reply-To: <292667.rc1532217294@nixpkgs.nixlore.dev>
-References: <292667@nixpkgs.nixlore.dev> <292667.rc1532217294@nixpkgs.nixlore.dev>
+Subject: Re: gamescope: Does not work with lutris
+Date: Thu, 21 Mar 2024 09:50:22 +0000
+Message-ID: <292620.c2011777741@nixpkgs.nixlore.dev>
+In-Reply-To: <292620@nixpkgs.nixlore.dev>
+References: <292620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1533377419
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292620#issuecomment-2011777741
+X-GitHub-Login: MordragT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  ROCKCHIP_TPL_RK3588 = "bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.16.bin";
-> +
-> +  meta = with lib; {
-> +    description = "Rockchip proprietary bootloader blobs";
-> +    homepage = "https://github.com/rockchip-linux/rkbin";
-> +    license = licenses.unfree;
-> +    maintainers = with maintainers; [ thefossguy ];
+> I haven't experienced any issues, however I did notice there was an issue with vkCreateDevice obtaining a high priority queue so not sure if the niceness actually is working, but it bypassed the error and gamescope doesn't state that it doesn't have cap_sys_nice... This could be due to my use of chaotic nyx mesa_git or my older polaris card.
 
-Done in #297643.
+Thanks for ure workaround I am pretty confident that the vkCreateDevice is from mesa-git I got that same error also on mesa git. I am wondering whether it would be sufficient to add the renice capability instead of all, have you tried that ? Otherwise I will try that in the following days when I find time

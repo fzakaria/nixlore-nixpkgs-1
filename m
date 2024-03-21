@@ -1,15 +1,45 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "will" <will@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: fix fhsenv etc entries
-Date: Wed, 20 Mar 2024 17:57:43 +0000
-Message-ID: <286360.c2010267483@nixpkgs.nixlore.dev>
-In-Reply-To: <286360@nixpkgs.nixlore.dev>
-References: <286360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 1.9 -> 1.11
+Date: Thu, 21 Mar 2024 10:41:12 +0000
+Message-ID: <286273.c2011897102@nixpkgs.nixlore.dev>
+In-Reply-To: <286273@nixpkgs.nixlore.dev>
+References: <286273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286360#issuecomment-2010267483
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286273#issuecomment-2011897102
+X-GitHub-Login: will
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the Android Studio packages and confirmed they haven't regressed 👍🏼 https://github.com/msfjarvis/nixpkgs/commits/79310ffe8f23eec97ac09ead7fe341b9017a7794/
+Result of `nixpkgs-review pr 286273` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- rtfm
+
+  1 package failed to build:
+
+- collision
+
+  19 packages built:
+
+- ameba
+- amqpcat
+- blahaj
+- crystal
+- crystal.bin
+- crystal.lib
+- crystal2nix
+- crystalline
+- gi-crystal
+- icr
+- invidious
+- kakoune-cr
+- lucky-cli
+- mint
+- oq
+- scry
+- shards (shards_0_17)
+- thicket
+- tijolo

@@ -1,50 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lacus: init at 1.8.0
-Date: Thu, 21 Mar 2024 09:44:23 +0000
-Message-ID: <297675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python311Packages.defang: init at 0.5.3
+Date: Thu, 21 Mar 2024 09:44:24 +0000
+Message-ID: <297675.patch.18b481134f36@nixpkgs.nixlore.dev>
+In-Reply-To: <297675@nixpkgs.nixlore.dev>
+References: <297675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297675/commits/18b481134f36b5bf2e72a5c86d5dd272daf398a2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Capturing system using playwright
+Module to defang and refang malicious URLs
 
-https://github.com/ail-project/lacus
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://bitbucket.org/johannestaas/defang
 ---
+ .../python-modules/defang/default.nix         | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/defang/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297675
-base-commit: befc64a589f159812e6f04ffa8c5890e2d8a5863
+diff --git a/pkgs/development/python-modules/defang/default.nix b/pkgs/development/python-modules/defang/default.nix
+new file mode 100644
+index 000000000000..d51573c0dc4f
+--- /dev/null
++++ b/pkgs/development/python-modules/defang/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchFromBitbucket
++, pytestCheckHook
++, pythonOlder
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "defang";
++  version = "0.5.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromBitbucket {
++    owner = "johannestaas";
++    repo = "defang";
++    rev = "refs/tags/${version}";
++    hash = "sha256-OJfayJeVf2H1/jg7/fu2NiHhRHNCaLGI29SY8BnJyxI=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "defang"
++  ];
++
++  meta = with lib; {
++    description = "Module to defang and refang malicious URLs";
++    homepage = "https://bitbucket.org/johannestaas/defang";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 99d71bdcb520..830a7c370f70 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2836,6 +2836,8 @@ self: super: with self; {
+ 
+   deezer-python = callPackage ../development/python-modules/deezer-python { };
+ 
++  defang = callPackage ../development/python-modules/defang { };
++
+   defcon = callPackage ../development/python-modules/defcon { };
+ 
+   deform = callPackage ../development/python-modules/deform { };

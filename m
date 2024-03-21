@@ -1,19 +1,19 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "xgroleau" <xgroleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openmoji-15.0.0 openmoji-color 1.5hr build time
-Date: Thu, 21 Mar 2024 20:23:29 +0000
-Message-ID: <297644.c2013660014@nixpkgs.nixlore.dev>
-In-Reply-To: <297644@nixpkgs.nixlore.dev>
-References: <297644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-lsp: 1.5.0 -> 1.5.1
+Date: Thu, 21 Mar 2024 20:23:42 +0000
+Message-ID: <297773.c2013660467@nixpkgs.nixlore.dev>
+In-Reply-To: <297773@nixpkgs.nixlore.dev>
+References: <297773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297644#issuecomment-2013660014
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297773#issuecomment-2013660467
+X-GitHub-Login: xgroleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The build has a (short) parallel build phase, but as the build tool (nanoemoji) is written in python the main part just takes a long time on a single CPU core. The `big-parallel` feature probably won't improve build times a lot either.
+Result of `nixpkgs-review pr 297773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is what I noticed. It was a single 1 threaded python script (almost) the entire time.
+  1 package built:
 
-Hmm.... interesting stuff I guess....
+- slint-lsp

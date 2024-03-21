@@ -1,19 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildComposerProject` makes derivations with infinite recursion, hangs interpreter
-Date: Thu, 21 Mar 2024 08:30:45 +0000
-Message-ID: <277285.c2011629055@nixpkgs.nixlore.dev>
-In-Reply-To: <277285@nixpkgs.nixlore.dev>
-References: <277285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-signal: add module
+Date: Thu, 21 Mar 2024 08:47:15 +0000
+Message-ID: <277368.c2011656484@nixpkgs.nixlore.dev>
+In-Reply-To: <277368@nixpkgs.nixlore.dev>
+References: <277368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277285#issuecomment-2011629055
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277368#issuecomment-2011656484
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected down to
+> What is the status on this? I would love to see this module added :)
 
-commit dd770cc211b9de60c5c6bb116f0b01d608661889
-Date:   Sun Jun 5 13:51:57 2022 +0200
-`stdenv/adapters.nix: Fix for overlay style arguments`
+Sorry, it kind of went under the radar for me. 😅 I'll apply the feedback this weekend and will then look for a second reviewer.

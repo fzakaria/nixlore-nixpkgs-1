@@ -1,27 +1,19 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add nixos/ly module and package update
-Date: Thu, 21 Mar 2024 01:07:30 +0000
-Message-ID: <297434.rc1533114072@nixpkgs.nixlore.dev>
-In-Reply-To: <297434.rc1533057892@nixpkgs.nixlore.dev>
-References: <297434@nixpkgs.nixlore.dev> <297434.rc1533057892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.11 -> 2.0.12
+Date: Thu, 21 Mar 2024 01:10:03 +0000
+Message-ID: <297534.r1950561606@nixpkgs.nixlore.dev>
+In-Reply-To: <297534@nixpkgs.nixlore.dev>
+References: <297534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#discussion_r1533114072
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297534#pullrequestreview-1950561606
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ly.nix b/nixos/tests/ly.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +with import ../lib/testing-python.nix { inherit system pkgs; };
-> +
-> +let
-> +  inherit (pkgs) lib;
-> +
-> +  tests = {
-> +    default = {
+Approved.
 
-This pr is working in progress. The module cannot work correctly now.
+Should be fine, working on converting package to a pnpm package to build so I can grab the lua file result that was added in this release. (Unless they update the artifacts upstream)
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

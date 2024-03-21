@@ -1,27 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.mkKdeDerivation: pass pos explicitly instead of as part of meta
-Date: Thu, 21 Mar 2024 18:00:54 +0000
-Message-ID: <297783.rc1534393660@nixpkgs.nixlore.dev>
-In-Reply-To: <297783.rc1534392295@nixpkgs.nixlore.dev>
-References: <297783@nixpkgs.nixlore.dev> <297783.rc1534392295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pylacus: init at 1.8.2
+Date: Thu, 21 Mar 2024 18:01:15 +0000
+Message-ID: <297784.c2013190066@nixpkgs.nixlore.dev>
+In-Reply-To: <297784@nixpkgs.nixlore.dev>
+References: <297784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297783#discussion_r1534393660
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297784#issuecomment-2013190066
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
-> @@ -112,16 +112,15 @@ in
-> [...]
->        platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-> -      position = "${pos.file}:${toString pos.line}";
->      } // (args.meta or { });
-> +
-> +    pos = builtins.unsafeGetAttrPos "pname" args;
->    in
-> -    stdenv.mkDerivation (defaultArgs // cleanArgs // { inherit meta; })
-> +    stdenv.mkDerivation (defaultArgs // cleanArgs // { inherit meta pos; })
+Result of `nixpkgs-review pr 297784` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Me neither, but I looked at the sources for mkDerivation and turns out you can.
+  4 packages built:
+
+- python311Packages.pylacus
+- python311Packages.pylacus.dist
+- python312Packages.pylacus
+- python312Packages.pylacus.dist

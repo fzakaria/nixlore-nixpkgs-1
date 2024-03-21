@@ -1,15 +1,35 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] checkov: 3.2.41 -> 3.2.42
-Date: Thu, 21 Mar 2024 08:42:47 +0000
-Message-ID: <297633.merged.1711010567@nixpkgs.nixlore.dev>
-In-Reply-To: <297633@nixpkgs.nixlore.dev>
-References: <297633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.maya: disable failing tests
+Date: Thu, 21 Mar 2024 08:43:22 +0000
+Message-ID: <297653.c2011650039@nixpkgs.nixlore.dev>
+In-Reply-To: <297653@nixpkgs.nixlore.dev>
+References: <297653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297653#issuecomment-2011650039
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36d833904b00cf86e1e4cb1c5b36b19529ae0a34.
+Result of `nixpkgs-review pr 297653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages failed to build:
+
+- marge-bot
+- marge-bot.dist
+- python311Packages.flask-common
+- python311Packages.flask-common.dist
+- python311Packages.maya
+- python311Packages.maya.dist
+- python311Packages.secure
+- python311Packages.secure.dist
+
+  6 packages built:
+
+- python312Packages.flask-common
+- python312Packages.flask-common.dist
+- python312Packages.maya
+- python312Packages.maya.dist
+- python312Packages.secure
+- python312Packages.secure.dist

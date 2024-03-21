@@ -1,16 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantalaimon: refactor
-Date: Thu, 21 Mar 2024 20:46:53 +0000
-Message-ID: <297827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantalaimon: refactor
+Date: Thu, 21 Mar 2024 20:46:54 +0000
+Message-ID: <297827.patch.e9ee6bc61d38@nixpkgs.nixlore.dev>
+In-Reply-To: <297827@nixpkgs.nixlore.dev>
+References: <297827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297827/commits/e9ee6bc61d38bab50e01c42af0b262bced7b308d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 - use default callPackage and consume python3Packages
 - use pep517 builder
@@ -18,37 +18,131 @@ Content-Transfer-Encoding: 8bit
 - add missing cachetools dependency
 - expose optional-dependencies
 - use pytestCheckHook
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pantalaimon/default.nix                   | 68 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 38 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297827
-base-commit: c08b18548481d41187c43580bea8f47c5ffbb922
+diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+index dbe944d189b6..5b5669a3a6a2 100644
+--- a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
+@@ -1,31 +1,41 @@
+-{ lib, stdenv, buildPythonApplication, fetchFromGitHub, pythonOlder,
+-  attrs, aiohttp, appdirs, click, keyring, logbook, peewee, janus,
+-  prompt-toolkit, matrix-nio, dbus-python, pydbus, notify2, pygobject3,
+-  setuptools, installShellFiles, nixosTests,
+-
+-  pytest, faker, pytest-aiohttp, aioresponses,
+-
+-  enableDbusUi ? true
++{ lib
++, stdenv
++, python3Packages
++, fetchFromGitHub
++, installShellFiles
++, nixosTests
++, enableDbusUi ? true
+ }:
+ 
+-buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "pantalaimon";
+   version = "0.10.5";
+-
+-  disabled = pythonOlder "3.6";
++  pyproject = true;
+ 
+   # pypi tarball miss tests
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+-    repo = pname;
++    repo = "pantalaimon";
+     rev = version;
+-    sha256 = "sha256-yMhE3wKRbFHoL0vdFR8gMkNU7Su4FHbAwKQYADaaWpk=";
++    hash = "sha256-yMhE3wKRbFHoL0vdFR8gMkNU7Su4FHbAwKQYADaaWpk=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    installShellFiles
++  ] ++ (with python3Packages; [
++    setuptools
++    pythonRelaxDepsHook
++  ]);
++
++  pythonRelaxDeps = [
++    "matrix-nio"
++  ];
++
++  dependencies = with python3Packages; [
+     aiohttp
+     appdirs
+     attrs
++    cachetools
+     click
+     janus
+     keyring
+@@ -33,34 +43,28 @@ buildPythonApplication rec {
+     matrix-nio
+     peewee
+     prompt-toolkit
+-    setuptools
+   ]
+   ++ matrix-nio.optional-dependencies.e2e
+-  ++ lib.optionals enableDbusUi [
+-      dbus-python
+-      notify2
+-      pygobject3
+-      pydbus
++  ++ lib.optionals enableDbusUi optional-dependencies.ui;
++
++  optional-dependencies.ui = with python3Packages; [
++    dbus-python
++    notify2
++    pygobject3
++    pydbus
+   ];
+ 
+-  nativeCheckInputs = [
+-    pytest
++  nativeCheckInputs = with python3Packages; [
++    aioresponses
+     faker
+     pytest-aiohttp
+-    aioresponses
+-  ];
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
++    pytestCheckHook
++  ]
++  ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+   # darwin has difficulty communicating with server, fails some integration tests
+   doCheck = !stdenv.isDarwin;
+ 
+-  checkPhase = ''
+-    pytest
+-  '';
+-
+   postInstall = ''
+     installManPage docs/man/*.[1-9]
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5719b064e9eb..39985799acbe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34039,9 +34039,9 @@ with pkgs;
+ 
+   paprefs = callPackage ../applications/audio/paprefs { };
+ 
+-  pantalaimon = python3Packages.callPackage ../applications/networking/instant-messengers/pantalaimon { };
++  pantalaimon = callPackage ../applications/networking/instant-messengers/pantalaimon { };
+ 
+-  pantalaimon-headless = python3Packages.callPackage ../applications/networking/instant-messengers/pantalaimon {
++  pantalaimon-headless = callPackage ../applications/networking/instant-messengers/pantalaimon {
+     enableDbusUi = false;
+   };
+ 

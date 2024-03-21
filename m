@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-kde: 0.2.4 -> 0.2.6
-Date: Wed, 20 Mar 2024 23:40:53 +0000
-Message-ID: <296564.merged.1710978053@nixpkgs.nixlore.dev>
-In-Reply-To: <296564@nixpkgs.nixlore.dev>
-References: <296564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] brave: add aarch64-linux support
+Date: Thu, 21 Mar 2024 02:21:15 +0000
+Message-ID: <296659.c2011069502@nixpkgs.nixlore.dev>
+In-Reply-To: <296659@nixpkgs.nixlore.dev>
+References: <296659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296564
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296659#issuecomment-2011069502
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8de57ef375ed9dd7568f413c3eff4bc61a30b303.
+When I run Brave's `update.sh` script on my x86 computer, the version and x86 hash get updated, but the arm hash is not.
+I do not currently know the right way to address that.

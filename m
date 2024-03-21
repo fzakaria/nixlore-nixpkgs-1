@@ -1,49 +1,106 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.htmldate: 1.7.0 -> 1.8.0
-Date: Thu, 21 Mar 2024 06:21:51 +0000
-Message-ID: <297636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.htmldate: 1.7.0 -> 1.8.0
+Date: Thu, 21 Mar 2024 06:21:52 +0000
+Message-ID: <297636.patch.b6225fcf790f@nixpkgs.nixlore.dev>
+In-Reply-To: <297636@nixpkgs.nixlore.dev>
+References: <297636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297636/commits/b6225fcf790f6be718b3b660121fb3c75f46307d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/adbar/htmldate/blob/v1.8.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/htmldate/default.nix       | 41 +++++++++++++++----
+ 1 file changed, 32 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297636
-base-commit: 20f77aa09916374aa3141cbc605c955626762c9a
+diff --git a/pkgs/development/python-modules/htmldate/default.nix b/pkgs/development/python-modules/htmldate/default.nix
+index 1ecfb645283f..68602cb2cdc9 100644
+--- a/pkgs/development/python-modules/htmldate/default.nix
++++ b/pkgs/development/python-modules/htmldate/default.nix
+@@ -1,28 +1,34 @@
+ { lib
++, backports-datetime-fromisoformat
+ , buildPythonPackage
+-, fetchPypi
+-, pythonOlder
+ , charset-normalizer
+ , dateparser
++, faust-cchardet
++, fetchPypi
+ , lxml
+ , pytestCheckHook
+ , python-dateutil
++, pythonOlder
++, setuptools
+ , urllib3
+-, backports-datetime-fromisoformat
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "htmldate";
+-  version = "1.7.0";
+-  format = "setuptools";
++  version = "1.8.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AqgA3SJMv3S/SDsEL2ThT1e6DkDGtEBLKE6YvGwwto0=";
++    hash = "sha256-+Ux9AX9Coc9CLlp8XvEMrLridohjFPJ6mGRkYn8wuxU=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     charset-normalizer
+     dateparser
+@@ -33,6 +39,21 @@ buildPythonPackage rec {
+     backports-datetime-fromisoformat
+   ];
+ 
++  passthru.optional-dependencies = {
++    speed = [
++      faust-cchardet
++      urllib3
++    ] ++ lib.optionals (pythonOlder "3.11") [
++      backports-datetime-fromisoformat
++    ] ++ urllib3.optional-dependencies.brotli;
++    all = [
++      faust-cchardet
++      urllib3
++    ] ++ lib.optionals (pythonOlder "3.11") [
++      backports-datetime-fromisoformat
++    ] ++ urllib3.optional-dependencies.brotli;
++  };
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
+@@ -44,14 +65,16 @@ buildPythonPackage rec {
+     "test_download"
+   ];
+ 
+-  pythonImportsCheck = [ "htmldate" ];
++  pythonImportsCheck = [
++    "htmldate"
++  ];
+ 
+   meta = with lib; {
+-    description = "Fast and robust extraction of original and updated publication dates from URLs and web pages";
+-    mainProgram = "htmldate";
++    description = "Module for the extraction of original and updated publication dates from URLs and web pages";
+     homepage = "https://htmldate.readthedocs.io";
+     changelog = "https://github.com/adbar/htmldate/blob/v${version}/CHANGELOG.md";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ jokatzke ];
++    mainProgram = "htmldate";
+   };
+ }

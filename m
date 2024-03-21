@@ -1,38 +1,48 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] credhub-cli: 2.9.27 -> 2.9.28
-Date: Thu, 21 Mar 2024 15:29:53 +0000
-Message-ID: <297745.patch.82a35502dfb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] cargo-mobile2: 0.10.4 -> 0.11.0
+Date: Thu, 21 Mar 2024 15:29:54 +0000
+Message-ID: <297745.patch.1060333f83ca@nixpkgs.nixlore.dev>
 In-Reply-To: <297745@nixpkgs.nixlore.dev>
 References: <297745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/82a35502dfb916fc05e604cec2187a66e182f1cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/1060333f83ca367d4209c31e782800e1e9a8ed5b
 X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/credhub-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cargo-mobile2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/credhub-cli/default.nix b/pkgs/tools/admin/credhub-cli/default.nix
-index bd828b6ce4bc..b4c79b8913b1 100644
---- a/pkgs/tools/admin/credhub-cli/default.nix
-+++ b/pkgs/tools/admin/credhub-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "credhub-cli";
--  version = "2.9.27";
-+  version = "2.9.28";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry-incubator";
-     repo = "credhub-cli";
-     rev = version;
--    sha256 = "sha256-qd6AKiFfDmh7O0HloV05yMGwP4htrPR+O3wQFSsZEps=";
-+    sha256 = "sha256-2LHWbTvxE8awSUm33XocjWxrY8dosMEaCPOx85+tj4s=";
+diff --git a/pkgs/development/tools/rust/cargo-mobile2/default.nix b/pkgs/development/tools/rust/cargo-mobile2/default.nix
+index 80a6b1cb41f7..55ac718795d6 100644
+--- a/pkgs/development/tools/rust/cargo-mobile2/default.nix
++++ b/pkgs/development/tools/rust/cargo-mobile2/default.nix
+@@ -12,7 +12,7 @@
+ let
+   inherit (darwin.apple_sdk.frameworks) CoreServices;
+   pname = "cargo-mobile2";
+-  version = "0.10.4";
++  version = "0.11.0";
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version;
+@@ -20,14 +20,14 @@ rustPlatform.buildRustPackage {
+     owner = "tauri-apps";
+     repo = pname;
+     rev = "cargo-mobile2-v${version}";
+-    hash = "sha256-AGEsmTGitHqq6952olAxRXiXmNPTiqqbRvVmt7X7lZ8=";
++    hash = "sha256-1P9ImNyYU1dwGdwc1f6QSGm7H7D5uEozfSJqfEzla+A=";
    };
  
-   # these tests require network access that we're not going to give them
+   # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
+   # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
+   # sourceRoot = "${src.name}/tooling/cli";
+ 
+-  cargoHash = "sha256-fbdJii4eeIs+YL/JGfoQxiZXOmHs9v4zrLeIHaVo2Uw=";
++  cargoHash = "sha256-DmZ7Bdx5EHFkN528EhhJnNOLXEcLglFHvdgywpE59uo=";
+ 
+   preBuild = ''
+     mkdir -p $out/share/

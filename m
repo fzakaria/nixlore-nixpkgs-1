@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.11] doc: fix and simplify stylesheets for the manuals, fix nrd bug
-Date: Thu, 21 Mar 2024 16:26:55 +0000
-Message-ID: <297609.c2012888873@nixpkgs.nixlore.dev>
-In-Reply-To: <297609@nixpkgs.nixlore.dev>
-References: <297609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sold: init at 0-unstable-2024-02-22
+Date: Thu, 21 Mar 2024 16:27:04 +0000
+Message-ID: <297741.r1952755635@nixpkgs.nixlore.dev>
+In-Reply-To: <297741@nixpkgs.nixlore.dev>
+References: <297741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297609#issuecomment-2012888873
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297741#pullrequestreview-1952755635
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2024-03-21-documentation-team-meeting-notes-114/41957/1
+Sorry for another change request

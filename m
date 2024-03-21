@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.boto3-stubs: 1.34.67 -> 1.34.68
-Date: Thu, 21 Mar 2024 20:33:24 +0000
-Message-ID: <297819.patch.54e486335c8a@nixpkgs.nixlore.dev>
-In-Reply-To: <297819@nixpkgs.nixlore.dev>
-References: <297819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androguard: 4.1.0 -> 3.4.0a1, fix build
+Date: Thu, 21 Mar 2024 20:34:14 +0000
+Message-ID: <297817.c2013678329@nixpkgs.nixlore.dev>
+In-Reply-To: <297817@nixpkgs.nixlore.dev>
+References: <297817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297819/commits/54e486335c8aae108243452eb3088ae10ae9f5e4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297817#issuecomment-2013678329
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index dd2eaf5d78f5..a2dc8b676d52 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -365,14 +365,14 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.34.67";
-+  version = "1.34.68";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ClKKx4AgcKf5VSSCufiQn3MzxqNIq2he0UQH872kK+Q=";
-+    hash = "sha256-acmbKrPt9CTYiOLM1mqmrifqGc3ub36mDx057pwrdCY=";
-   };
- 
-   nativeBuildInputs = [
+Can you use `git revert` and add a reason to the commit, please?

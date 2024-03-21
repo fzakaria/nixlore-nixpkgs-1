@@ -1,17 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dpdk: 23.07 -> 23.11
-Date: Thu, 21 Mar 2024 18:36:06 +0000
-Message-ID: <297787.r1953101630@nixpkgs.nixlore.dev>
-In-Reply-To: <297787@nixpkgs.nixlore.dev>
-References: <297787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.mkKdeDerivation: fix meta.pos
+Date: Thu, 21 Mar 2024 18:36:12 +0000
+Message-ID: <297780.c2013257694@nixpkgs.nixlore.dev>
+In-Reply-To: <297780@nixpkgs.nixlore.dev>
+References: <297780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297787#pullrequestreview-1953101630
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297780#issuecomment-2013257694
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Merged that.

@@ -2,14 +2,14 @@ From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Get GHC 9.8 working on M3 macs
 Date: Thu, 21 Mar 2024 19:11:07 +0000
-Message-ID: <296909.c2013383124@nixpkgs.nixlore.dev>
+Message-ID: <296909.closed.1711048267@nixpkgs.nixlore.dev>
 In-Reply-To: <296909@nixpkgs.nixlore.dev>
 References: <296909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296909#issuecomment-2013383124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296909
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#297804
+Closed without merging.

@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.38.2 -> 4.39.0
-Date: Thu, 21 Mar 2024 21:34:58 +0000
-Message-ID: <297648.merged.1711056898@nixpkgs.nixlore.dev>
-In-Reply-To: <297648@nixpkgs.nixlore.dev>
-References: <297648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sold: init at 0-unstable-2024-02-22
+Date: Thu, 21 Mar 2024 21:38:07 +0000
+Message-ID: <297741.rc1534715203@nixpkgs.nixlore.dev>
+In-Reply-To: <297741.rc1534676830@nixpkgs.nixlore.dev>
+References: <297741@nixpkgs.nixlore.dev> <297741.rc1534676830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297648
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297741#discussion_r1534715203
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25c788053bae11e984cc5573a5eb40647091fafb.
+> diff --git a/pkgs/by-name/so/sold/package.nix b/pkgs/by-name/so/sold/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  fetchFromGitHub,
+> +  cmake,
+> +  openssl,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "sold";
+> +  version = "0-unstable-2024-02-22";
+
+Maybe rename the commit and pull request?

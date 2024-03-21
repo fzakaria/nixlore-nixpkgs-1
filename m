@@ -1,133 +1,135 @@
 From: "Eric Yen" <eric@ericyen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] add nixos linkwarden module
-Date: Thu, 21 Mar 2024 04:52:59 +0000
-Message-ID: <297619.patch.5fa5dc01bab0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] simplify runtime logic by moving it to the package
+Date: Thu, 21 Mar 2024 04:53:00 +0000
+Message-ID: <297619.patch.21c140025f2a@nixpkgs.nixlore.dev>
 In-Reply-To: <297619@nixpkgs.nixlore.dev>
 References: <297619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619/commits/5fa5dc01bab050ffbb86f3b0a4594a87e7bac869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619/commits/21c140025f2af8a7f18d79ed84ff838cf46d7739
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/web-apps/linkwarden.nix  | 108 ++++++++++++++++++
- 1 file changed, 108 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/linkwarden.nix
+ pkgs/by-name/li/linkwarden/package.nix | 77 +++++++++++++++++++++-----
+ 1 file changed, 63 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/linkwarden.nix b/nixos/modules/services/web-apps/linkwarden.nix
-new file mode 100644
-index 000000000000..45a41c1d0b0a
---- /dev/null
-+++ b/nixos/modules/services/web-apps/linkwarden.nix
-@@ -0,0 +1,108 @@
+diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
+index 3dc0d26e57dd..e7416d232ff5 100644
+--- a/pkgs/by-name/li/linkwarden/package.nix
++++ b/pkgs/by-name/li/linkwarden/package.nix
+@@ -1,19 +1,21 @@
+-{ lib
+-, fetchFromGitHub
+-, mkYarnPackage
+-, nodePackages
+-, openssl
+-, prisma-engines
+-, python3
+-, nodejs
+-, ...
 +{
-+  config,
-+  pkgs,
 +  lib,
-+  ...
-+}: let
-+  cfg = config.services.linkwarden;
-+  inherit (lib) mkIf mkOption mkEnableOption types literalExpression optional optionals optionalAttrs;
-+in {
-+  options.services.linkwarden = {
-+    enable = mkEnableOption "linkwarden";
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.linkwarden;
-+      defaultText = "pkgs.linkwarden";
-+      description = "The linkwarden package to use.";
-+    };
-+    host = mkOption {
-+      type = types.str;
-+      default = "127.0.0.1";
-+      description = "The interface linkwarden will listen on.";
-+      example = "0.0.0.0";
-+    };
-+    port = mkOption {
-+      type = types.port;
-+      default = 3000;
-+      description = "The port linkwarden will listen on.";
-+    };
-+
-+    database = {
-+      createLocally = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = lib.mdDoc "Create the database and database user locally.";
-+      };
-+    };
-+    settings = mkOption {
-+      type = types.attrs;
-+      default = {};
-+      description = lib.mdDoc "Environment variables to pass to linkwarden. See [documentation](https://docs.linkwarden.app/self-hosting/environment-variables)";
-+    };
-+    settingsFile = mkOption {
-+      type = types.nullOr types.path;
-+      default = null;
-+      example = "/run/secrets/linkwarden.env";
-+      description = lib.mdDoc ''
-+        Environment variables to pass to linkwarden. Use this to pass secrets and other sensitive data. See [documentation](https://docs.linkwarden.app/self-hosting/environment-variables)
-+      '';
-+    };
-+    data_path = mkOption {
-+      type = types.str;
-+      default = "/var/lib/linkwarden/data";
-+      description = "Path to store the application data";
-+    };
-+  };
-+  config = mkIf cfg.enable {
-+    systemd.services.linkwarden = {
-+      wantedBy = ["multi-user.target"];
-+      wants = optionals cfg.database.createLocally ["postgresql.service"];
-+      path = [pkgs.nodejs pkgs.concurrently pkgs.nodePackages.ts-node pkgs.nodePackages.prisma pkgs.prisma-engines pkgs.openssl] ++ cfg.package.workspaceDependencies;
-+      environment = let
-+        database_information = {DATABASE_URL = "postgresql://linkwarden@localhost/linkwarden?host=/run/postgresql";};
-+      in
-+        {
-+          HOME = "/var/lib/linkwarden";
-+          PORT = builtins.toString cfg.port;
-+          HOST = cfg.host;
-+          STORAGE_FOLDER = cfg.data_path;
-+          PRISMA_SCHEMA_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/schema-engine";
-+          PRISMA_QUERY_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/query-engine";
-+          PRISMA_QUERY_ENGINE_LIBRARY = "${pkgs.prisma-engines}/lib/libquery_engine.node";
-+          PRISMA_INTROSPECTION_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/introspection-engine";
-+          PRISMA_FMT_BINARY = "${pkgs.prisma-engines}/bin/prisma-fmt";
-+        }
-+        // cfg.settings
-+        // optionalAttrs cfg.database.createLocally database_information;
-+
-+      preStart = ''
-+        rm -rf /var/lib/private/linkwarden/src/
-+        cp -r ${cfg.package} /var/lib/private/linkwarden/src
-+        chmod u+w -R /var/lib/private/linkwarden/src
-+        cd src
-+        ${pkgs.yarn}/bin/yarn prisma migrate deploy
-+      '';
-+      script = ''
-+        cd src
-+        ${pkgs.yarn}/bin/yarn start
-+      '';
-+      serviceConfig = {
-+        DynamicUser = true;
-+        StateDirectory = "linkwarden";
-+        WorkingDirectory = "/var/lib/linkwarden";
-+        PrivateTmp = true;
-+        EnvironmentFile = optional (cfg.settingsFile != null) cfg.settingsFile;
-+      };
-+    };
-+    services.postgresql = mkIf cfg.database.createLocally {
-+      enable = true;
-+      ensureDatabases = ["linkwrden"];
-+      ensureUsers = [
-+        {
-+          name = "linkwrden";
-+          ensureDBOwnership = true;
-+        }
++  fetchFromGitHub,
++  mkYarnPackage,
++  nodePackages,
++  openssl,
++  prisma-engines,
++  python3,
++  nodejs,
++  runCommand,
++  yarn,
++  writeShellScript,
+ }:
+ mkYarnPackage rec {
+   pname = "linkwarden";
+   version = "2.7.1";
+   # yarnFlags = [ "--production=false" ];
+ 
+-  # nativeBuildInputs = [nodePackages.node-gyp]; # needed for bcrypt
+   extraBuildInputs = [
+     nodePackages.prisma
+     prisma-engines
+@@ -27,7 +29,13 @@ mkYarnPackage rec {
+   };
+   pkgConfig = {
+     bcrypt = {
+-      nativeBuildInputs = [ nodePackages.node-gyp nodePackages.node-gyp-build nodePackages.node-pre-gyp nodejs python3 ];
++      nativeBuildInputs = [
++        nodePackages.node-gyp
++        nodePackages.node-gyp-build
++        nodePackages.node-pre-gyp
++        nodejs
++        python3
 +      ];
+       postInstall = ''
+         yarn --offline run install --nodedir=${nodejs}
+       '';
+@@ -35,9 +43,15 @@ mkYarnPackage rec {
+   };
+   doDist = false;
+   configurePhase = ''
++    export HOME=$(mktemp -d)
++    cat > .env << EOF
++    NEXTAUTH_SECRET=NIXPKGS_NEXTAUTH_SECRET
++    NEXTAUTH_URL=NIXPKGS_NEXTAUTH_URL
++    DATABASE_URL=postgres://NIXPKGS_DATABASE_URL
++    EOF
+     cp -r $node_modules node_modules
+-    chmod +w node_modules
+-    export PRISMA_MIGRATION_ENGINE_BINARY="${prisma-engines}/bin/migration-engine"
++    chmod +w -R node_modules
++    export PRISMA_MIGRATION_ENGINE_BINARY="${prisma-engines}/bin/schema-engine"
+     export PRISMA_QUERY_ENGINE_BINARY="${prisma-engines}/bin/query-engine"
+     export PRISMA_QUERY_ENGINE_LIBRARY="${prisma-engines}/lib/libquery_engine.node"
+     export PRISMA_INTROSPECTION_ENGINE_BINARY="${prisma-engines}/bin/introspection-engine"
+@@ -57,11 +71,46 @@ mkYarnPackage rec {
+     runHook postInstall
+   '';
+ 
++  passthru.withUserConfiguration =
++    {
++      authUrl,
++      secret ? null,
++      secretFile ? null,
++      databaseURI,
++    }:
++    {
++      preStart =
++        let
++          localSecret = if secret != null then secret else "cat ${secretFile}";
++        in
++        runCommand "${pname}-${version}-preStart" ''
++          export PRISMA_MIGRATION_ENGINE_BINARY="${prisma-engines}/bin/schema-engine"
++          export PRISMA_QUERY_ENGINE_BINARY="${prisma-engines}/bin/query-engine"
++          export PRISMA_QUERY_ENGINE_LIBRARY="${prisma-engines}/lib/libquery_engine.node"
++          export PRISMA_INTROSPECTION_ENGINE_BINARY="${prisma-engines}/bin/introspection-engine"
++          export PRISMA_FMT_BINARY="${prisma-engines}/bin/prisma-fmt"
++          _SECRET=${localSecret}
++          cat > .env << EOF
++          NEXTAUTH_SECRET=$_SECRET
++          NEXTAUTH_URL=${lib.escapeShellArg authUrl}
++          DATABASE_URL=${lib.escapeShellArg databaseURI}
++          EOF
++          cp -r --no-preserve-mode ${placeholder "out"} $out
++
++          ${yarn}/bin/yarn --offline run prisma migrate deploy
++        '';
++      start = writeShellScript "${pname}-${version}-start" ''
++        cd ${passthru.preStart}
++        ${yarn}/bin/yarn start
++
++      '';
 +    };
-+  };
-+}
++
+   meta = {
+     description = "Self-hosted collaborative bookmark manager to collect, organize, and preserve webpages and articles";
+     downloadPage = "https://github.com/linkwarden/linkwarden/releases";
+     homepage = "https://linkwarden.app/";
+-    license = lib.licenses.agpl3;
++    license = lib.licenses.agpl3Only;
+     maintainers = [ lib.maintainers.ericthemagician ];
+   };
+ }

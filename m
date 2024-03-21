@@ -1,25 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.shapely_1_8: normalize pname
-Date: Thu, 21 Mar 2024 10:47:12 +0000
-Message-ID: <297036.rc1533639441@nixpkgs.nixlore.dev>
-In-Reply-To: <297036.rc1529938302@nixpkgs.nixlore.dev>
-References: <297036@nixpkgs.nixlore.dev> <297036.rc1529938302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: don't conflict pinentry package with DEs
+Date: Thu, 21 Mar 2024 11:05:52 +0000
+Message-ID: <296866.c2011954699@nixpkgs.nixlore.dev>
+In-Reply-To: <296866@nixpkgs.nixlore.dev>
+References: <296866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297036#discussion_r1533639441
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296866#issuecomment-2011954699
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shapely/1.8.nix b/pkgs/development/python-modules/shapely/1.8.nix
-> @@ -15,14 +15,15 @@
->  }:
->  
->  buildPythonPackage rec {
-> -  pname = "Shapely";
-> +  pname = "shapely";
->    version = "1.8.5";
->    format = "pyproject";
-
-@Stunkymonkey , are you OK with adding suggested change to this PR or shell we merge this PR as is ?
+Shouldn't the package from the individual desktop managers have higher priority instead? For instance, the qt version should be preferred on plasma, no? With this change, the user would need to be aware to override it themselves if using x11?

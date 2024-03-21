@@ -1,107 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python311Packages.lacuscore: init at 1.8.10
-Date: Thu, 21 Mar 2024 09:44:28 +0000
-Message-ID: <297675.patch.8a0d04018a7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] lacus: init at 1.8.0
+Date: Thu, 21 Mar 2024 09:44:29 +0000
+Message-ID: <297675.patch.27b35a3f0e05@nixpkgs.nixlore.dev>
 In-Reply-To: <297675@nixpkgs.nixlore.dev>
 References: <297675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297675/commits/8a0d04018a7b7ea63f27b339c3c3091d0bf16e61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297675/commits/27b35a3f0e057e5d0de390094d3e4d68fa97264e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The modulable part of Lacus
+Capturing system using playwright
 
-https://github.com/ail-project/LacusCore
+https://github.com/ail-project/lacus
 ---
- .../python-modules/lacuscore/default.nix      | 65 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/lacuscore/default.nix
+ pkgs/by-name/la/lacus/package.nix | 39 +++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/la/lacus/package.nix
 
-diff --git a/pkgs/development/python-modules/lacuscore/default.nix b/pkgs/development/python-modules/lacuscore/default.nix
+diff --git a/pkgs/by-name/la/lacus/package.nix b/pkgs/by-name/la/lacus/package.nix
 new file mode 100644
-index 000000000000..fa7949eff097
+index 000000000000..1bef9b506093
 --- /dev/null
-+++ b/pkgs/development/python-modules/lacuscore/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/by-name/la/lacus/package.nix
+@@ -0,0 +1,39 @@
 +{ lib
-+, async-timeout
-+, buildPythonPackage
-+, defang
-+, dnspython
 +, fetchFromGitHub
-+, playwrightcapture
-+, poetry-core
-+, pythonOlder
-+, redis
-+, requests
-+, pythonRelaxDepsHook
-+, sphinx
-+, ua-parser
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "lacuscore";
-+  version = "1.8.10";
++python3.pkgs.buildPythonApplication rec {
++  pname = "lacus";
++  version = "1.8.0";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "ail-project";
-+    repo = "LacusCore";
++    repo = "lacus";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-X3Bs/eMkpobRqiGB70ujvaIO1xWftEBZFyR9i5eN7/A=";
++    hash = "sha256-3sgTt3SsasltChCqHAWyujtUvoLwHWZzfWwlfnJA+zE=";
 +  };
 +
-+  pythonRelaxDeps = [
-+    "redis"
-+  ];
-+
-+  nativeBuildInputs = [
++  nativeBuildInputs = with python3.pkgs; [
 +    poetry-core
-+    pythonRelaxDepsHook
 +  ];
 +
-+  propagatedBuildInputs = [
-+    async-timeout
-+    defang
-+    dnspython
-+    playwrightcapture
++  propagatedBuildInputs = with python3.pkgs; [
++    flask-restx
++    gunicorn
++    lacuscore
++    psutil
 +    redis
-+    requests
-+    sphinx
-+    ua-parser
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "lacuscore"
++    rich
++    werkzeug
 +  ];
 +
 +  meta = with lib; {
-+    description = "The modulable part of Lacus";
-+    homepage = "https://github.com/ail-project/LacusCore";
-+    changelog = "https://github.com/ail-project/LacusCore/releases/tag/v${version}";
++    description = "Capturing system using playwright";
++    homepage = "https://github.com/ail-project/lacus";
++    changelog = "https://github.com/ail-project/lacus/releases/tag/v${version}";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2028b8d5cbc7..80b12f358d33 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6342,6 +6342,8 @@ self: super: with self; {
- 
-   laces = callPackage ../development/python-modules/laces { };
- 
-+  lacuscore = callPackage ../development/python-modules/lacuscore { };
-+
-   lakeside = callPackage ../development/python-modules/lakeside { };
- 
-   langchain = callPackage ../development/python-modules/langchain { };

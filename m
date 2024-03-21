@@ -1,31 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androguard: 4.1.0 -> 3.4.0a1, fix build
-Date: Thu, 21 Mar 2024 20:38:56 +0000
-Message-ID: <297817.c2013686547@nixpkgs.nixlore.dev>
-In-Reply-To: <297817@nixpkgs.nixlore.dev>
-References: <297817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.botocore-stubs: 1.34.67 -> 1.34.68
+Date: Thu, 21 Mar 2024 20:40:26 +0000
+Message-ID: <297821.c2013689543@nixpkgs.nixlore.dev>
+In-Reply-To: <297821@nixpkgs.nixlore.dev>
+References: <297821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297817#issuecomment-2013686547
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297821#issuecomment-2013689543
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That will always be the case for python-updates, annoyingly.
+Result of `nixpkgs-review pr 297821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-But isn't the motivation: breaks diffoscope, needs more work
+  8 packages failed to build:
 
-On 21.03.24 21:35, Philip Taron wrote:
->     Can you use |git revert| and add a reason to the commit, please?
->
-> Sure, uh, "dependencies not updated for this major bump" good enough?
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/297817#issuecomment-2013680992>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AABAED6C2H3GC536H2YXQNLYZNACXAVCNFSM6AAAAABFCFCAYWVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDAMJTGY4DAOJZGI>.
-> You are receiving this because your review was requested.Message ID:
-> ***@***.***>
->
+- aws-sam-cli
+- aws-sam-cli.dist
+- pacu
+- pacu.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.dsnap
+- python312Packages.dsnap.dist
+
+  12 packages built:
+
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

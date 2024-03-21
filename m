@@ -1,17 +1,20 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild error when using Fish due to env variables
-Date: Thu, 21 Mar 2024 17:01:36 +0000
-Message-ID: <297651.c2013026937@nixpkgs.nixlore.dev>
-In-Reply-To: <297651@nixpkgs.nixlore.dev>
-References: <297651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: darwin: link binary to $out/bin
+Date: Thu, 21 Mar 2024 17:01:49 +0000
+Message-ID: <297751.c2013027739@nixpkgs.nixlore.dev>
+In-Reply-To: <297751@nixpkgs.nixlore.dev>
+References: <297751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297651#issuecomment-2013026937
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297751#issuecomment-2013027739
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> fails that fish fails
+> No.
 
-Does it work in bash?
+Uhhh, can you explain why?
+
+EDIT:
+Yeah, it indeed doesn't work, running the symlink just hangs forever.

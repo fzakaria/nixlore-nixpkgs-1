@@ -1,22 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.symspellpy: fix tests for python 3.12
-Date: Thu, 21 Mar 2024 13:27:36 +0000
-Message-ID: <297713.rc1533908383@nixpkgs.nixlore.dev>
-In-Reply-To: <297713.rc1533905470@nixpkgs.nixlore.dev>
-References: <297713@nixpkgs.nixlore.dev> <297713.rc1533905470@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pwvucontrol
+Date: Thu, 21 Mar 2024 13:27:44 +0000
+Message-ID: <297574.c2012296124@nixpkgs.nixlore.dev>
+In-Reply-To: <297574@nixpkgs.nixlore.dev>
+References: <297574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297713#discussion_r1533908383
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297574#issuecomment-2012296124
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/symspellpy/default.nix b/pkgs/development/python-modules/symspellpy/default.nix
-> @@ -31,6 +32,13 @@ buildPythonPackage rec {
->        url = "https://patch-diff.githubusercontent.com/raw/mammothb/symspellpy/pull/150.patch";
->        hash = "sha256-mdUJMrcPv5zczIRP+8u5vicz2IE1AUN3YP0+zg3jqZg=";
->      })
-> +  ] ++ lib.optionals (pythonAtLeast "3.12") [
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-duplicate
+https://discourse.nixos.org/t/home-manager-unable-to-build-waybar/41944/2

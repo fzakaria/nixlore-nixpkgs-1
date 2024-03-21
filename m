@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Sat, 16 Mar 2024 14:38:24 +0000
-Message-ID: <270727.c2002006300@nixpkgs.nixlore.dev>
-In-Reply-To: <270727@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: check for specialisation on target host
+Date: Thu, 21 Mar 2024 09:14:28 +0000
+Message-ID: <270600.c2011705602@nixpkgs.nixlore.dev>
+In-Reply-To: <270600@nixpkgs.nixlore.dev>
+References: <270600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-2002006300
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270600#issuecomment-2011705602
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still broken with ``time.timeZone`` set as of March 16th.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3666

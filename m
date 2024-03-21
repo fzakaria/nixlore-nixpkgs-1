@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: check for specialisation on target host
-Date: Thu, 21 Mar 2024 09:14:28 +0000
-Message-ID: <270600.c2011705602@nixpkgs.nixlore.dev>
-In-Reply-To: <270600@nixpkgs.nixlore.dev>
-References: <270600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mshr-h.veriloghdl: init at 1.13.2
+Date: Thu, 21 Mar 2024 18:42:24 +0000
+Message-ID: <270979.c2013281690@nixpkgs.nixlore.dev>
+In-Reply-To: <270979@nixpkgs.nixlore.dev>
+References: <270979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270600#issuecomment-2011705602
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270979#issuecomment-2013281690
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3666
+Please, update to 1.13.2.

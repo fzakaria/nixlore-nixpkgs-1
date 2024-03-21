@@ -1,53 +1,94 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sketchybar-app-font: 2.0.12 -> 2.0.16, add meta.passthru.updateScript and include additional artifacts
-Date: Thu, 21 Mar 2024 13:52:26 +0000
-Message-ID: <297722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sketchybar-app-font: 2.0.12 -> 2.0.14
+Date: Thu, 21 Mar 2024 13:52:27 +0000
+Message-ID: <297722.patch.3ad55657876b@nixpkgs.nixlore.dev>
+In-Reply-To: <297722@nixpkgs.nixlore.dev>
+References: <297722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297722/commits/3ad55657876b3d698c6434875abab01941323589
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also added icon_map.sh and icon_map.lua artifacts
-
-## Description of changes
-https://github.com/kvndrsslr/sketchybar-app-font/releases/tag/v2.0.13
-https://github.com/kvndrsslr/sketchybar-app-font/releases/tag/v2.0.14
-https://github.com/kvndrsslr/sketchybar-app-font/releases/tag/v2.0.15
-https://github.com/kvndrsslr/sketchybar-app-font/releases/tag/v2.0.16
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../fonts/sketchybar-app-font/default.nix     | 51 +++++++++++++++----
+ 1 file changed, 42 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297722
-base-commit: a5ae7a3e42f6ec766948ba72978a5021c3d5819c
+diff --git a/pkgs/data/fonts/sketchybar-app-font/default.nix b/pkgs/data/fonts/sketchybar-app-font/default.nix
+index cd9af9a9c5f4..c337448a72e6 100644
+--- a/pkgs/data/fonts/sketchybar-app-font/default.nix
++++ b/pkgs/data/fonts/sketchybar-app-font/default.nix
+@@ -1,23 +1,56 @@
++let
++  artifacts = [ "shell" "lua" "font" ];
++in
+ { lib
+ , stdenvNoCC
+ , fetchurl
++, artifactList ? artifacts
+ }:
+-
+-stdenvNoCC.mkDerivation (finalAttrs: {
++let
+   pname = "sketchybar-app-font";
+-  version = "2.0.12";
++  version = "2.0.14";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v${finalAttrs.version}/sketchybar-app-font.ttf";
+-    hash = "sha256-qACf4eWDeubBmJV0ApWidp2ESLREi5qiLliWCXoMBKY=";
++  selectedSources = map (themeName: builtins.getAttr themeName sources) artifactList;
++  sources = {
++    font = fetchurl {
++      url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v${version}/sketchybar-app-font.ttf";
++      hash = "sha256-lGzNLBtM+1Cl9tTB4yKkc46ZqDjyt8J0EPNTM/eAziY=";
++    };
++    lua = fetchurl {
++      url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v${version}/icon_map.lua";
++      hash = "sha256-YLr7dlKliKLUEK18uG4ouXfLqodVpcDQzfu+H1+oe/w=";
++    };
++    shell = fetchurl {
++      url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v${version}/icon_map.sh";
++      hash = "sha256-ZT/k6Vk/nO6mq1yplXaWyz9HxqwEiVWba+rk+pIRZq4=";
++    };
+   };
++in
++lib.checkListOfEnum "${pname}: artifacts" artifacts artifactList
++  stdenvNoCC.mkDerivation
++{
++  inherit pname version;
++
++  srcs = selectedSources;
+ 
+-  dontUnpack = true;
++  unpackPhase = ''
++    for s in $selectedSources; do
++      b=$(basename $s)
++      cp $s ''${b#*-}
++    done
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm644 $src $out/share/fonts/truetype/sketchybar-app-font.ttf
++  '' + lib.optionalString (lib.elem "font" artifactList) ''
++    install -Dm644 ${sources.font} "$out/share/fonts/truetype/sketchybar-app-font.ttf"
++
++  '' + lib.optionalString (lib.elem "shell" artifactList) ''
++    install -Dm755 ${sources.shell} "$out/bin/icon_map.sh"
++
++  '' + lib.optionalString (lib.elem "lua" artifactList) ''
++    install -Dm644 ${sources.lua} "$out/lib/${pname}/icon_map.lua"
+ 
+     runHook postInstall
+   '';
+@@ -31,4 +64,4 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     license = lib.licenses.cc0;
+     maintainers = with lib.maintainers; [ khaneliman ];
+   };
+-})
++}

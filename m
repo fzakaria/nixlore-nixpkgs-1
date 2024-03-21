@@ -1,15 +1,15 @@
-From: "guoard" <guoard@users.noreply.github.com>
+From: "ifurther" <ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: forticlient
-Date: Tue, 19 Mar 2024 09:13:38 +0000
-Message-ID: <267158.c2006437695@nixpkgs.nixlore.dev>
-In-Reply-To: <267158@nixpkgs.nixlore.dev>
-References: <267158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplinapp-desktop: update to version 2.12.19 and add updater.sh
+Date: Thu, 21 Mar 2024 16:07:03 +0000
+Message-ID: <267268.closed.1711037223@nixpkgs.nixlore.dev>
+In-Reply-To: <267268@nixpkgs.nixlore.dev>
+References: <267268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267158#issuecomment-2006437695
-X-GitHub-Login: guoard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267268
+X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on this?
+Closed without merging.

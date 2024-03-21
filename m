@@ -1,32 +1,49 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sold: init at 0-unstable-2024-02-22
-Date: Thu, 21 Mar 2024 16:26:17 +0000
-Message-ID: <297741.rc1534245668@nixpkgs.nixlore.dev>
-In-Reply-To: <297741.patch.3dc429a5f92e@nixpkgs.nixlore.dev>
-References: <297741@nixpkgs.nixlore.dev> <297741.patch.3dc429a5f92e@nixpkgs.nixlore.dev>
+Subject: DynamicUser services can not access dbus since systemd 255
+Date: Thu, 21 Mar 2024 16:26:40 +0000
+Message-ID: <297756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297741#discussion_r1534245668
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297756
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sold/package.nix b/pkgs/by-name/so/sold/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = pname;
-> +    rev = "a52e8b37661562c866a579ab1164f94694f479a5";
-> +    sha256 = "0iyrgz0ay2453rqrlvxsrla0998l8yq6q3xyqqw5icfvh05ld8i8";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  enableParallelBuilding = true;
-> +
+there is an issue with DynamicUser services accessing dbus since systemd 255 was merged
 
-openssl seems to be required at build time and run time (at least on x86_64-linux)
-so
+old:
 
-```nix
-  buildInputs = [ openssl ];
 ```
+$ init --version
+systemd 254 (254.6)
++PAM +AUDIT -SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT -QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -XKBCOMMON +UTMP -SYSVINIT default-hierarchy=unified
+
+$ sudo systemd-run -p DynamicUser=1 --collect --pty systemctl is-system-running
+Running as unit: run-u57.service
+Press ^] three times within 1s to disconnect TTY.
+degraded
+
+$
+```
+
+new:
+
+```
+$ init --version
+systemd 255 (255.2)
++PAM +AUDIT -SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK -XKBCOMMON +UTMP -SYSVINIT default-hierarchy=unified
+
+$ sudo systemd-run -p DynamicUser=1 --collect --pty systemctl is-system-running
+Running as unit: run-u3393.service
+Press ^] three times within 1s to disconnect TTY.
+Failed to query system state: Transport endpoint is not connected
+unknown
+
+$ 
+```
+
+@NixOS/systemd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297756

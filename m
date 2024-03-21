@@ -1,82 +1,122 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openfga-cli: init at 0.3.0
-Date: Thu, 21 Mar 2024 09:51:45 +0000
-Message-ID: <297676.patch.be525d7b71f9@nixpkgs.nixlore.dev>
-In-Reply-To: <297676@nixpkgs.nixlore.dev>
-References: <297676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.38.2 -> 4.39.0
+Date: Thu, 21 Mar 2024 09:53:33 +0000
+Message-ID: <297648.c2011783565@nixpkgs.nixlore.dev>
+In-Reply-To: <297648@nixpkgs.nixlore.dev>
+References: <297648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297676/commits/be525d7b71f93e97fd744e09ecf37c34ed91a940
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297648#issuecomment-2011783565
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openfga-cli/package.nix | 57 +++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/op/openfga-cli/package.nix
+Result of `nixpkgs-review pr 297648` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/op/openfga-cli/package.nix b/pkgs/by-name/op/openfga-cli/package.nix
-new file mode 100644
-index 000000000000..c2abbd410089
---- /dev/null
-+++ b/pkgs/by-name/op/openfga-cli/package.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+, testers
-+, openfga-cli
-+}:
-+
-+buildGoModule rec {
-+  pname = "openfga-cli";
-+  version = "0.3.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "openfga";
-+    repo = "cli";
-+    rev = "v${version}";
-+    hash = "sha256-bRDaUPWzCGRV824ncx6G/+kx66XRcLiui6h22qWDEYk=";
-+  };
-+
-+  vendorHash = "sha256-WCFNO1mign4u0dnvGs7qQcXUFB29zC6bjRiPVXNC30M=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=github.com/openfga/cli/internal/build.Version=${version}"
-+    "-X=github.com/openfga/cli/internal/build.Commit=${src.rev}"
-+    "-X=github.com/openfga/cli/internal/build.Date="
-+  ];
-+
-+  subPackages = [ "cmd/fga" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd fga \
-+      --bash <($out/bin/fga completion bash) \
-+      --fish <($out/bin/fga completion fish) \
-+      --zsh <($out/bin/fga completion zsh)
-+  '';
-+
-+  passthru.tests = {
-+    version = testers.testVersion {
-+      package = openfga-cli;
-+      version = src.rev;
-+      command = "fga version";
-+    };
-+  };
-+
-+  meta = with lib; {
-+    description = "A cross-platform CLI to interact with an OpenFGA server";
-+    homepage = "https://github.com/openfga/cli";
-+    changelog = "https://github.com/openfga/cli/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ gaelreyrol ];
-+    mainProgram = "fga";
-+  };
-+}
+  8 packages marked as broken and skipped:
+
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python311Packages.openllm
+- python311Packages.openllm.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- python312Packages.farm-haystack
+- python312Packages.farm-haystack.dist
+
+  30 packages failed to build:
+
+- khoj
+- khoj.dist
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- tts
+- tts.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+  60 packages built:
+
+- openai-whisper (python311Packages.openai-whisper)
+- openai-whisper.dist (python311Packages.openai-whisper.dist)
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.openai-whisper
+- python312Packages.openai-whisper.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- rclip
+- rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

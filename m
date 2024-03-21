@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-language-server: init at 2.3.1
-Date: Thu, 21 Mar 2024 08:14:16 +0000
-Message-ID: <296847.c2011601614@nixpkgs.nixlore.dev>
-In-Reply-To: <296847@nixpkgs.nixlore.dev>
-References: <296847@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager-wait-online.service times out
+Date: Thu, 21 Mar 2024 08:28:21 +0000
+Message-ID: <296953.c2011624382@nixpkgs.nixlore.dev>
+In-Reply-To: <296953@nixpkgs.nixlore.dev>
+References: <296953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296847#issuecomment-2011601614
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296953#issuecomment-2011624382
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> See #247608.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3665
+Thanks for the reference! I don't think I have `networking.useNetworkd` enabled, though - unclear whether it's the same issue?
+
+> I use:
+> 
+> ```
+> systemd.services.NetworkManager-wait-online = {
+>     serviceConfig = {
+>       ExecStart = [ "" "${pkgs.networkmanager}/bin/nm-online -q" ];
+>     };
+>   };
+> ```
+
+haven't checked what that does, but it indeed does appear to make switching fast again :)

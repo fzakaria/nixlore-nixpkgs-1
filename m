@@ -1,107 +1,35 @@
 From: "Peter Trotman" <petertrotman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] diagon: init @ 1.1.158
-Date: Thu, 21 Mar 2024 14:46:17 +0000
-Message-ID: <297736.patch.f13454b488eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add petertrotman
+Date: Thu, 21 Mar 2024 14:46:18 +0000
+Message-ID: <297736.patch.dff059e25eee@nixpkgs.nixlore.dev>
 In-Reply-To: <297736@nixpkgs.nixlore.dev>
 References: <297736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297736/commits/f13454b488ebc58537857a19f10e0b68cc736a9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297736/commits/dff059e25eee7aa958c606aeb6b5879ae1c674f0
 X-GitHub-Login: petertrotman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/di/diagon/package.nix | 82 ++++++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/di/diagon/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/di/diagon/package.nix b/pkgs/by-name/di/diagon/package.nix
-new file mode 100644
-index 000000000000..cb66bbae7103
---- /dev/null
-+++ b/pkgs/by-name/di/diagon/package.nix
-@@ -0,0 +1,82 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  boost186,
-+  cmake,
-+  jdk,
-+}:
-+
-+let
-+
-+  antlr = fetchFromGitHub {
-+    owner = "antlr";
-+    repo = "antlr4";
-+    rev = "4.13.2";
-+    hash = "sha256-DxxRL+FQFA+x0RudIXtLhewseU50aScHKSCDX7DE9bY=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0cc7450642b8..011daae740de 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20245,6 +20245,12 @@
+     githubId = 7420227;
+     name = "Peter Tri Ho";
+   };
++  petertrotman = {
++    email = "petertrotman@gmail.com";
++    github = "petertrotman";
++    githubId = 8298307;
++    name = "Peter Trotman";
 +  };
-+
-+  antlr-jar = fetchurl {
-+    url = "http://www.antlr.org/download/antlr-4.13.2-complete.jar";
-+    hash = "sha256-6uLfoRmmQydERnKv9j6ew1ogGA3FuAkLemq4USXfTXY=";
-+  };
-+
-+  json = fetchFromGitHub {
-+    owner = "ArthurSonzogni";
-+    repo = "nlohmann_json_cmake_fetchcontent";
-+    rev = "v3.9.1";
-+    hash = "sha256-5A18zFqbgDc99pqQUPcpwHi89WXb8YVR9VEwO18jH2I=";
-+  };
-+
-+  kgt = fetchFromGitHub {
-+    owner = "ArthurSonzogni";
-+    repo = "kgt";
-+    rev = "56c3f46cf286051096d9295118c048219fe0d776";
-+    hash = "sha256-xH0htDZd2UihLn7PHKLjEYETzcBSeJFOMNredTqlCW8=";
-+  };
-+
-+in
-+stdenv.mkDerivation rec {
-+  pname = "diagon";
-+  version = "1.1.158";
-+
-+  src = fetchFromGitHub {
-+    owner = "ArthurSonzogni";
-+    repo = "Diagon";
-+    rev = "v${version}";
-+    hash = "sha256-Qxk3+1T0IPmvB5v3jaqvBnESpss6L8bvoW+R1l5RXdQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    jdk
-+  ];
-+
-+  buildInputs = [
-+    boost186
-+  ];
-+
-+  cmakeBuildDir = "build";
-+  preConfigure = ''
-+    mkdir -p $cmakeBuildDir
-+    ln -s ${antlr-jar} $cmakeBuildDir/antlr.jar
-+  '';
-+
-+  cmakeFlags = [
-+    "-DCMAKE_POLICY_DEFAULT_CMP0169=OLD"
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-+    "-DFETCHCONTENT_SOURCE_DIR_JSON=${json}"
-+    "-DFETCHCONTENT_SOURCE_DIR_ANTLR=${antlr}"
-+    "-DFETCHCONTENT_SOURCE_DIR_KGT=${kgt}"
-+    "-DFETCHCONTENT_FULLY_DISCONNECTED=true"
-+  ];
-+
-+  meta = src.meta // {
-+    description = "An interactive interpreter that transforms markdown-style expression into an ascii-art representation";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.petertrotman ];
-+    mainProgram = "diagon";
-+    platforms = lib.platforms.unix;
-+  };
-+}
+   peterwilli = {
+     email = "peter@codebuffet.co";
+     github = "peterwilli";

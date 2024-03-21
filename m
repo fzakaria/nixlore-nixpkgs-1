@@ -1,52 +1,92 @@
-From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
+From: "Eric Yen" <eric@ericyen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Add linkwarden
-Date: Thu, 21 Mar 2024 04:52:57 +0000
-Message-ID: <297619@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] linkwarden: init at 2.7.1
+Date: Thu, 21 Mar 2024 04:52:58 +0000
+Message-ID: <297619.patch.b1e25095f3da@nixpkgs.nixlore.dev>
+In-Reply-To: <297619@nixpkgs.nixlore.dev>
+References: <297619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619/commits/b1e25095f3da1685ad53dd31f14f5fa98d4c1a7c
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a work in progress.
-It generally works. It definitely needs some clean up because some steps are in the package, and some other steps are in the nixos module. Some of the build steps really does need to be in the module as it depends on the runtime environment variables.
-
-I'm not impressed by the fact that I needed to set `ignoreHTTPSErrors` as it couldn't parse `https` otherwise
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/linkwarden/package.nix | 67 ++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/li/linkwarden/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297619
-base-commit: 457b356b91bd30d15129195215acdfebf502b22c
+diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
+new file mode 100644
+index 000000000000..3dc0d26e57dd
+--- /dev/null
++++ b/pkgs/by-name/li/linkwarden/package.nix
+@@ -0,0 +1,67 @@
++{ lib
++, fetchFromGitHub
++, mkYarnPackage
++, nodePackages
++, openssl
++, prisma-engines
++, python3
++, nodejs
++, ...
++}:
++mkYarnPackage rec {
++  pname = "linkwarden";
++  version = "2.7.1";
++  # yarnFlags = [ "--production=false" ];
++
++  # nativeBuildInputs = [nodePackages.node-gyp]; # needed for bcrypt
++  extraBuildInputs = [
++    nodePackages.prisma
++    prisma-engines
++    openssl
++  ];
++  src = fetchFromGitHub {
++    owner = "linkwarden";
++    repo = "linkwarden";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-J93vfpvg8pYt+cw2jpt33JLNTA3LFxdvPmVEeLs177Q=";
++  };
++  pkgConfig = {
++    bcrypt = {
++      nativeBuildInputs = [ nodePackages.node-gyp nodePackages.node-gyp-build nodePackages.node-pre-gyp nodejs python3 ];
++      postInstall = ''
++        yarn --offline run install --nodedir=${nodejs}
++      '';
++    };
++  };
++  doDist = false;
++  configurePhase = ''
++    cp -r $node_modules node_modules
++    chmod +w node_modules
++    export PRISMA_MIGRATION_ENGINE_BINARY="${prisma-engines}/bin/migration-engine"
++    export PRISMA_QUERY_ENGINE_BINARY="${prisma-engines}/bin/query-engine"
++    export PRISMA_QUERY_ENGINE_LIBRARY="${prisma-engines}/lib/libquery_engine.node"
++    export PRISMA_INTROSPECTION_ENGINE_BINARY="${prisma-engines}/bin/introspection-engine"
++    export PRISMA_FMT_BINARY="${prisma-engines}/bin/prisma-fmt"
++    prisma generate
++  '';
++  buildPhase = ''
++    runHook preBuild
++    yarn --offline run build
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out
++    cp -r . $out
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Self-hosted collaborative bookmark manager to collect, organize, and preserve webpages and articles";
++    downloadPage = "https://github.com/linkwarden/linkwarden/releases";
++    homepage = "https://linkwarden.app/";
++    license = lib.licenses.agpl3;
++    maintainers = [ lib.maintainers.ericthemagician ];
++  };
++}

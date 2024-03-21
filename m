@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.objgraph: use pyproject = true
-Date: Thu, 21 Mar 2024 09:49:29 +0000
-Message-ID: <291981.c2011776006@nixpkgs.nixlore.dev>
-In-Reply-To: <291981@nixpkgs.nixlore.dev>
-References: <291981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: build from source
+Date: Thu, 21 Mar 2024 09:56:04 +0000
+Message-ID: <291640.c2011788516@nixpkgs.nixlore.dev>
+In-Reply-To: <291640@nixpkgs.nixlore.dev>
+References: <291640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291981#issuecomment-2011776006
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291640#issuecomment-2011788516
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in https://github.com/NixOS/nixpkgs/commit/ff6699ec05088f8ff5cf3fff5fe14465f286b75a?
+I would think that if the official darwin builders don't enable the sandbox, then as long as this PR works with the sandbox disabled, it shouldn't block us from potentially merging. So I'd suggest we resolve the conflicts that have arisen here, and then find a merger.

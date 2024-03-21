@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] mosdepth: 0.3.6 -> 0.3.7
-Date: Thu, 21 Mar 2024 15:30:16 +0000
-Message-ID: <297745.patch.7f7a1e32ab92@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] narrowlink: 0.2.4 -> 0.2.5
+Date: Thu, 21 Mar 2024 15:30:17 +0000
+Message-ID: <297745.patch.e139e8f39f5c@nixpkgs.nixlore.dev>
 In-Reply-To: <297745@nixpkgs.nixlore.dev>
 References: <297745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/7f7a1e32ab922b9f95836f3a7303c468bd3a0609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/e139e8f39f5c09b8b90fb169022e2264d6d5b68c
 X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/mosdepth/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/narrowlink/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mosdepth/package.nix b/pkgs/by-name/mo/mosdepth/package.nix
-index 2a2bce125530..dbe5bc87726c 100644
---- a/pkgs/by-name/mo/mosdepth/package.nix
-+++ b/pkgs/by-name/mo/mosdepth/package.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/tools/networking/narrowlink/default.nix b/pkgs/tools/networking/narrowlink/default.nix
+index 226dd15b1c9e..9000ad282cbf 100644
+--- a/pkgs/tools/networking/narrowlink/default.nix
++++ b/pkgs/tools/networking/narrowlink/default.nix
+@@ -9,16 +9,16 @@
  
- buildNimPackage (finalAttrs: {
-   pname = "mosdepth";
--  version = "0.3.6";
-+  version = "0.3.7";
+ rustPlatform.buildRustPackage rec {
+   pname = "narrowlink";
+-  version = "0.2.4";
++  version = "0.2.5";
  
-   requiredNimVersion = 1;
- 
-@@ -10,7 +10,7 @@ buildNimPackage (finalAttrs: {
-     owner = "brentp";
-     repo = "mosdepth";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-7N42S3xfQRkrBmoLf0DsbLMpVULAFpHm5JugDMDzAgU=";
-+    sha256 = "sha256-VyEZNY/P3BfJ3PCRn7R+37XH4gfc9JEOFB0WmrSxpIc=";
+   src = fetchFromGitHub {
+     owner = "narrowlink";
+     repo = "narrowlink";
+     rev = version;
+-    hash = "sha256-priVl44VSxV+rCy/5H704I3CbNXDMP2BUguknl5Bguk=";
++    hash = "sha256-Ro5SfcuKy0JqSwh2HbYisE9I4BTP4o7qjEA3fU3pAuw=";
    };
  
-   lockFile = ./lock.json;
+-  cargoHash = "sha256-q15T0/2Xf8L6ZEphIjZzzcqcnkWMbv3zvBAd/Ofvnfg=";
++  cargoHash = "sha256-XHbgwqvzfnpbu2h8rbI8XsL+og0gkjQzhHzME6crmZg=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook

@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 5.15.0 -> 5.15.1
-Date: Thu, 21 Mar 2024 13:44:21 +0000
-Message-ID: <297232.merged.1711028661@nixpkgs.nixlore.dev>
-In-Reply-To: <297232@nixpkgs.nixlore.dev>
-References: <297232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra_unstable: strip to remove reference to build time only inputs
+Date: Thu, 21 Mar 2024 13:45:47 +0000
+Message-ID: <297295.merged.1711028747@nixpkgs.nixlore.dev>
+In-Reply-To: <297295@nixpkgs.nixlore.dev>
+References: <297295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297232
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297295
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 605ab70a2cbd25f988fe626edbde4e25a5810eed.
+Merged into master as 1c3379b53c01a2fa3967ae60515d6163e1110729.

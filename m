@@ -1,43 +1,42 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python311Packages.jupyter-events: 0.9.0 -> 0.10.0
-Date: Thu, 21 Mar 2024 16:09:22 +0000
-Message-ID: <297752.patch.6c71c0a5bf77@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python311Packages.jupyter-server-terminals: 0.5.2 -> 0.5.3
+Date: Thu, 21 Mar 2024 16:09:23 +0000
+Message-ID: <297752.patch.02bc12538d4c@nixpkgs.nixlore.dev>
 In-Reply-To: <297752@nixpkgs.nixlore.dev>
 References: <297752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297752/commits/6c71c0a5bf7739cfd3898bb26d2a0506e9409dd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297752/commits/02bc12538d4c1296b933c0ec8b6d3472b64c9cdb
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jupyter/jupyter_events/compare/refs/tags/v0.9.0...v0.10.0
+Diff: https://github.com/jupyter-server/jupyter_server_terminals/compare/refs/tags/v0.5.2...v0.5.3
 
-Changelog: https://github.com/jupyter/jupyter_events/releases/tag/v0.10.0
+Changelog: https://github.com/jupyter-server/jupyter_server_terminals/releases/tag/v0.5.3
 ---
- pkgs/development/python-modules/jupyter-events/default.nix | 4 ++--
+ .../python-modules/jupyter-server-terminals/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-events/default.nix b/pkgs/development/python-modules/jupyter-events/default.nix
-index c4ea9f7b704e..855034ca4b2a 100644
---- a/pkgs/development/python-modules/jupyter-events/default.nix
-+++ b/pkgs/development/python-modules/jupyter-events/default.nix
-@@ -25,7 +25,7 @@
+diff --git a/pkgs/development/python-modules/jupyter-server-terminals/default.nix b/pkgs/development/python-modules/jupyter-server-terminals/default.nix
+index 5dbb04fda092..192d5c6f3711 100644
+--- a/pkgs/development/python-modules/jupyter-server-terminals/default.nix
++++ b/pkgs/development/python-modules/jupyter-server-terminals/default.nix
+@@ -16,14 +16,14 @@
  
- buildPythonPackage rec {
-   pname = "jupyter-events";
--  version = "0.9.0";
-+  version = "0.10.0";
+ let self = buildPythonPackage rec {
+   pname = "jupyter-server-terminals";
+-  version = "0.5.2";
++  version = "0.5.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "jupyter";
-     repo = "jupyter_events";
+   src = fetchFromGitHub {
+     owner = "jupyter-server";
+     repo = "jupyter_server_terminals";
      rev = "refs/tags/v${version}";
--    hash = "sha256-LDj6dTtq3npJxLKBQEEwGQFeDPvWF2adHeJhOai2MRU=";
-+    hash = "sha256-8aps8aNgXw+XbDgtCvWw+Ij1Cm1N0G+wcL35ySkofOk=";
+-    hash = "sha256-e4PtrK2DCJAK+LYmGguwU5hmxdqP5Dws1dPoPOv/WrM=";
++    hash = "sha256-af7jBscGkbekXgfDxwAfrJSY1uEuIGfzzSsjaPdlYcY=";
    };
  
    nativeBuildInputs = [

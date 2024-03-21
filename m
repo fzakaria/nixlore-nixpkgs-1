@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: workaround broken mgr modules
-Date: Thu, 21 Mar 2024 00:32:07 +0000
-Message-ID: <297136.merged.1710981127@nixpkgs.nixlore.dev>
-In-Reply-To: <297136@nixpkgs.nixlore.dev>
-References: <297136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] xivlauncher: 1.0.7 -> 1.0.8
+Date: Thu, 21 Mar 2024 00:39:07 +0000
+Message-ID: <297338.c2010976705@nixpkgs.nixlore.dev>
+In-Reply-To: <297338@nixpkgs.nixlore.dev>
+References: <297338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297136
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297338#issuecomment-2010976705
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 527e02169ad31ab29f194c329f02e2d664ea0f97.
+You may check https://nixpk.gs/pr-tracker.html?pr=297338 to see if it has landed on your channel/flake input. It takes some time for hydra to build everything and advance the channels.

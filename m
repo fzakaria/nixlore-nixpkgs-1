@@ -1,40 +1,41 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python311Packages.jupyterlab: 4.1.4 -> 4.1.5
-Date: Thu, 21 Mar 2024 16:09:25 +0000
-Message-ID: <297752.patch.cc527f268e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python311Packages.nbclient: 0.9.0 -> 0.10.0
+Date: Thu, 21 Mar 2024 16:09:26 +0000
+Message-ID: <297752.patch.a67ee476484e@nixpkgs.nixlore.dev>
 In-Reply-To: <297752@nixpkgs.nixlore.dev>
 References: <297752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297752/commits/cc527f268e9d7174d65c800c2ebafc8ff6c5bff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297752/commits/a67ee476484e1bed4462c5f78d97d83e87f6b763
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyterlab/jupyterlab/blob/v4.1.5/CHANGELOG.md
+Diff: https://github.com/jupyter/nbclient/compare/refs/tags/v0.9.0...v0.10.0
 ---
- pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
+ pkgs/development/python-modules/nbclient/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
-index 4be3dc7b1487..768fd085b74b 100644
---- a/pkgs/development/python-modules/jupyterlab/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab/default.nix
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/development/python-modules/nbclient/default.nix b/pkgs/development/python-modules/nbclient/default.nix
+index d25509f0184e..7935d99a527e 100644
+--- a/pkgs/development/python-modules/nbclient/default.nix
++++ b/pkgs/development/python-modules/nbclient/default.nix
+@@ -19,7 +19,7 @@
  
- buildPythonPackage rec {
-   pname = "jupyterlab";
--  version = "4.1.4";
-+  version = "4.1.5";
-   pyproject = true;
+ let nbclient = buildPythonPackage rec {
+   pname = "nbclient";
+-  version = "0.9.0";
++  version = "0.10.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-4DyCwSStigiS5Ji53eecUIaLLCZ4Gayj9VzkfFfr6x0=";
-+    hash = "sha256-ya11KQyxC/r/NiS/P7uFIxm0zOTEVmE/jruqmNA1JNs=";
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ let nbclient = buildPythonPackage rec {
+     owner = "jupyter";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-m0Tke/JlTeKE3PJZ1rBejra/HPEXCSS0ur/cPiSBJZw=";
++    hash = "sha256-8OLkpwX4Gpam9VSFUtNS41Ypxe4+2yN3ng6iVY9DSqY=";
    };
  
    nativeBuildInputs = [

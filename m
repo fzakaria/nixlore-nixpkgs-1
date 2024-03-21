@@ -1,68 +1,24 @@
-From: "Radik Islamov" <vizid1337@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.editdistpy: add tests
-Date: Thu, 21 Mar 2024 18:33:54 +0000
-Message-ID: <297794.patch.d244ab663dae@nixpkgs.nixlore.dev>
-In-Reply-To: <297794@nixpkgs.nixlore.dev>
-References: <297794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dpdk: 23.07 -> 23.11
+Date: Thu, 21 Mar 2024 18:35:42 +0000
+Message-ID: <297787.rc1534447489@nixpkgs.nixlore.dev>
+In-Reply-To: <297787.patch.aa4ecea0ee76@nixpkgs.nixlore.dev>
+References: <297787@nixpkgs.nixlore.dev> <297787.patch.aa4ecea0ee76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297794/commits/d244ab663dae17119489561b7c933cd36a04971e
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297787#discussion_r1534447489
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/editdistpy/default.nix     | 26 ++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/dpdk-kmods/default.nix b/pkgs/os-specific/linux/dpdk-kmods/default.nix
+> @@ -2,20 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "dpdk-kmods";
+> -  version = "2022-08-29";
+> +  version = "2023-02-05";
 
-diff --git a/pkgs/development/python-modules/editdistpy/default.nix b/pkgs/development/python-modules/editdistpy/default.nix
-index 5c86f3773bff..a785e1b05b67 100644
---- a/pkgs/development/python-modules/editdistpy/default.nix
-+++ b/pkgs/development/python-modules/editdistpy/default.nix
-@@ -2,10 +2,16 @@
- , buildPythonPackage
- , fetchFromGitHub
- 
-+, pytestCheckHook
-+
- , pythonOlder
- 
- , setuptools
- , cython_3
-+
-+, symspellpy
-+, numpy
-+, editdistpy
- }:
- 
- buildPythonPackage rec {
-@@ -27,9 +33,27 @@ buildPythonPackage rec {
-     cython_3
-   ];
- 
--  # for tests need symspellpy package, symspellpy is not in nixpkgs...
-+  # error: infinite recursion encountered
-   doCheck = false;
- 
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    symspellpy
-+    numpy
-+  ];
-+
-+  preCheck = ''
-+    rm -r editdistpy
-+  '';
-+
-+  passthru.tests = {
-+    check = editdistpy.overridePythonAttrs (
-+      _: {
-+        doCheck = true;
-+      }
-+    );
-+  };
-+
-   pythonImportsCheck = [
-     "editdistpy"
-   ];
+Also it's not this issue is not introduced by this PR.
+Could you add `broken = kernel.isHardened` to meta? Than we no longer need to test the build for this kernel. Thanks!

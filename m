@@ -1,35 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cwp" <cwp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.maya: disable failing tests
-Date: Thu, 21 Mar 2024 14:56:08 +0000
-Message-ID: <297653.c2012523913@nixpkgs.nixlore.dev>
-In-Reply-To: <297653@nixpkgs.nixlore.dev>
-References: <297653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix venv creation in Python environments
+Date: Thu, 21 Mar 2024 15:04:32 +0000
+Message-ID: <297628.rc1534100716@nixpkgs.nixlore.dev>
+In-Reply-To: <297628.rc1533384205@nixpkgs.nixlore.dev>
+References: <297628@nixpkgs.nixlore.dev> <297628.rc1533384205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297653#issuecomment-2012523913
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297628#discussion_r1534100716
+X-GitHub-Login: cwp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
+> @@ -35,14 +35,22 @@ let
+> [...]
+>            cd "$path/bin"
+>            for prg in *; do
+>              if [ -f "$prg" ]; then
+>                rm -f "$out/bin/$prg"
+>                if [ -x "$prg" ]; then
+> -                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPREFIX "$out" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} ${lib.concatStringsSep " " makeWrapperArgs}
+> +                if [ -f ".$prg-wrapped" ]; then
+> +                  echo "#!${pythonExecutable}" > "$out/bin/$prg"
 
-  2 packages failed to build:
-
-- marge-bot
-- marge-bot.dist
-
-  12 packages built:
-
-- python311Packages.flask-common
-- python311Packages.flask-common.dist
-- python311Packages.maya
-- python311Packages.maya.dist
-- python311Packages.secure
-- python311Packages.secure.dist
-- python312Packages.flask-common
-- python312Packages.flask-common.dist
-- python312Packages.maya
-- python312Packages.maya.dist
-- python312Packages.secure
-- python312Packages.secure.dist
+No, it only assumes that if files named `bin/foo` _and_ `bin/.foo-wrapped` exist, then `bin/foo` is a wrapper and `bin/.foo-wrapped` is a python script.

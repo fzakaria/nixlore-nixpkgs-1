@@ -1,45 +1,55 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.maestral: fix build
-Date: Thu, 21 Mar 2024 10:06:53 +0000
-Message-ID: <297682.patch.32791fc7d4cf@nixpkgs.nixlore.dev>
-In-Reply-To: <297682@nixpkgs.nixlore.dev>
-References: <297682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.catppuccin: 2.1.0 -> 1.3.2
+Date: Thu, 21 Mar 2024 10:07:37 +0000
+Message-ID: <297683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297682/commits/32791fc7d4cfecff75883543b6d7e3eaaec09e54
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297683
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/maestral/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
-index 3b5216a8382e..92c8dee9b0be 100644
---- a/pkgs/development/python-modules/maestral/default.nix
-+++ b/pkgs/development/python-modules/maestral/default.nix
-@@ -23,6 +23,7 @@
- , watchdog
- , pytestCheckHook
- , nixosTests
-+, pythonRelaxDepsHook
- }:
- 
- buildPythonPackage rec {
-@@ -67,6 +68,14 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    # https://github.com/samschott/maestral/commit/2c50d2ddb49a845ea97bd6b0f68c45d723fb304c
-+    # Allow the use of survey >= 5
-+    # Remove after new maestral release along with pythonRelaxDepsHook
-+    "survey"
-   ];
- 
-   preCheck = ''
+This PR reverts the version bump done by https://github.com/NixOS/nixpkgs/pull/294305 for the `catppuccin` python package.
+
+`catppuccin-gtk` depends on this package, and sadly, it doesn't yet support the newer version of the python package. I believe it's more important to have `catppuccin-gtk` working than to have an up-to-date package.
+
+I also added some comments about the next version bump being synced with `catpuccin-gtk`
+
+Related discussion: https://github.com/NixOS/nixpkgs/pull/290391
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297683
+base-commit: c2b7425324a3fa95e064216c503c2ac2e89abe57

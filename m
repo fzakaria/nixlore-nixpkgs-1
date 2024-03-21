@@ -1,43 +1,31 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "jokatzke" <jokatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.types.deferredModuleWith: allow specialArgs
-Date: Thu, 21 Mar 2024 07:18:23 +0000
-Message-ID: <297638.patch.1d57563b2151@nixpkgs.nixlore.dev>
-In-Reply-To: <297638@nixpkgs.nixlore.dev>
-References: <297638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.trafilatura: 1.7.0 -> 1.8.0
+Date: Thu, 21 Mar 2024 07:19:25 +0000
+Message-ID: <297585.rc1533346841@nixpkgs.nixlore.dev>
+In-Reply-To: <297585.patch.b17002c524f0@nixpkgs.nixlore.dev>
+References: <297585@nixpkgs.nixlore.dev> <297585.patch.b17002c524f0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297638/commits/1d57563b2151a864dcf664bde295105c14570ab1
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297585#discussion_r1533346841
+X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently using deferredModule crashes if a staticModule imports a module from its config._module.args.
+> diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
+> @@ -55,14 +62,16 @@ buildPythonPackage rec {
+> [...]
+> +  ];
+>  
+>    meta = with lib; {
+>      description = "Python package and command-line tool designed to gather text on the Web";
+> -    mainProgram = "trafilatura";
+>      homepage = "https://trafilatura.readthedocs.io";
+>      changelog = "https://github.com/adbar/trafilatura/blob/v${version}/HISTORY.md";
+>      license = licenses.gpl3Plus;
 
-To circumvent this, this PR adds specialArgs as an argument to deferredModuleWith which allows passing importable modules as arguments to the submodules.
----
- lib/types.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+License was changed to Apache 2.0 in version 1.8.0.
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 12bf18633e3a..65d0d46a1f4f 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -674,7 +674,7 @@ rec {
-     # A module to be imported in some other part of the configuration.
-     # `staticModules`' options will be added to the documentation, unlike
-     # options declared via `config`.
--    deferredModuleWith = attrs@{ staticModules ? [] }: mkOptionType {
-+    deferredModuleWith = attrs@{ staticModules ? [], specialArgs ? {} }: mkOptionType {
-       name = "deferredModule";
-       description = "module";
-       descriptionClass = "noun";
-@@ -682,7 +682,7 @@ rec {
-       merge = loc: defs: {
-         imports = staticModules ++ map (def: lib.setDefaultModuleLocation "${def.file}, via option ${showOption loc}" def.value) defs;
-       };
--      inherit (submoduleWith { modules = staticModules; })
-+      inherit (submoduleWith { modules = staticModules; inherit specialArgs; })
-         getSubOptions
-         getSubModules;
-       substSubModules = m: deferredModuleWith (attrs // {
+```suggestion
+    license = licenses.asl20;
+```

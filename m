@@ -1,47 +1,62 @@
-From: "hmajid2301" <hmajid2301@users.noreply.github.com>
+From: "Haseeb Majid" <hello@haseebmajid.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fishPlugin.fish-git-abbr: init at 0.2.1-unstable-2023-06-19
-Date: Thu, 21 Mar 2024 23:21:18 +0000
-Message-ID: <297873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fishPlugin.fish-git-abbr: init at 19-06-23
+Date: Thu, 21 Mar 2024 23:21:19 +0000
+Message-ID: <297873.patch.0ce2ba77bfc6@nixpkgs.nixlore.dev>
+In-Reply-To: <297873@nixpkgs.nixlore.dev>
+References: <297873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297873/commits/0ce2ba77bfc64d5267cb52879fd64af6891d8173
 X-GitHub-Login: hmajid2301
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/fish/plugins/default.nix  |  2 ++
+ pkgs/shells/fish/plugins/git-abbr.nix | 23 +++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/git-abbr.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297873
-base-commit: 09a5961b1e4b400559e7aa84c538360b21bb79bb
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index 7b17883c2211..9e5f11c8be8e 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -36,6 +36,8 @@ lib.makeScope newScope (self: with self; {
+ 
+   github-copilot-cli-fish = callPackage ./github-copilot-cli-fish.nix { };
+ 
++  git-abbr = callPackage ./git-abbr.nix { };
++
+   grc = callPackage ./grc.nix { };
+ 
+   humantime-fish = callPackage ./humantime-fish.nix { };
+diff --git a/pkgs/shells/fish/plugins/git-abbr.nix b/pkgs/shells/fish/plugins/git-abbr.nix
+new file mode 100644
+index 000000000000..b0712cdd176e
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/git-abbr.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  buildFishPlugin,
++  fetchFromGitHub,
++}:
++buildFishPlugin rec {
++  pname = "fish-git-abbr";
++  version = "0.2.1-unstable-2023-06-19";
++
++  src = fetchFromGitHub {
++    owner = "lewisacidic";
++    repo = "fish-git-abbr";
++    rev = "dc590a5b9d9d2095f95f7d90608b48e55bea0b0e";
++    sha256 = "sha256-6z3Wr2t8CP85xVEp6UCYaM2KC9PX4MDyx19f/wjHkb0=";
++  };
++
++  meta = with lib; {
++    description = "Abbreviations for git for the fish shell 🐟.";
++    homepage = "https://github.com/lewisacidic/fish-git-abbr";
++    license = licenses.mit;
++    maintainers = with maintainers; [hmajid2301];
++  };
++}

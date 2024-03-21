@@ -1,67 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] lacus: init at 1.8.0
-Date: Thu, 21 Mar 2024 09:44:29 +0000
-Message-ID: <297675.patch.27b35a3f0e05@nixpkgs.nixlore.dev>
-In-Reply-To: <297675@nixpkgs.nixlore.dev>
-References: <297675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openfga: init at 1.5.1, openfga-cli: init at 0.3.0
+Date: Thu, 21 Mar 2024 09:51:43 +0000
+Message-ID: <297676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297675/commits/27b35a3f0e057e5d0de390094d3e4d68fa97264e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297676
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Capturing system using playwright
+## Description of changes
 
-https://github.com/ail-project/lacus
+This PR adds two new packages:
+- openfga: https://github.com/openfga/openfga
+- openfga-cli: https://github.com/openfga/cli
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/la/lacus/package.nix | 39 +++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/la/lacus/package.nix
 
-diff --git a/pkgs/by-name/la/lacus/package.nix b/pkgs/by-name/la/lacus/package.nix
-new file mode 100644
-index 000000000000..1bef9b506093
---- /dev/null
-+++ b/pkgs/by-name/la/lacus/package.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "lacus";
-+  version = "1.8.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ail-project";
-+    repo = "lacus";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-3sgTt3SsasltChCqHAWyujtUvoLwHWZzfWwlfnJA+zE=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    flask-restx
-+    gunicorn
-+    lacuscore
-+    psutil
-+    redis
-+    rich
-+    werkzeug
-+  ];
-+
-+  meta = with lib; {
-+    description = "Capturing system using playwright";
-+    homepage = "https://github.com/ail-project/lacus";
-+    changelog = "https://github.com/ail-project/lacus/releases/tag/v${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297676
+base-commit: 82a35d388606993109cbac25045443c8ba8dc2d6

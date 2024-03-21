@@ -1,41 +1,66 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] python311Packages.comm: 0.2.1 -> 0.2.2
-Date: Thu, 21 Mar 2024 16:09:16 +0000
-Message-ID: <297752.patch.7e0c9fa4eedb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] python311Packages.hatch-jupyter-builder: 0.8.3 -> 0.9.1
+Date: Thu, 21 Mar 2024 16:09:17 +0000
+Message-ID: <297752.patch.60d35e0522ad@nixpkgs.nixlore.dev>
 In-Reply-To: <297752@nixpkgs.nixlore.dev>
 References: <297752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297752/commits/7e0c9fa4eedbb89fe37027d6f8bd211156c942f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297752/commits/60d35e0522add19ee4d5de0ee330350624ea2b8e
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ipython/comm/compare/refs/tags/v0.2.1...v0.2.2
----
- pkgs/development/python-modules/comm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/jupyterlab/hatch-jupyter-builder/compare/refs/tags/v0.8.3...v0.9.1
 
-diff --git a/pkgs/development/python-modules/comm/default.nix b/pkgs/development/python-modules/comm/default.nix
-index 3c2fa837a8cd..9ab4eb2c5008 100644
---- a/pkgs/development/python-modules/comm/default.nix
-+++ b/pkgs/development/python-modules/comm/default.nix
-@@ -8,7 +8,7 @@
+Changelog: https://github.com/jupyterlab/hatch-jupyter-builder/releases/tag/v0.9.1
+---
+ .../hatch-jupyter-builder/default.nix            | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hatch-jupyter-builder/default.nix b/pkgs/development/python-modules/hatch-jupyter-builder/default.nix
+index cc9b2c18fd14..0c827ac42cd3 100644
+--- a/pkgs/development/python-modules/hatch-jupyter-builder/default.nix
++++ b/pkgs/development/python-modules/hatch-jupyter-builder/default.nix
+@@ -6,29 +6,35 @@
+ , pytestCheckHook
+ , tomli
+ , twine
++, pythonOlder
+ }:
  
- let
-   pname = "comm";
--  version = "0.2.1";
-+  version = "0.2.2";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -18,7 +18,7 @@ buildPythonPackage {
-     owner = "ipython";
-     repo = "comm";
+ buildPythonPackage rec {
+   pname = "hatch-jupyter-builder";
+-  version = "0.8.3";
+-  format = "pyproject";
++  version = "0.9.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jupyterlab";
+     repo = "hatch-jupyter-builder";
      rev = "refs/tags/v${version}";
--    hash = "sha256-iyO3q9E2lYU1rMYTnsa+ZJYh+Hq72LEvE9ynebFIBUk=";
-+    hash = "sha256-51HSSULhbKb1NdLJ//b3Vh6sOLWp0B4KW469htpduqM=";
+-    hash = "sha256-UywhFJ8d1+lSFOF5ECsknDeQuO7ppckdy5IqAT14ius=";
++    hash = "sha256-QDWHVdjtexUNGRL+dVehdBwahSW2HmNkZKkQyuOghyI=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
+     hatchling
+   ];
+ 
+   nativeCheckInputs = [
+     pytest-mock
+     pytestCheckHook
+-    tomli
+     twine
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    tomli
+   ];
+ 
+   disabledTests = [

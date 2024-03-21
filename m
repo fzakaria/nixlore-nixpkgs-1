@@ -1,43 +1,39 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] eza: 0.18.7 -> 0.18.8
-Date: Thu, 21 Mar 2024 15:31:15 +0000
-Message-ID: <297745.patch.217bac9c14ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] mindustry: fix build by downgrading jdk
+Date: Thu, 21 Mar 2024 15:31:16 +0000
+Message-ID: <297745.patch.16004d854687@nixpkgs.nixlore.dev>
 In-Reply-To: <297745@nixpkgs.nixlore.dev>
 References: <297745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/217bac9c14ee0b6804b721f8c67dd85ec963cd8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/16004d85468700d326bd0025014c796785fb1b17
 X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
- pkgs/by-name/ez/eza/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/mindustry/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-index a6f7b9c9753c..76064b122cbc 100644
---- a/pkgs/by-name/ez/eza/package.nix
-+++ b/pkgs/by-name/ez/eza/package.nix
-@@ -17,16 +17,16 @@
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+index d901fba57af7..0562ff40ac2d 100644
+--- a/pkgs/games/mindustry/default.nix
++++ b/pkgs/games/mindustry/default.nix
+@@ -4,7 +4,7 @@
+ , copyDesktopItems
+ , fetchFromGitHub
+ , gradle
+-, jdk
++, jdk17
+ , perl
  
- rustPlatform.buildRustPackage rec {
-   pname = "eza";
--  version = "0.18.7";
-+  version = "0.18.8";
+ # for arc
+@@ -40,6 +40,7 @@ let
+   version = "146";
+   buildVersion = makeBuildVersion version;
  
-   src = fetchFromGitHub {
-     owner = "eza-community";
-     repo = "eza";
-     rev = "v${version}";
--    hash = "sha256-f9EvVWu+WlBm9Q+OzzMoXOGGLJp5DKdC13tPk4JStf4=";
-+    hash = "sha256-VKBiISHZmSqLf/76svKHqmQtsj+Trz41GhCJxgGY76Y=";
-   };
++  jdk = jdk17;
+   gradleWithJdk = gradle.override { java = jdk; };
  
--  cargoHash = "sha256-ItML58+OMyt6qmxK1w0Tb4sqwXxIhXLih1NThRXdbi4=";
-+  cargoHash = "sha256-xFLnd0Pw3AtA4Nrg5rlqJj0fYOZ2xeNtS5vnAMWk4sc=";
- 
-   nativeBuildInputs = [ cmake pkg-config installShellFiles pandoc ];
-   buildInputs = [ zlib ]
+   selectedGlew = if enableWayland then glew-egl else glew;

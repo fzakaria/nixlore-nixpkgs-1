@@ -1,89 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python311Packages.ttn-client: init at 0.0.3
-Date: Thu, 21 Mar 2024 13:33:20 +0000
-Message-ID: <297718.patch.367ff623c791@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python311Packages.pykaleidescape: 2022.2.3 -> 1.0.1
+Date: Thu, 21 Mar 2024 13:33:21 +0000
+Message-ID: <297718.patch.c18d322dc6f2@nixpkgs.nixlore.dev>
 In-Reply-To: <297718@nixpkgs.nixlore.dev>
 References: <297718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297718/commits/367ff623c791e720f07cb1eaa19a39a67bc76bae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297718/commits/c18d322dc6f2020b20ac1b552a396f9ea01a0d9c
 X-GitHub-Login: Antiarchitect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to fetch/receive and parse uplink messages from The Thinks Network
+Diff: https://github.com/SteveEasley/pykaleidescape/compare/refs/tags/v2022.2.3...v1.0.1
 
-https://github.com/angelnu/thethingsnetwork_python_client
+Changelog: https://github.com/SteveEasley/pykaleidescape/releases/tag/v1.0.1
 ---
- .../python-modules/ttn-client/default.nix     | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/ttn-client/default.nix
+ pkgs/development/python-modules/pykaleidescape/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ttn-client/default.nix b/pkgs/development/python-modules/ttn-client/default.nix
-new file mode 100644
-index 000000000000..ada7cc390b69
---- /dev/null
-+++ b/pkgs/development/python-modules/ttn-client/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchFromGitHub
-+, hatchling
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ttn-client";
-+  version = "0.0.3";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "angelnu";
-+    repo = "thethingsnetwork_python_client";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-oHGv9huk400nPl4ytV8uxzK7eENpoBHt8uFjD2Ck67w=";
-+  };
-+
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "ttn_client"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module to fetch/receive and parse uplink messages from The Thinks Network";
-+    homepage = "https://github.com/angelnu/thethingsnetwork_python_client";
-+    changelog = "https://github.com/angelnu/thethingsnetwork_python_client/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 377d5e2587d1..336a89dade51 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15000,6 +15000,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/pykaleidescape/default.nix b/pkgs/development/python-modules/pykaleidescape/default.nix
+index af2645006e18..7d9755f2dd1e 100644
+--- a/pkgs/development/python-modules/pykaleidescape/default.nix
++++ b/pkgs/development/python-modules/pykaleidescape/default.nix
+@@ -11,7 +11,7 @@
  
-   ttls = callPackage ../development/python-modules/ttls { };
+ buildPythonPackage rec {
+   pname = "pykaleidescape";
+-  version = "2022.2.3";
++  version = "1.0.1";
+   format = "setuptools";
  
-+  ttn-client = callPackage ../development/python-modules/ttn-client { };
-+
-   ttp = callPackage ../development/python-modules/ttp { };
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "SteveEasley";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-h5G7wV4Z+sf8Qq4GNFsp8DVDSgQgS0dLGf+DzK/egYM=";
++    hash = "sha256-KM/gtpsQ27QZz2uI1t/yVN5no0zp9LZag1duAJzK55g=";
+   };
  
-   ttp-templates = callPackage ../development/python-modules/ttp-templates { };
+   propagatedBuildInputs = [

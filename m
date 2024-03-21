@@ -1,13 +1,13 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Initial RK3588 support in nixpkgs
-Date: Thu, 21 Mar 2024 03:16:28 +0000
-Message-ID: <292667.rc1533197542@nixpkgs.nixlore.dev>
+Date: Thu, 21 Mar 2024 04:33:30 +0000
+Message-ID: <292667.rc1533235280@nixpkgs.nixlore.dev>
 In-Reply-To: <292667.rc1532217294@nixpkgs.nixlore.dev>
 References: <292667@nixpkgs.nixlore.dev> <292667.rc1532217294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1533197542
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292667#discussion_r1533235280
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.unfree;
 > +    maintainers = with maintainers; [ thefossguy ];
 
-@wegank stupid question: I will create a new PR that adds me as the maintainer, but for that, should I still target the `staging` branch (which this PR targeted)?
+You can send it directly to staging, or send it to master and it'll get auto-merged into staging in a few hours.

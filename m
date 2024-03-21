@@ -1,71 +1,72 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "FabianRig" <88741530+FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python311Packages.nbval: refactor
-Date: Thu, 21 Mar 2024 15:31:03 +0000
-Message-ID: <297745.patch.1467b7780cd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] technitium-dns-server: init at 12.1
+Date: Thu, 21 Mar 2024 15:31:04 +0000
+Message-ID: <297745.patch.a080ce59f0bf@nixpkgs.nixlore.dev>
 In-Reply-To: <297745@nixpkgs.nixlore.dev>
 References: <297745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/1467b7780cd9cdb897a346d9378321546dbe6c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297745/commits/a080ce59f0bf07930f055f61dc6cf14949b1ec33
 X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python311Packages.nbval: add meta.changelog
 ---
- pkgs/development/python-modules/nbval/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../te/technitium-dns-server/package.nix      | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/te/technitium-dns-server/package.nix
 
-diff --git a/pkgs/development/python-modules/nbval/default.nix b/pkgs/development/python-modules/nbval/default.nix
-index a2c0591ab12b..cce567bfacb3 100644
---- a/pkgs/development/python-modules/nbval/default.nix
-+++ b/pkgs/development/python-modules/nbval/default.nix
-@@ -2,13 +2,13 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
-+, setuptools
- , coverage
- , ipykernel
- , jupyter-client
- , nbformat
- , pytestCheckHook
- , pytest
--, six
- , glibcLocales
- , matplotlib
- , sympy
-@@ -17,9 +17,9 @@
- buildPythonPackage rec {
-   pname = "nbval";
-   version = "0.11.0";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -30,7 +30,11 @@ buildPythonPackage rec {
-     glibcLocales
-   ];
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
+diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
+new file mode 100644
+index 000000000000..774326ae9d1f
+--- /dev/null
++++ b/pkgs/by-name/te/technitium-dns-server/package.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  makeWrapper,
++  dotnet-sdk_8,
++}:
++stdenvNoCC.mkDerivation rec {
++  pname = "technitium-dns-server";
++  version = "12.1";
 +
-+  dependencies = [
-     coverage
-     ipykernel
-     jupyter-client
-@@ -68,6 +72,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A py.test plugin to validate Jupyter notebooks";
-     homepage = "https://github.com/computationalmodelling/nbval";
-+    changelog = "https://github.com/computationalmodelling/nbval/releases/tag/${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ ];
-   };
++  src = fetchurl {
++    url = "https://download.technitium.com/dns/archive/${version}/DnsServerPortable.tar.gz";
++    hash = "sha256-G0M2xuYBZA3XXXaPs4pLrJmzAMbVJhiqISAvuCw3iZo=";
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,share/${pname}-${version}}
++    cp -r * $out/share/${pname}-${version}/.
++    rm $out/share/${pname}-${version}/start.{sh,bat}
++    rm $out/share/${pname}-${version}/DnsServerApp.exe
++    rm $out/share/${pname}-${version}/env-vars
++    # Remove systemd.service in favor of a separate module (including firewall configuration).
++    rm $out/share/${pname}-${version}/systemd.service
++
++    makeWrapper "${dotnet-sdk_8}/bin/dotnet" $out/bin/technitium-dns-server \
++      --add-flags "$out/share/${pname}-${version}/DnsServerApp.dll"
++
++    runHook postInstall
++  '';
++
++  meta = {
++    changelog = "https://github.com/TechnitiumSoftware/DnsServer/blob/master/CHANGELOG.md";
++    description = "Authorative and Recursive DNS server for Privacy and Security";
++    homepage = "https://github.com/TechnitiumSoftware/DnsServer";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "technitium-dns-server";
++    maintainers = with lib.maintainers; [ fabianrig ];
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++  };
++}

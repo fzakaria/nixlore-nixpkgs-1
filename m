@@ -1,36 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/55] terraform-providers.alicloud: 1.217.2 -> 1.219.0
-Date: Thu, 21 Mar 2024 07:25:45 +0000
-Message-ID: <297639.patch.f46c603240a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/55] terraform-providers.buildkite: 1.5.0 -> 1.5.2
+Date: Thu, 21 Mar 2024 07:25:46 +0000
+Message-ID: <297639.patch.6d98b2d7513d@nixpkgs.nixlore.dev>
 In-Reply-To: <297639@nixpkgs.nixlore.dev>
 References: <297639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297639/commits/f46c603240a42f02596b8fd7939e0d00fd8fa3ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297639/commits/6d98b2d7513dcb17e7f5c64c76f9d7499f6b7687
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index c62f4a3c6e84..5160f9479414 100644
+index 5160f9479414..f08585dcb696 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -45,11 +45,11 @@
-     "vendorHash": "sha256-/gW1vxaDaUMpm0QSghd/Glo3S/XVa5t9x3QrIs4Bqyk="
+@@ -190,13 +190,13 @@
+     "vendorHash": "sha256-/dOiXO2aPkuZaFiwv/6AXJdIADgx8T7eOwvJfBBoqg8="
    },
-   "alicloud": {
--    "hash": "sha256-YD9q4sjX9Bmp1k6MIy7EKIT2fY0e9Mb939hJ5w1Hh2Y=",
-+    "hash": "sha256-Zi4oymePLOW6NgEE8aHlEo7rStz2GPNFSSUl9LUr7OU=",
-     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
-     "owner": "aliyun",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v1.217.2",
-+    "rev": "v1.219.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
+   "buildkite": {
+-    "hash": "sha256-3r2vxoPRTehKTswcNoAkVKuLbo6OFuyLy1WEyjw2zO8=",
++    "hash": "sha256-zhltbz9mlHVJI4R8RSS6UyyfeopgK62BJzQfl3VtIfE=",
+     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
+     "owner": "buildkite",
+     "repo": "terraform-provider-buildkite",
+-    "rev": "v1.5.0",
++    "rev": "v1.5.2",
+     "spdx": "MIT",
+-    "vendorHash": "sha256-21OyBnW86A3Tm0OAHilCM+pgJcgx2a+P9up3/jeA8qg="
++    "vendorHash": "sha256-LKATx/5jjQCyaOUDFQNka3tWMH5DbEKNhrfYlyzDPKc="
    },
+   "checkly": {
+     "hash": "sha256-Wxw87/9BG/bTDGqgKdle6WF38oDoHkrc0HIKjJlaQOQ=",

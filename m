@@ -1,34 +1,22 @@
-From: "51k34" <51k34@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Pineflash
-Date: Thu, 21 Mar 2024 13:14:22 +0000
-Message-ID: <297715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.symspellpy: fix tests for python 3.12
+Date: Thu, 21 Mar 2024 13:18:53 +0000
+Message-ID: <297713.rc1533892109@nixpkgs.nixlore.dev>
+In-Reply-To: <297713.patch.bd2513afae72@nixpkgs.nixlore.dev>
+References: <297713@nixpkgs.nixlore.dev> <297713.patch.bd2513afae72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297715
-X-GitHub-Login: 51k34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297713#discussion_r1533892109
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/python-modules/symspellpy/default.nix b/pkgs/development/python-modules/symspellpy/default.nix
+> @@ -31,6 +32,13 @@ buildPythonPackage rec {
+>        url = "https://patch-diff.githubusercontent.com/raw/mammothb/symspellpy/pull/150.patch";
+>        hash = "sha256-mdUJMrcPv5zczIRP+8u5vicz2IE1AUN3YP0+zg3jqZg=";
+>      })
+> +  ] ++ lib.optionals (pythonAtLeast "3.12") [
 
-A utility for the Pinecil v1 & v2 smart soldering irons from pine64.
-The utility makes it possible to upgrade the firmware, and also install custom boot logo art. But upgrading firmware is the main feature.
-
-**Metadata** 
-
-* homepage URL: https://spagett1.github.io/pineflash/
-* source URL: https://github.com/Spagett1/pineflash/releases
-* build from source: https://github.com/Spagett1/PineFlash?tab=readme-ov-file#building_construction-build-from-code
-* license: GPLv2
-* platforms: Linux, Windows and macOS
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/297715
+Can this be applied unconditionally?

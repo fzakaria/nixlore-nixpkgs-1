@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] doc: write improved documentation for nixosOptionsDoc
-Date: Thu, 21 Mar 2024 15:07:18 +0000
-Message-ID: <295279.merged.1711033638@nixpkgs.nixlore.dev>
+Date: Thu, 21 Mar 2024 16:26:54 +0000
+Message-ID: <295279.c2012888786@nixpkgs.nixlore.dev>
 In-Reply-To: <295279@nixpkgs.nixlore.dev>
 References: <295279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295279#issuecomment-2012888786
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a21db7be899fd0c12be15b690c79acf493feeee.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2024-03-21-documentation-team-meeting-notes-114/41957/1

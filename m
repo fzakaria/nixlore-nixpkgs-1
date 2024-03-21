@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palp: 2.20 -> 2.21
-Date: Thu, 21 Mar 2024 17:00:59 +0000
-Message-ID: <295019.merged.1711040459@nixpkgs.nixlore.dev>
-In-Reply-To: <295019@nixpkgs.nixlore.dev>
-References: <295019@nixpkgs.nixlore.dev>
+Subject: Re: Request: Enable intel-xe-kmd for mesa
+Date: Thu, 21 Mar 2024 19:10:05 +0000
+Message-ID: <294788.c2013379579@nixpkgs.nixlore.dev>
+In-Reply-To: <294788@nixpkgs.nixlore.dev>
+References: <294788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295019
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294788#issuecomment-2013379579
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0b0a60771befed076cd75ce17ef90bcf2284337.
+Changing the flag doesn't change any ABI so a rebuild isn't forced.
+
+Try overriding `hardware.opengl.package` with mesa with this option and rebooting.

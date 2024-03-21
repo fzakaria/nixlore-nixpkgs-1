@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Talleyrand-34" <Talleyrand-34@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lacus: init at 1.8.0
-Date: Thu, 21 Mar 2024 16:50:30 +0000
-Message-ID: <297675.merged.1711039830@nixpkgs.nixlore.dev>
-In-Reply-To: <297675@nixpkgs.nixlore.dev>
-References: <297675@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild error when using Fish due to env variables
+Date: Thu, 21 Mar 2024 16:51:36 +0000
+Message-ID: <297651.c2012986878@nixpkgs.nixlore.dev>
+In-Reply-To: <297651@nixpkgs.nixlore.dev>
+References: <297651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297675
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297651#issuecomment-2012986878
+X-GitHub-Login: Talleyrand-34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d1f846ef1bd6a3f1c805533e40f682a9fb991bb.
+Sorry, writing i made a typing mistake due to the font. 
+Nevertheless, that does not invalidate the fact that 
+``` nix
+nixos-rebuild build-vm -I nixos-config=./configuration.nix
+```
+fails that fish fails

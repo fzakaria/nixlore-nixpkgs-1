@@ -1,49 +1,62 @@
-From: "Antiarchitect" <Antiarchitect@users.noreply.github.com>
+From: "Andrey Voronkov" <andrey.voronkov@sbermarket.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Backport mattermost-desktop 5.5.1 -> 5.7.0 to release 23.11
-Date: Thu, 21 Mar 2024 14:22:24 +0000
-Message-ID: <297733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mattermost-desktop 5.5.0 -> 5.6.0
+Date: Thu, 21 Mar 2024 14:22:25 +0000
+Message-ID: <297733.patch.8017d803b75a@nixpkgs.nixlore.dev>
+In-Reply-To: <297733@nixpkgs.nixlore.dev>
+References: <297733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297733/commits/8017d803b75a36adee53ecc2f7da503d06cb172a
 X-GitHub-Login: Antiarchitect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport `mattermost-desktop` update to 5.7.0 with `electron` update to 28.x due `electron 26` EOL
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Andrey Voronkov <andrey.voronkov@sbermarket.ru>
+(cherry picked from commit d1c8a07d3ff80376ba2055d77734d9a39abd90d2)
 ---
+ .../instant-messengers/mattermost-desktop/default.nix  | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297733
-base-commit: f091af045dff8347d66d186a62d42aceff159456
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+index 56bc542d4206..046c3344b97b 100644
+--- a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+@@ -1,24 +1,24 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, electron_26
++, electron_28
+ , makeWrapper
+ }:
+ 
+ let
+ 
+   pname = "mattermost-desktop";
+-  version = "5.5.1";
++  version = "5.6.0";
+ 
+   srcs = {
+     "x86_64-linux" = {
+       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-x64.tar.gz";
+-      hash = "sha256-bRiO5gYM7nrnkbHBP3B9zAK2YV5POkc3stEsbZJ48VA=";
++      hash = "sha256-KUF/zH18X+RS8AICBv53JTBpcaokzo92psyoQNmLF/Q=";
+     };
+ 
+     "aarch64-linux" = {
+       url = "https://releases.mattermost.com/desktop/${version}/${pname}-${version}-linux-arm64.tar.gz";
+-      hash = "sha256-Z4U6Jbwasra69QPHJ9/7WwMSxh0O9r4QIe/xC3WRf4w=";
++      hash = "sha256-Zl5PalAles39qSMtt1cytfu4Mheud4+8TTkt7Ohdf/o=";
+     };
+   };
+ 
+@@ -52,7 +52,7 @@ stdenv.mkDerivation {
+     substituteInPlace $out/share/applications/Mattermost.desktop \
+       --replace /share/mattermost-desktop/mattermost-desktop /bin/mattermost-desktop
+ 
+-    makeWrapper ${electron_26}/bin/electron $out/bin/${pname} \
++    makeWrapper ${electron_28}/bin/electron $out/bin/${pname} \
+       --add-flags $out/share/${pname}/app.asar
+ 
+     runHook postInstall

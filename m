@@ -1,66 +1,56 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.html2text: 2020.1.16 -> 2024.2.26
-Date: Thu, 21 Mar 2024 12:43:23 +0000
-Message-ID: <297707.patch.97d976bb60d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rss2email: fix tests with html2text 2024.2.25
+Date: Thu, 21 Mar 2024 12:43:24 +0000
+Message-ID: <297707.patch.58ea73f6a42d@nixpkgs.nixlore.dev>
 In-Reply-To: <297707@nixpkgs.nixlore.dev>
 References: <297707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297707/commits/97d976bb60d630c75afbc1f2921bbd8f0f72a7ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297707/commits/58ea73f6a42d6c796e9ff1d9aabfde027a3cef49
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Alir3z4/html2text/compare/refs/tags/2020.1.16...2024.2.26
-
-Changelog: https://github.com/Alir3z4/html2text/blob/refs/tags/2024.2.26/ChangeLog.rst
 ---
- .../python-modules/html2text/default.nix          | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ .../feedreaders/rss2email/default.nix         | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/html2text/default.nix b/pkgs/development/python-modules/html2text/default.nix
-index 2d814e4ebfac..bda7879eab0a 100644
---- a/pkgs/development/python-modules/html2text/default.nix
-+++ b/pkgs/development/python-modules/html2text/default.nix
-@@ -3,29 +3,36 @@
- , fetchFromGitHub
- , pythonOlder
- , pytestCheckHook
-+, setuptools
- }:
+diff --git a/pkgs/applications/networking/feedreaders/rss2email/default.nix b/pkgs/applications/networking/feedreaders/rss2email/default.nix
+index b9e903c236a5..3feabb49602d 100644
+--- a/pkgs/applications/networking/feedreaders/rss2email/default.nix
++++ b/pkgs/applications/networking/feedreaders/rss2email/default.nix
+@@ -1,4 +1,9 @@
+-{ pythonPackages, fetchurl, lib, nixosTests }:
++{ lib
++, pythonPackages
++, fetchPypi
++, fetchpatch2
++, nixosTests
++}:
  
- buildPythonPackage rec {
-   pname = "html2text";
-   version = "2024.2.26";
--  format = "setuptools";
--  disabled = pythonOlder "3.5";
-+  pyproject = true;
-+  disabled = pythonOlder "3.8";
+ with pythonPackages;
  
-   src = fetchFromGitHub {
-     owner = "Alir3z4";
--    repo = pname;
-+    repo = "html2text";
-     rev = "refs/tags/${version}";
-     sha256 = "sha256-1CLkTFR+/XQ428WjMF7wliyAG6CB+n8JSsLDdLHPO7I=";
+@@ -9,11 +14,19 @@ buildPythonApplication rec {
+   propagatedBuildInputs = [ feedparser html2text ];
+   nativeCheckInputs = [ beautifulsoup4 ];
+ 
+-  src = fetchurl {
+-    url = "mirror://pypi/r/rss2email/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-RwORS2PHquxBZLNKqCJtR5XX4SHqPCb/Fn+Y68dfI/g=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-RwORS2PHquxBZLNKqCJtR5XX4SHqPCb/Fn+Y68dfI/g=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
++  patches = [
++    (fetchpatch2 {
++      name = "html2text-2024.2.25-compat.patch";
++      url = "https://github.com/rss2email/rss2email/commit/b5c0e78006c2db6929b5ff50e8529de58a00412a.patch";
++      hash = "sha256-edmsi3I0acx5iF9xoAS9deSexqW2UtWZR/L7CgeZs/M=";
++    })
 +  ];
 +
-   nativeCheckInputs = [ pytestCheckHook ];
+   outputs = [ "out" "man" "doc" ];
  
-   pythonImportsCheck = [ "html2text" ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/Alir3z4/html2text/blob/${src.rev}/ChangeLog.rst";
-     description = "Turn HTML into equivalent Markdown-structured text";
--    mainProgram = "html2text";
-     homepage = "https://github.com/Alir3z4/html2text/";
-     license = licenses.gpl3Only;
-+    mainProgram = "html2text";
-+    maintainers = [ ];
-   };
- }
+   postPatch = ''

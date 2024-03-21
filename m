@@ -1,26 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: jfsutils: not reproducible
-Date: Thu, 21 Mar 2024 12:07:24 +0000
-Message-ID: <276433.c2012102867@nixpkgs.nixlore.dev>
+Date: Thu, 21 Mar 2024 12:45:18 +0000
+Message-ID: <276433.c2012193464@nixpkgs.nixlore.dev>
 In-Reply-To: <276433@nixpkgs.nixlore.dev>
 References: <276433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276433#issuecomment-2012102867
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276433#issuecomment-2012193464
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting! I'm afraid it's still rare on my laptop.
+Reproduced with gcc+binutils built with `-ftrivial-auto-var-init=zero`, and also with `graphene-hardened-malloc` & `libfaketime`
 
-If you want to dig deeper it might be interesting to understand better where in the build process the nondeterminism is introduced. For example, you could add:
+![image](https://github.com/NixOS/nixpkgs/assets/54859825/2713db14-2005-433b-a96f-97d45936095e)
 
-```
-  postBuild = ''
-    echo 'XXXX'
-    md5sum mkfs/mkfs.o
-    strings mkfs/mkfs.o | grep main.cold
-  '';
-```
-to pkgs/tools/filesystems/jfsutils/default.nix and see if that file is created inconsistently, or is post-processed inconsistently somehow.
+I think this is also reproduces with `llvmPackages_{15,16,17}.stdenv`

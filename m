@@ -1,12 +1,12 @@
 From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aprx: init at 2.9.1-unstable-2021-09-21
-Date: Thu, 21 Mar 2024 06:44:00 +0000
-Message-ID: <293890.rc1533317765@nixpkgs.nixlore.dev>
-In-Reply-To: <293890.rc1518813769@nixpkgs.nixlore.dev>
-References: <293890@nixpkgs.nixlore.dev> <293890.rc1518813769@nixpkgs.nixlore.dev>
+Date: Thu, 21 Mar 2024 06:44:24 +0000
+Message-ID: <293890.rc1533318063@nixpkgs.nixlore.dev>
+In-Reply-To: <293890.rc1518815620@nixpkgs.nixlore.dev>
+References: <293890@nixpkgs.nixlore.dev> <293890.rc1518815620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293890#discussion_r1533317765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293890#discussion_r1533318063
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,49 @@
 > [...]
 > +
-> +  nativeBuildInputs = [ installShellFiles ];
-> +
 > +  buildInputs = [ perl ];
 > +
 > +  CFLAGS = "-fcommon -O2";
 > +
 > +  configureFlags = [ "--with-erlangstorage" ];
+> +
+> +  installPhase = ''
 
-Opting to keep this as-is
+This works and was incorporated into the most recent fixup

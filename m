@@ -1,42 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.dvc-http: add missing input
-Date: Thu, 21 Mar 2024 20:29:33 +0000
-Message-ID: <297816.patch.dcb9d490214f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.dvc-http: refactor
+Date: Thu, 21 Mar 2024 20:29:34 +0000
+Message-ID: <297816.patch.9f0055a3c2c7@nixpkgs.nixlore.dev>
 In-Reply-To: <297816@nixpkgs.nixlore.dev>
 References: <297816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297816/commits/dcb9d490214f6a661c8aa72caca2a7b1fc37c341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297816/commits/9f0055a3c2c741ed952e66ffb9f454cbf4e9fbda
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dvc-http/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/dvc-http/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dvc-http/default.nix b/pkgs/development/python-modules/dvc-http/default.nix
-index efe97c502cec..787821218cbe 100644
+index 787821218cbe..48fb723cbc54 100644
 --- a/pkgs/development/python-modules/dvc-http/default.nix
 +++ b/pkgs/development/python-modules/dvc-http/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , dvc-objects
- , fsspec
-+, funcy
- , pythonOlder
- , pythonRelaxDepsHook
- , setuptools-scm
-@@ -28,9 +29,10 @@ buildPythonPackage rec {
+@@ -13,22 +13,22 @@
+ buildPythonPackage rec {
+   pname = "dvc-http";
+   version = "2.32.0";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "iterative";
+-    repo = pname;
++    repo = "dvc-http";
+     rev = "refs/tags/${version}";
+     hash = "sha256-ru/hOFv/RcS/7SBpTJU8xFxdllmaiH4dV1ouS6GGKkY=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools-scm
    ];
  
-   propagatedBuildInputs = [
-+    aiohttp-retry
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp-retry
      dvc-objects
      fsspec
--    aiohttp-retry
-+    funcy
-   ];
- 
-   # Currently it's not possible to run the tests

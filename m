@@ -1,16 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastnetmon-advanced: 2.0.358 -> 2.0.362
-Date: Thu, 21 Mar 2024 14:24:17 +0000
-Message-ID: <297411.c2012436823@nixpkgs.nixlore.dev>
-In-Reply-To: <297411@nixpkgs.nixlore.dev>
-References: <297411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jnv: init at 0.1.2
+Date: Thu, 21 Mar 2024 14:26:41 +0000
+Message-ID: <297476.c2012442675@nixpkgs.nixlore.dev>
+In-Reply-To: <297476@nixpkgs.nixlore.dev>
+References: <297476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297411#issuecomment-2012436823
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297476#issuecomment-2012442675
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #297734
+Should have looked here before starting off on my own.
+My code here in case it is helpful
+(I did get https://github.com/ynqa/jnv/pull/11 merged upstream to simplify packaging...):
+https://github.com/NixOS/nixpkgs/compare/master...nshalman:nixpkgs:jnv

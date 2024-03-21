@@ -1,49 +1,62 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "Joshua Campbell" <me@joshuadcampbell.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] davinci-resolve: add updateScript
-Date: Thu, 21 Mar 2024 05:49:33 +0000
-Message-ID: <297627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davinci-resolve: add updateScript
+Date: Thu, 21 Mar 2024 05:49:34 +0000
+Message-ID: <297627.patch.e11b9dd5fda5@nixpkgs.nixlore.dev>
+In-Reply-To: <297627@nixpkgs.nixlore.dev>
+References: <297627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297627/commits/e11b9dd5fda5cffc1b0b73ee993df798ac264775
 X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Looking to add an updateScript for davinci-resolve and davinci-resolve-studio. It seems to work fine for each package separately so I think its fine but open to discussion if there is a better way to approach this. 😄
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/davinci-resolve/default.nix         | 26 ++++++++++++++++++-
+ 1 file changed, 25 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297627
-base-commit: 4b164e2b03ceb279994202550a78b292a933ccf1
+diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+index bb631909872c..bca8bc1e48ed 100644
+--- a/pkgs/applications/video/davinci-resolve/default.nix
++++ b/pkgs/applications/video/davinci-resolve/default.nix
+@@ -25,6 +25,9 @@
+ , jq
+ 
+ , studioVariant ? false
++
++, common-updater-scripts
++, writeShellApplication
+ }:
+ 
+ let
+@@ -251,7 +254,28 @@ buildFHSEnv {
+     ''
+   }";
+ 
+-  passthru = { inherit davinci; };
++  passthru = {
++    inherit davinci;
++    updateScript = lib.getExe (writeShellApplication {
++      name = "update-davinci-resolve";
++      runtimeInputs = [ curl jq common-updater-scripts ];
++      text = ''
++        set -o errexit
++        drv=pkgs/applications/video/davinci-resolve/default.nix
++        currentVersion=${lib.escapeShellArg davinci.version}
++        downloadsJSON="$(curl --fail --silent https://www.blackmagicdesign.com/api/support/us/downloads.json)"
++
++        latestLinuxVersion="$(echo "$downloadsJSON" | jq '[.downloads[] | select(.urls.Linux) | .urls.Linux[] | select(.downloadTitle | test("DaVinci Resolve")) | .downloadTitle]' | grep -oP 'DaVinci Resolve \K\d+\.\d+\.\d+' | sort | tail -n 1)"
++        update-source-version davinci-resolve "$latestLinuxVersion" --source-key=davinci.src
++
++        # Since the standard and studio both use the same version we need to reset it before updating studio
++        sed -i -e "s/""$latestLinuxVersion""/""$currentVersion""/" "$drv"
++
++        latestStudioLinuxVersion="$(echo "$downloadsJSON" | jq '[.downloads[] | select(.urls.Linux) | .urls.Linux[] | select(.downloadTitle | test("DaVinci Resolve")) | .downloadTitle]' | grep -oP 'DaVinci Resolve Studio \K\d+\.\d+\.\d+' | sort | tail -n 1)"
++        update-source-version davinci-resolve-studio "$latestStudioLinuxVersion" --source-key=davinci.src
++      '';
++    });
++  };
+ 
+   meta = with lib; {
+     description = "Professional video editing, color, effects and audio post-processing";

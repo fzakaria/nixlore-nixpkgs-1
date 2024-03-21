@@ -1,93 +1,130 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.trafilatura: refactor
-Date: Thu, 21 Mar 2024 00:35:55 +0000
-Message-ID: <297585.patch.b17002c524f0@nixpkgs.nixlore.dev>
-In-Reply-To: <297585@nixpkgs.nixlore.dev>
-References: <297585@nixpkgs.nixlore.dev>
+Subject: Package request: `megacmd` for darwin
+Date: Thu, 21 Mar 2024 00:36:16 +0000
+Message-ID: <297586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297585/commits/b17002c524f0a559654892323a8130cef2043364
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297586
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/trafilatura/default.nix    | 29 +++++++++++++------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/megacmd/default.nix
 
-diff --git a/pkgs/development/python-modules/trafilatura/default.nix b/pkgs/development/python-modules/trafilatura/default.nix
-index 35f1109eacba..cdfbf4b04600 100644
---- a/pkgs/development/python-modules/trafilatura/default.nix
-+++ b/pkgs/development/python-modules/trafilatura/default.nix
-@@ -10,20 +10,25 @@
- , justext
- , lxml
- , urllib3
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "trafilatura";
-   version = "1.8.0";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-6lSHXtJPPq+vGZuKD4m1g1x880NzPDLvvEr50wV6j3I=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     certifi
-     charset-normalizer
-@@ -34,10 +39,12 @@ buildPythonPackage rec {
-     urllib3
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
--  # disable tests that require an internet connection
-   disabledTests = [
-+    # Disable tests that require an internet connection
-     "test_download"
-     "test_fetch"
-     "test_redirection"
-@@ -51,18 +58,22 @@ buildPythonPackage rec {
-   # patch out gui cli because it is not supported in this packaging
-   # nixify path to the trafilatura binary in the test suite
-   postPatch = ''
--    substituteInPlace setup.py --replace '"trafilatura_gui=trafilatura.gui:main",' ""
--    substituteInPlace tests/cli_tests.py --replace "trafilatura_bin = 'trafilatura'" "trafilatura_bin = '$out/bin/trafilatura'"
-+    substituteInPlace setup.py \
-+      --replace-fail '"trafilatura_gui=trafilatura.gui:main",' ""
-+    substituteInPlace tests/cli_tests.py \
-+      --replace-fail "trafilatura_bin = 'trafilatura'" "trafilatura_bin = '$out/bin/trafilatura'"
-   '';
- 
--  pythonImportsCheck = [ "trafilatura" ];
-+  pythonImportsCheck = [
-+    "trafilatura"
-+  ];
- 
-   meta = with lib; {
-     description = "Python package and command-line tool designed to gather text on the Web";
--    mainProgram = "trafilatura";
-     homepage = "https://trafilatura.readthedocs.io";
-     changelog = "https://github.com/adbar/trafilatura/blob/v${version}/HISTORY.md";
--    license = licenses.gpl3Plus;
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ jokatzke ];
-+    mainProgram = "trafilatura";
-   };
- }
+Here is my attempt to make it work for darwin, but it fails to build:
+
+```nix
+{ lib
+, stdenv
+, autoreconfHook
+, c-ares
+, cryptopp
+, curl
+, fetchFromGitHub
+  # build fails with latest ffmpeg, see https://github.com/meganz/MEGAcmd/issues/523.
+  # to be re-enabled when patch available
+  # , ffmpeg
+, gcc-unwrapped
+, libmediainfo
+, libraw
+, libsodium
+, libuv
+, libzen
+, pcre-cpp
+, pkg-config
+, readline
+, sqlite
+, darwin
+}:
+
+let
+  version = "1.6.3";
+  srcOptions = if stdenv.isLinux then {
+    rev = "${version}_Linux";
+    sha256 = "sha256-JnxfFbM+NyeUrEMok62zlsQIxjrUvLLg4tUTiKPDZFc=";
+  } else {
+    rev = "${version}_macOS";
+    sha256 = "sha256-JnxfFbM+NyeUrEMok62zlsQIxjrUvLLg4tUTiKPDZFc=";
+  };
+in stdenv.mkDerivation rec {
+  pname = "megacmd";
+  inherit version;
+
+  src = fetchFromGitHub {
+    inherit (srcOptions) rev sha256;
+    owner = "meganz";
+    repo = "MEGAcmd";
+    fetchSubmodules = true;
+  };
+
+  enableParallelBuilding = true;
+  nativeBuildInputs = [ autoreconfHook pkg-config ];
+
+  buildInputs = [
+    c-ares
+    cryptopp
+    curl
+    # ffmpeg
+    gcc-unwrapped
+    libmediainfo
+    libraw
+    libsodium
+    libuv
+    libzen
+    pcre-cpp
+    readline
+    sqlite
+  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+    CoreFoundation
+    CoreServices
+    SystemConfiguration
+    Cocoa
+    DiskArbitration
+  ]);
+
+  configureFlags = [
+    "--disable-curl-checks"
+    "--disable-examples"
+    "--with-cares"
+    "--with-cryptopp"
+    "--with-curl"
+    # "--with-ffmpeg"
+    "--without-freeimage" # disabled as freeimage is insecure
+    "--with-libmediainfo"
+    "--with-libuv"
+    "--with-libzen"
+    "--with-pcre"
+    "--with-readline"
+    "--with-sodium"
+    "--with-termcap"
+  ];
+
+  patchPhase = ''
+    # set libtool flag --tag=CXX for both linux and darwin
+    sed -i -r 'N;N;N;s/if LINUX\n(A.*?")\nendif/\1/' sdk/Makefile.am
+  '';
+
+  meta = with lib; {
+    description = "MEGA Command Line Interactive and Scriptable Application";
+    homepage = "https://mega.io/cmd";
+    license = with licenses; [ bsd2 gpl3Only ];
+    platforms = platforms.darwin ++ platforms.linux;
+    maintainers = with maintainers; [ lunik1 ];
+  };
+}
+```
+
+It fails during compiling. It complains that the type `MacFileSystemAccess` is undeclared. It is declared in `sdk/include/mega/osx/megafs.h` and defined in `sdk/src/fs.cpp`, but those files are not added to the compiling commands.
+
+@lunik1 I would appreciate it very much if you could add darwin support to that package. Thank you!
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297586

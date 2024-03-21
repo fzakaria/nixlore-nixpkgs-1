@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] magic-vlsi: 8.3.464 -> 8.3.465
-Date: Thu, 21 Mar 2024 00:54:57 +0000
-Message-ID: <297594.patch.b6b642911e5c@nixpkgs.nixlore.dev>
-In-Reply-To: <297594@nixpkgs.nixlore.dev>
-References: <297594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jaraco-test: 5.3.0 -> 5.4.0
+Date: Thu, 21 Mar 2024 01:03:35 +0000
+Message-ID: <297588.rc1533111032@nixpkgs.nixlore.dev>
+In-Reply-To: <297588.patch.0d21a26bc84d@nixpkgs.nixlore.dev>
+References: <297588@nixpkgs.nixlore.dev> <297588.patch.0d21a26bc84d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297594/commits/b6b642911e5c1062c7776f0fe2ffb46b42eee523
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297588#discussion_r1533111032
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/magic-vlsi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/jaraco-test/default.nix b/pkgs/development/python-modules/jaraco-test/default.nix
+> @@ -14,15 +14,15 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "jaraco-test";
+> -  version = "5.3.0";
+> +  version = "5.4.0";
+>    format = "pyproject";
 
-diff --git a/pkgs/applications/science/electronics/magic-vlsi/default.nix b/pkgs/applications/science/electronics/magic-vlsi/default.nix
-index 50be90716e09..5fc4b0036f9f 100644
---- a/pkgs/applications/science/electronics/magic-vlsi/default.nix
-+++ b/pkgs/applications/science/electronics/magic-vlsi/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "magic-vlsi";
--  version = "8.3.464";
-+  version = "8.3.465";
- 
-   src = fetchurl {
-     url    = "http://opencircuitdesign.com/magic/archive/magic-${version}.tgz";
--    sha256 = "sha256-ICXFskoB/mqKPgjWeIoJ81H2eg4dPSj0bHY7S5/A858=";
-+    sha256 = "sha256-cb9A8rpjD3x3fJo+xexlyzn+/3M5iUJmSoBraom9zd8=";
-   };
- 
-   nativeBuildInputs = [ python3 ];
+```suggestion
+  pyproject = true;
+```

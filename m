@@ -1,51 +1,95 @@
-From: "johnnywalker" <johnnywalker@users.noreply.github.com>
+From: "Johnny Walker" <jwalker@designsforhealth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prefetch-npm-deps: check response status and fail on error
-Date: Thu, 21 Mar 2024 22:45:25 +0000
-Message-ID: <297863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix: check response status and fail if error returned
+Date: Thu, 21 Mar 2024 22:45:26 +0000
+Message-ID: <297863.patch.84ffd19bf304@nixpkgs.nixlore.dev>
+In-Reply-To: <297863@nixpkgs.nixlore.dev>
+References: <297863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297863/commits/84ffd19bf304e9fabf96faa38147621dd53d8c1d
 X-GitHub-Login: johnnywalker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Check response status when fetching dependencies via `prefetch-npm-deps`. Fail if request is not successful.
-
-Closes https://github.com/NixOS/nixpkgs/issues/297860
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../node/fetch-npm-deps/src/util.rs           | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297863
-base-commit: f0ffef50494f1e45800f593c65cb593dcb80b0de
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/util.rs b/pkgs/build-support/node/fetch-npm-deps/src/util.rs
+index 023ba56793b9..36e2333a3e1a 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/src/util.rs
++++ b/pkgs/build-support/node/fetch-npm-deps/src/util.rs
+@@ -1,3 +1,4 @@
++use anyhow::bail;
+ use backoff::{retry, ExponentialBackoff};
+ use data_encoding::BASE64;
+ use digest::Digest;
+@@ -5,6 +6,7 @@ use isahc::{
+     config::{CaCertificate, Configurable, RedirectPolicy, SslOption},
+     Body, Request, RequestExt,
+ };
++use log::info;
+ use nix_nar::{Encoder, NarError};
+ use serde_json::{Map, Value};
+ use sha2::Sha256;
+@@ -15,7 +17,7 @@ use std::{
+ };
+ use url::Url;
+ 
+-pub fn get_url(url: &Url) -> Result<Body, isahc::Error> {
++pub fn get_url(url: &Url) -> Result<Body, anyhow::Error> {
+     let mut request = Request::get(url.as_str()).redirect_policy(RedirectPolicy::Limit(10));
+ 
+     // Respect SSL_CERT_FILE if environment variable exists
+@@ -37,16 +39,27 @@ pub fn get_url(url: &Url) -> Result<Body, isahc::Error> {
+         if let Ok(npm_tokens) = env::var("NIX_NPM_TOKENS") {
+             if let Ok(tokens) = serde_json::from_str::<Map<String, Value>>(&npm_tokens) {
+                 if let Some(token) = tokens.get(host).and_then(serde_json::Value::as_str) {
++                    info!("Found NPM token for {}. Adding authorization header to request.", host);
+                     request = request.header("Authorization", format!("Bearer {token}"));
+                 }
+             }
+         }
+     }
+ 
+-    Ok(request.body(())?.send()?.into_body())
++    let res = request.body(())?.send()?;
++    if !res.status().is_success() {
++        if res.status().is_client_error() {
++            bail!("Client error: {}", res.status());
++        }
++        if res.status().is_server_error() {
++            bail!("Server error: {}", res.status());
++        }
++        bail!("{}", res.status());
++    }
++    Ok(res.into_body())
+ }
+ 
+-pub fn get_url_body_with_retry(url: &Url) -> Result<Vec<u8>, isahc::Error> {
++pub fn get_url_body_with_retry(url: &Url) -> Result<Vec<u8>, anyhow::Error> {
+     retry(ExponentialBackoff::default(), || {
+         get_url(url)
+             .and_then(|mut body| {
+@@ -56,12 +69,15 @@ pub fn get_url_body_with_retry(url: &Url) -> Result<Vec<u8>, isahc::Error> {
+ 
+                 Ok(buf)
+             })
+-            .map_err(|err| {
+-                if err.is_network() || err.is_timeout() {
+-                    backoff::Error::transient(err)
+-                } else {
+-                    backoff::Error::permanent(err)
++            .map_err(|err| match err.downcast_ref::<isahc::Error>() {
++                Some(isahc_err) => {
++                    if isahc_err.is_network() || isahc_err.is_timeout() {
++                        backoff::Error::transient(err)
++                    } else {
++                        backoff::Error::permanent(err)
++                    }
+                 }
++                None => backoff::Error::permanent(err),
+             })
+     })
+     .map_err(|backoff_err| match backoff_err {

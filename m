@@ -1,52 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uwhoisd: init at 0.1.0-unstable-2024-02-24
-Date: Thu, 21 Mar 2024 20:16:46 +0000
-Message-ID: <297813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uwhoisd: init at 0.1.0-unstable-2024-02-24
+Date: Thu, 21 Mar 2024 20:16:47 +0000
+Message-ID: <297813.patch.a54c8e2764e3@nixpkgs.nixlore.dev>
+In-Reply-To: <297813@nixpkgs.nixlore.dev>
+References: <297813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297813/commits/a54c8e2764e38625119dcf291dbf48299004ec23
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Universal WHOIS proxy server
 
 https://github.com/Lookyloo/uwhoisd
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/uw/uwhoisd/package.nix | 45 +++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/uw/uwhoisd/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297813
-base-commit: 0de923affe4f251f1a53742cdf2a684e9c3232de
+diff --git a/pkgs/by-name/uw/uwhoisd/package.nix b/pkgs/by-name/uw/uwhoisd/package.nix
+new file mode 100644
+index 000000000000..2fb31c23669d
+--- /dev/null
++++ b/pkgs/by-name/uw/uwhoisd/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "uwhoisd";
++  version = "0.1.0-unstable-2024-02-24";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Lookyloo";
++    repo = "uwhoisd";
++    rev = "31ce5e83b8fcf200098fd5120d9c856f3f80e3f7";
++    hash = "sha256-lnPGKF9pJ2NFIsx4HFdRip6R+vGVr9TYzvU89iwBc5g=";
++  };
++
++  pythonRelaxDeps = [
++    "beautifulsoup4"
++    "tornado"
++  ];
++
++  build-system = with python3.pkgs; [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    beautifulsoup4
++    publicsuffix2
++    redis
++    tornado
++  ] ++ redis.optional-dependencies.hiredis;
++
++  # Project has no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Universal WHOIS proxy server";
++    homepage = "https://github.com/Lookyloo/uwhoisd";
++    changelog = "https://github.com/Lookyloo/uwhoisd/blob/${version}/ChangeLog";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}

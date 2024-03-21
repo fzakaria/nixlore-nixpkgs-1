@@ -1,15 +1,21 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sl1-to-photon: move to cab404 fork
-Date: Wed, 20 Mar 2024 16:50:26 +0000
-Message-ID: <290362.merged.1710953426@nixpkgs.nixlore.dev>
-In-Reply-To: <290362@nixpkgs.nixlore.dev>
-References: <290362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.7.1 -> 0.8.0
+Date: Thu, 21 Mar 2024 03:04:31 +0000
+Message-ID: <290442.c2011102949@nixpkgs.nixlore.dev>
+In-Reply-To: <290442@nixpkgs.nixlore.dev>
+References: <290442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290362
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290442#issuecomment-2011102949
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea2510720ea9bcbe1a29d0e41cc06c95480256d5.
+> What do you think about adding auto-update to this package?
+> 
+> ```
+> passthru.updateScript = nix-update-script {};
+> ```
+
+As far as I know, `cue` can be auto-updated. Also, packages built with `buildGoModule` can be auto-updated even without `passthru.updateScript`.

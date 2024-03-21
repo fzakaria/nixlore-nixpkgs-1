@@ -1,52 +1,20 @@
-From: "Talleyrand-34" <Talleyrand-34@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild error when using Fish due to env variables
-Date: Thu, 21 Mar 2024 08:29:31 +0000
-Message-ID: <297651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] texlive.withPackages: do not override .out, .all attributes
+Date: Thu, 21 Mar 2024 08:31:27 +0000
+Message-ID: <297652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297651
-X-GitHub-Login: Talleyrand-34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297652
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When i do nixos-rebuild build-vm -I nixos-config=./configuration ignores -I and teakes /etc/nixos/configuration.nix
+Bot-based backport to `release-23.11`, triggered by a label in #296751.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open fish shell
-2. Go no nixos config
-3. (Optional) delete /etc/nixos/configuration.nix
-4. nixos-rebuild build-vm -I nixos-config=./configuration
-5. Error (takes /etc/nixos/configuration is taken or err /etc/nixos/configuration.nix)
-
-### Expected behavior
-A clear and concise description of what you expected to happen.
-result is in /nix/store....
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-As it says on https://wiki.nixos.org/wiki/Fish
-
-'''
-Warning! [As noted in the fish documentation](https://fishshell.com/docs/current/index.html#default-shell), using fish as your *login* shell (referenced in /etc/passwd) may cause issues because fish is not POSIX compliant. In particular, this author found systemd's emergency mode to be completely broken when fish was set as the login shell.
-'''
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
---
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/297651
+GitHub: https://github.com/NixOS/nixpkgs/pull/297652
+base-commit: f091af045dff8347d66d186a62d42aceff159456

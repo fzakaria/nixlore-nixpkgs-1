@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mihomo: init
-Date: Wed, 20 Mar 2024 10:16:14 +0000
-Message-ID: <287966.c2009203231@nixpkgs.nixlore.dev>
-In-Reply-To: <287966@nixpkgs.nixlore.dev>
-References: <287966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jicofo: 1.0-1062 -> 1.0-1075
+Date: Thu, 21 Mar 2024 04:28:17 +0000
+Message-ID: <287678.merged.1710995297@nixpkgs.nixlore.dev>
+In-Reply-To: <287678@nixpkgs.nixlore.dev>
+References: <287678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287966#issuecomment-2009203231
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287678
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3660
+Merged into master as f603cdc2ddf1fe658f1f7a61b28815b7d9b9ab8c.

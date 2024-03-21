@@ -1,130 +1,51 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `megacmd` for darwin
-Date: Thu, 21 Mar 2024 00:36:16 +0000
-Message-ID: <297586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fend: 1.4.3 -> 1.4.5
+Date: Thu, 21 Mar 2024 00:38:11 +0000
+Message-ID: <297587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297586
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297587
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/megacmd/default.nix
+## Description of changes
 
-Here is my attempt to make it work for darwin, but it fails to build:
+Homepage: https://github.com/printfn/fend
+Changelog: https://github.com/printfn/fend/blob/main/CHANGELOG.md
+This update introduces new dependencies `openssl` and `pkg-config`.
+The project is now licensed under `mit` instead of `GPL3`.
+## Things done
 
-```nix
-{ lib
-, stdenv
-, autoreconfHook
-, c-ares
-, cryptopp
-, curl
-, fetchFromGitHub
-  # build fails with latest ffmpeg, see https://github.com/meganz/MEGAcmd/issues/523.
-  # to be re-enabled when patch available
-  # , ffmpeg
-, gcc-unwrapped
-, libmediainfo
-, libraw
-, libsodium
-, libuv
-, libzen
-, pcre-cpp
-, pkg-config
-, readline
-, sqlite
-, darwin
-}:
-
-let
-  version = "1.6.3";
-  srcOptions = if stdenv.isLinux then {
-    rev = "${version}_Linux";
-    sha256 = "sha256-JnxfFbM+NyeUrEMok62zlsQIxjrUvLLg4tUTiKPDZFc=";
-  } else {
-    rev = "${version}_macOS";
-    sha256 = "sha256-JnxfFbM+NyeUrEMok62zlsQIxjrUvLLg4tUTiKPDZFc=";
-  };
-in stdenv.mkDerivation rec {
-  pname = "megacmd";
-  inherit version;
-
-  src = fetchFromGitHub {
-    inherit (srcOptions) rev sha256;
-    owner = "meganz";
-    repo = "MEGAcmd";
-    fetchSubmodules = true;
-  };
-
-  enableParallelBuilding = true;
-  nativeBuildInputs = [ autoreconfHook pkg-config ];
-
-  buildInputs = [
-    c-ares
-    cryptopp
-    curl
-    # ffmpeg
-    gcc-unwrapped
-    libmediainfo
-    libraw
-    libsodium
-    libuv
-    libzen
-    pcre-cpp
-    readline
-    sqlite
-  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-    CoreFoundation
-    CoreServices
-    SystemConfiguration
-    Cocoa
-    DiskArbitration
-  ]);
-
-  configureFlags = [
-    "--disable-curl-checks"
-    "--disable-examples"
-    "--with-cares"
-    "--with-cryptopp"
-    "--with-curl"
-    # "--with-ffmpeg"
-    "--without-freeimage" # disabled as freeimage is insecure
-    "--with-libmediainfo"
-    "--with-libuv"
-    "--with-libzen"
-    "--with-pcre"
-    "--with-readline"
-    "--with-sodium"
-    "--with-termcap"
-  ];
-
-  patchPhase = ''
-    # set libtool flag --tag=CXX for both linux and darwin
-    sed -i -r 'N;N;N;s/if LINUX\n(A.*?")\nendif/\1/' sdk/Makefile.am
-  '';
-
-  meta = with lib; {
-    description = "MEGA Command Line Interactive and Scriptable Application";
-    homepage = "https://mega.io/cmd";
-    license = with licenses; [ bsd2 gpl3Only ];
-    platforms = platforms.darwin ++ platforms.linux;
-    maintainers = with maintainers; [ lunik1 ];
-  };
-}
-```
-
-It fails during compiling. It complains that the type `MacFileSystemAccess` is undeclared. It is declared in `sdk/include/mega/osx/megafs.h` and defined in `sdk/src/fs.cpp`, but those files are not added to the compiling commands.
-
-@lunik1 I would appreciate it very much if you could add darwin support to that package. Thank you!
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/297586
+GitHub: https://github.com/NixOS/nixpkgs/pull/297587
+base-commit: 527e02169ad31ab29f194c329f02e2d664ea0f97

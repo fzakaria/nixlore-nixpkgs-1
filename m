@@ -1,19 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "matt-snider" <matt-snider@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dissent: 0.0.21 -> 0.0.22
-Date: Thu, 21 Mar 2024 09:25:11 +0000
-Message-ID: <297519.r1951400621@nixpkgs.nixlore.dev>
-In-Reply-To: <297519@nixpkgs.nixlore.dev>
-References: <297519@nixpkgs.nixlore.dev>
+Subject: Re: jdt-language-server fails to initialize Gradle workspace
+Date: Thu, 21 Mar 2024 09:25:36 +0000
+Message-ID: <297180.c2011728742@nixpkgs.nixlore.dev>
+In-Reply-To: <297180@nixpkgs.nixlore.dev>
+References: <297180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297519#pullrequestreview-1951400621
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297180#issuecomment-2011728742
+X-GitHub-Login: matt-snider
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@ony I think you are not actually using the current jdt.ls package. I see that because you are executing `jdt-language-server` and this changed in PR #279285. So actually, the PR from @TomaSajt cannot address your issue unless you upgrade.
 
-lgtm, thanks
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+I think you can use your workaround with the override to `jdk17` for now, and eventually, after the PR is merged, update to the new version.

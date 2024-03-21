@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: fix code to generate links for headings in the manual
-Date: Thu, 21 Mar 2024 16:26:54 +0000
-Message-ID: <297687.c2012888826@nixpkgs.nixlore.dev>
-In-Reply-To: <297687@nixpkgs.nixlore.dev>
-References: <297687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] doc: fix and simplify stylesheets for the manuals, fix nrd bug
+Date: Thu, 21 Mar 2024 16:26:55 +0000
+Message-ID: <297609.c2012888873@nixpkgs.nixlore.dev>
+In-Reply-To: <297609@nixpkgs.nixlore.dev>
+References: <297609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297687#issuecomment-2012888826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297609#issuecomment-2012888873
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

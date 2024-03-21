@@ -1,15 +1,27 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yosys: 0.38 -> 0.40
-Date: Thu, 21 Mar 2024 12:12:46 +0000
-Message-ID: <297531.c2012116426@nixpkgs.nixlore.dev>
-In-Reply-To: <297531@nixpkgs.nixlore.dev>
-References: <297531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jnv: init at 0.1.2
+Date: Thu, 21 Mar 2024 12:14:09 +0000
+Message-ID: <297476.rc1533786624@nixpkgs.nixlore.dev>
+In-Reply-To: <297476.patch.623abc9470a2@nixpkgs.nixlore.dev>
+References: <297476@nixpkgs.nixlore.dev> <297476.patch.623abc9470a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297531#issuecomment-2012116426
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297476#discussion_r1533786624
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked yosys-synlig as broken.
+> diff --git a/pkgs/by-name/jn/jnv/package.nix b/pkgs/by-name/jn/jnv/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Interactive JSON filter using jq";
+> +    mainProgram = "jnv";
+> +    homepage = "https://github.com/ynqa/jnv";
+> +    license = with licenses; [ mit ];
+> +    maintainers = with maintainers; [ nealfennimore ];
+> +    platforms = platforms.unix;
+
+Usually we don't set this field since it is auto-set from buildRustPackage.

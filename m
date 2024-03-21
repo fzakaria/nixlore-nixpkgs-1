@@ -1,61 +1,38 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] apacheHttpdPackages.mod_python: add passthru.updateScript
-Date: Thu, 21 Mar 2024 21:49:48 +0000
-Message-ID: <297846.patch.fe949d046efe@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] apacheHttpdPackages.mod_python: unstable-2022-10-18 -> 3.5.0.2
+Date: Thu, 21 Mar 2024 21:49:49 +0000
+Message-ID: <297846.patch.b0477d1e811c@nixpkgs.nixlore.dev>
 In-Reply-To: <297846@nixpkgs.nixlore.dev>
 References: <297846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297846/commits/fe949d046efe36facc87b92b27201e0e27481ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297846/commits/b0477d1e811c9f2de6870cbc763abca07124712d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/grisha/mod_python/blob/3.5.0.2/NEWS
 ---
- .../apache-modules/mod_python/default.nix     | 24 +++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ pkgs/servers/http/apache-modules/mod_python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/http/apache-modules/mod_python/default.nix b/pkgs/servers/http/apache-modules/mod_python/default.nix
-index cb611dfcc605..7cc8c102f593 100644
+index 7cc8c102f593..8b4fcd5d94be 100644
 --- a/pkgs/servers/http/apache-modules/mod_python/default.nix
 +++ b/pkgs/servers/http/apache-modules/mod_python/default.nix
-@@ -1,4 +1,12 @@
--{ lib, stdenv, fetchFromGitHub, apacheHttpd, python3, libintl }:
-+{
-+  apacheHttpd,
-+  fetchFromGitHub,
-+  lib,
-+  libintl,
-+  nix-update-script,
-+  python3,
-+  stdenv,
-+}:
+@@ -10,12 +10,12 @@
  
  stdenv.mkDerivation rec {
    pname = "mod_python";
-@@ -18,13 +26,21 @@ stdenv.mkDerivation rec {
-     "BINDIR=$(out)/bin"
-   ];
+-  version = "unstable-2022-10-18";
++  version = "3.5.0.2";
  
--  passthru = { inherit apacheHttpd; };
-+  buildInputs = [
-+    apacheHttpd
-+    python3
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    libintl
-+  ];
+   src = fetchFromGitHub {
+     owner = "grisha";
+     repo = pname;
+-    rev = "d066b07564d2194839eceb535485eb1ba0c292d8";
++    rev = "refs/tags/${version}";
+     hash = "sha256-EH8wrXqUAOFWyPKfysGeiIezgrVc789RYO4AHeSA6t4=";
+   };
  
--  buildInputs = [ apacheHttpd python3 ]
--    ++ lib.optional stdenv.isDarwin libintl;
-+  passthru = {
-+    inherit apacheHttpd;
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = with lib; {
-     homepage = "https://modpython.org/";
-+    changelog = "https://github.com/grisha/mod_python/blob/${version}/NEWS";
-     description = "An Apache module that embeds the Python interpreter within the server";
-     mainProgram = "mod_python";
-     platforms = platforms.unix;

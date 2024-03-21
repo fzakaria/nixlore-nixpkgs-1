@@ -1,43 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.gto: 1.7.0 -> 1.7.1
-Date: Thu, 21 Mar 2024 20:40:59 +0000
-Message-ID: <297824.patch.74f5fc52059b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.gto: refactor
+Date: Thu, 21 Mar 2024 20:41:00 +0000
+Message-ID: <297824.patch.2a2690c76078@nixpkgs.nixlore.dev>
 In-Reply-To: <297824@nixpkgs.nixlore.dev>
 References: <297824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297824/commits/74f5fc52059ba1bf22d580f940d2d1dd817680e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297824/commits/2a2690c76078f1bd951cde32d24ddb432e7f8c91
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/gto/compare/refs/tags/1.7.0...1.7.1
-
-Changelog: https://github.com/iterative/gto/releases/tag/1.7.1
 ---
- pkgs/development/python-modules/gto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/gto/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/gto/default.nix b/pkgs/development/python-modules/gto/default.nix
-index 35653c3f0291..3db90bd255e6 100644
+index 3db90bd255e6..79347e1ce3d8 100644
 --- a/pkgs/development/python-modules/gto/default.nix
 +++ b/pkgs/development/python-modules/gto/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "gto";
--  version = "1.7.0";
-+  version = "1.7.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = "gto";
-     rev = "refs/tags/${version}";
--    hash = "sha256-dovCItMhPKRSPfbTzM5dbz8hdygqrLdUi6gS4+G10ks=";
-+    hash = "sha256-fUi+/PW05EvgTnoEv1Im1BjZ07VzpZhyW0EjhLUqJGI=";
-   };
+@@ -37,9 +37,9 @@ buildPythonPackage rec {
  
    postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace ', "setuptools_scm_git_archive==1.4.1"' ""
++      --replace-fail ', "setuptools_scm_git_archive==1.4.1"' ""
+     substituteInPlace setup.cfg \
+-      --replace " --cov=gto --cov-report=term-missing --cov-report=xml" ""
++      --replace-fail " --cov=gto --cov-report=term-missing --cov-report=xml" ""
+   '';
+ 
+   nativeBuildInputs = [
+@@ -88,10 +88,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Module for Git Tag Operations";
+-    mainProgram = "gto";
+     homepage = "https://github.com/iterative/gto";
+     changelog = "https://github.com/iterative/gto/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "gto";
+   };
+ }

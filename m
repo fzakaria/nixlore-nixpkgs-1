@@ -1,81 +1,62 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3.11-jedi-language-server (nixpkgs/master)
-Date: Thu, 21 Mar 2024 17:14:20 +0000
-Message-ID: <297771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.nbstripout: 0.6.1 -> 0.7.1; python311Packages.{cram,pytest-cram}: remove
+Date: Thu, 21 Mar 2024 17:18:13 +0000
+Message-ID: <297772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297771
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297772
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the build failure issue after one/some of today's commits with nixpkgs/master
+## Description of changes
+nbstripout: 0.6.1 -> 0.7.1
+Changelog: https://github.com/kynan/nbstripout/releases/tag/0.7.1
+Diff: https://github.com/kynan/nbstripout/compare/0.6.1...0.7.1
 
-### Build log
-```
-error: builder for '/nix/store/7l57swg6fkpk0124kc31qx3ppm3n27lr-python3.11-jedi-language-server-0.41.1-unstable-2023-10-04.drv' failed with exit code 1;
-       last 10 log lines:
-       > FAILED tests/lsp_tests/test_completion.py::test_lsp_completion_class_method - AssertionError:
-       > FAILED tests/lsp_tests/test_completion.py::test_lsp_completion_class_noargs - AssertionError:
-       > FAILED tests/lsp_tests/test_hover.py::test_hover_on_module - AssertionError:
-       > FAILED tests/lsp_tests/test_hover.py::test_hover_on_function - AssertionError:
-       > FAILED tests/lsp_tests/test_hover.py::test_hover_on_class - AssertionError:
-       > FAILED tests/lsp_tests/test_hover.py::test_hover_on_method - AssertionError:
-       > FAILED tests/lsp_tests/test_signature.py::test_signature_help[(-14-0] - AssertionError:
-       > FAILED tests/lsp_tests/test_signature.py::test_signature_help[,-18-1] - AssertionError:
-       > ======================== 10 failed, 42 passed in 22.92s ========================
-       > /nix/store/c8dj731bkcdzhgrpawhc8qvdgls4xfjv-stdenv-linux/setup: line 1578: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/7l57swg6fkpk0124kc31qx3ppm3n27lr-python3.11-jedi-language-server-0.41.1-unstable-2023-10-04.drv'.
-```
-### Additional context
+remove the following packages since they are abandoned.
 
-One of failed tests:
-```
-            expected = {
-                "label": "my_function",
-                "kind": 3,
-                "detail": "def my_function()",
-                "documentation": {
-                    "kind": "markdown",
-                    "value": "```text\nSimple test function.\n```",
-                },
-                "sortText": "v0",
-                "filterText": "my_function",
-                "insertText": "my_function()$0",
-                "insertTextFormat": 2,
-            }
->           assert_that(actual, is_(expected))
-E           AssertionError: 
-E           Expected: <{'label': 'my_function', 'kind': 3, 'detail': 'def my_function()', 'documentation': {'kind': 'markdown', 'value': '```text\nSimple test function.\n```'}, 'sortText': 'v0', 'filterText': '>
-E                but: was <{'label': 'my_function', 'kind': 3, 'detail': 'def my_function()', 'documentation': {'kind': 'markdown', 'value': 'Simple test function.'}, 'sortText': 'v0', 'filterText': 'my_functio>
+- python311Packages.cram
+https://github.com/aiiie/cram
 
-tests/lsp_tests/test_completion.py:72: AssertionError
-__________________________ test_eager_lsp_completion ___________________________
-```
-while original test does not contain this 'text\n...\n' multiline string
-https://github.com/pappasam/jedi-language-server/blob/d64317fca56431c8b82b1ae2a54b09956c380a9b/tests/lsp_tests/test_completion.py#L62
-```
-                "value": "Simple test function.",
-```
-### Notify maintainers
+- python311Packages.pytest-cram
+https://github.com/tbekolay/pytest-cram
 
-@doronbehar @kalekseev
+cc @jluttine
 
-### Metadata
+closes #230164
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-spiage@nixos:~$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05.20240321.13a8da9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `""`
- - nixpkgs: `/nix/store/z9vp5l474dw9skn0scs9aqpbj6iyym0k-source`
-```
----
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/297771
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297772
+base-commit: 13a8da967119594974797df76e0fbf43194303b1

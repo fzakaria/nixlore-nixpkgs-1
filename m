@@ -1,27 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add nixos/ly module and package update
-Date: Thu, 21 Mar 2024 00:55:05 +0000
-Message-ID: <297434.rc1533106708@nixpkgs.nixlore.dev>
-In-Reply-To: <297434.rc1533057892@nixpkgs.nixlore.dev>
-References: <297434@nixpkgs.nixlore.dev> <297434.rc1533057892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wttrbar: 0.9.3 -> 0.9.4
+Date: Thu, 21 Mar 2024 00:57:48 +0000
+Message-ID: <297535.c2010993438@nixpkgs.nixlore.dev>
+In-Reply-To: <297535@nixpkgs.nixlore.dev>
+References: <297535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#discussion_r1533106708
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297535#issuecomment-2010993438
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ly.nix b/nixos/tests/ly.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +with import ../lib/testing-python.nix { inherit system pkgs; };
-> +
-> +let
-> +  inherit (pkgs) lib;
-> +
-> +  tests = {
-> +    default = {
+Result of `nixpkgs-review pr 297535` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-BTW the test is stuck here. Over 15 minutes without any news.
+  1 package built:
+
+- wttrbar

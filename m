@@ -1,49 +1,55 @@
-From: "karitham" <karitham@users.noreply.github.com>
+From: "Karitham" <kar@karitham.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vals: fix repo origin
-Date: Thu, 21 Mar 2024 15:35:56 +0000
-Message-ID: <297746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vals: fix repo origin and upgrade to latest
+Date: Thu, 21 Mar 2024 15:35:57 +0000
+Message-ID: <297746.patch.2df36c1c9b71@nixpkgs.nixlore.dev>
+In-Reply-To: <297746@nixpkgs.nixlore.dev>
+References: <297746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297746/commits/2df36c1c9b71bc990ab7975ece66c48554183659
 X-GitHub-Login: karitham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The repo has migrated, changed it's origin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the vals repo is now part of `helmfile`.
 ---
+ pkgs/tools/security/vals/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297746
-base-commit: 6d3145bb2a13944dd32a24451e84adbdcdef4d87
+diff --git a/pkgs/tools/security/vals/default.nix b/pkgs/tools/security/vals/default.nix
+index c6355bb3683b..ee3a33d0ef96 100644
+--- a/pkgs/tools/security/vals/default.nix
++++ b/pkgs/tools/security/vals/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "vals";
+-  version = "0.33.1";
++  version = "0.35.0";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+-    owner = "variantdev";
++    owner = "helmfile";
+     repo = pname;
+-    sha256 = "sha256-5+yaDcHqOt+bOdQIv4rDJuiR7acbkQvHJEfvc058+b8=";
++    sha256 = "sha256-PH2R39bI357ND3Gf//Fe+xtMGVuqwggT9zZyy/OimmY=";
+   };
+ 
+-  vendorHash = "sha256-Lt6OPA6k+zXIahZR8F36YWruCtUsoQKb/LgzJ5NIcx8=";
++  vendorHash = "sha256-oesPCwDZyJ1Q8LdyEnvAU5sdXFFHdxUP4jXltww8vuk=";
+ 
+   ldflags = [
+     "-s"
+@@ -31,8 +31,8 @@ buildGoModule rec {
+     description = "Helm-like configuration values loader with support for various sources";
+     mainProgram = "vals";
+     license = licenses.asl20;
+-    homepage = "https://github.com/variantdev/vals";
+-    changelog = "https://github.com/variantdev/vals/releases/v${version}";
++    homepage = "https://github.com/helmfile/vals";
++    changelog = "https://github.com/helmfile/vals/releases/v${version}";
+     maintainers = with maintainers; [ stehessel ];
+   };
+ }

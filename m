@@ -1,35 +1,20 @@
-From: "Peter Trotman" <petertrotman@gmail.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add petertrotman
-Date: Thu, 21 Mar 2024 14:46:18 +0000
-Message-ID: <297736.patch.dff059e25eee@nixpkgs.nixlore.dev>
-In-Reply-To: <297736@nixpkgs.nixlore.dev>
-References: <297736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] brave: 1.63.174 -> 1.64.109
+Date: Thu, 21 Mar 2024 14:46:19 +0000
+Message-ID: <297705.r1952455345@nixpkgs.nixlore.dev>
+In-Reply-To: <297705@nixpkgs.nixlore.dev>
+References: <297705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297736/commits/dff059e25eee7aa958c606aeb6b5879ae1c674f0
-X-GitHub-Login: petertrotman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297705#pullrequestreview-1952455345
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0cc7450642b8..011daae740de 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20245,6 +20245,12 @@
-     githubId = 7420227;
-     name = "Peter Tri Ho";
-   };
-+  petertrotman = {
-+    email = "petertrotman@gmail.com";
-+    github = "petertrotman";
-+    githubId = 8298307;
-+    name = "Peter Trotman";
-+  };
-   peterwilli = {
-     email = "peter@codebuffet.co";
-     github = "peterwilli";
+LGTM.
+Did some light browsing, and currently streaming music with it.
+
+Reviewed-by: buckley310 <buckley310@users.noreply.github.com>

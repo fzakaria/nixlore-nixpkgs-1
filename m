@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: 0.35.1 -> 0.36.0
-Date: Thu, 21 Mar 2024 12:24:20 +0000
-Message-ID: <297591.merged.1711023860@nixpkgs.nixlore.dev>
-In-Reply-To: <297591@nixpkgs.nixlore.dev>
-References: <297591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: pin jdk version to jdk17
+Date: Thu, 21 Mar 2024 12:25:00 +0000
+Message-ID: <297556.c2012145973@nixpkgs.nixlore.dev>
+In-Reply-To: <297556@nixpkgs.nixlore.dev>
+References: <297556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297591
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297556#issuecomment-2012145973
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as afdad03a5910ead22bfbc564f9e67a1d67975be8.
+What if we just don't hard-code the java dependency into the package? Maybe we should let the java executable come from the user environment? This seems a bit more robust to me, because the burden of using the right java and gradle version is on the user.
+
+Honestly, I don't use this program, so if you have an idea for a better solution, I think you should open a PR for it.

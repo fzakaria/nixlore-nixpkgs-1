@@ -1,50 +1,78 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] Update apacheHttpdPackages
-Date: Thu, 21 Mar 2024 21:49:35 +0000
-Message-ID: <297846@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] apacheHttpdPackages.mod_ca: add passthru.updateScript
+Date: Thu, 21 Mar 2024 21:49:36 +0000
+Message-ID: <297846.patch.aa0ce1d98aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <297846@nixpkgs.nixlore.dev>
+References: <297846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297846/commits/aa0ce1d98aa3447cea5ce8f2bb7434ecc89be691
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update all Apache modules.
-And add passthru.updateScript when possible.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../http/apache-modules/mod_ca/default.nix    | 32 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297846
-base-commit: 0cb727d0b55b974c6790792a2143eaabb99ba6e1
+diff --git a/pkgs/servers/http/apache-modules/mod_ca/default.nix b/pkgs/servers/http/apache-modules/mod_ca/default.nix
+index a357f0291ce5..06929b6024dd 100644
+--- a/pkgs/servers/http/apache-modules/mod_ca/default.nix
++++ b/pkgs/servers/http/apache-modules/mod_ca/default.nix
+@@ -1,4 +1,15 @@
+-{ lib, stdenv, fetchurl, pkg-config, apacheHttpd, openssl, openldap, apr, aprutil }:
++{
++  apacheHttpd,
++  apr,
++  aprutil,
++  directoryListingUpdater,
++  fetchurl,
++  lib,
++  openldap,
++  openssl,
++  pkg-config,
++  stdenv,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mod_ca";
+@@ -10,24 +21,33 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ apacheHttpd openssl openldap apr aprutil ];
++
++  buildInputs = [
++    apacheHttpd
++    apr
++    aprutil
++    openldap
++    openssl
++  ];
+ 
+   # Note that configureFlags and installFlags are inherited by
+   # the various submodules.
+   #
+-  configureFlags = [
+-    "--with-apxs=${apacheHttpd.dev}/bin/apxs"
+-  ];
++  configureFlags = [ "--with-apxs=${apacheHttpd.dev}/bin/apxs" ];
+ 
+   installFlags = [
+     "INCLUDEDIR=${placeholder "out"}/include"
+     "LIBEXECDIR=${placeholder "out"}/modules"
+   ];
+ 
++  passthru.updateScript = directoryListingUpdater {
++    url = "https://redwax.eu/dist/rs/";
++  };
++
+   meta = with lib; {
+     description = "RedWax CA service module";
+-
+     homepage = "https://redwax.eu";
++    changelog = "https://source.redwax.eu/projects/RS/repos/mod_ca/browse/ChangeLog";
+     license = licenses.asl20;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ dirkx ];

@@ -1,17 +1,17 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pretix, nixos/pretix: Not generating all languages
-Date: Thu, 21 Mar 2024 14:05:30 +0000
-Message-ID: <297708.c2012392144@nixpkgs.nixlore.dev>
-In-Reply-To: <297708@nixpkgs.nixlore.dev>
-References: <297708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: init at 1.0.1
+Date: Thu, 21 Mar 2024 14:06:11 +0000
+Message-ID: <297714.r1952328970@nixpkgs.nixlore.dev>
+In-Reply-To: <297714@nixpkgs.nixlore.dev>
+References: <297714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297708#issuecomment-2012392144
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297714#pullrequestreview-1952328970
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This list seems more reasonable, no? 😆
+Approved.
 
-Indeed, that looks purrfect!
+Reviewed-by: thenonameguy <thenonameguy@users.noreply.github.com>

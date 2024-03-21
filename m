@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: build against wireplumber-0.4
-Date: Thu, 21 Mar 2024 14:43:14 +0000
-Message-ID: <297158.c2012483798@nixpkgs.nixlore.dev>
-In-Reply-To: <297158@nixpkgs.nixlore.dev>
-References: <297158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autoAddDriverRunpathHook: init
+Date: Thu, 21 Mar 2024 14:48:42 +0000
+Message-ID: <297212.rc1534068327@nixpkgs.nixlore.dev>
+In-Reply-To: <297212.rc1533049553@nixpkgs.nixlore.dev>
+References: <297212@nixpkgs.nixlore.dev> <297212.rc1533049553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297158#issuecomment-2012483798
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297212#discussion_r1534068327
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/au/autoAddDriverRunpath/auto-add-driver-runpath-hook.sh b/pkgs/by-name/au/autoAddDriverRunpath/auto-add-driver-runpath-hook.sh
 
-https://discourse.nixos.org/t/home-manager-waybar-unable-to-receive-desktop-appearance/41928/6
+> I would need to update all the references across nixpkgs
+
+We can omit `lib.warn` now and make a separate PR to update the references and introduce the warning later.
+
+This way we don't have to maintain and later merge two copies of each hook

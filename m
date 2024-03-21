@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.smbprotocol: 1.12.0 -> 1.13.0
-Date: Thu, 21 Mar 2024 21:03:28 +0000
-Message-ID: <297833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.smbprotocol: 1.12.0 -> 1.13.0
+Date: Thu, 21 Mar 2024 21:03:29 +0000
+Message-ID: <297833.patch.35886ce10954@nixpkgs.nixlore.dev>
+In-Reply-To: <297833@nixpkgs.nixlore.dev>
+References: <297833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297833/commits/35886ce10954d51203325cddc8dfbe8f31403aae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jborean93/smbprotocol/compare/refs/tags/v1.12.0...v1.13.0
 
 Changelog: https://github.com/jborean93/smbprotocol/releases/tag/v1.13.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/smbprotocol/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297833
-base-commit: 158dbfdba65ecb3a1901d1b7b072317c6cb95b1e
+diff --git a/pkgs/development/python-modules/smbprotocol/default.nix b/pkgs/development/python-modules/smbprotocol/default.nix
+index e531acb40b99..b6701503dcac 100644
+--- a/pkgs/development/python-modules/smbprotocol/default.nix
++++ b/pkgs/development/python-modules/smbprotocol/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "smbprotocol";
+-  version = "1.12.0";
++  version = "1.13.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "jborean93";
+     repo = "smbprotocol";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1huM+/WDrVJsB4ARh6fB6rLFOe9IqSQWr/A78FAk/Ag=";
++    hash = "sha256-VaNvOT1yVNvkQuYj+vjQxxQv2MxHhC35+k17aiGH4NY=";
+   };
+ 
+   propagatedBuildInputs = [

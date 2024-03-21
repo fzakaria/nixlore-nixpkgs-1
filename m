@@ -1,17 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.45.0 -> 2.46.0
-Date: Thu, 21 Mar 2024 09:12:11 +0000
-Message-ID: <297564.r1951347551@nixpkgs.nixlore.dev>
-In-Reply-To: <297564@nixpkgs.nixlore.dev>
-References: <297564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pixman: skip tests on darwin as they timeout
+Date: Thu, 21 Mar 2024 09:13:22 +0000
+Message-ID: <297660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297564#pullrequestreview-1951347551
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297660
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tested on https://github.com/cachix/devenv-nixpkgs
 
-Reviewed-by: afh <afh@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297660
+base-commit: d03ae62edd9402b6ee0471cb1543e1e19585025e

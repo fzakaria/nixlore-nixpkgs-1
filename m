@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.63.174 -> 1.64.109
-Date: Thu, 21 Mar 2024 12:39:18 +0000
-Message-ID: <297560.c2012182301@nixpkgs.nixlore.dev>
-In-Reply-To: <297560@nixpkgs.nixlore.dev>
-References: <297560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryzenadj: 0.14.0 -> 0.15.0
+Date: Thu, 21 Mar 2024 12:41:28 +0000
+Message-ID: <297583.merged.1711024888@nixpkgs.nixlore.dev>
+In-Reply-To: <297583@nixpkgs.nixlore.dev>
+References: <297583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297560#issuecomment-2012182301
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297583
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #297705
+Merged into master as 5d59730d006373314b599695bc37665921bc2956.

@@ -1,17 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-runner: workDir doesn't work
-Date: Thu, 21 Mar 2024 01:44:19 +0000
-Message-ID: <289422.c2011033231@nixpkgs.nixlore.dev>
-In-Reply-To: <289422@nixpkgs.nixlore.dev>
-References: <289422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discount: 2.2.7b -> 3.0.0d
+Date: Thu, 21 Mar 2024 07:35:56 +0000
+Message-ID: <289126.r1950973947@nixpkgs.nixlore.dev>
+In-Reply-To: <289126@nixpkgs.nixlore.dev>
+References: <289126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289422#issuecomment-2011033231
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289126#pullrequestreview-1950973947
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veehaitch any other thoughts?
+Approved.
 
-at this point I'm looking at abandoning GHA or writing my own simpler out-of-tree module for github-runners.
+Reviewed-by: trofi <trofi@users.noreply.github.com>

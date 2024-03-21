@@ -1,47 +1,30 @@
 From: "Eric Yen" <eric@ericyen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] fix build issue with ci
-Date: Thu, 21 Mar 2024 04:53:04 +0000
-Message-ID: <297619.patch.ae4cbe40b818@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] add image cache path to data path
+Date: Thu, 21 Mar 2024 04:53:05 +0000
+Message-ID: <297619.patch.c821ce121195@nixpkgs.nixlore.dev>
 In-Reply-To: <297619@nixpkgs.nixlore.dev>
 References: <297619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619/commits/ae4cbe40b818c655ca1e0378e784af0215c03e83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297619/commits/c821ce1211953967c3d06fb0ab9b64966f1288a5
 X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/linkwarden.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/linkwarden/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/web-apps/linkwarden.nix b/nixos/modules/services/web-apps/linkwarden.nix
-index 659a7272309f..38f71c49d36f 100644
---- a/nixos/modules/services/web-apps/linkwarden.nix
-+++ b/nixos/modules/services/web-apps/linkwarden.nix
-@@ -59,7 +59,7 @@ in
-       createLocally = mkOption {
-         type = types.bool;
-         default = true;
--        description = lib.mdDoc "Create the database and database user locally.";
-+        description = "Create the database and database user locally.";
-       };
-     };
-     secret = mkOption {
-@@ -75,13 +75,13 @@ in
-     settings = mkOption {
-       type = types.attrs;
-       default = { };
--      description = lib.mdDoc "Environment variables to pass to linkwarden. See [documentation](https://docs.linkwarden.app/self-hosting/environment-variables)";
-+      description = "Environment variables to pass to linkwarden. See [documentation](https://docs.linkwarden.app/self-hosting/environment-variables)";
-     };
-     settingsFile = mkOption {
-       type = types.nullOr types.path;
-       default = null;
-       example = "/run/secrets/linkwarden.env";
--      description = lib.mdDoc ''
-+      description = ''
-         Environment variables to pass to linkwarden. Use this to pass secrets and other sensitive data. See [documentation](https://docs.linkwarden.app/self-hosting/environment-variables)
-       '';
-     };
+diff --git a/pkgs/by-name/li/linkwarden/package.nix b/pkgs/by-name/li/linkwarden/package.nix
+index fd0b69c06879..0fbd2545ef45 100644
+--- a/pkgs/by-name/li/linkwarden/package.nix
++++ b/pkgs/by-name/li/linkwarden/package.nix
+@@ -105,6 +105,7 @@ let
+             EOF
+             cp -r --no-preserve=mode ${linkwarden} $out
+             ln -s "${dataStoragePath}" $out/data
++            ln -s "${dataStoragePath}/images" $out/.next/cache/images
+             chmod a+x \
+               $out/node_modules/prisma/build/index.js \
+               $out/node_modules/.bin/playwright \

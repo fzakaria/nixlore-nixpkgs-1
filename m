@@ -1,59 +1,51 @@
-From: "akr2002" <akr2002@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: waybar
-Date: Thu, 21 Mar 2024 04:04:08 +0000
-Message-ID: <297613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yosys-synlig: 2023-11-28 -> 2024-03-13
+Date: Thu, 21 Mar 2024 04:17:22 +0000
+Message-ID: <297614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297613
-X-GitHub-Login: akr2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297614
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+This includes a workaround to yosys API changes since 0.36
 
-Steps to reproduce the behavior:
-1. build *waybar*
+Preparation to make it possible to upgrade Yosys #297531
 
-### Build log
-```
-> Run-time dependency libudev found: YES 255
-       > Run-time dependency libevdev found: YES 1.13.1
-       > Run-time dependency libmpdclient found: YES 2.22
-       > Run-time dependency xkbregistry found: YES 1.5.0
-       > Run-time dependency jack found: YES 1.9.22
-       > Run-time dependency wireplumber-0.4 found: NO (tried pkgconfig)
-       >
-       > meson.build:95:17: ERROR: Dependency "wireplumber-0.4" not found, tried pkgconfig
-       >
-       > A full log can be found at /build/source/build/meson-logs/meson-log.txt
+## Description of changes
 
-```
-[waybar.log](https://github.com/NixOS/nixpkgs/files/14681563/waybar.log)
-https://gist.github.com/akr2002/7a74974649f957e2cbeeec02aa28bf23
+## Things done
 
-### Notify maintainers
-@FlorianFranzen @jtbx @lovesegfault @minijackson @rodrgz @Synthetica9 @khaneliman
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.22, NixOS, 24.05 (Uakari), 24.05.20240316.c75037b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/50r3rc35bbzd3ynlpm3jmlbhq9priw2q-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/297613
+GitHub: https://github.com/NixOS/nixpkgs/pull/297614
+base-commit: b2f29564730e757d24d154272e8e50fc2a831980

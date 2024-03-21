@@ -1,46 +1,63 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] apacheHttpdPackages.mod_perl: 2.0.12 -> 2.0.13
-Date: Thu, 21 Mar 2024 21:49:45 +0000
-Message-ID: <297846.patch.08ed5d80d1e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/23] apacheHttpdPackages.mod_pkcs12: add passthru.updateScript
+Date: Thu, 21 Mar 2024 21:49:46 +0000
+Message-ID: <297846.patch.a86463f93f52@nixpkgs.nixlore.dev>
 In-Reply-To: <297846@nixpkgs.nixlore.dev>
 References: <297846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297846/commits/08ed5d80d1e8784745415ac368e5323ccde4612d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297846/commits/a86463f93f528cbe9ca433319b7555865d36fffc
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://svn.apache.org/repos/asf/perl/modperl/tags/2_0_13/Changes
 ---
- pkgs/servers/http/apache-modules/mod_perl/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../apache-modules/mod_pkcs12/default.nix     | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/http/apache-modules/mod_perl/default.nix b/pkgs/servers/http/apache-modules/mod_perl/default.nix
-index 002cfef2505f..c0a9e11a6ce5 100644
---- a/pkgs/servers/http/apache-modules/mod_perl/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_perl/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/servers/http/apache-modules/mod_pkcs12/default.nix b/pkgs/servers/http/apache-modules/mod_pkcs12/default.nix
+index 1632ed381b0e..1a1337301a5a 100644
+--- a/pkgs/servers/http/apache-modules/mod_pkcs12/default.nix
++++ b/pkgs/servers/http/apache-modules/mod_pkcs12/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, stdenv, fetchurl, pkg-config, mod_ca, apr, aprutil }:
++{
++  apr,
++  aprutil,
++  directoryListingUpdater,
++  fetchurl,
++  lib,
++  mod_ca,
++  pkg-config,
++  stdenv,
++}:
  
  stdenv.mkDerivation rec {
-   pname = "mod_perl";
--  version = "2.0.12";
-+  version = "2.0.13";
- 
-   src = fetchurl {
-     url = "mirror://apache/perl/${pname}-${version}.tar.gz";
--    sha256 = "sha256-9bghtZsP3JZw5G7Q/PMtiRHyUSYYmotowWUvkiHu4mk=";
-+    sha256 = "sha256-reO+McRHuESIaf7N/KziWNbVh7jGx3PF8ic19w2C1to=";
+   pname = "mod_pkcs12";
+@@ -10,13 +19,23 @@ stdenv.mkDerivation rec {
    };
  
-   buildInputs = [
-@@ -44,6 +44,8 @@ stdenv.mkDerivation rec {
-     tests = nixosTests.mod_perl;
-   };
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ mod_ca apr aprutil ];
++
++  buildInputs = [
++    apr
++    aprutil
++    mod_ca
++  ];
++
+   inherit (mod_ca) configureFlags installFlags;
  
-+  __darwinAllowLocalNetworking = true;
++  passthru.updateScript = directoryListingUpdater {
++    url = "https://redwax.eu/dist/rs/";
++  };
 +
    meta = with lib; {
-     description = "Integration of perl with the Apache2 web server";
-     homepage = "https://perl.apache.org/download/index.html";
+     description = "RedWax CA service modules for PKCS#12 format files";
+-
+     homepage = "https://redwax.eu";
++    changelog = "https://source.redwax.eu/projects/RS/repos/mod_pkcs12/browse/ChangeLog";
+     license = licenses.asl20;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ dirkx ];

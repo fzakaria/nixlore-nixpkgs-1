@@ -1,30 +1,23 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onagre: 1.0.0-alpha.0 -> 1.1.0
-Date: Thu, 21 Mar 2024 20:56:38 +0000
-Message-ID: <296846.c2013720877@nixpkgs.nixlore.dev>
-In-Reply-To: <296846@nixpkgs.nixlore.dev>
-References: <296846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pcbnewtransition: rename from pcbnew-transition
+Date: Thu, 21 Mar 2024 21:11:01 +0000
+Message-ID: <297029.rc1534688083@nixpkgs.nixlore.dev>
+In-Reply-To: <297029.rc1534634736@nixpkgs.nixlore.dev>
+References: <297029@nixpkgs.nixlore.dev> <297029.rc1534634736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296846#issuecomment-2013720877
-X-GitHub-Login: ilya-epifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297029#discussion_r1534688083
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Result of `nixpkgs-review pr 296846` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> > 1 package built:
-> 
-> You accidentally removed `pop-launcher` which is a runtime requirement
-> 
-> ```
-> ❯ ./results/onagre/bin/onagre
-> 2024-03-19T11:53:15.136749Z  INFO onagre: Starting onagre
-> 2024-03-19T11:53:15.136822Z ERROR onagre::app::style: Failed to parse theme "/home/user/.config/onagre/theme.scss": Failed to open config file
-> 2024-03-19T11:53:15.136831Z  WARN onagre::app::style: Failing back to default theme
-> 2024-03-19T11:53:15.164041Z ERROR onagre::app::subscriptions::pop_launcher: Failed to start pop-launcher backend.
-> 2024-03-19T11:53:15.164052Z ERROR onagre::app::subscriptions::pop_launcher: Make sure either pop-launcher or onagre-launcher is installed.
-> 2024-03-19T11:53:15.164057Z ERROR onagre::app::subscriptions::pop_launcher: See: https://github.com/pop-os/launcher or https://github.com/onagre-launcher/launcher
-> ```
+> diff --git a/pkgs/development/python-modules/pcbnew-transition/default.nix b/pkgs/development/python-modules/pcbnew-transition/default.nix
+> @@ -6,14 +6,15 @@
+>  , versioneer
+>  }:
+>  buildPythonPackage rec {
+> -  pname = "pcbnewTransition";
+> +  pname = "pcbnew-transition";
 
-fixed
+you are correct. I will rename it.

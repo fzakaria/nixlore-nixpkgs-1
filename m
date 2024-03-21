@@ -1,47 +1,50 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thefuck: pin pytest to pytest_7 to avoid test failures
-Date: Thu, 21 Mar 2024 23:04:11 +0000
-Message-ID: <297868.patch.facf0678a266@nixpkgs.nixlore.dev>
-In-Reply-To: <297868@nixpkgs.nixlore.dev>
-References: <297868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.dbt-semantic-interfaces: fix build
+Date: Thu, 21 Mar 2024 23:08:55 +0000
+Message-ID: <297869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297868/commits/facf0678a266483a1b64f8619db38128441d9383
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297869
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/thefuck/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+fixes https://hydra.nixos.org/build/253586586
+fixes https://hydra.nixos.org/build/253593334
 
-diff --git a/pkgs/tools/misc/thefuck/default.nix b/pkgs/tools/misc/thefuck/default.nix
-index d7a90fa8891f..150913c31d13 100644
---- a/pkgs/tools/misc/thefuck/default.nix
-+++ b/pkgs/tools/misc/thefuck/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, buildPythonApplication
- , colorama, decorator, psutil, pyte, six
--, go, mock, pytestCheckHook, pytest-mock
-+, go, mock, pytestCheckHook, pytest-mock, pytest_7
- }:
- 
- buildPythonApplication rec {
-@@ -16,7 +16,7 @@ buildPythonApplication rec {
- 
-   propagatedBuildInputs = [ colorama decorator psutil pyte six ];
- 
--  nativeCheckInputs = [ go mock pytestCheckHook pytest-mock ];
-+  nativeCheckInputs = [ go mock (pytestCheckHook.override { pytest = pytest_7; }) pytest-mock ];
- 
-   disabledTests = lib.optionals stdenv.isDarwin [
-     "test_settings_defaults"
-@@ -39,6 +39,6 @@ buildPythonApplication rec {
-     homepage = "https://github.com/nvbn/thefuck";
-     description = "Magnificent app which corrects your previous console command";
-     license = licenses.mit;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ marcusramberg ];
-   };
- }
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297869
+base-commit: e90d6c591e3bf94f75b51945a078eab12732234a

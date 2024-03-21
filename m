@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-03-13
-Date: Thu, 21 Mar 2024 06:19:37 +0000
-Message-ID: <295458.merged.1711001977@nixpkgs.nixlore.dev>
-In-Reply-To: <295458@nixpkgs.nixlore.dev>
-References: <295458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Package] Added DITA-OT Package
+Date: Thu, 21 Mar 2024 07:25:00 +0000
+Message-ID: <295432.c2011369928@nixpkgs.nixlore.dev>
+In-Reply-To: <295432@nixpkgs.nixlore.dev>
+References: <295432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295458
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295432#issuecomment-2011369928
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20f77aa09916374aa3141cbc605c955626762c9a.
+> Do you know probably how to do something like `platforms = inherit everything from jdk17`? That would probably be better than just doing `lib.platforms.all`.
+
+You should be able to say `platforms = jdk17.meta.platforms`: [example](https://github.com/NixOS/nixpkgs/blob/b3bced21a8acebb9e8777c5af8de851c49d8637e/pkgs/games/graphwar/default.nix#L63). `inherit (jdk17.meta) platforms` should also work.

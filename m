@@ -1,55 +1,55 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.catppuccin: 2.1.0 -> 1.3.2
-Date: Thu, 21 Mar 2024 10:07:37 +0000
-Message-ID: <297683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.catppuccin: 2.1.0 -> 1.3.2
+Date: Thu, 21 Mar 2024 10:07:38 +0000
+Message-ID: <297683.patch.8de1375d5b92@nixpkgs.nixlore.dev>
+In-Reply-To: <297683@nixpkgs.nixlore.dev>
+References: <297683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297683/commits/8de1375d5b92a13b0d45def46a4e86a6eba43778
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR reverts the version bump done by https://github.com/NixOS/nixpkgs/pull/294305 for the `catppuccin` python package.
-
-`catppuccin-gtk` depends on this package, and sadly, it doesn't yet support the newer version of the python package. I believe it's more important to have `catppuccin-gtk` working than to have an up-to-date package.
-
-I also added some comments about the next version bump being synced with `catpuccin-gtk`
-
-Related discussion: https://github.com/NixOS/nixpkgs/pull/290391
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/catppuccin/default.nix           | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297683
-base-commit: c2b7425324a3fa95e064216c503c2ac2e89abe57
+diff --git a/pkgs/development/python-modules/catppuccin/default.nix b/pkgs/development/python-modules/catppuccin/default.nix
+index 8de3429c342f..b3134003cfbd 100644
+--- a/pkgs/development/python-modules/catppuccin/default.nix
++++ b/pkgs/development/python-modules/catppuccin/default.nix
+@@ -10,14 +10,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "catppuccin";
+-  version = "2.1.0";
++  version = "1.3.2";
++  # Note: updating to later versions breaks catppuccin-gtk
++  # It would be ideal to only update this after catppuccin-gtk
++  # gets support for the newer version
++
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "catppuccin";
+     repo = "python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-/RINDyO0cngDy9APqsFHBFBKi8aDf7Tah/IIFdXQURo=";
++    hash = "sha256-spPZdQ+x3isyeBXZ/J2QE6zNhyHRfyRQGiHreuXzzik=";
+   };
+ 
+   build-system = [
+@@ -34,6 +38,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
++  # can be removed next version
++  disabledTestPaths = [
++    "tests/test_flavour.py" # would download a json to check correctness of flavours
++  ];
++
+   pythonImportsCheck = [ "catppuccin" ];
+ 
+   meta = {

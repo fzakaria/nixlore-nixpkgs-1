@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folio: 24.06 -> 24.07
-Date: Thu, 21 Mar 2024 15:27:37 +0000
-Message-ID: <296983.c2012638969@nixpkgs.nixlore.dev>
-In-Reply-To: <296983@nixpkgs.nixlore.dev>
-References: <296983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpv-osc-modern, modernx, modernx-zydezu: init
+Date: Thu, 21 Mar 2024 15:50:12 +0000
+Message-ID: <296835.rc1534183821@nixpkgs.nixlore.dev>
+In-Reply-To: <296835.rc1533435539@nixpkgs.nixlore.dev>
+References: <296835@nixpkgs.nixlore.dev> <296835.rc1533435539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296983#issuecomment-2012638969
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296835#discussion_r1534183821
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+> diff --git a/pkgs/applications/video/mpv/wrapper.nix b/pkgs/applications/video/mpv/wrapper.nix
+> @@ -33,6 +34,9 @@ let
+>      ] ++ lib.optionals mpv.vapoursynthSupport [
+>        mpv.vapoursynth.python3
+>      ]);
+> +
+> +    availableFontPaths = map (x: "${x}/share/fonts") (builtins.filter (n: builtins.pathExists "${n}/share/fonts") scripts);
+
+My afterthoughts are multiple OSCs aren't common, and we can always do this in a new PR if wanted :)

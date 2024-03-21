@@ -1,84 +1,82 @@
 From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openfga: init at 1.5.1
-Date: Thu, 21 Mar 2024 09:51:44 +0000
-Message-ID: <297676.patch.de6f774d1213@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openfga-cli: init at 0.3.0
+Date: Thu, 21 Mar 2024 09:51:45 +0000
+Message-ID: <297676.patch.be525d7b71f9@nixpkgs.nixlore.dev>
 In-Reply-To: <297676@nixpkgs.nixlore.dev>
 References: <297676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297676/commits/de6f774d1213a165ec4d727231c8c9ddb26a1723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297676/commits/be525d7b71f93e97fd744e09ecf37c34ed91a940
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openfga/package.nix | 59 +++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 pkgs/by-name/op/openfga/package.nix
+ pkgs/by-name/op/openfga-cli/package.nix | 57 +++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/op/openfga-cli/package.nix
 
-diff --git a/pkgs/by-name/op/openfga/package.nix b/pkgs/by-name/op/openfga/package.nix
+diff --git a/pkgs/by-name/op/openfga-cli/package.nix b/pkgs/by-name/op/openfga-cli/package.nix
 new file mode 100644
-index 000000000000..46eeb76d6835
+index 000000000000..c2abbd410089
 --- /dev/null
-+++ b/pkgs/by-name/op/openfga/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/op/openfga-cli/package.nix
+@@ -0,0 +1,57 @@
 +{ lib
 +, buildGoModule
 +, fetchFromGitHub
 +, installShellFiles
 +, testers
-+, openfga
++, openfga-cli
 +}:
 +
 +buildGoModule rec {
-+  pname = "openfga";
-+  version = "1.5.1";
++  pname = "openfga-cli";
++  version = "0.3.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "openfga";
-+    repo = "openfga";
++    repo = "cli";
 +    rev = "v${version}";
-+    hash = "sha256-R/KW3TeVhQtlg16ShCsQhXXnzlFA2PoLbFIRQWWmkFM=";
++    hash = "sha256-bRDaUPWzCGRV824ncx6G/+kx66XRcLiui6h22qWDEYk=";
 +  };
 +
-+  vendorHash = "sha256-9stk91Ga5hTKXvLxBmmBf5ShtEEXxO+ZEAt8Nb5YPcA=";
++  vendorHash = "sha256-WCFNO1mign4u0dnvGs7qQcXUFB29zC6bjRiPVXNC30M=";
 +
 +  ldflags = [
 +    "-s"
 +    "-w"
-+    "-X=github.com/openfga/openfga/internal/build.Version=v${version}"
-+    "-X=github.com/openfga/openfga/internal/build.Commit=${src.rev}"
-+    "-X=github.com/openfga/openfga/internal/build.Date="
-+    "-X=github.com/openfga/openfga/internal/build.ProjectName=${pname}"
++    "-X=github.com/openfga/cli/internal/build.Version=${version}"
++    "-X=github.com/openfga/cli/internal/build.Commit=${src.rev}"
++    "-X=github.com/openfga/cli/internal/build.Date="
 +  ];
 +
-+
-+  subPackages = [ "cmd/openfga" ];
++  subPackages = [ "cmd/fga" ];
 +
 +  nativeBuildInputs = [ installShellFiles ];
 +
 +  postInstall = ''
-+    installShellCompletion --cmd openfga \
-+      --bash <($out/bin/openfga completion bash) \
-+      --fish <($out/bin/openfga completion fish) \
-+      --zsh <($out/bin/openfga completion zsh)
++    installShellCompletion --cmd fga \
++      --bash <($out/bin/fga completion bash) \
++      --fish <($out/bin/fga completion fish) \
++      --zsh <($out/bin/fga completion zsh)
 +  '';
 +
 +  passthru.tests = {
 +    version = testers.testVersion {
-+      package = openfga;
++      package = openfga-cli;
 +      version = src.rev;
-+      command = "openfga version";
++      command = "fga version";
 +    };
 +  };
 +
 +  meta = with lib; {
-+    description = "A high performance and flexible authorization/permission engine built for developers and inspired by Google Zanzibar";
-+    homepage = "https://github.com/openfga/openfga";
-+    changelog = "https://github.com/openfga/openfga/blob/${src.rev}/CHANGELOG.md";
++    description = "A cross-platform CLI to interact with an OpenFGA server";
++    homepage = "https://github.com/openfga/cli";
++    changelog = "https://github.com/openfga/cli/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ gaelreyrol ];
-+    mainProgram = "openfga";
++    mainProgram = "fga";
 +  };
 +}

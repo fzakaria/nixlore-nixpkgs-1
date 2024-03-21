@@ -1,27 +1,24 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] _86Box: bring roms together
-Date: Thu, 21 Mar 2024 17:28:24 +0000
-Message-ID: <288072.rc1534343132@nixpkgs.nixlore.dev>
-In-Reply-To: <288072.rc1533399126@nixpkgs.nixlore.dev>
-References: <288072@nixpkgs.nixlore.dev> <288072.rc1533399126@nixpkgs.nixlore.dev>
+Date: Thu, 21 Mar 2024 17:29:07 +0000
+Message-ID: <288072.r1952930118@nixpkgs.nixlore.dev>
+In-Reply-To: <288072@nixpkgs.nixlore.dev>
+References: <288072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288072#discussion_r1534343132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288072#pullrequestreview-1952930118
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2613,6 +2613,10 @@ with pkgs;
->  
->    _86Box = callPackage ../applications/emulators/86box { };
->  
-> +  _86Box-with-roms = callPackage ../applications/emulators/86box {
-> +    unfreeEnableRoms = true;
+Changes requested.
 
-> Do you think it would be better to use `pkgs/by-name` instead then override?
+Changes look better, but I'd split the changes to 2 different commits:
 
-That's unrelated to one another. You won't be able to use `pkgs/by-name` trivially for an expression that is equal to `_86box-with-roms.override { ... };`.
+```
+_86box: use preFixup and `makeWrapperArgs` instead of `postFixup`
+_86box: support unfree roms
+```
 
-I'd let the automatic transition to `pkgs/by-name` do the job.
+If you'd use the `stdenv.mkDerivation(finalAttrs: {})` style, that should go to a separate commit as well.

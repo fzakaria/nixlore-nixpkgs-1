@@ -1,29 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mkdocs-autolinks-plugin: init at 0.7.1
-Date: Thu, 21 Mar 2024 12:33:48 +0000
-Message-ID: <297453.rc1533821730@nixpkgs.nixlore.dev>
-In-Reply-To: <297453.patch.c0c089e8c615@nixpkgs.nixlore.dev>
-References: <297453@nixpkgs.nixlore.dev> <297453.patch.c0c089e8c615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.oci: 2.124.1 -> 2.124.2
+Date: Thu, 21 Mar 2024 12:34:21 +0000
+Message-ID: <297428.merged.1711024461@nixpkgs.nixlore.dev>
+In-Reply-To: <297428@nixpkgs.nixlore.dev>
+References: <297428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297453#discussion_r1533821730
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297428
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix b/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    hash = "sha256-mEbuB9VwK7po1TqtJfBSkItOVlI3/W3nD2LYRHgPpTA=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    setuptools
-> +  ];
-> +
-> +  propagatedBuildInputs = [ mkdocs ];
-
-```suggestion
-  dependencies = [ mkdocs ];
-```
+Merged into master as 2717427b0c5d1a3306b82a234a759a884055c394.

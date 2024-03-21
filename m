@@ -1,19 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wttrbar: 0.9.3 -> 0.9.4
-Date: Thu, 21 Mar 2024 00:57:48 +0000
-Message-ID: <297535.c2010993438@nixpkgs.nixlore.dev>
-In-Reply-To: <297535@nixpkgs.nixlore.dev>
-References: <297535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vidmerger: init at 0.3.2
+Date: Thu, 21 Mar 2024 00:58:56 +0000
+Message-ID: <297266.c2010994213@nixpkgs.nixlore.dev>
+In-Reply-To: <297266@nixpkgs.nixlore.dev>
+References: <297266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297535#issuecomment-2010993438
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297266#issuecomment-2010994213
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297535` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+@ByteSudoer Thanks for the work so far.
 
-  1 package built:
+Just to reiterate my previous review, which remains to be addressed: this is an unfree package and the license should reflect this.
 
-- wttrbar
+I'd recommend adding the "commons clause" (which is what makes it unfree) to the main licenses list (`lib/licenses.nix`) in a separate initial commit, as it is used by other projects. It can then be used in this package (`meta.license` can be a list).

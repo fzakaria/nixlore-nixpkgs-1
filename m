@@ -1,32 +1,41 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] k3s_1_24, k3s_1_25: add removal alias
-Date: Thu, 21 Mar 2024 13:32:53 +0000
-Message-ID: <297718.patch.1f391d4be0ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] rwpspread: 0.2.3 -> 0.2.4
+Date: Thu, 21 Mar 2024 13:32:54 +0000
+Message-ID: <297718.patch.55e4d6e446f2@nixpkgs.nixlore.dev>
 In-Reply-To: <297718@nixpkgs.nixlore.dev>
 References: <297718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297718/commits/1f391d4be0ae17beaac275155434ca7aa7e03ea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297718/commits/55e4d6e446f2f2c6c3bc530e81a04eb62190c6b6
 X-GitHub-Login: Antiarchitect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As proposed at #295626
 ---
- pkgs/top-level/aliases.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/rw/rwpspread/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 041fd599924f..7fed52368934 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -520,6 +520,8 @@ mapAliases ({
+diff --git a/pkgs/by-name/rw/rwpspread/package.nix b/pkgs/by-name/rw/rwpspread/package.nix
+index 79c80602d103..e9cded71c368 100644
+--- a/pkgs/by-name/rw/rwpspread/package.nix
++++ b/pkgs/by-name/rw/rwpspread/package.nix
+@@ -8,15 +8,15 @@
  
-   ### K ###
+ rustPlatform.buildRustPackage rec {
+   pname = "rwpspread";
+-  version = "0.2.3";
++  version = "0.2.4";
  
-+  k3s_1_24 = throw "'k3s_1_24' has been removed from nixpkgs as it has reached end of life"; # Added 2024-03-14
-+  k3s_1_25 = throw "'k3s_1_25' has been removed from nixpkgs as it has reached end of life"; # Added 2024-03-14
-   # k3d was a 3d editing software k-3d - "k3d has been removed because it was broken and has seen no release since 2016" Added 2022-01-04
-   # now kube3d/k3d will take it's place
-   kube3d = k3d; # Added 2022-0705
+   src = fetchFromGitHub {
+     owner = "0xk1f0";
+     repo = "rwpspread";
+     rev = "v${version}";
+-    hash = "sha256-gtqcogOjWvie7XK9E9KhuSsUh+aWEqZB7NVTqXH6R7Q=";
++    hash = "sha256-ACYELJU7Y4Xv+abQ/Vgo3xaP+jbO43K/CBE2yuEddko=";
+   };
+-  cargoHash = "sha256-3yWc1wi5jakBG2CTWpB4uhqIzG0/ufQhyd61EtpibIk=";
++  cargoHash = "sha256-ZNWDUOEhh36YjbGZpljyXsL0g7iW6GheLi2WxCj4w+s=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 

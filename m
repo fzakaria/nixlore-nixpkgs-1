@@ -1,29 +1,17 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntfs2btrfs: init at 20240115
-Date: Fri, 22 Mar 2024 23:05:31 +0000
-Message-ID: <297152.rc1536310776@nixpkgs.nixlore.dev>
-In-Reply-To: <297152.patch.762fa71dcee4@nixpkgs.nixlore.dev>
-References: <297152@nixpkgs.nixlore.dev> <297152.patch.762fa71dcee4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.9.25 -> 0.9.26
+Date: Fri, 22 Mar 2024 23:06:54 +0000
+Message-ID: <297467.r1955941635@nixpkgs.nixlore.dev>
+In-Reply-To: <297467@nixpkgs.nixlore.dev>
+References: <297467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297152#discussion_r1536310776
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297467#pullrequestreview-1955941635
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nt/ntfs2btrfs/package.nix b/pkgs/by-name/nt/ntfs2btrfs/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  pname = "ntfs2btrfs";
-> +  version = "20240115";
-> +
-> +  nativeBuildInputs = [ cmake fmt lzo pkg-config zlib zstd ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "maharmstone";
-> +    repo = pname;
+Approved.
 
-```suggestion
-    repo = "ntfs2btrfs";
-```
+Reviewed-by: LudovicoPiero <LudovicoPiero@users.noreply.github.com>

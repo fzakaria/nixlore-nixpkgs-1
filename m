@@ -1,51 +1,122 @@
-From: "alyraffauf" <alyraffauf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: fprintd-1.94.2
-Date: Fri, 22 Mar 2024 19:40:31 +0000
-Message-ID: <298150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.39.0 -> 4.39.1
+Date: Fri, 22 Mar 2024 19:42:27 +0000
+Message-ID: <298122.c2015791430@nixpkgs.nixlore.dev>
+In-Reply-To: <298122@nixpkgs.nixlore.dev>
+References: <298122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298150
-X-GitHub-Login: alyraffauf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298122#issuecomment-2015791430
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 298122` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-1. Checkout `nixos-unstable`.
-2. Run `nix build .#fprintd`.
+  8 packages marked as broken and skipped:
 
-### Build log
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python311Packages.openllm
+- python311Packages.openllm.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- python312Packages.farm-haystack
+- python312Packages.farm-haystack.dist
 
-https://gist.github.com/alyraffauf/c60e205274d052a758e040c9d762ff2e
+  30 packages failed to build:
 
-### Additional context
+- khoj
+- khoj.dist
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- tts
+- tts.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
 
-Also failed in [Hydra](https://hydra.nixos.org/build/253714077).
+  60 packages built:
 
-### Notify maintainers
-
-@abbradar
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[aly@lavaridge:~] $ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05.20240316.c75037b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/7ay2dd0w41iqvrnkx19v4vf4f5kkxvc2-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/298150
+- openai-whisper (python311Packages.openai-whisper)
+- openai-whisper.dist (python311Packages.openai-whisper.dist)
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.openai-whisper
+- python312Packages.openai-whisper.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- rclip
+- rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

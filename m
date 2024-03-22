@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbtemulator: init at 1.22.0
-Date: Fri, 22 Mar 2024 21:33:50 +0000
-Message-ID: <298044.c2015961272@nixpkgs.nixlore.dev>
-In-Reply-To: <298044@nixpkgs.nixlore.dev>
-References: <298044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal.buildCrystalPackage: fix a precedence mistake that prevents overriding configure phase
+Date: Fri, 22 Mar 2024 21:34:40 +0000
+Message-ID: <297972.r1955834945@nixpkgs.nixlore.dev>
+In-Reply-To: <297972@nixpkgs.nixlore.dev>
+References: <297972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298044#issuecomment-2015961272
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297972#pullrequestreview-1955834945
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm I don't quite get it. I first assumed some cached FOD output on my side, removed `modRoot` and `goWork`, and added  `/bigtable` , but it came up with the same `vendorHash`, and builds on my machne (x86_64-linux). Does it still fail for you now?
+Approved.
+
+[Attribute selection](https://nixos.org/manual/nix/stable/language/operators) has the highest precedence, thanks for catching this!
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

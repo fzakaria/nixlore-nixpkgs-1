@@ -1,29 +1,16 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csdevkit: init at 1.4.28
-Date: Fri, 22 Mar 2024 19:48:47 +0000
-Message-ID: <295101.rc1536118440@nixpkgs.nixlore.dev>
-In-Reply-To: <295101.rc1536069596@nixpkgs.nixlore.dev>
-References: <295101@nixpkgs.nixlore.dev> <295101.rc1536069596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.18.1 -> 7.19.1
+Date: Fri, 22 Mar 2024 20:19:00 +0000
+Message-ID: <295548.c2015843449@nixpkgs.nixlore.dev>
+In-Reply-To: <295548@nixpkgs.nixlore.dev>
+References: <295548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295101#discussion_r1536118440
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295548#issuecomment-2015843449
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-> @@ -0,0 +1,117 @@
-> [...]
-> +    (bin: ''
-> +      patchelf_common "${bin}"
-> +    '')
-> +    extInfo.binaries));
-> +
-> +  meta = {
-> +    changelog = "https://marketplace.visualstudio.com/items/ms-dotnettools.csdevkit/changelog";
-> +    description = "Official C# extension from Microsoft";
-
-Go ahead.
-
-The important part is to mention: `Visual Studio Code extension...`
+darwin x86 failure is expected https://hydra.nixos.org/build/253843216
+aarch64 error seems like a ofborg error

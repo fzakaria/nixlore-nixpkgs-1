@@ -1,19 +1,17 @@
-From: "Slime90" <Slime90@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add GPU support to btop
-Date: Fri, 22 Mar 2024 14:24:27 +0000
-Message-ID: <297487.c2015219084@nixpkgs.nixlore.dev>
-In-Reply-To: <297487@nixpkgs.nixlore.dev>
-References: <297487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcpkg-tool: 2024-02-07 -> 2024-03-14
+Date: Fri, 22 Mar 2024 15:13:10 +0000
+Message-ID: <297400.r1955083971@nixpkgs.nixlore.dev>
+In-Reply-To: <297400@nixpkgs.nixlore.dev>
+References: <297400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297487#issuecomment-2015219084
-X-GitHub-Login: Slime90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297400#pullrequestreview-1955083971
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be nice if btop had some option to enable and disable gpu support.
+Approved.
 
-This (as I found out in this thread) is provided by the nixpkgs option discussed above. This is certainly satisfactory since this is a package.
-
-The issue is that at least in my testing, the option doesn't fully work.
+Reviewed-by: Guekka <Guekka@users.noreply.github.com>

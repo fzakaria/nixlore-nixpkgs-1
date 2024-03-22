@@ -1,19 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thanos: Added grpc-compression option
-Date: Fri, 22 Mar 2024 13:22:12 +0000
-Message-ID: <296759.r1954777664@nixpkgs.nixlore.dev>
-In-Reply-To: <296759@nixpkgs.nixlore.dev>
-References: <296759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-sddm: init at 1.0.0
+Date: Fri, 22 Mar 2024 13:39:03 +0000
+Message-ID: <296682.c2015130714@nixpkgs.nixlore.dev>
+In-Reply-To: <296682@nixpkgs.nixlore.dev>
+References: <296682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296759#pullrequestreview-1954777664
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296682#issuecomment-2015130714
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 296682` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks! :+1:
+  1 package built:
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+- catppuccin-sddm

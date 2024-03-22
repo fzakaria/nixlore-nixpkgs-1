@@ -1,81 +1,56 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libsForQt5.drumstick: 2.7.2 -> 2.9.0
-Date: Fri, 22 Mar 2024 14:56:30 +0000
-Message-ID: <298075.patch.bd4c516a4f14@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kmetronome: 1.2.0 -> 1.4.0
+Date: Fri, 22 Mar 2024 14:56:31 +0000
+Message-ID: <298075.patch.182ed06f0540@nixpkgs.nixlore.dev>
 In-Reply-To: <298075@nixpkgs.nixlore.dev>
 References: <298075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298075/commits/bd4c516a4f149e86b939f78f8dc0e6b3354c8fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298075/commits/182ed06f054012497e751587bbd65e5040c91776
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/drumstick/default.nix            | 18 +++++++++++-------
- pkgs/top-level/qt6-packages.nix                |  2 ++
- 2 files changed, 13 insertions(+), 7 deletions(-)
+ pkgs/applications/audio/kmetronome/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
-index 486d1ff997d3..4b797031696a 100644
---- a/pkgs/development/libraries/drumstick/default.nix
-+++ b/pkgs/development/libraries/drumstick/default.nix
-@@ -1,15 +1,18 @@
- { lib, stdenv, fetchurl
- , cmake, docbook_xml_dtd_45, docbook_xsl, doxygen, graphviz-nox, pkg-config, qttools, wrapQtAppsHook
--, alsa-lib, fluidsynth, libpulseaudio, qtbase, qtsvg, sonivox
-+, alsa-lib, fluidsynth, libpulseaudio, qtbase, qtsvg, sonivox, qt5compat ? null
- }:
+diff --git a/pkgs/applications/audio/kmetronome/default.nix b/pkgs/applications/audio/kmetronome/default.nix
+index a7a48b240e2b..9fd74e930a02 100644
+--- a/pkgs/applications/audio/kmetronome/default.nix
++++ b/pkgs/applications/audio/kmetronome/default.nix
+@@ -1,15 +1,15 @@
+-{ lib, stdenv, fetchurl, cmake, pkg-config, qttools, alsa-lib, drumstick, qtbase, qtsvg }:
++{ lib, stdenv, fetchurl, cmake, pandoc, pkg-config, qttools, alsa-lib, drumstick, qtbase, qtsvg }:
  
-+let
-+  isQt6 = lib.versions.major qtbase.version == "6";
-+in
  stdenv.mkDerivation rec {
-   pname = "drumstick";
--  version = "2.7.2";
-+  version = "2.9.0";
+   pname = "kmetronome";
+-  version = "1.2.0";
++  version = "1.4.0";
  
    src = fetchurl {
-     url = "mirror://sourceforge/drumstick/${version}/${pname}-${version}.tar.bz2";
--    hash = "sha256-5XxG5ur584fgW4oCONgMiWzV48Q02HEdmpb9+YhBFe0=";
-+    hash = "sha256-p0N8EeCtVEPCGzPwiRxPdI1XT5XQ5pcKYEDJXbYYTrM=";
+     url = "mirror://sourceforge/${pname}/${version}/${pname}-${version}.tar.bz2";
+-    sha256 = "1ln0nm24w6bj7wc8cay08j5azzznigd39cbbw3h4skg6fxd8p0s7";
++    hash = "sha256-51uFAPR0xsY3z9rFc8SdSGu4ae/VzUmC1qC8RGdt48Y=";
    };
  
-   patches = [
-@@ -28,17 +31,18 @@ stdenv.mkDerivation rec {
+-  nativeBuildInputs = [ cmake pkg-config qttools ];
++  nativeBuildInputs = [ cmake pandoc pkg-config qttools ];
  
-   buildInputs = [
-     alsa-lib fluidsynth libpulseaudio qtbase qtsvg sonivox
--  ];
-+  ] ++ lib.optionals isQt6 [ qt5compat ];
+   buildInputs = [ alsa-lib drumstick qtbase qtsvg ];
  
-   cmakeFlags = [
--    "-DUSE_DBUS=ON"
-+    (lib.cmakeBool "USE_DBUS" true)
-+    (lib.cmakeBool "USE_QT5" (!isQt6))
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8fbc09e2afac..4d1d50da44b6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32506,7 +32506,7 @@ with pkgs;
+     stdenv = stdenv;
+   });
  
-   meta = with lib; {
--    maintainers = [];
--    description = "MIDI libraries for Qt5/C++";
-+    description = "MIDI libraries for Qt/C++";
-     homepage = "https://drumstick.sourceforge.io/";
-     license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ wegank ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 07bff4a9c327..b7e6b00c2a34 100644
---- a/pkgs/top-level/qt6-packages.nix
-+++ b/pkgs/top-level/qt6-packages.nix
-@@ -33,6 +33,8 @@ makeScopeWithSplicing' {
-   accounts-qt = callPackage ../development/libraries/accounts-qt { };
-   appstream-qt = callPackage ../development/libraries/appstream/qt.nix { };
+-  kmetronome = libsForQt5.callPackage ../applications/audio/kmetronome { };
++  kmetronome = qt6Packages.callPackage ../applications/audio/kmetronome { };
  
-+  drumstick = callPackage ../development/libraries/drumstick { };
-+
-   fcitx5-chinese-addons = callPackage ../tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix { };
+   kmplayer = libsForQt5.callPackage ../applications/video/kmplayer { };
  
-   fcitx5-configtool = kdePackages.callPackage ../tools/inputmethods/fcitx5/fcitx5-configtool.nix { };

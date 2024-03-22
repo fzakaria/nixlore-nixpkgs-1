@@ -1,32 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xlambein" <xlambein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.gto: 1.7.0 -> 1.7.1
-Date: Fri, 22 Mar 2024 07:21:56 +0000
-Message-ID: <297824.c2014496368@nixpkgs.nixlore.dev>
-In-Reply-To: <297824@nixpkgs.nixlore.dev>
-References: <297824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: reduce closure size when using extra components
+Date: Fri, 22 Mar 2024 07:22:01 +0000
+Message-ID: <297933.c2014496466@nixpkgs.nixlore.dev>
+In-Reply-To: <297933@nixpkgs.nixlore.dev>
+References: <297933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297824#issuecomment-2014496368
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297933#issuecomment-2014496466
+X-GitHub-Login: xlambein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.gto
-- python311Packages.gto.dist
-- python312Packages.gto
-- python312Packages.gto.dist
+This is great, I'm glad you managed to solve this problem. The PR looks good to me :-) I do have a question out of curiosity, as I've never seen this before:
+```sh
+sed -i ';' $out/google-cloud-sdk/bin/.gcloud-wrapped
+```
+What does this `sed` command do exactly?

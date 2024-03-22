@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] poco: fix static build
-Date: Fri, 22 Mar 2024 19:11:36 +0000
-Message-ID: <270781.c2015748447@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2024 19:11:48 +0000
+Message-ID: <270781.c2015748761@nixpkgs.nixlore.dev>
 In-Reply-To: <270781@nixpkgs.nixlore.dev>
 References: <270781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270781#issuecomment-2015748447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270781#issuecomment-2015748761
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

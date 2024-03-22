@@ -1,37 +1,43 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bird: 2.15 -> 2.15.1
-Date: Fri, 22 Mar 2024 11:17:31 +0000
-Message-ID: <298015.patch.8f5bbcc32721@nixpkgs.nixlore.dev>
-In-Reply-To: <298015@nixpkgs.nixlore.dev>
-References: <298015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tenv: init 1.2.0
+Date: Fri, 22 Mar 2024 11:23:56 +0000
+Message-ID: <297642.rc1535428441@nixpkgs.nixlore.dev>
+In-Reply-To: <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
+References: <297642@nixpkgs.nixlore.dev> <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298015/commits/8f5bbcc32721cfa8da85929a7007c2c1755cef0e
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535428441
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v2.15.1/NEWS
----
- pkgs/servers/bird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    command = "HOME=$TMPDIR tenv --version";
+> +  };
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X main.version=v${version}"
+> +  ];
 
-diff --git a/pkgs/servers/bird/default.nix b/pkgs/servers/bird/default.nix
-index dbf480c401dd..b0a96fcfe087 100644
---- a/pkgs/servers/bird/default.nix
-+++ b/pkgs/servers/bird/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bird";
--  version = "2.15";
-+  version = "2.15.1";
- 
-   src = fetchurl {
-     url = "ftp://bird.network.cz/pub/bird/${pname}-${version}.tar.gz";
--    hash = "sha256-emRY+kEQnABVMbI+P3q9Y9cACpnRldtJROvMtTntAvA=";
-+    hash = "sha256-SOhcYi3hZHVsEy6netGoqVzJ/QE3/9DYgnRlic51x10=";
-   };
- 
-   nativeBuildInputs = [ flex bison ];
+```suggestion
+  ldflags = [
+    "-s" "-w"
+    "-X main.version=v${version}"
+  ];
+
+  passthru.tests.version = testers.testVersion {
+    package = tenv;
+    command = "HOME=$TMPDIR tenv --version";
+  };
+```
+
+The derivation items are (mostly) ordered by 'phases order'.
+- `ldflags` is configure phase.
+- `passthru` is a sort of meta field (so before meta).
+
+On flags, "-s" "-w" is usually grouped together in the same line.

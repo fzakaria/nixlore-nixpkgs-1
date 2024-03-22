@@ -1,49 +1,59 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Cherrypick #292667 (RK3588 uboot support) to master
-Date: Fri, 22 Mar 2024 05:09:20 +0000
-Message-ID: <297946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] rkbin: init at unstable-2024.02.22
+Date: Fri, 22 Mar 2024 05:09:21 +0000
+Message-ID: <297946.patch.fbc6f1e6f21b@nixpkgs.nixlore.dev>
+In-Reply-To: <297946@nixpkgs.nixlore.dev>
+References: <297946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297946/commits/fbc6f1e6f21ba4f464d0184775f82db5cd24dc67
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The PR was started when the prerequisites were in staging, but they are now in master, so let's merge this to master too so we don't have to wait a cycle.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/rk/rkbin/package.nix | 34 +++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/rk/rkbin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297946
-base-commit: 0f150faf98c9e5d9709bfb63fc9c23f45399baef
+diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
+new file mode 100644
+index 000000000000..f0d320dfef95
+--- /dev/null
++++ b/pkgs/by-name/rk/rkbin/package.nix
+@@ -0,0 +1,34 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation {
++  pname = "rkbin";
++  version = "unstable-2024.02.22";
++
++  src = fetchFromGitHub {
++    owner = "rockchip-linux";
++    repo = "rkbin";
++    rev = "a2a0b89b6c8c612dca5ed9ed8a68db8a07f68bc0";
++    hash = "sha256-U/jeUsV7bhqMw3BljmO6SI07NCDAd/+sEp3dZnyXeeA=";
++  };
++
++  installPhase = ''
++    mkdir $out
++    mv bin doc $out/
++  '';
++
++  BL31_RK3568 = "bin/rk35/rk3568_ddr_1056MHz_v1.21.bin";
++  ROCKCHIP_TPL_RK3568 = "bin/rk35/rk3568_ddr_1056MHz_v1.21.bin";
++
++  ROCKCHIP_TPL_RK3588 = "bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.16.bin";
++
++  meta = with lib; {
++    description = "Rockchip proprietary bootloader blobs";
++    homepage = "https://github.com/rockchip-linux/rkbin";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ thefossguy ];
++    platforms = [ "aarch64-linux" ];
++  };
++}

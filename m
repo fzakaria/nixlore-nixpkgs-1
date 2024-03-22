@@ -1,15 +1,27 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aprx: init at 2.9.1-unstable-2021-09-21
-Date: Fri, 22 Mar 2024 19:35:07 +0000
-Message-ID: <293890.r1955656407@nixpkgs.nixlore.dev>
-In-Reply-To: <293890@nixpkgs.nixlore.dev>
-References: <293890@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2024 19:37:45 +0000
+Message-ID: <293890.rc1536104069@nixpkgs.nixlore.dev>
+In-Reply-To: <293890.rc1536100443@nixpkgs.nixlore.dev>
+References: <293890@nixpkgs.nixlore.dev> <293890.rc1536100443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293890#pullrequestreview-1955656407
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293890#discussion_r1536104069
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ap/aprx/package.nix b/pkgs/by-name/ap/aprx/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "PhirePhly";
+> +    repo = "aprx";
+> +    rev = "2c84448fe6d897980234961a87ee4c1d4fad69ec";
+> +    sha256 = "sha256-01PB7FaG8GmPm1U15/3g1CfQwdYmf3ThZFdVh2zUAl4=";
+> +  };
+> +
+> +  buildInputs = [ perl ];
+
+Ahh good catch, let me move it to `nativeBuildInputs`

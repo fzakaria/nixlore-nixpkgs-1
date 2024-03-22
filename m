@@ -1,48 +1,39 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.snakemake-executor-plugin-cluster-generic: 1.0.8 -> 1.0.9
+Subject: [PATCH 1/1] qgis-ltr: 3.34.4 -> 3.34.5
 Date: Fri, 22 Mar 2024 16:06:42 +0000
-Message-ID: <298093.patch.dbbb97159c75@nixpkgs.nixlore.dev>
-In-Reply-To: <298093@nixpkgs.nixlore.dev>
-References: <298093@nixpkgs.nixlore.dev>
+Message-ID: <298094.patch.53877d4eae37@nixpkgs.nixlore.dev>
+In-Reply-To: <298094@nixpkgs.nixlore.dev>
+References: <298094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298093/commits/dbbb97159c755897ebb54734d5955130fcb841f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298094/commits/53877d4eae37ec51cf92cb0a2b434e92c30b25d3
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../snakemake-executor-plugin-cluster-generic/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snakemake-executor-plugin-cluster-generic/default.nix b/pkgs/development/python-modules/snakemake-executor-plugin-cluster-generic/default.nix
-index 0a1f92a9d4f8..8785039c6a18 100644
---- a/pkgs/development/python-modules/snakemake-executor-plugin-cluster-generic/default.nix
-+++ b/pkgs/development/python-modules/snakemake-executor-plugin-cluster-generic/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "snakemake-executor-plugin-cluster-generic";
--  version = "1.0.8";
-+  version = "1.0.9";
-   format = "pyproject";
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index fa9e9a5495bd..4a5e06c2e5e6 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -77,14 +77,14 @@ let
+     urllib3
+   ];
+ in mkDerivation rec {
+-  version = "3.34.4";
++  version = "3.34.5";
+   pname = "qgis-ltr-unwrapped";
  
    src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+aGd+E+VQb7MflsiUgFR98AyeetZxbc4gdvU1JWJNcM=";
-+    hash = "sha256-RHMefoJOZb6TjRsFCORLFdHtI5ZpTsV6CHrjHKMat9o=";
+     owner = "qgis";
+     repo = "QGIS";
+     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-yEltpPhNFT/XB1EB5FvhCKcP0YY4j/q7luhd1mI0ZJU=";
++    hash = "sha256-TRSS1YclGUfBjNz+Lo8U8YlN4kdJ9JLcwd7qpgwRbG0=";
    };
  
-   nativeBuildInputs = [
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Generic cluster executor for Snakemake";
--    homepage = "https://github.com/snakemake/snakemake-executor-plugin-cluster-generic/tags";
-+    homepage = "https://github.com/snakemake/snakemake-executor-plugin-cluster-generic";
-     license = licenses.mit;
-     maintainers = with maintainers; [ veprbl ];
-   };
+   passthru = {

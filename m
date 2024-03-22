@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Duplicate pinentryPackage in Plasma6 and XServer in f471be9 in `nixos-unstable-small`
-Date: Fri, 22 Mar 2024 09:04:34 +0000
-Message-ID: <296797.closed.1711098274@nixpkgs.nixlore.dev>
-In-Reply-To: <296797@nixpkgs.nixlore.dev>
-References: <296797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: don't conflict pinentry package with DEs
+Date: Fri, 22 Mar 2024 09:07:33 +0000
+Message-ID: <296866.c2014657261@nixpkgs.nixlore.dev>
+In-Reply-To: <296866@nixpkgs.nixlore.dev>
+References: <296866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296866#issuecomment-2014657261
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This was also the case before we started the reactor and there is no clear way to solve this.

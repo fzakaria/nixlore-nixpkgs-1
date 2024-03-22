@@ -1,70 +1,59 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: git-credential-manager fails with on runtime with "You must install .NET to run this application."
-Date: Fri, 22 Mar 2024 15:23:32 +0000
-Message-ID: <298080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.plugins: add "Magento PhpStorm"
+Date: Fri, 22 Mar 2024 15:31:50 +0000
+Message-ID: <298081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298080
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298081
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-`git-credential-manager` cannot find .NET dep at runtime and produces following error:
+This PR adds Jetbrains Magento PhpStorm plugin: https://plugins.jetbrains.com/plugin/8024-magento-phpstorm.
 
+Built locally with:
 ```
-You must install .NET to run this application.
-
-App: /nix/store/f1r9gqqwjzirybqdx4msimc210p94z32-git-credential-manager-2.4.1/lib/git-credential-manager/git-credential-manager
-Architecture: x64
-App host version: 7.0.14
-.NET location: Not found
-
-Learn about runtime installation:
-https://aka.ms/dotnet/app-launch-failed
-
-Download the .NET runtime:
-https://aka.ms/dotnet-core-applaunch?missing_runtime=true&arch=x64&rid=nixos.24.05-x64&apphost_version=7.0.14
+NIXPKGS_ALLOW_UNFREE=1 nix build --expr 'let pkgs = import ./. {}; in pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.idea-ultimate [ "magento-phpstorm" ]' --impure
 ```
-
-I've fixed it by setting `DOTNET_ROOT` env var to path of `pkgs.dotnet-sdk_7`
-I guess git-credential-manager should be wrapped with this env var set
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install git-credential-manager package, or open a shell with it 
-2. run `git-credential-manager configure`
-3. attempt to pull from a private repo
-
-### Expected behavior
-It should not fail to execute 
-
-### Notify maintainers
-
-@_999eagle
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.13, NixOS, 24.05 (Uakari), 24.05.20231204.09ec6a0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-22.05pre351617.942b0817e89"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+and run:
 ```
+./result/bin/idea-ultimate
+```
+It's my first contribution. Please let me know if I missed anything.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/298080
+GitHub: https://github.com/NixOS/nixpkgs/pull/298081
+base-commit: 747d748f3c041e199add6df38555adc176eabfeb

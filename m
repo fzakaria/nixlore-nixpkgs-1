@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "etrigan63" <etrigan63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libiscsi: 1.19.0 -> 1.20.0
-Date: Fri, 22 Mar 2024 04:34:42 +0000
-Message-ID: <297942.patch.cfbe3ac54188@nixpkgs.nixlore.dev>
-In-Reply-To: <297942@nixpkgs.nixlore.dev>
-References: <297942@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_warp-terminal_v0.2024.03.12.08.02.stable=5F01_?= =?utf-8?q?=E2=86=92_v0.2024.03.19.08.01?=
+Date: Fri, 22 Mar 2024 04:43:30 +0000
+Message-ID: <297943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297942/commits/cfbe3ac5418878ad33d7626b852476b105aa748e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297943
+X-GitHub-Login: etrigan63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libiscsi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name:warp-terminal
+- Latest released version:
 
-diff --git a/pkgs/development/libraries/libiscsi/default.nix b/pkgs/development/libraries/libiscsi/default.nix
-index 826593b9d66c..2c778cccf055 100644
---- a/pkgs/development/libraries/libiscsi/default.nix
-+++ b/pkgs/development/libraries/libiscsi/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libiscsi";
--  version = "1.19.0";
-+  version = "1.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "sahlberg";
-     repo = "libiscsi";
-     rev = version;
--    sha256 = "0ajrkkg5awmi8m4b3mha7h07ylg18k252qprvk1sgq0qbyd66zy7";
-+    sha256 = "sha256-idiK9JowKhGAk5F5qJ57X14Q2Y0TbIKRI02onzLPkas=";
-   };
- 
-   postPatch = ''
+- Current version on the unstable channel:v0.2024.03.12.08.02.stable_01
+- Current version on the stable/release channel:0.2023.11.07.08.02.stable_00
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@emilytrau
+@Enzime
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297943

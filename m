@@ -1,28 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "feschber" <feschber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.Tirex: 0.7.0 -> 0.7.1
-Date: Fri, 22 Mar 2024 12:26:06 +0000
-Message-ID: <297573.r1954662515@nixpkgs.nixlore.dev>
-In-Reply-To: <297573@nixpkgs.nixlore.dev>
-References: <297573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: 0.6.0 -> 0.7.3
+Date: Fri, 22 Mar 2024 12:26:17 +0000
+Message-ID: <298010.c2014970398@nixpkgs.nixlore.dev>
+In-Reply-To: <298010@nixpkgs.nixlore.dev>
+References: <298010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297573#pullrequestreview-1954662515
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298010#issuecomment-2014970398
+X-GitHub-Login: feschber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I just noticed a little regression, will have to update to 0.7.3 ...
 
-LGTM!
-
-Result of `nixpkgs-review pr 297573` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- perl536Packages.Tirex
-- perl536Packages.Tirex.devdoc
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+should I open a new pr or push to this one?

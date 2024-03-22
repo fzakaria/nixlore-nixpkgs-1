@@ -1,40 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] aws-sam-cli: refactor
-Date: Fri, 22 Mar 2024 07:43:38 +0000
-Message-ID: <297974.patch.93dc788c28e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.aws-lambda-builders: refactor
+Date: Fri, 22 Mar 2024 07:43:39 +0000
+Message-ID: <297974.patch.45b4bcbac36d@nixpkgs.nixlore.dev>
 In-Reply-To: <297974@nixpkgs.nixlore.dev>
 References: <297974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297974/commits/93dc788c28e6ca3fa6c926c0e19a0014cb9daa78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297974/commits/45b4bcbac36d811b3ec68188b26843df41c7da5a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/aws-sam-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aws-lambda-builders/default.nix  | 13 +++++++++----
+ pkgs/development/tools/aws-sam-cli/default.nix      |  4 ++--
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
+diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+index 341c66620c39..2d7b24f90290 100644
+--- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
++++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
+@@ -7,15 +7,16 @@
+ , pyelftools
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ , six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aws-lambda-builders";
+   version = "1.47.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+@@ -26,10 +27,14 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "version=read_version()," 'version="${version}",'
++      --replace-fail "version=read_version()," 'version="${version}",'
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     six
+   ];
+ 
 diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
-index 5ab92dbe8b18..0322c9a4d05e 100644
+index 0322c9a4d05e..8e55c5884bbd 100644
 --- a/pkgs/development/tools/aws-sam-cli/default.nix
 +++ b/pkgs/development/tools/aws-sam-cli/default.nix
-@@ -22,7 +22,7 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-FJHHEsdi2uGP9/GxrANsVEuxZiS4M4BPBGoARQBQpkA=";
+@@ -10,7 +10,7 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "aws-sam-cli";
+-  version = "1.110.0";
++  version = "1.113.0";
+   pyproject = true;
+ 
+   disabled = python3.pythonOlder "3.8";
+@@ -19,7 +19,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "aws";
+     repo = "aws-sam-cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-FJHHEsdi2uGP9/GxrANsVEuxZiS4M4BPBGoARQBQpkA=";
++    hash = "sha256-9DHqjhJfWkMJxu2gccbbuzoW9IxDqCBoi8slWnugeJM=";
    };
  
--  nativeBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-     pythonRelaxDepsHook
-     setuptools
-   ];
-@@ -42,7 +42,7 @@ python3.pkgs.buildPythonApplication rec {
-     "tzlocal"
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     aws-lambda-builders
-     aws-sam-translator
-     boto3
+   build-system = with python3.pkgs; [

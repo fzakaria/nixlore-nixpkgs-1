@@ -1,15 +1,27 @@
-From: "3541" <3541@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix venv creation in Python environments
-Date: Fri, 22 Mar 2024 09:55:58 +0000
-Message-ID: <297628.c2014736439@nixpkgs.nixlore.dev>
-In-Reply-To: <297628@nixpkgs.nixlore.dev>
-References: <297628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tenv: init 1.2.0
+Date: Fri, 22 Mar 2024 09:56:32 +0000
+Message-ID: <297642.rc1535328664@nixpkgs.nixlore.dev>
+In-Reply-To: <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
+References: <297642@nixpkgs.nixlore.dev> <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297628#issuecomment-2014736439
-X-GitHub-Login: 3541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535328664
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did one last manual check, and everything still works as expected.
+> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
+> @@ -0,0 +1,27 @@
+> +{ buildGoModule, lib, fetchFromGitHub }:
+> +buildGoModule rec {
+> +  pname = "tenv";
+
+```suggestion
+{ buildGoModule, fetchFromGitHub, lib }:
+
+buildGoModule rec {
+  pname = "tenv";
+```
+Add a blank line after parameters.

@@ -1,152 +1,55 @@
-From: "Tobias Poschwatta" <poschwatta@zib.de>
+From: "muggenhor" <muggenhor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nfsd: settings for /etc/nfs.conf
-Date: Fri, 22 Mar 2024 14:42:30 +0000
-Message-ID: <298068.patch.ee2b899ff708@nixpkgs.nixlore.dev>
-In-Reply-To: <298068@nixpkgs.nixlore.dev>
-References: <298068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fix/avahi handle bogus services gracefully
+Date: Fri, 22 Mar 2024 14:43:26 +0000
+Message-ID: <298069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298068/commits/ee2b899ff708ba8d94567c3cea8a0e823d262513
-X-GitHub-Login: posch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298069
+X-GitHub-Login: muggenhor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-services.nfs.settings is added for options that go into /etc/nfs.conf.
+## Description of changes
 
-There are services.nfs.server.extraNfsdConfig and
-services.nfs.extraConfig, but they have drawbacks.  They overlap in
-scope (nfs.extraConfig can also add nfsd options). They require that one
-writes INI syntax. They often produce nfs.conf files with duplicate
-section names, which is confusing.
+This applies avahi/avahi#523, the fix for avahi/avahi#212, where having a single invalid service being published inside a network could DoS the discovery by all avahi clients.
 
-This deprecates services.nfs.server.extraNfsdConfig and
-services.nfs.extraConfig.
+For me this happens with a "SIEMENS HM676G0S6" oven added to my network. This is the same company as mentioned in the original issue (Bosch, a brand which AFAIK is owned by Siemens).
 
-services.nfs.settings cannot be used together with
-services.nfs.server.extraNfsdConfig or services.nfs.extraConfig.
+Additionally this collapses the manual editing of the patches done by #269599 into a simple `excludes` list passed to `fetchpatch`.
+
+Note that an alternate option is to use the [0.9-rc1](https://github.com/avahi/avahi/releases/tag/v0.9-rc1) release candidate, but I don't know what the policy for using pre-releases is.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (only built and tested this cherry-picked to nixos-23.11)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../services/network-filesystems/nfsd.nix     | 19 ------
- nixos/modules/tasks/filesystems/nfs.nix       | 65 ++++++++++++++++++-
- 2 files changed, 64 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/services/network-filesystems/nfsd.nix b/nixos/modules/services/network-filesystems/nfsd.nix
-index c9e1cbcbbda4..656f1aa5a488 100644
---- a/nixos/modules/services/network-filesystems/nfsd.nix
-+++ b/nixos/modules/services/network-filesystems/nfsd.nix
-@@ -113,25 +113,6 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    services.nfs.extraConfig = ''
--      [nfsd]
--      threads=${toString cfg.nproc}
--      ${optionalString (cfg.hostName != null) "host=${cfg.hostName}"}
--      ${cfg.extraNfsdConfig}
--
--      [mountd]
--      ${optionalString (cfg.mountdPort != null) "port=${toString cfg.mountdPort}"}
--
--      [statd]
--      ${optionalString (cfg.statdPort != null) "port=${toString cfg.statdPort}"}
--
--      [lockd]
--      ${optionalString (cfg.lockdPort != null) ''
--        port=${toString cfg.lockdPort}
--        udp-port=${toString cfg.lockdPort}
--      ''}
--    '';
--
-     services.rpcbind.enable = true;
- 
-     boot.supportedFilesystems = [ "nfs" ]; # needed for statd and idmapd
-diff --git a/nixos/modules/tasks/filesystems/nfs.nix b/nixos/modules/tasks/filesystems/nfs.nix
-index 462568b5db3e..a447eef37f9a 100644
---- a/nixos/modules/tasks/filesystems/nfs.nix
-+++ b/nixos/modules/tasks/filesystems/nfs.nix
-@@ -13,7 +13,46 @@ let
-   format = pkgs.formats.ini {};
- 
-   idmapdConfFile = format.generate "idmapd.conf" cfg.idmapd.settings;
--  nfsConfFile = pkgs.writeText "nfs.conf" cfg.extraConfig;
-+
-+  # merge parameters from services.nfs.server
-+  nfsConfSettings =
-+    optionalAttrs (cfg.server.nproc != null) {
-+      nfsd.threads = cfg.server.nproc;
-+    } // optionalAttrs (cfg.server.hostName != null) {
-+      nfsd.host= cfg.hostName;
-+    } // optionalAttrs (cfg.server.mountdPort != null) {
-+      mountd.port = cfg.server.mountdPort;
-+    } // optionalAttrs (cfg.server.statdPort != null) {
-+      statd.port = cfg.server.statdPort;
-+    } // optionalAttrs (cfg.server.lockdPort != null) {
-+      lockd.port = cfg.server.lockdPort;
-+      lockd.udp-port = cfg.server.lockdPort;
-+    };
-+
-+  nfsConfDeprecated = cfg.extraConfig + ''
-+    [nfsd]
-+    threads=${toString cfg.server.nproc}
-+    ${optionalString (cfg.server.hostName != null) "host=${cfg.server.hostName}"}
-+    ${cfg.server.extraNfsdConfig}
-+
-+    [mountd]
-+    ${optionalString (cfg.server.mountdPort != null) "port=${toString cfg.server.mountdPort}"}
-+
-+    [statd]
-+    ${optionalString (cfg.server.statdPort != null) "port=${toString cfg.server.statdPort}"}
-+
-+    [lockd]
-+    ${optionalString (cfg.server.lockdPort != null) ''
-+      port=${toString cfg.server.lockdPort}
-+      udp-port=${toString cfg.server.lockdPort}
-+    ''}
-+  '';
-+
-+  nfsConfFile =
-+    if cfg.settings != {}
-+    then format.generate "nfs.conf" (recursiveUpdate nfsConfSettings cfg.settings)
-+    else pkgs.writeText "nfs.conf" nfsConfDeprecated;
-+
-   requestKeyConfFile = pkgs.writeText "request-key.conf" ''
-     create id_resolver * * ${pkgs.nfs-utils}/bin/nfsidmap -t 600 %k %d
-   '';
-@@ -46,6 +85,19 @@ in
-           }
-         '';
-       };
-+      settings = mkOption {
-+        type = format.type;
-+        default = {};
-+        description = lib.mdDoc ''
-+          General configuration for NFS daemons and tools.
-+          See nfs.conf(5) and related man pages for details.
-+        '';
-+        example = literalExpression ''
-+          {
-+            mountd.manage-gids = true;
-+          }
-+        '';
-+      };
-       extraConfig = mkOption {
-         type = types.lines;
-         default = "";
-@@ -60,6 +112,17 @@ in
- 
-   config = mkIf (config.boot.supportedFilesystems.nfs or config.boot.supportedFilesystems.nfs4 or false) {
- 
-+    warnings =
-+      (optional (cfg.extraConfig != "") ''
-+        `services.nfs.extraConfig` is deprecated. Use `services.nfs.settings` instead.
-+      '') ++ (optional (cfg.server.extraNfsdConfig != "") ''
-+        `services.nfs.server.extraNfsdConfig` is deprecated. Use `services.nfs.settings` instead.
-+      '');
-+    assertions = [{
-+      assertion = cfg.settings != {} -> cfg.extraConfig == "" && cfg.server.extraNfsdConfig == "";
-+      message = "`services.nfs.settings` cannot be used together with `services.nfs.extraConfig` and `services.nfs.server.extraNfsdConfig`.";
-+    }];
-+
-     services.rpcbind.enable = true;
- 
-     services.nfs.idmapd.settings = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298069
+base-commit: 712a57c1c9b7629028916eb5ef2447c7844fcd0a

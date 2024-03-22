@@ -1,49 +1,69 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "running-grass" <hi@grass.show>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Anytype 0.39.0: Backport 23.11
-Date: Fri, 22 Mar 2024 14:10:53 +0000
-Message-ID: <298053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] anytype: 0.35.25-beta -> 0.36.0
+Date: Fri, 22 Mar 2024 14:10:54 +0000
+Message-ID: <298053.patch.324f0e18abce@nixpkgs.nixlore.dev>
+In-Reply-To: <298053@nixpkgs.nixlore.dev>
+References: <298053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298053/commits/324f0e18abceb1e41fe71da9f72c9de07cf203ca
 X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backports of all Anytype updates between release-23.11 & master (as of writing at 22/03/2024, 15:10).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0fec76de98b22bd45fc63595a2d558f0560dc292)
 ---
+ maintainers/maintainer-list.nix            | 9 +++++++++
+ pkgs/applications/misc/anytype/default.nix | 6 +++---
+ 2 files changed, 12 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298053
-base-commit: 224fd9a362487ab2894dac0df161c84ab1d8880b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 525a1e17c3ad..58a23b5dc83c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15810,6 +15810,15 @@
+     github = "rumpelsepp";
+     githubId = 1961699;
+   };
++  running-grass = {
++    name = "Leo Liu";
++    email = "467195537@qq.com";
++    github = "running-grass";
++    githubId = 17241154;
++    keys = [{
++      fingerprint = "5156 0FAB FF32 83EC BC8C  EA13 9344 3660 9397 0138";
++    }];
++  };
+   rushmorem = {
+     email = "rushmore@webenchanter.com";
+     github = "rushmorem";
+diff --git a/pkgs/applications/misc/anytype/default.nix b/pkgs/applications/misc/anytype/default.nix
+index 71af8bc4c432..9e4e63ed31d7 100644
+--- a/pkgs/applications/misc/anytype/default.nix
++++ b/pkgs/applications/misc/anytype/default.nix
+@@ -2,13 +2,13 @@
+ 
+ let
+   pname = "anytype";
+-  version = "0.35.25-beta";
++  version = "0.36.0";
+   name = "Anytype-${version}";
+   nameExecutable = pname;
+   src = fetchurl {
+     url = "https://github.com/anyproto/anytype-ts/releases/download/v${version}/${name}.AppImage";
+     name = "Anytype-${version}.AppImage";
+-    sha256 = "sha256-55VT4t/SNl13Gdh7LG4SqLN9uo0cYDu0LnPFIuZ7Sm0=";
++    sha256 = "sha256-Efoqy/izULDgd2Dc3ktVZNj9/U0vCtENm0NLr5VKQpQ=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit name src; };
+ in
+@@ -34,7 +34,7 @@ appimageTools.wrapType2 {
+     description = "P2P note-taking tool";
+     homepage = "https://anytype.io/";
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ running-grass ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }

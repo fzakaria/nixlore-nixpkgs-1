@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-homewizard-energy: 4.3.1 -> 5.0.0
-Date: Fri, 22 Mar 2024 16:21:33 +0000
-Message-ID: <298101.patch.2efe989fcffa@nixpkgs.nixlore.dev>
-In-Reply-To: <298101@nixpkgs.nixlore.dev>
-References: <298101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: 3.36.0 -> 3.36.1
+Date: Fri, 22 Mar 2024 16:22:11 +0000
+Message-ID: <298091.c2015448727@nixpkgs.nixlore.dev>
+In-Reply-To: <298091@nixpkgs.nixlore.dev>
+References: <298091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298101/commits/2efe989fcffa37f55d567b56a395b322c6c329ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298091#issuecomment-2015448727
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 298091` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index 20bd7409f6cd..8447c2bccbe9 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "4.3.1";
-+  version = "5.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "DCSBL";
-     repo = "python-homewizard-energy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LpxXTzUb+N15lGno3pAhRSEJCb4NmwBcGQ/PshI9gYA=";
-+    hash = "sha256-z9JJHS7w/lugV23xJjWHBWVQp38J3CKtj4IuDvpPQJw=";
-   };
- 
-   postPatch = ''
+  1 package built:
+
+- qgis

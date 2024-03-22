@@ -1,15 +1,23 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dns-lexicon: 3.16.1 -> 3.17.0
-Date: Fri, 22 Mar 2024 21:38:37 +0000
-Message-ID: <298157.c2015966680@nixpkgs.nixlore.dev>
-In-Reply-To: <298157@nixpkgs.nixlore.dev>
-References: <298157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opcua-commander: init at 0.37.0
+Date: Fri, 22 Mar 2024 21:42:52 +0000
+Message-ID: <298088.c2015972979@nixpkgs.nixlore.dev>
+In-Reply-To: <298088@nixpkgs.nixlore.dev>
+References: <298088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298157#issuecomment-2015966680
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298088#issuecomment-2015972979
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does certbot-dns-ovh fails to build? This is weird.
+On darwin:
+```sh
+opcua-commander> Running phase: buildPhase
+opcua-commander> ✘ [ERROR] No loader is configured for ".node" files: node_modules/fsevents/fsevents.node
+opcua-commander>     node_modules/fsevents/fsevents.js:13:23:
+opcua-commander>       13 │ const Native = require("./fsevents.node");
+opcua-commander>          ╵                        ~~~~~~~~~~~~~~~~~
+opcua-commander> 1 error
+```

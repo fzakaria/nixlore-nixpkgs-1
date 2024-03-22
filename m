@@ -1,27 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: init at 1.0.1
-Date: Fri, 22 Mar 2024 07:04:12 +0000
-Message-ID: <297714.rc1535133717@nixpkgs.nixlore.dev>
-In-Reply-To: <297714.rc1535130039@nixpkgs.nixlore.dev>
-References: <297714@nixpkgs.nixlore.dev> <297714.rc1535130039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.8.6 -> 3.9.0
+Date: Fri, 22 Mar 2024 07:04:28 +0000
+Message-ID: <297875.c2014477344@nixpkgs.nixlore.dev>
+In-Reply-To: <297875@nixpkgs.nixlore.dev>
+References: <297875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297714#discussion_r1535133717
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297875#issuecomment-2014477344
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk.frameworks.SystemConfiguration
-> +  ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/devenv --set DEVENV_NIX ${devenv_nix} --prefix PATH ":" "$out/bin:${cachix}/bin"
-> +  '';
-> +}
+Result of `nixpkgs-review pr 297875` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh crap. I missed it. Going to fix it very quickly. Thanks for spotting it !
+  5 packages built:
+
+- mailman
+- mailman-hyperkitty
+- mailman-hyperkitty.dist
+- mailman.dist
+- postfix

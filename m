@@ -1,41 +1,16 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] a2jmidid: 9 -> 12
-Date: Fri, 22 Mar 2024 18:38:37 +0000
-Message-ID: <298134.patch.4f344cd92358@nixpkgs.nixlore.dev>
-In-Reply-To: <298134@nixpkgs.nixlore.dev>
-References: <298134@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_freeimage_unstable-2021-11-01_=E2=86=92_uns?= =?utf-8?q?table-2023-05-20?=
+Date: Fri, 22 Mar 2024 18:43:05 +0000
+Message-ID: <298114.c2015702576@nixpkgs.nixlore.dev>
+In-Reply-To: <298114@nixpkgs.nixlore.dev>
+References: <298114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298134/commits/4f344cd923589db55cf6f7e3029326047d965472
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298114#issuecomment-2015702576
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/a2jmidid/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/audio/a2jmidid/default.nix b/pkgs/applications/audio/a2jmidid/default.nix
-index 85ab78617d29..517db11c2865 100644
---- a/pkgs/applications/audio/a2jmidid/default.nix
-+++ b/pkgs/applications/audio/a2jmidid/default.nix
-@@ -3,14 +3,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "a2jmidid";
--  version = "9";
-+  version = "12";
- 
-   src = fetchFromGitea {
-     domain = "gitea.ladish.org";
-     owner = "LADI";
-     repo = "a2jmidid";
--    rev = version;
--    hash = "sha256-WNt74tSWV8bY4TnpLp86PsnrjkqWynJJt3Ra4gZl2fQ=";
-+    rev = "refs/tags/${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-PZKGhHmPMf0AucPruOLB9DniM5A3BKdghFCrd5pTzeM=";
-   };
- 
-   nativeBuildInputs = [ pkg-config makeWrapper meson ninja ];
+https://github.com/NixOS/nixpkgs/issues/290949#issuecomment-1973422247
+I don't think we're going to see much effort to update this, if anything, patching/updating anything that depends on it and removing it is more realistic

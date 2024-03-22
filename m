@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matusf" <matusf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: don't conflict pinentry package with DEs
-Date: Fri, 22 Mar 2024 09:07:33 +0000
-Message-ID: <296866.c2014657261@nixpkgs.nixlore.dev>
-In-Reply-To: <296866@nixpkgs.nixlore.dev>
-References: <296866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pcbnewtransition: rename from pcbnew-transition
+Date: Fri, 22 Mar 2024 09:25:23 +0000
+Message-ID: <297029.r1954325513@nixpkgs.nixlore.dev>
+In-Reply-To: <297029@nixpkgs.nixlore.dev>
+References: <297029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296866#issuecomment-2014657261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297029#pullrequestreview-1954325513
+X-GitHub-Login: matusf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was also the case before we started the reactor and there is no clear way to solve this.
+Approved.
+
+Reviewed-by: matusf <matusf@users.noreply.github.com>

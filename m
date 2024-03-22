@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/jellyfin: pin uid/gid of jellyfin to 330
-Date: Fri, 22 Mar 2024 19:20:22 +0000
-Message-ID: <292327.c2015761761@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2024 21:21:21 +0000
+Message-ID: <292327.c2015947173@nixpkgs.nixlore.dev>
 In-Reply-To: <292327@nixpkgs.nixlore.dev>
 References: <292327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292327#issuecomment-2015761761
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292327#issuecomment-2015947173
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add an entry in the 24.05 release notes.
+Isn't `/var/lib/nixos/uid-map` and `/var/lib/nixos/gid-map` _exactly_ what this is for?
+
+From what I understand, we're trying to move _away_ from hard-coded UID/GID values.

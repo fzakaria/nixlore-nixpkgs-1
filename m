@@ -1,29 +1,26 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koruri: init at 20210720
-Date: Fri, 22 Mar 2024 22:16:52 +0000
-Message-ID: <297950.rc1536273637@nixpkgs.nixlore.dev>
-In-Reply-To: <297950.patch.bf1428225f79@nixpkgs.nixlore.dev>
-References: <297950@nixpkgs.nixlore.dev> <297950.patch.bf1428225f79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meson: 1.3.2 -> 1.4.0
+Date: Fri, 22 Mar 2024 22:17:13 +0000
+Message-ID: <298047.rc1536273808@nixpkgs.nixlore.dev>
+In-Reply-To: <298047.patch.be7869747a59@nixpkgs.nixlore.dev>
+References: <298047@nixpkgs.nixlore.dev> <298047.patch.be7869747a59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297950#discussion_r1536273637
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298047#discussion_r1536273808
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koruri/package.nix b/pkgs/by-name/ko/koruri/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "Koruri";
-> +    repo = "Koruri";
-> +    rev = "6e173461858616f7b701b8e297b3e408ae224c7f";
-> +    hash = "sha256-zL9UtT15mWvsXgGJqbTs6cOsQaoh/0AIAyQ5z7JpTXk=";
-> +  };
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm644 *.ttf -t $out/share/fonts/${pname}
+> diff --git a/pkgs/desktops/budgie/budgie-desktop-view/default.nix b/pkgs/desktops/budgie/budgie-desktop-view/default.nix
+> @@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      gtk3
+>    ];
+>  
+> +  mesonFlags = [ "-Dwerror=false" ];
+
+Nit
 
 ```suggestion
-    install -Dm644 *.ttf -t $out/share/fonts/koruri
+  mesonFlags = [ (lib.mesonBool "werror" false) ];
 ```

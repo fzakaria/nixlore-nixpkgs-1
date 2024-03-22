@@ -1,31 +1,90 @@
-From: "greg-compass" <greg-compass@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Libsystem`: `tar -xzf $downloadedFile` fails because file has been moved to `$renamed`
-Date: Fri, 22 Mar 2024 16:02:29 +0000
-Message-ID: <297765.c2015411316@nixpkgs.nixlore.dev>
-In-Reply-To: <297765@nixpkgs.nixlore.dev>
-References: <297765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] python38: 3.8.18 -> 3.8.19
+Date: Fri, 22 Mar 2024 16:06:35 +0000
+Message-ID: <298006.r1955205250@nixpkgs.nixlore.dev>
+In-Reply-To: <298006@nixpkgs.nixlore.dev>
+References: <298006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297765#issuecomment-2015411316
-X-GitHub-Login: greg-compass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298006#pullrequestreview-1955205250
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Command to recreate the error
+Approved.
 
-```
-gregory.hellings@C02G48H8MD6R nixpkgs % nix build ".#stdenv.libc" --option build-use-substitutes false 
-error: builder for '/nix/store/calmfv1sg1swhf6cyj7zmnqy49b6dpb2-source.drv' failed with exit code 2;
-       last 7 log lines:
-       >
-       > trying https://github.com/darlinghq/darling/archive/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > 100 12.5M    0 12.5M    0     0  5511k      0 --:--:--  0:00:02 --:--:-- 7206k
-       > unpacking source archive /private/tmp/nix-build-source.drv-0/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz
-       For full logs, run 'nix-store -l /nix/store/calmfv1sg1swhf6cyj7zmnqy49b6dpb2-source.drv'.
-error (ignored): error: cannot unlink '/private/tmp/nix-build-libutil-47.30.1.drv-0/libutil-libutil-47.30.1': Directory not empty
-error: 1 dependencies of derivation '/nix/store/v24b4fq1l1q7jd1i5yfv1b0b72bymf4a-Libsystem-1238.60.2.drv' failed to build
-```
+Looks good.
+
+Result of `nixpkgs-review pr 298006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  43 packages marked as broken and skipped:
+
+- apmplanner2
+- calligra
+- cb2bib
+- fontmatrix
+- goldendict
+- kexi
+- libsForQt5.kreport
+- libsForQt5.qt5.qtwebkit
+- libsForQt5.qt5.qtwebkit.dev
+- libsForQt5.qtwebkit
+- libsForQt5.qtwebkit-plugins
+- libsForQt5.qtwebkit.dev
+- lsd2dsl
+- minizincide
+- nixnote2
+- odoo
+- odoo.dist
+- odoo15
+- odoo15.dist
+- openmodelica.combined
+- openmodelica.omedit
+- openmodelica.omshell
+- plasma5Packages.kreport
+- plasma5Packages.qt5.qtwebkit
+- plasma5Packages.qt5.qtwebkit.dev
+- plasma5Packages.qtwebkit
+- plasma5Packages.qtwebkit-plugins
+- plasma5Packages.qtwebkit.dev
+- python310Packages.pyqt5_with_qtwebkit
+- python310Packages.pyqt5_with_qtwebkit.dev
+- python310Packages.pyqt5_with_qtwebkit.dist
+- python311Packages.pyqt5_with_qtwebkit
+- python311Packages.pyqt5_with_qtwebkit.dev
+- python311Packages.pyqt5_with_qtwebkit.dist
+- qt5.qtwebkit
+- qt5.qtwebkit.dev
+- quiterss
+- scudcloud
+- scudcloud.dist
+- smtube
+- trojita
+- vacuum
+- wkhtmltopdf
+
+  20 packages built:
+
+- blackmagic
+- edgetx
+- gcc-arm-embedded (gcc-arm-embedded-12)
+- gcc-arm-embedded-11
+- gcc-arm-embedded-13
+- google-compute-engine
+- google-compute-engine.dist
+- klipper-firmware
+- klipper-flash
+- numworks-epsilon
+- opentx
+- osmscout-server
+- proxmark3
+- python38
+- python38.debug
+- python38Full
+- python38Full.debug
+- qmk
+- qmk.dist
+- valhalla
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

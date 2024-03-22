@@ -1,69 +1,54 @@
-From: "jonboh" <jon.bosque.hernando@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opcua-commander: init at 0.37.0
-Date: Fri, 22 Mar 2024 15:48:48 +0000
-Message-ID: <298088.patch.4eea91bac0d4@nixpkgs.nixlore.dev>
-In-Reply-To: <298088@nixpkgs.nixlore.dev>
-References: <298088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-23.11] python313: 3.13.0a3 -> 3.13.0a5
+Date: Fri, 22 Mar 2024 15:52:19 +0000
+Message-ID: <298089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298088/commits/4eea91bac0d43f5ca11916b46f78c46e50fc32ac
-X-GitHub-Login: jonboh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298089
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opcua-commander/package.nix | 44 +++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/op/opcua-commander/package.nix
+https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0-alpha-4
+https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0-alpha-5
 
-diff --git a/pkgs/by-name/op/opcua-commander/package.nix b/pkgs/by-name/op/opcua-commander/package.nix
-new file mode 100644
-index 000000000000..aecae5070ed8
---- /dev/null
-+++ b/pkgs/by-name/op/opcua-commander/package.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildNpmPackage
-+, fetchFromGitHub
-+, typescript
-+, esbuild
-+, makeWrapper
-+, nodejs
-+}:
-+buildNpmPackage rec {
-+  pname = "opcua-commander";
-+  version = "0.37.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "node-opcua";
-+    repo = "opcua-commander";
-+    rev = version;
-+    hash = "sha256-wQXSSNinY85Ti+D/zklYP2N8IP3OsN9xQNJuuQr4kVU=";
-+  };
-+
-+  npmDepsHash = "sha256-Ux1X/3sam9WHrTfqoWv1r9p3pJOs6BaeFsxHizAvjXA=";
-+  nativeBuildInputs = [ esbuild typescript makeWrapper ];
-+
-+  postPatch = ''
-+    substituteInPlace package.json \
-+      --replace-warn "npx -y esbuild" "esbuild"
-+  '';
-+
-+  # We need to add `nodejs` to PATH for `opcua-commander` to properly work
-+  # when connected to an OPC-UA server.
-+  # Test it with:
-+  # ./opcua-commander -e opc.tcp://opcuademo.sterfive.com:26543
-+  postFixup = ''
-+    wrapProgram $out/bin/opcua-commander \
-+      --prefix PATH : "${lib.makeBinPath [nodejs]}"
-+  '';
-+
-+  meta = with lib; {
-+    description = "A opcua client with blessed (ncurses)";
-+    homepage = "https://github.com/node-opcua/opcua-commander";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jonboh ];
-+    mainProgram = "opcua-commander";
-+  };
-+}
+(cherry picked from commit b89f66b768e1e551bebb1f71f440b0bc4dba00ee)
+
+cc #289190
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s) (python313.tests)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298089
+base-commit: 6da39de872e5a25403610ea1fbd58e49bd9062af

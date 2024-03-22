@@ -1,19 +1,33 @@
-From: "runeksvendsen" <runeksvendsen@users.noreply.github.com>
+From: "thedaringdev" <thedaringdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Libsystem`: `tar -xzf $downloadedFile` fails because file has been moved to `$renamed`
-Date: Fri, 22 Mar 2024 16:56:06 +0000
-Message-ID: <297765.c2015510770@nixpkgs.nixlore.dev>
-In-Reply-To: <297765@nixpkgs.nixlore.dev>
-References: <297765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Brave: add arm64 support
+Date: Fri, 22 Mar 2024 17:04:47 +0000
+Message-ID: <298042.rc1535912325@nixpkgs.nixlore.dev>
+In-Reply-To: <298042.rc1535601980@nixpkgs.nixlore.dev>
+References: <298042@nixpkgs.nixlore.dev> <298042.rc1535601980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297765#issuecomment-2015510770
-X-GitHub-Login: runeksvendsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#discussion_r1535912325
+X-GitHub-Login: thedaringdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@greg-compass that appears to be a different error.
+> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+> @@ -1,214 +1,5 @@
+> [...]
+> -    '';
+> -    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> -    license = licenses.mpl20;
+> -    maintainers = with maintainers; [ uskudnik rht jefflabonte nasirhm buckley310 ];
+> -    platforms = [ "x86_64-linux" ];
+> -    mainProgram = "brave";
+> -  };
+> +{ hostPlatform, callPackage }: {
 
-I have written a bash script that reproduces the error: https://github.com/runeksvendsen/debug-nixpkgs-issue-288746/blob/07ba489a97514f38c546bbfd100bd86c7e08dcfe/build-darling.sh
+By inline do mean like this: 
 
-And I have written a GitHub workflow that runs with a matrix of nixpkgs and macOS versions which shows it's been an issue since nixpkgs 22.05 on all macOS versions supported by GitHub actions: https://github.com/runeksvendsen/debug-nixpkgs-issue-288746/actions/runs/8389675492
+```nix
+{ hostPlatform, callPackage }: {
+  brave = if hostPlatform.system == "aarch64-linux" then callPackage ./brave-aarch64.nix { } else callPackage ./brave.nix { };
+}
+```

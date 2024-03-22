@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-protocols: 1.33 -> 1.34
-Date: Fri, 22 Mar 2024 11:51:51 +0000
-Message-ID: <297606.merged.1711108311@nixpkgs.nixlore.dev>
-In-Reply-To: <297606@nixpkgs.nixlore.dev>
-References: <297606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki4deck: 1.6.4 -> 1.6.5
+Date: Fri, 22 Mar 2024 11:52:59 +0000
+Message-ID: <297937.c2014921075@nixpkgs.nixlore.dev>
+In-Reply-To: <297937@nixpkgs.nixlore.dev>
+References: <297937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297606
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297937#issuecomment-2014921075
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 79129b7cd272e9e3483b3f1003a17373c4d1d145.
+~~Segfaults on startup, still debugging.~~ never mind, can't reproduce the failure, worked fine to connect to ps5 based on tip of master. may just have been a local graphics problem.

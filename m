@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rsniezek" <rsniezek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] anytype: 0.38.0 -> 0.39.0
-Date: Fri, 22 Mar 2024 14:10:58 +0000
-Message-ID: <298053.patch.6e6abff6e60e@nixpkgs.nixlore.dev>
-In-Reply-To: <298053@nixpkgs.nixlore.dev>
-References: <298053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: fix invalid vendorHash
+Date: Fri, 22 Mar 2024 14:15:18 +0000
+Message-ID: <298026.c2015200285@nixpkgs.nixlore.dev>
+In-Reply-To: <298026@nixpkgs.nixlore.dev>
+References: <298026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298053/commits/6e6abff6e60e7ced194146b2453035af32331791
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298026#issuecomment-2015200285
+X-GitHub-Login: rsniezek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 164fd67abe254a719b4d2daf9267b0c2b6c6d4d0)
----
- pkgs/by-name/an/anytype/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index d65c2f38e676..85f9135f2c20 100644
---- a/pkgs/by-name/an/anytype/package.nix
-+++ b/pkgs/by-name/an/anytype/package.nix
-@@ -2,12 +2,12 @@
- 
- let
-   pname = "anytype";
--  version = "0.38.0";
-+  version = "0.39.0";
-   name = "Anytype-${version}";
-   src = fetchurl {
-     url = "https://github.com/anyproto/anytype-ts/releases/download/v${version}/${name}.AppImage";
-     name = "Anytype-${version}.AppImage";
--    hash = "sha256-tcAOj7omrhyyG8elnAvbj/FtYaYOBeBkclpPHhSoass=";
-+    hash = "sha256-Sgrgwp8yZGMLq25tHuoQquNjHTEbRPmFqzpMHnjq7oI=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit name src; };
- in appimageTools.wrapType2 {
+I just hit the mismatch on unstable after update
+```
+error: hash mismatch in fixed-output derivation '/nix/store/6sdzib7w34216bvz7iqkcvk0dw31ligy-hugo-0.124.0-go-modules.drv':
+         specified: sha256-xl3X9AjlDcmjMExHvzgMp2mXJnt3jae6WNQSklHWKPQ=
+            got:    sha256-LQLrbFJUW3X4F6L7JxQJRmkQFvuFraHJRBoGLt/ObSg=
+```

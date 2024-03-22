@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.marimo: 0.3.3 -> 0.3.4
-Date: Fri, 22 Mar 2024 02:04:16 +0000
-Message-ID: <297913.patch.c2e0c4b0f8da@nixpkgs.nixlore.dev>
-In-Reply-To: <297913@nixpkgs.nixlore.dev>
-References: <297913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.editdistpy: add tests
+Date: Fri, 22 Mar 2024 02:08:04 +0000
+Message-ID: <297794.c2014182553@nixpkgs.nixlore.dev>
+In-Reply-To: <297794@nixpkgs.nixlore.dev>
+References: <297794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297913/commits/c2e0c4b0f8da082682109bcbd44e81a8719651b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297794#issuecomment-2014182553
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/marimo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Try this. It works for me.
 
-diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-index d02f85896200..8873ac724c68 100644
---- a/pkgs/development/python-modules/marimo/default.nix
-+++ b/pkgs/development/python-modules/marimo/default.nix
-@@ -19,14 +19,14 @@
+```diff
+diff --git a/pkgs/development/python-modules/editdistpy/default.nix b/pkgs/development/python-modules/editdistpy/default.nix
+index 5c86f3773bff..b8a98b17e320 100644
+--- a/pkgs/development/python-modules/editdistpy/default.nix
++++ b/pkgs/development/python-modules/editdistpy/default.nix
+@@ -6,6 +6,10 @@
+ 
+ , setuptools
+ , cython_3
++, editdistpy
++, numpy
++, pytestCheckHook
++, symspellpy
+ }:
  
  buildPythonPackage rec {
-   pname = "marimo";
--  version = "0.3.3";
-+  version = "0.3.4";
-   pyproject = true;
+@@ -30,6 +34,24 @@ buildPythonPackage rec {
+   # for tests need symspellpy package, symspellpy is not in nixpkgs...
+   doCheck = false;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-l5QehU/LqEWb7ybKxace4sm6C9mcNlaHNOp55ExglpQ=";
-+    hash = "sha256-nCH8JmeU81aJHHGJ1DOOCL9iarBXTBGauQKyHpU66Rk=";
-   };
- 
-   build-system = [
+
++  nativeCheckInputs = [
++    pytestCheckHook
++    symspellpy
++    numpy
++  ];
++
++  preCheck = ''
++    rm -r editdistpy
++  '';
++
++  passthru.tests = {
++    pytest = editdistpy.overridePythonAttrs (
++      _: {
++        doCheck = true;
++      }
++    );
++  };
++
+   pythonImportsCheck = [
+     "editdistpy"
+   ];
+
+```

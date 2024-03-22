@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_libre.kvdo: 8.2.1.6 -> 8.2.3.3
-Date: Fri, 22 Mar 2024 10:10:09 +0000
-Message-ID: <298008.patch.d81d61e6704a@nixpkgs.nixlore.dev>
-In-Reply-To: <298008@nixpkgs.nixlore.dev>
-References: <298008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tenv: init 1.2.0
+Date: Fri, 22 Mar 2024 10:10:49 +0000
+Message-ID: <297642.rc1535346067@nixpkgs.nixlore.dev>
+In-Reply-To: <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
+References: <297642@nixpkgs.nixlore.dev> <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298008/commits/d81d61e6704a3a96c72d9ccf2e101c47439b8974
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535346067
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kvdo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  vendorHash = "sha256-GGWiP1rIDF6qxST2ZmnKNkgbS+15hxaCs1d1+UEiYgU=";
+> +
+> +  # Tests disabled for requiring network access to release.hashicorp.com
+> +  doCheck = false;
+> +
+> +  meta = {
+> +    description = "A version manager for OpenTofu, Terraform and Terragrunt written in Go";
 
-diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
-index e2390b68a5ca..3258295be58a 100644
---- a/pkgs/os-specific/linux/kvdo/default.nix
-+++ b/pkgs/os-specific/linux/kvdo/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   inherit (vdo);
-   pname = "kvdo";
--  version = "8.2.1.6"; # bump this version with vdo
-+  version = "8.2.3.3"; # bump this version with vdo
- 
-   src = fetchFromGitHub {
-     owner = "dm-vdo";
-     repo = "kvdo";
-     rev = version;
--    hash = "sha256-S5r2Rgx5pWk4IsdIwmfZkuGL/oEQ3prquyVqxjR3cO0=";
-+    hash = "sha256-y7uVgWFV6uWRoRqfiu0arG9731mgWijXjcp9KSaZ5X0=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+Sorry. `changelog` field is missing here.

@@ -1,78 +1,22 @@
-From: "Guillaume DELVIT" <guiguid@free.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlpage : 0.15.1 -> 0.20.0
-Date: Fri, 22 Mar 2024 16:26:26 +0000
-Message-ID: <298104.patch.279a7f4c30fa@nixpkgs.nixlore.dev>
-In-Reply-To: <298104@nixpkgs.nixlore.dev>
-References: <298104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.llama-index-readers-json: 0.1.2 -> 0.1.5
+Date: Fri, 22 Mar 2024 16:27:03 +0000
+Message-ID: <298067.c2015457696@nixpkgs.nixlore.dev>
+In-Reply-To: <298067@nixpkgs.nixlore.dev>
+References: <298067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298104/commits/279a7f4c30fa75b35ae6c116354248fe3d98d8ea
-X-GitHub-Login: guiguid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298067#issuecomment-2015457696
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sqlpage/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Result of `nixpkgs-review pr 298067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/sqlpage/default.nix b/pkgs/servers/sqlpage/default.nix
-index d68ad9ddcace..2f635e30182e 100644
---- a/pkgs/servers/sqlpage/default.nix
-+++ b/pkgs/servers/sqlpage/default.nix
-@@ -11,8 +11,8 @@
- 
- let
-   apexcharts = fetchurl {
--    url = "https://cdn.jsdelivr.net/npm/apexcharts@3.43.2-0/dist/apexcharts.min.js";
--    sha256 = "sha256-7al9VaQHu7u5jfx1HZf+T8k27kbIhgHvRwaeIeYEjVI=";
-+    url = "https://cdn.jsdelivr.net/npm/apexcharts@3.47.0/dist/apexcharts.min.js";
-+    sha256 = "sha256-StFDdV+DR9yItbCXAGTK6EUcu613N3vM0i5ngrYZlz4=";
-   };
-   tablerCss = fetchurl {
-     url = "https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css";
-@@ -31,25 +31,25 @@ let
-     sha256 = "sha256-sYy7qNJW7RTuaNA0jq6Yrtfs57ypYrItZ3f8T7kqfPM=";
-   };
-   tablerIcons = fetchurl {
--    url = "https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/tabler-sprite.svg";
--    sha256 = "sha256-8C9PPhDyVnym0q/RkQlTyfjKbAMRsYBlRtsMbNAepvY=";
-+    url = "https://cdn.jsdelivr.net/npm/@tabler/icons@2.47.0/tabler-sprite.svg";
-+    sha256 = "sha256-dphCRqfQZmC7finy/HU9QnJQESwgWoUxRHkz7On877I=";
-   };
- in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sqlpage";
--  version = "0.15.1";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "lovasoa";
-     repo = "SQLpage";
-     rev = "v${version}";
--    hash = "sha256-0CPWMVdX0HGPMfIiDfC6TJ2t07O6eZcS7yEDVAvjLUc=";
-+    sha256 = "sha256-zmAnlsYL36qqO2cLSVdsnUG47xHslOvDzcGICNxG/5c=";
-   };
- 
-   postPatch = ''
-     substituteInPlace sqlpage/apexcharts.js \
--      --replace '/* !include https://cdn.jsdelivr.net/npm/apexcharts@3.43.2-0/dist/apexcharts.min.js */' \
-+      --replace '/* !include https://cdn.jsdelivr.net/npm/apexcharts@3.47.0/dist/apexcharts.min.js */' \
-       "$(cat ${apexcharts})"
-     substituteInPlace sqlpage/sqlpage.css \
-       --replace '/* !include https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta20/dist/css/tabler.min.css */' \
-@@ -64,11 +64,11 @@ rustPlatform.buildRustPackage rec {
-       --replace '/* !include https://cdn.jsdelivr.net/npm/list.js-fixed@2.3.4/dist/list.min.js */' \
-       "$(cat ${listJsFixed})"
-     substituteInPlace sqlpage/tabler-icons.svg \
--      --replace '/* !include https://cdn.jsdelivr.net/npm/@tabler/icons@2.39.0/tabler-sprite.svg */' \
-+      --replace '/* !include https://cdn.jsdelivr.net/npm/@tabler/icons@2.47.0/tabler-sprite.svg */' \
-       "$(cat ${tablerIcons})"
-   '';
- 
--  cargoHash = "sha256-ooK4eIaPbUsxgDuVJkWHlArMa81TtlRfR6YYEAh7cLY=";
-+  cargoHash = "sha256-dPqO+yychyOybdTvdhWkcXyDlxIXO39KUZ80v+7Syqg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  4 packages built:
+
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist

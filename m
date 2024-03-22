@@ -1,35 +1,37 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: suyu
-Date: Fri, 22 Mar 2024 02:50:40 +0000
-Message-ID: <293811.c2014225791@nixpkgs.nixlore.dev>
-In-Reply-To: <293811@nixpkgs.nixlore.dev>
-References: <293811@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: new meta attr for source code repository
+Date: Fri, 22 Mar 2024 16:01:26 +0000
+Message-ID: <293838.c2015409210@nixpkgs.nixlore.dev>
+In-Reply-To: <293838@nixpkgs.nixlore.dev>
+References: <293838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293811#issuecomment-2014225791
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293838#issuecomment-2015409210
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, I think we should let the project marinate a bit and see if they
-have a stable home first. That git instance is self hosted after all.
+> Indeed all fetchers are underdocumented, and [the chapter about fetchers](https://nixos.org/manual/nixpkgs/unstable/#chap-pkgs-fetchers) says nothing about meta attributes from src
 
-On Fri, 22 Mar 2024, 09:25 Anderson Torres, ***@***.***>
-wrote:
+well maybe they should
 
-> The project has moved from GitLab to a Forgejo instance:
-> https://git.suyu.dev/suyu/suyu/src/branch/dev
->
-> They still link gitlab. The project is still messy, I would wait a bit
-> more.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/293811#issuecomment-2014196509>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AFIOKCQDEZ26D6MLPDZOLZDYZOJBPAVCNFSM6AAAAABEJLN27SVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDAMJUGE4TMNJQHE>
-> .
-> You are receiving this because you commented.Message ID:
-> ***@***.***>
->
+> Example: that person hit by a transient value only reachable by ofborg-eval recursing for derivations.
+
+you seem to think that error is much more severe than it is.
+
+the only thing it caused was a CI failure.  it did not cause any package to actually stop working.
+
+> Is this an argument for progressive degradation and uselessness of meta (including to pinging maintainers that didn't touch their forks for years) or for tool-assisted sprints fixing this issue?
+
+i'm sorry, how does adding more data to `meta` make it useless?
+
+i would argue that having a meta field that isn't set by any package would be much more useless.
+
+not having the field at all is the most useless of all.
+
+or would you rather i changed 10 thousand lines instead of 10?  because that's what would be required if the field has no default.
+
+> including to pinging maintainers that didn't touch their forks for years
+
+how is that relevant here?

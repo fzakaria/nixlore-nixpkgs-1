@@ -1,51 +1,80 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.llama-index-readers-json: 0.1.2 -> 0.1.5
-Date: Fri, 22 Mar 2024 14:41:22 +0000
-Message-ID: <298067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.llama-index-readers-json: 0.10.20 -> 0.1.5
+Date: Fri, 22 Mar 2024 14:41:23 +0000
+Message-ID: <298067.patch.0595923f003d@nixpkgs.nixlore.dev>
+In-Reply-To: <298067@nixpkgs.nixlore.dev>
+References: <298067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298067/commits/0595923f003d2128f1e46c18c7b5453e5a2c2dfa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.20...0.1.5
-
-Changelog: https://github.com/run-llama/llama_index/blob/0.10.20/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+No longer use the mono repo for the source as the release
+cylcle don't match
 ---
+ .../llama-index-readers-json/default.nix      | 33 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298067
-base-commit: 01178218da0034fcd2f0e095f79fd68fb5b96814
+diff --git a/pkgs/development/python-modules/llama-index-readers-json/default.nix b/pkgs/development/python-modules/llama-index-readers-json/default.nix
+index c29dcd78c433..4b1d670818b6 100644
+--- a/pkgs/development/python-modules/llama-index-readers-json/default.nix
++++ b/pkgs/development/python-modules/llama-index-readers-json/default.nix
+@@ -1,34 +1,43 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , llama-index-core
+ , poetry-core
+-, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "llama-index-readers-json";
+-  version = "0.1.2";
+-
+-  inherit (llama-index-core) src meta;
+-
++  version = "0.1.5";
+   pyproject = true;
+ 
+-  sourceRoot = "${src.name}/llama-index-integrations/readers/${pname}";
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    pname = "llama_index_readers_json";
++    inherit version;
++    hash = "sha256-H+CG+2FtoOF/DUG6EuAWzY2xe1upLX0pakVutJTZFE0=";
++  };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     llama-index-core
+   ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  # Tests are only available in the mono repo
++  doCheck = false;
+ 
+   pythonImportsCheck = [
+     "llama_index.readers.json"
+   ];
++
++  meta = with lib; {
++    description = "LlamaIndex Readers Integration for Json";
++    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-integrations/readers/llama-index-readers-json";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
+ }

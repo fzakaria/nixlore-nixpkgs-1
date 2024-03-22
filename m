@@ -1,27 +1,15 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
-Date: Fri, 22 Mar 2024 03:30:03 +0000
-Message-ID: <296679.rc1535002647@nixpkgs.nixlore.dev>
-In-Reply-To: <296679.rc1533393557@nixpkgs.nixlore.dev>
-References: <296679@nixpkgs.nixlore.dev> <296679.rc1533393557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.stdenv: drop curl from the bootstrap
+Date: Fri, 22 Mar 2024 03:42:15 +0000
+Message-ID: <296750.merged.1711078935@nixpkgs.nixlore.dev>
+In-Reply-To: <296750@nixpkgs.nixlore.dev>
+References: <296750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#discussion_r1535002647
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296750
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/ocis.nix b/nixos/modules/services/web-apps/ocis.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.services.ocis = {
-> +      description = "ownCloud Infinite Scale Stack";
-> +      wantedBy = [ "multi-user.target" ];
-> +      environment = {
-> +        PROXY_HTTP_ADDR = "${cfg.settings.address}:${toString cfg.settings.port}";
-> +        OCIS_INSECURE = "false";
-> +        OCIS_LOG_LEVEL = "error";
-
-Done
+Merged into staging as b7d77e743ca3ece90d697005c224e893b5b1dd08.

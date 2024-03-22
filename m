@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 115.8.1 -> 115.9.0
-Date: Fri, 22 Mar 2024 21:55:16 +0000
-Message-ID: <297442.c2015991858@nixpkgs.nixlore.dev>
-In-Reply-To: <297442@nixpkgs.nixlore.dev>
-References: <297442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: build against wireplumber-0.4
+Date: Fri, 22 Mar 2024 22:15:00 +0000
+Message-ID: <297158.c2016010543@nixpkgs.nixlore.dev>
+In-Reply-To: <297158@nixpkgs.nixlore.dev>
+References: <297158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297442#issuecomment-2015991858
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297158#issuecomment-2016010543
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Note this merged: https://github.com/Alexays/Waybar/pull/2919

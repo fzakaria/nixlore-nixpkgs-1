@@ -1,51 +1,111 @@
-From: "povik" <povik@users.noreply.github.com>
+From: =?utf-8?q?Martin_Povi=C5=A1er?= <povik@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensta: Add new package
-Date: Fri, 22 Mar 2024 10:46:31 +0000
-Message-ID: <298013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensta: Add new package
+Date: Fri, 22 Mar 2024 10:46:32 +0000
+Message-ID: <298013.patch.5b8762d55049@nixpkgs.nixlore.dev>
+In-Reply-To: <298013@nixpkgs.nixlore.dev>
+References: <298013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298013/commits/5b8762d55049b34b0192e8f2d260b68fb4d50831
 X-GitHub-Login: povik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds [OpenSTA](https://github.com/parallaxsw/OpenSTA), a Static Timing Analyzer for usage in digital circuit design.  It's a tool that's relied on by [the OpenROAD project](https://github.com/The-OpenROAD-Project), though they package their own embedded version (there's an `openroad` derivation already).
-
-This new derivation builds from the upstream of the OpenSTA project, for standalone use of the tool, and it also builds on other platforms than Linux. There's another, seemingly more popular [project called OpenSTA](https://en.wikipedia.org/wiki/OpenSTA), hence why the derivation is called `opensta-eda`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix     |  6 +++
+ pkgs/by-name/op/opensta/package.nix | 68 +++++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/op/opensta/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298013
-base-commit: 0cfa7ffc4343286eadfcbebc70d94ec12f7f8858
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c3f16a3e3193..9441effb44f3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15632,6 +15632,12 @@
+     githubId = 146413;
+     name = "Tobias Poschwatta";
+   };
++  povik = {
++    email = "povik+nix@cutebit.org";
++    github = "povik";
++    githubId = 382160;
++    name = "Martin Povišer";
++  };
+   poweredbypie = {
+     name = "poweredbypie";
+     github = "poweredbypie";
+diff --git a/pkgs/by-name/op/opensta/package.nix b/pkgs/by-name/op/opensta/package.nix
+new file mode 100644
+index 000000000000..04f12a9391c4
+--- /dev/null
++++ b/pkgs/by-name/op/opensta/package.nix
+@@ -0,0 +1,68 @@
++{ lib
++, stdenv
++, cmake
++, flex
++, bison
++, swig4
++, fetchFromGitHub
++, fetchurl
++, tcl
++, tclreadline
++, zlib
++}:
++
++let
++  cudd = stdenv.mkDerivation rec {
++    pname = "cudd";
++    version = "3.0.0";
++
++    src = fetchurl {
++      url = "https://github.com/davidkebo/cudd/raw/main/cudd_versions/cudd-${version}.tar.gz";
++      hash = "sha256-uOlmtFYslqA+f76iOXKVh9ezldU8rcw5pyA7Sc9+62k=";
++    };
++
++    meta = with lib; {
++      description = "Package for manipulation of binary and other kinds of decision diagrams";
++      homepage = "https://davidkebo.com/cudd/";
++      license = licenses.bsd3;
++    };
++  };
++in stdenv.mkDerivation rec {
++  pname = "opensta";
++  version = "0-unstable-2024-03-21";
++
++  src = fetchFromGitHub {
++    owner = "parallaxsw";
++    repo = "OpenSTA";
++    rev = "8bf51ab7ee5c544d4f12d33f8f26c09a70914dfa";
++    hash = "sha256-As2jbIS04p5FsSCNtuQFuTLY3+nAAPMZsYjJnPQAcCU=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    flex
++    bison
++    swig4
++  ];
++
++  buildInputs = [
++    tcl
++    tclreadline
++    zlib
++    cudd
++  ];
++
++  cmakeFlags = [
++    "-DTCL_LIB_PATHS=${tcl}"
++    "-DUSE_TCL_READLINE=ON"
++    "-DUSE_CUDD=ON"
++    "-DCUDD_DIR=${cudd}"
++  ];
++
++  meta = with lib; {
++    description = "OpenSTA - Parallax Static Timing Analyzer";
++    homepage = "https://github.com/parallaxsw/OpenSTA";
++    license = licenses.gpl3Plus;
++    maintainers = [ maintainers.povik ];
++  };
++}

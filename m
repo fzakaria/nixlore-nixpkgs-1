@@ -1,39 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] maestral-qt: 1.9.1 -> 1.9.2
-Date: Fri, 22 Mar 2024 20:21:02 +0000
-Message-ID: <298161.patch.a5854398de54@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] maestral-qt: use qt6Packages.callPackage
+Date: Fri, 22 Mar 2024 20:21:03 +0000
+Message-ID: <298161.patch.0def320369b4@nixpkgs.nixlore.dev>
 In-Reply-To: <298161@nixpkgs.nixlore.dev>
 References: <298161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298161/commits/a5854398de549cff8d59d27bdc2bb5ea9c25a7f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298161/commits/0def320369b49a9adb5e1ca98f0609a7c55a0de8
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/maestral-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/maestral-qt/default.nix b/pkgs/applications/networking/maestral-qt/default.nix
-index 2649f8e76637..195fdc855642 100644
---- a/pkgs/applications/networking/maestral-qt/default.nix
-+++ b/pkgs/applications/networking/maestral-qt/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 31b97fc21e1c..2591ae39062f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34732,7 +34732,7 @@ with pkgs;
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "maestral-qt";
--  version = "1.9.1";
-+  version = "1.9.2";
-   disabled = python3.pythonOlder "3.7";
+   maestral = with python3Packages; toPythonApplication maestral;
  
-   src = fetchFromGitHub {
-     owner = "SamSchott";
-     repo = "maestral-qt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-l6LdvJRL8zUdR4xHETCe+a6IPrLl5MXMBBLe83Ivyz8=";
-+    hash = "sha256-dgiVSwCTNDncbPJ+f0grjtq822TvtG0PhC9gDOKhwRI=";
-   };
+-  maestral-gui = qt6.callPackage ../applications/networking/maestral-qt { };
++  maestral-gui = qt6Packages.callPackage ../applications/networking/maestral-qt { };
  
-   format = "pyproject";
+   maestro = callPackage ../development/mobile/maestro { };
+ 

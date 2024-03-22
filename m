@@ -1,29 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tenv: init 1.2.0
-Date: Fri, 22 Mar 2024 10:32:18 +0000
-Message-ID: <297642.rc1535374021@nixpkgs.nixlore.dev>
-In-Reply-To: <297642.rc1535372705@nixpkgs.nixlore.dev>
-References: <297642@nixpkgs.nixlore.dev> <297642.rc1535372705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: use `makeBinaryWrapper`
+Date: Fri, 22 Mar 2024 10:33:52 +0000
+Message-ID: <297790.c2014800199@nixpkgs.nixlore.dev>
+In-Reply-To: <297790@nixpkgs.nixlore.dev>
+References: <297790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535374021
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297790#issuecomment-2014800199
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "tenv";
-> +  version = "1.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tofuutils";
-> +    repo = "tenv";
-> +    rev = version;
+> https://github.com/NixOS/nixpkgs/blob/0f150faf98c9e5d9709bfb63fc9c23f45399baef/pkgs/build-support/setup-hooks/make-binary-wrapper/make-binary-wrapper.sh#L37
+> 
+> I believe makeWrapper and makeBinaryWrapper are the same
 
-Please, *always* re-build before pushing changes. Package was broken.
-Also run `nixpkgs-review` tool to verify downstream breakage. (For whatever you are doing.)
-I get that this package is new. And there isn't downstream. But make it a habit still.
+It depends on which hook was added to `nativeBuildInputs`, and you can see by the filename (`make-binary-wrapper.sh`) that you linked the `makeBinaryWrapper` implementation of the bash function `makeWrapper`, while what you had written originally in the PR was using the `makeWrapper` impl of the bash function `makeWrapper`, which is different:
+
+https://github.com/NixOS/nixpkgs/blob/d44b87d86f64b756e65cbf89506ca738a7204788/pkgs/build-support/setup-hooks/make-wrapper.sh#L36

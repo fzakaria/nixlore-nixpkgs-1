@@ -1,12 +1,12 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tenv: init 1.2.0
-Date: Fri, 22 Mar 2024 11:42:02 +0000
-Message-ID: <297642.rc1535449287@nixpkgs.nixlore.dev>
-In-Reply-To: <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
-References: <297642@nixpkgs.nixlore.dev> <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2024 11:42:40 +0000
+Message-ID: <297642.rc1535450051@nixpkgs.nixlore.dev>
+In-Reply-To: <297642.rc1535449287@nixpkgs.nixlore.dev>
+References: <297642@nixpkgs.nixlore.dev> <297642.rc1535449287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535449287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535450051
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    installShellCompletion --cmd tenv \
 
-```suggestion
-    installShellCompletion --cmd tenv \
-```
-This package was not declared:
-> installShellCompletion: command not found
+Solution:
+>  nativeBuildInputs = [ installShellFiles ];
+
+(Add to build phase.)
+Also remember to declare it as argument.

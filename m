@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmake: 2.8.8 -> 2.8.9
-Date: Fri, 22 Mar 2024 02:55:28 +0000
-Message-ID: <297857.r1953848156@nixpkgs.nixlore.dev>
-In-Reply-To: <297857@nixpkgs.nixlore.dev>
-References: <297857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pueue: 3.3.3 -> 3.4.0
+Date: Fri, 22 Mar 2024 02:59:09 +0000
+Message-ID: <297908.merged.1711076349@nixpkgs.nixlore.dev>
+In-Reply-To: <297908@nixpkgs.nixlore.dev>
+References: <297908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297857#pullrequestreview-1953848156
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297908
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Merged into master as 73179290e2d9c319703a519cc4c6761e0ee198ad.

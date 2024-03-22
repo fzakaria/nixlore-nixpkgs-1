@@ -1,17 +1,19 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] vscode-extensions.esbenp.prettier-vscode: 10.1.0 -> 10.3.0
-Date: Fri, 22 Mar 2024 07:27:38 +0000
-Message-ID: <297965.r1954101815@nixpkgs.nixlore.dev>
-In-Reply-To: <297965@nixpkgs.nixlore.dev>
-References: <297965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytedee-async: 0.2.16 -> 0.2.17
+Date: Fri, 22 Mar 2024 07:28:59 +0000
+Message-ID: <297856.r1954103605@nixpkgs.nixlore.dev>
+In-Reply-To: <297856@nixpkgs.nixlore.dev>
+References: <297856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297965#pullrequestreview-1954101815
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297856#pullrequestreview-1954103605
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: datafoo <datafoo@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,51 +1,90 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "Philipp Schuster" <phip1611@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] limine: init at 7.3.0
-Date: Fri, 22 Mar 2024 13:44:40 +0000
-Message-ID: <298048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] limine: init at 7.1.0
+Date: Fri, 22 Mar 2024 13:44:41 +0000
+Message-ID: <298048.patch.002dc76285b9@nixpkgs.nixlore.dev>
+In-Reply-To: <298048@nixpkgs.nixlore.dev>
+References: <298048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048/commits/002dc76285b974b064f340ffbc25fdb602726463
 X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This only inits the package, but not a module to use it as bootloader for
+NixOS. This will come as a follow-up. However, this package alone is also
+useful for itself, as one can create bootable images with the artifacts
+exported by it, similar to `grub-mkrescue` or `grub-mkstandalone`.
 
-This inits the Limine bootloader. Unlike https://github.com/NixOS/nixpkgs/pull/194841, this only inits the package for now. The package itself is very useful already, for example for OS developers that want to boot their kernel using Limine. (Similar to using `grub-mkstandalone` or `grub-mkrescue`)
-
-Adding `boot.loader.limine.enable` as NixOS option will be a follow-up.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Look at the Limine README for further instructions.
 ---
+ pkgs/by-name/li/limine/package.nix | 59 ++++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/li/limine/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298048
-base-commit: 89000ace3274450ae2c4a4ef73b3549ebe41de7e
+diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+new file mode 100644
+index 000000000000..f231ee51c459
+--- /dev/null
++++ b/pkgs/by-name/li/limine/package.nix
+@@ -0,0 +1,59 @@
++# Builds limine with all available features.
++
++{
++  # Helpers
++  stdenv
++, fetchurl
++, lib
++, # Dependencies
++  llvmPackages
++, mtools
++, nasm
++}:
++
++let
++  version = "7.3.0";
++in
++# The output of the derivation is a tool to create bootable images using Limine
++# as bootloader for various platforms and corresponding binary and helper files.
++stdenv.mkDerivation {
++  inherit version;
++  pname = "limine";
++  # We don't use the Git source but the release tarball, as the source has a
++  # `./bootstrap` script performing network access to download resources.
++  # Packaging that in Nix is very cumbersome.
++  src = fetchurl {
++    url = "https://github.com/limine-bootloader/limine/releases/download/v${version}/limine-${version}.tar.gz";
++    sha256 = "sha256-iPi6u3iZOJfVRERrJVgH6q16aANnSGgBL5AtNuANrao=";
++  };
++
++  nativeBuildInputs = [
++    llvmPackages.bintools
++    # gcc is used for the host tool, while clang is used for the bootloader.
++    llvmPackages.clang
++    llvmPackages.lld
++    mtools
++    nasm
++  ];
++
++  configureFlags = [
++    "--enable-all"
++  ];
++
++  installFlags = [ "destdir=$out" "manprefix=/share" ];
++
++  outputs = [ "out" "doc" "dev" "man" ];
++
++  meta = with lib; {
++    homepage = "https://limine-bootloader.org/";
++    description = "Limine Bootloader";
++    # Caution. Some submodules have different licenses.
++    license = licenses.bsd2;
++    # The platforms on that the Liminine binary and helper tools can run, not
++    # necessarily the platforms for that bootable images can be created.
++    platforms = platforms.unix;
++    maintainers = [
++      maintainers.phip1611
++    ];
++  };
++}

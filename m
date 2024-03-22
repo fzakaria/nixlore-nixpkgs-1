@@ -1,15 +1,25 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcitx5: fix warning about plasma6 option
-Date: Fri, 22 Mar 2024 00:35:59 +0000
-Message-ID: <297464.merged.1711067759@nixpkgs.nixlore.dev>
-In-Reply-To: <297464@nixpkgs.nixlore.dev>
-References: <297464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] payme: fix version number string
+Date: Fri, 22 Mar 2024 01:11:54 +0000
+Message-ID: <297480.rc1534916735@nixpkgs.nixlore.dev>
+In-Reply-To: <297480.patch.39b733e65229@nixpkgs.nixlore.dev>
+References: <297480@nixpkgs.nixlore.dev> <297480.patch.39b733e65229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297464
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297480#discussion_r1534916735
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccf8f3a8fbb0593f91cf59bb813678d805f10004.
+> diff --git a/pkgs/by-name/pa/payme/package.nix b/pkgs/by-name/pa/payme/package.nix
+> @@ -8,11 +8,27 @@ buildGoModule rec {
+>      owner = "jovandeginste";
+>      repo = "payme";
+>      rev = "v${version}";
+> -    hash = "sha256-WE/sAs0VSeb5UKkUy1iyjyXtgDmlQhdZkw8HMMSbQiE=";
+> +    hash = "sha256-2gZgmYgLaJQRQ+3VOUDnMm5QBjfKyxyutVf9NrbGO3g=";
+
+This is somewhat dangerous, since it modified the hash.
+
+However, given that I can't provide a better solution right now, I will not pursue this.

@@ -1,47 +1,165 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] retool: unstable-2023-08-24 -> 2.02.2-unstable-2024-03-17
-Date: Fri, 22 Mar 2024 18:13:35 +0000
-Message-ID: <298126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] retool: move to pkgs/by-name
+Date: Fri, 22 Mar 2024 18:13:36 +0000
+Message-ID: <298126.patch.cc614f97f038@nixpkgs.nixlore.dev>
+In-Reply-To: <298126@nixpkgs.nixlore.dev>
+References: <298126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298126/commits/cc614f97f038126bef43bdce188b58b3891675d2
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/retool/default.nix | 59 -----------------------
+ pkgs/by-name/re/retool/package.nix        | 59 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 59 insertions(+), 61 deletions(-)
+ delete mode 100644 pkgs/applications/misc/retool/default.nix
+ create mode 100644 pkgs/by-name/re/retool/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298126
-base-commit: 7b8f84994c4a2892688efa87a493b00b4ca48b56
+diff --git a/pkgs/applications/misc/retool/default.nix b/pkgs/applications/misc/retool/default.nix
+deleted file mode 100644
+index 8d7811120979..000000000000
+--- a/pkgs/applications/misc/retool/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ lib
+-, stdenv
+-, python3
+-, fetchFromGitHub
+-, qt6
+-}:
+-
+-python3.pkgs.buildPythonApplication {
+-  pname = "retool";
+-  version = "unstable-2023-08-24";
+-
+-  format = "pyproject";
+-  disabled = python3.pkgs.pythonOlder "3.10";
+-
+-  src = fetchFromGitHub {
+-    owner = "unexpectedpanda";
+-    repo = "retool";
+-    rev =  "d8acdb960d35b5a6b01d7dc66b7e40b3ec451301";
+-    hash = "sha256-6y/7RR7O2xYKXdxaFtkRfnSlwygp/LRDUozUJo6ue7s=";
+-  };
+-
+-  nativeBuildInputs = with python3.pkgs; [
+-    poetry-core
+-    pythonRelaxDepsHook
+-    qt6.wrapQtAppsHook
+-  ];
+-
+-  pythonRelaxDeps = true;
+-
+-  # ERROR: Could not find a version that satisfies the requirement PySide6 (from retool) (from versions: none)
+-  # ERROR: No matching distribution found for PySide6
+-  pythonRemoveDeps = [ "PySide6" ];
+-
+-  buildInputs = [
+-    qt6.qtbase
+-  ] ++
+-  lib.optionals (stdenv.isLinux) [
+-    qt6.qtwayland
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    alive-progress
+-    lxml
+-    psutil
+-    validators
+-    pyside6
+-    strictyaml
+-  ];
+-
+-  # Upstream has no tests
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "A better filter tool for Redump and No-Intro dats";
+-    homepage = "https://github.com/unexpectedpanda/retool";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ thiagokokada ];
+-  };
+-}
+diff --git a/pkgs/by-name/re/retool/package.nix b/pkgs/by-name/re/retool/package.nix
+new file mode 100644
+index 000000000000..8d7811120979
+--- /dev/null
++++ b/pkgs/by-name/re/retool/package.nix
+@@ -0,0 +1,59 @@
++{ lib
++, stdenv
++, python3
++, fetchFromGitHub
++, qt6
++}:
++
++python3.pkgs.buildPythonApplication {
++  pname = "retool";
++  version = "unstable-2023-08-24";
++
++  format = "pyproject";
++  disabled = python3.pkgs.pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "unexpectedpanda";
++    repo = "retool";
++    rev =  "d8acdb960d35b5a6b01d7dc66b7e40b3ec451301";
++    hash = "sha256-6y/7RR7O2xYKXdxaFtkRfnSlwygp/LRDUozUJo6ue7s=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
++    pythonRelaxDepsHook
++    qt6.wrapQtAppsHook
++  ];
++
++  pythonRelaxDeps = true;
++
++  # ERROR: Could not find a version that satisfies the requirement PySide6 (from retool) (from versions: none)
++  # ERROR: No matching distribution found for PySide6
++  pythonRemoveDeps = [ "PySide6" ];
++
++  buildInputs = [
++    qt6.qtbase
++  ] ++
++  lib.optionals (stdenv.isLinux) [
++    qt6.qtwayland
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    alive-progress
++    lxml
++    psutil
++    validators
++    pyside6
++    strictyaml
++  ];
++
++  # Upstream has no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A better filter tool for Redump and No-Intro dats";
++    homepage = "https://github.com/unexpectedpanda/retool";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ thiagokokada ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c21673e4ff58..47d436fe6bf7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6252,8 +6252,6 @@ with pkgs;
+ 
+   reg = callPackage ../tools/virtualization/reg { };
+ 
+-  retool = callPackage ../applications/misc/retool { };
+-
+   rex = callPackage ../tools/system/rex { };
+ 
+   river = callPackage ../applications/window-managers/river { };

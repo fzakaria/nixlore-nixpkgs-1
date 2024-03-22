@@ -1,19 +1,16 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ffmpeg-full-5.1.2 and handbrake-1.6.1
-Date: Fri, 22 Mar 2024 22:48:26 +0000
-Message-ID: <298079.c2016046784@nixpkgs.nixlore.dev>
-In-Reply-To: <298079@nixpkgs.nixlore.dev>
-References: <298079@nixpkgs.nixlore.dev>
+Subject: Re: Networking between docker containers fails unless ~~firewall~~ checkReversePath is disabled
+Date: Fri, 22 Mar 2024 22:51:08 +0000
+Message-ID: <298165.c2016048385@nixpkgs.nixlore.dev>
+In-Reply-To: <298165@nixpkgs.nixlore.dev>
+References: <298165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298079#issuecomment-2016046784
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298165#issuecomment-2016048385
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is caused by a bug in [`libavcodec/x86/mathops.h`][1], which has been fixed upstream.
-
-upgrading ffmpeg_5 to 5.1.4 should fix this
-
-[1]: https://github.com/FFmpeg/FFmpeg/blame/n5.1.4/libavcodec/x86/mathops.h
+Can you reproduce this problem only with docker run command and a base image and without a third party repo?
+What is the minimal reproducer?

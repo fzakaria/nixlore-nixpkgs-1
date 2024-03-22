@@ -1,30 +1,63 @@
-From: "yswtrue" <yswtrue@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gitbulter
-Date: Fri, 22 Mar 2024 21:50:54 +0000
-Message-ID: <298179@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire not applying extra config after upgrade
+Date: Fri, 22 Mar 2024 21:50:59 +0000
+Message-ID: <298158.c2015986500@nixpkgs.nixlore.dev>
+In-Reply-To: <298158@nixpkgs.nixlore.dev>
+References: <298158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298179
-X-GitHub-Login: yswtrue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298158#issuecomment-2015986500
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+This is a bit of an issue with how PipeWire has dotted attribute names. They way you translated the config into a nix attrset creates nested objects whereas PipeWire expects flat ones:
+```json
+{
+  "context": {
+    "objects": [
+      {
+        "args": {
+          "audio": {
+            "position": "FL,FR"
+          },
+          "factory": {
+            "name": "support.null-audio-sink"
+          },
+          "media": {
+            "class": "Audio/Sink"
+          },
+          "node": {
+            "description": "Output for OBS",
+            "name": "OBS-only"
+          }
+        },
+        "factory": "adapter"
+      }
+    ]
+  }
+}
+```
 
-**Metadata**
+To get what you'd want, you'd have to use the following:
+```nix
+services.pipewire.extraConfig.pipewire = {
+  "10-obs-only-sink" = {
+    "context.objects" = [
+      {
+        factory = "adapter";
+        args = {
+          "factory.name"     = "support.null-audio-sink";
+          "node.name"        = "OBS-only";
+          "media.class"      = "Audio/Sink";
+          "node.description" = "Output for OBS";
+          "audio.position"   = "FL,FR";
+        };
+      }
+    ];
+  };
+};
+```
 
-* homepage URL: https://gitbutler.com/
-* source URL: https://github.com/gitbutlerapp/gitbutler
-* license: FSL-1.1-MIT
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/298179
+Perhaps `extraConfig` would be better off just taking strings after all. I'm not sure a warning in the description would be enough to prevent confusion when people convert their configs to nix attrsets, though I can write something about this in the NixOS wiki and perhaps extend the description of the option. @K900 what do you think about that?

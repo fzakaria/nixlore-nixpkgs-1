@@ -1,32 +1,17 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Sozi
-Date: Fri, 22 Mar 2024 22:04:13 +0000
-Message-ID: <298183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.glib: don't depend on elfutils
+Date: Fri, 22 Mar 2024 22:06:21 +0000
+Message-ID: <298177.c2016001401@nixpkgs.nixlore.dev>
+In-Reply-To: <298177@nixpkgs.nixlore.dev>
+References: <298177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298183
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298177#issuecomment-2016001401
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> The comment in [`elfutils/default.nix`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/tools/misc/elfutils/default.nix) links to https://lists.fedorahosted.org/pipermail/elfutils-devel/2014-November/004223.html.
 
- A "zooming" presentation editor . Sozi is a presentation tool for SVG documents.
-
-**Metadata**
-
-* homepage URL: http://sozi.baierouge.fr/
-* source URL: https://github.com/sozi-projects/Sozi
-* license: MPL-2.0 license 
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/298183
+Ah, dynamically loaded backends. That makes some sense.

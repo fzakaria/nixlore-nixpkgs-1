@@ -1,15 +1,17 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotube: use `makeBinaryWrapper`
-Date: Fri, 22 Mar 2024 05:59:01 +0000
-Message-ID: <297790.c2014411914@nixpkgs.nixlore.dev>
-In-Reply-To: <297790@nixpkgs.nixlore.dev>
-References: <297790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Some small uboot/rkbin fixes for RK3588
+Date: Fri, 22 Mar 2024 06:02:59 +0000
+Message-ID: <297954.r1954007434@nixpkgs.nixlore.dev>
+In-Reply-To: <297954@nixpkgs.nixlore.dev>
+References: <297954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297790#issuecomment-2014411914
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297954#pullrequestreview-1954007434
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I was looking in the wrong file, sorry for the noise
+Approved.
+
+Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>

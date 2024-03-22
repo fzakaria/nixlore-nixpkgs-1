@@ -1,50 +1,81 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libsForQt5.drumstick: 2.7.2 -> 2.9.0
-Date: Fri, 22 Mar 2024 14:56:29 +0000
-Message-ID: <298075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsForQt5.drumstick: 2.7.2 -> 2.9.0
+Date: Fri, 22 Mar 2024 14:56:30 +0000
+Message-ID: <298075.patch.bd4c516a4f14@nixpkgs.nixlore.dev>
+In-Reply-To: <298075@nixpkgs.nixlore.dev>
+References: <298075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298075/commits/bd4c516a4f149e86b939f78f8dc0e6b3354c8fc5
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #253215.
-Closes #298055.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/drumstick/default.nix            | 18 +++++++++++-------
+ pkgs/top-level/qt6-packages.nix                |  2 ++
+ 2 files changed, 13 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298075
-base-commit: dfe95bf22059a7279afb4a3a99ebd3c648d9a9f0
+diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
+index 486d1ff997d3..4b797031696a 100644
+--- a/pkgs/development/libraries/drumstick/default.nix
++++ b/pkgs/development/libraries/drumstick/default.nix
+@@ -1,15 +1,18 @@
+ { lib, stdenv, fetchurl
+ , cmake, docbook_xml_dtd_45, docbook_xsl, doxygen, graphviz-nox, pkg-config, qttools, wrapQtAppsHook
+-, alsa-lib, fluidsynth, libpulseaudio, qtbase, qtsvg, sonivox
++, alsa-lib, fluidsynth, libpulseaudio, qtbase, qtsvg, sonivox, qt5compat ? null
+ }:
+ 
++let
++  isQt6 = lib.versions.major qtbase.version == "6";
++in
+ stdenv.mkDerivation rec {
+   pname = "drumstick";
+-  version = "2.7.2";
++  version = "2.9.0";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/drumstick/${version}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-5XxG5ur584fgW4oCONgMiWzV48Q02HEdmpb9+YhBFe0=";
++    hash = "sha256-p0N8EeCtVEPCGzPwiRxPdI1XT5XQ5pcKYEDJXbYYTrM=";
+   };
+ 
+   patches = [
+@@ -28,17 +31,18 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     alsa-lib fluidsynth libpulseaudio qtbase qtsvg sonivox
+-  ];
++  ] ++ lib.optionals isQt6 [ qt5compat ];
+ 
+   cmakeFlags = [
+-    "-DUSE_DBUS=ON"
++    (lib.cmakeBool "USE_DBUS" true)
++    (lib.cmakeBool "USE_QT5" (!isQt6))
+   ];
+ 
+   meta = with lib; {
+-    maintainers = [];
+-    description = "MIDI libraries for Qt5/C++";
++    description = "MIDI libraries for Qt/C++";
+     homepage = "https://drumstick.sourceforge.io/";
+     license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ wegank ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index 07bff4a9c327..b7e6b00c2a34 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -33,6 +33,8 @@ makeScopeWithSplicing' {
+   accounts-qt = callPackage ../development/libraries/accounts-qt { };
+   appstream-qt = callPackage ../development/libraries/appstream/qt.nix { };
+ 
++  drumstick = callPackage ../development/libraries/drumstick { };
++
+   fcitx5-chinese-addons = callPackage ../tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix { };
+ 
+   fcitx5-configtool = kdePackages.callPackage ../tools/inputmethods/fcitx5/fcitx5-configtool.nix { };

@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "runeksvendsen" <runeksvendsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.scikit-hep-testdata: 0.4.40 -> 0.4.42
-Date: Fri, 22 Mar 2024 16:55:49 +0000
-Message-ID: <297866.merged.1711126549@nixpkgs.nixlore.dev>
-In-Reply-To: <297866@nixpkgs.nixlore.dev>
-References: <297866@nixpkgs.nixlore.dev>
+Subject: Re: `Libsystem`: `tar -xzf $downloadedFile` fails because file has been moved to `$renamed`
+Date: Fri, 22 Mar 2024 16:56:06 +0000
+Message-ID: <297765.c2015510770@nixpkgs.nixlore.dev>
+In-Reply-To: <297765@nixpkgs.nixlore.dev>
+References: <297765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297866
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297765#issuecomment-2015510770
+X-GitHub-Login: runeksvendsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1504df924f35aecb9efdbe811225f0e3503ff91.
+@greg-compass that appears to be a different error.
+
+I have written a bash script that reproduces the error: https://github.com/runeksvendsen/debug-nixpkgs-issue-288746/blob/07ba489a97514f38c546bbfd100bd86c7e08dcfe/build-darling.sh
+
+And I have written a GitHub workflow that runs with a matrix of nixpkgs and macOS versions which shows it's been an issue since nixpkgs 22.05 on all macOS versions supported by GitHub actions: https://github.com/runeksvendsen/debug-nixpkgs-issue-288746/actions/runs/8389675492

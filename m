@@ -1,60 +1,410 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: migrate lib.customisation to use doc-comments
-Date: Fri, 22 Mar 2024 09:03:01 +0000
-Message-ID: <297993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: migrate lib.customisation to use doc-comments
+Date: Fri, 22 Mar 2024 09:03:02 +0000
+Message-ID: <297993.patch.3dfd61965e29@nixpkgs.nixlore.dev>
+In-Reply-To: <297993@nixpkgs.nixlore.dev>
+References: <297993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297993/commits/3dfd61965e2905859e2a28f65fc257633e10f029
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-**Part of ongoing doc-comment migration**
-
-cc @DanielSidhion
-
-- [x] Inner/outer format migrated `/* {nixdoc} */` -> `/** {commonmark} */`
-- [x] Clean up function arguments. Manually remove the redundant line comments. We decided the codemod won't delete anything.
-- [x] Reify examples. After the migration is done all examples should be placed at the end under an `# Examples` heading.
-    - [x] Examples should be surrunded by :::{.example} such that they are properly styled.
-    - [x] Make sure examples have a descriptive heading. e.g. `## lib.trivial.const usage examples`
-- [x] Manual reformatting work for consistency
-
-Please comment all other errors / mistakes.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/customisation.nix | 317 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 229 insertions(+), 88 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297993
-base-commit: 37e6a589d7729029f64c9d664d19aadc0c407dc3
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index 66638b63342a..0e0d79120296 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -15,42 +15,64 @@ in
+ rec {
+ 
+ 
+-  /* `overrideDerivation drv f` takes a derivation (i.e., the result
+-     of a call to the builtin function `derivation`) and returns a new
+-     derivation in which the attributes of the original are overridden
+-     according to the function `f`.  The function `f` is called with
+-     the original derivation attributes.
+-
+-     `overrideDerivation` allows certain "ad-hoc" customisation
+-     scenarios (e.g. in ~/.config/nixpkgs/config.nix).  For instance,
+-     if you want to "patch" the derivation returned by a package
+-     function in Nixpkgs to build another version than what the
+-     function itself provides.
+-
+-     For another application, see build-support/vm, where this
+-     function is used to build arbitrary derivations inside a QEMU
+-     virtual machine.
+-
+-     Note that in order to preserve evaluation errors, the new derivation's
+-     outPath depends on the old one's, which means that this function cannot
+-     be used in circular situations when the old derivation also depends on the
+-     new one.
+-
+-     You should in general prefer `drv.overrideAttrs` over this function;
+-     see the nixpkgs manual for more information on overriding.
+-
+-     Example:
+-       mySed = overrideDerivation pkgs.gnused (oldAttrs: {
+-         name = "sed-4.2.2-pre";
+-         src = fetchurl {
+-           url = ftp://alpha.gnu.org/gnu/sed/sed-4.2.2-pre.tar.bz2;
+-           hash = "sha256-MxBJRcM2rYzQYwJ5XKxhXTQByvSg5jZc5cSHEZoB2IY=";
+-         };
+-         patches = [];
+-       });
+-
+-     Type:
+-       overrideDerivation :: Derivation -> ( Derivation -> AttrSet ) -> Derivation
++  /**
++    `overrideDerivation drv f` takes a derivation (i.e., the result
++    of a call to the builtin function `derivation`) and returns a new
++    derivation in which the attributes of the original are overridden
++    according to the function `f`.  The function `f` is called with
++    the original derivation attributes.
++
++    `overrideDerivation` allows certain "ad-hoc" customisation
++    scenarios (e.g. in ~/.config/nixpkgs/config.nix).  For instance,
++    if you want to "patch" the derivation returned by a package
++    function in Nixpkgs to build another version than what the
++    function itself provides.
++
++    For another application, see build-support/vm, where this
++    function is used to build arbitrary derivations inside a QEMU
++    virtual machine.
++
++    Note that in order to preserve evaluation errors, the new derivation's
++    outPath depends on the old one's, which means that this function cannot
++    be used in circular situations when the old derivation also depends on the
++    new one.
++
++    You should in general prefer `drv.overrideAttrs` over this function;
++    see the nixpkgs manual for more information on overriding.
++
++
++    # Inputs
++
++    `drv`
++
++    : 1\. Function argument
++
++    `f`
++
++    : 2\. Function argument
++
++    # Type
++
++    ```
++    overrideDerivation :: Derivation -> ( Derivation -> AttrSet ) -> Derivation
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.customisation.overrideDerivation` usage example
++
++    ```nix
++    mySed = overrideDerivation pkgs.gnused (oldAttrs: {
++      name = "sed-4.2.2-pre";
++      src = fetchurl {
++        url = ftp://alpha.gnu.org/gnu/sed/sed-4.2.2-pre.tar.bz2;
++        hash = "sha256-MxBJRcM2rYzQYwJ5XKxhXTQByvSg5jZc5cSHEZoB2IY=";
++      };
++      patches = [];
++    });
++    ```
++
++    :::
+   */
+   overrideDerivation = drv: f:
+     let
+@@ -67,26 +89,44 @@ rec {
+       });
+ 
+ 
+-  /* `makeOverridable` takes a function from attribute set to attribute set and
+-     injects `override` attribute which can be used to override arguments of
+-     the function.
++  /**
++    `makeOverridable` takes a function from attribute set to attribute set and
++    injects `override` attribute which can be used to override arguments of
++    the function.
+ 
+-     Please refer to  documentation on [`<pkg>.overrideDerivation`](#sec-pkg-overrideDerivation) to learn about `overrideDerivation` and caveats
+-     related to its use.
++    Please refer to  documentation on [`<pkg>.overrideDerivation`](#sec-pkg-overrideDerivation) to learn about `overrideDerivation` and caveats
++    related to its use.
+ 
+-     Example:
+-       nix-repl> x = {a, b}: { result = a + b; }
+ 
+-       nix-repl> y = lib.makeOverridable x { a = 1; b = 2; }
++    # Inputs
+ 
+-       nix-repl> y
+-       { override = «lambda»; overrideDerivation = «lambda»; result = 3; }
++    `f`
+ 
+-       nix-repl> y.override { a = 10; }
+-       { override = «lambda»; overrideDerivation = «lambda»; result = 12; }
++    : 1\. Function argument
+ 
+-     Type:
+-       makeOverridable :: (AttrSet -> a) -> AttrSet -> a
++    # Type
++
++    ```
++    makeOverridable :: (AttrSet -> a) -> AttrSet -> a
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.customisation.makeOverridable` usage example
++
++    ```nix
++    nix-repl> x = {a, b}: { result = a + b; }
++
++    nix-repl> y = lib.makeOverridable x { a = 1; b = 2; }
++
++    nix-repl> y
++    { override = «lambda»; overrideDerivation = «lambda»; result = 3; }
++
++    nix-repl> y.override { a = 10; }
++    { override = «lambda»; overrideDerivation = «lambda»; result = 12; }
++    ```
++
++    :::
+   */
+   makeOverridable = f:
+     let
+@@ -120,7 +160,8 @@ rec {
+       else result);
+ 
+ 
+-  /* Call the package function in the file `fn` with the required
++  /**
++    Call the package function in the file `fn` with the required
+     arguments automatically.  The function is called with the
+     arguments `args`, but any missing arguments are obtained from
+     `autoArgs`.  This function is intended to be partially
+@@ -147,8 +188,26 @@ rec {
+ 
+     <!-- TODO: Apply "Example:" tag to the examples above -->
+ 
+-    Type:
+-      callPackageWith :: AttrSet -> ((AttrSet -> a) | Path) -> AttrSet -> a
++
++    # Inputs
++
++    `autoArgs`
++
++    : 1\. Function argument
++
++    `fn`
++
++    : 2\. Function argument
++
++    `args`
++
++    : 3\. Function argument
++
++    # Type
++
++    ```
++    callPackageWith :: AttrSet -> ((AttrSet -> a) | Path) -> AttrSet -> a
++    ```
+   */
+   callPackageWith = autoArgs: fn: args:
+     let
+@@ -210,12 +269,31 @@ rec {
+        else abort "lib.customisation.callPackageWith: ${error}";
+ 
+ 
+-  /* Like callPackage, but for a function that returns an attribute
+-     set of derivations. The override function is added to the
+-     individual attributes.
++  /**
++    Like callPackage, but for a function that returns an attribute
++    set of derivations. The override function is added to the
++    individual attributes.
++
++
++    # Inputs
++
++    `autoArgs`
++
++    : 1\. Function argument
++
++    `fn`
++
++    : 2\. Function argument
++
++    `args`
++
++    : 3\. Function argument
++
++    # Type
+ 
+-     Type:
+-       callPackagesWith :: AttrSet -> ((AttrSet -> AttrSet) | Path) -> AttrSet -> AttrSet
++    ```
++    callPackagesWith :: AttrSet -> ((AttrSet -> AttrSet) | Path) -> AttrSet -> AttrSet
++    ```
+   */
+   callPackagesWith = autoArgs: fn: args:
+     let
+@@ -233,11 +311,30 @@ rec {
+       else mapAttrs mkAttrOverridable pkgs;
+ 
+ 
+-  /* Add attributes to each output of a derivation without changing
+-     the derivation itself and check a given condition when evaluating.
++  /**
++    Add attributes to each output of a derivation without changing
++    the derivation itself and check a given condition when evaluating.
++
++
++    # Inputs
++
++    `condition`
++
++    : 1\. Function argument
++
++    `passthru`
++
++    : 2\. Function argument
++
++    `drv`
+ 
+-     Type:
+-       extendDerivation :: Bool -> Any -> Derivation -> Derivation
++    : 3\. Function argument
++
++    # Type
++
++    ```
++    extendDerivation :: Bool -> Any -> Derivation -> Derivation
++    ```
+   */
+   extendDerivation = condition: passthru: drv:
+     let
+@@ -269,13 +366,24 @@ rec {
+       outPath = assert condition; drv.outPath;
+     };
+ 
+-  /* Strip a derivation of all non-essential attributes, returning
+-     only those needed by hydra-eval-jobs. Also strictly evaluate the
+-     result to ensure that there are no thunks kept alive to prevent
+-     garbage collection.
++  /**
++    Strip a derivation of all non-essential attributes, returning
++    only those needed by hydra-eval-jobs. Also strictly evaluate the
++    result to ensure that there are no thunks kept alive to prevent
++    garbage collection.
++
++
++    # Inputs
++
++    `drv`
++
++    : 1\. Function argument
+ 
+-     Type:
+-       hydraJob :: (Derivation | Null) -> (Derivation | Null)
++    # Type
++
++    ```
++    hydraJob :: (Derivation | Null) -> (Derivation | Null)
++    ```
+   */
+   hydraJob = drv:
+     let
+@@ -443,32 +551,65 @@ rec {
+         };
+     in self;
+ 
+-  /* backward compatibility with old uncurried form; deprecated */
++  /**
++    backward compatibility with old uncurried form; deprecated
++
++
++    # Inputs
++
++    `splicePackages`
++
++    : 1\. Function argument
++
++    `newScope`
++
++    : 2\. Function argument
++
++    `otherSplices`
++
++    : 3\. Function argument
++
++    `keep`
++
++    : 4\. Function argument
++
++    `extra`
++
++    : 5\. Function argument
++
++    `f`
++
++    : 6\. Function argument
++  */
+   makeScopeWithSplicing =
+     splicePackages: newScope: otherSplices: keep: extra: f:
+     makeScopeWithSplicing'
+     { inherit splicePackages newScope; }
+     { inherit otherSplices keep extra f; };
+ 
+-  /* Like makeScope, but aims to support cross compilation. It's still ugly, but
+-     hopefully it helps a little bit.
+-
+-     Type:
+-       makeScopeWithSplicing' ::
+-         { splicePackages :: Splice -> AttrSet
+-         , newScope :: AttrSet -> ((AttrSet -> a) | Path) -> AttrSet -> a
+-         }
+-         -> { otherSplices :: Splice, keep :: AttrSet -> AttrSet, extra :: AttrSet -> AttrSet }
+-         -> AttrSet
+-
+-       Splice ::
+-         { pkgsBuildBuild :: AttrSet
+-         , pkgsBuildHost :: AttrSet
+-         , pkgsBuildTarget :: AttrSet
+-         , pkgsHostHost :: AttrSet
+-         , pkgsHostTarget :: AttrSet
+-         , pkgsTargetTarget :: AttrSet
+-         }
++  /**
++    Like makeScope, but aims to support cross compilation. It's still ugly, but
++    hopefully it helps a little bit.
++
++    # Type
++
++    ```
++    makeScopeWithSplicing' ::
++      { splicePackages :: Splice -> AttrSet
++      , newScope :: AttrSet -> ((AttrSet -> a) | Path) -> AttrSet -> a
++      }
++      -> { otherSplices :: Splice, keep :: AttrSet -> AttrSet, extra :: AttrSet -> AttrSet }
++      -> AttrSet
++
++    Splice ::
++      { pkgsBuildBuild :: AttrSet
++      , pkgsBuildHost :: AttrSet
++      , pkgsBuildTarget :: AttrSet
++      , pkgsHostHost :: AttrSet
++      , pkgsHostTarget :: AttrSet
++      , pkgsTargetTarget :: AttrSet
++      }
++    ```
+   */
+   makeScopeWithSplicing' =
+     { splicePackages

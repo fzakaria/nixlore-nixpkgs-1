@@ -1,68 +1,20 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: jedi-language-server
-Date: Fri, 22 Mar 2024 16:46:12 +0000
-Message-ID: <298110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] strace: 6.7 -> 6.8
+Date: Fri, 22 Mar 2024 16:54:58 +0000
+Message-ID: <298111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298110
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298111
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Bot-based backport to `release-23.11`, triggered by a label in #297501.
 
-Steps to reproduce the behavior:
-1. Checkout `nixos-unstable`
-2. `nix build .#python311Packages.jedi-language-server`
-
-Build also failed on hydra: https://hydra.nixos.org/build/253584341
-
-### Build log
-
-https://gist.github.com/iFreilicht/8ed71c7564a08706a3262001f1d3b450
-
-### Additional context
-
-I already found that this originated from [the commit upgrading `docstring-to-markdown` to 0.15](https://github.com/NixOS/nixpkgs/commit/7855a97f528d98cb45cac0abe3f787f9817039c0).
-I confirmed this issue is present in [upstream](https://github.com/pappasam/jedi-language-server):
-
-```
-$ poetry update
-Updating dependencies
-Resolving dependencies... (10.7s)
-
-Package operations: 0 installs, 1 update, 0 removals
-
-  • Updating docstring-to-markdown (0.12 -> 0.15)
-
-Writing lock file
-$ make test
-```
-
-I tested and confirmed this failure on both darwin-aarch64 and linux-x86_64.
-
-I will open an issue on upstream asking how they want to resolve this and link it here.
-
-### Notify maintainers
-
-@doronbehar
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/298110
+GitHub: https://github.com/NixOS/nixpkgs/pull/298111
+base-commit: 56528ee42526794d413d6f244648aaee4a7b56c0

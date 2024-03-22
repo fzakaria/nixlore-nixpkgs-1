@@ -1,105 +1,68 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: 2024.3.1 -> 2024.3.2
-Date: Fri, 22 Mar 2024 16:38:10 +0000
-Message-ID: <298109.patch.5cee82525bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <298109@nixpkgs.nixlore.dev>
-References: <298109@nixpkgs.nixlore.dev>
+Subject: Build failure: jedi-language-server
+Date: Fri, 22 Mar 2024 16:46:12 +0000
+Message-ID: <298110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298109/commits/5cee82525bd7c8d1f6d3e7dd680c432881d4033a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298110
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2024.3.2
----
- .../home-assistant/component-packages.nix     |  2 +-
- pkgs/servers/home-assistant/default.nix       | 28 ++++++++++---------
- 2 files changed, 16 insertions(+), 14 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index ff4150806f93..9e0dece4611e 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
- 
- {
--  version = "2024.3.1";
-+  version = "2024.3.2";
-   components = {
-     "3_day_blinds" = ps: with ps; [
-     ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 9a7a16ff6319..c9ddf1006995 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -39,16 +39,6 @@ let
-         };
-       });
- 
--      aioautomower = super.aioautomower.overridePythonAttrs (oldAttrs: rec {
--        version = "2024.2.10";
--        src = fetchFromGitHub {
--          owner = "Thomas55555";
--          repo = "aioautomower";
--          rev = "refs/tags/${version}";
--          hash = "sha256-NRcLyuU5FFIKJALUrx5iVSihzgO6ljqaqlhbs+y2E4Q=";
--        };
--      });
--
-       aioelectricitymaps = super.aioelectricitymaps.overridePythonAttrs (oldAttrs: rec {
-         version = "0.4.0";
-         src = fetchFromGitHub {
-@@ -159,6 +149,17 @@ let
-         doCheck = false;
-       });
- 
-+      dsmr-parser = super.dsmr-parser.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.3.1";
-+        src = fetchFromGitHub {
-+          owner = "ndokter";
-+          repo = "dsmr_parser";
-+          rev = "refs/tags/v${version}";
-+          hash = "sha256-PULrKRHrCuDFZcR+5ha0PjkN438QFgf2CrpYhKIqYTs=";
-+        };
-+        doCheck = false;
-+      });
-+
-       geojson = super.geojson.overridePythonAttrs (oldAttrs: rec {
-         version = "2.5.0";
-         src = fetchFromGitHub {
-@@ -536,7 +537,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
- 
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2024.3.1";
-+  hassVersion = "2024.3.2";
- 
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -554,13 +555,13 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = "refs/tags/${version}";
--    hash = "sha256-cvzoia2zzqXSDnPQdevfs73H4qITPBpEpzpFKM9jRKs=";
-+    hash = "sha256-Am7uEmtLVuYqjCfsYIbjUyzvuWo4FY1WNjOh3D2OzLo=";
-   };
- 
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WK2PTTFDnQMwiXAtxjNOo9u5KVXWnqUXqd286hq0VEc=";
-+    hash = "sha256-OyNh3OPpngrncy3TUlVB3SCQJuS/9pkfNnZgLXaKXrc=";
-   };
- 
-   nativeBuildInputs = with python.pkgs; [
-@@ -573,6 +574,7 @@ in python.pkgs.buildPythonApplication rec {
-     "bcrypt"
-     "ciso8601"
-     "cryptography"
-+    "hass-nabucasa"
-     "httpx"
-     "orjson"
-     "pyopenssl"
+Steps to reproduce the behavior:
+1. Checkout `nixos-unstable`
+2. `nix build .#python311Packages.jedi-language-server`
+
+Build also failed on hydra: https://hydra.nixos.org/build/253584341
+
+### Build log
+
+https://gist.github.com/iFreilicht/8ed71c7564a08706a3262001f1d3b450
+
+### Additional context
+
+I already found that this originated from [the commit upgrading `docstring-to-markdown` to 0.15](https://github.com/NixOS/nixpkgs/commit/7855a97f528d98cb45cac0abe3f787f9817039c0).
+I confirmed this issue is present in [upstream](https://github.com/pappasam/jedi-language-server):
+
+```
+$ poetry update
+Updating dependencies
+Resolving dependencies... (10.7s)
+
+Package operations: 0 installs, 1 update, 0 removals
+
+  • Updating docstring-to-markdown (0.12 -> 0.15)
+
+Writing lock file
+$ make test
+```
+
+I tested and confirmed this failure on both darwin-aarch64 and linux-x86_64.
+
+I will open an issue on upstream asking how they want to resolve this and link it here.
+
+### Notify maintainers
+
+@doronbehar
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298110

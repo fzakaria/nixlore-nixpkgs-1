@@ -1,15 +1,23 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localsend: darwin: link binary to $out/bin
-Date: Fri, 22 Mar 2024 09:14:23 +0000
-Message-ID: <297751.merged.1711098863@nixpkgs.nixlore.dev>
-In-Reply-To: <297751@nixpkgs.nixlore.dev>
-References: <297751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: use `makeBinaryWrapper`
+Date: Fri, 22 Mar 2024 09:17:33 +0000
+Message-ID: <297790.rc1535277410@nixpkgs.nixlore.dev>
+In-Reply-To: <297790.patch.7b058b7d0e9b@nixpkgs.nixlore.dev>
+References: <297790@nixpkgs.nixlore.dev> <297790.patch.7b058b7d0e9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297790#discussion_r1535277410
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb999b259fc320f4a12e3d325a1b336d06f12d9b.
+> diff --git a/pkgs/by-name/sp/spotube/package.nix b/pkgs/by-name/sp/spotube/package.nix
+> @@ -73,7 +73,7 @@ let
+>      nativeBuildInputs = [
+>        autoPatchelfHook
+>        dpkg
+> -      makeWrapper
+> +      makeBinaryWrapper
+
+Doesn't `wrapGAppsHook` already provide `makeBinaryWrapper`?

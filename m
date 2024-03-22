@@ -1,15 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: llvm/clang 17/18/19
-Date: Fri, 22 Mar 2024 13:27:18 +0000
-Message-ID: <297948.c2015099133@nixpkgs.nixlore.dev>
-In-Reply-To: <297948@nixpkgs.nixlore.dev>
-References: <297948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: Increase default heap size to 3GB.
+Date: Fri, 22 Mar 2024 13:33:39 +0000
+Message-ID: <298034.rc1535578269@nixpkgs.nixlore.dev>
+In-Reply-To: <298034.patch.033d4620d46f@nixpkgs.nixlore.dev>
+References: <298034@nixpkgs.nixlore.dev> <298034.patch.033d4620d46f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297948#issuecomment-2015099133
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298034#discussion_r1535578269
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, that also already exists: https://github.com/NixOS/nixpkgs/blob/e1ad98971a8b3994be8b90c27a7f0790cb5da51c/pkgs/top-level/all-packages.nix#L16536
+> diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+> @@ -173,6 +173,7 @@ stdenv.mkDerivation (self: rec {
+>  
+>    buildArgs = [
+>      "--prefix=$out"
+> +    "--dynamic-space-size=3072"
+
+1. Why? What is the reason behind changing the default?
+2. Make it configurable. Something like an argument `dynamicSpaceSize ? 3 * 1024`, plus something like
+
+```suggestion
+    "--dynamic-space-size=${dynamicSpaceSize}"
+```

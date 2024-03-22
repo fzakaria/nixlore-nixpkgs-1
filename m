@@ -1,47 +1,86 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pg_libversion: init at 2.0.0
-Date: Fri, 22 Mar 2024 22:18:11 +0000
-Message-ID: <298190@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pg_libversion: init at 2.0.0
+Date: Fri, 22 Mar 2024 22:18:12 +0000
+Message-ID: <298190.patch.b7cdcb35cbf7@nixpkgs.nixlore.dev>
+In-Reply-To: <298190@nixpkgs.nixlore.dev>
+References: <298190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298190/commits/b7cdcb35cbf714de1d5f51c20b92d9a7c20aacfd
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/ext/default.nix   |  2 +
+ .../sql/postgresql/ext/pg_libversion.nix      | 47 +++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/pg_libversion.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298190
-base-commit: 227847550ce1c3b3459063ad2b6167359b185847
+diff --git a/pkgs/servers/sql/postgresql/ext/default.nix b/pkgs/servers/sql/postgresql/ext/default.nix
+index b6181da6cf02..c8338a2cda4d 100644
+--- a/pkgs/servers/sql/postgresql/ext/default.nix
++++ b/pkgs/servers/sql/postgresql/ext/default.nix
+@@ -32,6 +32,8 @@ self: super: {
+ 
+     pg_ivm = super.callPackage ./pg_ivm.nix { };
+ 
++    pg_libversion = super.callPackage ./pg_libversion.nix { };
++
+     pg_rational = super.callPackage ./pg_rational.nix { };
+ 
+     pg_repack = super.callPackage ./pg_repack.nix { };
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_libversion.nix b/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
+new file mode 100644
+index 000000000000..9d4d46a769b4
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
+@@ -0,0 +1,47 @@
++ { lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, postgresql
++, libversion
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pg_libversion";
++  version = "2.0.0";
++
++  src = fetchFromGitHub {
++    owner = "repology";
++    repo = "postgresql-libversion";
++    rev = finalAttrs.version;
++    hash = "sha256-60HX/Y+6QIzqmDnjNpgO4GCbDhNfeek9myMWoYLdrAA=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    postgresql
++    libversion
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -t $out/lib libversion${postgresql.dlSuffix}
++    install -D -t $out/share/postgresql/extension *.sql
++    install -D -t $out/share/postgresql/extension *.control
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "PostgreSQL extension with support for version string comparison";
++    homepage = "https://github.com/repology/postgresql-libversion";
++    license = licenses.mit;
++    maintainers = [ maintainers.jopejoe1 ];
++    platforms = postgresql.meta.platforms;
++  };
++})
++

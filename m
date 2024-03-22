@@ -1,27 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: 18969 -> 19017
-Date: Fri, 22 Mar 2024 10:38:28 +0000
-Message-ID: <298004.rc1535381394@nixpkgs.nixlore.dev>
-In-Reply-To: <298004.patch.dea43209e2dc@nixpkgs.nixlore.dev>
-References: <298004@nixpkgs.nixlore.dev> <298004.patch.dea43209e2dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.9.1 -> 3.10.0
+Date: Fri, 22 Mar 2024 10:38:51 +0000
+Message-ID: <297764.r1954481204@nixpkgs.nixlore.dev>
+In-Reply-To: <297764@nixpkgs.nixlore.dev>
+References: <297764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298004#discussion_r1535381394
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297764#pullrequestreview-1954481204
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-> @@ -3,22 +3,29 @@
-> [...]
->        rev = version;
-> -      sha256 = "sha256-RFZGRTDdWP/goH/Ev16nhq1SjxYkfFr3djwSrotK7Fo=";
-> +      sha256 = "sha256-Pb4EAyvERz6kP3EmkgmUy/58KQHhBJmZJvpAj72GCIk=";
->      };
->    };
-> +
-> +  # Needed as of version 19017.
-> +  baseJavaOpts = toString [
+Approved.
 
-What about moving `-Djosm.restart=true -Djava.net.useSystemProxies=true` here as well?
+I had a look at the changelog and the diffs, it's just a minor (backwards compatible) version update of the back-end/CLI. I built and manually tested the CLI & GUI binaries, everything looks alright.
+
+Reviewed-by: daniel-fahey <daniel-fahey@users.noreply.github.com>

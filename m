@@ -1,27 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mingw support qt6 qtmultimedia staging
-Date: Fri, 22 Mar 2024 13:35:32 +0000
-Message-ID: <297499.rc1535580669@nixpkgs.nixlore.dev>
-In-Reply-To: <297499.rc1535386506@nixpkgs.nixlore.dev>
-References: <297499@nixpkgs.nixlore.dev> <297499.rc1535386506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Fri, 22 Mar 2024 13:36:08 +0000
+Message-ID: <297434.r1954807962@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297499#discussion_r1535580669
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#pullrequestreview-1954807962
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative.nix
-> @@ -3,16 +3,29 @@
-> [...]
->      # add version specific QML import path
->      ../patches/qtdeclarative-qml-paths.patch
->    ];
-> +  # Conditional is required to prevent infinate recursion during a cross build
-> +  cmakeFlags = [
-> +    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
-> +  ]
-> +  # Conditional is required to preveDnt infinate recursion during a cross build
+Approved.
 
-I meant typos :smile:
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

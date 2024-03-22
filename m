@@ -1,15 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "greg-compass" <greg-compass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchNextcloudApp: support passing hash to fetchzip
-Date: Fri, 22 Mar 2024 17:28:37 +0000
-Message-ID: <297758.merged.1711128517@nixpkgs.nixlore.dev>
-In-Reply-To: <297758@nixpkgs.nixlore.dev>
-References: <297758@nixpkgs.nixlore.dev>
+Subject: Re: `Libsystem`: `tar -xzf $downloadedFile` fails because file has been moved to `$renamed`
+Date: Fri, 22 Mar 2024 17:35:44 +0000
+Message-ID: <297765.c2015578595@nixpkgs.nixlore.dev>
+In-Reply-To: <297765@nixpkgs.nixlore.dev>
+References: <297765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297758
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297765#issuecomment-2015578595
+X-GitHub-Login: greg-compass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5e22438aa69f1c25086372d2bc969f3f0ed7171.
+Are you sure? Because editing the line you called out in my local checkout has allowed it to build just fine and move on past that error.
+
+```patch
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+index c9cc99a6550e..6f73f63a081a 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+@@ -18,7 +18,7 @@ let
+       mkdir -p $out/src/OpenDirectory
+ 
+       cd $out
+-      tar -xzf $downloadedFile --strip-components=1
++      tar -xzf $renamed --strip-components=1
+       rm -r $out/src/libm
+ 
+       # If `src/opendirectory` and `src/OpenDirectory` refer to different
+```

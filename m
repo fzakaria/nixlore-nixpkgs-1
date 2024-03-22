@@ -1,19 +1,25 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-gammarelay-rs: 0.3.2 -> 0.4.1
-Date: Fri, 22 Mar 2024 11:04:23 +0000
-Message-ID: <297163.c2014849531@nixpkgs.nixlore.dev>
-In-Reply-To: <297163@nixpkgs.nixlore.dev>
-References: <297163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.type-errors: fix build
+Date: Fri, 22 Mar 2024 11:21:38 +0000
+Message-ID: <297432.rc1535426394@nixpkgs.nixlore.dev>
+In-Reply-To: <297432.rc1531891836@nixpkgs.nixlore.dev>
+References: <297432@nixpkgs.nixlore.dev> <297432.rc1531891836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297163#issuecomment-2014849531
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297432#discussion_r1535426394
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -2984,4 +2984,6 @@ self: super: {
+>      hash = "sha256-hT4IZw70DxTw6iMofQHjPycz6IE6U76df72ftR2UB6Q=";
+>    }) (super.HaskellNet-SSL.override { connection = self.crypton-connection; });
+>  
+> +  type-errors = dontCheck super.type-errors;
 
-  1 package built:
-
-- wl-gammarelay-rs
+```suggestion
+  # https://github.com/isovector/type-errors/issues/9
+  type-errors = dontCheck super.type-errors;
+```

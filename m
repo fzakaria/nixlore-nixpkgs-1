@@ -1,25 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] payme: fix version number string
-Date: Fri, 22 Mar 2024 01:11:54 +0000
-Message-ID: <297480.rc1534916735@nixpkgs.nixlore.dev>
-In-Reply-To: <297480.patch.39b733e65229@nixpkgs.nixlore.dev>
-References: <297480@nixpkgs.nixlore.dev> <297480.patch.39b733e65229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] chromedriver,chromium: 122.0.6261.128 -> 123.0.6312.58
+Date: Fri, 22 Mar 2024 01:17:32 +0000
+Message-ID: <297543.c2014141156@nixpkgs.nixlore.dev>
+In-Reply-To: <297543@nixpkgs.nixlore.dev>
+References: <297543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297480#discussion_r1534916735
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297543#issuecomment-2014141156
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/payme/package.nix b/pkgs/by-name/pa/payme/package.nix
-> @@ -8,11 +8,27 @@ buildGoModule rec {
->      owner = "jovandeginste";
->      repo = "payme";
->      rev = "v${version}";
-> -    hash = "sha256-WE/sAs0VSeb5UKkUy1iyjyXtgDmlQhdZkw8HMMSbQiE=";
-> +    hash = "sha256-2gZgmYgLaJQRQ+3VOUDnMm5QBjfKyxyutVf9NrbGO3g=";
+Built successfully using the following patch and #292779
 
-This is somewhat dangerous, since it modified the hash.
+```diff
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 438e142995ea..46f09f195972 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -66,6 +66,8 @@ let
+         };
+       });
+       recompressTarball = callPackage ./recompress-tarball.nix { };
++      # nixpkgs stable's rustc is too old for chromium, so we use rustc from rustPackages_1_75 (instead of rustPackages_1_73)
++      buildPackages = buildPackages // { inherit (buildPackages.rustPackages_1_75) rustc; } ;
+     });
+ 
+     browser = callPackage ./browser.nix {
 
-However, given that I can't provide a better solution right now, I will not pursue this.
+```

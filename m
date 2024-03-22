@@ -1,23 +1,27 @@
-From: "wfdewith" <wfdewith@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kernel: fix builds for linux_lqx and linux_{4_19,5_4}_hardened
-Date: Fri, 22 Mar 2024 14:00:09 +0000
-Message-ID: <298049.rc1535633614@nixpkgs.nixlore.dev>
-In-Reply-To: <298049.rc1535627690@nixpkgs.nixlore.dev>
-References: <298049@nixpkgs.nixlore.dev> <298049.rc1535627690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] limine: init at 7.3.0
+Date: Fri, 22 Mar 2024 14:01:38 +0000
+Message-ID: <298048.rc1535635718@nixpkgs.nixlore.dev>
+In-Reply-To: <298048.patch.9dcf51fae3ea@nixpkgs.nixlore.dev>
+References: <298048@nixpkgs.nixlore.dev> <298048.patch.9dcf51fae3ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298049#discussion_r1535633614
-X-GitHub-Login: wfdewith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#discussion_r1535635718
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -68,6 +68,10 @@ lib.makeOverridable ({ # The kernel source tarball.
->  , preferBuiltin ? stdenv.hostPlatform.linux-kernel.preferBuiltin or false
->  , kernelArch ? stdenv.hostPlatform.linuxArch
->  , kernelTests ? []
+> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
 > +
-> +, stdenv ? args'.stdenv
+> +let
+> +  version = "7.1.0";
+> +  # It is recommended by limine to use the release tarballs instead the git repo.
+> +  limineSrc = fetchurl {
+> +    url = "https://github.com/limine-bootloader/limine/releases/download/v${version}/limine-${version}.tar.gz";
+> +    sha256 = "sha256-oaQA461MGVuG7aJri2HyYb6Pu8BXOWTF3Wq/SputQSw=";
+> +  };
 
-For context, the only reason we even need this is because hardened kernels rely on GCC plugins, which puts constraints on the GCC version beyond the normal kernel requirements.
+`limineSrc` is used only once. Inline it!

@@ -1,17 +1,21 @@
-From: "matusf" <matusf@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pcbnewtransition: rename from pcbnew-transition
-Date: Fri, 22 Mar 2024 09:25:23 +0000
-Message-ID: <297029.r1954325513@nixpkgs.nixlore.dev>
-In-Reply-To: <297029@nixpkgs.nixlore.dev>
-References: <297029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: don't conflict pinentry package with DEs
+Date: Fri, 22 Mar 2024 09:30:12 +0000
+Message-ID: <296866.c2014694249@nixpkgs.nixlore.dev>
+In-Reply-To: <296866@nixpkgs.nixlore.dev>
+References: <296866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297029#pullrequestreview-1954325513
-X-GitHub-Login: matusf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296866#issuecomment-2014694249
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This was also the case before we started the reactor 
 
-Reviewed-by: matusf <matusf@users.noreply.github.com>
+Gotcha: this started failing for me again since 8bf5cc266685eda1269846bd31e92abf23a8bab8/#295891 (last week), but indeed going further back I used to have to specify `pinentryFlavor`, so I guess that is equivalent.
+
+> there is no clear way to solve this.
+
+If it's indeed the case the pinentry program must be configured globally and cannot be configured per-session, then indeed I suppose the old behavior was 'wrong' and forcing the user to make an explicit choice here is better.

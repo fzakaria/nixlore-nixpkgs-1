@@ -1,26 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: 0.36.0 -> 0.37.1, hyprlandPlugins.hy3: 0.36.0 -> 0.36.0-unstable-2024-03-06
-Date: Fri, 22 Mar 2024 20:23:42 +0000
-Message-ID: <296446.rc1536167388@nixpkgs.nixlore.dev>
-In-Reply-To: <296446.rc1535553474@nixpkgs.nixlore.dev>
-References: <296446@nixpkgs.nixlore.dev> <296446.rc1535553474@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_`TCLLIBPATH`_does_not_get_passed_to_git=E2=80=99s_gui_tools?= =?utf-8?q?_(gitk_&_git-gui).?=
+Date: Fri, 22 Mar 2024 22:05:44 +0000
+Message-ID: <296232.c2016000893@nixpkgs.nixlore.dev>
+In-Reply-To: <296232@nixpkgs.nixlore.dev>
+References: <296232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296446#discussion_r1536167388
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296232#issuecomment-2016000893
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
-> @@ -41,16 +42,18 @@
->  }:
->  assert lib.assertMsg (!nvidiaPatches) "The option `nvidiaPatches` has been removed.";
->  assert lib.assertMsg (!enableNvidiaPatches) "The option `enableNvidiaPatches` has been removed.";
-> -assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been removed. Please refer https://wiki.hyprland.org/Configuring/XWayland";
-> +assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been removed. Please refer https://wiki.hyprland.org/Configuring/XWayland"; let
-> +  wlr = wlroots.override { inherit enableXWayland; };
+looked through the source for git, tk, and tcl, didn't see anything super obvious.
 
-> We can change the argument name to `wlroots-hyprland`. Same for `udis86`.
-
-That's better!
+1. what happens when you run `git gui`? do you get any errors?
+2. how do you know the error is with `TCLLIBPATH` not getting passed to git?
+3. what you get from running `echo $TCLLIBPATH`?
+4. what do you get from running `echo "puts [ttk::style theme names]; exit" | wish`?

@@ -1,51 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] biome: 1.6.1 -> 1.6.3
-Date: Fri, 22 Mar 2024 16:08:47 +0000
-Message-ID: <298095.patch.1f51dae3cbfe@nixpkgs.nixlore.dev>
-In-Reply-To: <298095@nixpkgs.nixlore.dev>
-References: <298095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amdvlk: 2023.Q4.2 -> 2024.Q2.1
+Date: Fri, 22 Mar 2024 16:11:30 +0000
+Message-ID: <298096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298095/commits/1f51dae3cbfe198fe2f0000099184f53fff3bf9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298096
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/biome/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
-index dc49507bb96f..2072adf22641 100644
---- a/pkgs/development/tools/biome/default.nix
-+++ b/pkgs/development/tools/biome/default.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "biome";
--  version = "1.6.1";
-+  version = "1.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "biomejs";
-     repo = "biome";
-     rev = "cli/v${version}";
--    hash = "sha256-JApGz2vDGU1IFmhyaT1noCRIP0YoucVvHq395/CJ1zA=";
-+    hash = "sha256-DooUOp+fr5oOrx04SLlTGro8xc2LieVPNtdvDyTLL/s=";
-   };
- 
--  cargoHash = "sha256-4m2xtj3FHd8DTS3BeUMVoo8Pzjkol96B6tvNyzqPhEo=";
-+  cargoHash = "sha256-zMMfLDhiqG8Ahe+7PFjpOtwaBXbKkLDIIoHS329/4uQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoBuildFlags = [ "-p=biome_cli" ];
-   cargoTestFlags = cargoBuildFlags ++
--    # skip a broken test from v1.6.1 release
-+    # skip a broken test from v1.6.3 release
-     # this will be removed on the next version
-     [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
- 
+## Description of changes
+Changelog: https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2024.Q1.2
+
+Tested vulkaninfo and vkcube.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298096
+base-commit: b3fcfcfabd01b947a1e4f36622bbffa3985bdac6

@@ -1,15 +1,25 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/virtualisation.containers.cdi.dynamic.nvidia: EGL broken
-Date: Fri, 22 Mar 2024 18:19:46 +0000
-Message-ID: <297537.c2015666021@nixpkgs.nixlore.dev>
-In-Reply-To: <297537@nixpkgs.nixlore.dev>
-References: <297537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 535.154.05 -> 550.67
+Date: Fri, 22 Mar 2024 18:32:28 +0000
+Message-ID: <297237.c2015684406@nixpkgs.nixlore.dev>
+In-Reply-To: <297237@nixpkgs.nixlore.dev>
+References: <297237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297537#issuecomment-2015666021
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297237#issuecomment-2015684406
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll submit a patch to nvidia that should fix this. It seems like the nvidia tooling should be using XDG_DATA_DIRS instead of hardcoding /usr/share. On the nixos side though, we should be adding `/run/opengl-driver/share` to XDG_DATA_DIRS.
+Since this was merged, X crashes for me:
+
+```
+Mar 22 09:32:18 zebul kernel: NVRM: API mismatch: the client has the version 550.54.14, but
+                              NVRM: this kernel module has the version 550.67.  Please
+                              NVRM: make sure that this kernel module and all NVIDIA driver
+                              NVRM: components have the same version.
+Mar 22 09:32:18 zebul /nix/store/c1azc01j043qaz79fcl2bx299h8hf868-gdm-45.0.1/libexec/gdm-x-session[1389]: (EE) Server terminated with error (1). Closing log file.
+```
+
+This is likely something wrong with my X configuration, but I want to surface this in case others run into a similar journal message.

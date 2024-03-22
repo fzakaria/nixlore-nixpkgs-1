@@ -1,15 +1,17 @@
-From: "guiguid" <guiguid@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlpage : 0.15.1 -> 0.20.0
-Date: Fri, 22 Mar 2024 16:28:55 +0000
-Message-ID: <298104.closed.1711124935@nixpkgs.nixlore.dev>
-In-Reply-To: <298104@nixpkgs.nixlore.dev>
-References: <298104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eksctl: 0.174.0 -> 0.175.0
+Date: Fri, 22 Mar 2024 16:29:02 +0000
+Message-ID: <298105.r1955252392@nixpkgs.nixlore.dev>
+In-Reply-To: <298105@nixpkgs.nixlore.dev>
+References: <298105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298104
-X-GitHub-Login: guiguid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298105#pullrequestreview-1955252392
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>

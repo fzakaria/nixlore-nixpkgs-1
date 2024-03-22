@@ -1,15 +1,21 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.2.3-unstable-2024-02-12_?= =?utf-8?q?=E2=86=92_2.2.4-unstable-2024-03-21?=
-Date: Fri, 22 Mar 2024 13:17:56 +0000
-Message-ID: <297808.r1954588294@nixpkgs.nixlore.dev>
-In-Reply-To: <297808@nixpkgs.nixlore.dev>
-References: <297808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: 0.6.0 -> 0.7.3
+Date: Fri, 22 Mar 2024 13:19:12 +0000
+Message-ID: <298010.r1954771535@nixpkgs.nixlore.dev>
+In-Reply-To: <298010@nixpkgs.nixlore.dev>
+References: <298010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297808#pullrequestreview-1954588294
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298010#pullrequestreview-1954771535
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully ran `nix-build -A nixosTests.zfs.unstable`
+Approved.
+
+LGTM. Waiting CI to merge.
+
+Welcome to ~~the jungle~~ nixpkgs!
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

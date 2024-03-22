@@ -1,20 +1,17 @@
 From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vivaldi: allow selecting qt5 or 6 and gtk3 or 4
-Date: Fri, 22 Mar 2024 13:59:53 +0000
-Message-ID: <292148.c2015170985@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2024 14:01:32 +0000
+Message-ID: <292148.c2015174108@nixpkgs.nixlore.dev>
 In-Reply-To: <292148@nixpkgs.nixlore.dev>
 References: <292148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148#issuecomment-2015170985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148#issuecomment-2015174108
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spacefrogg PTAL:
+>and even more so when a fix PR remains inactive for a week.
 
-* added doc comments for qt and gtk versions
-* added `--gtk-version=` flag
-
-Still not sure whether we should go with the whole "wrapQtApp" thing. But I think this is already an improvements, and I personally would rather stop here, as I don't want to do a larger refactor here.
+The PR was blocked on me doing the requested changes. In this situation, it might be better to submit a counter-PR which is better and can be merged as is (provided that you understand what maintainers want, and can actually send a PR which can be merged without requiring further review).

@@ -1,36 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.scmrepo: 3.3.0 -> 3.3.1
-Date: Fri, 22 Mar 2024 16:03:36 +0000
-Message-ID: <298073.c2015414869@nixpkgs.nixlore.dev>
-In-Reply-To: <298073@nixpkgs.nixlore.dev>
-References: <298073@nixpkgs.nixlore.dev>
+Subject: Re: Discover does not work right
+Date: Fri, 22 Mar 2024 16:06:01 +0000
+Message-ID: <298092.c2015419288@nixpkgs.nixlore.dev>
+In-Reply-To: <298092@nixpkgs.nixlore.dev>
+References: <298092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298073#issuecomment-2015414869
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298092#issuecomment-2015419288
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  18 packages built:
-
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.gto
-- python311Packages.gto.dist
-- python311Packages.scmrepo
-- python311Packages.scmrepo.dist
-- python312Packages.gto
-- python312Packages.gto.dist
-- python312Packages.scmrepo
-- python312Packages.scmrepo.dist
+Do not enable `services.packagekit.enable`. It does not work, and Discover will work without it.

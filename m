@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.flycast: unstable-2024-03-17 -> unstable-2024-03-19
-Date: Fri, 22 Mar 2024 11:01:58 +0000
-Message-ID: <297931.merged.1711105318@nixpkgs.nixlore.dev>
-In-Reply-To: <297931@nixpkgs.nixlore.dev>
-References: <297931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fbneo: unstable-2024-03-17 -> unstable-2024-03-21
+Date: Fri, 22 Mar 2024 11:02:04 +0000
+Message-ID: <297930.r1954521495@nixpkgs.nixlore.dev>
+In-Reply-To: <297930@nixpkgs.nixlore.dev>
+References: <297930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297930#pullrequestreview-1954521495
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d546c080f31ed4f6e0aad8bfbd872e069acd8bfb.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

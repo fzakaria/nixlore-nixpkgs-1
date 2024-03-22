@@ -1,19 +1,21 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.13.3.4273 -> 1.14.3.4333
-Date: Fri, 22 Mar 2024 21:51:17 +0000
-Message-ID: <296914.r1955853658@nixpkgs.nixlore.dev>
-In-Reply-To: <296914@nixpkgs.nixlore.dev>
-References: <296914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-23.11] steam: add extraCompatPackages
+Date: Fri, 22 Mar 2024 22:02:23 +0000
+Message-ID: <296724.r1955863893@nixpkgs.nixlore.dev>
+In-Reply-To: <296724@nixpkgs.nixlore.dev>
+References: <296724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296914#pullrequestreview-1955853658
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296724#pullrequestreview-1955863893
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on `x86_64-linux`, works fine
+This is purely additive, so backporting is allowed.
 
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+These options have been working well for me with no obvious breakage apart from the eval error that was fixed quickly.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

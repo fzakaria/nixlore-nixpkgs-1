@@ -1,29 +1,34 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "DaniD3v" <DaniD3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.julialang.language-julia: init at 1.75.2
-Date: Thu, 21 Mar 2024 23:36:34 +0000
-Message-ID: <281264.rc1534852273@nixpkgs.nixlore.dev>
-In-Reply-To: <281264.patch.d1e18faf3217@nixpkgs.nixlore.dev>
-References: <281264@nixpkgs.nixlore.dev> <281264.patch.d1e18faf3217@nixpkgs.nixlore.dev>
+Subject: Re: pywalfox-native: `pywalfox install` fails
+Date: Fri, 22 Mar 2024 15:24:39 +0000
+Message-ID: <281377.c2015337775@nixpkgs.nixlore.dev>
+In-Reply-To: <281377@nixpkgs.nixlore.dev>
+References: <281377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281264#discussion_r1534852273
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281377#issuecomment-2015337775
+X-GitHub-Login: DaniD3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -2035,6 +2035,22 @@ let
-> [...]
-> +          name = "language-julia";
-> +          publisher = "julialang";
-> +          version = "1.75.2";
-> +          sha256 = "sha256-wGguwyTy3jj89ud/nQw2vbtNxYuWkfi0qG6QGUyvuz4=";
-> +        };
-> +        meta = {
-> +          changelog = "https://marketplace.visualstudio.com/items/julialang.language-julia/changelog";
-> +          description = "Julia extension for Visual Studio Code";
+@tsandrini 
 
-```suggestion
-          description = "A Visual Studio Code extension for Julia programming language";
+There's a branch on the pywalfox repo that works flawlessly on nixOS
+read more: https://github.com/Frewacom/pywalfox/issues/68
+
+I have the following snippet that builds the python package
+```nix
+# didn't fetchPypi because the nixOS patched version (2.8.0) is only on PyPI-testing
+let pywalfox = buildPythonPackage {
+  pname = "pywalfox";
+  version = "2.8.0rc1";
+
+  src = fetchFromGitHub {
+    owner = "Frewacom";
+    repo = "pywalfox-native";
+    rev = "7ecbbb193e6a7dab424bf3128adfa7e2d0fa6ff9";
+    hash = "sha256-i1DgdYmNVvG+mZiFiBmVHsQnFvfDFOFTGf0GEy81lpE=";
+  };
+};
 ```

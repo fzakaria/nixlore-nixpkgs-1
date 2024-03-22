@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nftables: add options for defining chains and flowtables
-Date: Fri, 22 Mar 2024 00:25:09 +0000
-Message-ID: <297871.c2014099160@nixpkgs.nixlore.dev>
-In-Reply-To: <297871@nixpkgs.nixlore.dev>
-References: <297871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] arm-mango: init at 1.4.3
+Date: Fri, 22 Mar 2024 00:26:24 +0000
+Message-ID: <297883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297871#issuecomment-2014099160
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297883
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, I'll try to find the time to try this out soon!
+## Description of changes
+
+Adding arm-mango at 1.4.3.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/297883
+base-commit: a6a71ed2949881b4bf0b0e51981a39cfc74ffc4f

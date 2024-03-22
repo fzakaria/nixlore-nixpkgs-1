@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: erroneously states steam overrides supports `withJava` option
-Date: Fri, 22 Mar 2024 11:24:19 +0000
-Message-ID: <297694.c2014879491@nixpkgs.nixlore.dev>
-In-Reply-To: <297694@nixpkgs.nixlore.dev>
-References: <297694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tflint-plugins.tflint-ruleset-aws: 0.29.0 -> 0.30.0
+Date: Fri, 22 Mar 2024 11:26:23 +0000
+Message-ID: <298000.merged.1711106783@nixpkgs.nixlore.dev>
+In-Reply-To: <298000@nixpkgs.nixlore.dev>
+References: <298000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297694#issuecomment-2014879491
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298000
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @SuperSandro2000
+Merged into master as a3ed7406349a9335cb4c2a71369b697cecd9d351.

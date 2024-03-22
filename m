@@ -1,32 +1,27 @@
-From: "rmgpinto" <rmgpinto@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tenv: init 1.2.0
-Date: Fri, 22 Mar 2024 10:35:49 +0000
-Message-ID: <297642.rc1535377855@nixpkgs.nixlore.dev>
-In-Reply-To: <297642.rc1535372705@nixpkgs.nixlore.dev>
-References: <297642@nixpkgs.nixlore.dev> <297642.rc1535372705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] josm: 18969 -> 19017
+Date: Fri, 22 Mar 2024 10:38:28 +0000
+Message-ID: <298004.rc1535381394@nixpkgs.nixlore.dev>
+In-Reply-To: <298004.patch.dea43209e2dc@nixpkgs.nixlore.dev>
+References: <298004@nixpkgs.nixlore.dev> <298004.patch.dea43209e2dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535377855
-X-GitHub-Login: rmgpinto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298004#discussion_r1535381394
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
+> @@ -3,22 +3,29 @@
 > [...]
-> +buildGoModule rec {
-> +  pname = "tenv";
-> +  version = "1.2.0";
+>        rev = version;
+> -      sha256 = "sha256-RFZGRTDdWP/goH/Ev16nhq1SjxYkfFr3djwSrotK7Fo=";
+> +      sha256 = "sha256-Pb4EAyvERz6kP3EmkgmUy/58KQHhBJmZJvpAj72GCIk=";
+>      };
+>    };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "tofuutils";
-> +    repo = "tenv";
-> +    rev = version;
+> +  # Needed as of version 19017.
+> +  baseJavaOpts = toString [
 
-On that commit I forgot the build step.
-I executed now:
-```
-nix-build $NIXPKGS -A tenv 
-nix-shell -p nixpkgs-review --run "nixpkgs-review pr 297642"
-```
+What about moving `-Djosm.restart=true -Djava.net.useSystemProxies=true` here as well?

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mjjs" <mjjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libblockdev: 3.0.4 -> 3.1.1
-Date: Fri, 22 Mar 2024 21:24:13 +0000
-Message-ID: <298172.patch.3030b58d8a1e@nixpkgs.nixlore.dev>
-In-Reply-To: <298172@nixpkgs.nixlore.dev>
-References: <298172@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire not applying extra config after upgrade
+Date: Fri, 22 Mar 2024 21:26:01 +0000
+Message-ID: <298158.c2015953338@nixpkgs.nixlore.dev>
+In-Reply-To: <298158@nixpkgs.nixlore.dev>
+References: <298158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298172/commits/3030b58d8a1ea3869e05113bb7b93b2f83f0d6a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298158#issuecomment-2015953338
+X-GitHub-Login: mjjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libblockdev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> the easier way is probably not trying to nixify the pipewire-json:
+>
+> ```nix
+> services.pipewire.configPackages = [
+>   (pkgs.writeTextDir "share/pipewire/foo/bar.conf" ''
+>     -- contents here
+>   '')
+> ];
+> ```
+>
+> so you can keep it as a string
 
-diff --git a/pkgs/development/libraries/libblockdev/default.nix b/pkgs/development/libraries/libblockdev/default.nix
-index 7b317ecec5a5..8ec4b709b162 100644
---- a/pkgs/development/libraries/libblockdev/default.nix
-+++ b/pkgs/development/libraries/libblockdev/default.nix
-@@ -31,13 +31,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libblockdev";
--  version = "3.0.4";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "storaged-project";
-     repo = "libblockdev";
-     rev = "${finalAttrs.version}-1";
--    hash = "sha256-9tPI8FyHQ9i7p4HLrxiseIH8Y5uqnlsNjcZ1qIHCcRY=";
-+    hash = "sha256-WCMedMkaMMhZbB3iJu3c+CTT3AvOjzOSYP45J+NQEDQ=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+Thanks a lot. I tried creating the pipewire config the way you described, rebooted, and now it works as before. From my POV, this can be closed, but I'm not sure if that's desired as this looks like a regression.

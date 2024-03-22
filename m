@@ -1,52 +1,62 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] wolfssl: add patches for CVE-2024-0901 & CVE-2024-1545
-Date: Fri, 22 Mar 2024 22:39:22 +0000
-Message-ID: <298191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wolfssl: add patches for CVE-2024-0901 & CVE-2024-1545
+Date: Fri, 22 Mar 2024 22:39:23 +0000
+Message-ID: <298191.patch.8dbe5d189ab0@nixpkgs.nixlore.dev>
+In-Reply-To: <298191@nixpkgs.nixlore.dev>
+References: <298191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298191/commits/8dbe5d189ab0dc416dda6bef49c338cedf7e9dd5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Counter-proposal to #298136
-
-The three security issues mentioned in 5.7.0's release notes, CVE-2024-0901 is significant, CVE-2024-1545 (+ its eddsa variant) have admittedly limited value in patching because the added mitigation is disabled by default (as in 5.7.0).
-
-Also built `pkgsStatic`, `pkgsCross.aarch64-multiplatform` & `pkgsi686Linux` variants.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+all three security issues mentioned in 5.7.0's release notes,
+CVE-2024-0901 is significant, CVE-2024-1545 (+ its eddsa variant)
+have admittedly limited value in patching because the added
+mitigation is disabled by default (as in 5.7.0)
 ---
+ .../development/libraries/wolfssl/default.nix | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298191
-base-commit: c4b5ed1065c7635d72da17d10b8be97b872ec7d7
+diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+index 60a6e10c8334..0478b5359b09 100644
+--- a/pkgs/development/libraries/wolfssl/default.nix
++++ b/pkgs/development/libraries/wolfssl/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , Security
+ , autoreconfHook
+ , util-linux
+@@ -23,6 +24,27 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-HXl8GgngC1J8Dlt7fXBrVRa+IV7thVr+MIpeuf3Khcg=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2024-0901.patch";
++      url = "https://github.com/wolfSSL/wolfssl/commit/9db20774d8abe0725734d48090bd4f650a477b8a.patch";
++      hash = "sha256-tO0fVBtEuvoJLUgDwjz3otk4yj1txASXEt0c0Rf9g3Q=";
++    })
++    # simply adds an optional rowhammer-resistant mode for RSA decryption,
++    # *not enabled by default*
++    (fetchpatch {
++      name = "CVE-2024-1545.patch";
++      url = "https://github.com/wolfSSL/wolfssl/commit/de4a6f9e00f6fbcaa7e20ed7bd89b5d50179e634.patch";
++      hash = "sha256-6DctT4GSBDqVeON9QsTsxVXTLD20zE64uUxGTZZFl5M=";
++    })
++    # CVE-2024-1545, but for eddsa
++    (fetchpatch {
++      name = "eddsa-check-priv.patch";
++      url = "https://github.com/wolfSSL/wolfssl/commit/c8d0bb0bd8fcd3dd177ec04e9a659a006df51b73.patch";
++      hash = "sha256-YlGBilR1pgH7BVuvL/liwOtgx/f+1troyV9Rl6Ftkr4=";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs ./scripts
+     # ocsp stapling tests require network access, so skip them

@@ -1,27 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "rmgpinto" <rmgpinto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tenv: init 1.2.0
-Date: Fri, 22 Mar 2024 11:44:54 +0000
-Message-ID: <297642.rc1535452226@nixpkgs.nixlore.dev>
-In-Reply-To: <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
-References: <297642@nixpkgs.nixlore.dev> <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2024 11:45:11 +0000
+Message-ID: <297642.rc1535452508@nixpkgs.nixlore.dev>
+In-Reply-To: <297642.rc1535449287@nixpkgs.nixlore.dev>
+References: <297642@nixpkgs.nixlore.dev> <297642.rc1535449287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535452226
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535452508
+X-GitHub-Login: rmgpinto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
-> @@ -0,0 +1,45 @@
+> @@ -0,0 +1,43 @@
 > [...]
-> +    repo = "tenv";
-> +    rev = "v${version}";
-> +    hash = "sha256-yLNdBwKF6Jts661P+YZhFGNr71TG7Scb6RGvFxTLqYQ=";
-> +  };
 > +
-> +  vendorHash = "sha256-GGWiP1rIDF6qxST2ZmnKNkgbS+15hxaCs1d1+UEiYgU=";
+> +  ldflags = [
+> +    "-s" "-w"
+> +    "-X main.version=v${version}"
+> +  ];
 > +
-> +  nativeBuildInputs = [ installShellFiles ];
+> +  postInstall = ''
+> +    installShellCompletion --cmd tenv \
 
-`nativeBuildInputs` is build phase (not configure phase)...
+True, I might add a git pre-hook on my local repo just to avoid this :)

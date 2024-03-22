@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strace: 6.7 -> 6.8
-Date: Fri, 22 Mar 2024 11:36:33 +0000
-Message-ID: <297501.c2014897070@nixpkgs.nixlore.dev>
-In-Reply-To: <297501@nixpkgs.nixlore.dev>
-References: <297501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dt-schema: 2023.04 -> 2024.02
+Date: Fri, 22 Mar 2024 12:05:11 +0000
+Message-ID: <297448.c2014938910@nixpkgs.nixlore.dev>
+In-Reply-To: <297448@nixpkgs.nixlore.dev>
+References: <297448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297501#issuecomment-2014897070
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297448#issuecomment-2014938910
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build pkgsStatic.strace pkgsMusl.strace
+@sorki is there a reason why this isn't merged yet?

@@ -1,29 +1,29 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-autoinherit: Init 0.1.4
-Date: Fri, 22 Mar 2024 22:13:57 +0000
-Message-ID: <298011.rc1536272190@nixpkgs.nixlore.dev>
-In-Reply-To: <298011.patch.3bd4065c22b2@nixpkgs.nixlore.dev>
-References: <298011@nixpkgs.nixlore.dev> <298011.patch.3bd4065c22b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koruri: init at 20210720
+Date: Fri, 22 Mar 2024 22:15:52 +0000
+Message-ID: <297950.rc1536273195@nixpkgs.nixlore.dev>
+In-Reply-To: <297950.patch.bf1428225f79@nixpkgs.nixlore.dev>
+References: <297950@nixpkgs.nixlore.dev> <297950.patch.bf1428225f79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298011#discussion_r1536272190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297950#discussion_r1536273195
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-autoinherit/package.nix b/pkgs/by-name/ca/cargo-autoinherit/package.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/by-name/ko/koruri/package.nix b/pkgs/by-name/ko/koruri/package.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    inherit pname version;
-> +    hash = "sha256-jhi+7lR8JiZDgYYDBBioCPYyKwDz5zH6NkP/yOxpFAg=";
-> +  };
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "koruri";
+> +  version = "20210720";
 > +
-> +  cargoHash = "sha256-8uJZ/ZHb2TnFJqgBsF1HBAWc+MNZoxaxXInp1T3Zd34=";
-> +
-> +  meta = with lib; {
-> +    description = "A Cargo subcommand to automatically DRY up your `Cargo.toml` manifests in a workspace.";
+> +  src = fetchFromGitHub {
+> +    owner = "Koruri";
+> +    repo = "Koruri";
+> +    rev = "6e173461858616f7b701b8e297b3e408ae224c7f";
 
 ```suggestion
-    description = "A Cargo subcommand to automatically DRY up your `Cargo.toml` manifests in a workspace";
+    rev = "refs/tags/${version}";;
 ```

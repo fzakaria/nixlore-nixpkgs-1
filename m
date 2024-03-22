@@ -1,15 +1,31 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-23.11] rustPackages_1_76.{cargo,rustc}: init at 1.76.0
-Date: Fri, 22 Mar 2024 23:54:58 +0000
-Message-ID: <298206.c2016180228@nixpkgs.nixlore.dev>
-In-Reply-To: <298206@nixpkgs.nixlore.dev>
-References: <298206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] deej: init at 0.9.10
+Date: Fri, 22 Mar 2024 23:55:09 +0000
+Message-ID: <298188.rc1536411162@nixpkgs.nixlore.dev>
+In-Reply-To: <298188.patch.eabf4dfe2d4a@nixpkgs.nixlore.dev>
+References: <298188@nixpkgs.nixlore.dev> <298188.patch.eabf4dfe2d4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298206#issuecomment-2016180228
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298188#discussion_r1536411162
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rustPackages_1_76.cargo rustPackages_1_76.rustc
+> diff --git a/pkgs/by-name/de/deej/package.nix b/pkgs/by-name/de/deej/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    "-X main.buildType=nix-release"
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ libappindicator-gtk3 webkitgtk ];
+> +
+
+```suggestion
+  postInstallHook = "mv $out/bin/cmd $out/bin/deej
+```
+
+install under a less generic name

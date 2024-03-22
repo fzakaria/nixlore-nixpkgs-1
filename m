@@ -1,47 +1,59 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] a2jmidid: 9 -> 12
-Date: Fri, 22 Mar 2024 18:38:35 +0000
-Message-ID: <298134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] a2jmidid: update upstream data
+Date: Fri, 22 Mar 2024 18:38:36 +0000
+Message-ID: <298134.patch.79e53d8772ce@nixpkgs.nixlore.dev>
+In-Reply-To: <298134@nixpkgs.nixlore.dev>
+References: <298134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298134/commits/79e53d8772ce0d3ba9362020be9931149eec30f4
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/a2jmidid/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298134
-base-commit: 7b8f84994c4a2892688efa87a493b00b4ca48b56
+diff --git a/pkgs/applications/audio/a2jmidid/default.nix b/pkgs/applications/audio/a2jmidid/default.nix
+index 08ef2d083088..85ab78617d29 100644
+--- a/pkgs/applications/audio/a2jmidid/default.nix
++++ b/pkgs/applications/audio/a2jmidid/default.nix
+@@ -1,15 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper, pkg-config, alsa-lib, dbus, libjack2
+-, python3Packages , meson, ninja }:
++{ lib, stdenv, fetchFromGitea, makeWrapper, pkg-config, alsa-lib, dbus, libjack2
++, python3Packages , meson, ninja, gitUpdater }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "a2jmidid";
+   version = "9";
+ 
+-  src = fetchFromGitHub {
+-    owner = "linuxaudio";
+-    repo = pname;
++  src = fetchFromGitea {
++    domain = "gitea.ladish.org";
++    owner = "LADI";
++    repo = "a2jmidid";
+     rev = version;
+-    sha256 = "sha256-WNt74tSWV8bY4TnpLp86PsnrjkqWynJJt3Ra4gZl2fQ=";
++    hash = "sha256-WNt74tSWV8bY4TnpLp86PsnrjkqWynJJt3Ra4gZl2fQ=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper meson ninja ];
+@@ -21,9 +22,12 @@ stdenv.mkDerivation rec {
+     substituteInPlace $out/bin/a2j --replace "a2j_control" "$out/bin/a2j_control"
+   '';
+ 
++  passthru.updateScript = gitUpdater { };
++
+   meta = with lib; {
+     description = "Daemon for exposing legacy ALSA sequencer applications in JACK MIDI system";
+-    license = licenses.gpl2;
++    homepage = "https://a2jmidid.ladish.org/";
++    license = licenses.gpl2Only;
+     maintainers = [ maintainers.goibhniu ];
+     platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];
+   };

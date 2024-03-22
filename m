@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.albumentations: 1.4.1 -> 1.4.2
-Date: Fri, 22 Mar 2024 10:31:33 +0000
-Message-ID: <298012.patch.1bba8f621ed9@nixpkgs.nixlore.dev>
-In-Reply-To: <298012@nixpkgs.nixlore.dev>
-References: <298012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tenv: init 1.2.0
+Date: Fri, 22 Mar 2024 10:32:18 +0000
+Message-ID: <297642.rc1535374021@nixpkgs.nixlore.dev>
+In-Reply-To: <297642.rc1535372705@nixpkgs.nixlore.dev>
+References: <297642@nixpkgs.nixlore.dev> <297642.rc1535372705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298012/commits/1bba8f621ed994b5f7692d3927c3f52165bd423e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535374021
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/albumentations/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "tenv";
+> +  version = "1.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "tofuutils";
+> +    repo = "tenv";
+> +    rev = version;
 
-diff --git a/pkgs/development/python-modules/albumentations/default.nix b/pkgs/development/python-modules/albumentations/default.nix
-index 6b6d4d08f715..17e9c7fc7974 100644
---- a/pkgs/development/python-modules/albumentations/default.nix
-+++ b/pkgs/development/python-modules/albumentations/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "albumentations";
--  version = "1.4.1";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VWxTqVi9Js5IT1RQWNdVr1XbE6gLiu9pRrh63LOKVUU=";
-+    hash = "sha256-lznWLJocXdfwnhAZ33V5ZdlFCAsNa0u/rjfkjmHBQOg=";
-   };
- 
-   nativeBuildInputs = [
+Please, *always* re-build before pushing changes. Package was broken.
+Also run `nixpkgs-review` tool to verify downstream breakage. (For whatever you are doing.)
+I get that this package is new. And there isn't downstream. But make it a habit still.

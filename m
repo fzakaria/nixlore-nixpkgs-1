@@ -1,63 +1,51 @@
-From: "octvs" <octvs@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: papis
-Date: Fri, 22 Mar 2024 14:06:53 +0000
-Message-ID: <298051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-php-fpm-exporter: fix non-spec compliant base64 hash
+Date: Fri, 22 Mar 2024 14:07:24 +0000
+Message-ID: <298052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298051
-X-GitHub-Login: octvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298052
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build papis
+Some programs respect specifications, some do not.
 
-### Build log
+Nix is one of the latter.
 
-```
-$ nix shell nixpkgs#papis        
-error: builder for '/nix/store/jah5bvsyrqnhamaw2vsbmrll67h2r51x-python3.11-papis-0.13.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       > tests/database/test_whoosh.py::Test::test_add
-       >   /nix/store/apmlv3n5m2hayb1mmmq02iyxhzbzwk1m-python3.11-whoosh-2.7.4/lib/python3.11/site-packages/whoosh/codec/whoosh3.py:1116: SyntaxWarning: "is" with a literal. Did you mean "=="?
-       >     elif fixedsize is 0:
-       >
-       > -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-       > =========================== short test summary info ============================
-       > FAILED tests/test_config.py::test_get_configuration - assert 140737327197392 == 140737259635920
-       > ==== 1 failed, 212 passed, 1 skipped, 30 deselected, 11 warnings in 24.85s =====
-       > /nix/store/c8dj731bkcdzhgrpawhc8qvdgls4xfjv-stdenv-linux/setup: line 1578: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/jah5bvsyrqnhamaw2vsbmrll67h2r51x-python3.11-papis-0.13.drv'.
-```
+## Things done
 
-### Notify maintainers
-
-@nico202 @teto @marsam
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-> nix-shell -p nix-info --run "nix-info -m" 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.21, NixOS, 24.05 (Uakari), 24.05.20240321.20f77aa`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/wa8lhchql76i6czzvad3bqz6lvnjnbr5-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/298051
+GitHub: https://github.com/NixOS/nixpkgs/pull/298052
+base-commit: e90be8418d408c33e3aa7b54a56b875d07f2eda7

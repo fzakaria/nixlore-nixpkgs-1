@@ -1,16 +1,16 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diagon: init at 1.1.158
-Date: Fri, 22 Mar 2024 16:38:16 +0000
-Message-ID: <297736.c2015477100@nixpkgs.nixlore.dev>
-In-Reply-To: <297736@nixpkgs.nixlore.dev>
-References: <297736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdt-language-server: pin jdk version to jdk17
+Date: Fri, 22 Mar 2024 16:38:59 +0000
+Message-ID: <297556.c2015478193@nixpkgs.nixlore.dev>
+In-Reply-To: <297556@nixpkgs.nixlore.dev>
+References: <297556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297736#issuecomment-2015477100
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297556#issuecomment-2015478193
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rebase this repo so that ff6a2e45771ccc27100998e764ee5cafc7b42ffe is not part of this PR.
-Merge e4f0ee333a127a813380bc0e0f8d1db38acea720 and af7604394b2903e63a517d8499f4f796b71b0785 as a single commit `diagon: init @ 1.1.158`
+Closing this for now, because the PR doesn't really solve anything.
+I'm still up to debate about what to do, though.

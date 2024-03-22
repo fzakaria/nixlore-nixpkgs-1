@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] questdb: 7.3.10 -> 7.4.0
-Date: Fri, 22 Mar 2024 19:25:51 +0000
-Message-ID: <298144.patch.009ccf2ce760@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] questdb: mark with sourceProvenance binaryBytecode
+Date: Fri, 22 Mar 2024 19:25:52 +0000
+Message-ID: <298144.patch.b5244c47aa0c@nixpkgs.nixlore.dev>
 In-Reply-To: <298144@nixpkgs.nixlore.dev>
 References: <298144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298144/commits/009ccf2ce760d27ead3b97faa264e25fb52a6ac7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298144/commits/b5244c47aa0c32f2477585216b6f4c153c1b1d9b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/questdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/nosql/questdb/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/servers/nosql/questdb/default.nix b/pkgs/servers/nosql/questdb/default.nix
-index 01d86bdb02ef..73822139302a 100644
+index 73822139302a..45a94eef2b3b 100644
 --- a/pkgs/servers/nosql/questdb/default.nix
 +++ b/pkgs/servers/nosql/questdb/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "questdb";
--  version = "7.3.10";
-+  version = "7.4.0";
- 
-   src = fetchurl {
-     url = "https://github.com/questdb/questdb/releases/download/${finalAttrs.version}/questdb-${finalAttrs.version}-no-jre-bin.tar.gz";
--    hash = "sha256-diltorfAnyrXZwohrsZHA91AXuSZolxDUajfmOaD5lM=";
-+    hash = "sha256-XpMLT6oBoZv7V69l7XLm7B/ioeNHSqKkl+4UAsMcYao=";
-   };
- 
-   nativeBuildInputs = [
+@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "high-performance, open-source SQL database for applications in financial services, IoT, machine learning, DevOps and observability";
+     homepage = "https://questdb.io/";
++    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+     license = lib.licenses.asl20;
+     maintainers = [ lib.maintainers.jacfal ];
+     platforms = lib.platforms.linux;

@@ -1,27 +1,17 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tigerbeetle: 0.14.184 -> 0.15.3
-Date: Fri, 22 Mar 2024 14:25:00 +0000
-Message-ID: <297607.rc1535676132@nixpkgs.nixlore.dev>
-In-Reply-To: <297607.rc1535037731@nixpkgs.nixlore.dev>
-References: <297607@nixpkgs.nixlore.dev> <297607.rc1535037731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyamg: 5.0.1 -> 5.1.0
+Date: Fri, 22 Mar 2024 14:26:01 +0000
+Message-ID: <297621.r1954954190@nixpkgs.nixlore.dev>
+In-Reply-To: <297621@nixpkgs.nixlore.dev>
+References: <297621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297607#discussion_r1535676132
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297621#pullrequestreview-1954954190
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
-> @@ -14,21 +14,22 @@ let
-> [...]
->      owner = "tigerbeetle";
->      repo = "tigerbeetle";
->      rev = "refs/tags/${finalAttrs.version}";
-> -    hash = "sha256-7npd5qYrpE1mR/ZiDqH4sxCmjVAvF+R5bnlb3b/8+sk=";
-> +    hash = "sha256-3+uCMoOnyvI//ltEaqTIXytUxxgJrfMnFly11WCh66Q=";
->    };
->  
-> +  TIGERBEETLE_RELEASE = finalAttrs.version;
+Approved.
 
-Thanks!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

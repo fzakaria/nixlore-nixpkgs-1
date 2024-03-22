@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql12JitPackages.pg_uuidv7: 1.4.1 -> 1.5.0
+Subject: [PATCH 1/1] postgresql16JitPackages.pg_uuidv7: 1.4.1 -> 1.5.0
 Date: Fri, 22 Mar 2024 01:48:46 +0000
-Message-ID: <297902.patch.f2ba27913c5d@nixpkgs.nixlore.dev>
-In-Reply-To: <297902@nixpkgs.nixlore.dev>
-References: <297902@nixpkgs.nixlore.dev>
+Message-ID: <297903.patch.4ace79fb70ad@nixpkgs.nixlore.dev>
+In-Reply-To: <297903@nixpkgs.nixlore.dev>
+References: <297903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297902/commits/f2ba27913c5db643de9293517488d235a7ce614c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297903/commits/4ace79fb70ad20cdbd821d345823b7cb2e944f1e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

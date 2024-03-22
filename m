@@ -1,49 +1,20 @@
-From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btop: enable amd gpu support
-Date: Fri, 22 Mar 2024 18:51:09 +0000
-Message-ID: <298135.patch.4b53a1352933@nixpkgs.nixlore.dev>
-In-Reply-To: <298135@nixpkgs.nixlore.dev>
-References: <298135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wolfssl: 5.6.6 -> 5.7.0
+Date: Fri, 22 Mar 2024 18:54:25 +0000
+Message-ID: <298136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298135/commits/4b53a13529339fe0889431e56a3423860ed29670
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298136
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/btop/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #297831.
 
-diff --git a/pkgs/tools/system/btop/default.nix b/pkgs/tools/system/btop/default.nix
-index ba5f01b843bb..bec6c262e9e9 100644
---- a/pkgs/tools/system/btop/default.nix
-+++ b/pkgs/tools/system/btop/default.nix
-@@ -11,6 +11,7 @@
- , cudaPackages
- , rocmSupport ? config.rocmSupport
- , rocmPackages
-+, makeWrapper
- }:
- 
- stdenv.mkDerivation rec {
-@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ] ++ lib.optionals cudaSupport [
-     cudaPackages.autoAddDriverRunpath
--  ];
-+  ] ++ lib.optional rocmSupport makeWrapper;
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk_11_0.frameworks.CoreFoundation
-@@ -37,6 +38,9 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     ${removeReferencesTo}/bin/remove-references-to -t ${stdenv.cc.cc} $(readlink -f $out/bin/btop)
-+  '' + lib.optionalString rocmSupport ''
-+    wrapProgram $out/bin/btop \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ rocmPackages.rocm-smi ]}"
-   '';
- 
-   postPhases = lib.optionals rocmSupport [ "postPatchelf" ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298136
+base-commit: e9d8c83c5aacde1680fb7ae987ffac6dda97f8bf

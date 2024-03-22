@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.leather: fix build
-Date: Fri, 22 Mar 2024 13:58:10 +0000
-Message-ID: <298046.merged.1711115890@nixpkgs.nixlore.dev>
-In-Reply-To: <298046@nixpkgs.nixlore.dev>
-References: <298046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jdinhlife.gruvbox: 1.8.0 -> 1.18.0
+Date: Fri, 22 Mar 2024 13:58:16 +0000
+Message-ID: <297957.c2015168074@nixpkgs.nixlore.dev>
+In-Reply-To: <297957@nixpkgs.nixlore.dev>
+References: <297957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298046
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297957#issuecomment-2015168074
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5d01c67cfeb71c1c6f0972a6828f206061b7678.
+Please improve description and add `meta.changelog`.

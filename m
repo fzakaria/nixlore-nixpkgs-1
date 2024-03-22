@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwpe: 1.14.2 -> 1.16.0
-Date: Fri, 22 Mar 2024 01:11:24 +0000
-Message-ID: <297894.patch.9d4514f7a6fc@nixpkgs.nixlore.dev>
-In-Reply-To: <297894@nixpkgs.nixlore.dev>
-References: <297894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: use `makeBinaryWrapper`
+Date: Fri, 22 Mar 2024 01:12:23 +0000
+Message-ID: <297790.c2014137482@nixpkgs.nixlore.dev>
+In-Reply-To: <297790@nixpkgs.nixlore.dev>
+References: <297790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297894/commits/9d4514f7a6fcdae7827a9bce6dc342f0c9c485f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297790#issuecomment-2014137482
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwpe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+For my understanding, is [this bit of nixpkgs docs](https://nixos.org/manual/nixpkgs/unstable/#makewrapper-executable-wrapperfile-args) still accurate, or has the darwin situation changed?
 
-diff --git a/pkgs/development/libraries/libwpe/default.nix b/pkgs/development/libraries/libwpe/default.nix
-index 9978082fc60e..a29dd6b2627b 100644
---- a/pkgs/development/libraries/libwpe/default.nix
-+++ b/pkgs/development/libraries/libwpe/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libwpe";
--  version = "1.14.2";
-+  version = "1.16.0";
- 
-   src = fetchurl {
-     url = "https://wpewebkit.org/releases/libwpe-${version}.tar.xz";
--    sha256 = "sha256-iuOAIsUMs0DJb9vuEhfx5Gq1f7wci6mBQlZau+2+Iu8=";
-+    sha256 = "sha256-x/OjxrPQBnkNSG3HzO2ittLjKd4H8zvEffxT8A8zSyo=";
-   };
- 
-   nativeBuildInputs = [
+> Using the `makeBinaryWrapper` implementation is usually preferred, as it creates a tiny _compiled_ wrapper executable, that can be used as a shebang interpreter. This is needed mostly on Darwin, where shebangs cannot point to scripts, [due to a limitation with the `execve`-syscall](https://stackoverflow.com/questions/67100831/macos-shebang-with-absolute-path-not-working).

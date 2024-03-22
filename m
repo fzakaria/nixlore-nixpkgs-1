@@ -1,36 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.oauthenticator: refactor
+Subject: Package request: llvm/clang 17/18/19
 Date: Fri, 22 Mar 2024 05:22:18 +0000
-Message-ID: <297947.patch.205ccf7d9a6c@nixpkgs.nixlore.dev>
-In-Reply-To: <297947@nixpkgs.nixlore.dev>
-References: <297947@nixpkgs.nixlore.dev>
+Message-ID: <297948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297947/commits/205ccf7d9a6c13c76253e6076dbc5df8571131f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297948
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oauthenticator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There are all tools available below llvm 17. However llvm 17 is partially and 18/19 completely missing. Those would be very useful for modern c++23 development.
 
-diff --git a/pkgs/development/python-modules/oauthenticator/default.nix b/pkgs/development/python-modules/oauthenticator/default.nix
-index c12123e26cbc..45914454052e 100644
---- a/pkgs/development/python-modules/oauthenticator/default.nix
-+++ b/pkgs/development/python-modules/oauthenticator/default.nix
-@@ -30,11 +30,11 @@ buildPythonPackage rec {
-       --replace-fail " --cov=oauthenticator" ""
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     jupyterhub
-   ];
- 
+Even fedora will upgraded to llvm 18 soon.
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/297948

@@ -1,25 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gphoto2: Add option for group name
-Date: Fri, 22 Mar 2024 13:56:26 +0000
-Message-ID: <296832.rc1535628227@nixpkgs.nixlore.dev>
-In-Reply-To: <296832@nixpkgs.nixlore.dev>
-References: <296832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {wayfire, wayfire-plugins-extra}: 0.8.0 -> 0.8.1; wayfirePlugins.{focus-request,wayfire-shadows,wwp-switcher}: init
+Date: Fri, 22 Mar 2024 14:37:17 +0000
+Message-ID: <296824.rc1535694844@nixpkgs.nixlore.dev>
+In-Reply-To: <296824.patch.efae95be3da6@nixpkgs.nixlore.dev>
+References: <296824@nixpkgs.nixlore.dev> <296824.patch.efae95be3da6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296832#discussion_r1535628227
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296824#discussion_r1535694844
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgphoto2/default.nix b/pkgs/development/libraries/libgphoto2/default.nix
-> @@ -14,7 +15,10 @@
->  , libxml2
->  , gd
->  }:
-> -
-> +let
-> +  inherit (nixos {}) config;
-> +  group = config.programs.gphoto2.group;
+> diff --git a/pkgs/applications/window-managers/wayfire/default.nix b/pkgs/applications/window-managers/wayfire/default.nix
+> @@ -8,6 +8,7 @@
+>  , wf-config
+>  , cairo
+>  , doctest
+> +, doxygen
 
-Won't this reference the default value and not the one from the users' nixos config? Maybe it's better to make the option read-only (I think that's possible), so that at least the magic string goes away?
+Hmmm, how is this used? I got lost exploring the many subprojects, so far I only see this [in wf-utils as an optional dep](https://github.com/WayfireWM/wf-utils/blob/15f8e16721585ae3eaf278ba71d7064237eb23f5/meson.build#L107) and it is used in a [`run_target`](https://mesonbuild.com/Reference-manual_functions.html#run_target), which we don't run right now

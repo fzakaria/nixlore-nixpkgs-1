@@ -1,12 +1,12 @@
 From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] budgie: Don't use `with`
-Date: Fri, 22 Mar 2024 03:56:01 +0000
-Message-ID: <297939.patch.2095e319fd61@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] budgie.budgie-backgrounds: Don't use `rec` and `with lib`
+Date: Fri, 22 Mar 2024 03:56:02 +0000
+Message-ID: <297939.patch.51c3335edb0d@nixpkgs.nixlore.dev>
 In-Reply-To: <297939@nixpkgs.nixlore.dev>
 References: <297939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297939/commits/2095e319fd6194e031ceccf3282e4ceefb5db5f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297939/commits/51c3335edb0de948fa202d9ff28f8a1e0a201368
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,21 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
 ---
- pkgs/desktops/budgie/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../desktops/budgie/budgie-backgrounds/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/budgie/default.nix b/pkgs/desktops/budgie/default.nix
-index 031ec9cd51a0..52f47d00bdeb 100644
---- a/pkgs/desktops/budgie/default.nix
-+++ b/pkgs/desktops/budgie/default.nix
-@@ -1,6 +1,8 @@
--{ lib, pkgs }:
-+{ lib, newScope }:
+diff --git a/pkgs/desktops/budgie/budgie-backgrounds/default.nix b/pkgs/desktops/budgie/budgie-backgrounds/default.nix
+index b554cda38aaf..230e4fd97e98 100644
+--- a/pkgs/desktops/budgie/budgie-backgrounds/default.nix
++++ b/pkgs/desktops/budgie/budgie-backgrounds/default.nix
+@@ -7,14 +7,14 @@
+ , ninja
+ }:
  
--lib.makeScope pkgs.newScope (self: with self; {
-+lib.makeScope newScope (self: let
-+  inherit (self) callPackage;
-+in {
-   budgie-backgrounds = callPackage ./budgie-backgrounds { };
-   budgie-control-center = callPackage ./budgie-control-center { };
-   budgie-desktop = callPackage ./budgie-desktop { };
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "budgie-backgrounds";
+   version = "3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "BuddiesOfBudgie";
+     repo = "budgie-backgrounds";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-2E6+WDLIAwqiiPMJw+tLDCT3CnpboH4X0cB87zw/hBQ=";
+   };
+ 
+@@ -25,11 +25,11 @@ stdenv.mkDerivation rec {
+     ninja
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "The default background set for the Budgie Desktop";
+     homepage = "https://github.com/BuddiesOfBudgie/budgie-backgrounds";
+-    platforms = platforms.linux;
+-    maintainers = teams.budgie.members;
+-    license = licenses.cc0;
++    platforms = lib.platforms.linux;
++    maintainers = lib.teams.budgie.members;
++    license = lib.licenses.cc0;
+   };
+-}
++})

@@ -1,49 +1,92 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grafana: fix build failure on darwin
-Date: Fri, 22 Mar 2024 07:14:04 +0000
-Message-ID: <297968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grafana: fix the darwin build failure
+Date: Fri, 22 Mar 2024 07:14:05 +0000
+Message-ID: <297968.patch.f5e484111ea5@nixpkgs.nixlore.dev>
+In-Reply-To: <297968@nixpkgs.nixlore.dev>
+References: <297968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297968/commits/f5e484111ea5c475637b4749b36bba90be07dcc9
 X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+* use xcbuild.xcbuild, which is dep for @esfx/equatable; fix 'aligned_alloc' error
 
-resolves https://github.com/NixOS/nixpkgs/issues/273998
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* frontend's offlineCache: don't allow platforms other than the one's mentioned in `meta.platforms`
 ---
+ pkgs/servers/monitoring/grafana/default.nix | 29 ++++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/297968
-base-commit: 034253ed29c57858b532c2dffb205aa31651b819
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index d4812c449653..205c32f76886 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -2,7 +2,7 @@
+ , tzdata, wire
+ , yarn, nodejs, python3, cacert
+ , jq, moreutils
+-, nix-update-script, nixosTests
++, nix-update-script, nixosTests, xcbuild
+ }:
+ 
+ let
+@@ -32,13 +32,21 @@ buildGoModule rec {
+     hash = "sha256-Rp2jGspbmqJFzSbiVy2/5oqQJnAdGG/T+VNBHVsHSwg=";
+   };
+ 
++  # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
++  env = lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
++    # Fix error: no member named 'aligned_alloc' in the global namespace.
++    # Occurs while building @esfx/equatable@npm:1.0.2 on x86_64-darwin
++    NIX_CFLAGS_COMPILE = "-D_LIBCPP_HAS_NO_LIBRARY_ALIGNED_ALLOCATION=1";
++  };
++
+   offlineCache = stdenv.mkDerivation {
+     name = "${pname}-${version}-yarn-offline-cache";
+-    inherit src;
++    inherit src env;
+     nativeBuildInputs = [
+       yarn nodejs cacert
+       jq moreutils python3
+-    ];
++    # @esfx/equatable@npm:1.0.2 fails to build on darwin as it requires `xcbuild`
++    ] ++ lib.optionals stdenv.isDarwin [ xcbuild.xcbuild ];
+     postPatch = ''
+       ${patchAwayGrafanaE2E}
+     '';
+@@ -47,7 +55,7 @@ buildGoModule rec {
+       export HOME="$(mktemp -d)"
+       yarn config set enableTelemetry 0
+       yarn config set cacheFolder $out
+-      yarn config set --json supportedArchitectures.os '[ "linux" ]'
++      yarn config set --json supportedArchitectures.os '[ "linux", "darwin" ]'
+       yarn config set --json supportedArchitectures.cpu '["arm", "arm64", "ia32", "x64"]'
+       yarn
+       runHook postBuild
+@@ -56,14 +64,21 @@ buildGoModule rec {
+     dontInstall = true;
+     dontFixup = true;
+     outputHashMode = "recursive";
+-    outputHash = "sha256-QdyXSPshzugkDTJoUrJlHNuhPAyR9gae5Cbk8Q8FSl4=";
++    outputHash = rec {
++      x86_64-linux = "sha256-3CZgs732c6Z64t2sfWjPAmMFKVTzoolv2TwrbjeRCBA=";
++      aarch64-linux = x86_64-linux;
++      aarch64-darwin = "sha256-NKEajOe9uDZw0MF5leiKBIRH1CHUELRho7gyCa96BO8=";
++      x86_64-darwin = aarch64-darwin;
++    }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
+ 
+   disallowedRequisites = [ offlineCache ];
+ 
+-  vendorHash = "sha256-cNkMVLXp3hPMcW0ilOM0VlrrDX/IsZaze+/6qlTfmRs=";
++  vendorHash = "sha256-puPgbgfRqbPvMVks+gyOPOTTfdClWqbOf89X0ihMLPY=";
++
++  proxyVendor = true;
+ 
+-  nativeBuildInputs = [ wire yarn jq moreutils removeReferencesTo python3 ];
++  nativeBuildInputs = [ wire yarn jq moreutils removeReferencesTo python3 ] ++ lib.optionals stdenv.isDarwin [ xcbuild.xcbuild ];
+ 
+   postPatch = ''
+     ${patchAwayGrafanaE2E}

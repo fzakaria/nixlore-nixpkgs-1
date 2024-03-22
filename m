@@ -1,15 +1,28 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: skip tests on darwin as they timeout
-Date: Fri, 22 Mar 2024 12:20:27 +0000
-Message-ID: <297660.merged.1711110027@nixpkgs.nixlore.dev>
-In-Reply-To: <297660@nixpkgs.nixlore.dev>
-References: <297660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages.Tirex: 0.7.0 -> 0.7.1
+Date: Fri, 22 Mar 2024 12:26:06 +0000
+Message-ID: <297573.r1954662515@nixpkgs.nixlore.dev>
+In-Reply-To: <297573@nixpkgs.nixlore.dev>
+References: <297573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297660
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297573#pullrequestreview-1954662515
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 649ccceeca6b6c39f81538a4da4433ddeb0d8fe6.
+Approved.
+
+LGTM!
+
+Result of `nixpkgs-review pr 297573` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- perl536Packages.Tirex
+- perl536Packages.Tirex.devdoc
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

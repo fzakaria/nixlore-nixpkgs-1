@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sentence-transformers: 2.5.1 -> 2.6.0
-Date: Fri, 22 Mar 2024 19:32:13 +0000
-Message-ID: <298148.patch.cc059a03561e@nixpkgs.nixlore.dev>
-In-Reply-To: <298148@nixpkgs.nixlore.dev>
-References: <298148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: remove TZ environment variable due to timezone bug
+Date: Fri, 22 Mar 2024 19:33:33 +0000
+Message-ID: <298131.r1955654055@nixpkgs.nixlore.dev>
+In-Reply-To: <298131@nixpkgs.nixlore.dev>
+References: <298131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298148/commits/cc059a03561e8619f265d6d11bb8c57a86e95a1c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298131#pullrequestreview-1955654055
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sentence-transformers/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
-index 3803dc4d29c6..e8faddebc012 100644
---- a/pkgs/development/python-modules/sentence-transformers/default.nix
-+++ b/pkgs/development/python-modules/sentence-transformers/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "sentence-transformers";
--  version = "2.5.1";
-+  version = "2.6.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "UKPLab";
-     repo = "sentence-transformers";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HIOizBf8YnPAj95cG1HopO9B/bhAmT0u3q5CM6POEjQ=";
-+    hash = "sha256-P+bBWHrpMkYVDhCTaeq32iopoWuBIOlGH5Z2i29sZIU=";
-   };
- 
-   propagatedBuildInputs = [
+perhaps one day this ofborg bug will be fixed
+
+Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>

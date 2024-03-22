@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.67 -> 1.34.68
-Date: Fri, 22 Mar 2024 08:59:18 +0000
-Message-ID: <297819.c2014645072@nixpkgs.nixlore.dev>
-In-Reply-To: <297819@nixpkgs.nixlore.dev>
-References: <297819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytedee-async: 0.2.16 -> 0.2.17
+Date: Fri, 22 Mar 2024 08:59:27 +0000
+Message-ID: <297856.merged.1711097967@nixpkgs.nixlore.dev>
+In-Reply-To: <297856@nixpkgs.nixlore.dev>
+References: <297856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297819#issuecomment-2014645072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297856
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires #297974
+Merged into master as 71ce9d787fa615a03b8454b92500944b8609825e.

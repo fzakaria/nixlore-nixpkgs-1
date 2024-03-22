@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/joycond-cemuhook: fix missing module
-Date: Thu, 21 Mar 2024 23:41:00 +0000
-Message-ID: <294171.merged.1711064460@nixpkgs.nixlore.dev>
-In-Reply-To: <294171@nixpkgs.nixlore.dev>
-References: <294171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add meta.repository field
+Date: Fri, 22 Mar 2024 02:31:28 +0000
+Message-ID: <294347.c2014201079@nixpkgs.nixlore.dev>
+In-Reply-To: <294347@nixpkgs.nixlore.dev>
+References: <294347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294171
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#issuecomment-2014201079
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 554f412e2dce20ae463422ca8096618bd42ea6c8.
+I want to pick some ideas tomorrow.
+But I want to bring an idea that was said to me yesterday:
+
+`meta.repository` is an attribute suitable for `src`s, especially those made from `fetchFrom.*`. 
+The outer derivation can/should inherit it, instead of overloading `src.meta.homepage`.

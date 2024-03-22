@@ -1,37 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.play: unstable-2024-03-15 -> unstable-2024-03-21
-Date: Fri, 22 Mar 2024 01:26:28 +0000
-Message-ID: <297899.patch.72539e81d5be@nixpkgs.nixlore.dev>
-In-Reply-To: <297899@nixpkgs.nixlore.dev>
-References: <297899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.editdistpy: add tests
+Date: Fri, 22 Mar 2024 01:27:28 +0000
+Message-ID: <297794.c2014150415@nixpkgs.nixlore.dev>
+In-Reply-To: <297794@nixpkgs.nixlore.dev>
+References: <297794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297899/commits/72539e81d5befc608a0a8fea84e848ae36ee9f51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297794#issuecomment-2014150415
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Ok - an easier way to do it (and perhaps a less confusing way) is to simply have the package `doCheck = false` by default (which should have the effect of removing check-dependencies) and then self-referencing the package in `passthru.tests`, overriding (using `overridePythonAttrs` in this case) `doCheck` to `true`.
+> 
+> In non-python packages you can make it even more elegant by self-referencing using the `finalAttrs.finalPackage` trick, but in a python package you're stuck having to do a fixed-point trick. See `python3.pkgs.packaging` package for an example of this being done.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 4ecfe4fdf063..8f095f23e231 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -651,11 +651,11 @@
-         "src": {
-             "owner": "jpd002",
-             "repo": "Play-",
--            "rev": "65d892247c28569cc971a84d743e7bb2ec7a3dd6",
--            "hash": "sha256-wRX/xGnIjdTO2W9k09JWb3gMx8rFv4+9IaqCQ3qroyA=",
-+            "rev": "6e9fa384d6e94f552ba56c3233b38770c41b46af",
-+            "hash": "sha256-KplGpF0d821ms/UA0GVtDVgdFQR6Xbl844GVPUId77Q=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-03-15"
-+        "version": "unstable-2024-03-21"
-     },
-     "ppsspp": {
-         "fetcher": "fetchFromGitHub",
+I tried this option but it doesn't work, the symspellpy package crashes with an error because it depends on editdistpy. 
+`passthru.tests = {
+    check = editdistpy.overridePythonAttrs (_: { doCheck = true; });
+  };`

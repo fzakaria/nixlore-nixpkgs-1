@@ -1,15 +1,61 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki4deck: 1.6.4 -> 1.6.5
-Date: Fri, 22 Mar 2024 11:52:59 +0000
-Message-ID: <297937.c2014921075@nixpkgs.nixlore.dev>
-In-Reply-To: <297937@nixpkgs.nixlore.dev>
-References: <297937@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pulsemeeter
+Date: Fri, 22 Mar 2024 11:55:10 +0000
+Message-ID: <297762.c2014924441@nixpkgs.nixlore.dev>
+In-Reply-To: <297762@nixpkgs.nixlore.dev>
+References: <297762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297937#issuecomment-2014921075
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297762#issuecomment-2014924441
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Segfaults on startup, still debugging.~~ never mind, can't reproduce the failure, worked fine to connect to ps5 based on tip of master. may just have been a local graphics problem.
+Got it "working", but upstream hasn't been updated in literally 2 years and there are numerous outstanding bugs. I normally use Pipewire myself, and so I had to switch to Pulseaudio to test it, but if it [crashes when *Firefox* is playing any audio](https://github.com/theRealCarneiro/pulsemeeter/issues/113), I seriously doubt it's at enough of a functional state to be in Nixpkgs.
+
+![Screenshot_20240322_124554](https://github.com/NixOS/nixpkgs/assets/22406910/dbbd5b72-1647-4106-9da2-527da0907349)
+
+Regardless, here's the deriv I came up with so you can use it for now. Note that `noise-suppression-for-voice` and `pulse-vumeter` are unpackaged as of now:
+```nix
+{
+  python3Packages,
+  fetchPypi,
+  gtk3,
+  libappindicator,
+  gobject-introspection,
+  libpulseaudio,
+  # noise-suppression-for-voice,
+  ladspaPlugins,
+  # pulse-vumeter,
+  wrapGAppsHook,
+}:
+python3Packages.buildPythonPackage rec {
+  pname = "pulsemeeter";
+  version = "1.2.14";
+
+  src = fetchPypi {
+    inherit pname version;
+    hash = "sha256-HrrJ+XQFm3v3Z9lWmNtHUCbkX/xvN3h2bCX8nRMBxpk=";
+  };
+
+  propagatedBuildInputs = [
+    gtk3
+    libappindicator
+    gobject-introspection
+    libpulseaudio
+    ladspaPlugins
+
+    python3Packages.pulsectl
+    python3Packages.pygobject3
+  ];
+
+  nativeBuildInputs = [
+    gobject-introspection
+    wrapGAppsHook
+  ];
+
+  # Check somehow requires pip.
+  doCheck = false;
+}
+```

@@ -1,15 +1,15 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git-credential-manager fails with on runtime with "You must install .NET to run this application."
-Date: Fri, 22 Mar 2024 17:00:18 +0000
-Message-ID: <298080.closed.1711126818@nixpkgs.nixlore.dev>
-In-Reply-To: <298080@nixpkgs.nixlore.dev>
-References: <298080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.1239 -> 1.1.1242
+Date: Fri, 22 Mar 2024 17:01:00 +0000
+Message-ID: <298098.c2015520626@nixpkgs.nixlore.dev>
+In-Reply-To: <298098@nixpkgs.nixlore.dev>
+References: <298098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298080
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298098#issuecomment-2015520626
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge

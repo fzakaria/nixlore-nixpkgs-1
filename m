@@ -1,42 +1,29 @@
 From: "Wim de With" <wf@dewith.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kernel/generic: fix overrides
-Date: Fri, 22 Mar 2024 13:54:34 +0000
-Message-ID: <298049.patch.c41df327432a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dpdk-kmods: unbreak hardened kernels
+Date: Fri, 22 Mar 2024 13:54:35 +0000
+Message-ID: <298049.patch.7feed2294696@nixpkgs.nixlore.dev>
 In-Reply-To: <298049@nixpkgs.nixlore.dev>
 References: <298049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298049/commits/c41df327432aa5dba382dc863011606e375c8089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298049/commits/7feed22946968af8249ac0e38368f43e15e8ad36
 X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/generic.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/dpdk-kmods/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index ae602ee0c112..77c6ee031956 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -13,7 +13,7 @@
- , rustPlatform
- , rust-bindgen
- , nixosTests
--}:
-+}@args':
- 
- lib.makeOverridable ({ # The kernel source tarball.
-   src
-@@ -68,6 +68,10 @@ lib.makeOverridable ({ # The kernel source tarball.
- , preferBuiltin ? stdenv.hostPlatform.linux-kernel.preferBuiltin or false
- , kernelArch ? stdenv.hostPlatform.linuxArch
- , kernelTests ? []
-+
-+, stdenv ? args'.stdenv
-+, buildPackages ? args'.buildPackages
-+
- , ...
- }@args:
- 
+diff --git a/pkgs/os-specific/linux/dpdk-kmods/default.nix b/pkgs/os-specific/linux/dpdk-kmods/default.nix
+index 1dc026125c3d..ec5fda7aa419 100644
+--- a/pkgs/os-specific/linux/dpdk-kmods/default.nix
++++ b/pkgs/os-specific/linux/dpdk-kmods/default.nix
+@@ -32,6 +32,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Only;
+     maintainers = [ maintainers.mic92 ];
+     platforms = platforms.linux;
+-    broken = kernel.isHardened;
+   };
+ }

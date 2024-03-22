@@ -1,22 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin.stdenv: improvements and overrideSDK rewrite
-Date: Fri, 22 Mar 2024 17:11:34 +0000
-Message-ID: <287609.rc1535920686@nixpkgs.nixlore.dev>
-In-Reply-To: <287609.patch.f61e189ad369@nixpkgs.nixlore.dev>
-References: <287609@nixpkgs.nixlore.dev> <287609.patch.f61e189ad369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] glibc: 2.38-44 -> 2.39-5
+Date: Fri, 22 Mar 2024 22:14:04 +0000
+Message-ID: <287594.c2016009823@nixpkgs.nixlore.dev>
+In-Reply-To: <287594@nixpkgs.nixlore.dev>
+References: <287594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287609#discussion_r1535920686
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287594#issuecomment-2016009823
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/override-sdk.nix b/pkgs/stdenv/darwin/override-sdk.nix
-> @@ -0,0 +1,412 @@
-> +# The basic algorithm is to rewrite the propagated inputs of a package and any of its
-> +# own propagated inputs recurssively to replace references from the default SDK with
+Two more fixes pushed. Seems as if the rest are flaky tests (or failures, but no fresh regressions): https://hydra.nixos.org/eval/1804710?full=1&compare=1804706#tabs-now-fail
 
-```suggestion
-# own propagated inputs recursively to replace references from the default SDK with
-```
+wdyt?

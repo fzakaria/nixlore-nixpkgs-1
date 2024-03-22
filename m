@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "TomMD" <TomMD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flet-client-flutter: 0.21.1 -> 0.21.2
-Date: Fri, 22 Mar 2024 14:59:43 +0000
-Message-ID: <297700.c2015289220@nixpkgs.nixlore.dev>
-In-Reply-To: <297700@nixpkgs.nixlore.dev>
-References: <297700@nixpkgs.nixlore.dev>
+Subject: Re: PAM upgrade (?) broke empty password logins
+Date: Fri, 22 Mar 2024 15:06:52 +0000
+Message-ID: <297920.c2015302037@nixpkgs.nixlore.dev>
+In-Reply-To: <297920@nixpkgs.nixlore.dev>
+References: <297920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297700#issuecomment-2015289220
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297920#issuecomment-2015302037
+X-GitHub-Login: TomMD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think at least `pubspec.lock.json` has to be updated. @lucasew Would you please create a PR with the suggested changes?
+Oof, wrong time to fail to paste. I was suggesting maybe reverting b736ef9d38576398dab71f0722f6ab64be524a3d would help but getting that build done in order to test takes time and disk space.

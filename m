@@ -1,39 +1,78 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis: 3.36.0 -> 3.36.1
-Date: Fri, 22 Mar 2024 16:01:46 +0000
-Message-ID: <298091.patch.446f424c0eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <298091@nixpkgs.nixlore.dev>
-References: <298091@nixpkgs.nixlore.dev>
+Subject: Discover does not work right
+Date: Fri, 22 Mar 2024 16:03:05 +0000
+Message-ID: <298092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298091/commits/446f424c0eb6463ffe99496eddfba7f7896ce1b8
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298092
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+I want to use Discover as GUI for Flatpak (only, not nix integration needed), but get the following errors:
+- RefreshCache not supported by backend
+- GetUpdates not supported by backend
+I think it has to do with the packagekit backend "test_nop" as set in  https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/misc/packagekit.nix
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index 04c02c8c0d78..61e08ef56163 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -78,14 +78,14 @@ let
-     urllib3
-   ];
- in mkDerivation rec {
--  version = "3.36.0";
-+  version = "3.36.1";
-   pname = "qgis-unwrapped";
- 
-   src = fetchFromGitHub {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-uO9Bu+7n8xzsjumbp0t/yYQNvyDgRH1bdfqpX9oLoTY=";
-+    hash = "sha256-/0wVPcQoliJFgY8Kn506gUHfY+kDTdLgzbp/0KLSAkI=";
-   };
- 
-   passthru = {
+The flatpaks are listed fine  but the "Fetching updates" page does not work at all.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Discover:
+``` nix
+...
+environment.sytemPackages = with pkgs; [
+   kdePackages.discover
+   kdePackages.packagekit-qt
+];
+services.flatpak.enable = true;
+xdg.portal.enable = true;
+xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+services.packagekit.enable = true; 
+....
+```
+2. start Discover
+3. Click errors away
+4. Click on "Fetching updates"
+
+### Expected behavior
+Available flatpak updates should appear.
+
+### Screenshots
+Update page do not work:
+![image](https://github.com/NixOS/nixpkgs/assets/43136984/cc625802-d399-4c5a-94af-57b16f11407f)
+
+Other pages work:
+![image](https://github.com/NixOS/nixpkgs/assets/43136984/0a0d48b7-128d-4666-9032-e5abde8f34f6)
+
+### Additional context
+Maybe related to:
+- https://github.com/NixOS/nixpkgs/issues/177946
+- https://github.com/NixOS/nixpkgs/issues/178163
+
+### Notify maintainers
+@K900
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05.20240319.b06025f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/store/zaza7mgggz4m5h6z18kajabf4wciaj47-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298092

@@ -1,29 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "petertrotman" <petertrotman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.11] pyp: 1.1.0 -> 1.2.0
-Date: Fri, 22 Mar 2024 18:19:51 +0000
-Message-ID: <297597.rc1536011454@nixpkgs.nixlore.dev>
-In-Reply-To: <297597.patch.f58f31b5c09a@nixpkgs.nixlore.dev>
-References: <297597@nixpkgs.nixlore.dev> <297597.patch.f58f31b5c09a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diagon: init at 1.1.158
+Date: Fri, 22 Mar 2024 18:23:32 +0000
+Message-ID: <297736.c2015670755@nixpkgs.nixlore.dev>
+In-Reply-To: <297736@nixpkgs.nixlore.dev>
+References: <297736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297597#discussion_r1536011454
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297736#issuecomment-2015670755
+X-GitHub-Login: petertrotman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyp/package.nix b/pkgs/by-name/py/pyp/package.nix
-> @@ -1,51 +1,60 @@
-> [...]
-> +      repo = "pyp";
-> +      rev = "refs/tags/v${finalAttrs.version}";
-> +      hash = "sha256-hnEgqWOIVj2ugOhd2aS9IulfkVnrlkhwOtrgH4qQqO8=";
-> +    };
-> +
-> +    pyproject = true;
-> +
-> +    build-system = with pythonPackages; [
+> Could you rebase this repo so that [ff6a2e4](https://github.com/NixOS/nixpkgs/commit/ff6a2e45771ccc27100998e764ee5cafc7b42ffe) is not part of this PR. Merge [e4f0ee3](https://github.com/NixOS/nixpkgs/commit/e4f0ee333a127a813380bc0e0f8d1db38acea720) and [af76043](https://github.com/NixOS/nixpkgs/commit/af7604394b2903e63a517d8499f4f796b71b0785) as a single commit `diagon: init @ 1.1.158`
 
-@natsukium in https://github.com/NixOS/nixpkgs/pull/292693#discussion_r1517078622 you talked about changes in the Python framework.
-
-Were those changes backported?
+Done and done.

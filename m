@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] python38: 3.8.18 -> 3.8.19
-Date: Fri, 22 Mar 2024 16:17:05 +0000
-Message-ID: <298006.merged.1711124225@nixpkgs.nixlore.dev>
-In-Reply-To: <298006@nixpkgs.nixlore.dev>
-References: <298006@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.2.3-unstable-2024-02-12_?= =?utf-8?q?=E2=86=92_2.2.4-unstable-2024-03-21?=
+Date: Fri, 22 Mar 2024 16:21:16 +0000
+Message-ID: <297808.r1955234457@nixpkgs.nixlore.dev>
+In-Reply-To: <297808@nixpkgs.nixlore.dev>
+References: <297808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298006
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297808#pullrequestreview-1955234457
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 56528ee42526794d413d6f244648aaee4a7b56c0.
+Approved.
+
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>

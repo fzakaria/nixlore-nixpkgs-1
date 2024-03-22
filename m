@@ -1,17 +1,29 @@
-From: "aadcg" <aadcg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support `electron` on `x86_64-darwin`
-Date: Fri, 22 Mar 2024 16:10:56 +0000
-Message-ID: <296156.c2015428303@nixpkgs.nixlore.dev>
-In-Reply-To: <296156@nixpkgs.nixlore.dev>
-References: <296156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_18: init
+Date: Fri, 22 Mar 2024 17:05:47 +0000
+Message-ID: <296284.rc1535913413@nixpkgs.nixlore.dev>
+In-Reply-To: <296284.patch.aac3118ab56b@nixpkgs.nixlore.dev>
+References: <296284@nixpkgs.nixlore.dev> <296284.patch.aac3118ab56b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296156#issuecomment-2015428303
-X-GitHub-Login: aadcg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296284#discussion_r1535913413
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank thank you, this was the kind of information I was looking for. 
+> diff --git a/pkgs/development/compilers/llvm/18/llvm/default.nix b/pkgs/development/compilers/llvm/18/llvm/default.nix
+> @@ -0,0 +1,436 @@
+> [...]
+> +    substituteInPlace "$dev/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
+> +      --replace "\''${_IMPORT_PREFIX}/lib/lib" "$lib/lib/lib" \
+> +      --replace "$out/bin/llvm-config" "$dev/bin/llvm-config"
+> +    substituteInPlace "$dev/lib/cmake/llvm/LLVMConfig.cmake" \
+> +      --replace 'set(LLVM_BINARY_DIR "''${LLVM_INSTALL_PREFIX}")' 'set(LLVM_BINARY_DIR "'"$lib"'")'
+> +  ''
+> +  + optionalString (stdenv.isDarwin && enableSharedLibraries) ''
+> +    ln -s $lib/lib/libLLVM.dylib $lib/lib/libLLVM-${shortVersion}.dylib
 
-I can't commit to this goal as well. Feel free to close this issue since it is probably too much work for too little benefit.
+```suggestion
+```
+this causes a build error cause the symlink already exists.

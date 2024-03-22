@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildComposerProject` makes derivations with infinite recursion, hangs interpreter
-Date: Thu, 21 Mar 2024 09:35:20 +0000
-Message-ID: <277285.c2011748887@nixpkgs.nixlore.dev>
-In-Reply-To: <277285@nixpkgs.nixlore.dev>
-References: <277285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
+Date: Fri, 22 Mar 2024 20:04:46 +0000
+Message-ID: <277394.rc1536140352@nixpkgs.nixlore.dev>
+In-Reply-To: <277394.rc1437945865@nixpkgs.nixlore.dev>
+References: <277394@nixpkgs.nixlore.dev> <277394.rc1437945865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277285#issuecomment-2011748887
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#discussion_r1536140352
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi Thanks for looking into that!!!! I was a bit out of ways to find the root of the issue, I'm super happy that you pinpointed the root of it.
+> diff --git a/pkgs/development/python-modules/backgroundremover/default.nix b/pkgs/development/python-modules/backgroundremover/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +, torchvision
+> +, tqdm
+> +, urllib3
+> +, waitress
+> +, flask
+> +}:
+> +
+> +buildPythonPackage rec {
+
+Done

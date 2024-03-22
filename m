@@ -1,15 +1,31 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.scmrepo: 3.2.0 -> 3.3.0
-Date: Fri, 22 Mar 2024 14:16:22 +0000
-Message-ID: <297658.closed.1711116982@nixpkgs.nixlore.dev>
-In-Reply-To: <297658@nixpkgs.nixlore.dev>
-References: <297658@nixpkgs.nixlore.dev>
+Subject: BUG: lshw fails to build when withGUI = true is set
+Date: Fri, 22 Mar 2024 14:16:58 +0000
+Message-ID: <298054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297658
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298054
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`lshw` fails to build when `withGUI = true` is set.
+```
+    (pkgs.lshw.override {
+      withGUI = true;
+    })
+```
+There is already a pull request fot this: https://github.com/NixOS/nixpkgs/pull/253768
+
+GTK+ graphical user interface for lshw (gtk-lshw)
+
+Check:
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/tools/system/lshw/
+https://ezix.org/project/wiki/HardwareLiSter#Applications
+https://github.com/lyonel/lshw
+
+![gtk-lshw](https://github.com/NixOS/nixpkgs/assets/4227548/69e9abf6-6862-448e-8b78-da62c3da9096)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298054

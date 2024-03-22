@@ -1,25 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tenv: init 1.2.0
-Date: Fri, 22 Mar 2024 11:40:40 +0000
-Message-ID: <297642.rc1535448030@nixpkgs.nixlore.dev>
-In-Reply-To: <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
-References: <297642@nixpkgs.nixlore.dev> <297642.patch.0bbf8e0e9af7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.60 -> 6.4.0
+Date: Fri, 22 Mar 2024 11:40:58 +0000
+Message-ID: <297982.merged.1711107658@nixpkgs.nixlore.dev>
+In-Reply-To: <297982@nixpkgs.nixlore.dev>
+References: <297982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297642#discussion_r1535448030
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297982
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenv/package.nix b/pkgs/by-name/te/tenv/package.nix
-> @@ -0,0 +1,43 @@
-> +{ buildGoModule, fetchFromGitHub, lib, testers, tenv }:
-
-```suggestion
-{ buildGoModule, fetchFromGitHub, lib, tenv, testers }:
-```
-I'm in favor of alphabetical order. But there is no consensus on this.
-So, now I'm trolling. =]
-
-(I'm waiting build to test version + cross build, etc.)
+Merged into master as e23b9c7823853db606a9eb0383eed8ab5c4b2c27.

@@ -1,13 +1,13 @@
-From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Fri, 22 Mar 2024 18:53:03 +0000
-Message-ID: <296461.rc1536053934@nixpkgs.nixlore.dev>
+Date: Fri, 22 Mar 2024 20:02:39 +0000
+Message-ID: <296461.rc1536137324@nixpkgs.nixlore.dev>
 In-Reply-To: <296461.rc1527380174@nixpkgs.nixlore.dev>
 References: <296461@nixpkgs.nixlore.dev> <296461.rc1527380174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1536053934
-X-GitHub-Login: EricTheMagician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1536137324
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ cmake ninja breakpointHook ];
 > +  buildInputs = [ python libmamba pybind11 ];
 
-@SomeoneSerge  I'm not sure what to make of your last comment. Is it fine as is or do I need to move it `nativeBuildInputs` and troubleshoot the error?
+No-no, libmamba goes in buidlInputs, you did it right

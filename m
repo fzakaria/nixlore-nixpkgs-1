@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "clot27" <clot27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dump_syms: 2.3.0 -> 2.3.1
-Date: Fri, 22 Mar 2024 02:41:35 +0000
-Message-ID: <294950.merged.1711075295@nixpkgs.nixlore.dev>
-In-Reply-To: <294950@nixpkgs.nixlore.dev>
-References: <294950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _64gram: init at 1.1.15
+Date: Fri, 22 Mar 2024 11:35:02 +0000
+Message-ID: <294909.c2014894002@nixpkgs.nixlore.dev>
+In-Reply-To: <294909@nixpkgs.nixlore.dev>
+References: <294909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294950
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294909#issuecomment-2014894002
+X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02b1c8314686227ce9350d65ec5a75101f04d52f.
+> Hi! Since the check fails, I'd recommend using https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md!
+
+Yeah I realized, working on that!!

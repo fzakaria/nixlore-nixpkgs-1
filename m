@@ -1,17 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pulsemeeter
-Date: Fri, 22 Mar 2024 11:59:37 +0000
-Message-ID: <297762.c2014930708@nixpkgs.nixlore.dev>
-In-Reply-To: <297762@nixpkgs.nixlore.dev>
-References: <297762@nixpkgs.nixlore.dev>
+Subject: Re: Package request: llvm/clang 17/18/19
+Date: Fri, 22 Mar 2024 12:02:24 +0000
+Message-ID: <297948.c2014934969@nixpkgs.nixlore.dev>
+In-Reply-To: <297948@nixpkgs.nixlore.dev>
+References: <297948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297762#issuecomment-2014930708
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297948#issuecomment-2014934969
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like someone already tried to package this a while ago: https://github.com/PassiveLemon/lemonix/blob/542a7e3b334ea0e78829b71272c02876905bd821/pkgs/pulsemeeter/default.nix
-
-Found this through theRealCarneiro/pulsemeeter#121
+@eclairevoyant There are no llvm Packages for llvm 17 only the clang-tools.

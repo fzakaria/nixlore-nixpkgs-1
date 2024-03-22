@@ -1,59 +1,48 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <piotr.kwiecinski@codemanufacture.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.plugins: add "Magento PhpStorm"
-Date: Fri, 22 Mar 2024 15:31:50 +0000
-Message-ID: <298081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.plugins: add "Magento PhpStorm"
+Date: Fri, 22 Mar 2024 15:31:51 +0000
+Message-ID: <298081.patch.31eba5f4f028@nixpkgs.nixlore.dev>
+In-Reply-To: <298081@nixpkgs.nixlore.dev>
+References: <298081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298081/commits/31eba5f4f02868428f3ce01ab87b79b3eb2d6f80
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds Jetbrains Magento PhpStorm plugin: https://plugins.jetbrains.com/plugin/8024-magento-phpstorm.
-
-Built locally with:
-```
-NIXPKGS_ALLOW_UNFREE=1 nix build --expr 'let pkgs = import ./. {}; in pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.idea-ultimate [ "magento-phpstorm" ]' --impure
-```
-and run:
-```
-./result/bin/idea-ultimate
-```
-It's my first contribution. Please let me know if I missed anything.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/jetbrains/plugins/plugins.json           | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298081
-base-commit: 747d748f3c041e199add6df38555adc176eabfeb
+diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+index 00b2794a139f..ebe7530b9b2e 100644
+--- a/pkgs/applications/editors/jetbrains/plugins/plugins.json
++++ b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+@@ -239,6 +239,17 @@
+       },
+       "name": "asciidoc"
+     },
++    "8024": {
++      "compatible": [
++        "idea-ultimate",
++        "phpstorm"
++      ],
++      "builds": {
++        "233.14015.106": "https://plugins.jetbrains.com/files/8024/321215/com.magento.idea.magento2plugin-5.1.1.zip",
++        "233.14015.96": "https://plugins.jetbrains.com/files/8024/321215/com.magento.idea.magento2plugin-5.1.1.zip"
++      },
++      "name": "magento-phpstorm"
++    },
+     "8182": {
+       "compatible": [
+         "clion",
+@@ -678,6 +689,7 @@
+     "https://plugins.jetbrains.com/files/7322/559299/python-ce-241.18034.55.zip": "sha256-e+MewymlNWzbut8eADe8jwqco921ULe83eLEGpDf1GY=",
+     "https://plugins.jetbrains.com/files/7391/531687/asciidoctor-intellij-plugin-0.41.14.zip": "sha256-icVvR79Ut6RopPKqvUQf4ZHKg14LV8/KWUZfQh/BYV8=",
+     "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip": "sha256-oKczkLHAk2bJRNRgToVe0ySEJGF8+P4oWqQ33olwzWw=",
++    "https://plugins.jetbrains.com/files/8024/321215/com.magento.idea.magento2plugin-5.1.1.zip": "sha256-7jX+TTcfjjy9T5B8p4xeZa46Lb6Qziq5tfewUpJOWcE=",
+     "https://plugins.jetbrains.com/files/8182/466854/intellij-rust-233.15445.zip": "sha256-+Lc/avYBLpyIV63DlbhAJtieHDv4HdggqdGFDw9iqN0=",
+     "https://plugins.jetbrains.com/files/8554/535094/featuresTrainer-241.17011.14.zip": "sha256-p26GW1NyVI8OR1VypeWUFWW8qlwB+LtzrEoKyXBwiCw=",
+     "https://plugins.jetbrains.com/files/8607/555059/NixIDEA-0.4.0.14.zip": "sha256-oP/tvAqzMSDLJ0Jah1eLJDZIm9WhOZas7lPWrvjWFMM=",

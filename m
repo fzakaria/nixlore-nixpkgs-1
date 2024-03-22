@@ -1,17 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxkit: 1.0.1 -> 1.2.0
-Date: Thu, 21 Mar 2024 20:21:10 +0000
-Message-ID: <294991.r1953335902@nixpkgs.nixlore.dev>
-In-Reply-To: <294991@nixpkgs.nixlore.dev>
-References: <294991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dump_syms: 2.3.0 -> 2.3.1
+Date: Fri, 22 Mar 2024 02:41:35 +0000
+Message-ID: <294950.merged.1711075295@nixpkgs.nixlore.dev>
+In-Reply-To: <294950@nixpkgs.nixlore.dev>
+References: <294950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294991#pullrequestreview-1953335902
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294950
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
+Merged into master as 02b1c8314686227ce9350d65ec5a75101f04d52f.

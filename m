@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.google-generativeai: 0.4.0 -> 0.4.1
-Date: Fri, 22 Mar 2024 05:06:18 +0000
-Message-ID: <297945.patch.424a92c8a15e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.google-generativeai: refactor
+Date: Fri, 22 Mar 2024 05:06:19 +0000
+Message-ID: <297945.patch.c1978a1d476e@nixpkgs.nixlore.dev>
 In-Reply-To: <297945@nixpkgs.nixlore.dev>
 References: <297945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297945/commits/424a92c8a15e89569bf570f3dd982fd28e949cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297945/commits/c1978a1d476e19b33a309e04c61e80e092c9983e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-generativeai/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/google-generativeai/default.nix        | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-generativeai/default.nix b/pkgs/development/python-modules/google-generativeai/default.nix
-index f51df97381ee..4d4fa5b72dcf 100644
+index 4d4fa5b72dcf..dfcc2e06034a 100644
 --- a/pkgs/development/python-modules/google-generativeai/default.nix
 +++ b/pkgs/development/python-modules/google-generativeai/default.nix
-@@ -14,7 +14,7 @@
- 
+@@ -8,6 +8,7 @@
+ , pythonOlder
+ , pythonRelaxDepsHook
+ , pydantic
++, setuptools
+ , tqdm
+ , typing-extensions
+ }:
+@@ -15,7 +16,7 @@
  buildPythonPackage rec {
    pname = "google-generativeai";
--  version = "0.4.0";
-+  version = "0.4.1";
-   format = "setuptools";
+   version = "0.4.1";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "google";
-     repo = "generative-ai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SrWAjvSqfHGMOe1hM0R4CBTOn+NsQtzR6b0hVn75LqY=";
-+    hash = "sha256-+PRsxwy8Um6wCku9s7h8ERKEhcFsomEYAwYg+vpAGyg=";
-   };
  
-   pythonRelaxDeps = [
+@@ -30,11 +31,12 @@ buildPythonPackage rec {
+     "google-ai-generativelanguage"
+   ];
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     pythonRelaxDepsHook
++    setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     google-ai-generativelanguage
+     google-auth
+     google-api-core

@@ -1,17 +1,32 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.glib: don't depend on elfutils
-Date: Fri, 22 Mar 2024 22:06:21 +0000
-Message-ID: <298177.c2016001401@nixpkgs.nixlore.dev>
-In-Reply-To: <298177@nixpkgs.nixlore.dev>
-References: <298177@nixpkgs.nixlore.dev>
+Subject: Package request: SportsTracker
+Date: Fri, 22 Mar 2024 22:07:06 +0000
+Message-ID: <298184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298177#issuecomment-2016001401
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298184
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The comment in [`elfutils/default.nix`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/tools/misc/elfutils/default.nix) links to https://lists.fedorahosted.org/pipermail/elfutils-devel/2014-November/004223.html.
+**Project description**
 
-Ah, dynamically loaded backends. That makes some sense.
+SportsTracker is a desktop application for people who want to record and analyze their sporting activities. 
+
+**Metadata**
+
+* homepage URL: https://www.saring.de/sportstracker
+* source URL: https://github.com/ssaring/sportstracker
+* license: GPL-2.0 
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298184

@@ -1,17 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-sddm: init at 1.0.0
-Date: Fri, 22 Mar 2024 14:59:03 +0000
-Message-ID: <296682.c2015288082@nixpkgs.nixlore.dev>
-In-Reply-To: <296682@nixpkgs.nixlore.dev>
-References: <296682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.setuptools-dso: rename from setuptools_dso
+Date: Fri, 22 Mar 2024 16:16:51 +0000
+Message-ID: <297047.r1955225444@nixpkgs.nixlore.dev>
+In-Reply-To: <297047@nixpkgs.nixlore.dev>
+References: <297047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296682#issuecomment-2015288082
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297047#pullrequestreview-1955225444
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Working well for me. This would also close #279136
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/255808 as well
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>

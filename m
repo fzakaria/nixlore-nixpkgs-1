@@ -1,17 +1,15 @@
-From: "clot27" <clot27@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _64gram: init at 1.1.15
-Date: Fri, 22 Mar 2024 11:35:02 +0000
-Message-ID: <294909.c2014894002@nixpkgs.nixlore.dev>
-In-Reply-To: <294909@nixpkgs.nixlore.dev>
-References: <294909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udns: 0.4 -> 0.5
+Date: Fri, 22 Mar 2024 20:45:11 +0000
+Message-ID: <294604.c2015880596@nixpkgs.nixlore.dev>
+In-Reply-To: <294604@nixpkgs.nixlore.dev>
+References: <294604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294909#issuecomment-2014894002
-X-GitHub-Login: clot27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294604#issuecomment-2015880596
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi! Since the check fails, I'd recommend using https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md!
-
-Yeah I realized, working on that!!
+darwin failure expected https://hydra.nixos.org/build/253833347

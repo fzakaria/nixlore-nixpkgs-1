@@ -1,15 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-cts: 1.3.7.3 -> 1.3.8.0
-Date: Fri, 22 Mar 2024 18:31:49 +0000
-Message-ID: <285809.closed.1711132309@nixpkgs.nixlore.dev>
-In-Reply-To: <285809@nixpkgs.nixlore.dev>
-References: <285809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jackmacwindows.craftos-pc: init at 1.2.2
+Date: Fri, 22 Mar 2024 19:13:47 +0000
+Message-ID: <285654.r1955599249@nixpkgs.nixlore.dev>
+In-Reply-To: <285654@nixpkgs.nixlore.dev>
+References: <285654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285809
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285654#pullrequestreview-1955599249
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

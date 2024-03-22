@@ -1,36 +1,26 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-php-fpm-exporter: fix non-spec compliant base64 hash
-Date: Fri, 22 Mar 2024 14:07:25 +0000
-Message-ID: <298052.patch.740469524fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <298052@nixpkgs.nixlore.dev>
-References: <298052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dbf: fix build
+Date: Fri, 22 Mar 2024 14:07:55 +0000
+Message-ID: <298037.c2015186300@nixpkgs.nixlore.dev>
+In-Reply-To: <298037@nixpkgs.nixlore.dev>
+References: <298037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298052/commits/740469524fbd89c7b9d6309ce190acb10e8da8de
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298037#issuecomment-2015186300
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some programs respects specifications, some do not.
+Result of `nixpkgs-review pr 298037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Nix is one of the latter.
+  8 packages built:
 
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
----
- pkgs/servers/monitoring/prometheus/php-fpm-exporter.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/monitoring/prometheus/php-fpm-exporter.nix b/pkgs/servers/monitoring/prometheus/php-fpm-exporter.nix
-index e9ba97d1f3f7..12c80b39ff3b 100644
---- a/pkgs/servers/monitoring/prometheus/php-fpm-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/php-fpm-exporter.nix
-@@ -20,7 +20,7 @@ buildGoModule rec {
-     hash = "sha256-ggrFnyEdGBoZVh4dHMw+7RUm8nJ1hJXo/fownO3wvzE=";
-   };
- 
--  vendorHash = "sha256-OK36tHkBtosdfEWFPYMtlbzCkh5cF35NBWYyJrb9fwg= ";
-+  vendorHash = "sha256-OK36tHkBtosdfEWFPYMtlbzCkh5cF35NBWYyJrb9fwg=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+- csvkit
+- csvkit.dist
+- python311Packages.agate-dbf
+- python311Packages.agate-dbf.dist
+- python311Packages.dbf
+- python311Packages.dbf.dist
+- python312Packages.dbf
+- python312Packages.dbf.dist

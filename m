@@ -1,32 +1,30 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: SportsTracker
-Date: Fri, 22 Mar 2024 22:07:06 +0000
-Message-ID: <298184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahk_x11: init at 1.0.4
+Date: Fri, 22 Mar 2024 22:10:56 +0000
+Message-ID: <298173.rc1536270519@nixpkgs.nixlore.dev>
+In-Reply-To: <298173.patch.12fae9cc4ddd@nixpkgs.nixlore.dev>
+References: <298173@nixpkgs.nixlore.dev> <298173.patch.12fae9cc4ddd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298184
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298173#discussion_r1536270519
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/ah/ahk_x11/package.nix b/pkgs/by-name/ah/ahk_x11/package.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +, at-spi2-atk
+> +
+> +, buildDevTarget ? false # the dev version prints debug info
+> +} :
+> +
+> +let
+> +  pname = "ahk_x11";
+> +  version = "1.0.4-b76359f"; # 1.0.4 hasn't been released
 
-SportsTracker is a desktop application for people who want to record and analyze their sporting activities. 
-
-**Metadata**
-
-* homepage URL: https://www.saring.de/sportstracker
-* source URL: https://github.com/ssaring/sportstracker
-* license: GPL-2.0 
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/298184
+See https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
+```suggestion
+  version = "1.0.3-unstable-2024-04-22";
+```

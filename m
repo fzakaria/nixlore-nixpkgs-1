@@ -1,29 +1,27 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mailutils looks for its config file at ${pkgs.mailutils}/etc/mailutils.conf instead of /etc/mailutils.conf
-Date: Sat, 23 Mar 2024 07:03:30 +0000
-Message-ID: <297477.c2016383996@nixpkgs.nixlore.dev>
-In-Reply-To: <297477@nixpkgs.nixlore.dev>
-References: <297477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add mingw support qt6 qtmultimedia staging
+Date: Sat, 23 Mar 2024 10:17:05 +0000
+Message-ID: <297499.rc1536608841@nixpkgs.nixlore.dev>
+In-Reply-To: <297499.patch.bd8bafe35971@nixpkgs.nixlore.dev>
+References: <297499@nixpkgs.nixlore.dev> <297499.patch.bd8bafe35971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297477#issuecomment-2016383996
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297499#discussion_r1536608841
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should have been fixed in `nixos-unstable` by:
-https://github.com/NixOS/nixpkgs/pull/273697
-but was not backported.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
+> @@ -22,18 +22,29 @@
+> [...]
+> +  propagatedBuildInputs = [ qtbase qtdeclarative qtsvg qtshadertools ]
+> +    ++ lib.optionals (!stdenv.hostPlatform.isMinGW) [ qtquick3d ]
+>      ++ lib.optionals stdenv.hostPlatform.isLinux [ gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi ]
+>      ++ lib.optionals stdenv.hostPlatform.isDarwin [ VideoToolbox ];
+>  
+> -  cmakeFlags = [ "-DENABLE_DYNAMIC_RESOLVE_VAAPI_SYMBOLS=0" ];
+> +  patches = lib.optionals stdenv.hostPlatform.isMinGW [
+> +    ../patches/qtmultimedia-windows-no-uppercase-libs.patch
 
-```bash
-#--nixos-23.11
-nix shell nixpkgs#mailutils
-mailutils info sysconfdir
-SYSCONFDIR=/nix/store/gp83rlmmzml3ywlg0hn9zn5z233wwwjc-mailutils-3.16/etc
-
-#--nixos-unstable
-nix shell nixpkgs-unstable#mailutils
-mailutils info sysconfdir
-SYSCONFDIR=/etc
-```
+Have you tried submitting the patches upstream?

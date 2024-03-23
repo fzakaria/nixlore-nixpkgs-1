@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.types-protobuf: 4.24.0.20240302 -> 4.24.0.20240311
-Date: Sat, 23 Mar 2024 17:10:50 +0000
-Message-ID: <298402.patch.28e05d601def@nixpkgs.nixlore.dev>
-In-Reply-To: <298402@nixpkgs.nixlore.dev>
-References: <298402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.oelint-parser: 3.3.1 -> 3.4.0
+Date: Sat, 23 Mar 2024 17:11:28 +0000
+Message-ID: <298397.merged.1711213888@nixpkgs.nixlore.dev>
+In-Reply-To: <298397@nixpkgs.nixlore.dev>
+References: <298397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298402/commits/28e05d601def6ba444440297af47679fd6f86741
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298397
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-protobuf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/types-protobuf/default.nix b/pkgs/development/python-modules/types-protobuf/default.nix
-index fb7da185e2ce..c09cb206cf04 100644
---- a/pkgs/development/python-modules/types-protobuf/default.nix
-+++ b/pkgs/development/python-modules/types-protobuf/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "types-protobuf";
--  version = "4.24.0.20240302";
-+  version = "4.24.0.20240311";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8iwAzAzqlyLnHhTTibukKa+eNadKlJcZwWcgOlq74uQ=";
-+    hash = "sha256-yAQm+fubIa7lFGkelqsypc1pSoLirAeWSzUsPn4Bgrw=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as d07ec948617db025cf196091d319ac99d61525b1.

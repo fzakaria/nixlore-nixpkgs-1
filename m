@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sunshine: init
-Date: Sat, 23 Mar 2024 17:42:02 +0000
-Message-ID: <294641.rc1536667845@nixpkgs.nixlore.dev>
-In-Reply-To: <294641.patch.dd2c6f1840ff@nixpkgs.nixlore.dev>
-References: <294641@nixpkgs.nixlore.dev> <294641.patch.dd2c6f1840ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] texlive.withPackages: replace postBuild with install-tl like script
+Date: Sat, 23 Mar 2024 19:33:30 +0000
+Message-ID: <294826.rc1536681631@nixpkgs.nixlore.dev>
+In-Reply-To: <294826.patch.10989de86cec@nixpkgs.nixlore.dev>
+References: <294826@nixpkgs.nixlore.dev> <294826.patch.10989de86cec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#discussion_r1536667845
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294826#discussion_r1536681631
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/sunshine.nix b/nixos/modules/services/networking/sunshine.nix
-> @@ -0,0 +1,148 @@
+> diff --git a/pkgs/tools/typesetting/tex/texlive/build-tex-env.sh b/pkgs/tools/typesetting/tex/texlive/build-tex-env.sh
+> @@ -0,0 +1,327 @@
 > [...]
+> +TEXMFROOT="$texmfroot"
+> +TEXMFDIST="$texmfdist"
+> +export PATH="$out/bin:$PATH"
+> +TEXMFSYSCONFIG="$out/share/texmf-config"
+> +TEXMFSYSVAR="$out/share/texmf-var"
+> +export TEXMFCNF="$TEXMFSYSCONFIG/web2c"
 > +
-> +    services.udev.packages = [ cfg.package ];
-> +
-> +    security.wrappers.sunshine = mkIf cfg.capSysAdmin {
-> +      owner = "root";
-> +      group = "root";
-> +      capabilities = "cap_sys_admin+p";
-> +      source = "${getExe cfg.package}";
+> +do_postinst_stuff
 
-```suggestion
-      source = getExe cfg.package;
-```
-We don't need string interpolation here
+Perhaps convert this to a shellHook `postBuildHooks+=(do_postinst_stuff)` (possibly give it a more texlive-related name)

@@ -1,65 +1,32 @@
 From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] eapmd5pass: init at 1.5
-Date: Sat, 23 Mar 2024 19:02:38 +0000
-Message-ID: <298424.patch.86e7b60adf02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/by-name/ea/eapmd5pass/package.nix
+Date: Sat, 23 Mar 2024 19:02:39 +0000
+Message-ID: <298424.patch.36cce933141b@nixpkgs.nixlore.dev>
 In-Reply-To: <298424@nixpkgs.nixlore.dev>
 References: <298424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298424/commits/86e7b60adf025e3b3b6fe558001157153ac81f89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298424/commits/36cce933141b36816f761da7c7c7085e4761f7a5
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
- pkgs/by-name/ea/eapmd5pass/package.nix | 40 ++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ea/eapmd5pass/package.nix
+ pkgs/by-name/ea/eapmd5pass/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ea/eapmd5pass/package.nix b/pkgs/by-name/ea/eapmd5pass/package.nix
-new file mode 100644
-index 000000000000..fa3a7fe1effe
---- /dev/null
+index fa3a7fe1effe..4fcd480d307c 100644
+--- a/pkgs/by-name/ea/eapmd5pass/package.nix
 +++ b/pkgs/by-name/ea/eapmd5pass/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  openssl_1_1,
-+  libpcap,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "eapmd5pass";
-+  version = "1.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "joswr1ght";
-+    repo = "eapmd5pass";
-+    rev = "v${version}";
-+    hash = "sha256-DYoily2dX/mbDFpQivGZZ/JMTIblooMzeoMw19w1Ky4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    openssl_1_1
-+    libpcap
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp eapmd5pass $out/bin
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Brute force password selection for EAP-MD5 authentication exchanges";
-+    homepage = "https://github.com/joswr1ght/eapmd5pass";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ pinpox ];
-+    mainProgram = "eapmd5pass";
-+    platforms = platforms.all;
-+  };
-+}
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     hash = "sha256-DYoily2dX/mbDFpQivGZZ/JMTIblooMzeoMw19w1Ky4=";
+   };
+ 
+-  nativeBuildInputs = [
++  buildInputs = [
+     openssl_1_1
+     libpcap
+   ];

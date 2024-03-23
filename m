@@ -1,44 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/62] cargo-temp: 0.2.19 -> 0.2.20
-Date: Sat, 23 Mar 2024 08:53:26 +0000
-Message-ID: <298312.patch.2a19d10be39a@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/62] cargo-dist: 0.13.1 -> 0.13.2
+Date: Sat, 23 Mar 2024 08:53:27 +0000
+Message-ID: <298312.patch.ad1b78d82b40@nixpkgs.nixlore.dev>
 In-Reply-To: <298312@nixpkgs.nixlore.dev>
 References: <298312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298312/commits/2a19d10be39a17968cc899546bd3465446a373e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298312/commits/ad1b78d82b401e03a9bc91c574aefbf740216510
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit be86ca7e0e5320b7a42711b88c1b32cafce7fef1)
+(cherry picked from commit 30c60b8164854c207c8233e813aaaed7571897ed)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-temp/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-dist/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-temp/default.nix b/pkgs/development/tools/rust/cargo-temp/default.nix
-index 9df84462efa7..4c7209327538 100644
---- a/pkgs/development/tools/rust/cargo-temp/default.nix
-+++ b/pkgs/development/tools/rust/cargo-temp/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
+index 5f31080030a9..5d94c5e02a17 100644
+--- a/pkgs/development/tools/rust/cargo-dist/default.nix
++++ b/pkgs/development/tools/rust/cargo-dist/default.nix
+@@ -14,16 +14,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-temp";
--  version = "0.2.19";
-+  version = "0.2.20";
+   pname = "cargo-dist";
+-  version = "0.13.1";
++  version = "0.13.2";
  
    src = fetchFromGitHub {
-     owner = "yozhgoor";
-     repo = "cargo-temp";
+     owner = "axodotdev";
+     repo = "cargo-dist";
      rev = "v${version}";
--    hash = "sha256-vLD7M+Pg0BHJq9zDPeJLY+v/Vri/XtV3pQu0+ZE84Ew=";
-+    hash = "sha256-zyzzYftoMNPHvCtGYsxEiiWXd3vjWTfmiIpEJ86ac9c=";
+-    hash = "sha256-uav2Q6NG7JW3ZrYkDWXNxR816bI3nxs71KoOdNr/unQ=";
++    hash = "sha256-sD3Y/FFfUgMtvBoSP0BBhS5aCZy+TkyO8S28q8Hoc5I=";
    };
  
--  cargoHash = "sha256-NKT5AijwNm/BVhHGVAXq6sWBJYjSpq90TXHjlrihldo=";
-+  cargoHash = "sha256-qkYvgKTT4wdYBRTwtDiHYCEBtbNjr6CWQB2y/kL0f8Y=";
+-  cargoHash = "sha256-Kd7roUUfXfWlV6IHpu20f0VPoZWmGOPAJjELNqVS3b8=";
++  cargoHash = "sha256-efVhaL1yUEpOgNZ4Bog1OB37lT1yQHJVE9M938jnGeE=";
  
-   meta = with lib; {
-     description = "A CLI tool that allow you to create a temporary new Rust project using cargo with already installed dependencies";
+   nativeBuildInputs = [
+     pkg-config

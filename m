@@ -1,33 +1,31 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/30] bozohttpd: update homepage
-Date: Sat, 23 Mar 2024 20:47:00 +0000
-Message-ID: <298443.patch.0ef8e13ba849@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/30] bwidget: update homepage
+Date: Sat, 23 Mar 2024 20:47:01 +0000
+Message-ID: <298443.patch.94906d544f4b@nixpkgs.nixlore.dev>
 In-Reply-To: <298443@nixpkgs.nixlore.dev>
 References: <298443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298443/commits/0ef8e13ba849166dc93d26404d1d3f9a6f54ca06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298443/commits/94906d544f4b4d4ea1186c53a8d2952d978b9ce9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/bozohttpd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/bwidget/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/http/bozohttpd/default.nix b/pkgs/servers/http/bozohttpd/default.nix
-index 0aad8168ffa8..951ffb502305 100644
---- a/pkgs/servers/http/bozohttpd/default.nix
-+++ b/pkgs/servers/http/bozohttpd/default.nix
-@@ -75,8 +75,8 @@ stdenv.mkDerivation rec {
-       single machine. It is capable of servicing pages via the IPv6 protocol.
-       It has SSL support. It has no configuration file by design.
-     '';
--    homepage = "http://www.eterna.com.au/bozohttpd/";
--    changelog = "http://www.eterna.com.au/bozohttpd/CHANGES";
-+    homepage = "http://eterna23.net/bozohttpd/";
-+    changelog = "http://eterna23.net/bozohttpd/CHANGES";
-     license = licenses.bsd2;
-     maintainers = [ maintainers.embr ];
-     platforms = platforms.all;
+diff --git a/pkgs/development/libraries/bwidget/default.nix b/pkgs/development/libraries/bwidget/default.nix
+index 9c1b8ac81cf0..5f2fcc3dbed5 100644
+--- a/pkgs/development/libraries/bwidget/default.nix
++++ b/pkgs/development/libraries/bwidget/default.nix
+@@ -18,7 +18,7 @@ tcl.mkTclDerivation rec {
+   '';
+ 
+   meta = {
+-    homepage = "https://sourceforge.net/projects/tcllib";
++    homepage = "https://sourceforge.net/projects/tcllib/";
+     description = "High-level widget set for Tcl/Tk";
+     maintainers = with lib.maintainers; [ agbrooks ];
+     license = lib.licenses.tcltk;

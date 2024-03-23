@@ -1,26 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aiooss2: 0.2.9 -> 0.2.10
-Date: Sat, 23 Mar 2024 18:05:41 +0000
-Message-ID: <298396.c2016563900@nixpkgs.nixlore.dev>
-In-Reply-To: <298396@nixpkgs.nixlore.dev>
-References: <298396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] websecprobe: 0.0.11 -> 0.0.12
+Date: Sat, 23 Mar 2024 18:06:54 +0000
+Message-ID: <298278.r1956415726@nixpkgs.nixlore.dev>
+In-Reply-To: <298278@nixpkgs.nixlore.dev>
+References: <298278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298396#issuecomment-2016563900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298278#pullrequestreview-1956415726
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+Change looks good to me.
 
-- python311Packages.aiooss2
-- python311Packages.aiooss2.dist
-- python311Packages.ossfs
-- python311Packages.ossfs.dist
-- python312Packages.aiooss2
-- python312Packages.aiooss2.dist
-- python312Packages.ossfs
-- python312Packages.ossfs.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

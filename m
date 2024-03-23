@@ -1,15 +1,17 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "roosemberth" <roosemberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] munin: use jre8
-Date: Sat, 23 Mar 2024 23:11:14 +0000
-Message-ID: <298197.c2016627071@nixpkgs.nixlore.dev>
-In-Reply-To: <298197@nixpkgs.nixlore.dev>
-References: <298197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.exchangelib: 5.1.0 -> 5.2.0
+Date: Sat, 23 Mar 2024 23:15:50 +0000
+Message-ID: <298432.r1956447099@nixpkgs.nixlore.dev>
+In-Reply-To: <298432@nixpkgs.nixlore.dev>
+References: <298432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298197#issuecomment-2016627071
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298432#pullrequestreview-1956447099
+X-GitHub-Login: roosemberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done!
+Approved.
+
+Reviewed-by: roosemberth <roosemberth@users.noreply.github.com>

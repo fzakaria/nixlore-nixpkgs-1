@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.11] pyp: 1.1.0 -> 1.2.0
-Date: Sat, 23 Mar 2024 17:37:53 +0000
-Message-ID: <297597.merged.1711215473@nixpkgs.nixlore.dev>
-In-Reply-To: <297597@nixpkgs.nixlore.dev>
-References: <297597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.slicer: 0.0.7 -> 0.0.8
+Date: Sat, 23 Mar 2024 17:43:17 +0000
+Message-ID: <297992.c2016558165@nixpkgs.nixlore.dev>
+In-Reply-To: <297992@nixpkgs.nixlore.dev>
+References: <297992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297597
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297992#issuecomment-2016558165
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d87aca7a88f16a0017ca10f1e185883199289a05.
+This breaks `shap`.

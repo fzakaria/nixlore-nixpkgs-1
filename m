@@ -1,15 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elementary-xfce-icon-theme: 0.18 -> 0.19
-Date: Sat, 23 Mar 2024 10:32:33 +0000
-Message-ID: <298024.merged.1711189953@nixpkgs.nixlore.dev>
-In-Reply-To: <298024@nixpkgs.nixlore.dev>
-References: <298024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meson: 1.3.2 -> 1.4.0
+Date: Sat, 23 Mar 2024 10:39:31 +0000
+Message-ID: <298047.rc1536611459@nixpkgs.nixlore.dev>
+In-Reply-To: <298047.rc1536273808@nixpkgs.nixlore.dev>
+References: <298047@nixpkgs.nixlore.dev> <298047.rc1536273808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298024
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298047#discussion_r1536611459
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 783d86af14fa3fbee60f2e9a2ddca95bd02251cc.
+> diff --git a/pkgs/desktops/budgie/budgie-desktop-view/default.nix b/pkgs/desktops/budgie/budgie-desktop-view/default.nix
+> @@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      gtk3
+>    ];
+>  
+> +  mesonFlags = [ "-Dwerror=false" ];
+
+Done

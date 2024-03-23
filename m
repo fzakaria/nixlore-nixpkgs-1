@@ -1,53 +1,78 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tomato-c: fix build on Darwin
-Date: Sat, 23 Mar 2024 21:30:50 +0000
-Message-ID: <298459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tomato-c: fix build on Darwin
+Date: Sat, 23 Mar 2024 21:30:51 +0000
+Message-ID: <298459.patch.3e678d5d9cf8@nixpkgs.nixlore.dev>
+In-Reply-To: <298459@nixpkgs.nixlore.dev>
+References: <298459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298459/commits/3e678d5d9cf83868f39bc2962c5fe76d94cdeba2
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 - Add patch for missing function declarations;
 - Define `_ISOC99_SOURCE`, which is needed for `snprintf` on Darwin; and
-- Make sure TOMATONOISE points to `$out/tomatonoise` not `/usr/local/bin/tomatonoise`.
-
-Found running nixpkgs-review for https://github.com/NixOS/nixpkgs/pull/298437.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Make sure TOMATONOISE points to `$out/tomatonoise` not
+  `/usr/local/bin/tomatonoise`.
 ---
+ pkgs/applications/misc/tomato-c/default.nix | 25 ++++++++++++++++-----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298459
-base-commit: d14407d6edc1e572476ac64a88debc331e2e8a35
+diff --git a/pkgs/applications/misc/tomato-c/default.nix b/pkgs/applications/misc/tomato-c/default.nix
+index 9f87712399f2..243b21b574ef 100644
+--- a/pkgs/applications/misc/tomato-c/default.nix
++++ b/pkgs/applications/misc/tomato-c/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , libnotify
+ , makeWrapper
+ , mpv
+@@ -19,15 +20,26 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-RpKkQ7xhM2XqfZdXra0ju0cTBL3Al9NMVQ/oleFydDs=";
+   };
+ 
++  patches = [
++    # Adds missing function declarations required by newer versions of clang.
++    (fetchpatch {
++      url = "https://github.com/gabrielzschmitz/Tomato.C/commit/ad6d4c385ae39d655a716850653cd92431c1f31e.patch";
++      hash = "sha256-3ormv59Ce4rOmeyL30QET3CCUIOrRYMquub+eIQsMW8=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace Makefile \
+-      --replace "sudo " ""
++      --replace-fail "sudo " ""
++    # Need to define _ISOC99_SOURCE to use `snprintf` on Darwin
++    substituteInPlace config.mk \
++      --replace-fail -D_POSIX_C_SOURCE -D_ISOC99_SOURCE
+     substituteInPlace notify.c \
+-      --replace "/usr/local" "${placeholder "out"}"
++      --replace-fail "/usr/local" "${placeholder "out"}"
+     substituteInPlace util.c \
+-      --replace "/usr/local" "${placeholder "out"}"
++      --replace-fail "/usr/local" "${placeholder "out"}"
+     substituteInPlace tomato.desktop \
+-      --replace "/usr/local" "${placeholder "out"}"
++      --replace-fail "/usr/local" "${placeholder "out"}"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -41,8 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ncurses
+   ];
+ 
+-  installFlags = [
++  makeFlags = [
+     "PREFIX=${placeholder "out"}"
++  ];
++
++  installFlags = [
+     "CPPFLAGS=$NIX_CFLAGS_COMPILE"
+     "LDFLAGS=$NIX_LDFLAGS"
+   ];

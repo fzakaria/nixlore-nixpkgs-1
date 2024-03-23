@@ -1,31 +1,33 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/30] blas: update homepage
-Date: Sat, 23 Mar 2024 20:46:59 +0000
-Message-ID: <298443.patch.9c5034ddc1ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/30] bozohttpd: update homepage
+Date: Sat, 23 Mar 2024 20:47:00 +0000
+Message-ID: <298443.patch.0ef8e13ba849@nixpkgs.nixlore.dev>
 In-Reply-To: <298443@nixpkgs.nixlore.dev>
 References: <298443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298443/commits/9c5034ddc1ab8e1c0bc07d7262d1d53863ef174a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298443/commits/0ef8e13ba849166dc93d26404d1d3f9a6f54ca06
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/blas/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/http/bozohttpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/blas/default.nix b/pkgs/development/libraries/science/math/blas/default.nix
-index 4431ab63c7b7..ee6fdac32bad 100644
---- a/pkgs/development/libraries/science/math/blas/default.nix
-+++ b/pkgs/development/libraries/science/math/blas/default.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     description = "Basic Linear Algebra Subprograms";
-     license = licenses.publicDomain;
-     maintainers = [ maintainers.markuskowa ];
--    homepage = "http://www.netlib.org/blas/";
-+    homepage = "https://www.netlib.org/blas/";
-     platforms = platforms.unix;
-   };
- }
+diff --git a/pkgs/servers/http/bozohttpd/default.nix b/pkgs/servers/http/bozohttpd/default.nix
+index 0aad8168ffa8..951ffb502305 100644
+--- a/pkgs/servers/http/bozohttpd/default.nix
++++ b/pkgs/servers/http/bozohttpd/default.nix
+@@ -75,8 +75,8 @@ stdenv.mkDerivation rec {
+       single machine. It is capable of servicing pages via the IPv6 protocol.
+       It has SSL support. It has no configuration file by design.
+     '';
+-    homepage = "http://www.eterna.com.au/bozohttpd/";
+-    changelog = "http://www.eterna.com.au/bozohttpd/CHANGES";
++    homepage = "http://eterna23.net/bozohttpd/";
++    changelog = "http://eterna23.net/bozohttpd/CHANGES";
+     license = licenses.bsd2;
+     maintainers = [ maintainers.embr ];
+     platforms = platforms.all;

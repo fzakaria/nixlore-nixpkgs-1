@@ -1,33 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opcua-commander: init at 0.37.0
-Date: Sat, 23 Mar 2024 11:27:36 +0000
-Message-ID: <298088.rc1536617455@nixpkgs.nixlore.dev>
-In-Reply-To: <298088.patch.4eea91bac0d4@nixpkgs.nixlore.dev>
-References: <298088@nixpkgs.nixlore.dev> <298088.patch.4eea91bac0d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mmark-ext: unbreak on ghc9.8
+Date: Sat, 23 Mar 2024 11:27:51 +0000
+Message-ID: <298331.c2016460029@nixpkgs.nixlore.dev>
+In-Reply-To: <298331@nixpkgs.nixlore.dev>
+References: <298331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298088#discussion_r1536617455
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298331#issuecomment-2016460029
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opcua-commander/package.nix b/pkgs/by-name/op/opcua-commander/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +      --bundle --outfile=bin/bundle.js \
-> +      --external:blessed \
-> +      --external:chalk \
-> +      --external:wrap-ansi \
-> +      --minify-syntax \
-> +      --sourcemap \
-> +      --platform=node lib/index.ts
-> +  '';
-
-We can even drop `buildPhase` and let default one do its job:
-```suggestion
-  postPatch = ''
-    substituteInPlace package.json \
-      --replace-warn "npx -y esbuild" "esbuild"
-  '';
-```
+Thanks for the suggestion (and the quick review :) ) 👍  just updated the PR

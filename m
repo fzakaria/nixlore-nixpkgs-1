@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.outlines: 0.0.34 -> 0.0.37
-Date: Sat, 23 Mar 2024 19:39:56 +0000
-Message-ID: <298431.patch.4898a0d3fdaa@nixpkgs.nixlore.dev>
-In-Reply-To: <298431@nixpkgs.nixlore.dev>
-References: <298431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
+Date: Sat, 23 Mar 2024 19:40:49 +0000
+Message-ID: <298149.rc1536682606@nixpkgs.nixlore.dev>
+In-Reply-To: <298149.rc1536680981@nixpkgs.nixlore.dev>
+References: <298149@nixpkgs.nixlore.dev> <298149.rc1536680981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298431/commits/4898a0d3fdaa983e67969368addfb4473db6e4e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149#discussion_r1536682606
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/outlines/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-+HUVnd21q2xln58UR1QS0UFCjlY0sbf79ZkvWbRCH7Q=";
+> +  };
+> +
+> +  launcher = writeScript "quarkus" ''
+> +    #! ${bash}/bin/bash
+> +
+> +    export CLASSPATH=@LIB@/quarkus-cli-${finalAttrs.version}-runner.jar
 
-diff --git a/pkgs/development/python-modules/outlines/default.nix b/pkgs/development/python-modules/outlines/default.nix
-index 23ee7852f43b..f45a7f5d6180 100644
---- a/pkgs/development/python-modules/outlines/default.nix
-+++ b/pkgs/development/python-modules/outlines/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "outlines";
--  version = "0.0.34";
-+  version = "0.0.37";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "outlines-dev";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-iIlthrhmCm3n0PwUSa1n7CL04sDc1Cs+rVboPY4nH78=";
-+    hash = "sha256-AnTK2YFdVgppYQ5C0/kMQRLopDkuGS2n0ZZEbltcPR4=";
-   };
- 
-   nativeBuildInputs = [
+well, you reviewed it before my next push aha
+EDIT: never mind, i forgot to git add the file...

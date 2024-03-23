@@ -1,49 +1,82 @@
-From: "CodeRadu" <CodeRadu@users.noreply.github.com>
+From: "CodeRadu" <47945947+CodeRadu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] ufbt: init at 0.2.5, flipperzero-toochain: init at 33
-Date: Sat, 23 Mar 2024 13:23:41 +0000
-Message-ID: <298361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] flipperzero-toolchain: init at 33
+Date: Sat, 23 Mar 2024 13:23:42 +0000
+Message-ID: <298361.patch.5d41ec0e9ca9@nixpkgs.nixlore.dev>
+In-Reply-To: <298361@nixpkgs.nixlore.dev>
+References: <298361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298361/commits/5d41ec0e9ca96a48041663dd92bbc6523d8c5443
 X-GitHub-Login: CodeRadu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added ufbt and flipperzero-toolchain.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/flipperzero-toolchain/default.nix    | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/flipperzero-toolchain/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298361
-base-commit: b28819dd201630b1ccfff7bb7b07bba6746de0c8
+diff --git a/pkgs/development/tools/misc/flipperzero-toolchain/default.nix b/pkgs/development/tools/misc/flipperzero-toolchain/default.nix
+new file mode 100644
+index 000000000000..67a39bfa97b1
+--- /dev/null
++++ b/pkgs/development/tools/misc/flipperzero-toolchain/default.nix
+@@ -0,0 +1,43 @@
++{ lib, stdenv, fetchurl, autoPatchelfHook, libgcc, libnsl, libxcrypt }:
++
++stdenv.mkDerivation rec {
++  pname = "flipperzero-toolchain";
++  version = "33";
++
++  src = fetchurl {
++    url = "https://update.flipperzero.one/builds/toolchain/gcc-arm-none-eabi-12.3-x86_64-linux-flipper-${version}.tar.gz";
++    sha256 = "1w9b6d0jglldmgaajczpn8f2i8brpwfwlzgsddxnqb0pk5hhs0jr";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    libgcc
++    stdenv.cc.cc.lib # for libstdc++.so.6
++    libnsl
++    libxcrypt
++  ];
++
++  sourceRoot = ".";
++
++  shellHook = ''
++    export FBT_TOOLCHAIN_PATH=$out/opt/flipperzero-toolchain
++  '';
++
++  installPhase = ''
++    mkdir -p $out/opt/flipperzero-toolchain/toolchain/x86_64-linux
++    cp -r gcc-arm-none-eabi-12.3-x86_64-linux-flipper/* $out/opt/flipperzero-toolchain/toolchain/x86_64-linux
++    cp -L ${libnsl}/lib/libnsl.so.3 $out/opt/flipperzero-toolchain/toolchain/x86_64-linux/lib/libnsl.so.2
++    cp -L ${libxcrypt}/lib/libcrypt.so.2 $out/opt/flipperzero-toolchain/toolchain/x86_64-linux/lib/libcrypt.so.1
++    ln -sf $out/opt/flipperzero-toolchain/toolchain/x86_64-linux $out/opt/flipperzero-toolchain/toolchain/current
++  '';
++
++  meta = with lib; {
++    description = "Toolchain for the flipperzero";
++    homepage = "https://github.com/flipperdevices/flipperzero-toolchain";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ CodeRadu ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e16291ca8a49..ce8a0ef360fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16151,6 +16151,8 @@ with pkgs;
+ 
+   remarkable2-toolchain = callPackage ../development/tools/misc/remarkable/remarkable2-toolchain { };
+ 
++  flipperzero-toolchain = callPackage ../development/tools/misc/flipperzero-toolchain { };
++
+   spicedb     = callPackage ../servers/spicedb { };
+   spicedb-zed = callPackage ../servers/spicedb/zed.nix { };
+ 

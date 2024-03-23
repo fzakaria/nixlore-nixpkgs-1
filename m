@@ -1,28 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] [Backport release-23.11]: cargo-* tools updates
-Date: Sat, 23 Mar 2024 08:26:59 +0000
-Message-ID: <298302.c2016410235@nixpkgs.nixlore.dev>
-In-Reply-To: <298302@nixpkgs.nixlore.dev>
-References: <298302@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gitbulter
+Date: Sat, 23 Mar 2024 08:33:56 +0000
+Message-ID: <298179.c2016412208@nixpkgs.nixlore.dev>
+In-Reply-To: <298179@nixpkgs.nixlore.dev>
+References: <298179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298302#issuecomment-2016410235
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298179#issuecomment-2016412208
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- cargo-audit
-- cargo-c
-- cargo-codspeed
-- cargo-cyclonedx
-- cargo-generate
-- cargo-llvm-cov
-- cargo-nextest
-- cargo-tauri
-- cargo-whatfeatures
-- cargo-zigbuild
+There's an open PR #289664

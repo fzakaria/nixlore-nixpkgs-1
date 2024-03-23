@@ -1,40 +1,17 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.Gtk3: fix build on Darwin
-Date: Sat, 23 Mar 2024 21:11:47 +0000
-Message-ID: <298454.patch.78ebe0cf6859@nixpkgs.nixlore.dev>
-In-Reply-To: <298454@nixpkgs.nixlore.dev>
-References: <298454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: add streamed image as passthru to buildLayeredImage
+Date: Sat, 23 Mar 2024 21:13:11 +0000
+Message-ID: <298239.r1956436046@nixpkgs.nixlore.dev>
+In-Reply-To: <298239@nixpkgs.nixlore.dev>
+References: <298239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298454/commits/78ebe0cf68596cc214491b2d789836e54b6f4117
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298239#pullrequestreview-1956436046
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove more failing tests, which crash in `libxpc.dylib` at
-`_xpc_api_misuse`.
----
- pkgs/top-level/perl-packages.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b3b361b87193..c158ed0f848c 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -11310,7 +11310,14 @@ with self; {
-       hash = "sha256-cNxL8qp0mBx54V/SmNmY4FqS66SBHxrVyfH03jdzesw=";
-     };
-     propagatedBuildInputs = [ pkgs.gtk3 CairoGObject GlibObjectIntrospection ];
--    preCheck = lib.optionalString stdenv.isDarwin "rm t/overrides.t"; # Currently failing on macOS
-+    preCheck = lib.optionalString stdenv.isDarwin ''
-+      # Currently failing on macOS
-+      rm t/overrides.t
-+      rm t/signals.t
-+      rm t/zz-GdkEvent.t
-+      rm t/zz-GtkContainer.t
-+      rm t/zz-GtkDialog.t
-+    '';
-     meta = {
-       description = "Perl interface to the 3.x series of the gtk+ toolkit";
-       license = with lib.licenses; [ lgpl21Plus ];
+Reviewed-by: drupol <drupol@users.noreply.github.com>

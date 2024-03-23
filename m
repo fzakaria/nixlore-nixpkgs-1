@@ -1,129 +1,36 @@
 From: "imad.nyc" <me@imad.nyc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] warp-terminal: 0.2023.12.05.08.02.stable_00 -> 0.2024.02.20.08.01.stable_01; added initial linux support
-Date: Sat, 23 Mar 2024 15:52:03 +0000
-Message-ID: <298389.patch.e7f1a81ec37a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] maintainers: add imadnyc
+Date: Sat, 23 Mar 2024 15:52:04 +0000
+Message-ID: <298389.patch.c58782449139@nixpkgs.nixlore.dev>
 In-Reply-To: <298389@nixpkgs.nixlore.dev>
 References: <298389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298389/commits/e7f1a81ec37a7079770bbb152df999ca5a6ab4ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298389/commits/c58782449139b8c6dbbf44edfcd82a47869f5dc4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/warp-terminal/package.nix | 90 +++++++++++++++++++----
- 1 file changed, 77 insertions(+), 13 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/wa/warp-terminal/package.nix b/pkgs/by-name/wa/warp-terminal/package.nix
-index 8544439986dd..3f5364468629 100644
---- a/pkgs/by-name/wa/warp-terminal/package.nix
-+++ b/pkgs/by-name/wa/warp-terminal/package.nix
-@@ -1,15 +1,74 @@
- { lib
- , stdenvNoCC
-+, stdenv
- , fetchurl
-+, autoPatchelfHook
- , undmg
-+, zstd
-+, curl
-+, fontconfig
-+, libglvnd
-+, libxkbcommon
-+, vulkan-loader
-+, xdg-utils
-+, xorg
-+, zlib
- }:
--stdenvNoCC.mkDerivation (finalAttrs: {
--  pname = "warp-terminal";
--  version = "0.2023.12.05.08.02.stable_00";
- 
-+let
-+pname = "warp-terminal";
-+version = "0.2024.02.20.08.01.stable_01";
-+
-+linux = stdenv.mkDerivation (finalAttrs:  {
-+  inherit pname version meta;
-+  src = fetchurl {
-+    url = "https://releases.warp.dev/stable/v${finalAttrs.version}/warp-terminal-v${finalAttrs.version}-1-x86_64.pkg.tar.zst";
-+    hash = "sha256-L8alnqSE4crrDozRfPaAAMkLc+5+8d9XBKd5ddsxmD0=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  postPatch = ''
-+    substituteInPlace usr/bin/warp-terminal \
-+      --replace /opt/ $out/opt/
-+  '';
-+
-+  nativeBuildInputs = [ autoPatchelfHook zstd ];
-+
-+  buildInputs = [
-+    curl
-+    fontconfig
-+    stdenv.cc.cc.lib # libstdc++.so libgcc_s.so
-+    zlib
-+  ];
-+
-+  runtimeDependencies = [
-+    libglvnd # for libegl
-+    libxkbcommon
-+    stdenv.cc.libc
-+    vulkan-loader
-+    xdg-utils
-+    xorg.libX11
-+    xorg.libxcb
-+    xorg.libXcursor
-+    xorg.libXi
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp -r opt usr/* $out
-+
-+    runHook postInstall
-+  '';
-+});
-+
-+darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-+  inherit pname version meta;
-   src = fetchurl {
-     url = "https://releases.warp.dev/stable/v${finalAttrs.version}/Warp.dmg";
--    hash = "sha256-9olAmczIPRXV15NYCOYmwuEmJ7lMeaQRTTfukaYXMR0=";
-+    hash = "sha256-tFtoD8URMFfJ3HRkyKStuDStFkoRIV97y9kV4pbDPro=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 525a1e17c3ad..5986ba496cd3 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7737,6 +7737,13 @@
+     github = "ilyakooo0";
+     githubId = 6209627;
    };
- 
-   sourceRoot = ".";
-@@ -24,13 +83,18 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     runHook postInstall
-   '';
-+});
- 
--  meta = with lib; {
--    description = "Rust-based terminal";
--    homepage = "https://www.warp.dev";
--    license = licenses.unfree;
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with maintainers; [ emilytrau Enzime ];
--    platforms = platforms.darwin;
--  };
--})
-+meta = with lib; {
-+  description = "Rust-based terminal";
-+  homepage = "https://www.warp.dev";
-+  license = licenses.unfree;
-+  sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  maintainers = with maintainers; [ emilytrau Enzime ];
-+  platforms = platforms.darwin ++ [ "x86_64-linux" ];
-+};
-+
-+in
-+if stdenvNoCC.isDarwin
-+then darwin
-+else linux
++  imadnyc = {
++    email = "me@imad.nyc";
++    github = "imadnyc";
++    githubId = 113966166;
++    name = "Abdullah Imad";
++    matrix = "@dre:imad.nyc";
++  };
+   imalison = {
+     email = "IvanMalison@gmail.com";
+     github = "colonelpanic8";

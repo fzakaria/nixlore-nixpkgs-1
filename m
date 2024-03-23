@@ -1,51 +1,72 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spark_3_3: drop
-Date: Sat, 23 Mar 2024 21:28:06 +0000
-Message-ID: <298458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spark_3_3: drop
+Date: Sat, 23 Mar 2024 21:28:07 +0000
+Message-ID: <298458.patch.bd4ade1943fe@nixpkgs.nixlore.dev>
+In-Reply-To: <298458@nixpkgs.nixlore.dev>
+References: <298458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298458/commits/bd4ade1943fee0116c4f427bed0f923649582383
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Spark 3.3 is considered EoL upstream since it was released in June 2022.
+Spark 3.3 is considered EoL upstream since it was released
+in June 2022.
 
 https://spark.apache.org/versioning-policy.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/spark/default.nix | 7 -------
+ pkgs/top-level/aliases.nix                             | 1 +
+ pkgs/top-level/all-packages.nix                        | 2 +-
+ 3 files changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298458
-base-commit: cc2cb6cf4751e972abb2f73538c1d2099f7763df
+diff --git a/pkgs/applications/networking/cluster/spark/default.nix b/pkgs/applications/networking/cluster/spark/default.nix
+index 19c4b280a60c..80f642f9360b 100644
+--- a/pkgs/applications/networking/cluster/spark/default.nix
++++ b/pkgs/applications/networking/cluster/spark/default.nix
+@@ -4,7 +4,6 @@
+ , makeWrapper
+ , jdk8
+ , python3
+-, python310
+ , coreutils
+ , hadoop
+ , RSupport ? true
+@@ -73,10 +72,4 @@ in
+     version = "3.4.2";
+     hash = "sha256-qr0tRuzzEcarJznrQYkaQzGqI7tugp/XJpoZxL7tJwk=";
+   };
+-  spark_3_3 = spark rec {
+-    pname = "spark";
+-    version = "3.3.3";
+-    hash = "sha256-YtHxRYTwrwSle3UpFjRSwKcnLFj2m9/zLBENH/HVzuM=";
+-    pysparkPython = python310;
+-  };
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 12a5057bc5f7..10ff3ca04a37 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1135,6 +1135,7 @@ mapAliases ({
+   spark2 = throw "'spark2' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+   spark_2_4 = throw "'spark_2_4' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+   spark_3_1 = throw "'spark_3_1' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
++  spark_3_3 = throw "'spark_3_3' is no longer supported nixpkgs, please use 'spark'"; # Added 2024-03-23
+   spark2014 = gnatprove; # Added 2024-02-25
+ 
+   # Added 2020-02-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92b34d44c36c..2919b0711275 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17824,7 +17824,7 @@ with pkgs;
+   smiley-sans = callPackage ../data/fonts/smiley-sans { };
+ 
+   inherit (callPackages ../applications/networking/cluster/spark { })
+-    spark_3_5 spark_3_4 spark_3_3;
++    spark_3_5 spark_3_4;
+   spark3 = spark_3_5;
+   spark = spark3;
+ 

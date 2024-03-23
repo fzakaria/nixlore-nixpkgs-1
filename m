@@ -1,27 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docuum: init at 0.23.1
-Date: Sat, 23 Mar 2024 17:24:42 +0000
-Message-ID: <296729.rc1536665319@nixpkgs.nixlore.dev>
-In-Reply-To: <296729.patch.94d6d4e93a3c@nixpkgs.nixlore.dev>
-References: <296729@nixpkgs.nixlore.dev> <296729.patch.94d6d4e93a3c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catppuccin-sddm: init at 1.0.0
+Date: Sat, 23 Mar 2024 17:31:27 +0000
+Message-ID: <296682.rc1536666307@nixpkgs.nixlore.dev>
+In-Reply-To: <296682.rc1536661933@nixpkgs.nixlore.dev>
+References: <296682@nixpkgs.nixlore.dev> <296682.rc1536661933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296729#discussion_r1536665319
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296682#discussion_r1536666307
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/admin/docuum.nix b/nixos/modules/services/admin/docuum.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      path = [ config.virtualisation.docker.package ];
-> +      script = ''
-> +        HOME=$STATE_DIRECTORY ${utils.escapeSystemdExecArgs [
-> +          (getExe pkgs.docuum)
-> +          "--threshold" cfg.threshold
-> +        ]}
-> +      '';
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5679,6 +5679,11 @@
+>      githubId = 1365692;
+>      name = "Will Fancher";
+>    };
+> +  elysasrc = {
+> +    name = "Elysa";
 
-Use `environment.HOME = "/var/lib/docuum"` instead. Then we don't need to render a bash script for the start command.
+Added my email.

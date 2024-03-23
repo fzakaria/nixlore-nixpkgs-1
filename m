@@ -1,31 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] PULL_REQUEST_TEMPLATE: update link to reviewing contribution
-Date: Sat, 23 Mar 2024 11:25:45 +0000
-Message-ID: <298333.patch.0e990c0e9adc@nixpkgs.nixlore.dev>
-In-Reply-To: <298333@nixpkgs.nixlore.dev>
-References: <298333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opcua-commander: init at 0.37.0
+Date: Sat, 23 Mar 2024 11:27:36 +0000
+Message-ID: <298088.rc1536617455@nixpkgs.nixlore.dev>
+In-Reply-To: <298088.patch.4eea91bac0d4@nixpkgs.nixlore.dev>
+References: <298088@nixpkgs.nixlore.dev> <298088.patch.4eea91bac0d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298333/commits/0e990c0e9adc2226d88020c8e39a075c4aa11f2c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298088#discussion_r1536617455
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/PULL_REQUEST_TEMPLATE.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/op/opcua-commander/package.nix b/pkgs/by-name/op/opcua-commander/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      --bundle --outfile=bin/bundle.js \
+> +      --external:blessed \
+> +      --external:chalk \
+> +      --external:wrap-ansi \
+> +      --minify-syntax \
+> +      --sourcemap \
+> +      --platform=node lib/index.ts
+> +  '';
 
-diff --git a/.github/PULL_REQUEST_TEMPLATE.md b/.github/PULL_REQUEST_TEMPLATE.md
-index 40ea13f131e8..1dfd8cd15abd 100644
---- a/.github/PULL_REQUEST_TEMPLATE.md
-+++ b/.github/PULL_REQUEST_TEMPLATE.md
-@@ -38,7 +38,7 @@ Reviewing helps to reduce the average time-to-merge for everyone.
- Thanks a lot if you do!
- 
- List of open PRs: https://github.com/NixOS/nixpkgs/pulls
--Reviewing guidelines: https://nixos.org/manual/nixpkgs/unstable/#chap-reviewing-contributions
-+Reviewing guidelines: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#reviewing-contributions
- -->
- 
- ---
+We can even drop `buildPhase` and let default one do its job:
+```suggestion
+  postPatch = ''
+    substituteInPlace package.json \
+      --replace-warn "npx -y esbuild" "esbuild"
+  '';
+```

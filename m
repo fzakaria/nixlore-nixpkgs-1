@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-extensions.pkief.material-{icon-theme,product-icons}: bump versions
-Date: Thu, 21 Mar 2024 18:20:56 +0000
-Message-ID: <274852.c2013226619@nixpkgs.nixlore.dev>
-In-Reply-To: <274852@nixpkgs.nixlore.dev>
-References: <274852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.appcenter: 7.4.0-unstable-2023-12-04 -> 7.4.0
+Date: Sat, 23 Mar 2024 20:56:58 +0000
+Message-ID: <274992.closed.1711227418@nixpkgs.nixlore.dev>
+In-Reply-To: <274992@nixpkgs.nixlore.dev>
+References: <274992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274852#issuecomment-2013226619
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274992
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant Please, update the package to latest and complete the meta fields.
+Closed without merging.

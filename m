@@ -1,15 +1,16 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "TheStachelfisch" <TheStachelfisch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Orca Slicer: Crash after launch
-Date: Sat, 23 Mar 2024 23:26:05 +0000
-Message-ID: <298252.c2016629820@nixpkgs.nixlore.dev>
-In-Reply-To: <298252@nixpkgs.nixlore.dev>
-References: <298252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: use services.fprintd.package for fprintd rule
+Date: Sat, 23 Mar 2024 23:26:46 +0000
+Message-ID: <298211.c2016629929@nixpkgs.nixlore.dev>
+In-Reply-To: <298211@nixpkgs.nixlore.dev>
+References: <298211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298252#issuecomment-2016629820
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298211#issuecomment-2016629929
+X-GitHub-Login: TheStachelfisch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glad you figured it out. Feel free to reopen if the issue re-appears
+After updating my flake, fprintd seems to fail building on the tests and Nix isn't trying to pull fprintd from the cache.
+Is there a way to solve this?

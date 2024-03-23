@@ -1,27 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-sddm: init at 1.0.0
-Date: Sat, 23 Mar 2024 17:08:45 +0000
-Message-ID: <296682.rc1536663244@nixpkgs.nixlore.dev>
-In-Reply-To: <296682@nixpkgs.nixlore.dev>
-References: <296682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: 0.22.0 -> 0.22.2
+Date: Sat, 23 Mar 2024 17:20:47 +0000
+Message-ID: <296747.merged.1711214447@nixpkgs.nixlore.dev>
+In-Reply-To: <296747@nixpkgs.nixlore.dev>
+References: <296747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296682#discussion_r1536663244
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296747
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/catppuccin-sddm/default.nix b/pkgs/data/themes/catppuccin-sddm/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  font ? "Noto Sans",
-> +  fontSize ? "9",
-> +  background ? null,
-> +  loginBackground ? false,
-> +}:
-> +stdenvNoCC.mkDerivation {
-> +  pname = "catppuccin-sddm";
-> +  version = "main-2024-03-17";
-
-Version 1.0.0 just got released https://github.com/catppuccin/sddm/releases
+Merged into master as ee82708c947453a2c580272019074e71873365bb.

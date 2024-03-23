@@ -1,24 +1,28 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csdevkit: init at 1.4.28
-Date: Sat, 23 Mar 2024 09:09:05 +0000
-Message-ID: <295101.rc1536600624@nixpkgs.nixlore.dev>
-In-Reply-To: <295101.patch.42592a7c7856@nixpkgs.nixlore.dev>
-References: <295101@nixpkgs.nixlore.dev> <295101.patch.42592a7c7856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus-fritz-exporter: init module
+Date: Sat, 23 Mar 2024 11:32:56 +0000
+Message-ID: <295417.rc1536618269@nixpkgs.nixlore.dev>
+In-Reply-To: <295417.rc1536506591@nixpkgs.nixlore.dev>
+References: <295417@nixpkgs.nixlore.dev> <295417.rc1536506591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295101#discussion_r1536600624
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295417#discussion_r1536618269
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-> @@ -0,0 +1,117 @@
-> +{ lib
-> +, vscode-utils
-> +, patchelf
-> +, icu
-> +, stdenv
-> +, openssl
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fritz.nix b/nixos/modules/services/monitoring/prometheus/exporters/fritz.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +
+> +  serviceOpts = {
+> +    serviceConfig = {
+> +      ExecStart = ''
+> +        ${lib.getExe pkgs.fritz-exporter} \
+> +          --config ${configFile} \
+> +          ${concatStringsSep " \\\n  " cfg.extraFlags}
+> +      '';
 
-Would you mind ordering these by alphabetical order too? (optional)
+exporters.nix doesn't provide `utils`
+I'm not sure what would be the best way to access it

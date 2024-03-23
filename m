@@ -1,19 +1,49 @@
-From: "evverx" <evverx@users.noreply.github.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix/avahi handle bogus services gracefully
-Date: Sat, 23 Mar 2024 12:21:45 +0000
-Message-ID: <298069.c2016477571@nixpkgs.nixlore.dev>
-In-Reply-To: <298069@nixpkgs.nixlore.dev>
-References: <298069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lazygit: 0.40.2 -> 0.41.0
+Date: Sat, 23 Mar 2024 12:32:19 +0000
+Message-ID: <298343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298069#issuecomment-2016477571
-X-GitHub-Login: evverx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298343
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that an alternate option is to use the [0.9-rc1](https://github.com/avahi/avahi/releases/tag/v0.9-rc1) release candidate, but I don't know what the policy for using pre-releases
+## Description of changes
 
-FWIW it's `rc` because it came with no release notes (the release notes are blocked by https://github.com/avahi/avahi/issues/516). Other than that it's a normal release with a lot of bug fixes and some distros like Arch have already switched to it.
+https://github.com/jesseduffield/lazygit/releases/tag/v0.41.0
 
-There were some build system changes like https://github.com/avahi/avahi/commit/9350e8efce9955ea18ebf76dd5e8f18df1aea6ae and https://github.com/avahi/avahi/commit/bc116c05b15f1f478a40e47fe9fc68011cef1e50 that should probably affect the package though but I have to admit I'm not particularly familiar with NixOS packages so I'm not sure what should be changed. @jtojnar sorry to bother you could you take a look?
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298343
+base-commit: 427650b9bf18220df35911f03d7d5ea23435584d

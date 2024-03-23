@@ -1,13 +1,13 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/prometheus-fritz-exporter: init module
-Date: Sat, 23 Mar 2024 15:02:41 +0000
-Message-ID: <295417.rc1536646537@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2024 15:20:30 +0000
+Message-ID: <295417.rc1536648697@nixpkgs.nixlore.dev>
 In-Reply-To: <295417.rc1536506591@nixpkgs.nixlore.dev>
 References: <295417@nixpkgs.nixlore.dev> <295417.rc1536506591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295417#discussion_r1536646537
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295417#discussion_r1536648697
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ${concatStringsSep " \\\n  " cfg.extraFlags}
 > +      '';
 
-`configFile` is a derivation here if i'm not mistaken, so calling toString on it should be fine to get a store path
+Another rebase, please! :upside_down_face:

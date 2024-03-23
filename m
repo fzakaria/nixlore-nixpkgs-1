@@ -1,35 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/lib: Support derivations in escapeSystemdExecArg
-Date: Sat, 23 Mar 2024 15:01:01 +0000
-Message-ID: <298380.patch.a4b6e457b8ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kea: drop removed nixos test
+Date: Sat, 23 Mar 2024 15:01:02 +0000
+Message-ID: <298380.patch.acac5b417f3a@nixpkgs.nixlore.dev>
 In-Reply-To: <298380@nixpkgs.nixlore.dev>
 References: <298380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298380/commits/a4b6e457b8cef338277a4059aecabec0e120b0f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298380/commits/acac5b417f3aceed8312222b936145980273a287
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They can be transformed into their outpath string, which is useful for
-config generators.
+The exporter test was migrated into the primary kea test.
 ---
- nixos/lib/utils.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/kea/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 49ba2e5c8386..22a2c79843c6 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -64,8 +64,8 @@ rec {
-     let
-       s = if builtins.isPath arg then "${arg}"
-         else if builtins.isString arg then arg
--        else if builtins.isInt arg || builtins.isFloat arg then toString arg
--        else throw "escapeSystemdExecArg only allows strings, paths and numbers";
-+        else if builtins.isInt arg || builtins.isFloat arg || lib.isDerivation arg then toString arg
-+        else throw "escapeSystemdExecArg only allows strings, paths, numbers and derivations";
-     in
-       replaceStrings [ "%" "$" ] [ "%%" "$$" ] (builtins.toJSON s);
- 
+diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
+index 574afb68e237..5bdb7bd7607b 100644
+--- a/pkgs/tools/networking/kea/default.nix
++++ b/pkgs/tools/networking/kea/default.nix
+@@ -87,7 +87,6 @@ stdenv.mkDerivation rec {
+   passthru.tests = {
+     kea = nixosTests.kea;
+     prefix-delegation = nixosTests.systemd-networkd-ipv6-prefix-delegation;
+-    prometheus-exporter = nixosTests.prometheus-exporters.kea;
+     networking-scripted = lib.recurseIntoAttrs { inherit (nixosTests.networking.scripted) dhcpDefault dhcpSimple dhcpOneIf; };
+     networking-networkd = lib.recurseIntoAttrs { inherit (nixosTests.networking.networkd) dhcpDefault dhcpSimple dhcpOneIf; };
+   };

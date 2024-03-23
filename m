@@ -1,50 +1,152 @@
-From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
+From: "GiggleSquid" <jack.connors@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gridcoin-research: cleanup and refactor to use cmake
-Date: Sat, 23 Mar 2024 01:43:10 +0000
-Message-ID: <298240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gridcoin-research: cleanup and refactor to use cmake
+Date: Sat, 23 Mar 2024 01:43:11 +0000
+Message-ID: <298240.patch.72e5e208d03e@nixpkgs.nixlore.dev>
+In-Reply-To: <298240@nixpkgs.nixlore.dev>
+References: <298240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298240/commits/72e5e208d03e4c9f9c50441edde5d6fa27e4dd61
 X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Refactored to use cmake instead of autotools. Cleaned up unused deps.
-Added override options to support available cmake flags.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-fix-install-systemd.patch            | 13 +++
+ .../blockchains/gridcoin-research/default.nix | 93 ++++++++++---------
+ 2 files changed, 64 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/applications/blockchains/gridcoin-research/0001-fix-install-systemd.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298240
-base-commit: c1a17238bc1b6ba15ca7855b8125499683e5ab36
+diff --git a/pkgs/applications/blockchains/gridcoin-research/0001-fix-install-systemd.patch b/pkgs/applications/blockchains/gridcoin-research/0001-fix-install-systemd.patch
+new file mode 100644
+index 000000000000..6ca141effd73
+--- /dev/null
++++ b/pkgs/applications/blockchains/gridcoin-research/0001-fix-install-systemd.patch
+@@ -0,0 +1,13 @@
++--- a/src/CMakeLists.txt
+++++ b/src/CMakeLists.txt
++@@ -269,7 +269,7 @@ if(ENABLE_DAEMON)
++             DESTINATION "${CMAKE_INSTALL_MANDIR}"
++         )
++         install(FILES "${CMAKE_SOURCE_DIR}/contrib/init/gridcoinresearchd.service"
++-            DESTINATION /lib/systemd/system
+++            DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/systemd/system"
++         )
++     endif()
++ endif()
++-- 
++2.43.2
+diff --git a/pkgs/applications/blockchains/gridcoin-research/default.nix b/pkgs/applications/blockchains/gridcoin-research/default.nix
+index 4a5bd601ced7..49c3d184aca8 100644
+--- a/pkgs/applications/blockchains/gridcoin-research/default.nix
++++ b/pkgs/applications/blockchains/gridcoin-research/default.nix
+@@ -1,23 +1,23 @@
+-{ fetchFromGitHub
+-, stdenv
+-, makeDesktopItem
+-, lib
+-, openssl
+-, boost
+-, curl
+-, libevent
+-, libzip
+-, qrencode
+-, qtbase
+-, qttools
+-, wrapQtAppsHook
+-, autoreconfHook
+-, pkg-config
+-, libtool
+-, miniupnpc
+-, hexdump
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  wrapQtAppsHook,
++  autoPatchelfHook,
++  cmake,
++  pkg-config,
++  boost,
++  curl,
++  libzip,
++  miniupnpc,
++  openssl,
++  qrencode,
++  qtbase,
++  qttools,
++  secp256k1,
++  withGui ? true,
++  withUpnp ? false,
+ }:
+-
+ stdenv.mkDerivation rec {
+   pname = "gridcoin-research";
+   version = "5.4.7.0";
+@@ -30,33 +30,42 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
++    autoPatchelfHook
++    cmake
+     pkg-config
+-    wrapQtAppsHook
+-    autoreconfHook
+-    libtool
+-    hexdump
+-  ];
++  ] ++ lib.optionals withGui [ wrapQtAppsHook ];
+ 
+-  buildInputs = [
+-    qttools
+-    qtbase
+-    qrencode
+-    libevent
+-    libzip
+-    openssl
+-    boost
+-    miniupnpc
+-    curl
+-  ];
++  buildInputs =
++    [
++      boost
++      curl
++      libzip
++      openssl
++      secp256k1
++    ]
++    ++ lib.optionals withGui [
++      qrencode
++      qtbase
++      qttools
++    ]
++    ++ lib.optionals withUpnp [ miniupnpc ];
+ 
+-  configureFlags = [
+-    "--with-gui=qt5"
+-    "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
+-    "--with-qrencode"
+-    "--with-boost-libdir=${boost.out}/lib"
+-  ];
++  cmakeFlags =
++    [ "-DENABLE_TESTS=OFF" ]
++    ++ lib.optionals (!withGui) [
++      "-DENABLE_GUI=OFF"
++      "-DENABLE_QRENCODE=OFF"
++    ]
++    ++ lib.optionals withGui [
++      "-DENABLE_GUI=ON"
++      "-DENABLE_QRENCODE=ON"
++    ]
++    ++ lib.optionals withUpnp [
++      "-DENABLE_UPNP=ON"
++      "-DDEFAULT_UPNP=ON"
++    ];
+ 
+-  enableParallelBuilding = true;
++  patches = [ ./0001-fix-install-systemd.patch ];
+ 
+   meta = with lib; {
+     description = "A POS-based cryptocurrency that rewards users for participating on the BOINC network";

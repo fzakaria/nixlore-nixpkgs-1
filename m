@@ -1,15 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat(uboot): add rock4cplus support
-Date: Sat, 23 Mar 2024 19:42:39 +0000
-Message-ID: <298347.r1956427265@nixpkgs.nixlore.dev>
-In-Reply-To: <298347@nixpkgs.nixlore.dev>
-References: <298347@nixpkgs.nixlore.dev>
+Subject: Re: anki-bin: Qt fatal: Cannot mix incompatible Qt library (6.6.2) with this library (6.6.1)
+Date: Sat, 23 Mar 2024 19:43:00 +0000
+Message-ID: <298187.c2016585389@nixpkgs.nixlore.dev>
+In-Reply-To: <298187@nixpkgs.nixlore.dev>
+References: <298187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298347#pullrequestreview-1956427265
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298187#issuecomment-2016585389
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Ok I think I found the culprit. I ran `anki-bin` under plasma6 and got the same incompatible QT library error as the OP. Then installed and booted into Pantheon instead where it runs fine. So seems to be plasma6 specific.

@@ -1,57 +1,72 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "Gavin Zhao" <git@gzgz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] rocmPackages: extend ISA compatibility
-Date: Sat, 23 Mar 2024 15:46:46 +0000
-Message-ID: <298388@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] rocmPackages: extend rocm-runtime ISA compatibility
+Date: Sat, 23 Mar 2024 15:46:47 +0000
+Message-ID: <298388.patch.f579c74f3c20@nixpkgs.nixlore.dev>
+In-Reply-To: <298388@nixpkgs.nixlore.dev>
+References: <298388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298388/commits/f579c74f3c20b7bd667b0acf21b9b0d1a2e94eec
 X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **rocmPackages: extend rocm-runtime ISA compatibility**
-- **rocmPackages: extend clr ISA compatibility**
-- **rocmPackages: extend tensile ISA compatibility**
-- **rocmPackages: extend rocblas ISA compatibility**
-- **rocmPackages: extend miopen ISA compatibility**
-
-## Description of changes
-
-This will eliminate the need for users to use `HSA_OVERRIDE_GFX_VERSION` to emulate their GPUs as a supported GPU model.
-
-For more info, see [this](https://lists.debian.org/debian-ai/2024/02/msg00178.html) mailing thread.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Gavin Zhao <git@gzgz.dev>
 ---
+ pkgs/development/rocm-modules/6/clr/default.nix        |  6 ++++++
+ .../rocm-modules/6/rocm-runtime/default.nix            | 10 ++++++++++
+ 2 files changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298388
-base-commit: 232a7085ad519039759fa2795cf898f5ce238bf8
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+index c5a3f641ff41..f2a0ea5c5d44 100644
+--- a/pkgs/development/rocm-modules/6/clr/default.nix
++++ b/pkgs/development/rocm-modules/6/clr/default.nix
+@@ -111,6 +111,8 @@ in stdenv.mkDerivation (finalAttrs: {
+       url = "https://github.com/ROCm/clr/commit/77c581a3ebd47b5e2908973b70adea66891159ee.patch";
+       hash = "sha256-auBedbd7rghlKav7A9V6l64J7VmtE9GizIdi5gWj+fs=";
+     })
++    ./0001-Improve-hipamd-compat-check.patch
++    ./0001-improve-rocclr-isa-compatibility-check.patch
+   ];
+ 
+   postPatch = ''
+@@ -124,6 +126,10 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+     substituteInPlace hipamd/src/hip_embed_pch.sh \
+       --replace "\''$LLVM_DIR/bin/clang" "${clang}/bin/clang"
++
++    # https://lists.debian.org/debian-ai/2024/02/msg00178.html
++    substituteInPlace rocclr/utils/flags.hpp \
++      --replace-fail "HIP_USE_RUNTIME_UNBUNDLER, false" "HIP_USE_RUNTIME_UNBUNDLER, true"
+   '';
+ 
+   postInstall = ''
+diff --git a/pkgs/development/rocm-modules/6/rocm-runtime/default.nix b/pkgs/development/rocm-modules/6/rocm-runtime/default.nix
+index 8c3d0cdc976d..f603b708265d 100644
+--- a/pkgs/development/rocm-modules/6/rocm-runtime/default.nix
++++ b/pkgs/development/rocm-modules/6/rocm-runtime/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , rocmUpdateScript
+ , pkg-config
+ , cmake
+@@ -42,6 +43,15 @@ stdenv.mkDerivation (finalAttrs: {
+     libxml2
+   ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "extend-isa-compatibility-check.patch";
++      url = "https://salsa.debian.org/rocm-team/rocr-runtime/-/raw/076026d43bbee7f816b81fea72f984213a9ff961/debian/patches/0004-extend-isa-compatibility-check.patch";
++      hash = "sha256-cC030zVGS4kNXwaztv5cwfXfVwOldpLGV9iYgEfPEnY=";
++      stripLen = 1;
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs image/blit_src/create_hsaco_ascii_file.sh
+     patchShebangs core/runtime/trap_handler/create_trap_handler_header.sh

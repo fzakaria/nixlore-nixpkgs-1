@@ -1,41 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.axis: 57 -> 58
-Date: Sat, 23 Mar 2024 02:29:31 +0000
-Message-ID: <298253.patch.70c02166cb56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: 2024.3.2 -> 2024.3.3
+Date: Sat, 23 Mar 2024 02:29:32 +0000
+Message-ID: <298253.patch.c31ec3d37737@nixpkgs.nixlore.dev>
 In-Reply-To: <298253@nixpkgs.nixlore.dev>
 References: <298253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298253/commits/70c02166cb56bd3039836396d9c8ac0ef2d1aedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298253/commits/c31ec3d37737edce51790a2e5eac724599c1784b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kane610/axis/releases/tag/v58
+https://github.com/home-assistant/core/releases/tag/2024.3.3
 ---
- pkgs/development/python-modules/axis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/axis/default.nix b/pkgs/development/python-modules/axis/default.nix
-index c723cebf447a..4f9e456de6aa 100644
---- a/pkgs/development/python-modules/axis/default.nix
-+++ b/pkgs/development/python-modules/axis/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 9e0dece4611e..ebed5dab1989 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "axis";
--  version = "57";
-+  version = "58";
-   pyproject = true;
+ {
+-  version = "2024.3.2";
++  version = "2024.3.3";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index c9ddf1006995..8071708013aa 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -537,7 +537,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "axis";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OW5QdQMPgWLlqGXW9Hi2y4Z4EVpTbNrbhN0Lra8zP4Q=";
-+    hash = "sha256-6Mxthf37PtJSWsi+Ok0zBezTJLPwVoc8S1ZdQE57BEI=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2024.3.2";
++  hassVersion = "2024.3.3";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -555,13 +555,13 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Am7uEmtLVuYqjCfsYIbjUyzvuWo4FY1WNjOh3D2OzLo=";
++    hash = "sha256-EutnNqENt1MTmbMe9vtSM+bM5PzvjsfMhpkwXdxWoeI=";
    };
  
-   postPatch = ''
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-OyNh3OPpngrncy3TUlVB3SCQJuS/9pkfNnZgLXaKXrc=";
++    hash = "sha256-9i8snvozDKgvcEQfk9KTYfqHxQbDBluvArXYVVnNvnA=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [

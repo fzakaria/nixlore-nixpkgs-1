@@ -1,28 +1,19 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "jgero" <jgero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
+Subject: Re: [PATCH 0/1] feat(uboot): add rock4cplus support
 Date: Sat, 23 Mar 2024 19:40:49 +0000
-Message-ID: <298149.rc1536682606@nixpkgs.nixlore.dev>
-In-Reply-To: <298149.rc1536680981@nixpkgs.nixlore.dev>
-References: <298149@nixpkgs.nixlore.dev> <298149.rc1536680981@nixpkgs.nixlore.dev>
+Message-ID: <298347.c2016584914@nixpkgs.nixlore.dev>
+In-Reply-To: <298347@nixpkgs.nixlore.dev>
+References: <298347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149#discussion_r1536682606
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298347#issuecomment-2016584914
+X-GitHub-Login: jgero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-+HUVnd21q2xln58UR1QS0UFCjlY0sbf79ZkvWbRCH7Q=";
-> +  };
-> +
-> +  launcher = writeScript "quarkus" ''
-> +    #! ${bash}/bin/bash
-> +
-> +    export CLASSPATH=@LIB@/quarkus-cli-${finalAttrs.version}-runner.jar
+> It looks like the boards are mostly in alphabetical order, so this one should be moved into the proper place as well.
+> 
+> Otherwise looks good.
 
-well, you reviewed it before my next push aha
-EDIT: never mind, i forgot to git add the file...
+Done :)

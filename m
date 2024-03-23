@@ -1,22 +1,24 @@
-From: "etrigan63" <etrigan63@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_hyprland_0.36.0_=E2=86=92_0.37.1?=
-Date: Sat, 23 Mar 2024 19:04:06 +0000
-Message-ID: <298422.c2016577198@nixpkgs.nixlore.dev>
-In-Reply-To: <298422@nixpkgs.nixlore.dev>
-References: <298422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvme-cli: 2.7.1 -> 2.8
+Date: Sat, 23 Mar 2024 19:06:12 +0000
+Message-ID: <298236.rc1536678448@nixpkgs.nixlore.dev>
+In-Reply-To: <298236.rc1536602019@nixpkgs.nixlore.dev>
+References: <298236@nixpkgs.nixlore.dev> <298236.rc1536602019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298422#issuecomment-2016577198
-X-GitHub-Login: etrigan63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298236#discussion_r1536678448
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-> 
-> Clearly you didn't.
-> 
-> #296446
+> diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
+> @@ -60,7 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    # mocked ioctl conflicts with the musl one: https://github.com/NixOS/nixpkgs/pull/263768#issuecomment-1782877974
+> -  doCheck = !stdenv.hostPlatform.isMusl;
+> +  # tests/sysfs is failing, so disable completely.
+> +  doCheck = false;
 
-I did. It did not occur to me to look at the closed ones as the nixpkgs search returns 0.36.0 in the unstable branch leading one to believe that no one had submitted an update request. What is the delay between PR merge and the search page reflecting the change?
-![image](https://github.com/NixOS/nixpkgs/assets/7347264/9731eb6a-e930-43b6-89a6-dfaa1e66aa2a)
+I thought about that as well. It probably does the job, but that way the patch always needs to be carried. That doesn't feel like a long-term solution.

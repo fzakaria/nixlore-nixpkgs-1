@@ -1,17 +1,19 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Megasync_and_megacmd_refuse_to_build,_because_package_?= =?utf-8?q?=E2=80=98freeimage-unstable-2021-11-01=E2=80=99_is_marked_as_in?= =?utf-8?q?secure?=
-Date: Sat, 23 Mar 2024 09:14:34 +0000
-Message-ID: <290949.c2016421594@nixpkgs.nixlore.dev>
-In-Reply-To: <290949@nixpkgs.nixlore.dev>
-References: <290949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CDI: Add `mount-nvidia-binaries` and `mount-nvidia-docker-1-directories` options
+Date: Sat, 23 Mar 2024 21:29:22 +0000
+Message-ID: <290979.c2016607627@nixpkgs.nixlore.dev>
+In-Reply-To: <290979@nixpkgs.nixlore.dev>
+References: <290979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290949#issuecomment-2016421594
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290979#issuecomment-2016607627
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not remove that package from your declarative config and install it imperatively using `nix-env` or `nix profile` with an older nixpkgs pin?
+@SomeoneSerge Please have a look when you can. I removed the `static` and `dynamic` distinction. I think it's also not worth it for the NixOS user in the end.
 
-Anyway this is starting to get off-topic. Can you discuss this more in a new issue or the discourse?
+It's now `hardware.nvidia-container-toolkit` only. I added a generic `mounts` attribute that is populated automatically if `mount-nvidia-executables` or `mount-nvidia-docker-1-directories` are true.
+
+Please, let me know if something is not idiomatic or if it could be improved. Thanks :)

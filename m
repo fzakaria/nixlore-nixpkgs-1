@@ -1,43 +1,41 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symfony-cli: 5.8.12 -> 5.8.13
-Date: Sat, 23 Mar 2024 11:12:18 +0000
-Message-ID: <298329.patch.e36d5c587e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <298329@nixpkgs.nixlore.dev>
-References: <298329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opcua-commander: init at 0.37.0
+Date: Sat, 23 Mar 2024 11:12:28 +0000
+Message-ID: <298088.rc1536615502@nixpkgs.nixlore.dev>
+In-Reply-To: <298088.patch.4eea91bac0d4@nixpkgs.nixlore.dev>
+References: <298088@nixpkgs.nixlore.dev> <298088.patch.4eea91bac0d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298329/commits/e36d5c587e0a14507e5f55486067f6c46cdc3c8e
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298088#discussion_r1536615502
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/symfony-cli/symfony-cli/compare/v5.8.12...v5.8.13
+> diff --git a/pkgs/by-name/op/opcua-commander/package.nix b/pkgs/by-name/op/opcua-commander/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    rev = version;
+> +    hash = "sha256-wQXSSNinY85Ti+D/zklYP2N8IP3OsN9xQNJuuQr4kVU=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-Ux1X/3sam9WHrTfqoWv1r9p3pJOs6BaeFsxHizAvjXA=";
+> +  nativeBuildInputs = [ esbuild typescript makeWrapper ];
+> +
+> +  buildPhase = "tsc -b && npx -y ${esbuild}/bin/esbuild --bundle --outfile=bin/bundle.js --external:blessed  --external:chalk --external:wrap-ansi --minify-syntax --sourcemap --platform=node lib/index.ts";
 
-Changelog: https://github.com/symfony-cli/symfony-cli/releases/tag/v5.8.13
----
- pkgs/by-name/sy/symfony-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
-index 90eb2aeece7c..a9133d6742f4 100644
---- a/pkgs/by-name/sy/symfony-cli/package.nix
-+++ b/pkgs/by-name/sy/symfony-cli/package.nix
-@@ -10,14 +10,14 @@
- 
- buildGoModule rec {
-   pname = "symfony-cli";
--  version = "5.8.12";
--  vendorHash = "sha256-ACK0JCaS1MOCgUi2DMEjIcKf/nMCcrdDyIdioBZv7qw=";
-+  version = "5.8.13";
-+  vendorHash = "sha256-OBXurPjyB2/JCQBna+tk0p3+n8gPoNLXCppXkII3ZUc=";
- 
-   src = fetchFromGitHub {
-     owner = "symfony-cli";
-     repo = "symfony-cli";
-     rev = "v${version}";
--    hash = "sha256-eH388JSy6+D1ZIXfuArdmwdBHqwVvZcb+tQXZ/CcsLo=";
-+    hash = "sha256-5fxvC+5XclHnPKZE0jt6fuWxa16uaxLH/PchlFQH7NI=";
-   };
- 
-   ldflags = [
+A bit more readable:
+```suggestion
+  buildPhase = ''
+    tsc -b && npx -y ${esbuild}/bin/esbuild \
+      --bundle \
+      --outfile=bin/bundle.js \
+      --external:blessed  \
+      --external:chalk \
+      --external:wrap-ansi \
+      --minify-syntax \
+      --sourcemap \
+      --platform=node \
+      lib/index.ts
+  '';
+```

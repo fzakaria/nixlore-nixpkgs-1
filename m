@@ -1,82 +1,72 @@
 From: "CodeRadu" <47945947+CodeRadu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] flipperzero-toolchain: init at 33
-Date: Sat, 23 Mar 2024 13:23:42 +0000
-Message-ID: <298361.patch.5d41ec0e9ca9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] ufbt: init at 0.2.5
+Date: Sat, 23 Mar 2024 13:23:43 +0000
+Message-ID: <298361.patch.feb323ff61c9@nixpkgs.nixlore.dev>
 In-Reply-To: <298361@nixpkgs.nixlore.dev>
 References: <298361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298361/commits/5d41ec0e9ca96a48041663dd92bbc6523d8c5443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298361/commits/feb323ff61c97b58ae637d7893a07a8df0470aa2
 X-GitHub-Login: CodeRadu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/flipperzero-toolchain/default.nix    | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/tools/misc/flipperzero-toolchain/default.nix
+ .../tools/build-managers/ufbt/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  5 ++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/ufbt/default.nix
 
-diff --git a/pkgs/development/tools/misc/flipperzero-toolchain/default.nix b/pkgs/development/tools/misc/flipperzero-toolchain/default.nix
+diff --git a/pkgs/development/tools/build-managers/ufbt/default.nix b/pkgs/development/tools/build-managers/ufbt/default.nix
 new file mode 100644
-index 000000000000..67a39bfa97b1
+index 000000000000..baeca64c16fb
 --- /dev/null
-+++ b/pkgs/development/tools/misc/flipperzero-toolchain/default.nix
-@@ -0,0 +1,43 @@
-+{ lib, stdenv, fetchurl, autoPatchelfHook, libgcc, libnsl, libxcrypt }:
++++ b/pkgs/development/tools/build-managers/ufbt/default.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, buildPythonPackage, fetchPypi, makeWrapper, setuptools, setuptools-git-versioning, flipperzero-toolchain }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "flipperzero-toolchain";
-+  version = "33";
++buildPythonPackage rec {
++  pname = "ufbt";
++  version = "0.2.5";
++  format = "pyproject";
 +
-+  src = fetchurl {
-+    url = "https://update.flipperzero.one/builds/toolchain/gcc-arm-none-eabi-12.3-x86_64-linux-flipper-${version}.tar.gz";
-+    sha256 = "1w9b6d0jglldmgaajczpn8f2i8brpwfwlzgsddxnqb0pk5hhs0jr";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1zxxiklijx9r4557iw6qnf1vhdzavs3i1rba4w9a4pzr56jkq0m5";
 +  };
 +
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
++  nativeBuildInputs = [ makeWrapper ];
 +
-+  buildInputs = [
-+    libgcc
-+    stdenv.cc.cc.lib # for libstdc++.so.6
-+    libnsl
-+    libxcrypt
-+  ];
++  propagatedBuildInputs = [ setuptools setuptools-git-versioning ];
 +
-+  sourceRoot = ".";
-+
-+  shellHook = ''
-+    export FBT_TOOLCHAIN_PATH=$out/opt/flipperzero-toolchain
++  postInstall = ''
++    wrapProgram $out/bin/ufbt \
++      --set FBT_TOOLCHAIN_PATH ${flipperzero-toolchain}/opt/flipperzero-toolchain
 +  '';
 +
-+  installPhase = ''
-+    mkdir -p $out/opt/flipperzero-toolchain/toolchain/x86_64-linux
-+    cp -r gcc-arm-none-eabi-12.3-x86_64-linux-flipper/* $out/opt/flipperzero-toolchain/toolchain/x86_64-linux
-+    cp -L ${libnsl}/lib/libnsl.so.3 $out/opt/flipperzero-toolchain/toolchain/x86_64-linux/lib/libnsl.so.2
-+    cp -L ${libxcrypt}/lib/libcrypt.so.2 $out/opt/flipperzero-toolchain/toolchain/x86_64-linux/lib/libcrypt.so.1
-+    ln -sf $out/opt/flipperzero-toolchain/toolchain/x86_64-linux $out/opt/flipperzero-toolchain/toolchain/current
-+  '';
-+
-+  meta = with lib; {
-+    description = "Toolchain for the flipperzero";
-+    homepage = "https://github.com/flipperdevices/flipperzero-toolchain";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ CodeRadu ];
-+  };
++  meta = with lib;
++    {
++      description = "uFBT is a cross-platform tool for building applications for Flipper Zero. It is a simplified version of Flipper Build Tool (FBT).";
++      mainProgram = "ufbt";
++      homepage = "https://github.com/flipperdevices/flipperzero-ufbt";
++      license = licenses.gpl3;
++      maintainers = with maintainers; [ CodeRadu ];
++    };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e16291ca8a49..ce8a0ef360fd 100644
+index ce8a0ef360fd..8a13832ebcd9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16151,6 +16151,8 @@ with pkgs;
+@@ -40586,6 +40586,11 @@ with pkgs;
  
-   remarkable2-toolchain = callPackage ../development/tools/misc/remarkable/remarkable2-toolchain { };
+   uacme = callPackage ../tools/admin/uacme { };
  
-+  flipperzero-toolchain = callPackage ../development/tools/misc/flipperzero-toolchain { };
++  ufbt = callPackage ../development/tools/build-managers/ufbt {
++    inherit (python3Packages)
++    buildPythonPackage setuptools setuptools-git-versioning;
++  };
 +
-   spicedb     = callPackage ../servers/spicedb { };
-   spicedb-zed = callPackage ../servers/spicedb/zed.nix { };
+   ufiformat = callPackage ../tools/system/ufiformat { };
  
+   ums = callPackage ../servers/ums { };

@@ -1,31 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "GameDungeon" <GameDungeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harfbuzz: fix changelog
-Date: Sat, 23 Mar 2024 21:55:12 +0000
-Message-ID: <298465.patch.b24823332a63@nixpkgs.nixlore.dev>
-In-Reply-To: <298465@nixpkgs.nixlore.dev>
-References: <298465@nixpkgs.nixlore.dev>
+Subject: Re: Orca Slicer: Crash after launch
+Date: Sat, 23 Mar 2024 21:57:11 +0000
+Message-ID: <298252.c2016613103@nixpkgs.nixlore.dev>
+In-Reply-To: <298252@nixpkgs.nixlore.dev>
+References: <298252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298465/commits/b24823332a639c8b9e6e346ae3071f4c6cfab2e4
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298252#issuecomment-2016613103
+X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/harfbuzz/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Deleting config made it work again. It seems what triggered the crash loop was me trying to connect to my printer at "3dprint.local" That probably still shouldn't be triggering a seg-fault. Notably it is still able to connect.
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 814b6042544c..72ec69bc177b 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = with lib; {
-     description = "An OpenType text shaping engine";
-     homepage = "https://harfbuzz.github.io/";
--    changelog = "https://github.com/harfbuzz/harfbuzz/raw/${version}/NEWS";
-+    changelog = "https://github.com/harfbuzz/harfbuzz/raw/${finalAttrs.version}/NEWS";
-     maintainers = [ maintainers.eelco ];
-     license = licenses.mit;
-     platforms = platforms.unix ++ platforms.windows;
+Edit: Despite being able to connect, I tried it again with proper http:// and that fixed it.

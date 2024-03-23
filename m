@@ -1,28 +1,16 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: 1.6.1 -> 1.7.3
-Date: Sat, 23 Mar 2024 02:11:56 +0000
-Message-ID: <297984.c2016308358@nixpkgs.nixlore.dev>
-In-Reply-To: <297984@nixpkgs.nixlore.dev>
-References: <297984@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: awscli2
+Date: Sat, 23 Mar 2024 02:41:28 +0000
+Message-ID: <298023.c2016316704@nixpkgs.nixlore.dev>
+In-Reply-To: <298023@nixpkgs.nixlore.dev>
+References: <298023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297984#issuecomment-2016308358
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298023#issuecomment-2016316704
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like darwin requires `xcrun` added to nativeBuildInputs. 
-Something like this probably.
-```nix
-++ lib.optionals (stdenv.isDarwin) [
-    xcbuild.xcrun
-  ]
-```
-
-EDIT: looks like it needs more. i'll try and fix it up for darwin and paste my patch here for you. 
-
-```bash
-xcrun metal -O2 -std=macos-metal2.4 -c -frecord-sources ../libhb/platform/macosx/shaders/bwdif_vt.metal -o libhb/platform/macosx/shaders/bwdif_vt.air;
-       > /nix/store/hbxknmypkd2lb0az1mvalxv99qs6yk2w-xcodebuild-0.1.2-pre/bin/xcrun: line 42: exec: metal: not found
-```
+Looks like upstream may be trying to avoid this version too for now, they made [this change](https://github.com/aws/aws-cli/commit/1fb4dacc44cf09be53fe73cd29fd955a2a331fb7) recently pinning it to `<=2.8.2`.
+Overriding the `python-dateutil` package to use `2.8.2` (and adding a substitution for `distro`'s version string and some test weirdness) seems to let it build -- @anthonyroussel maybe just worth doing that in your upgrade PR?

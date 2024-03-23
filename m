@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] url-parser: 2.0.2 -> 2.0.3
-Date: Sat, 23 Mar 2024 17:00:55 +0000
-Message-ID: <298263.merged.1711213255@nixpkgs.nixlore.dev>
-In-Reply-To: <298263@nixpkgs.nixlore.dev>
-References: <298263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-tui: 2.6.5 -> 2.6.6
+Date: Sat, 23 Mar 2024 17:01:15 +0000
+Message-ID: <298261.merged.1711213275@nixpkgs.nixlore.dev>
+In-Reply-To: <298261@nixpkgs.nixlore.dev>
+References: <298261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298261
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3098ac3e9fab257e45a83fcfd09a8c824132d4d.
+Merged into master as 9a486a935ff97f18cd1900ec521087588f77aefd.

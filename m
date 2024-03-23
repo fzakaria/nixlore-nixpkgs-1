@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] air: 1.49.0 -> 1.51.0
-Date: Sat, 23 Mar 2024 08:52:31 +0000
-Message-ID: <298313.patch.17a9163cd2f1@nixpkgs.nixlore.dev>
-In-Reply-To: <298313@nixpkgs.nixlore.dev>
-References: <298313@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/62] cargo-tally: Build with rustPackages_1_76
+Date: Sat, 23 Mar 2024 08:52:32 +0000
+Message-ID: <298312.patch.b98543ea4080@nixpkgs.nixlore.dev>
+In-Reply-To: <298312@nixpkgs.nixlore.dev>
+References: <298312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298313/commits/17a9163cd2f1f38735b1de364ff124a6d9ca9b80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298312/commits/b98543ea408071b5da9e780bdc907e1abf5be6ae
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/air/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/air/default.nix b/pkgs/development/tools/air/default.nix
-index bb2c13a2e11c..2ce9e3d06b2f 100644
---- a/pkgs/development/tools/air/default.nix
-+++ b/pkgs/development/tools/air/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "air";
--  version = "1.49.0";
-+  version = "1.51.0";
- 
-   src = fetchFromGitHub {
-     owner = "cosmtrek";
-     repo = "air";
-     rev = "v${version}";
--    hash = "sha256-6XQakQXGFMepX29KeiLlGM6EI8tiIfmKQuqZQXYNoto=";
-+    hash = "sha256-Vkg3QPUvhJphmZ7Ek3tuFnSEjfSy6LfctGMA07IufUU=";
-   };
- 
--  vendorHash = "sha256-vyuXmQEjy5kPk9cKosHx0JZSZxstYtCNyfLIlRt2bnk=";
-+  vendorHash = "sha256-dSu00NAq6hEOdJxXp+12UaUq32z53Wzla3/u+2nxqPw=";
- 
-    ldflags = [ "-s" "-w" "-X=main.airVersion=${version}" ];
- 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ccbc0d67669f..36eaf3978305 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17159,7 +17159,9 @@ with pkgs;
+   cargo-supply-chain = callPackage ../development/tools/rust/cargo-supply-chain { };
+   cargo-sweep = callPackage ../development/tools/rust/cargo-sweep { };
+   cargo-sync-readme = callPackage ../development/tools/rust/cargo-sync-readme { };
+-  cargo-tally = callPackage ../development/tools/rust/cargo-tally { };
++  cargo-tally = callPackage ../development/tools/rust/cargo-tally {
++    inherit (rustPackages_1_76) rustPlatform;
++  };
+   cargo-temp = callPackage ../development/tools/rust/cargo-temp { };
+   cargo-toml-lint = callPackage ../development/tools/rust/cargo-toml-lint { };
+   cargo-udeps = callPackage ../development/tools/rust/cargo-udeps {

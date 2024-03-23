@@ -1,44 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/62] cargo-deny: 0.14.17 -> 0.14.18
-Date: Sat, 23 Mar 2024 08:52:48 +0000
-Message-ID: <298312.patch.6c6f1d321114@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/62] cargo-udeps: Build with rustPackages_1_76
+Date: Sat, 23 Mar 2024 08:52:49 +0000
+Message-ID: <298312.patch.43f423e6d511@nixpkgs.nixlore.dev>
 In-Reply-To: <298312@nixpkgs.nixlore.dev>
 References: <298312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298312/commits/6c6f1d32111469f36f0161cd01ee800adb73d3ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298312/commits/43f423e6d511fe6d46b60d9b8af56d6cbb921846
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8eeefb6de1700c96fa753387a4f06b4b96d5bbd1)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
-index 5fb6e1adac4b..48906306ff37 100644
---- a/pkgs/development/tools/rust/cargo-deny/default.nix
-+++ b/pkgs/development/tools/rust/cargo-deny/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-deny";
--  version = "0.14.17";
-+  version = "0.14.18";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-deny";
-     rev = version;
--    hash = "sha256-ccj9BvvEtTsiV6jfrmLsQGDfem9f8L7rfCY8lK4cC+Y=";
-+    hash = "sha256-aVWr7YXGpRDItub4CaUg9LYxj9Nf0Pe1L0FUr9bJoG0=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6553dc443c27..3d6331d71f92 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17167,6 +17167,7 @@ with pkgs;
+   cargo-temp = callPackage ../development/tools/rust/cargo-temp { };
+   cargo-toml-lint = callPackage ../development/tools/rust/cargo-toml-lint { };
+   cargo-udeps = callPackage ../development/tools/rust/cargo-udeps {
++    inherit (rustPackages_1_76) rustPlatform;
+     inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
    };
- 
--  cargoHash = "sha256-pdVHBOxwhPgSl0+zoAobchxVkhtdx5/F/Rpp2uPx1K4=";
-+  cargoHash = "sha256-AD4WFM0yAIKgi9y8015qxukAa3YBJmPnkUhV7qp0quk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   cargo-ui = callPackage ../development/tools/rust/cargo-ui { };

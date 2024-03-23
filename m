@@ -1,19 +1,28 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/22] [Backport release-23.11]: cargo-* tools updates
-Date: Sat, 23 Mar 2024 08:22:48 +0000
-Message-ID: <298302.c2016409052@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2024 08:26:59 +0000
+Message-ID: <298302.c2016410235@nixpkgs.nixlore.dev>
 In-Reply-To: <298302@nixpkgs.nixlore.dev>
 References: <298302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298302#issuecomment-2016409052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298302#issuecomment-2016410235
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I removed all commits that touched attributes that do not build with the older rustc.
+Result of `nixpkgs-review pr 298302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am not 100% sure how to do a proper rebase against `staging-23.11` here without accidentially notifying a lot of people,... should I simply close this PR and open a new one against `staging-23.11` with the rebased commits?
+  10 packages built:
 
-Also, please review. (`nixpkgs-review` running, should post shortly).
+- cargo-audit
+- cargo-c
+- cargo-codspeed
+- cargo-cyclonedx
+- cargo-generate
+- cargo-llvm-cov
+- cargo-nextest
+- cargo-tauri
+- cargo-whatfeatures
+- cargo-zigbuild

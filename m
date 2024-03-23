@@ -1,133 +1,20 @@
-From: "devhell" <devhell@mailfresser.de>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libstrophe: move to by-name structure
-Date: Sat, 23 Mar 2024 14:14:03 +0000
-Message-ID: <298372.patch.ea4cb110c8b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libstrophe: move to by-name structure
+Date: Sat, 23 Mar 2024 14:16:42 +0000
+Message-ID: <298372.c2016507295@nixpkgs.nixlore.dev>
 In-Reply-To: <298372@nixpkgs.nixlore.dev>
 References: <298372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298372/commits/ea4cb110c8b3f4475db8514626e9745b0d440c7a
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298372#issuecomment-2016507295
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libstrophe/package.nix        | 43 +++++++++++++++++++
- .../libraries/libstrophe/default.nix          | 43 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 43 insertions(+), 45 deletions(-)
- create mode 100644 pkgs/by-name/li/libstrophe/package.nix
- delete mode 100644 pkgs/development/libraries/libstrophe/default.nix
+Oh no!
+I meant to say **commit**, not **PR**.
 
-diff --git a/pkgs/by-name/li/libstrophe/package.nix b/pkgs/by-name/li/libstrophe/package.nix
-new file mode 100644
-index 000000000000..880d468cae05
---- /dev/null
-+++ b/pkgs/by-name/li/libstrophe/package.nix
-@@ -0,0 +1,43 @@
-+{ lib, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+, libtool
-+, openssl
-+, expat
-+, pkg-config
-+, check
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libstrophe";
-+  version = "0.12.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "strophe";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "EDgdKJ7wqUoThy0t1r39p2lbn64uvTDoIqNCzhpWnZ8=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  buildInputs = [ openssl expat libtool check ];
-+
-+  dontDisableStatic = true;
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "A simple, lightweight C library for writing XMPP clients";
-+    longDescription = ''
-+      libstrophe is a lightweight XMPP client library written in C. It has
-+      minimal dependencies and is configurable for various environments. It
-+      runs well on both Linux, Unix, and Windows based platforms.
-+    '';
-+    homepage = "https://strophe.im/libstrophe/";
-+    license = with licenses; [ gpl3Only mit ];
-+    platforms = platforms.unix;
-+    broken = stdenv.isDarwin;
-+    maintainers = with maintainers; [ devhell flosse ];
-+  };
-+}
-+
-diff --git a/pkgs/development/libraries/libstrophe/default.nix b/pkgs/development/libraries/libstrophe/default.nix
-deleted file mode 100644
-index 880d468cae05..000000000000
---- a/pkgs/development/libraries/libstrophe/default.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{ lib, stdenv
--, fetchFromGitHub
--, autoreconfHook
--, libtool
--, openssl
--, expat
--, pkg-config
--, check
--}:
--
--stdenv.mkDerivation rec {
--  pname = "libstrophe";
--  version = "0.12.3";
--
--  src = fetchFromGitHub {
--    owner = "strophe";
--    repo = pname;
--    rev = version;
--    sha256 = "EDgdKJ7wqUoThy0t1r39p2lbn64uvTDoIqNCzhpWnZ8=";
--  };
--
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
--  buildInputs = [ openssl expat libtool check ];
--
--  dontDisableStatic = true;
--
--  doCheck = true;
--
--  meta = with lib; {
--    description = "A simple, lightweight C library for writing XMPP clients";
--    longDescription = ''
--      libstrophe is a lightweight XMPP client library written in C. It has
--      minimal dependencies and is configurable for various environments. It
--      runs well on both Linux, Unix, and Windows based platforms.
--    '';
--    homepage = "https://strophe.im/libstrophe/";
--    license = with licenses; [ gpl3Only mit ];
--    platforms = platforms.unix;
--    broken = stdenv.isDarwin;
--    maintainers = with maintainers; [ devhell flosse ];
--  };
--}
--
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6893dcfabdc3..415831c5913c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23078,8 +23078,6 @@ with pkgs;
- 
-   libstroke = callPackage ../development/libraries/libstroke { };
- 
--  libstrophe = callPackage ../development/libraries/libstrophe { };
--
-   libspatialaudio = callPackage ../development/libraries/libspatialaudio { };
- 
-   libspatialindex = callPackage ../development/libraries/libspatialindex { };
+I always conflate this, my apologies.
+
+Well, since we are here, just plug the bump as a next commit.

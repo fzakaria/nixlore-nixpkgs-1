@@ -1,50 +1,78 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mycelium: description updates
-Date: Sat, 23 Mar 2024 11:37:45 +0000
-Message-ID: <298336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mycelium: description updates
+Date: Sat, 23 Mar 2024 11:37:46 +0000
+Message-ID: <298336.patch.21721e419617@nixpkgs.nixlore.dev>
+In-Reply-To: <298336@nixpkgs.nixlore.dev>
+References: <298336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298336/commits/21721e41961719c2db003dfaf4d037a91c3d510f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
  - Slight rewordings and typo fixes.
- - Use documentation prefixes for addresses, rather than 1.2.3.4, and add IPv6 examples.
+ - Use documentation prefixes for addresses, rather than 1.2.3.4, and
+   add IPv6 examples.
  - Fix description for `keyFile` (`/var/lib/mycelium/key{,.bin}`).
  - Some formatting by my editor
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/networking/mycelium.nix  | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298336
-base-commit: a98cfd17a8dd3cd7ec6e5a6e6efefe197e63bc83
+diff --git a/nixos/modules/services/networking/mycelium.nix b/nixos/modules/services/networking/mycelium.nix
+index 71ff8d1dd9af..9c4bca7c6861 100644
+--- a/nixos/modules/services/networking/mycelium.nix
++++ b/nixos/modules/services/networking/mycelium.nix
+@@ -9,17 +9,23 @@ in
+     peers = lib.mkOption {
+       type = lib.types.listOf lib.types.str;
+       description = ''
+-        List of peers to connect to in the format quic://1.2.3.4:9651.
+-        If addHostedPublicNodes is set to true, the hosted public nodes will be added to this list.
++        List of peers to connect to, in the formats:
++         - `quic://[2001:0db8::1]:9651`
++         - `quic://192.0.2.1:9651`
++         - `tcp://[2001:0db8::1]:9651`
++         - `tcp://192.0.2.1:9651`
++
++        If addHostedPublicNodes is set to true, the hosted public nodes will also be added.
+       '';
+-      default = [];
++      default = [ ];
+     };
+     keyFile = lib.mkOption {
+       type = lib.types.nullOr lib.types.path;
+       default = null;
+       description = ''
+-        optional path to a keyFile, if unset the default location (/var/lib/mycelium/key) will be used
+-        If this key does not exist, it will be generated
++        Optional path to a file containing the mycelium key material.
++        If unset, the default location (`/var/lib/mycelium/key.bin`) will be used.
++        If no key exist at this location, it will be generated on startup.
+       '';
+     };
+     openFirewall = lib.mkOption {
+@@ -37,7 +43,7 @@ in
+       type = lib.types.bool;
+       default = true;
+       description = ''
+-        add the hosted peers from https://github.com/threefoldtech/mycelium#hosted-public-nodes
++        Adds the hosted peers from https://github.com/threefoldtech/mycelium#hosted-public-nodes.
+       '';
+     };
+   };
+@@ -79,9 +85,10 @@ in
+             "--key-file \${CREDENTIALS_DIRECTORY}/keyfile" else
+             "--key-file %S/mycelium/key.bin"
+           )
+-          "--tun-name" "mycelium"
++          "--tun-name"
++          "mycelium"
+         ] ++
+-          (lib.optional (cfg.addHostedPublicNodes || cfg.peers != []) "--peers")
++        (lib.optional (cfg.addHostedPublicNodes || cfg.peers != [ ]) "--peers")
+         ++ cfg.peers ++ (lib.optionals cfg.addHostedPublicNodes [
+           "tcp://188.40.132.242:9651" # DE 01
+           "tcp://[2a01:4f8:221:1e0b::2]:9651"

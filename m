@@ -1,33 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libressl: 3.8.2 -> 3.8.3
-Date: Sat, 23 Mar 2024 21:32:57 +0000
-Message-ID: <298460.patch.449d50ab3606@nixpkgs.nixlore.dev>
-In-Reply-To: <298460@nixpkgs.nixlore.dev>
-References: <298460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
+Date: Sat, 23 Mar 2024 21:35:35 +0000
+Message-ID: <298149.r1956437937@nixpkgs.nixlore.dev>
+In-Reply-To: <298149@nixpkgs.nixlore.dev>
+References: <298149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298460/commits/449d50ab360688cb8ef471392bbe18f4a5dbc2b7
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149#pullrequestreview-1956437937
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.8.3-relnotes.txt
----
- pkgs/development/libraries/libressl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 740d84072d1e..6ab33b9e4ccf 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -111,7 +111,7 @@ in {
-   };
- 
-   libressl_3_8 = generic {
--    version = "3.8.2";
--    hash = "sha256-bUuNW7slofgzZjnlbsUIgFLUOpUlZpeoXEzpEyPCWVQ=";
-+    version = "3.8.3";
-+    hash = "sha256-pl9A4+9uPJRRyDGObyxFTDZ+Z/CcDN4YSXMaTW7McnI=";
-   };
- }
+Result of `nixpkgs-review pr 298149` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- quarkus
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

@@ -1,27 +1,15 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manim-slides: init at 5.1.3
-Date: Sat, 23 Mar 2024 09:35:38 +0000
-Message-ID: <298198.rc1536603702@nixpkgs.nixlore.dev>
-In-Reply-To: <298198.patch.0eb24887c80c@nixpkgs.nixlore.dev>
-References: <298198@nixpkgs.nixlore.dev> <298198.patch.0eb24887c80c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdin-cli: 3.18.0 -> 3.19.0
+Date: Sat, 23 Mar 2024 09:36:58 +0000
+Message-ID: <298250.merged.1711186618@nixpkgs.nixlore.dev>
+In-Reply-To: <298250@nixpkgs.nixlore.dev>
+References: <298250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298198#discussion_r1536603702
-X-GitHub-Login: soispha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298250
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/manim-slides/default.nix b/pkgs/development/python-modules/manim-slides/default.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +    ffmpeg
-> +    # This could also be manimgl, but that is not (yet) packaged
-> +    manim
-> +  ] ++ (if ! withGui then [ ipython ] else [ ]);
-> +
-> +  pythonImportsCheck = [ "manim_slides" ];
-> +
-> +  meta = with lib; {
-
-Add `changelog` and `mainProgram`
+Merged into master as 8cbe6a07fb5311f6796078d4064c7058fc8a9859.

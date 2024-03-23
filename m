@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/22] cargo-audit: 0.19.0 -> 0.20.0
-Date: Sat, 23 Mar 2024 07:41:00 +0000
-Message-ID: <298302.patch.798c21d31058@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/22] cargo-llvm-cov: 0.6.7 -> 0.6.8
+Date: Sat, 23 Mar 2024 07:41:01 +0000
+Message-ID: <298302.patch.2fb118c87338@nixpkgs.nixlore.dev>
 In-Reply-To: <298302@nixpkgs.nixlore.dev>
 References: <298302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298302/commits/798c21d31058d95f8ebf3f78260164a7099f0f2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298302/commits/2fb118c87338cd4ecadfc6147217cb6243ddcd93
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b660c6fdb96fed8794f7430bca888e3cfa554aa9)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+(cherry picked from commit fb8e5de27339bf3858c88bab9a847f6e0baad2db)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-audit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-audit/default.nix b/pkgs/development/tools/rust/cargo-audit/default.nix
-index 953368575c58..a1268e9fb318 100644
---- a/pkgs/development/tools/rust/cargo-audit/default.nix
-+++ b/pkgs/development/tools/rust/cargo-audit/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+index a00376acb98c..7b5e1892384d 100644
+--- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
++++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+@@ -26,7 +26,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-audit";
--  version = "0.19.0";
-+  version = "0.20.0";
+ let
+   pname = "cargo-llvm-cov";
+-  version = "0.6.7";
++  version = "0.6.8";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-NPRtSoITOS9i/v9hgdULVSmLaFbXZZeoO4SdqqANDxk=";
-+    hash = "sha256-hzy+AVWGWzWYupllrLSryoi4rXPM0+G6WBlRbf03xA8=";
+   owner = "taiki-e";
+   homepage = "https://github.com/${owner}/${pname}";
+@@ -37,7 +37,7 @@ let
+   cargoLock = fetchurl {
+     name = "Cargo.lock";
+     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
+-    sha256 = "sha256-2DjHXZ80sqr5uNqTwoECdzU1dxtu3hw9wJLA1XZq02Y=";
++    sha256 = "sha256-rvu18Sbbc8R85NEgSGYDGOsRlfSzu9l8yTlheJa7kbo=";
+     downloadToTemp = true;
+     postFetch = ''
+       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
+@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
+     inherit owner;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-wvyiIJd448EjqtBjrzS8XcWJerRSBctggwTZA0ku7pU=";
++    sha256 = "sha256-KJmZ97YdIdn86Ty9alQV+nw/dDrMPxKoNHv1pO378Wg=";
+     leaveDotGit = true;
    };
  
--  cargoHash = "sha256-cQ2ZEZJ7PgNUxzZXR9Of1R5v2wu1b3xOlENu1DZU/rQ=";
-+  cargoHash = "sha256-OOkJGdqEHNVbgZZIjQupGaSs4tB52b7kPGLKELUocn4=";
+@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage {
+     cp ${cargoLock} source/Cargo.lock
+   '';
  
-   nativeBuildInputs = [
-     pkg-config
+-  cargoSha256 = "sha256-TMBKsZsIPw42ZHVcUnwsTzJseD+6Z3o+ZlB2FzbjnBY=";
++  cargoSha256 = "sha256-JwdEuOj3ftHT6J6mYc8DBrweMixUKk/h/xWWbJCqSE0=";
+ 
+   # `cargo-llvm-cov` reads these environment variables to find these binaries,
+   # which are needed to run the tests

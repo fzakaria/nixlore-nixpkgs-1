@@ -1,12 +1,12 @@
 From: "Gavin Zhao" <git@gzgz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] rocmPackages: extend clr ISA compatibility
-Date: Sat, 23 Mar 2024 15:46:48 +0000
-Message-ID: <298388.patch.f1367529e9c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] rocmPackages: extend tensile ISA compatibility
+Date: Sat, 23 Mar 2024 15:46:49 +0000
+Message-ID: <298388.patch.d6adc4b1d415@nixpkgs.nixlore.dev>
 In-Reply-To: <298388@nixpkgs.nixlore.dev>
 References: <298388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298388/commits/f1367529e9c92acb1cc1a431dae39440a045c64f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298388/commits/d6adc4b1d41559e3d46c88cd0fd941f9f4f063f3
 X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Gavin Zhao <git@gzgz.dev>
 ---
- pkgs/development/rocm-modules/6/clr/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../rocm-modules/6/tensile/default.nix            | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
-index f2a0ea5c5d44..3c8d20fb393a 100644
---- a/pkgs/development/rocm-modules/6/clr/default.nix
-+++ b/pkgs/development/rocm-modules/6/clr/default.nix
-@@ -111,8 +111,16 @@ in stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/ROCm/clr/commit/77c581a3ebd47b5e2908973b70adea66891159ee.patch";
-       hash = "sha256-auBedbd7rghlKav7A9V6l64J7VmtE9GizIdi5gWj+fs=";
-     })
--    ./0001-Improve-hipamd-compat-check.patch
--    ./0001-improve-rocclr-isa-compatibility-check.patch
-+    (fetchpatch {
-+      name = "Improve-hipamd-compat-check.patch";
-+      url = "https://github.com/GZGavinZhao/clr/commit/f52172a0767f88bf386dc615a3354156d023bdb8.patch";
-+      hash = "sha256-kbEeJsQgAxbNfBCPB2Jny4z526UAnIxHNQLGsD2iFvg=";
-+    })
-+    (fetchpatch {
-+      name = "improve-rocclr-isa-compatibility-check.patch";
-+      url = "https://github.com/GZGavinZhao/clr/commit/2783c57b0f225ad8bc553e2d244837d57d8375bc.patch";
-+      hash = "sha256-uQMex3gT/LqgQeMETbldpVODWorGLD/YMgjdwHlhd+M=";
-+    })
+diff --git a/pkgs/development/rocm-modules/6/tensile/default.nix b/pkgs/development/rocm-modules/6/tensile/default.nix
+index af33fd789e84..410264a235ee 100644
+--- a/pkgs/development/rocm-modules/6/tensile/default.nix
++++ b/pkgs/development/rocm-modules/6/tensile/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , rocmUpdateScript
+ , buildPythonPackage
+ , pytestCheckHook
+@@ -34,6 +35,14 @@ buildPythonPackage rec {
+     joblib
    ];
  
-   postPatch = ''
++  patches = [
++    (fetchpatch {
++      name = "Extend-Tensile-HIP-ISA-compatibility.patch";
++      url = "https://github.com/GZGavinZhao/Tensile/commit/855cb15839849addb0816a6dde45772034a3e41f.patch";
++      hash = "sha256-d+fVf/vz+sxGqJ96vuxe0jRMgbC5K6j5FQ5SJ1e3Sl8=";
++    })
++  ];
++
+   doCheck = false; # Too many errors, not sure how to set this up properly
+ 
+   nativeCheckInputs = [
+@@ -42,9 +51,9 @@ buildPythonPackage rec {
+     rocminfo
+   ];
+ 
+-  preCheck = ''
+-    export ROCM_PATH=${rocminfo}
+-  '';
++  env = {
++    ROCM_PATH = rocminfo;
++  };
+ 
+   pythonImportsCheck = [ "Tensile" ];
+ 

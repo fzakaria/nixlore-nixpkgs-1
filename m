@@ -1,17 +1,19 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diagon: init at 1.1.158
-Date: Sat, 23 Mar 2024 11:09:09 +0000
-Message-ID: <297736.r1956363067@nixpkgs.nixlore.dev>
-In-Reply-To: <297736@nixpkgs.nixlore.dev>
-References: <297736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decker: 1.39 -> 1.41
+Date: Sat, 23 Mar 2024 11:15:03 +0000
+Message-ID: <297793.c2016456245@nixpkgs.nixlore.dev>
+In-Reply-To: <297793@nixpkgs.nixlore.dev>
+References: <297793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297736#pullrequestreview-1956363067
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297793#issuecomment-2016456245
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 297793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+  1 package built:
+
+- decker

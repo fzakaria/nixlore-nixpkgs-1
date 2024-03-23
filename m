@@ -1,47 +1,26 @@
-From: "Filip Czaplicki" <github@starsep.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lazygit: 0.40.2 -> 0.41.0
-Date: Sat, 23 Mar 2024 12:32:21 +0000
-Message-ID: <298343.patch.97cd571db8f9@nixpkgs.nixlore.dev>
-In-Reply-To: <298343@nixpkgs.nixlore.dev>
-References: <298343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opcua-commander: init at 0.37.0
+Date: Sat, 23 Mar 2024 12:32:33 +0000
+Message-ID: <298088.r1956373035@nixpkgs.nixlore.dev>
+In-Reply-To: <298088@nixpkgs.nixlore.dev>
+References: <298088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298343/commits/97cd571db8f913c300d8d81801d2bed93b5d2a55
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298088#pullrequestreview-1956373035
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/lazygit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
-index 97233ab11582..4ed99c20ebf7 100644
---- a/pkgs/development/tools/lazygit/default.nix
-+++ b/pkgs/development/tools/lazygit/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "lazygit";
--  version = "0.40.2";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-xj5WKAduaJWA3NhWuMsF5EXF91+NTGAXkbdhpeFqLxE=";
-+    hash = "sha256-Ok6QnXw3oDeSzBekft8cDXM/YsADgF1NZznfNoGNvck=";
-   };
- 
-   vendorHash = null;
-@@ -25,7 +25,7 @@ buildGoModule rec {
-     homepage = "https://github.com/jesseduffield/lazygit";
-     changelog = "https://github.com/jesseduffield/lazygit/releases/tag/v${version}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ Br1ght0ne equirosa paveloom ];
-+    maintainers = with maintainers; [ Br1ght0ne equirosa paveloom starsep ];
-     mainProgram = "lazygit";
-   };
- }
+Result of `nixpkgs-review pr 298088` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- opcua-commander
+
+Works for me:
+https://github.com/NixOS/nixpkgs/assets/688044/d718f76b-9b0b-4818-9965-0cade7c171df
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

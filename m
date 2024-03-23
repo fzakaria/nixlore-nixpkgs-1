@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GameDungeon" <GameDungeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redlib: init at 0.31.0
-Date: Sat, 23 Mar 2024 16:38:45 +0000
-Message-ID: <292645.r1956405021@nixpkgs.nixlore.dev>
-In-Reply-To: <292645@nixpkgs.nixlore.dev>
-References: <292645@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch and causes the user environment to become unresponsive.
+Date: Sat, 23 Mar 2024 16:41:15 +0000
+Message-ID: <292690.c2016543181@nixpkgs.nixlore.dev>
+In-Reply-To: <292690@nixpkgs.nixlore.dev>
+References: <292690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292645#pullrequestreview-1956405021
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292690#issuecomment-2016543181
+X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Maybe, but I get the error message in a lot of other applications too, and they still work. For example lutris.

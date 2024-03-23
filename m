@@ -1,48 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "x10an14" <x10an14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/22] cargo-tauri: 1.6.0 -> 1.6.1
-Date: Sat, 23 Mar 2024 07:40:53 +0000
-Message-ID: <298302.patch.033281b02353@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/22] cargo-cyclonedx: 0.3.8 -> 0.4.1
+Date: Sat, 23 Mar 2024 07:40:54 +0000
+Message-ID: <298302.patch.6dd6bdcdf8cf@nixpkgs.nixlore.dev>
 In-Reply-To: <298302@nixpkgs.nixlore.dev>
 References: <298302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298302/commits/033281b02353fafef551267462578ca2895e4465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298302/commits/6dd6bdcdf8cf1a7d37725d232c05e8e5e8dedf37
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb5df569a593297401ae3a0eb6653826907f91f3)
+@Co-authored-by: @Reasonable-Solutions <carl.hedgren@nav.no>
+
+(cherry picked from commit 99df6a7a5474b80edc5cf7f6a377964889d8c2fe)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-tauri/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-cyclonedx/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-tauri/default.nix b/pkgs/development/tools/rust/cargo-tauri/default.nix
-index d8c43627b2dc..870285879d76 100644
---- a/pkgs/development/tools/rust/cargo-tauri/default.nix
-+++ b/pkgs/development/tools/rust/cargo-tauri/default.nix
-@@ -17,20 +17,20 @@ let
- in
+diff --git a/pkgs/development/tools/rust/cargo-cyclonedx/default.nix b/pkgs/development/tools/rust/cargo-cyclonedx/default.nix
+index c8769abc8a68..acfd450f209a 100644
+--- a/pkgs/development/tools/rust/cargo-cyclonedx/default.nix
++++ b/pkgs/development/tools/rust/cargo-cyclonedx/default.nix
+@@ -12,16 +12,16 @@
+ 
  rustPlatform.buildRustPackage rec {
-   pname = "tauri";
--  version = "1.6.0";
-+  version = "1.6.1";
+   pname = "cargo-cyclonedx";
+-  version = "0.3.8";
++  version = "0.4.1";
  
    src = fetchFromGitHub {
-     owner = "tauri-apps";
-     repo = pname;
-     rev = "tauri-v${version}";
--    hash = "sha256-0LKkGpbDT6bRzoggDmTmSB8UaT11OME7OXsr+M67WVU=";
-+    hash = "sha256-P0/c9GTQRdErwE3/uuZpMqiTl/nFGSaHoWGRtBDjc8M=";
+     owner = "CycloneDX";
+     repo = "cyclonedx-rust-cargo";
+     rev = "${pname}-${version}";
+-    hash = "sha256-6XW8aCXepbVnTubbM4sfRIC87uYSCEbuj+jJcPayEEU=";
++    hash = "sha256-JrusJsMjaWAsWAssU+q87BCH2ouLfthIw47ypwBkR9o=";
    };
  
-   # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
-   # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
-   sourceRoot = "${src.name}/tooling/cli";
+-  cargoHash = "sha256-BG/vfa5L6Iibfon3A5TP8/K8jbJsWqc+axdvIXc7GmM=";
++  cargoHash = "sha256-QzEojbwBF7s3C+LlFWle0+8DVtyEljuqAcMAyRJqFcs=";
  
--  cargoHash = "sha256-0GJrQQsHcl/7co2hSYHgBWX3NqJwbbnBAj3zdAjA4r8=";
-+  cargoHash = "sha256-+uRjitfaSbjsO1yO5NL3gw+qjx4neiht3BDvWltogX0=";
- 
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [ glibc libsoup cairo gtk3 webkitgtk ]
-     ++ lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];
+   nativeBuildInputs = [
+     pkg-config

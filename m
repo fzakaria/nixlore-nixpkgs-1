@@ -1,15 +1,15 @@
 From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] refind: add runtime dependencies
-Date: Sat, 23 Mar 2024 23:06:38 +0000
-Message-ID: <294997.merged.1711235198@nixpkgs.nixlore.dev>
-In-Reply-To: <294997@nixpkgs.nixlore.dev>
-References: <294997@nixpkgs.nixlore.dev>
+Subject: Re: refind is packaged without efibootmgr
+Date: Sat, 23 Mar 2024 23:06:40 +0000
+Message-ID: <294934.closed.1711235200@nixpkgs.nixlore.dev>
+In-Reply-To: <294934@nixpkgs.nixlore.dev>
+References: <294934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294934
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fddf12bad77fce1067364d0ddd6ce0ca99f22c0.
+Closed.

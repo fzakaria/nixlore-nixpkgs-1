@@ -1,28 +1,47 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
-Date: Sat, 23 Mar 2024 20:21:29 +0000
-Message-ID: <298149.rc1536687526@nixpkgs.nixlore.dev>
-In-Reply-To: <298149.rc1536685310@nixpkgs.nixlore.dev>
-References: <298149@nixpkgs.nixlore.dev> <298149.rc1536685310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add i3ipc-gjs
+Date: Sat, 23 Mar 2024 20:26:38 +0000
+Message-ID: <298106.rc1536688126@nixpkgs.nixlore.dev>
+In-Reply-To: <298106.patch.10cc1b95f0c0@nixpkgs.nixlore.dev>
+References: <298106@nixpkgs.nixlore.dev> <298106.patch.10cc1b95f0c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149#discussion_r1536687526
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298106#discussion_r1536688126
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/i3/i3ipc-gjs/package.nix b/pkgs/by-name/i3/i3ipc-gjs/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
-> +    hash = "sha256-+HUVnd21q2xln58UR1QS0UFCjlY0sbf79ZkvWbRCH7Q=";
-> +  };
-> +
-> +  launcher = writeScript "quarkus" ''
-> +    #! ${bash}/bin/bash
+> +  fetchFromGitHub,
+> +  autoconf,
+> +  automake,
+> +  gjs,
+> +  i3ipc-glib,
+> +  pkg-config,
+> +  which,
+> +}:
 
-I saw that makewrapper could do the trick without having to export vars. But as quarkus cli requires openjdk, is it a good idea to use it ?
-EDIT: quarkus-cli in itself does not need jdk.
+```suggestion
+{ stdenv
+, lib
+, fetchFromGitHub
+, autoconf
+, automake
+, gjs
+, i3ipc-glib
+, pkg-config
+, which
+}:
+```
+See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#syntax:
+
+> but if they don't fit on one line they're written as:
+> 
+> { arg1, arg2, arg3
+> , arg4, ...
+> , # Some comment...
+>   argN
+> }:

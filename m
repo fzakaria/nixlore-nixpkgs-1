@@ -1,19 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resholve: 0.9.1 -> 0.10.1, ongoing cross fixes
-Date: Sat, 23 Mar 2024 05:09:44 +0000
-Message-ID: <297626.r1956306751@nixpkgs.nixlore.dev>
-In-Reply-To: <297626@nixpkgs.nixlore.dev>
-References: <297626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbtemulator: init at 1.22.0
+Date: Sat, 23 Mar 2024 05:17:24 +0000
+Message-ID: <298044.c2016355673@nixpkgs.nixlore.dev>
+In-Reply-To: <298044@nixpkgs.nixlore.dev>
+References: <298044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297626#pullrequestreview-1956306751
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298044#issuecomment-2016355673
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Does it still fail for you now?
 
-I think this should be good, yeah. Haven't really looked at the Oil bits but I trust you on those.
-
-Reviewed-by: K900 <K900@users.noreply.github.com>
+Strange. It builds for me fine now!

@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_warp-terminal_v0.2024.03.12.08.02.stable=5F?= =?utf-8?q?01_=E2=86=92_v0.2024.03.19.08.01?=
-Date: Sat, 23 Mar 2024 09:06:13 +0000
-Message-ID: <297943.closed.1711184773@nixpkgs.nixlore.dev>
-In-Reply-To: <297943@nixpkgs.nixlore.dev>
-References: <297943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-xfce-icon-theme: 0.18 -> 0.19
+Date: Sat, 23 Mar 2024 10:32:33 +0000
+Message-ID: <298024.merged.1711189953@nixpkgs.nixlore.dev>
+In-Reply-To: <298024@nixpkgs.nixlore.dev>
+References: <298024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297943
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298024
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 783d86af14fa3fbee60f2e9a2ddca95bd02251cc.

@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "roxterm: 3.14.3 -> 3.15.0"
-Date: Sat, 23 Mar 2024 15:28:35 +0000
-Message-ID: <296778.merged.1711207715@nixpkgs.nixlore.dev>
-In-Reply-To: <296778@nixpkgs.nixlore.dev>
-References: <296778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docuum: init at 0.23.1
+Date: Sat, 23 Mar 2024 16:00:17 +0000
+Message-ID: <296729.rc1536654083@nixpkgs.nixlore.dev>
+In-Reply-To: <296729.patch.94d6d4e93a3c@nixpkgs.nixlore.dev>
+References: <296729@nixpkgs.nixlore.dev> <296729.patch.94d6d4e93a3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296778
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296729#discussion_r1536654083
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4949d1917d6fd49609a4c27685f16943d8f6179c.
+> diff --git a/nixos/modules/services/admin/docuum.nix b/nixos/modules/services/admin/docuum.nix
+> @@ -0,0 +1,37 @@
+> +{ config, pkgs, lib, ... }:
+> +
+> +with lib;
+
+Inherit what you need instead of using the global with.

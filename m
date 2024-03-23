@@ -1,17 +1,17 @@
-From: "nyanotech" <nyanotech@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proxmark3: 4.18218 -> 4.18341
-Date: Sat, 23 Mar 2024 08:27:17 +0000
-Message-ID: <297670.r1956342511@nixpkgs.nixlore.dev>
-In-Reply-To: <297670@nixpkgs.nixlore.dev>
-References: <297670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-xfce-icon-theme: 0.18 -> 0.19
+Date: Sat, 23 Mar 2024 08:52:59 +0000
+Message-ID: <298024.r1956346113@nixpkgs.nixlore.dev>
+In-Reply-To: <298024@nixpkgs.nixlore.dev>
+References: <298024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297670#pullrequestreview-1956342511
-X-GitHub-Login: nyanotech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298024#pullrequestreview-1956346113
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: nyanotech <nyanotech@users.noreply.github.com>
+Reviewed-by: romildo <romildo@users.noreply.github.com>

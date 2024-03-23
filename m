@@ -1,31 +1,29 @@
 From: "Naxdy" <xnaxdy@hydra-development.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pysimplegui: change license to unfree
-Date: Sat, 23 Mar 2024 18:08:58 +0000
-Message-ID: <298413.patch.91238caafb3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pysimplegui: mark as broken
+Date: Sat, 23 Mar 2024 18:08:59 +0000
+Message-ID: <298413.patch.642b9fc72b7c@nixpkgs.nixlore.dev>
 In-Reply-To: <298413@nixpkgs.nixlore.dev>
 References: <298413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298413/commits/91238caafb3ecf0c91fbb19dbc36da932bfbd443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298413/commits/642b9fc72b7c08d47ab0f8b01c5982d956e109bc
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysimplegui/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pysimplegui/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pysimplegui/default.nix b/pkgs/development/python-modules/pysimplegui/default.nix
-index 30e5de7abd8d..a3ec40cc80cf 100644
+index a3ec40cc80cf..58deefb4f3d3 100644
 --- a/pkgs/development/python-modules/pysimplegui/default.nix
 +++ b/pkgs/development/python-modules/pysimplegui/default.nix
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python GUIs for Humans";
+@@ -31,5 +31,6 @@ buildPythonPackage rec {
      homepage = "https://github.com/PySimpleGUI/PySimpleGUI";
--    license = licenses.lgpl3Plus;
-+    license = licenses.unfree;
+     license = licenses.unfree;
      maintainers = with maintainers; [ lucasew ];
++    broken = true; # update to v5 broke the package, it now needs rsa and is trying to access an X11 socket?
    };
  }

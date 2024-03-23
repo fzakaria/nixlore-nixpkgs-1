@@ -1,51 +1,20 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.psd-tools: fix build
-Date: Sat, 23 Mar 2024 21:22:04 +0000
-Message-ID: <298456.patch.8b681a029511@nixpkgs.nixlore.dev>
-In-Reply-To: <298456@nixpkgs.nixlore.dev>
-References: <298456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] webex: 43.11.0.27795 -> 43.11.0.28947
+Date: Sat, 23 Mar 2024 21:27:43 +0000
+Message-ID: <298457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298456/commits/8b681a0295115e499f126e28fc4b851bf2afa680
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298457
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use cython_3 instead of cython; and
-- Add pytest-cov as a native check input.
----
- pkgs/development/python-modules/psd-tools/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #296095.
 
-diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
-index f9a59e620d90..b5d3f01a4441 100644
---- a/pkgs/development/python-modules/psd-tools/default.nix
-+++ b/pkgs/development/python-modules/psd-tools/default.nix
-@@ -11,7 +11,8 @@
- , aggdraw
- , pytestCheckHook
- , ipython
--, cython
-+, cython_3
-+, pytest-cov
- }:
- 
- buildPythonPackage rec {
-@@ -29,7 +30,7 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [
--    cython
-+    cython_3
-   ];
- 
-   propagatedBuildInputs = [
-@@ -45,6 +46,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pytest-cov
-   ];
- 
-   pythonImportsCheck = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298457
+base-commit: ebbe1c1299faf63fffdf1e2a6ebfe43c56b2e691

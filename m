@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hubble: 0.13.0 -> 0.13.2
-Date: Sat, 23 Mar 2024 00:38:29 +0000
-Message-ID: <298178.merged.1711154309@nixpkgs.nixlore.dev>
-In-Reply-To: <298178@nixpkgs.nixlore.dev>
-References: <298178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: 2024.3.1 -> 2024.3.2
+Date: Sat, 23 Mar 2024 00:39:31 +0000
+Message-ID: <298109.merged.1711154371@nixpkgs.nixlore.dev>
+In-Reply-To: <298109@nixpkgs.nixlore.dev>
+References: <298109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298178
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298109
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93ff3ab2e11275b78bb9c40166586e6dc3cccf15.
+Merged into master as 8a42eb940f5c4cadd02e2848753e0e2f4a213d7e.

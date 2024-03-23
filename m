@@ -1,49 +1,67 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qpoases: init at 3.2.1
-Date: Sat, 23 Mar 2024 10:07:41 +0000
-Message-ID: <298325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qpoases: init at 3.2.1
+Date: Sat, 23 Mar 2024 10:07:42 +0000
+Message-ID: <298325.patch.840f9efd770a@nixpkgs.nixlore.dev>
+In-Reply-To: <298325@nixpkgs.nixlore.dev>
+References: <298325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298325/commits/840f9efd770a30e7dd9d07981e5c9bb0c55d11be
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add https://github.com/coin-or/qpOASES
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qp/qpoases/package.nix | 42 +++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/qp/qpoases/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298325
-base-commit: b025595eb95b5c6ea0f29299e561fe57ff838cdc
+diff --git a/pkgs/by-name/qp/qpoases/package.nix b/pkgs/by-name/qp/qpoases/package.nix
+new file mode 100644
+index 000000000000..5dec04c6aee7
+--- /dev/null
++++ b/pkgs/by-name/qp/qpoases/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  cmake,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "qpoases";
++  version = "3.2.1";
++
++  src = fetchFromGitHub {
++    owner = "coin-or";
++    repo = "qpOASES";
++    rev = "releases/${finalAttrs.version}";
++    hash = "sha256-NWKwKYdXJD8lGorhTFWJmYeIhSCO00GHiYx+zHEJk0M=";
++  };
++
++  patches = [
++    # Allow building as shared library.
++    # This was merged upstream, and can be removed on next version
++    (fetchpatch {
++      name = "shared-libs.patch";
++      url = "https://github.com/coin-or/qpOASES/pull/109/commits/cb49b52c17e0b638c88ff92f4c59e347cd82a332.patch";
++      hash = "sha256-6IoJHCFVCZpf3+Im1f64VwV5vj+bbbwCSF0vqpdd5Os=";
++    })
++  ];
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++    "-DBUILD_SHARED_LIBS=ON"
++  ];
++
++  meta = with lib; {
++    description = "Open-source C++ implementation of the recently proposed online active set strategy";
++    homepage = "https://github.com/coin-or/qpOASES";
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ nim65s ];
++  };
++})

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinelerra: unstable-2023-01-29 -> 2.3-unstable-2024-03-20
-Date: Sat, 23 Mar 2024 13:18:06 +0000
-Message-ID: <297406.merged.1711199886@nixpkgs.nixlore.dev>
-In-Reply-To: <297406@nixpkgs.nixlore.dev>
-References: <297406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtrack: 2024.1.25893 -> 2024.1.26888
+Date: Sat, 23 Mar 2024 14:50:30 +0000
+Message-ID: <297279.r1956391362@nixpkgs.nixlore.dev>
+In-Reply-To: <297279@nixpkgs.nixlore.dev>
+References: <297279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297406
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297279#pullrequestreview-1956391362
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adc959a436ae2c2680259ab4de7e78e5ff6dbed6.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

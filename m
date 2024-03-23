@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waycorner: 0.2.2 -> 0.2.3
-Date: Sat, 23 Mar 2024 17:14:05 +0000
-Message-ID: <298376.merged.1711214045@nixpkgs.nixlore.dev>
-In-Reply-To: <298376@nixpkgs.nixlore.dev>
-References: <298376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-03-21 -> 2024-03-23
+Date: Sat, 23 Mar 2024 17:14:58 +0000
+Message-ID: <298395.merged.1711214098@nixpkgs.nixlore.dev>
+In-Reply-To: <298395@nixpkgs.nixlore.dev>
+References: <298395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298395
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 456e3719773f3a3656ece9ab240c6f6701909657.
+Merged into master as 513e0fab0e7c080eaf4043cfc1042e81d7a33234.

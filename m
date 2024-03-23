@@ -1,15 +1,27 @@
 From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] manim-slides: Init at v5.1.3
-Date: Sat, 23 Mar 2024 16:57:29 +0000
-Message-ID: <275577.r1956404861@nixpkgs.nixlore.dev>
-In-Reply-To: <275577@nixpkgs.nixlore.dev>
-References: <275577@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2024 18:44:57 +0000
+Message-ID: <275577.rc1536675909@nixpkgs.nixlore.dev>
+In-Reply-To: <275577.rc1536661525@nixpkgs.nixlore.dev>
+References: <275577@nixpkgs.nixlore.dev> <275577.rc1536661525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275577#pullrequestreview-1956404861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275577#discussion_r1536675909
 X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome! Glad I could be of help
+> diff --git a/pkgs/development/python-modules/manim-slides/default.nix b/pkgs/development/python-modules/manim-slides/default.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +
+> +    # dependency of qtpy (could also be pyqt5)
+> +    pyqt6
+> +    # avconv is a potential alternative
+> +    ffmpeg
+> +    # This could also be manimgl, but that is not (yet) packaged
+> +    manim
+> +  ] ++ lib.lists.optional withGui ipython;
+
+Oh OK- I just don't know how pytoml works. I think pyqt6 should be on the other branch

@@ -1,21 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchFromGitHub: re-fetch upon version changes
-Date: Sat, 23 Mar 2024 15:53:24 +0000
-Message-ID: <294068.c2016531283@nixpkgs.nixlore.dev>
-In-Reply-To: <294068@nixpkgs.nixlore.dev>
-References: <294068@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: PR template points to wrong documentation
+Date: Sat, 23 Mar 2024 17:06:01 +0000
+Message-ID: <294384.c2016549099@nixpkgs.nixlore.dev>
+In-Reply-To: <294384@nixpkgs.nixlore.dev>
+References: <294384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294068#issuecomment-2016531283
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294384#issuecomment-2016549099
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually the concern we have now was the same concern from [7 years ago](https://github.com/NixOS/nixpkgs/commit/c3255fe8ec32#commitcomment-25289921) :upside_down_face:
-
-> At least for me descriptive names in /nix/store are important (for example if I want to look at the sources of a package that I've recently built I just `ls -d /nix/store/*name*`), and independence of the hash from the fetch method is not
-
-And now every nix user gets to trip on FOD moments, so badly that we have to warn them in the manual about it.
-
-Anyway maybe the new RFC will help sort it.
+it's only trivial if you have experience with how github works.  i had no idea the template was controlled by a file within the repo and not some option in the settings.

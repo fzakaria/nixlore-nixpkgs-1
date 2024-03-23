@@ -1,27 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opcua-commander: init at 0.37.0
-Date: Sat, 23 Mar 2024 12:09:04 +0000
-Message-ID: <298088.rc1536623061@nixpkgs.nixlore.dev>
-In-Reply-To: <298088.rc1536619887@nixpkgs.nixlore.dev>
-References: <298088@nixpkgs.nixlore.dev> <298088.rc1536619887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-server: 2.4.0 -> 2.4.1
+Date: Sat, 23 Mar 2024 12:12:34 +0000
+Message-ID: <298290.merged.1711195954@nixpkgs.nixlore.dev>
+In-Reply-To: <298290@nixpkgs.nixlore.dev>
+References: <298290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298088#discussion_r1536623061
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298290
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opcua-commander/package.nix b/pkgs/by-name/op/opcua-commander/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    substituteInPlace package.json \
-> +      --replace-warn "npx -y esbuild" "esbuild"
-> +  '';
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/opcua-commander \
-> +      --prefix PATH : "${lib.makeBinPath [nodejs]}"
-> +  '';
-
-Maybe it worth to add some comment to postFixup, otherwise someone can drop it in the future without proper testing with real OPC-UA server.
+Merged into master as fad2f789b0b6f58e02a0e5273900a01ce318e6e7.

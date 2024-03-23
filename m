@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-loki: 2.9.5 -> 2.9.6
-Date: Sat, 23 Mar 2024 02:06:03 +0000
-Message-ID: <298244.patch.a7d00d8a7c80@nixpkgs.nixlore.dev>
-In-Reply-To: <298244@nixpkgs.nixlore.dev>
-References: <298244@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ffmpeg-full-5.1.2 and handbrake-1.6.1
+Date: Sat, 23 Mar 2024 02:06:52 +0000
+Message-ID: <298079.c2016306778@nixpkgs.nixlore.dev>
+In-Reply-To: <298079@nixpkgs.nixlore.dev>
+References: <298079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298244/commits/a7d00d8a7c80660e536de844db228ce2e75c1212
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298079#issuecomment-2016306778
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 816be61fd4925184c1efa4fcdb23ca517188fb0b)
----
- pkgs/servers/monitoring/loki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-index d01fa4374705..7aabe209538e 100644
---- a/pkgs/servers/monitoring/loki/default.nix
-+++ b/pkgs/servers/monitoring/loki/default.nix
-@@ -8,14 +8,14 @@
- }:
- 
- buildGoModule rec {
--  version = "2.9.5";
-+  version = "2.9.6";
-   pname = "grafana-loki";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "loki";
-     rev = "v${version}";
--    hash = "sha256-+X9ODzyIaeizLItUqorDdvgpIOPML+MzgwmyKbes9dA=";
-+    hash = "sha256-79hK7axHf6soku5DvdXkE/0K4WKc4pnS9VMbVc1FS2I=";
-   };
- 
-   vendorHash = null;
+Looks like it might be handled in https://github.com/NixOS/nixpkgs/pull/297984

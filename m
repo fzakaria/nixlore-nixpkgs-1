@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Myriad-Dreamin" <Myriad-Dreamin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: 0.22.0 -> 0.22.2
-Date: Sat, 23 Mar 2024 02:58:25 +0000
-Message-ID: <296747.c2016320379@nixpkgs.nixlore.dev>
-In-Reply-To: <296747@nixpkgs.nixlore.dev>
-References: <296747@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tinymist
+Date: Sat, 23 Mar 2024 05:58:31 +0000
+Message-ID: <296943.c2016367063@nixpkgs.nixlore.dev>
+In-Reply-To: <296943@nixpkgs.nixlore.dev>
+References: <296943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296747#issuecomment-2016320379
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296943#issuecomment-2016367063
+X-GitHub-Login: Myriad-Dreamin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3672
+I have optimized the build time and fixed testing on linux.

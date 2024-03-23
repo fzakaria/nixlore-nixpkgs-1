@@ -1,73 +1,23 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osgqt: init at 3.5.7
-Date: Sat, 23 Mar 2024 10:07:45 +0000
-Message-ID: <298326.patch.04fccd0f0652@nixpkgs.nixlore.dev>
-In-Reply-To: <298326@nixpkgs.nixlore.dev>
-References: <298326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manim-slides: init at 5.1.3
+Date: Sat, 23 Mar 2024 10:16:30 +0000
+Message-ID: <298198.c2016438209@nixpkgs.nixlore.dev>
+In-Reply-To: <298198@nixpkgs.nixlore.dev>
+References: <298198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298326/commits/04fccd0f06521e80f2c815e264970aa7b5c5642d
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298198#issuecomment-2016438209
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osgqt/package.nix | 48 +++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/os/osgqt/package.nix
-
-diff --git a/pkgs/by-name/os/osgqt/package.nix b/pkgs/by-name/os/osgqt/package.nix
-new file mode 100644
-index 000000000000..c39b04f64b5a
---- /dev/null
-+++ b/pkgs/by-name/os/osgqt/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  cmake,
-+  openscenegraph,
-+  libsForQt5,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "osgQt";
-+  version = "3.5.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "openscenegraph";
-+    repo = "osgQt";
-+    rev = finalAttrs.version;
-+    hash = "sha256-iUeIqRDlcAHdKXWAi4WhEaOCxa7ZivQw0K5E7ccEKnM=";
-+  };
-+
-+  buildInputs = [ libsForQt5.qtbase ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    libsForQt5.wrapQtAppsHook
-+  ];
-+
-+  propagatedBuildInputs = [ openscenegraph ];
-+
-+  cmakeFlags = [
-+    "-DDESIRED_QT_VERSION=5"
-+    "-DOpenGL_GL_PREFERENCE=GLVND"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt --replace \
-+      "FIND_PACKAGE(Qt5Widgets REQUIRED)" \
-+      "FIND_PACKAGE(Qt5Widgets REQUIRED)
-+       FIND_PACKAGE(Qt5OpenGL REQUIRED)"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Qt bindings for OpenSceneGraph";
-+    homepage = "https://github.com/openscenegraph/osgQt";
-+    license = "OpenSceneGraph Public License - free LGPL-based license";
-+    maintainers = with maintainers; [ nim65s ];
-+  };
-+})
+I've just tested the resulting binary and it seems to be missing qt bindings.
+Running `nix-build -A manim-slides --impure` in this branch, then `./result/bin/manim-slides init` returns this error:
+```
+# <snip>
+File "/nix/store/k4rqq4x6h1xg91asc4fm6r9s876jklb4-python3.11-qtpy-2.4.0/lib/python3.11/site-packages/qtpy/__init__.py", line 287, in <module>
+    raise QtBindingsNotFoundError from None
+qtpy.QtBindingsNotFoundError: No Qt bindings could be found
+```
+I'll try to fix this in my pr. But we should probably decide on one pr to close, to avoid having duplicates.

@@ -1,17 +1,43 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] single-file-cli: init at 1.1.49
-Date: Fri, 22 Mar 2024 20:56:22 +0000
-Message-ID: <283878.c2015895672@nixpkgs.nixlore.dev>
-In-Reply-To: <283878@nixpkgs.nixlore.dev>
-References: <283878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
+Date: Sat, 23 Mar 2024 00:09:41 +0000
+Message-ID: <284010.c2016203872@nixpkgs.nixlore.dev>
+In-Reply-To: <284010@nixpkgs.nixlore.dev>
+References: <284010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283878#issuecomment-2015895672
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-2016203872
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, looks like agpl was just removed: https://github.com/NixOS/nixpkgs/commit/82b45bf4547f4d705663e4d2593ac78e24a5d094
+```diff
+diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+index 0796f550b660..f58828e245ec 100644
+--- a/pkgs/by-name/ze/zed-editor/package.nix
++++ b/pkgs/by-name/ze/zed-editor/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, makeFontsConf
+ , curl
+ , pkg-config
+ , protobuf
+@@ -128,10 +130,12 @@ rustPlatform.buildRustPackage rec {
 
-Looks like this should be `agpl3Only`: https://github.com/gildas-lormeau/single-file-cli/blob/master/LICENSE
+   env = {
+     ZSTD_SYS_USE_PKG_CONFIG = true;
++    FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ "${src}/assets/fonts/zed-mono" "${src}/assets/fonts/zed-sans" ]; };
+   };
+
+   postFixup = lib.optionalString stdenv.isLinux ''
+     patchelf --add-rpath ${vulkan-loader}/lib $out/bin/*
++    patchelf --add-rpath ${wayland}/lib $out/bin/*
+   '';
+
+   # Fail with "unimplemented error"
+```
+
+There's a `FONTCONFIG_FILE` that allows tests to pass. The wayland lib makes it run on my Plasma  Wayland setup with both the wayland and the X11 backends. The current release panics on wayland when you move the cursor over it, though, and the preview release has broken font selection on Linux.

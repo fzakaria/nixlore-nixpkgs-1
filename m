@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.litellm: 1.32.7 -> 1.33.7
-Date: Sat, 23 Mar 2024 16:50:48 +0000
-Message-ID: <298385.merged.1711212648@nixpkgs.nixlore.dev>
-In-Reply-To: <298385@nixpkgs.nixlore.dev>
-References: <298385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [backport release-23.11] warp-terminal: backport version updates
+Date: Sat, 23 Mar 2024 16:52:22 +0000
+Message-ID: <298389.merged.1711212742@nixpkgs.nixlore.dev>
+In-Reply-To: <298389@nixpkgs.nixlore.dev>
+References: <298389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298385
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298389
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67bde3c8c76c51d3defc7e2c48662b608bf7ff76.
+Merged into release-23.11 as 37af2ca61c7a5b27d219e4f03dd944fb28070178.

@@ -1,26 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fido2luks: move to by-name & fix build
-Date: Sat, 23 Mar 2024 16:25:03 +0000
-Message-ID: <297238.rc1536657349@nixpkgs.nixlore.dev>
-In-Reply-To: <297238.patch.fedd84da415f@nixpkgs.nixlore.dev>
-References: <297238@nixpkgs.nixlore.dev> <297238.patch.fedd84da415f@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2024 16:26:10 +0000
+Message-ID: <297238.rc1536657500@nixpkgs.nixlore.dev>
+In-Reply-To: <297238@nixpkgs.nixlore.dev>
+References: <297238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297238#discussion_r1536657349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297238#discussion_r1536657500
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fido2luks/package.nix b/pkgs/by-name/fi/fido2luks/package.nix
-> @@ -16,17 +16,32 @@ rustPlatform.buildRustPackage rec {
->      sha256 = "sha256-bXwaFiRHURvS5KtTqIj+3GlGNbEulDgMDP51ZiO1w9o=";
->    };
+> diff --git a/pkgs/by-name/fi/fido2luks/Cargo.toml b/pkgs/by-name/fi/fido2luks/Cargo.toml
+> @@ -14,7 +14,7 @@ categories = ["command-line-utilities"]
+>  license = "MPL-2.0"
 >  
-> -  nativeBuildInputs = [ pkg-config rustPlatform.bindgenHook ];
-> +  postPatch = ''
-> +    rm Cargo.toml Cargo.lock
-> +    ln -s ${./Cargo.toml} Cargo.toml
-> +    ln -s ${./Cargo.lock} Cargo.lock
+>  [dependencies]
+> -ctap_hmac = { version="0.4.5", features = ["request_multiple"] }
+> +ctap_hmac = { git="https://github.com/robin-nitrokey/ctap", rev="29f684c88b6247b3fabaaa8bb75da45d48a92c69", features = ["request_multiple"] }
 
-Whats the reason why we delete both files? Can't we work with patches?
+This change can be done via a patch, so we don't need to vendor the entire file. Is there an upstream issue/commit we can reference?

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.55.18 -> 0.55.19
-Date: Sat, 23 Mar 2024 01:43:38 +0000
-Message-ID: <298242.patch.3598f7f451e1@nixpkgs.nixlore.dev>
-In-Reply-To: <298242@nixpkgs.nixlore.dev>
-References: <298242@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: thefuck-3.32
+Date: Sat, 23 Mar 2024 01:43:42 +0000
+Message-ID: <298154.c2016292838@nixpkgs.nixlore.dev>
+In-Reply-To: <298154@nixpkgs.nixlore.dev>
+References: <298154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298242/commits/3598f7f451e1daa9ff700827c5ca0113308ba538
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298154#issuecomment-2016292838
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Unable to replicate.
 
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-index 88b822a3b6db..c2b51dbf5a01 100644
---- a/pkgs/applications/networking/cluster/terragrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.55.18";
-+  version = "0.55.19";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-66yNRBh4WzArHL/yPn6IuLXt2YEthnufkcR2sw7LJYQ=";
-+    hash = "sha256-Ag5EmgX4xWbKBhXVsGTu5EtjXV3deGETPtsM9IpOr7s=";
-   };
- 
-   vendorHash = "sha256-ijAg0Y/dfNxDS/Jov7QYjlTZ4N4/jDMH/zCV0jdVXRc=";
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.4, NixOS, 23.11 (Tapir), 23.11.4315.c68a9fc85c2c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(binarycat): `"stable-23.05, unstable"`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/home/binarycat/.nix-defexpr/channels/nixpkgs`
+```

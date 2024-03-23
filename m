@@ -1,27 +1,15 @@
-From: "jonboh" <jonboh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opcua-commander: init at 0.37.0
-Date: Sat, 23 Mar 2024 11:35:59 +0000
-Message-ID: <298088.rc1536618632@nixpkgs.nixlore.dev>
-In-Reply-To: <298088.rc1536617455@nixpkgs.nixlore.dev>
-References: <298088@nixpkgs.nixlore.dev> <298088.rc1536617455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform: cargo test is now called with the same environment variables as cargo build
+Date: Sat, 23 Mar 2024 11:36:39 +0000
+Message-ID: <298108.c2016462868@nixpkgs.nixlore.dev>
+In-Reply-To: <298108@nixpkgs.nixlore.dev>
+References: <298108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298088#discussion_r1536618632
-X-GitHub-Login: jonboh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298108#issuecomment-2016462868
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opcua-commander/package.nix b/pkgs/by-name/op/opcua-commander/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +      --bundle --outfile=bin/bundle.js \
-> +      --external:blessed \
-> +      --external:chalk \
-> +      --external:wrap-ansi \
-> +      --minify-syntax \
-> +      --sourcemap \
-> +      --platform=node lib/index.ts
-> +  '';
-
-nice! I'll keep this one in mind for future packages, thanks!
+@ofborg build lsd ripgrep

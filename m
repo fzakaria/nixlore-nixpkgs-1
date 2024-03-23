@@ -1,28 +1,21 @@
-From: "jonboh" <jonboh@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn-webview-qt: init at 1.1.2
-Date: Sat, 23 Mar 2024 19:02:09 +0000
-Message-ID: <283560.rc1536678063@nixpkgs.nixlore.dev>
-In-Reply-To: <283560.rc1472953615@nixpkgs.nixlore.dev>
-References: <283560@nixpkgs.nixlore.dev> <283560.rc1472953615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] single-file-cli: init at 1.1.49
+Date: Sat, 23 Mar 2024 22:01:59 +0000
+Message-ID: <283878.c2016613906@nixpkgs.nixlore.dev>
+In-Reply-To: <283878@nixpkgs.nixlore.dev>
+References: <283878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283560#discussion_r1536678063
-X-GitHub-Login: jonboh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283878#issuecomment-2016613906
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openfortivpn-webview-qt/package.nix b/pkgs/by-name/op/openfortivpn-webview-qt/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  buildPhase = ''
-> +    qmake .
-> +    make
-> +  '';
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp openfortivpn-webview $out/bin/
-> +  '';
+Result of `nixpkgs-review pr 283878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I checked without the installPhase, but in that case there's no output in the result.
-I've removed buildPhase, as it wasn't needed.
+  1 package failed to build:
+
+- single-file-cli
+
+ofborg build fails with same error https://github.com/NixOS/nixpkgs/pull/283878/checks?check_run_id=22999755857

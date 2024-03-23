@@ -1,17 +1,15 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: 1.6.1 -> 1.7.0
-Date: Sat, 23 Mar 2024 15:35:00 +0000
-Message-ID: <298381.r1956396806@nixpkgs.nixlore.dev>
-In-Reply-To: <298381@nixpkgs.nixlore.dev>
-References: <298381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.76.1 -> 1.76.2
+Date: Sat, 23 Mar 2024 15:38:02 +0000
+Message-ID: <298251.merged.1711208282@nixpkgs.nixlore.dev>
+In-Reply-To: <298251@nixpkgs.nixlore.dev>
+References: <298251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298381#pullrequestreview-1956396806
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298251
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: name-snrl <name-snrl@users.noreply.github.com>
+Merged into master as 29e6e7c7a8fae7e1232513bfdebccb9879c7df0c.

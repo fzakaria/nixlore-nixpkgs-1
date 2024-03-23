@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.dbglib: init at 0.3.0
-Date: Sat, 23 Mar 2024 01:38:00 +0000
-Message-ID: <297892.c2016287733@nixpkgs.nixlore.dev>
-In-Reply-To: <297892@nixpkgs.nixlore.dev>
-References: <297892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.githubkit: 0.11.2 -> 0.11.3
+Date: Sat, 23 Mar 2024 01:49:50 +0000
+Message-ID: <297981.merged.1711158590@nixpkgs.nixlore.dev>
+In-Reply-To: <297981@nixpkgs.nixlore.dev>
+References: <297981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297892#issuecomment-2016287733
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297981
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.dbglib
+Merged into master as 87f99d5a5b97a43ae82a4c3219a2c0f6df80f3d0.

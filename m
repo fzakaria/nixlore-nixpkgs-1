@@ -1,51 +1,100 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esphome: 2024.2.2 -> 2024.3.0
-Date: Sat, 23 Mar 2024 04:16:22 +0000
-Message-ID: <298273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esphome: 2024.2.2 -> 2024.3.0
+Date: Sat, 23 Mar 2024 04:16:23 +0000
+Message-ID: <298273.patch.31309a6da513@nixpkgs.nixlore.dev>
+In-Reply-To: <298273@nixpkgs.nixlore.dev>
+References: <298273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298273/commits/31309a6da51394ad612eaaf26f67a63729ac955e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/esphome/esphome/releases/tag/2024.3.0
-
-## Description of changes
-
-Tested ESP8266, ESP32 builds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/esphome/dashboard.nix |  4 ++--
+ pkgs/tools/misc/esphome/default.nix   | 21 +++------------------
+ 2 files changed, 5 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298273
-base-commit: 0123d9c1b0cd6676992189b8f129f5cecce4c256
+diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
+index f5bd9910569f..6d72dc40ca0d 100644
+--- a/pkgs/tools/misc/esphome/dashboard.nix
++++ b/pkgs/tools/misc/esphome/dashboard.nix
+@@ -5,12 +5,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "esphome-dashboard";
+-  version = "20231107.0";
++  version = "20240319.0";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-84iM987nxNidMObnbY3lt78xRbN9USNtqQzfOzkd17k=";
++    hash = "sha256-jiEXZWw8A4RcsRbypFpWkt8O3Ib1cNcOQO1zHt96aQU=";
+   };
+ 
+   # no tests
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index cc9073de3470..102c97b464f7 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -2,7 +2,6 @@
+ , callPackage
+ , python3Packages
+ , fetchFromGitHub
+-, fetchpatch2
+ , installShellFiles
+ , platformio
+ , esptool
+@@ -20,24 +19,16 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "esphome";
+-  version = "2024.2.2";
++  version = "2024.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-SIp4hrllPgWNnrflUStSIcUB00eGU5pHoYveBPg7CVw=";
++    hash = "sha256-ha15MLTScFmgYjIRwCQ46DD+Zm64r+KReJTS8jfZX0o=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      name = "esphome-voluptuous-0.14.2-compat.patch";
+-      url = "https://github.com/esphome/esphome/commit/256d886d77fbff37e803593fdc6fce7be0b49487.patch";
+-      hash = "sha256-Gm1iSSCMeHK2W41GpUjQWlQTpIyXzq44wSdGEtWiu0g=";
+-    })
+-  ];
+-
+   nativeBuildInputs = with python.pkgs; [
+     setuptools
+     argcomplete
+@@ -80,6 +71,7 @@ python.pkgs.buildPythonApplication rec {
+     python-magic
+     pyyaml
+     requests
++    ruamel-yaml
+     tornado
+     tzdata
+     tzlocal
+@@ -108,13 +100,6 @@ python.pkgs.buildPythonApplication rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTestPaths = [
+-    # requires hypothesis 5.49, we have 6.x
+-    # ImportError: cannot import name 'ip_addresses' from 'hypothesis.provisional'
+-    "tests/unit_tests/test_core.py"
+-    "tests/unit_tests/test_helpers.py"
+-  ];
+-
+   postCheck = ''
+     $out/bin/esphome --help > /dev/null
+   '';

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Linux-DADDY" <Linux-DADDY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xp-pen-deco-01-v2-driver: 3.2.3.230215-1 -> 3.4.9-231023
-Date: Mon, 11 Mar 2024 21:39:28 +0000
-Message-ID: <267753.c1989493053@nixpkgs.nixlore.dev>
-In-Reply-To: <267753@nixpkgs.nixlore.dev>
-References: <267753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 6.2.3105.58 -> 6.4.3160.42
+Date: Sat, 23 Mar 2024 04:59:46 +0000
+Message-ID: <267621.c2016350169@nixpkgs.nixlore.dev>
+In-Reply-To: <267621@nixpkgs.nixlore.dev>
+References: <267621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267753#issuecomment-1989493053
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267621#issuecomment-2016350169
+X-GitHub-Login: Linux-DADDY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #295128
+The vivaldi: 6.2.3105.58 from stable branch seems outdated for now, Vivaldi 6.6 is the latest version, It's a security risk please update the browser.

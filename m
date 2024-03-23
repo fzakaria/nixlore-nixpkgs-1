@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39.doc: fix build with sphinx >= 5.3.0
-Date: Fri, 22 Mar 2024 22:42:18 +0000
-Message-ID: <296225.r1955896908@nixpkgs.nixlore.dev>
-In-Reply-To: <296225@nixpkgs.nixlore.dev>
-References: <296225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] directx-headers: 1.611.0 -> 1.614.0
+Date: Sat, 23 Mar 2024 05:08:07 +0000
+Message-ID: <296223.c2016352654@nixpkgs.nixlore.dev>
+In-Reply-To: <296223@nixpkgs.nixlore.dev>
+References: <296223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296225#pullrequestreview-1955896908
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296223#issuecomment-2016352654
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Draft until Mesa is fixed.

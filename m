@@ -1,15 +1,20 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos/virtualisation.containers.cdi.dynamic.nvidia: EGL broken
-Date: Sat, 23 Mar 2024 21:53:31 +0000
-Message-ID: <297537.c2016612446@nixpkgs.nixlore.dev>
+Date: Sat, 23 Mar 2024 22:12:23 +0000
+Message-ID: <297537.c2016616049@nixpkgs.nixlore.dev>
 In-Reply-To: <297537@nixpkgs.nixlore.dev>
 References: <297537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297537#issuecomment-2016612446
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297537#issuecomment-2016616049
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge what kind of container are you running? I'm worried that in the case where the container is built using nix, everything works when we mount the paths under `/run/opengl-driver/share/*` since the software running in the container is already configured to look for stuff in `/run/opengl-driver`. But perhaps in the case where the host is nixos and the container is something else (like ubuntu), that software may end up looking in `/usr/share` and will not find what has been shared from the host. It seems that `XDG_DATA_DIRS` from the host would need to be shared with the container.
+> what kind of container are you running? ... perhaps in the case where the host is nixos and the container is something else (like ubuntu)
+
+Yes, there are two layers to the issue:
+
+1. Currently, EGL is "broken" even in containers based on images produced by nixpkgs' `dockerTools`: I think it's because the current implementation of `virtualisation.containers.cdi` fails to mount the full closure into the container (including the store path with the jsons); already tracking in https://github.com/NixOS/nixpkgs/issues/290609
+2. Then there's supporting the FHS images, for which we need to remap parts of `driverLink` to the locations expected by FHS distributions. Your PR hopefully addresses this

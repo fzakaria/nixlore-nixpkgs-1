@@ -1,80 +1,78 @@
-From: "ef4203" <ef4203@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot use docker in nix-build
-Date: Sat, 23 Mar 2024 19:18:09 +0000
-Message-ID: <298427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waylyrics: 0.2.12 -> 0.2.13
+Date: Sat, 23 Mar 2024 19:22:55 +0000
+Message-ID: <298429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298427
-X-GitHub-Login: ef4203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298429
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to use docker in a derivation build, despite having the `uid-range` feature enabled it is not possible to use `docker image load`. The docker daemon looks like it indicates success, executing a `docker image load` however fails.
+## Description of changes
 
-### Steps To Reproduce
-Create a derivation and try to start docker and load an image fetched by the helper
-```nix
-  my-derivation = pkgs.stdenv.mkDerivation rec {
-    pname = "test";
-    version = "1.0.0";
+Tested. Added translations.
+```
+./result/                                                                                                         
+├── bin                                                                                                           
+│   └── waylyrics                                                                                                 
+└── share                                                                                                         
+    ├── applications
+    │   └── io.poly000.waylyrics.desktop
+    ├── gsettings-schemas
+    │   └── waylyrics-0.2.13
+    │       └── glib-2.0
+    │           └── schemas
+    │               ├── gschemas.compiled
+    │               └── io.poly000.waylyrics.gschema.xml
+    ├── icons
+    │   └── hicolor
+    │       └── scalable
+    │           └── apps
+    │               └── io.poly000.waylyrics.svg
+    ├── locale
+    │   └── zh_CN
+    │       └── LC_MESSAGES
+    │           └── waylyrics.mo
+    └── waylyrics
+        └── themes
+            ├── default.css
+            ├── default-dark.css
+            ├── no-background.css
+            ├── ocean.css
+            └── trans.css
+```
+## Things done
 
-    src = pkgs.dockerTools.pullImage {
-      imageName = "ubuntu";
-      imageDigest = "sha256:bce129bec07bab56ada102d312ebcfe70463885bdf68fb32182974bd994816e0";
-      sha256 = "sha256-LKWYygBgygXoRbwUN4HpNOQO3GNZ/IkoCUU3Wh7M0io=";
-      os = "linux";
-      arch = "x86_64";
-    };
-    nativeBuildInputs = [ pkgs.sudo pkgs.docker pkgs.su ];
-    requiredSystemFeatures = [ "uid-range" ];
-    installPhase = ''
-      ${pkgs.docker}/bin/dockerd &
-      sleep 1
-      ${pkgs.docker}/bin/docker image load -i $src
-    '';
-  };
-```
-Console output:
-```
-...
-INFO[2024-03-23T20:11:59.451422923Z] serving...                                    address=/var/run/docker/containerd/containerd-debug.sock
-INFO[2024-03-23T20:11:59.451460864Z] serving...                                    address=/var/run/docker/containerd/containerd.sock.ttrpc
-INFO[2024-03-23T20:11:59.451492173Z] serving...                                    address=/var/run/docker/containerd/containerd.sock
-INFO[2024-03-23T20:11:59.451499777Z] containerd successfully booted in 0.111962s  
-INFO[2024-03-23T20:12:00.680982045Z] Loading containers: start.                   
-INFO[2024-03-23T20:12:00.929272460Z] Loading containers: done.                    
-WARN[2024-03-23T20:12:00.930092788Z] Could not get operating system name: open /usr/lib/os-release: no such file or directory 
-WARN[2024-03-23T20:12:00.930118095Z] Could not get operating system version: open /usr/lib/os-release: no such file or directory 
-WARN[2024-03-23T20:12:00.982600157Z] Not using native diff for overlay2, this may cause degraded performance for building images: running in a user namespace  storage-driver=overlay2
-WARN[2024-03-23T20:12:00.982713570Z] WARNING: No memory limit support             
-WARN[2024-03-23T20:12:00.982720152Z] WARNING: No swap limit support               
-WARN[2024-03-23T20:12:00.982724130Z] WARNING: No kernel memory TCP limit support  
-WARN[2024-03-23T20:12:00.982728738Z] WARNING: No oom kill disable support         
-WARN[2024-03-23T20:12:00.982732295Z] WARNING: No cpu cfs quota support            
-WARN[2024-03-23T20:12:00.982735551Z] WARNING: No cpu cfs period support           
-WARN[2024-03-23T20:12:00.982738386Z] WARNING: No cpu shares support               
-WARN[2024-03-23T20:12:00.982741422Z] WARNING: No cpuset support                   
-WARN[2024-03-23T20:12:00.982744478Z] WARNING: No blkio throttle.read_bps_device support 
-WARN[2024-03-23T20:12:00.982747564Z] WARNING: No blkio throttle.write_bps_device support 
-WARN[2024-03-23T20:12:00.982750739Z] WARNING: No blkio throttle.read_iops_device support 
-WARN[2024-03-23T20:12:00.982753765Z] WARNING: No blkio throttle.write_iops_device support 
-INFO[2024-03-23T20:12:00.982764836Z] Docker daemon                                 commit=v24.0.5 graphdriver=overlay2 version=24.0.5
-INFO[2024-03-23T20:12:00.983590063Z] Daemon has completed initialization          
-INFO[2024-03-23T20:12:01.242833053Z] API listen on /var/run/docker.sock 
-
-chmod /usr/bin/chage: operation not permitted
-```
-
-### Expected behavior
-With the `uid-range` feature I should be able to use docker inside a derivation build.
-
-### Metadata
-Nix version
-```
-nix (Nix) 2.21.0
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/298427
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298429
+base-commit: ada65bada18e2ab9544aa35488b41631a6da2bda

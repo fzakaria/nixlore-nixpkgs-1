@@ -1,15 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zookeeper: 3.7.2 -> 3.9.2
-Date: Sat, 23 Mar 2024 15:06:19 +0000
-Message-ID: <295992.merged.1711206379@nixpkgs.nixlore.dev>
-In-Reply-To: <295992@nixpkgs.nixlore.dev>
-References: <295992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ch341eeprom: init at 0-unstable-2021-01-05
+Date: Sat, 23 Mar 2024 15:10:15 +0000
+Message-ID: <295963.c2016520526@nixpkgs.nixlore.dev>
+In-Reply-To: <295963@nixpkgs.nixlore.dev>
+References: <295963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295992
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295963#issuecomment-2016520526
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f45c6f321785cb263b6ab3fa282d8ed557c72a47.
+> why are you disabling optimizations?
+
+This is by mistake. Removed `CFLAGS` patch. 
+Switched to using `makeFlags` as suggested.

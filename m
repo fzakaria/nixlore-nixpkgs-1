@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vale: 3.3.0 -> 3.3.1
-Date: Sat, 23 Mar 2024 09:03:41 +0000
-Message-ID: <298262.merged.1711184621@nixpkgs.nixlore.dev>
-In-Reply-To: <298262@nixpkgs.nixlore.dev>
-References: <298262@nixpkgs.nixlore.dev>
+Subject: Re: Update request: warp-terminal v0.2024.03.19.08.01.stable_01 Linux x86_64
+Date: Sat, 23 Mar 2024 09:05:39 +0000
+Message-ID: <298311.c2016419177@nixpkgs.nixlore.dev>
+In-Reply-To: <298311@nixpkgs.nixlore.dev>
+References: <298311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298262
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298311#issuecomment-2016419177
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89445ac265ea49fa14065a0b247e0a42b3fd9bb8.
+https://github.com/NixOS/nixpkgs/issues/297943

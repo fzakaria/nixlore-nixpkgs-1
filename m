@@ -1,36 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqlfluff: refactor
-Date: Sat, 23 Mar 2024 19:47:59 +0000
-Message-ID: <298433.patch.0c1fabbdcd96@nixpkgs.nixlore.dev>
-In-Reply-To: <298433@nixpkgs.nixlore.dev>
-References: <298433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
+Date: Sat, 23 Mar 2024 19:48:38 +0000
+Message-ID: <298149.rc1536683656@nixpkgs.nixlore.dev>
+In-Reply-To: <298149.patch.ee29fc964db5@nixpkgs.nixlore.dev>
+References: <298149@nixpkgs.nixlore.dev> <298149.patch.ee29fc964db5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298433/commits/0c1fabbdcd965c621f13531ea3a8595040af7d96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149#discussion_r1536683656
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqlfluff/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/{lib,bin}
+> +
+> +    cp ./lib/quarkus-cli-${finalAttrs.version}-runner.jar $out/lib
+> +    cp ${finalAttrs.launcher} $out/bin/quarkus
+> +    substituteInPlace $out/bin/quarkus --subst-var out
+> +  '';
 
-diff --git a/pkgs/development/tools/database/sqlfluff/default.nix b/pkgs/development/tools/database/sqlfluff/default.nix
-index c6aece19e8e1..dcea75d51071 100644
---- a/pkgs/development/tools/database/sqlfluff/default.nix
-+++ b/pkgs/development/tools/database/sqlfluff/default.nix
-@@ -15,11 +15,11 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-/Zp/iAX6Y6MaXMjpk3dRYgZNhjJtl3cr/FiCyhGK9X4=";
-   };
- 
--  nativeBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     appdirs
-     cached-property
-     chardet
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/{lib,bin}
+
+    cp ./lib/quarkus-cli-${finalAttrs.version}-runner.jar $out/lib
+    cp ${finalAttrs.launcher} $out/bin/quarkus
+    substituteInPlace $out/bin/quarkus --subst-var out
+    runHook postInstall
+  '';
+```

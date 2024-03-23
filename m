@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/62] cargo-public-api: 0.33.1 -> 0.34.0
-Date: Sat, 23 Mar 2024 08:53:13 +0000
-Message-ID: <298312.patch.58b93107ea17@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/62] cargo-generate: Build with rustPackages_1_76
+Date: Sat, 23 Mar 2024 08:53:14 +0000
+Message-ID: <298312.patch.218394bbb3c4@nixpkgs.nixlore.dev>
 In-Reply-To: <298312@nixpkgs.nixlore.dev>
 References: <298312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298312/commits/58b93107ea17928bf178789cccf18ba1873799ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298312/commits/218394bbb3c4fa6317b38ec8ea0976e852cbd26d
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9b210382cc075e3640da32283c880151d706ff92)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-public-api/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
-index 2b5a83f8d0c1..15dd4e1b93de 100644
---- a/pkgs/development/tools/rust/cargo-public-api/default.nix
-+++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0f86059fe060..83525700d369 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17197,7 +17197,9 @@ with pkgs;
+   cargo-wipe = callPackage ../development/tools/rust/cargo-wipe { };
+   cargo-workspaces = callPackage ../development/tools/rust/cargo-workspaces { };
+   cargo-xbuild = callPackage ../development/tools/rust/cargo-xbuild { };
+-  cargo-generate = callPackage ../development/tools/rust/cargo-generate { };
++  cargo-generate = callPackage ../development/tools/rust/cargo-generate {
++    inherit (rustPackages_1_76) rustPlatform;
++  };
+   cargo-bootimage = callPackage ../development/tools/rust/bootimage { };
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-public-api";
--  version = "0.33.1";
-+  version = "0.34.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-poS8s4rfktNKQ0co8G4RLXUJAeUAGcS8YIvb4W0IFNo=";
-+    hash = "sha256-xD+0eplrtrTlYYnfl1R6zIO259jP18OAp9p8eg1CqbI=";
-   };
- 
--  cargoHash = "sha256-+tmLUxDxI/W2g7cdQD/Ph5wBpW3QbZzH2M/oRXLzsgU=";
-+  cargoHash = "sha256-EjMzOilTnPSC7FYxrNBxX+sugYvPIxiCzlwQcl3VMog=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   cargo-whatfeatures = callPackage ../development/tools/rust/cargo-whatfeatures {

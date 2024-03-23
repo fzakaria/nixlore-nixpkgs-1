@@ -1,25 +1,35 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mediasynclite: init at 0.4.2
-Date: Sat, 23 Mar 2024 22:09:34 +0000
-Message-ID: <294716.c2016615541@nixpkgs.nixlore.dev>
-In-Reply-To: <294716@nixpkgs.nixlore.dev>
-References: <294716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sunshine: init
+Date: Sat, 23 Mar 2024 22:10:51 +0000
+Message-ID: <294641.rc1536699717@nixpkgs.nixlore.dev>
+In-Reply-To: <294641.patch.dd2c6f1840ff@nixpkgs.nixlore.dev>
+References: <294641@nixpkgs.nixlore.dev> <294641.patch.dd2c6f1840ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294716#issuecomment-2016615541
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#discussion_r1536699717
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/nixos/modules/services/networking/sunshine.nix b/nixos/modules/services/networking/sunshine.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +  generatePorts = port: offsets: map (offset: port + offset) offsets;
+> +  defaultPort = 47989;
+> +
+> +  appsFormat = pkgs.formats.json { };
+> +  settingsFormat = pkgs.formats.keyValue { };
+> +
+> +  appsFile = appsFormat.generate "apps.json" cfg.applications;
+> +  configFile = settingsFormat.generate "sunshine.conf" (cfg.settings // (if cfg.applications.apps == [ ] then { } else { file_apps = appsFile; }));
+
+Maybe we can make use of the module system here.
+
+We could add the following block to `config` and simplify the line above by only looking at `cfg.settings`:
+
+```nix
+services.sunshine.settings.file_apps = mkIf (cfg.applications.apps != [ ]) appsFile;
 ```
-       > clang -Wall -Wextra -Wundef -Wshadow -Wpointer-arith -Wbad-function-cast -Wcast-align -Wwrite-strings -Wredundant-decls -Wformat-nonliteral -Wnested-externs -pedantic -std=gnu99 -O3 -pthread -D_REENTERANT `pkg-config --cflags gtk+-3.0 libcurl libssl libcrypto` -c ../src/tools.c -o tools.o
-       > ../src/tools.c:490:16: error: call to undeclared library function 'strcasecmp' with type 'int (const char *, const char *)'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-       >             if(strcasecmp(ext, profile.supported_exts[i]) != 0)
-       >                ^
-       > ../src/tools.c:490:16: note: include the header <strings.h> or explicitly provide a declaration for 'strcasecmp'
-       > 1 error generated.
-       > make[1]: *** [Makefile:38: tools.o] Error 1
-       > make[1]: Leaving directory '/private/tmp/nix-build-mediasynclite-0.4.2.drv-0/source/src'
-       > make: *** [Makefile:12: all] Error 2
-```
+
+This still throws an error if users change `services.sunshine.settings.file_apps` instead of silently ignoring the value.

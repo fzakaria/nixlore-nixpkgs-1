@@ -1,30 +1,20 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc98.inflections: jailbreak
-Date: Sat, 23 Mar 2024 11:40:29 +0000
-Message-ID: <298337.patch.fe098465ff04@nixpkgs.nixlore.dev>
-In-Reply-To: <298337@nixpkgs.nixlore.dev>
-References: <298337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] {tor,mullvad}-browser: 13.0.12 -> 13.0.13
+Date: Sat, 23 Mar 2024 11:41:18 +0000
+Message-ID: <298330.c2016464338@nixpkgs.nixlore.dev>
+In-Reply-To: <298330@nixpkgs.nixlore.dev>
+References: <298330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298337/commits/fe098465ff044cd10ec417588ccb411a8a008f51
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298330#issuecomment-2016464338
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 298330` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 805f361815df..71835751d24e 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -103,6 +103,7 @@ self: super: {
-   stripe-concepts = doJailbreak super.stripe-concepts; # text >=1.2.5 && <1.3 || >=2.0 && <2.1
-   stripe-signature = doJailbreak super.stripe-signature; # text >=1.2.5 && <1.3 || >=2.0 && <2.1
-   string-random = doJailbreak super.string-random; # text >=1.2.2.1 && <2.1
-+  inflections = doJailbreak super.inflections; # text >=0.2 && <2.1
- 
-   #
-   # Test suite issues
+  2 packages built:
+
+- mullvad-browser
+- tor-browser

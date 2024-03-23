@@ -1,52 +1,60 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mdk3-master: init at 6-unstable-2015-05-24
-Date: Sat, 23 Mar 2024 22:13:48 +0000
-Message-ID: <298469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mdk3-master: init at unstable-2015-05-24
+Date: Sat, 23 Mar 2024 22:13:49 +0000
+Message-ID: <298469.patch.5bfe4acf802a@nixpkgs.nixlore.dev>
+In-Reply-To: <298469@nixpkgs.nixlore.dev>
+References: <298469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298469/commits/5bfe4acf802ab2c30d221cf8cd6d071abad38357
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added package for mdk3-master and tested compilation and exectution.
-It is a bit old, but still useful and [shipped with kali](https://www.kali.org/tools/mdk3/)
-
-Part of: https://t4ccer.com/arewehackersyet/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/md/mdk3-master/package.nix | 35 +++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/md/mdk3-master/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298469
-base-commit: d259c4231c1cad6e9a30a565b8dbdb157a1997fa
+diff --git a/pkgs/by-name/md/mdk3-master/package.nix b/pkgs/by-name/md/mdk3-master/package.nix
+new file mode 100644
+index 000000000000..473e339ef4d1
+--- /dev/null
++++ b/pkgs/by-name/md/mdk3-master/package.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, wirelesstools
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mdk3-master";
++  version = "unstable-2015-05-24";
++
++  src = fetchFromGitHub {
++    owner = "charlesxsh";
++    repo = "mdk3-master";
++    rev = "1bf2bd31b79560aa99fc42123f70f36a03154b9e";
++    hash = "sha256-Jxyv7aoL8l9M7JheazJ+/YqfkDcSNx3ARNhx3G5Y+cM=";
++  };
++
++  runtimeDependencies = [ wirelesstools ];
++
++  installPhase = ''
++    make -C osdep install
++    mkdir -p $out/bin
++    install -D -m 0755 mdk3 $out/bin/
++  '';
++
++  meta = with lib; {
++    description = "Modifications to MDK3 to reboot Access Points";
++    homepage = "https://github.com/charlesxsh/mdk3-master";
++    changelog = "https://github.com/charlesxsh/mdk3-master/blob/${src.rev}/CHANGELOG";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ pinpox ];
++    mainProgram = "mdk3-master";
++    platforms = platforms.all;
++  };
++}

@@ -1,15 +1,15 @@
-From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onagre: 1.0.0-alpha.0 -> 1.1.0
-Date: Sat, 23 Mar 2024 09:43:27 +0000
-Message-ID: <296846.c2016428184@nixpkgs.nixlore.dev>
-In-Reply-To: <296846@nixpkgs.nixlore.dev>
-References: <296846@nixpkgs.nixlore.dev>
+Subject: Re: patchShebangs doesn't patch hidden files
+Date: Sat, 23 Mar 2024 11:17:36 +0000
+Message-ID: <297044.c2016457004@nixpkgs.nixlore.dev>
+In-Reply-To: <297044@nixpkgs.nixlore.dev>
+References: <297044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296846#issuecomment-2016428184
-X-GitHub-Login: ilya-epifanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297044#issuecomment-2016457004
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I've been using it for a couple of days and everything works just fine
+I just tested this myself and the problem is that lua is not in buildInputs, nothing related to patchShebangs.

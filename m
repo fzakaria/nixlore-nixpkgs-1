@@ -1,44 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/62] cargo-binstall: 1.6.3 -> 1.6.4
-Date: Sat, 23 Mar 2024 08:53:11 +0000
-Message-ID: <298312.patch.cf49189a33df@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/62] cargo-public-api: Build with rustPackages_1_76
+Date: Sat, 23 Mar 2024 08:53:12 +0000
+Message-ID: <298312.patch.7ede0c842de8@nixpkgs.nixlore.dev>
 In-Reply-To: <298312@nixpkgs.nixlore.dev>
 References: <298312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298312/commits/cf49189a33dfceb87228abd44dcc782fd41749ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298312/commits/7ede0c842de8274d0372a9b26f073fb6a62671fc
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b8b410c0a0e9c1168a07f9be2c42b106b38f94d)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index 85e635307cfc..8149550313fe 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-DevAkIzgt39V5vp+a15TBCMeYbny/TkJzyub425N7/o=";
-+    hash = "sha256-xG2eLKqGv+wqpSGBUMoYGSQ22lrMHDpQzrSyxyHMHoc=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 29465f749692..0f86059fe060 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17204,7 +17204,9 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Security;
    };
  
--  cargoHash = "sha256-gcYCTKa+i2v/T1C0j89rJjD73tmiUow11E+59oiR7sk=";
-+  cargoHash = "sha256-xNTSvJZWX19kmaFoLLHNKIrcsTFYWwN+7Ubym0hCwTA=";
+-  cargo-public-api = callPackage ../development/tools/rust/cargo-public-api { };
++  cargo-public-api = callPackage ../development/tools/rust/cargo-public-api {
++    inherit (rustPackages_1_76) rustPlatform;
++  };
  
-   nativeBuildInputs = [
-     pkg-config
+   cargo-zigbuild = callPackage ../development/tools/rust/cargo-zigbuild { };
+ 

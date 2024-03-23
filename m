@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudlog: 2.6.6 -> 2.6.7
-Date: Sat, 23 Mar 2024 16:59:09 +0000
-Message-ID: <298275.merged.1711213149@nixpkgs.nixlore.dev>
-In-Reply-To: <298275@nixpkgs.nixlore.dev>
-References: <298275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-copilot: 0.5.4-beta -> 1.0.1
+Date: Sat, 23 Mar 2024 16:59:38 +0000
+Message-ID: <298377.merged.1711213178@nixpkgs.nixlore.dev>
+In-Reply-To: <298377@nixpkgs.nixlore.dev>
+References: <298377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298275
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298377
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9da90ce30cf1e93d845a562708e0b91ddec291b.
+Merged into master as 03c153f335fc1067c616ffadf2617de3105540c7.

@@ -1,19 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "j1nxie" <j1nxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add nixos/ly module and package update
-Date: Sat, 23 Mar 2024 17:02:20 +0000
-Message-ID: <297434.rc1536662417@nixpkgs.nixlore.dev>
-In-Reply-To: <297434@nixpkgs.nixlore.dev>
-References: <297434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntfs2btrfs: init at 20240115
+Date: Sat, 23 Mar 2024 17:06:54 +0000
+Message-ID: <297152.rc1536662993@nixpkgs.nixlore.dev>
+In-Reply-To: <297152.rc1536660541@nixpkgs.nixlore.dev>
+References: <297152@nixpkgs.nixlore.dev> <297152.rc1536660541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#discussion_r1536662417
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297152#discussion_r1536662993
+X-GitHub-Login: j1nxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/ly.nix b/nixos/modules/services/x11/display-managers/ly.nix
-> @@ -0,0 +1,149 @@
-> +{ config, lib, pkgs, ... }:
+> diff --git a/pkgs/by-name/nt/ntfs2btrfs/package.nix b/pkgs/by-name/nt/ntfs2btrfs/package.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, stdenv, fetchFromGitHub, cmake, fmt, lzo, pkg-config, zlib, zstd }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "ntfs2btrfs";
+> +  version = "20240115";
+> +
+> +  nativeBuildInputs = [ cmake fmt lzo pkg-config zlib zstd ];
 
-Since this is not x11 only, we should drop the x11 from the path similar to plasma6.
+ah got it, i will clean this up!

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-language-server: init at 2.3.1
-Date: Sat, 23 Mar 2024 18:37:21 +0000
-Message-ID: <296847.merged.1711219041@nixpkgs.nixlore.dev>
-In-Reply-To: <296847@nixpkgs.nixlore.dev>
-References: <296847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neotest-gtest: add plenary-nvim dependency
+Date: Sat, 23 Mar 2024 19:48:18 +0000
+Message-ID: <296905.merged.1711223298@nixpkgs.nixlore.dev>
+In-Reply-To: <296905@nixpkgs.nixlore.dev>
+References: <296905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296847
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296905
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 744a81271f9f1c9aa080a734e92a2de94c14b053.
+Merged into master as c9f585e8916bb4825d1af53447357811166455fe.

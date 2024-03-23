@@ -1,49 +1,32 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rkbin: add passthru for BL31 on RK3588 platform
-Date: Sat, 23 Mar 2024 22:08:16 +0000
-Message-ID: <298467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rkbin: add passthru for BL31 on RK3588 platform
+Date: Sat, 23 Mar 2024 22:08:17 +0000
+Message-ID: <298467.patch.4cec4eedd5c4@nixpkgs.nixlore.dev>
+In-Reply-To: <298467@nixpkgs.nixlore.dev>
+References: <298467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298467/commits/4cec4eedd5c4ed8a3d7a38d004da35a2a8d6d51d
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A passthru TPL_* attribute exists for both RK3568 and RK3588 platforms, but for BL31 we only had RK3568, so let's add one for RK3588 as well.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A passthru TPL_* attribute exists for both RK3568 and RK3588 platforms,
+but for BL31 we only had RK3568, so let's add one for RK3588 as well.
 ---
+ pkgs/by-name/rk/rkbin/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298467
-base-commit: 3c4faae098b2c301e3f99be9d9294d4b7bda226c
+diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
+index 9ccff94a4e4b..8ad5cccf4106 100644
+--- a/pkgs/by-name/rk/rkbin/package.nix
++++ b/pkgs/by-name/rk/rkbin/package.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation {
+ 
+   passthru = {
+     BL31_RK3568 = "${rkbin}/bin/rk35/rk3568_bl31_v1.44.elf";
++    BL31_RK3588 = "${rkbin}/bin/rk35/rk3588_bl31_v1.45.elf";
+     TPL_RK3568 = "${rkbin}/bin/rk35/rk3568_ddr_1056MHz_v1.21.bin";
+     TPL_RK3588 = "${rkbin}/bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.16.bin";
+   };

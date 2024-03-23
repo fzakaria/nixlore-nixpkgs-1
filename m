@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] firefox-{beta,devedition}{-bin}-unwrapped: 124.0b9 -> 125.0b3
-Date: Sat, 23 Mar 2024 00:32:58 +0000
-Message-ID: <298186.c2016227529@nixpkgs.nixlore.dev>
-In-Reply-To: <298186@nixpkgs.nixlore.dev>
-References: <298186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squeezelite: 2.0.0.1468 -> 2.0.0.1473
+Date: Sat, 23 Mar 2024 00:34:19 +0000
+Message-ID: <298163.merged.1711154059@nixpkgs.nixlore.dev>
+In-Reply-To: <298163@nixpkgs.nixlore.dev>
+References: <298163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298186#issuecomment-2016227529
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298163
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-298186-to-release-23.11 origin/release-23.11
-cd .worktree/backport-298186-to-release-23.11
-git switch --create backport-298186-to-release-23.11
-git cherry-pick -x 8d541806d3a42132788334d6ec0189833454d2cb c9ee77b7762d288891c61cd99c6c25be62522f8b 40ac4de3992fd88dfbffc08faddbe16e5ba0e007 0814d0f02e44f202ae0a42c62fa6324241415b69
-```
+Merged into master as 2ebc52121b77caf313097cc64528b93eae6ec070.

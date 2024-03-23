@@ -1,60 +1,33 @@
-From: "Charles Hall" <charles@computer.surgery>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/22] cargo-llvm-cov: 0.6.6 -> 0.6.7
-Date: Sat, 23 Mar 2024 07:40:41 +0000
-Message-ID: <298302.patch.d1950285cd85@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/22] cargo-generate: Fix description
+Date: Sat, 23 Mar 2024 07:40:42 +0000
+Message-ID: <298302.patch.e26371986d93@nixpkgs.nixlore.dev>
 In-Reply-To: <298302@nixpkgs.nixlore.dev>
 References: <298302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298302/commits/d1950285cd853d34510826219751a7392abef0bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298302/commits/e26371986d93b991f9f4e6761ab810ec5b381ce9
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9c1c75d31fc4d7ea7aac6d1597f364328e31faf3)
+(cherry picked from commit a2f71e1161b4c99207d04da7512387055491685a)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/rust/cargo-generate/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index 34f524d5d102..a00376acb98c 100644
---- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-+++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
+index 869a0c8bbbc3..f29943a6eada 100644
+--- a/pkgs/development/tools/rust/cargo-generate/default.nix
++++ b/pkgs/development/tools/rust/cargo-generate/default.nix
+@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage rec {
+   ];
  
- let
-   pname = "cargo-llvm-cov";
--  version = "0.6.6";
-+  version = "0.6.7";
- 
-   owner = "taiki-e";
-   homepage = "https://github.com/${owner}/${pname}";
-@@ -37,7 +37,7 @@ let
-   cargoLock = fetchurl {
-     name = "Cargo.lock";
-     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
--    sha256 = "sha256-kY0Nb7bwF3o6DKQemZSwoZ55vw57jFGftNTpyprFxM0=";
-+    sha256 = "sha256-2DjHXZ80sqr5uNqTwoECdzU1dxtu3hw9wJLA1XZq02Y=";
-     downloadToTemp = true;
-     postFetch = ''
-       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
-     inherit owner;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lcB/GWEIg5Y+VUSWphNwzmTuFROfMaTm17HyokoKzrI=";
-+    sha256 = "sha256-wvyiIJd448EjqtBjrzS8XcWJerRSBctggwTZA0ku7pU=";
-     leaveDotGit = true;
-   };
- 
-@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage {
-     cp ${cargoLock} source/Cargo.lock
-   '';
- 
--  cargoSha256 = "sha256-DjWKjq5Vf4wOu6sDPT2yrGB00g80Z59oEpIUvIObjsQ=";
-+  cargoSha256 = "sha256-TMBKsZsIPw42ZHVcUnwsTzJseD+6Z3o+ZlB2FzbjnBY=";
- 
-   # `cargo-llvm-cov` reads these environment variables to find these binaries,
-   # which are needed to run the tests
+   meta = with lib; {
+-    description = "A tool to generaet a new Rust project by leveraging a pre-existing git repository as a template";
++    description = "A tool to generate a new Rust project by leveraging a pre-existing git repository as a template";
+     homepage = "https://github.com/cargo-generate/cargo-generate";
+     changelog = "https://github.com/cargo-generate/cargo-generate/blob/v${version}/CHANGELOG.md";
+     license = with licenses; [ asl20 /* or */ mit ];

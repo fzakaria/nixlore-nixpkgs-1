@@ -1,31 +1,31 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/30] camingo-code: update homepage
-Date: Sat, 23 Mar 2024 20:47:04 +0000
-Message-ID: <298443.patch.f88ba3a91bcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/30] carapace: update homepage
+Date: Sat, 23 Mar 2024 20:47:05 +0000
+Message-ID: <298443.patch.49821690459c@nixpkgs.nixlore.dev>
 In-Reply-To: <298443@nixpkgs.nixlore.dev>
 References: <298443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298443/commits/f88ba3a91bcc34365dd338e906a8956a036ea16b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298443/commits/49821690459c1d539ad86cf448332df74bc34466
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/camingo-code/default.nix | 2 +-
+ pkgs/shells/carapace/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/data/fonts/camingo-code/default.nix b/pkgs/data/fonts/camingo-code/default.nix
-index c852303021d0..0b9f7b12c5c7 100644
---- a/pkgs/data/fonts/camingo-code/default.nix
-+++ b/pkgs/data/fonts/camingo-code/default.nix
-@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation rec {
-   '';
+diff --git a/pkgs/shells/carapace/default.nix b/pkgs/shells/carapace/default.nix
+index 0e462149e67a..1a5e81f05d59 100644
+--- a/pkgs/shells/carapace/default.nix
++++ b/pkgs/shells/carapace/default.nix
+@@ -31,7 +31,7 @@ buildGoModule rec {
  
    meta = with lib; {
--    homepage = "https://www.myfonts.com/fonts/jan-fromm/camingo-code/";
-+    homepage = "https://www.myfonts.com/collections/camingo-code-font-jan-fromm";
-     description = "A monospaced typeface designed for source-code editors";
-     platforms = platforms.all;
-     license = licenses.cc-by-nd-30;
+     description = "Multi-shell multi-command argument completer";
+-    homepage = "https://rsteube.github.io/carapace-bin/";
++    homepage = "https://carapace.sh/";
+     maintainers = with maintainers; [ star-szr ];
+     license = licenses.mit;
+     mainProgram = "carapace";

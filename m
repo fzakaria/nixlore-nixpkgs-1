@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyvex: 9.2.93 -> 9.2.95
-Date: Sat, 23 Mar 2024 15:09:00 +0000
-Message-ID: <298383.patch.6426aca807e9@nixpkgs.nixlore.dev>
-In-Reply-To: <298383@nixpkgs.nixlore.dev>
-References: <298383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lib: Support derivations in escapeSystemdExecArg
+Date: Sat, 23 Mar 2024 15:12:00 +0000
+Message-ID: <298380.r1956394143@nixpkgs.nixlore.dev>
+In-Reply-To: <298380@nixpkgs.nixlore.dev>
+References: <298380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298383/commits/6426aca807e987d9638473f2ef3c4144dc28a199
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298380#pullrequestreview-1956394143
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 3259d3133d87..4583cbfd8c47 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyvex";
--  version = "9.2.93";
-+  version = "9.2.95";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-44F1EE8TRsmYRnMNQakxIaFdAuZKpHIDsq+M1cK/pQk=";
-+    hash = "sha256-/TuYBrKxxmU/tr0vh0hIjYia0uLlcvhcirPGyPfNOTg=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: pennae <pennae@users.noreply.github.com>

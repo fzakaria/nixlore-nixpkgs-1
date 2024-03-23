@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel/common-config: throw on duplicate configuration option definitions
-Date: Sat, 23 Mar 2024 10:37:25 +0000
-Message-ID: <298103.c2016444028@nixpkgs.nixlore.dev>
-In-Reply-To: <298103@nixpkgs.nixlore.dev>
-References: <298103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manim-slides: init at 5.1.3
+Date: Sat, 23 Mar 2024 10:37:29 +0000
+Message-ID: <298198.c2016444059@nixpkgs.nixlore.dev>
+In-Reply-To: <298198@nixpkgs.nixlore.dev>
+References: <298198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298103#issuecomment-2016444028
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298198#issuecomment-2016444059
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@k900 would you mind reopening a PR which re-does the changes to DRM_SIMPLEDRM and SCHEDSTATS?
+Okay [that](https://github.com/NixOS/nixpkgs/pull/275577/commits/a56ece4ee151c3eb620961c6e9ef0b9eaa57cd4a) commit resolves that.

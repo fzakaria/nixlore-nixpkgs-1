@@ -1,45 +1,86 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.robotframework-tidy: init at 4.11.0
-Date: Sat, 23 Mar 2024 13:49:52 +0000
-Message-ID: <298365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.robotframework-tidy: init at 4.11.0
+Date: Sat, 23 Mar 2024 13:49:53 +0000
+Message-ID: <298365.patch.b7815d7f94b9@nixpkgs.nixlore.dev>
+In-Reply-To: <298365@nixpkgs.nixlore.dev>
+References: <298365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298365/commits/b7815d7f94b9524a275c6a3e29dac5baaf188f49
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
+ .../robotframework-tidy/default.nix           | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/robotframework-tidy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298365
-base-commit: 01178218da0034fcd2f0e095f79fd68fb5b96814
+diff --git a/pkgs/development/python-modules/robotframework-tidy/default.nix b/pkgs/development/python-modules/robotframework-tidy/default.nix
+new file mode 100644
+index 000000000000..f89e7c88c78a
+--- /dev/null
++++ b/pkgs/development/python-modules/robotframework-tidy/default.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  robotframework,
++  click,
++  colorama,
++  pathspec,
++  tomli,
++  rich-click,
++  jinja2,
++}:
++
++buildPythonPackage rec {
++  pname = "robotframework-tidy";
++  version = "4.11.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "MarketSquare";
++    repo = "robotframework-tidy";
++    rev = "${version}";
++    hash = "sha256-pWW7Ex184WgnPfqHg5qQjfE+9UPvCmE5pwkY8jrp9bI=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    robotframework
++    click
++    colorama
++    pathspec
++    tomli
++    rich-click
++    jinja2
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/MarketSquare/robotframework-tidy/blob/main/docs/releasenotes/${version}.rst";
++    description = "Code autoformatter for Robot Framework";
++    homepage = "https://robotidy.readthedocs.io";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ otavio ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7bdc4b6a42a1..192ed5a4f0e2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13089,6 +13089,8 @@ self: super: with self; {
+ 
+   robotframework-sshlibrary = callPackage ../development/python-modules/robotframework-sshlibrary { };
+ 
++  robotframework-tidy = callPackage ../development/python-modules/robotframework-tidy { };
++
+   robotframework-tools = callPackage ../development/python-modules/robotframework-tools { };
+ 
+   robotstatuschecker = callPackage ../development/python-modules/robotstatuschecker { };

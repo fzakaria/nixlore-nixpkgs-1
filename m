@@ -1,27 +1,23 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
-Date: Sat, 23 Mar 2024 18:01:52 +0000
-Message-ID: <298149.rc1536670543@nixpkgs.nixlore.dev>
-In-Reply-To: <298149.rc1536628297@nixpkgs.nixlore.dev>
-References: <298149@nixpkgs.nixlore.dev> <298149.rc1536628297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.ondilo: 0.3.0 -> 0.4.0
+Date: Sat, 23 Mar 2024 18:04:00 +0000
+Message-ID: <298400.c2016563376@nixpkgs.nixlore.dev>
+In-Reply-To: <298400@nixpkgs.nixlore.dev>
+References: <298400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149#discussion_r1536670543
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298400#issuecomment-2016563376
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +, stdenv
-> +, fetchurl
-> +, writeScript
-> +, bash
-> +, openjdk
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: rec {
+Result of `nixpkgs-review pr 298400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-yep, brain fart, sorry
+  5 packages built:
+
+- home-assistant-component-tests.ondilo_ico
+- python311Packages.ondilo
+- python311Packages.ondilo.dist
+- python312Packages.ondilo
+- python312Packages.ondilo.dist

@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] munin: use jre8
-Date: Sat, 23 Mar 2024 10:25:40 +0000
-Message-ID: <298197.c2016440929@nixpkgs.nixlore.dev>
-In-Reply-To: <298197@nixpkgs.nixlore.dev>
-References: <298197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opcua-commander: init at 0.37.0
+Date: Sat, 23 Mar 2024 10:28:04 +0000
+Message-ID: <298088.c2016441578@nixpkgs.nixlore.dev>
+In-Reply-To: <298088@nixpkgs.nixlore.dev>
+References: <298088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298197#issuecomment-2016440929
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298088#issuecomment-2016441578
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please explain the reason for changes in the git commit message. Something like "Fixes broken build."? You can also say "Fixes #\<github issue num\>" on a separate line.
+Result of `nixpkgs-review pr 298088` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- opcua-commander

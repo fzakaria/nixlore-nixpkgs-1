@@ -1,43 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "etrigan63" <etrigan63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 123.0.1-1 -> 124.0.1-1
-Date: Sat, 23 Mar 2024 18:47:42 +0000
-Message-ID: <298421.patch.55cbcb5a9cd5@nixpkgs.nixlore.dev>
-In-Reply-To: <298421@nixpkgs.nixlore.dev>
-References: <298421@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_hyprland_0.36.0_=E2=86=92_0.37.1?=
+Date: Sat, 23 Mar 2024 18:51:20 +0000
+Message-ID: <298422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298421/commits/55cbcb5a9cd5c573d03b7ee1ce9a9e87a91e7eb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298422
+X-GitHub-Login: etrigan63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+- Package name:hyprland
+- Latest released version: 0.37.1
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 0f829613200b..06a95382210e 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,15 +1,15 @@
- {
--  "packageVersion": "123.0.1-1",
-+  "packageVersion": "124.0.1-1",
-   "source": {
--    "rev": "123.0.1-1",
--    "sha256": "1rw10n0na7v2syf0dqmjl91d6jhnhzb6xbcd13frwclp1v5j0irk"
-+    "rev": "124.0.1-1",
-+    "sha256": "1qyhwxc16qsmq3bvsmdwqib47v27fly1szq7jh78dylpib8xgb6f"
-   },
-   "settings": {
-     "rev": "8a499ecdab8a5136faee50aae1fdd48997711de6",
-     "sha256": "1c12y7b09rrz8zlpar8nnd9k2nvldjqq3cicbc57g6s1npnf8rz6"
-   },
-   "firefox": {
--    "version": "123.0.1",
--    "sha512": "e9af61c1ca800edd16ab7a0d24c9a36bbb34813ed0a11ff62389aa38fa83deba394bca5d95cdaad55ad29ffa3c0e5d3dd15ac1099f7fa3649f4b6c835b7498c2"
-+    "version": "124.0.1",
-+    "sha512": "282c45e5c468419536dd8b81c8ea687b10d8002d7521403330e6eeef49207143bee88a44c3785748d461ed9a72687606f5da14f4dfb98eb40a5cd08a4a12722b"
-   }
- }
+- Current version on the unstable channel:0.36.0
+- Current version on the stable/release channel:0.32.3
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@wozeparrot
+@fufexan
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298422

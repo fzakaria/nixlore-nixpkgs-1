@@ -1,44 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "p32blo" <p32blo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sequoia-sqop: 0.31.0 -> 0.32.0
-Date: Sat, 23 Mar 2024 06:16:35 +0000
-Message-ID: <298287.patch.28d1d66d4901@nixpkgs.nixlore.dev>
-In-Reply-To: <298287@nixpkgs.nixlore.dev>
-References: <298287@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_bruno_1.11.0_=E2=86=92_1.12.2?=
+Date: Sat, 23 Mar 2024 06:23:22 +0000
+Message-ID: <298288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298287/commits/28d1d66d4901e8d5718ebdd61ef78c047be36bbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298288
+X-GitHub-Login: p32blo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/sequoia-sqop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: `bruno`
+- Latest released version: `1.12.2`
 
-diff --git a/pkgs/tools/security/sequoia-sqop/default.nix b/pkgs/tools/security/sequoia-sqop/default.nix
-index 19dd99b871b0..b9be02160898 100644
---- a/pkgs/tools/security/sequoia-sqop/default.nix
-+++ b/pkgs/tools/security/sequoia-sqop/default.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sequoia-sqop";
--  version = "0.31.0";
-+  version = "0.32.0";
- 
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage rec {
-     # generated etc
-     repo = "sequoia-sop";
-     rev = "v${version}";
--    hash = "sha256-qGSVmjLdx84YphAXt1MRF1cIfk7xLOvtUj+3e7vO+jA=";
-+    hash = "sha256-6g6JVNlLi++XboU/ewHM7KM0tJlDayCoz1octKloQro=";
-   };
- 
--  cargoHash = "sha256-y4n6UPAYwI9P+jw59TOf98xSdNvzEgJp5n/GtiixsIU=";
-+  cargoHash = "sha256-Vci29mnFiRRbI45Qkj6t8aVrEaJdKVB01zTXHQT5ckw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Current version on the unstable channel: `1.11.0`
+- Current version on the stable/release channel: `1.1.1`
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+- @water-sucks @lucasew @kashw2 @mattpolzin
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298288

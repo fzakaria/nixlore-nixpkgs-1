@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "plokid" <plokid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11]: Rust 1.75.0
-Date: Sat, 23 Mar 2024 03:31:47 +0000
-Message-ID: <292779.closed.1711164707@nixpkgs.nixlore.dev>
-In-Reply-To: <292779@nixpkgs.nixlore.dev>
-References: <292779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.uosc: 5.1.1 -> 5.2.0
+Date: Sat, 23 Mar 2024 04:24:51 +0000
+Message-ID: <292868.c2016342074@nixpkgs.nixlore.dev>
+In-Reply-To: <292868@nixpkgs.nixlore.dev>
+References: <292868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292779
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292868#issuecomment-2016342074
+X-GitHub-Login: plokid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this request still working on?

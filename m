@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udns: 0.4 -> 0.5
-Date: Fri, 22 Mar 2024 20:45:26 +0000
-Message-ID: <294604.merged.1711140326@nixpkgs.nixlore.dev>
-In-Reply-To: <294604@nixpkgs.nixlore.dev>
-References: <294604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] texlive.withPackages: replace postBuild with install-tl like script
+Date: Sat, 23 Mar 2024 13:02:43 +0000
+Message-ID: <294826.c2016489270@nixpkgs.nixlore.dev>
+In-Reply-To: <294826@nixpkgs.nixlore.dev>
+References: <294826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294604
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294826#issuecomment-2016489270
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad0c0025eee6fe410728551414abfe85dc35483f.
+@veprbl I think this refactor is ready now (I'd rather do the next texlive improvements, like deduplicating formats, after this is merged – reviews will be easier)

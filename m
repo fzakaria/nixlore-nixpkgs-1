@@ -1,21 +1,27 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aplpy: fix build
-Date: Sat, 23 Mar 2024 00:16:51 +0000
-Message-ID: <297698.c2016213159@nixpkgs.nixlore.dev>
-In-Reply-To: <297698@nixpkgs.nixlore.dev>
-References: <297698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resholve: 0.9.1 -> 0.10.1, ongoing cross fixes
+Date: Sat, 23 Mar 2024 00:22:42 +0000
+Message-ID: <297626.rc1536451231@nixpkgs.nixlore.dev>
+In-Reply-To: <297626.patch.bbd4b0624689@nixpkgs.nixlore.dev>
+References: <297626@nixpkgs.nixlore.dev> <297626.patch.bbd4b0624689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297698#issuecomment-2016213159
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297626#discussion_r1536451231
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-output of nixpkgs-review on x86_64-linux:
+> diff --git a/pkgs/development/misc/resholve/oildev.nix b/pkgs/development/misc/resholve/oildev.nix
+> @@ -4,50 +4,30 @@
+> [...]
+> -    patches = [
+> -      # Fixes several incompatible function pointer conversions, which are errors in clang 16.
+> -      ./0014-clang_incompatible_function_pointer_conversions.patch
+> -    ];
+> -    # just for submodule IIRC
+> -    nativeBuildInputs = [ git ];
+> -  };
+> -
 
-2 packages failed to build:
-python312Packages.spectral-cube python312Packages.spectral-cube.dist
-
-10 packages built:
-python311Packages.aplpy python311Packages.aplpy.dist python311Packages.glueviz python311Packages.glueviz.dist python311Packages.pvextractor python311Packages.pvextractor.dist python311Packages.spectral-cube python311Packages.spectral-cube.dist python312Packages.aplpy python312Packages.aplpy.dist
+py-yajl dep dropped upstream (replaced with a compiled internal extension)

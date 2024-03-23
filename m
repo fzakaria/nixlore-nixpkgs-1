@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "myned" <myned@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aiooss2: 0.2.9 -> 0.2.10
-Date: Sat, 23 Mar 2024 21:02:55 +0000
-Message-ID: <298448.patch.835dc5c4e5c3@nixpkgs.nixlore.dev>
-In-Reply-To: <298448@nixpkgs.nixlore.dev>
-References: <298448@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fprintd-1.94.2
+Date: Sat, 23 Mar 2024 21:03:33 +0000
+Message-ID: <298150.c2016602314@nixpkgs.nixlore.dev>
+In-Reply-To: <298150@nixpkgs.nixlore.dev>
+References: <298150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298448/commits/835dc5c4e5c3da9623c98c84e5591a21d94caed3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298150#issuecomment-2016602314
+X-GitHub-Login: myned
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiooss2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiooss2/default.nix b/pkgs/development/python-modules/aiooss2/default.nix
-index 2d30e0422ef3..55845ff10dc9 100644
---- a/pkgs/development/python-modules/aiooss2/default.nix
-+++ b/pkgs/development/python-modules/aiooss2/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiooss2";
--  version = "0.2.9";
-+  version = "0.2.10";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "karajan1001";
-     repo = "aiooss2";
-     rev = "refs/tags/${version}";
--    hash = "sha256-LdH04pRioxpHY1amRO90l9l5540IsDxmQcrEUVSq8dk=";
-+    hash = "sha256-xlbOLqillSpN6DHYn7bqTL7qMlicYCXGxO30Z/tiKJY=";
-   };
- 
-   pythonRelaxDeps = [
+If you're using the unstable channel, the [overlay](https://github.com/NixOS/nixpkgs/issues/298150#issuecomment-2015815945) still seems to be the best option until https://github.com/NixOS/nixpkgs/pull/298211 lands in unstable as otherwise it would require modifying the PAM module in addition to fprintd.

@@ -1,55 +1,60 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] postgresqlPackages.timescaledb_toolkit: use cargo-pgrx_0_10_2 from top-level
-Date: Sat, 23 Mar 2024 23:21:12 +0000
-Message-ID: <298486.patch.6d25d5086f06@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] postgresqlPackages.pgvecto-rs: use cargo-pgrx_0_11_2 from top-level
+Date: Sat, 23 Mar 2024 23:21:13 +0000
+Message-ID: <298486.patch.0307099e108c@nixpkgs.nixlore.dev>
 In-Reply-To: <298486@nixpkgs.nixlore.dev>
 References: <298486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298486/commits/6d25d5086f06ab3dc3cb767e9fd97c50b9e64a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298486/commits/0307099e108cbb41607cb2d1105034328a8141b9
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../postgresql/ext/timescaledb_toolkit.nix    | 21 +------------------
- 1 file changed, 1 insertion(+), 20 deletions(-)
+ .../sql/postgresql/ext/pgvecto-rs/default.nix | 22 +++----------------
+ 1 file changed, 3 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
-index 77dd41db7f6d..96bff3fe20b3 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
-@@ -3,31 +3,12 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
+index 23d4499029ea..d6a4f24bf5e6 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
+@@ -1,6 +1,6 @@
+ { lib
  , buildPgrxExtension
- , postgresql
- , nixosTests
 -, cargo-pgrx
-+, cargo-pgrx_0_10_2
++, cargo-pgrx_0_11_2
+ , clang_16
  , fetchCrate
- , nix-update-script
- , stdenv
- }:
+ , fetchFromGitHub
+@@ -23,27 +23,11 @@ let
+     bindgenHook = rustPlatform.bindgenHook.override { inherit clang; };
+   };
  
--let
--  cargo-pgrx_0_10_2 = cargo-pgrx.overrideAttrs (old: rec {
--    name = "cargo-pgrx-${version}";
--    version = "0.10.2";
++in
++(buildPgrxExtension.override {
+   # Upstream only works with a fixed version of cargo-pgrx for each release,
+   # so we're pinning it here to avoid future incompatibility.
+   # See https://docs.pgvecto.rs/developers/development.html#environment, step 6
+-  cargo-pgrx_0_11_2 = cargo-pgrx.overrideAttrs (old: rec {
+-    pname = "cargo-pgrx";
+-    version = "0.11.2";
 -
 -    src = fetchCrate {
 -      pname = "cargo-pgrx";
 -      inherit version;
--      hash = "sha256-FqjfbJmSy5UCpPPPk4bkEyvQCnaH9zYtkI7txgIn+ls=";
+-      hash = "sha256-8NlpMDFaltTIA8G4JioYm8LaPJ2RGKH5o6sd6lBHmmM=";
 -    };
 -
 -    cargoDeps = old.cargoDeps.overrideAttrs (_: {
 -      inherit src;
--      outputHash = "sha256-XyI3RaPI3Edm/tCP2xoZemib2d2n2cAhobgk9Oafg6s=";
+-      outputHash = "sha256-qTb3JV3u42EilaK2jP9oa5D09mkuHyRbGGRs9Rg4TzI=";
 -    });
 -  });
 -
 -in
--
- (buildPgrxExtension.override { cargo-pgrx = cargo-pgrx_0_10_2; }) rec {
-   inherit postgresql;
- 
+-(buildPgrxExtension.override {
+   cargo-pgrx = cargo-pgrx_0_11_2;
+   rustPlatform = rustPlatform';
+ }) rec {

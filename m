@@ -1,15 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki-bin: Qt fatal: Cannot mix incompatible Qt library (6.6.2) with this library (6.6.1)
-Date: Sat, 23 Mar 2024 19:43:00 +0000
-Message-ID: <298187.c2016585389@nixpkgs.nixlore.dev>
-In-Reply-To: <298187@nixpkgs.nixlore.dev>
-References: <298187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
+Date: Sat, 23 Mar 2024 19:44:44 +0000
+Message-ID: <298149.c2016585730@nixpkgs.nixlore.dev>
+In-Reply-To: <298149@nixpkgs.nixlore.dev>
+References: <298149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298187#issuecomment-2016585389
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149#issuecomment-2016585730
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I think I found the culprit. I ran `anki-bin` under plasma6 and got the same incompatible QT library error as the OP. Then installed and booted into Pantheon instead where it runs fine. So seems to be plasma6 specific.
+I have removed the extra blank line in the meta section

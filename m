@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdin-cli: 3.18.0 -> 3.19.0
-Date: Sat, 23 Mar 2024 02:22:06 +0000
-Message-ID: <298250.patch.51aa224d8635@nixpkgs.nixlore.dev>
-In-Reply-To: <298250@nixpkgs.nixlore.dev>
-References: <298250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-vm-tools: 12.3.5 -> 12.4.0
+Date: Sat, 23 Mar 2024 02:22:15 +0000
+Message-ID: <298237.c2016310990@nixpkgs.nixlore.dev>
+In-Reply-To: <298237@nixpkgs.nixlore.dev>
+References: <298237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298250/commits/51aa224d863522a73616813516275427504cf723
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298237#issuecomment-2016310990
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/crowdin-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think we will need to adjust some of the inputs:
 
-diff --git a/pkgs/tools/text/crowdin-cli/default.nix b/pkgs/tools/text/crowdin-cli/default.nix
-index 61543001aefd..a640b11d3808 100644
---- a/pkgs/tools/text/crowdin-cli/default.nix
-+++ b/pkgs/tools/text/crowdin-cli/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "crowdin-cli";
--  version = "3.18.0";
-+  version = "3.19.0";
- 
-   src = fetchurl {
-     url = "https://github.com/crowdin/${pname}/releases/download/${version}/${pname}.zip";
--    hash = "sha256-wktEg9JPokKeyEOdK9j55XSefj4rleU1ig5exP83j/g=";
-+    hash = "sha256-E8I5yWOEGZwiM3oHhmZhvppuCAWLDFx7X7DVfo29W+U=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper unzip ];
+End of Feature Support Notice
+
+    Discontinued: Using "xml-security-c" and "xerces-c" to build the VMware Guest Authentication Service (VGAuth)
+
+    Starting with open-vm-tools 12.4.0, and going forward, the VGAuth service build will require the "xmlsec1" and "libxml2" development and runtime packages. If still using the "xml-security-c" and "xerces-c" open source projects to build open-vm-tools, you must make the change now. The open-vm-tools 12.3.x series will be the last version that can use "xml-security-c" and "xerces-c".

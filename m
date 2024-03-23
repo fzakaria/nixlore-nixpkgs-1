@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroku: 8.10.0 -> 8.11.0
-Date: Sat, 23 Mar 2024 00:17:01 +0000
-Message-ID: <298213.patch.063ef30f5e46@nixpkgs.nixlore.dev>
-In-Reply-To: <298213@nixpkgs.nixlore.dev>
-References: <298213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add Chirpstack packages
+Date: Sat, 23 Mar 2024 00:17:29 +0000
+Message-ID: <298209.rc1536447518@nixpkgs.nixlore.dev>
+In-Reply-To: <298209.rc1536427103@nixpkgs.nixlore.dev>
+References: <298209@nixpkgs.nixlore.dev> <298209.rc1536427103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298213/commits/063ef30f5e4646324b15d10467d3bcf735f93a5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298209#discussion_r1536447518
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/heroku/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix b/pkgs/by-name/ch/chirpstack-udp-forwarder/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  pname = "chirpstack-udp-forwarder";
+> +  version = "4.1.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "chirpstack";
+> +    repo = "chirpstack-udp-forwarder";
+> +    rev = "81dbf333d7d0fca08e025a2ed801a7592d1cecb8";
+> +    sha256 = "sha256-JRwWD5TJCibTNRmn69lBPT+aJ/91y92Y7+hbJKxc3BE=";
 
-diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
-index d2257d7af25d..da7b0b196893 100644
---- a/pkgs/development/tools/heroku/default.nix
-+++ b/pkgs/development/tools/heroku/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation {
-   pname = "heroku";
--  version = "8.10.0";
-+  version = "8.11.0";
- 
-   src = fetchzip {
--    url = "https://cli-assets.heroku.com/versions/8.10.0/25f0948/heroku-v8.10.0-25f0948-linux-x64.tar.xz";
--    hash = "sha256-t2EQeOc6gi5lb7xrAc3WSqwUaczXN5pZXl0QkZ0Gk74=";
-+    url = "https://cli-assets.heroku.com/versions/8.11.0/a525d5e/heroku-v8.11.0-a525d5e-linux-x64.tar.xz";
-+    hash = "sha256-0G/ZRffPUHQy5iU64x92pjLd6pFCfEABugnSfYiUXHQ=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Thanks, I am still a Nixpkgs newbie :D I addressed it in my latest push.

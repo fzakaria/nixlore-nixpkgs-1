@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_sparrow_1.8.1_=E2=86=92_1.8.4?=
-Date: Sat, 23 Mar 2024 17:27:27 +0000
-Message-ID: <296471.closed.1711214847@nixpkgs.nixlore.dev>
-In-Reply-To: <296471@nixpkgs.nixlore.dev>
-References: <296471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.60 -> 1.11.61
+Date: Sat, 23 Mar 2024 19:52:59 +0000
+Message-ID: <296507.c2016587519@nixpkgs.nixlore.dev>
+In-Reply-To: <296507@nixpkgs.nixlore.dev>
+References: <296507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296471
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296507#issuecomment-2016587519
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tested element-web.

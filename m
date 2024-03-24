@@ -1,27 +1,15 @@
-From: "ppom0" <ppom0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/slskd: refactor and add config file options
-Date: Sun, 24 Mar 2024 20:35:38 +0000
-Message-ID: <281075.rc1536906337@nixpkgs.nixlore.dev>
-In-Reply-To: <281075.rc1536904972@nixpkgs.nixlore.dev>
-References: <281075@nixpkgs.nixlore.dev> <281075.rc1536904972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kstars: 3.6.7 -> 3.6.9
+Date: Sun, 24 Mar 2024 20:57:09 +0000
+Message-ID: <281099.merged.1711313829@nixpkgs.nixlore.dev>
+In-Reply-To: <281099@nixpkgs.nixlore.dev>
+References: <281099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281075#discussion_r1536906337
-X-GitHub-Login: ppom0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281099
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/slskd.nix b/nixos/modules/services/web-apps/slskd.nix
-> @@ -194,18 +313,21 @@ in {
-> [...]
-> -      startAt = "daily";
-> +    services.nginx = lib.mkIf (cfg.domain != null) {
-> +      enable = lib.mkDefault true;
-> +      virtualHosts."${cfg.domain}" = lib.mkMerge [
-> +        cfg.nginx
-> +        {
-> +          locations."${cfg.settings.web.url_base}" = {
-> +            proxyPass = "http://localhost:${toString cfg.settings.web.port}";
-
-It seems to listen only on IPv4.
+Merged into master as e03f06c40fcf8e8362da550f0ed007ec52a916d6.

@@ -1,34 +1,27 @@
-From: "DaniD3v" <DaniD3v@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pywalfox-native: `pywalfox install` fails
-Date: Fri, 22 Mar 2024 15:24:39 +0000
-Message-ID: <281377.c2015337775@nixpkgs.nixlore.dev>
-In-Reply-To: <281377@nixpkgs.nixlore.dev>
-References: <281377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kavita: 0.7.1.4 -> 0.7.13
+Date: Sun, 24 Mar 2024 20:48:02 +0000
+Message-ID: <281236.rc1536908242@nixpkgs.nixlore.dev>
+In-Reply-To: <281236.rc1513520671@nixpkgs.nixlore.dev>
+References: <281236@nixpkgs.nixlore.dev> <281236.rc1513520671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281377#issuecomment-2015337775
-X-GitHub-Login: DaniD3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281236#discussion_r1536908242
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tsandrini 
+> diff --git a/pkgs/servers/web-apps/kavita/default.nix b/pkgs/servers/web-apps/kavita/default.nix
+> @@ -25,18 +25,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> -      })
+> +      ./change-webroot.diff
+>      ];
+> +    postPatch = ''
+> +      substituteInPlace API/Services/DirectoryService.cs --replace "@NixKavitaBackendLib@" "$out/lib/kavita-backend/"
+> +      substituteInPlace API/Startup.cs API/Services/LocalizationService.cs API/Controllers/FallbackController.cs \
+> +        --replace "@NixKavitaWebRoot@" "${finalAttrs.frontend}/lib/node_modules/kavita-webui/dist/browser"
+> +    '';
 
-There's a branch on the pywalfox repo that works flawlessly on nixOS
-read more: https://github.com/Frewacom/pywalfox/issues/68
-
-I have the following snippet that builds the python package
-```nix
-# didn't fetchPypi because the nixOS patched version (2.8.0) is only on PyPI-testing
-let pywalfox = buildPythonPackage {
-  pname = "pywalfox";
-  version = "2.8.0rc1";
-
-  src = fetchFromGitHub {
-    owner = "Frewacom";
-    repo = "pywalfox-native";
-    rev = "7ecbbb193e6a7dab424bf3128adfa7e2d0fa6ff9";
-    hash = "sha256-i1DgdYmNVvG+mZiFiBmVHsQnFvfDFOFTGf0GEy81lpE=";
-  };
-};
-```
+I don't think that is possible, as $out or placeholder $out refers to the patch

@@ -1,19 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] varnish60: 6.0.12 -> 6.0.13, varnish: 7.4.2 -> 7.4.3
-Date: Sun, 24 Mar 2024 22:55:42 +0000
-Message-ID: <298728.r1956678111@nixpkgs.nixlore.dev>
-In-Reply-To: <298728@nixpkgs.nixlore.dev>
-References: <298728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uutils-coreutils 0.0.22 -> 0.0.25
+Date: Sun, 24 Mar 2024 23:01:14 +0000
+Message-ID: <298605.c2016978159@nixpkgs.nixlore.dev>
+In-Reply-To: <298605@nixpkgs.nixlore.dev>
+References: <298605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298728#pullrequestreview-1956678111
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298605#issuecomment-2016978159
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 298605` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64. `passthru.tests` pass. `pkgsi686Linux` variants build, builds on aarch64-linux.
+  2 packages built:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- uutils-coreutils
+- uutils-coreutils-noprefix

@@ -1,52 +1,50 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] plemoljp: init at 1.7.1
-Date: Sun, 24 Mar 2024 07:34:40 +0000
-Message-ID: <298556.patch.774469184077@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] plemoljp-nf: init at 1.7.1
+Date: Sun, 24 Mar 2024 07:34:41 +0000
+Message-ID: <298556.patch.b71417e8207a@nixpkgs.nixlore.dev>
 In-Reply-To: <298556@nixpkgs.nixlore.dev>
 References: <298556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298556/commits/7744691840770753678243668ae4e60999b19278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298556/commits/b71417e8207a7a677ddc54b506e78fae90493d53
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pl/plemoljp/package.nix | 30 ++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/pl/plemoljp/package.nix
+ pkgs/by-name/pl/plemoljp-nf/package.nix | 28 +++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plemoljp-nf/package.nix
 
-diff --git a/pkgs/by-name/pl/plemoljp/package.nix b/pkgs/by-name/pl/plemoljp/package.nix
+diff --git a/pkgs/by-name/pl/plemoljp-nf/package.nix b/pkgs/by-name/pl/plemoljp-nf/package.nix
 new file mode 100644
-index 000000000000..571cdf01522e
+index 000000000000..0925b303ddc2
 --- /dev/null
-+++ b/pkgs/by-name/pl/plemoljp/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/pl/plemoljp-nf/package.nix
+@@ -0,0 +1,28 @@
 +{ lib, stdenvNoCC, fetchzip }:
 +
 +stdenvNoCC.mkDerivation rec {
-+  pname = "plemoljp";
++  pname = "plemoljp-nf";
 +  version = "1.7.1";
 +
 +  src = fetchzip {
-+    url = "https://github.com/yuru7/PlemolJP/releases/download/v${version}/PlemolJP_v${version}.zip";
-+    hash = "sha256-YH1c/2jk8QZNyPvzRZjxNHyNeci9tjn+oOW8xLd8kjk=";
++    url = "https://github.com/yuru7/PlemolJP/releases/download/v${version}/PlemolJP_NF_v${version}.zip";
++    hash = "sha256-nxGvaHLs65z4CSy/smy+koQyuYcDXJKjPZt5NusUN3E=";
 +  };
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -Dm444 PlemolJP/*.ttf -t $out/share/fonts/truetype/${pname}
-+    install -Dm444 PlemolJP35/*.ttf -t $out/share/fonts/truetype/${pname}-35
-+    install -Dm444 PlemolJPConsole/*.ttf -t $out/share/fonts/truetype/${pname}-console
-+    install -Dm444 PlemolJP35Console/*.ttf -t $out/share/fonts/truetype/${pname}-35console
++    install -Dm444 PlemolJPConsole_NF/*.ttf -t $out/share/fonts/truetype/${pname}-console
++    install -Dm444 PlemolJP35Console_NF/*.ttf -t $out/share/fonts/truetype/${pname}-35console
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    description = "A composite font of IBM Plex Mono and IBM Plex Sans JP";
++    description = "A composite font of IBM Plex Mono, IBM Plex Sans JP and nerd-fonts";
 +    homepage = "https://github.com/yuru7/PlemolJP";
 +    license = licenses.ofl;
 +    platforms = platforms.all;

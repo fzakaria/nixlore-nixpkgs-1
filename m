@@ -1,99 +1,179 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] Avoid top-level `with ...;` in pkgs/build-support/agda/default.nix
-Date: Sun, 24 Mar 2024 06:37:16 +0000
-Message-ID: <298548.patch.8c4a1e8d6657@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] Avoid top-level `with ...;` in pkgs/build-support/bintools-wrapper/default.nix
+Date: Sun, 24 Mar 2024 06:37:17 +0000
+Message-ID: <298548.patch.e0611b7ba708@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/8c4a1e8d66579084147e85cf483a91d03f9f1dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/e0611b7ba70844eb3f5bb875b9ddf8ea579a73af
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/agda/default.nix | 34 ++++++++++++++++++++---------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+ .../bintools-wrapper/default.nix              | 65 ++++++++++++-------
+ 1 file changed, 40 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-index 893383a759ae..d8f55226ed13 100644
---- a/pkgs/build-support/agda/default.nix
-+++ b/pkgs/build-support/agda/default.nix
-@@ -2,14 +2,28 @@
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 1a32f365bab2..b2545d0ad0e5 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -35,7 +35,7 @@
  
- { stdenv, lib, self, Agda, runCommand, makeWrapper, writeText, ghcWithPackages, nixosTests }:
+ # Note: the hardening flags are part of the bintools-wrapper, rather than
+ # the cc-wrapper, because a few of them are handled by the linker.
+-, defaultHardeningFlags ? with stdenvNoCC; [
++, defaultHardeningFlags ? [
+     "bindnow"
+     "format"
+     "fortify"
+@@ -44,7 +44,7 @@
+     "relro"
+     "stackprotector"
+     "strictoverflow"
+-  ] ++ lib.optional (
++  ] ++ lib.optional (with stdenvNoCC;
+     # Musl-based platforms will keep "pie", other platforms will not.
+     # If you change this, make sure to update section `{#sec-hardening-in-nixpkgs}`
+     # in the nixpkgs manual to inform users about the defaults.
+@@ -59,15 +59,30 @@
+ , postLinkSignHook ? null, signingUtils ? null
+ }:
  
--with lib.strings;
+-with lib;
 -
+ assert nativeTools -> !propagateDoc && nativePrefix != "";
+-assert !nativeTools ->
+-  bintools != null && coreutils != null && gnugrep != null;
++assert !nativeTools -> bintools != null && coreutils != null && gnugrep != null;
+ assert !(nativeLibc && noLibc);
+ assert (noLibc || nativeLibc) == (libc == null);
+ 
  let
 +  inherit (lib)
-+    attrValues
-+    elem
-+    filter
-+    filterAttrs
-+    isAttrs
-+    isList
-+    platforms
-+    ;
-+
-+  inherit (lib.strings)
-+    concatMapStrings
-+    concatMapStringsSep
++    attrByPath
++    concatStringsSep
++    getBin
++    getDev
++    getLib
++    getName
++    getVersion
++    hasSuffix
++    optional
++    optionalAttrs
++    optionals
 +    optionalString
++    platforms
++    removePrefix
++    replaceStrings
 +    ;
 +
-   withPackages' = {
-     pkgs,
-     ghc ? ghcWithPackages (p: with p; [ ieee754 ])
-   }: let
--    pkgs' = if builtins.isList pkgs then pkgs else pkgs self;
-+    pkgs' = if isList pkgs then pkgs else pkgs self;
-     library-file = writeText "libraries" ''
-       ${(concatMapStringsSep "\n" (p: "${p}/${p.libraryFile}") pkgs')}
-     '';
-@@ -23,7 +37,7 @@ let
-       inherit withPackages;
-       tests = {
-         inherit (nixosTests) agda;
--        allPackages = withPackages (lib.filter self.lib.isUnbrokenAgdaPackage (lib.attrValues self));
-+        allPackages = withPackages (filter self.lib.isUnbrokenAgdaPackage (attrValues self));
-       };
-     };
-     inherit (Agda) meta;
-@@ -36,7 +50,7 @@ let
-     ln -s ${Agda}/bin/agda-mode $out/bin/agda-mode
-     ''; # Local interfaces has been added for now: See https://github.com/agda/agda/issues/4526
+   stdenv = stdenvNoCC;
+   inherit (stdenv) hostPlatform targetPlatform;
  
--  withPackages = arg: if builtins.isAttrs arg then withPackages' arg else withPackages' { pkgs = arg; };
-+  withPackages = arg: if isAttrs arg then withPackages' arg else withPackages' { pkgs = arg; };
+@@ -75,18 +90,18 @@ let
+   #
+   # TODO(@Ericson2314) Make unconditional, or optional but always true by
+   # default.
+-  targetPrefix = lib.optionalString (targetPlatform != hostPlatform)
++  targetPrefix = optionalString (targetPlatform != hostPlatform)
+                                         (targetPlatform.config + "-");
  
-   extensions = [
-     "agda"
-@@ -63,7 +77,7 @@ let
-     , extraExtensions ? []
-     , ...
-     }: let
--      agdaWithArgs = withPackages (builtins.filter (p: p ? isAgdaDerivation) buildInputs);
-+      agdaWithArgs = withPackages (filter (p: p ? isAgdaDerivation) buildInputs);
-       includePathArgs = concatMapStrings (path: "-i" + path + " ") (includePaths ++ [(dirOf everythingFile)]);
-     in
-       {
-@@ -91,13 +105,13 @@ let
-         # darwin, it seems that there is no standard such locale; luckily,
-         # the referenced issue doesn't seem to surface on darwin. Hence let's
-         # set this only on non-darwin.
--        LC_ALL = lib.optionalString (!stdenv.isDarwin) "C.UTF-8";
-+        LC_ALL = optionalString (!stdenv.isDarwin) "C.UTF-8";
+-  bintoolsVersion = lib.getVersion bintools;
+-  bintoolsName = lib.removePrefix targetPrefix (lib.getName bintools);
++  bintoolsVersion = getVersion bintools;
++  bintoolsName = removePrefix targetPrefix (getName bintools);
  
--        meta = if meta.broken or false then meta // { hydraPlatforms = lib.platforms.none; } else meta;
-+        meta = if meta.broken or false then meta // { hydraPlatforms = platforms.none; } else meta;
+-  libc_bin = lib.optionalString (libc != null) (getBin libc);
+-  libc_dev = lib.optionalString (libc != null) (getDev libc);
+-  libc_lib = lib.optionalString (libc != null) (getLib libc);
+-  bintools_bin = lib.optionalString (!nativeTools) (getBin bintools);
++  libc_bin = optionalString (libc != null) (getBin libc);
++  libc_dev = optionalString (libc != null) (getDev libc);
++  libc_lib = optionalString (libc != null) (getLib libc);
++  bintools_bin = optionalString (!nativeTools) (getBin bintools);
+   # The wrapper scripts use 'cat' and 'grep', so we may need coreutils.
+-  coreutils_bin = lib.optionalString (!nativeTools) (getBin coreutils);
++  coreutils_bin = optionalString (!nativeTools) (getBin coreutils);
  
-         # Retrieve all packages from the finished package set that have the current package as a dependency and build them
--        passthru.tests = with builtins;
--          lib.filterAttrs (name: pkg: self.lib.isUnbrokenAgdaPackage pkg && elem pname (map (pkg: pkg.pname) pkg.buildInputs)) self;
-+        passthru.tests =
-+          filterAttrs (name: pkg: self.lib.isUnbrokenAgdaPackage pkg && elem pname (map (pkg: pkg.pname) pkg.buildInputs)) self;
-       };
+   # See description in cc-wrapper.
+   suffixSalt = replaceStrings ["-" "."] ["_" "_"] targetPlatform.config;
+@@ -114,11 +129,11 @@ let
+     else if targetPlatform.isLoongArch64              then "${sharedLibraryLoader}/lib/ld-linux-loongarch*.so.1"
+     else if targetPlatform.isDarwin                   then "/usr/lib/dyld"
+     else if targetPlatform.isFreeBSD                  then "/libexec/ld-elf.so.1"
+-    else if lib.hasSuffix "pc-gnu" targetPlatform.config then "ld.so.1"
++    else if hasSuffix "pc-gnu" targetPlatform.config then "ld.so.1"
+     else "";
+ 
+   expand-response-params =
+-    lib.optionalString (buildPackages ? stdenv && buildPackages.stdenv.hasCC && buildPackages.stdenv.cc != "/dev/null")
++    optionalString (buildPackages ? stdenv && buildPackages.stdenv.hasCC && buildPackages.stdenv.cc != "/dev/null")
+     (import ../expand-response-params { inherit (buildPackages) stdenv; });
+ 
  in
- {
+@@ -126,7 +141,7 @@ in
+ stdenv.mkDerivation {
+   pname = targetPrefix
+     + (if name != "" then name else "${bintoolsName}-wrapper");
+-  version = lib.optionalString (bintools != null) bintoolsVersion;
++  version = optionalString (bintools != null) bintoolsVersion;
+ 
+   preferLocalBuild = true;
+ 
+@@ -196,7 +211,7 @@ stdenv.mkDerivation {
+     # as it must have both the GNU assembler from cctools (installed as `gas`)
+     # and the Clang integrated assembler (installed as `as`).
+     # See pkgs/os-specific/darwin/binutils/default.nix for details.
+-    + lib.optionalString wrapGas ''
++    + optionalString wrapGas ''
+       if [ -e $ldPath/${targetPrefix}gas ]; then
+         ln -s $ldPath/${targetPrefix}gas $out/bin/${targetPrefix}gas
+       fi
+@@ -273,7 +288,7 @@ stdenv.mkDerivation {
+ 
+         ${if targetPlatform.isDarwin then ''
+           printf "export LD_DYLD_PATH=%q\n" "$dynamicLinker" >> $out/nix-support/setup-hook
+-        '' else lib.optionalString (sharedLibraryLoader != null) ''
++        '' else optionalString (sharedLibraryLoader != null) ''
+           if [ -e ${sharedLibraryLoader}/lib/32/ld-linux.so.2 ]; then
+             echo ${sharedLibraryLoader}/lib/32/ld-linux.so.2 > $out/nix-support/dynamic-linker-m32
+           fi
+@@ -290,7 +305,7 @@ stdenv.mkDerivation {
+     # install the wrapper, you get tools like objdump (same for any
+     # binaries of libc).
+     + optionalString (!nativeTools) ''
+-      printWords ${bintools_bin} ${lib.optionalString (libc != null) libc_bin} > $out/nix-support/propagated-user-env-packages
++      printWords ${bintools_bin} ${optionalString (libc != null) libc_bin} > $out/nix-support/propagated-user-env-packages
+     ''
+ 
+     ##
+@@ -406,7 +421,7 @@ stdenv.mkDerivation {
+     # for substitution in utils.bash
+     expandResponseParams = "${expand-response-params}/bin/expand-response-params";
+     shell = getBin shell + shell.shellPath or "";
+-    gnugrep_bin = lib.optionalString (!nativeTools) gnugrep;
++    gnugrep_bin = optionalString (!nativeTools) gnugrep;
+     wrapperName = "BINTOOLS_WRAPPER";
+     inherit dynamicLinker targetPrefix suffixSalt coreutils_bin;
+     inherit bintools_bin libc_bin libc_dev libc_lib;
+@@ -414,13 +429,13 @@ stdenv.mkDerivation {
+   };
+ 
+   meta =
+-    let bintools_ = lib.optionalAttrs (bintools != null) bintools; in
+-    (lib.optionalAttrs (bintools_ ? meta) (removeAttrs bintools.meta ["priority"])) //
++    let bintools_ = optionalAttrs (bintools != null) bintools; in
++    (optionalAttrs (bintools_ ? meta) (removeAttrs bintools.meta ["priority"])) //
+     { description =
+-        lib.attrByPath ["meta" "description"] "System binary utilities" bintools_
++        attrByPath ["meta" "description"] "System binary utilities" bintools_
+         + " (wrapper script)";
+       priority = 10;
+   } // optionalAttrs useMacosReexportHack {
+-    platforms = lib.platforms.darwin;
++    platforms = platforms.darwin;
+   };
+ }

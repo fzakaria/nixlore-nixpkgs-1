@@ -1,49 +1,87 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autosuspend: 6.0.0 -> 6.1.1
-Date: Sun, 24 Mar 2024 20:58:07 +0000
-Message-ID: <298735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] autosuspend: 6.0.0 -> 6.1.1
+Date: Sun, 24 Mar 2024 20:58:08 +0000
+Message-ID: <298735.patch.ad9917895286@nixpkgs.nixlore.dev>
+In-Reply-To: <298735@nixpkgs.nixlore.dev>
+References: <298735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298735/commits/ad9917895286e4b24413e2fe886a6bd01f406880
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/languitar/autosuspend/compare/v6.0.0...v6.1.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../os-specific/linux/autosuspend/default.nix | 33 +++++--------------
+ 1 file changed, 8 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298735
-base-commit: 5ff608b21a07251b5ce5d6c357bca37bdc76828e
+diff --git a/pkgs/os-specific/linux/autosuspend/default.nix b/pkgs/os-specific/linux/autosuspend/default.nix
+index 5abacf966b9e..a39d3ec782c1 100644
+--- a/pkgs/os-specific/linux/autosuspend/default.nix
++++ b/pkgs/os-specific/linux/autosuspend/default.nix
+@@ -1,31 +1,13 @@
+ { lib
++, dbus
+ , fetchFromGitHub
+ , fetchPypi
+ , python3
+ }:
+ 
+-let
+-  python = python3.override {
+-    packageOverrides = self: super: {
+-      # autosuspend is incompatible with tzlocal v5
+-      # See https://github.com/regebro/tzlocal#api-change
+-      tzlocal = super.tzlocal.overridePythonAttrs (prev: rec {
+-        version = "4.3.1";
+-        src = fetchPypi {
+-          inherit (prev) pname;
+-          inherit version;
+-          hash = "sha256-7jLvjCCAPBmpbtNmrd09SnKe9jCctcc1mgzC7ut/pGo=";
+-        };
+-        propagatedBuildInputs = with self; [
+-          pytz-deprecation-shim
+-        ];
+-      });
+-    };
+-  };
+-in
+-python.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "autosuspend";
+-  version = "6.0.0";
++  version = "6.1.1";
+ 
+   disabled = python3.pythonOlder "3.8";
+ 
+@@ -33,15 +15,15 @@ python.pkgs.buildPythonApplication rec {
+     owner = "languitar";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-gS8NNks4GaIGl7cEqWSP53I4/tIV4LypkmZ5vNOjspY=";
++    hash = "sha256-LGU/yhwuc6BuctCibm0AaRheQkuSIgEVXzcWQHCJ/8Y=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace setup.cfg \
+-      --replace '--cov-config=setup.cfg' ""
++      --replace-fail '--cov-config=setup.cfg' ""
+   '';
+ 
+-  propagatedBuildInputs = with python.pkgs; [
++  dependencies = with python3.pkgs; [
+     dbus-python
+     icalendar
+     jsonpath-ng
+@@ -56,7 +38,8 @@ python.pkgs.buildPythonApplication rec {
+     tzlocal
+   ];
+ 
+-  nativeCheckInputs = with python.pkgs; [
++  nativeCheckInputs = with python3.pkgs; [
++    dbus
+     freezegun
+     pytest-datadir
+     pytest-httpserver

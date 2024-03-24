@@ -1,59 +1,39 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tvbrowser: use `stripJavaArchivesHook` for determinism
-Date: Sun, 24 Mar 2024 08:03:13 +0000
-Message-ID: <298562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tvbrowser: user stripJavaArchivesHook for determinism
+Date: Sun, 24 Mar 2024 08:03:14 +0000
+Message-ID: <298562.patch.e335ef799143@nixpkgs.nixlore.dev>
+In-Reply-To: <298562@nixpkgs.nixlore.dev>
+References: <298562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298562/commits/e335ef799143a9cf15a9cc97b9728b6d30b20d8f
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `stripJavaArchivesHook` to `tvbrowser`'s `nativeBuildInputs`.
-
-The [reproducibility check](https://github.com/NixOS/nixpkgs/blob/master/.github/ISSUE_TEMPLATE/unreproducible_package.md) shows that it wasn't reproducible without, but it is with `stripJavaArchivesHook` added.
-
-Notifying `stripJavaArchivesHook` author @TomaSajt: The pull request at hand is inspired by your [Tracking issue](https://github.com/NixOS/nixpkgs/issues/278518).  Maybe you can add a review and/or add it to your tracking issue.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tvbrowser
-
 ---
+ pkgs/applications/misc/tvbrowser/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298562
-base-commit: a54d54582656b7dea6c4b97b825e8a7f7076aa52
+diff --git a/pkgs/applications/misc/tvbrowser/default.nix b/pkgs/applications/misc/tvbrowser/default.nix
+index 384b5362a4ad..f997652c27ec 100644
+--- a/pkgs/applications/misc/tvbrowser/default.nix
++++ b/pkgs/applications/misc/tvbrowser/default.nix
+@@ -5,6 +5,7 @@
+ , ant
+ , jdk
+ , makeWrapper
++, stripJavaArchivesHook
+ , callPackage
+ }:
+ 
+@@ -25,7 +26,7 @@ stdenv.mkDerivation rec {
+     hash = "sha256-dmNfI6T0MU7UtMH+C/2hiAeDwZlFCB4JofQViZezoqI=";
+   };
+ 
+-  nativeBuildInputs = [ ant jdk makeWrapper ];
++  nativeBuildInputs = [ ant jdk makeWrapper stripJavaArchivesHook ];
+ 
+   buildPhase = ''
+     runHook preBuild

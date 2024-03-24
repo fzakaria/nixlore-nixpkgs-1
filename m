@@ -1,15 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] risor: 1.3.2 -> 1.5.1
-Date: Sun, 24 Mar 2024 00:55:10 +0000
-Message-ID: <297647.merged.1711241710@nixpkgs.nixlore.dev>
-In-Reply-To: <297647@nixpkgs.nixlore.dev>
-References: <297647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Brave: add arm64 support
+Date: Sun, 24 Mar 2024 00:57:40 +0000
+Message-ID: <298042.rc1536716271@nixpkgs.nixlore.dev>
+In-Reply-To: <298042.patch.321f34088522@nixpkgs.nixlore.dev>
+References: <298042@nixpkgs.nixlore.dev> <298042.patch.321f34088522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297647
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#discussion_r1536716271
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aff7127a35dc9fa58dec40acde0b71852abd071c.
+> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+> @@ -1,214 +1,14 @@
+> [...]
+> +{ hostPlatform, callPackage }: {
+> +  brave = if hostPlatform.isAarch64
+> +    then callPackage ./generic.nix { } rec {
+> +      pname = "brave";
+> +      version = "1.64.109";
+> +      url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
+> +      hash = "sha256-5/tFuPuvk5fr7/ZKhFLLlikh8GnZaSHF9l0XU+0x2DA=";
+> +    } else callPackage /generic.nix { } rec {
+
+```suggestion
+    } else if hostPlatform.isx86_64 then callPackage /generic.nix { } rec {
+```
+
+Since, at least technically, there are other platforms.

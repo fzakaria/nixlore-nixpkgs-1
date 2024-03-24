@@ -1,51 +1,85 @@
-From: "ProducerMatt" <ProducerMatt@users.noreply.github.com>
+From: "Producer Matt" <58014742+ProducerMatt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tere: 1.5.0 -> 1.5.1-unstable-2024-04-01
-Date: Sun, 24 Mar 2024 03:16:33 +0000
-Message-ID: <298527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tere: 1.5.0 -> 1.5.1-unstable-2024-04-01
+Date: Sun, 24 Mar 2024 03:16:34 +0000
+Message-ID: <298527.patch.36e4dfdaac2f@nixpkgs.nixlore.dev>
+In-Reply-To: <298527@nixpkgs.nixlore.dev>
+References: <298527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298527/commits/36e4dfdaac2f83c765ef6d039fcc5b181cbe1d30
 X-GitHub-Login: ProducerMatt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to the latest version, as well as the latest dev version which contains fixes for 4 failing cargo tests. [More details about the failing tests here](https://github.com/NixOS/nixpkgs/issues/298489#issuecomment-2016673591)
-
-pbsds edit: fixes #298489
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/tere/default.nix | 50 ++++++++++++++++++++++++++------
+ 1 file changed, 41 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298527
-base-commit: d1e34f6138adc925c9c50803fcae2a61881126c7
+diff --git a/pkgs/tools/misc/tere/default.nix b/pkgs/tools/misc/tere/default.nix
+index 70bd03ccaa49..0d1f35088711 100644
+--- a/pkgs/tools/misc/tere/default.nix
++++ b/pkgs/tools/misc/tere/default.nix
+@@ -1,21 +1,53 @@
+-{ lib, fetchFromGitHub, rustPlatform }:
++{ lib, fetchFromGitHub, rustPlatform, ncurses, stdenv, python3 }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "tere";
+-  version = "1.5.0";
++  version = "1.5.1-unstable-2024-04-01";
+ 
+   src = fetchFromGitHub {
+     owner = "mgunyho";
+     repo = "tere";
+-    rev = "v${version}";
+-    sha256 = "sha256-xqbFBRzBfTwSdkC8e85yANdVA45G6E1FYlTXP8QfVIk=";
++    rev = "659422ecb2810f91446a71e52b82524d4f1755d8";
++    sha256 = "sha256-CH8gcfkjSAknG6kKHp0aODcrjEJjzHbgeVaE/PK1zRA=";
+   };
+ 
+-  cargoHash = "sha256-Y2Zgo/VAJxzQd2cXxyiJS5AqcVRClAuUsEogivK3EJw=";
++  cargoHash = "sha256-GtGWuvYdxP3dgGekoXYaM+lnZJBgJX1UIWe0EH+/52M=";
+ 
+-  postPatch = ''
+-    rm .cargo/config.toml;
+-  '';
++  nativeBuildInputs = [
++    # ncurses provides the tput command needed for integration tests
++    # https://github.com/mgunyho/tere/issues/93#issuecomment-2029624187
++    ncurses
++  ];
++
++  checkFlags = lib.optionals stdenv.isDarwin [
++    # Unexplained fail
++    # https://github.com/NixOS/nixpkgs/pull/298527#issuecomment-2053758845
++    "--skip=first_run_prompt_accept"
++  ];
++
++  # NOTE: workaround for build fail on aarch64
++  # See https://github.com/NixOS/nixpkgs/issues/145726#issuecomment-971331986
++  preBuild =
++    let
++      python-with-toml = python3.withPackages (ps: [ps.toml]);
++      script = builtins.toFile "clear_linkers.py" ''
++        from os import path
++        import toml
++
++        if path.exists(".cargo/config.toml"):
++          config = toml.load(open(".cargo/config.toml"))
++
++          for target in config.get("target",{}).values():
++            if "linker" in target:
++              del target["linker"]
++
++          toml.dump(config,open(".cargo/config.toml", "w"))
++        else:
++          print(__file__, ":  CONFIG.TOML EXPECTED")
++          exit(1)
++      '';
++    in
++      "${python-with-toml}/bin/python3 ${script}";
+ 
+   meta = with lib; {
+     description = "A faster alternative to cd + ls";

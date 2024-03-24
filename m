@@ -1,17 +1,27 @@
-From: "viric" <viric@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ts: 1.0.2 -> 1.0.3
-Date: Sun, 24 Mar 2024 18:23:42 +0000
-Message-ID: <298518.r1956617817@nixpkgs.nixlore.dev>
-In-Reply-To: <298518@nixpkgs.nixlore.dev>
-References: <298518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atasm: 1.09 -> 1.23, move to an active fork
+Date: Sun, 24 Mar 2024 18:24:42 +0000
+Message-ID: <298386.rc1536875682@nixpkgs.nixlore.dev>
+In-Reply-To: <298386.patch.772278e4b845@nixpkgs.nixlore.dev>
+References: <298386@nixpkgs.nixlore.dev> <298386.patch.772278e4b845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298518#pullrequestreview-1956617817
-X-GitHub-Login: viric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298386#discussion_r1536875682
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/atasm/default.nix b/pkgs/development/compilers/atasm/default.nix
+> @@ -1,19 +1,22 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "CycoPH";
+> +    repo = "atasm";
+> +    rev = "V${version}";
+> +    hash = "sha256-U1HNYTiXO6WZEQJl2icY0ZEVy82CsL1mKR7Xgj9OZ14=";
+>    };
+>  
+> +  makefile = "Makefile";
 
-Reviewed-by: viric <viric@users.noreply.github.com>
+Isn't it the default?

@@ -1,15 +1,15 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "kurnevsky" <kurnevsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlykey-agent: add missing `pkg_resources` dependency
-Date: Sat, 23 Mar 2024 20:49:32 +0000
-Message-ID: <287758.closed.1711226972@nixpkgs.nixlore.dev>
-In-Reply-To: <287758@nixpkgs.nixlore.dev>
-References: <287758@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/33]_rocmPackages.*_5.7.1=E2=86=92_6.0.2?=
+Date: Sun, 24 Mar 2024 09:09:02 +0000
+Message-ID: <287846.c2016743375@nixpkgs.nixlore.dev>
+In-Reply-To: <287846@nixpkgs.nixlore.dev>
+References: <287846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287758
-X-GitHub-Login: soispha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846#issuecomment-2016743375
+X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`torchWithRocm` still depends on `miopen-opencl` so it now fails with `'miopen-opencl' has been deprecated.`

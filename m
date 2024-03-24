@@ -1,49 +1,42 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: fix a symlink and use a smaller rocm path
-Date: Sun, 24 Mar 2024 09:02:04 +0000
-Message-ID: <298575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: fix a symlink and use a smaller rocm path
+Date: Sun, 24 Mar 2024 09:02:05 +0000
+Message-ID: <298575.patch.ea8ab5ba8ee6@nixpkgs.nixlore.dev>
+In-Reply-To: <298575@nixpkgs.nixlore.dev>
+References: <298575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298575/commits/ea8ab5ba8ee6696d61dbd0aef9241e636b9aca62
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Minor improvements that are not urgent. Hopefully a couple people can test ollama with rocm enabled to ensure this doesn't introduce regressions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/ollama/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298575
-base-commit: c95e47775fd13f2ec10014b746a53343c2f0b25f
+diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
+index 6d7f2241fbe8..fc3320d9e0a5 100644
+--- a/pkgs/tools/misc/ollama/default.nix
++++ b/pkgs/tools/misc/ollama/default.nix
+@@ -68,6 +68,10 @@ let
+       cudaPackages.cudatoolkit
+       cudaPackages.cuda_cudart
+     ];
++    postBuild = ''
++      rm "$out/lib64"
++      ln -s "lib" "$out/lib64"
++    '';
+   };
+ 
+   runtimeLibs = lib.optionals enableRocm [
+@@ -166,7 +170,7 @@ goBuild ((lib.optionalAttrs enableRocm {
+     mv "$out/bin/ollama" "$out/bin/.ollama-unwrapped"
+     makeWrapper "$out/bin/.ollama-unwrapped" "$out/bin/ollama" \
+       --suffix LD_LIBRARY_PATH : '/run/opengl-driver/lib:${lib.makeLibraryPath runtimeLibs}' '' + lib.optionalString enableRocm ''\
+-      --set-default HIP_PATH ${pkgs.rocmPackages.meta.rocm-hip-libraries}
++      --set-default HIP_PATH ${rocmPath}
+   '';
+ 
+   ldflags = [

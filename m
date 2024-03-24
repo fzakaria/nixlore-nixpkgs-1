@@ -1,40 +1,15 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] appleDerivation: support `mkDerivation` fixpoint
-Date: Sun, 24 Mar 2024 06:36:13 +0000
-Message-ID: <298548.patch.912752b5b95a@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Merge staging-next into staging
+Date: Sun, 24 Mar 2024 06:36:14 +0000
+Message-ID: <298548.patch.8e730f6e0299@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/912752b5b95a6bc0b7d0fa47e226e7829b6e800d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/8e730f6e02998de07927e075dfacc8347203baf8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/apple-source-releases/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index ab13e91e3735..081c501a5539 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -155,7 +155,7 @@ let
-     version = versions.${sdkName}.${pname};
-   in fetchApple' pname version sha256;
- 
--  appleDerivation'' = stdenv: pname: version: sdkName: sha256: attrs: stdenv.mkDerivation ({
-+  appleDerivation'' = stdenv: pname: version: sdkName: sha256: attrs: stdenv.mkDerivation (finalAttrs: {
-     inherit pname version;
- 
-     src = if attrs ? srcs then null else (fetchApple' pname version sha256);
-@@ -181,7 +181,7 @@ let
-       fi
-     '';
- 
--  } // attrs // {
-+  } // (if builtins.isFunction attrs then attrs finalAttrs else attrs) // {
-     meta = (with lib; {
-       platforms = platforms.darwin;
-       license = licenses.apsl20;
+[nixlore: commit 8e730f6e02998de07927e075dfacc8347203baf8 is a merge and has no patch of its own.]

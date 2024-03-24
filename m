@@ -1,43 +1,38 @@
-From: "Nikita Pedorich" <pedorich.n@gmail.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] netdata: 1.45.3 -> 1.45.4
-Date: Sun, 24 Mar 2024 14:14:50 +0000
-Message-ID: <298641.patch.cbc4224c8607@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] netdata: workaround for go.d plugins directory accesses
+Date: Sun, 24 Mar 2024 14:14:51 +0000
+Message-ID: <298641.patch.80db5facb4b8@nixpkgs.nixlore.dev>
 In-Reply-To: <298641@nixpkgs.nixlore.dev>
 References: <298641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641/commits/cbc4224c860759a135882567cd2af668d39cb148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641/commits/80db5facb4b82fd3ffaca358dbcd78825af891f2
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Change-Id: I1731e8f3d2c53dfed8d1be3f74f9219f7cf84a34
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/tools/system/netdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/system/netdata/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index ca3d726ccdb4..9e019c0f1b0e 100644
+index 9e019c0f1b0e..0067f8eb585b 100644
 --- a/pkgs/tools/system/netdata/default.nix
 +++ b/pkgs/tools/system/netdata/default.nix
-@@ -20,7 +20,7 @@
- }:
+@@ -65,6 +65,13 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/netdata/netdata/pull/17240/commits/b108df72281633234b731b223d99ec99f1d36adf.patch";
+       hash = "sha256-tgsnbNY0pxFU3bz1J1qPaAeVsozsk2bpHV2mNy8A9is=";
+     })
++    # Allow for go.d plugins to access the right directory.
++    # Can be removed once > v1.45.4 is released
++    # https://github.com/netdata/netdata/pull/17661
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/netdata/netdata/pull/17661.patch";
++      sha256 = "sha256-j+mrwkibQio2KO8UnV7sxzCoHmkcsalHNzP+YvrRz74=";
++    })
+   ];
  
- stdenv.mkDerivation rec {
--  version = "1.45.3";
-+  version = "1.45.4";
-   pname = "netdata";
- 
-   src = fetchFromGitHub {
-@@ -28,9 +28,9 @@ stdenv.mkDerivation rec {
-     repo = "netdata";
-     rev = "v${version}";
-     hash = if withCloudUi
--      then "sha256-QJqfKo5UFMoACHbVr1Dd9jMo0xkjrW3gUnF25tUvzk8="
-+      then "sha256-g/wxKtpNsDw/ZaUokdip39enQHMysJE6pYGsApuL4po="
-       # we delete the v2 GUI after fetching
--      else "sha256-JzCepVfuf6uu/GuGkwnTYeeW1TxmMuPkgS0203pG8YE=";
-+      else "sha256-Mkrmvdr19sWzFOkdpt46mcsbA3CNpXy4w8um95xaWlo=";
-     fetchSubmodules = true;
- 
-     # Remove v2 dashboard distributed under NCUL1. Make sure an empty
+   # Guard against unused buld-time development inputs in closure. Without

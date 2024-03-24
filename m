@@ -1,29 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Refactor flashprog
-Date: Sun, 24 Mar 2024 20:38:15 +0000
-Message-ID: <291897.rc1536906748@nixpkgs.nixlore.dev>
-In-Reply-To: <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
-References: <291897@nixpkgs.nixlore.dev> <291897.patch.306fe56f63d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] c2patool: init at 0.8.2
+Date: Sun, 24 Mar 2024 20:58:13 +0000
+Message-ID: <292020.r1956653742@nixpkgs.nixlore.dev>
+In-Reply-To: <292020@nixpkgs.nixlore.dev>
+References: <292020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1536906748
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292020#pullrequestreview-1956653742
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
-> @@ -24,24 +26,36 @@ stdenv.mkDerivation rec {
-> [...]
-> +      "libinstall"
-> +      "PREFIX=$(out)"
-> +      "CONFIG_JLINK_SPI=${yesNo withJlink}"
-> +      "CONFIG_LINUX_GPIO_SPI=${yesNo withGpio}"
-> +      "CONFIG_ENABLE_LIBPCI_PROGRAMMERS=${yesNo (!stdenv.isDarwin)}"
-> +      "CONFIG_INTERNAL_X86=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
-> +      "CONFIG_INTERNAL_DMI=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
-> +      "CONFIG_RAYER_SPI=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
+Changes requested.
 
-```suggestion
-      "CONFIG_RAYER_SPI=${yesNo (!stdenv.isx86_64)}"
-```
+Please cleanup the commit history according to the contributing guide.

@@ -1,22 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/scion: init
-Date: Sun, 24 Mar 2024 22:28:42 +0000
-Message-ID: <298737.rc1536925432@nixpkgs.nixlore.dev>
-In-Reply-To: <298737.patch.43310164e47b@nixpkgs.nixlore.dev>
-References: <298737@nixpkgs.nixlore.dev> <298737.patch.43310164e47b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] redmine: Rework module and update package
+Date: Sun, 24 Mar 2024 22:29:06 +0000
+Message-ID: <298740.c2016968391@nixpkgs.nixlore.dev>
+In-Reply-To: <298740@nixpkgs.nixlore.dev>
+References: <298740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298737#discussion_r1536925432
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298740#issuecomment-2016968391
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
-> @@ -41,6 +41,13 @@ buildGo121Module {
->      ${skipTest 1 "TestOpensslCompatible" "scion-pki/trcs/sign_test.go"}
->    '';
->  
-> +  postInstall = ''
-
-Thanks for making the binary names more unique
+@GrahamcOfBorg test redmine

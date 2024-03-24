@@ -1,53 +1,53 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.netdata-pandas: init at 0.0.41
-Date: Sun, 24 Mar 2024 16:25:43 +0000
-Message-ID: <298674.patch.27eae0b33285@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.changefinder: init at unstable-2024-03-24
+Date: Sun, 24 Mar 2024 16:25:44 +0000
+Message-ID: <298674.patch.71ec045aa4cf@nixpkgs.nixlore.dev>
 In-Reply-To: <298674@nixpkgs.nixlore.dev>
 References: <298674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298674/commits/27eae0b33285a8d8c5d649bc4c9381971548b8fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298674/commits/71ec045aa4cfd8b2f641f2f7fdbd47a935b44674
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A helper library to pull data from the netdata REST API into a pandas dataframe.
+Online changepoint detection.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- .../python-modules/netdata-pandas/default.nix | 44 +++++++++++++++++++
+ .../python-modules/changefinder/default.nix   | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/netdata-pandas/default.nix
+ create mode 100644 pkgs/development/python-modules/changefinder/default.nix
 
-diff --git a/pkgs/development/python-modules/netdata-pandas/default.nix b/pkgs/development/python-modules/netdata-pandas/default.nix
+diff --git a/pkgs/development/python-modules/changefinder/default.nix b/pkgs/development/python-modules/changefinder/default.nix
 new file mode 100644
-index 000000000000..e38bed31bcae
+index 000000000000..cf3c41035c4a
 --- /dev/null
-+++ b/pkgs/development/python-modules/netdata-pandas/default.nix
++++ b/pkgs/development/python-modules/changefinder/default.nix
 @@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, setuptools
 +, wheel
-+, pandas
-+, requests
-+, trio
-+, asks
++, numpy
++, scipy
++, statsmodels
++, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "netdata-pandas";
-+  version = "0.0.41";
++  pname = "changefinder";
++  version = "unstable-2024-03-24";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "netdata";
-+    repo = "netdata-pandas";
-+    rev = "v${version}";
-+    hash = "sha256-AXt8BKWyM3glm5hrRryb+vBzs3z2x61HhbR6DDZkh9o=";
++    owner = "shunsukeaihara";
++    repo = "changefinder";
++    rev = "58c8c32f127b9e46f9823f36221f194bdb6f3f8b";
++    hash = "sha256-1If0gIsMU8673fKSSHVMvDgR1UnYgM/4HiyvZJ9T6VM=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -56,31 +56,31 @@ index 000000000000..e38bed31bcae
 +  ];
 +
 +  propagatedBuildInputs = [
-+    pandas
-+    requests
-+    trio
-+    asks
++    numpy
++    scipy
++    statsmodels
++    nose
 +  ];
 +
-+  pythonImportsCheck = [ "netdata_pandas" ];
++  pythonImportsCheck = [ "changefinder" ];
 +
 +  meta = with lib; {
-+    description = "A helper library to pull data from the netdata REST API into a pandas dataframe.";
-+    homepage = "https://github.com/netdata/netdata-pandas";
-+    license = licenses.asl20;
++    description = "Online Change-Point Detection library based on ChangeFinder algorithm";
++    homepage = "https://github.com/shunsukeaihara/changefinder";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ raitobezarius ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e5ef62eb7553..5b9a6149e06a 100644
+index 5b9a6149e06a..2b329085c3df 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8087,6 +8087,8 @@ self: super: with self; {
+@@ -1942,6 +1942,8 @@ self: super: with self; {
  
-   netdata = callPackage ../development/python-modules/netdata { };
+   chameleon = callPackage ../development/python-modules/chameleon { };
  
-+  netdata-pandas = callPackage ../development/python-modules/netdata-pandas { };
++  changefinder = callPackage ../development/python-modules/changefinder { };
 +
-   netdisco = callPackage ../development/python-modules/netdisco { };
+   channels = callPackage ../development/python-modules/channels { };
  
-   nethsm = callPackage ../development/python-modules/nethsm { };
+   channels-redis = callPackage ../development/python-modules/channels-redis { };

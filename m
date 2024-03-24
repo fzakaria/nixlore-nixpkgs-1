@@ -1,27 +1,26 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fix slither-analyzer by upgrading its python dependencies | slither-analyzer: 0.10.1 -> 0.10.2
-Date: Sun, 24 Mar 2024 18:43:39 +0000
-Message-ID: <298687.rc1536884556@nixpkgs.nixlore.dev>
-In-Reply-To: <298687.rc1536875034@nixpkgs.nixlore.dev>
-References: <298687@nixpkgs.nixlore.dev> <298687.rc1536875034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.litellm: 1.33.7 -> 1.34.0
+Date: Sun, 24 Mar 2024 18:44:29 +0000
+Message-ID: <298654.c2016902733@nixpkgs.nixlore.dev>
+In-Reply-To: <298654@nixpkgs.nixlore.dev>
+References: <298654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687#discussion_r1536884556
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298654#issuecomment-2016902733
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
-> @@ -10,18 +11,22 @@
-> [...]
->      rev = "v${version}";
->      fetchSubmodules = true;
-> -    hash = "sha256-JD4bRoD9L0JXcd+bTZrq/BkWw5QGzOi1RvoyLJC77kk=";
-> +    hash = "sha256-797yhHuU9/lm96YKxl3SZ5IQAwDxDSYkLkiBdAHh0Uk=";
->    };
->  
-> +  nativeBuildInputs = [
-> +    setuptools-scm
+Result of `nixpkgs-review pr 298654` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-what's the difference between setuptools and setuptools-scm, I saw somewhere else was setuptools-scm.
+  8 packages built:
+
+- open-interpreter (python311Packages.open-interpreter)
+- open-interpreter.dist (python311Packages.open-interpreter.dist)
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist

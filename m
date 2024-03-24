@@ -1,19 +1,40 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/scion: init
+Subject: [PATCH 1/5] python311Packages.asyncstdlib: 3.12.1 -> 3.12.2
 Date: Sun, 24 Mar 2024 23:08:01 +0000
-Message-ID: <298737.r1956671953@nixpkgs.nixlore.dev>
-In-Reply-To: <298737@nixpkgs.nixlore.dev>
-References: <298737@nixpkgs.nixlore.dev>
+Message-ID: <298763.patch.4594fc201d19@nixpkgs.nixlore.dev>
+In-Reply-To: <298763@nixpkgs.nixlore.dev>
+References: <298763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298737#pullrequestreview-1956671953
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298763/commits/4594fc201d192b94839597b66fd40bc8e0223cf1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MatthewCroughan awesome job getting this push up! Its exciting to have the SCION modules and this freestanding test.
+---
+ pkgs/development/python-modules/asyncstdlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Had a couple of comments but overall I think this looks solid. I mentioned this for the control daemon but for all the daemons included here: Would it be possible to include a `environment.etc."scion/<daemon>.conf".source = confFile;`? Its really nice to have the unit files reference things in `/etc` instead of `/nix/store` :slightly_smiling_face:
-
-Running `nix build .#nixosTests.scion-freestanding-deployment` passes with flying colors :rocket:
+diff --git a/pkgs/development/python-modules/asyncstdlib/default.nix b/pkgs/development/python-modules/asyncstdlib/default.nix
+index 57306bd01a4d..3833c868f9c8 100644
+--- a/pkgs/development/python-modules/asyncstdlib/default.nix
++++ b/pkgs/development/python-modules/asyncstdlib/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "asyncstdlib";
+-  version = "3.12.1";
++  version = "3.12.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "maxfischer2781";
+     repo = "asyncstdlib";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-F7jS2EHiq+gK4a6+wJ8CA2YvwR37PP3yvbsLp3uE8R8=";
++    hash = "sha256-5DQM8m3aeCZAXOi+Rm+iM409juBBYdZDNqBAbhyTm/M=";
+   };
+ 
+   nativeBuildInputs = [

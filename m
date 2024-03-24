@@ -1,40 +1,144 @@
 From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] avahi: apply patch for CVE-2023-38473
-Date: Sun, 24 Mar 2024 08:46:08 +0000
-Message-ID: <298573.patch.a5d4a93e95c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] avahi: apply patch for CVE-2023-38469
+Date: Sun, 24 Mar 2024 08:46:09 +0000
+Message-ID: <298573.patch.2414a6f6e36b@nixpkgs.nixlore.dev>
 In-Reply-To: <298573@nixpkgs.nixlore.dev>
 References: <298573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298573/commits/a5d4a93e95c0f2aa1104bdf9c8e5b4c98c6b145c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298573/commits/2414a6f6e36b012c6449267f10f8f72652554646
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As no release appears to be imminent...
-https://github.com/lathiat/avahi/issues/503
-
-(cherry picked from commit 73ff1fc601308d78b45759bc632aa69d2603f562)
+(cherry picked from commit 38b85cb4449a90f66cee5339064a6a3fee709302)
 ---
- pkgs/development/libraries/avahi/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../libraries/avahi/CVE-2023-38469.patch      | 102 ++++++++++++++++++
+ pkgs/development/libraries/avahi/default.nix  |   4 +
+ 2 files changed, 106 insertions(+)
+ create mode 100644 pkgs/development/libraries/avahi/CVE-2023-38469.patch
 
+diff --git a/pkgs/development/libraries/avahi/CVE-2023-38469.patch b/pkgs/development/libraries/avahi/CVE-2023-38469.patch
+new file mode 100644
+index 000000000000..ff6cd65de0f4
+--- /dev/null
++++ b/pkgs/development/libraries/avahi/CVE-2023-38469.patch
+@@ -0,0 +1,102 @@
++From a337a1ba7d15853fb56deef1f464529af6e3a1cf Mon Sep 17 00:00:00 2001
++From: Evgeny Vereshchagin <evvers@ya.ru>
++Date: Mon, 23 Oct 2023 20:29:31 +0000
++Subject: [PATCH 1/2] core: reject overly long TXT resource records
++
++Closes https://github.com/lathiat/avahi/issues/455
++
++CVE-2023-38469
++---
++ avahi-core/rr.c | 9 ++++++++-
++ 1 file changed, 8 insertions(+), 1 deletion(-)
++
++diff --git a/avahi-core/rr.c b/avahi-core/rr.c
++index 2bb89244..9c04ebbd 100644
++--- a/avahi-core/rr.c
+++++ b/avahi-core/rr.c
++@@ -32,6 +32,7 @@
++ #include <avahi-common/malloc.h>
++ #include <avahi-common/defs.h>
++ 
+++#include "dns.h"
++ #include "rr.h"
++ #include "log.h"
++ #include "util.h"
++@@ -689,11 +690,17 @@ int avahi_record_is_valid(AvahiRecord *r) {
++         case AVAHI_DNS_TYPE_TXT: {
++ 
++             AvahiStringList *strlst;
+++            size_t used = 0;
++ 
++-            for (strlst = r->data.txt.string_list; strlst; strlst = strlst->next)
+++            for (strlst = r->data.txt.string_list; strlst; strlst = strlst->next) {
++                 if (strlst->size > 255 || strlst->size <= 0)
++                     return 0;
++ 
+++                used += 1+strlst->size;
+++                if (used > AVAHI_DNS_RDATA_MAX)
+++                    return 0;
+++            }
+++
++             return 1;
++         }
++     }
++
++From c6cab87df290448a63323c8ca759baa516166237 Mon Sep 17 00:00:00 2001
++From: Evgeny Vereshchagin <evvers@ya.ru>
++Date: Wed, 25 Oct 2023 18:15:42 +0000
++Subject: [PATCH 2/2] tests: pass overly long TXT resource records
++
++to make sure they don't crash avahi any more.
++
++It reproduces https://github.com/lathiat/avahi/issues/455
++---
++ avahi-client/client-test.c       | 14 ++++++++++++++
++ 2 files changed, 20 insertions(+)
++
++diff --git a/avahi-client/client-test.c b/avahi-client/client-test.c
++index ba979988..da0e43ad 100644
++--- a/avahi-client/client-test.c
+++++ b/avahi-client/client-test.c
++@@ -22,6 +22,7 @@
++ #endif
++ 
++ #include <stdio.h>
+++#include <string.h>
++ #include <assert.h>
++ 
++ #include <avahi-client/client.h>
++@@ -33,6 +34,8 @@
++ #include <avahi-common/malloc.h>
++ #include <avahi-common/timeval.h>
++ 
+++#include <avahi-core/dns.h>
+++
++ static const AvahiPoll *poll_api = NULL;
++ static AvahiSimplePoll *simple_poll = NULL;
++ 
++@@ -222,6 +225,9 @@ int main (AVAHI_GCC_UNUSED int argc, AVAHI_GCC_UNUSED char *argv[]) {
++     uint32_t cookie;
++     struct timeval tv;
++     AvahiAddress a;
+++    uint8_t rdata[AVAHI_DNS_RDATA_MAX+1];
+++    AvahiStringList *txt = NULL;
+++    int r;
++ 
++     simple_poll = avahi_simple_poll_new();
++     poll_api = avahi_simple_poll_get(simple_poll);
++@@ -261,6 +267,14 @@ int main (AVAHI_GCC_UNUSED int argc, AVAHI_GCC_UNUSED char *argv[]) {
++     error = avahi_entry_group_add_record (group, AVAHI_IF_UNSPEC, AVAHI_PROTO_UNSPEC, 0, "TestX", 0x01, 0x10, 120, "", 0);
++     assert(error != AVAHI_OK);
++ 
+++    memset(rdata, 1, sizeof(rdata));
+++    r = avahi_string_list_parse(rdata, sizeof(rdata), &txt);
+++    assert(r >= 0);
+++    assert(avahi_string_list_serialize(txt, NULL, 0) == sizeof(rdata));
+++    error = avahi_entry_group_add_service_strlst(group, AVAHI_IF_UNSPEC, AVAHI_PROTO_UNSPEC, 0, "TestX", "_qotd._tcp", NULL, NULL, 123, txt);
+++    assert(error == AVAHI_ERR_INVALID_RECORD);
+++    avahi_string_list_free(txt);
+++
++     avahi_entry_group_commit (group);
++ 
++     domain = avahi_domain_browser_new (avahi, AVAHI_IF_UNSPEC, AVAHI_PROTO_UNSPEC, NULL, AVAHI_DOMAIN_BROWSER_BROWSE, 0, avahi_domain_browser_callback, (char*) "omghai3u");
 diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 772650bd3a8a..7fb9abf04979 100644
+index 7fb9abf04979..a51d104228ad 100644
 --- a/pkgs/development/libraries/avahi/default.nix
 +++ b/pkgs/development/libraries/avahi/default.nix
-@@ -51,6 +51,13 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/lathiat/avahi/commit/a2696da2f2c50ac43b6c4903f72290d5c3fa9f6f.patch";
-       sha256 = "sha256-BEYFGCnQngp+OpiKIY/oaKygX7isAnxJpUPCUvg+efc=";
+@@ -58,6 +58,10 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/lathiat/avahi/commit/b448c9f771bada14ae8de175695a9729f8646797.patch";
+       sha256 = "sha256-/ZVhsBkf70vjDWWG5KXxvGXIpLOZUXdRkn3413iSlnI=";
      })
-+    # CVE-2023-38473
-+    # https://github.com/lathiat/avahi/pull/486
-+    (fetchpatch {
-+      name = "CVE-2023-38473.patch";
-+      url = "https://github.com/lathiat/avahi/commit/b448c9f771bada14ae8de175695a9729f8646797.patch";
-+      sha256 = "sha256-/ZVhsBkf70vjDWWG5KXxvGXIpLOZUXdRkn3413iSlnI=";
-+    })
++    # CVE-2023-38469
++    # https://github.com/lathiat/avahi/pull/500 merged Oct 25
++    # (but with the changes to '.github/workflows/smoke-tests.sh removed)
++    ./CVE-2023-38469.patch
    ];
  
    depsBuildBuild = [

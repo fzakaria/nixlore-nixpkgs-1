@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlx-overlay-s: init at 0.3.2
-Date: Sat, 23 Mar 2024 22:05:53 +0000
-Message-ID: <292657.c2016614727@nixpkgs.nixlore.dev>
-In-Reply-To: <292657@nixpkgs.nixlore.dev>
-References: <292657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.uosc: 5.1.1 -> 5.2.0
+Date: Sun, 24 Mar 2024 15:33:05 +0000
+Message-ID: <292868.r1956585312@nixpkgs.nixlore.dev>
+In-Reply-To: <292868@nixpkgs.nixlore.dev>
+References: <292868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292657#issuecomment-2016614727
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292868#pullrequestreview-1956585312
+X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3679
+Looks reasonable and works fine on my machine (also tested with thumbfast).
+
+Reviewed-by: apfelkuchen6 <apfelkuchen6@users.noreply.github.com>

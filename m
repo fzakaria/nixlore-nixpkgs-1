@@ -1,45 +1,47 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] budgie.budgie-desktop: Backport a few fixes
-Date: Sun, 24 Mar 2024 16:25:08 +0000
-Message-ID: <298673.patch.4c9331d517d5@nixpkgs.nixlore.dev>
-In-Reply-To: <298673@nixpkgs.nixlore.dev>
-References: <298673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [23.05] netdata: 1.43.2 -> 1.45.0
+Date: Sun, 24 Mar 2024 16:25:41 +0000
+Message-ID: <298674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298673/commits/4c9331d517d59a05764a4f06619f4ccbf0b96059
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298674
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we are fetching patches already, these fixes looks
-good to fetch early and are already patched in Fedora.
----
- pkgs/desktops/budgie/budgie-desktop/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+This is a backport of a major version of netdata #298641, because the older version could contain security issues that are not properly tracked, and netdata is supposed to receive upgrades and is always backward compatible in principle.
 
-diff --git a/pkgs/desktops/budgie/budgie-desktop/default.nix b/pkgs/desktops/budgie/budgie-desktop/default.nix
-index 015e4fe45273..f710aa8ddd73 100644
---- a/pkgs/desktops/budgie/budgie-desktop/default.nix
-+++ b/pkgs/desktops/budgie/budgie-desktop/default.nix
-@@ -51,6 +51,20 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [
-     ./plugins.patch
- 
-+    # Fix workspace applet window icon click not performing workspace switch
-+    # https://github.com/BuddiesOfBudgie/budgie-desktop/issues/524
-+    (fetchpatch2 {
-+      url = "https://github.com/BuddiesOfBudgie/budgie-desktop/commit/9b775d613ad0c324db628ed5a32d3fccc90f82d6.patch";
-+      hash = "sha256-QtPviPW7pJYZIs28CYwE3N8vcDswqnjD6d0WVPFchL4=";
-+    })
-+
-+    # Work around even more SNI noncompliance
-+    # https://github.com/BuddiesOfBudgie/budgie-desktop/issues/539
-+    (fetchpatch2 {
-+      url = "https://github.com/BuddiesOfBudgie/budgie-desktop/commit/84269e2fcdcac6d737ee5100881e8b306eaae570.patch";
-+      hash = "sha256-1Uj+6GZ9/oDQOt+5P8UYiVP3P0BrsJe3HqXVLkWCkAM=";
-+    })
-+
-     # vapi: Update libxfce4windowing to 4.19.3
-     # https://github.com/BuddiesOfBudgie/budgie-desktop/issues/546
-     (fetchpatch2 {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298674
+base-commit: 1d8c1c6b821b5f89a1e5fa57c2997fc2fa2e2445

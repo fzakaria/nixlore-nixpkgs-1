@@ -1,22 +1,31 @@
 From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_00/33]_rocmPackages.*_5.7.1=E2=86=92_6.0.2?=
-Date: Sun, 24 Mar 2024 12:06:15 +0000
-Message-ID: <287846.c2016787485@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 12:18:00 +0000
+Message-ID: <287846.c2016790979@nixpkgs.nixlore.dev>
 In-Reply-To: <287846@nixpkgs.nixlore.dev>
 References: <287846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846#issuecomment-2016787485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846#issuecomment-2016790979
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also rocblas times out on hydra: https://hydra.nixos.org/build/254017164
+> And `composable_kernel` exceeds the output limit: https://hydra.nixos.org/build/254015643
 
-I don't understand why `rocblas` times out, but other derivations that take much longer to build, like `composable_kernel`, do not.
+Why is `composable_kernel` too large?
 
-`rocsovler`is the only ROCm package that I could find that has an explicit timeout set:
-https://github.com/mschwaig/nixpkgs/blob/9a4f48bb251a2275293a85611a503b46bbdcf9cb/pkgs/development/rocm-modules/6/rocsolver/default.nix#L88-L98
+```
+$ du --max-depth 1 -h /nix/store/sfybgqj64vhgp386fd3xw0fkjx0wvzwf-composable_kernel-6.0.2
+3.7M	/nix/store/sfybgqj64vhgp386fd3xw0fkjx0wvzwf-composable_kernel-6.0.2/include
+30K	/nix/store/sfybgqj64vhgp386fd3xw0fkjx0wvzwf-composable_kernel-6.0.2/share
+681M	/nix/store/sfybgqj64vhgp386fd3xw0fkjx0wvzwf-composable_kernel-6.0.2/lib
+684M	/nix/store/sfybgqj64vhgp386fd3xw0fkjx0wvzwf-composable_kernel-6.0.2
+```
 
-How should we address this issue?
+That's weil below the 3 GB limit, and I though I would be surprised if symlinked contents counted I also cannot find any:
+```
+$ find /nix/store/sfybgqj64vhgp386fd3xw0fkjx0wvzwf-composable_kernel-6.0.2 -type l -ls
+$ 
+``

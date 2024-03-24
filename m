@@ -1,52 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] umockdev: 0.17.18 -> 0.18.0
-Date: Sun, 24 Mar 2024 06:37:03 +0000
-Message-ID: <298548.patch.9106d1ee4679@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python312Packages.ukpostcodeparser: normalize pname
+Date: Sun, 24 Mar 2024 06:37:04 +0000
+Message-ID: <298548.patch.5007c8b574d9@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/9106d1ee46798ff09d8f5fe732e722341ef85ffa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/5007c8b574d96748c78794bf049dc75ed03570f6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/martinpitt/umockdev/releases/tag/0.18.0
 ---
- pkgs/development/libraries/umockdev/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/ukpostcodeparser/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
-index 9c3026b0c9fb..1fe1c0b01d92 100644
---- a/pkgs/development/libraries/umockdev/default.nix
-+++ b/pkgs/development/libraries/umockdev/default.nix
-@@ -22,13 +22,13 @@
+diff --git a/pkgs/development/python-modules/ukpostcodeparser/default.nix b/pkgs/development/python-modules/ukpostcodeparser/default.nix
+index a2c452046ab9..486cee90435a 100644
+--- a/pkgs/development/python-modules/ukpostcodeparser/default.nix
++++ b/pkgs/development/python-modules/ukpostcodeparser/default.nix
+@@ -1,11 +1,12 @@
+ { lib, buildPythonPackage, fetchPypi }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "umockdev";
--  version = "0.17.18";
-+  version = "0.18.0";
+ buildPythonPackage rec {
+-  pname = "UkPostcodeParser";
++  pname = "ukpostcodeparser";
+   version = "1.1.2";
  
-   outputs = [ "bin" "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "https://github.com/martinpitt/umockdev/releases/download/${finalAttrs.version}/umockdev-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-RmrT4McV5W9Q6mqWUWWCPQc6hBN6y4oeObZlc2SKmF8=";
-+    hash = "sha256-uJkeaKK89C6mCYjfqLzvAFUNmo6IvvZvn2mxp7H44ng=";
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "UkPostcodeParser";
++    inherit version;
+     sha256 = "930264efa293db80af0103a4fe9c161b06365598d24bb6fe5403f3f57c70530e";
    };
  
-   patches = [
-@@ -43,12 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
-       src = ./substitute-udevadm.patch;
-       udevadm = "${systemdMinimal}/bin/udevadm";
-     })
--
--    (fetchpatch {
--      name = "musl.patch";
--      url = "https://github.com/martinpitt/umockdev/commit/d4efe24be59bd859b87473ea3d7efe8100bedc74.patch";
--      hash = "sha256-whf3p2e7FWN1xk5+HF9KsbMW74DPOQ0R0+FxBfCZTX0=";
--    })
-   ];
- 
-   nativeBuildInputs = [

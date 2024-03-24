@@ -1,15 +1,15 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: slither is broken due to eth-utils version 4
-Date: Sun, 24 Mar 2024 17:17:10 +0000
-Message-ID: <294418.c2016876492@nixpkgs.nixlore.dev>
-In-Reply-To: <294418@nixpkgs.nixlore.dev>
-References: <294418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add meta.repository field
+Date: Sun, 24 Mar 2024 18:43:08 +0000
+Message-ID: <294347.c2016902441@nixpkgs.nixlore.dev>
+In-Reply-To: <294347@nixpkgs.nixlore.dev>
+References: <294347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294418#issuecomment-2016876492
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#issuecomment-2016902441
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have made the fixes: https://github.com/NixOS/nixpkgs/pull/298687
+can we just add the field in it's current state then come back and add `src.meta.repository` in a second PR?

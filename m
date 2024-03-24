@@ -1,86 +1,80 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.changefinder: init at unstable-2024-03-24
-Date: Sun, 24 Mar 2024 16:25:44 +0000
-Message-ID: <298674.patch.71ec045aa4cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/netdata: add debugfs, logs-management, network-viewer support
+Date: Sun, 24 Mar 2024 16:25:45 +0000
+Message-ID: <298674.patch.2d54fbc84310@nixpkgs.nixlore.dev>
 In-Reply-To: <298674@nixpkgs.nixlore.dev>
 References: <298674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298674/commits/71ec045aa4cfd8b2f641f2f7fdbd47a935b44674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298674/commits/2d54fbc84310da4a7a0122fe6d27c189c52fe441
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Online changepoint detection.
+Those require some capabilities.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- .../python-modules/changefinder/default.nix   | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/changefinder/default.nix
+ nixos/modules/services/monitoring/netdata.nix | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/pkgs/development/python-modules/changefinder/default.nix b/pkgs/development/python-modules/changefinder/default.nix
-new file mode 100644
-index 000000000000..cf3c41035c4a
---- /dev/null
-+++ b/pkgs/development/python-modules/changefinder/default.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
-+, wheel
-+, numpy
-+, scipy
-+, statsmodels
-+, nose
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "changefinder";
-+  version = "unstable-2024-03-24";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "shunsukeaihara";
-+    repo = "changefinder";
-+    rev = "58c8c32f127b9e46f9823f36221f194bdb6f3f8b";
-+    hash = "sha256-1If0gIsMU8673fKSSHVMvDgR1UnYgM/4HiyvZJ9T6VM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-+  propagatedBuildInputs = [
-+    numpy
-+    scipy
-+    statsmodels
-+    nose
-+  ];
-+
-+  pythonImportsCheck = [ "changefinder" ];
-+
-+  meta = with lib; {
-+    description = "Online Change-Point Detection library based on ChangeFinder algorithm";
-+    homepage = "https://github.com/shunsukeaihara/changefinder";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ raitobezarius ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5b9a6149e06a..2b329085c3df 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1942,6 +1942,8 @@ self: super: with self; {
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index 7fec506b5a17..4977ac9eb498 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -13,6 +13,9 @@ let
+     ln -s /run/wrappers/bin/slabinfo.plugin $out/libexec/netdata/plugins.d/slabinfo.plugin
+     ln -s /run/wrappers/bin/freeipmi.plugin $out/libexec/netdata/plugins.d/freeipmi.plugin
+     ln -s /run/wrappers/bin/systemd-journal.plugin $out/libexec/netdata/plugins.d/systemd-journal.plugin
++    ln -s /run/wrappers/bin/logs-management.plugin $out/libexec/netdata/plugins.d/logs-management.plugin
++    ln -s /run/wrappers/bin/network-viewer.plugin $out/libexec/netdata/plugins.d/network-viewer.plugin
++    ln -s /run/wrappers/bin/debugfs.plugin $out/libexec/netdata/plugins.d/debugfs.plugin
+   '';
  
-   chameleon = callPackage ../development/python-modules/chameleon { };
+   plugins = [
+@@ -312,6 +315,14 @@ in {
+         permissions = "u+rx,g+x,o-rwx";
+       };
  
-+  changefinder = callPackage ../development/python-modules/changefinder { };
++      "debugfs.plugin" = {
++        source = "${cfg.package}/libexec/netdata/plugins.d/debugfs.plugin.org";
++        capabilities = "cap_dac_read_search+ep";
++        owner = cfg.user;
++        group = cfg.group;
++        permissions = "u+rx,g+x,o-rwx";
++      };
 +
-   channels = callPackage ../development/python-modules/channels { };
+       "cgroup-network" = {
+         source = "${cfg.package}/libexec/netdata/plugins.d/cgroup-network.org";
+         capabilities = "cap_setuid+ep";
+@@ -336,6 +347,14 @@ in {
+         permissions = "u+rx,g+x,o-rwx";
+       };
  
-   channels-redis = callPackage ../development/python-modules/channels-redis { };
++      "logs-management.plugin" = {
++        source = "${cfg.package}/libexec/netdata/plugins.d/logs-management.plugin.org";
++        capabilities = "cap_dac_read_search,cap_syslog+ep";
++        owner = cfg.user;
++        group = cfg.group;
++        permissions = "u+rx,g+x,o-rwx";
++      };
++
+       "slabinfo.plugin" = {
+         source = "${cfg.package}/libexec/netdata/plugins.d/slabinfo.plugin.org";
+         capabilities = "cap_dac_override+ep";
+@@ -352,6 +371,14 @@ in {
+         group = cfg.group;
+         permissions = "u+rx,g+x,o-rwx";
+       };
++    } // optionalAttrs (cfg.package.withNetworkViewer) {
++      "network-viewer.plugin" = {
++        source = "${cfg.package}/libexec/netdata/plugins.d/network-viewer.plugin.org";
++        capabilities = "cap_sys_admin,cap_dac_read_search,cap_sys_ptrace+ep";
++        owner = cfg.user;
++        group = cfg.group;
++        permissions = "u+rx,g+x,o-rwx";
++      };
+     };
+ 
+     security.pam.loginLimits = [

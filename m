@@ -1,41 +1,15 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] scion: add passthru.tests
-Date: Sun, 24 Mar 2024 21:05:37 +0000
-Message-ID: <298737.patch.43310164e47b@nixpkgs.nixlore.dev>
-In-Reply-To: <298737@nixpkgs.nixlore.dev>
-References: <298737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scipy: remove references to dev outputs
+Date: Sun, 24 Mar 2024 21:06:35 +0000
+Message-ID: <298685.c2016943189@nixpkgs.nixlore.dev>
+In-Reply-To: <298685@nixpkgs.nixlore.dev>
+References: <298685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298737/commits/43310164e47bc4fb45dcbf9506689bcbbb9dcb53
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298685#issuecomment-2016943189
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scion/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
-index af9b92d1cfd2..67321aaa01ff 100644
---- a/pkgs/by-name/sc/scion/package.nix
-+++ b/pkgs/by-name/sc/scion/package.nix
-@@ -2,6 +2,7 @@
- , buildGoModule
- , fetchFromGitHub
- , fetchpatch2
-+, nixosTests
- }:
- let
-   version = "0.10.0";
-@@ -61,6 +62,10 @@ buildGoModule {
-     })
-   ];
- 
-+  passthru.tests = {
-+    inherit (nixosTests) scion-freestanding-deployment;
-+  };
-+
-   meta = with lib; {
-     description = "A future Internet architecture utilizing path-aware networking";
-     homepage = "https://scion-architecture.net/";
+nuke-reference replaces the paths in the file referencing the build time dependencies with fake nix store paths only containing eeeeees.

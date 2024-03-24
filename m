@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.requests-gssapi: 1.2.3 -> 1.3.0
-Date: Sun, 24 Mar 2024 08:15:18 +0000
-Message-ID: <298525.r1956500513@nixpkgs.nixlore.dev>
-In-Reply-To: <298525@nixpkgs.nixlore.dev>
-References: <298525@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bind-9.18.25 (nixpkgs/master)
+Date: Sun, 24 Mar 2024 08:15:44 +0000
+Message-ID: <298475.c2016731176@nixpkgs.nixlore.dev>
+In-Reply-To: <298475@nixpkgs.nixlore.dev>
+References: <298475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298525#pullrequestreview-1956500513
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298475#issuecomment-2016731176
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe we should skip those tests if they are known flaky?
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Now I'm sure we can skip them or made them optional for bind users

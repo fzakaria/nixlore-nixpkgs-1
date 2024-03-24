@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-hello: 0.1.7 -> 0.1.8
-Date: Sun, 24 Mar 2024 18:21:06 +0000
-Message-ID: <298702.patch.820400bc34dd@nixpkgs.nixlore.dev>
-In-Reply-To: <298702@nixpkgs.nixlore.dev>
-References: <298702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fix slither-analyzer by upgrading its python dependencies | slither-analyzer: 0.10.1 -> 0.10.2
+Date: Sun, 24 Mar 2024 18:21:13 +0000
+Message-ID: <298687.rc1536875240@nixpkgs.nixlore.dev>
+In-Reply-To: <298687.patch.f064c1cc8fe3@nixpkgs.nixlore.dev>
+References: <298687@nixpkgs.nixlore.dev> <298687.patch.f064c1cc8fe3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298702/commits/820400bc34ddc25f2ed024e912d052b08f6bad61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687#discussion_r1536875240
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwg-hello/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/eth-rlp/default.nix b/pkgs/development/python-modules/eth-rlp/default.nix
+> @@ -11,17 +12,21 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "eth-rlp";
+> -  version = "0.3.0";
+> -  format = "setuptools";
+> +  version = "2.1.0";
+> +  pyproject = true;
+>    disabled = pythonOlder "3.7";
 
-diff --git a/pkgs/by-name/nw/nwg-hello/package.nix b/pkgs/by-name/nw/nwg-hello/package.nix
-index 0fb32cc56484..15749786de54 100644
---- a/pkgs/by-name/nw/nwg-hello/package.nix
-+++ b/pkgs/by-name/nw/nwg-hello/package.nix
-@@ -9,13 +9,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "nwg-hello";
--  version = "0.1.7";
-+  version = "0.1.8";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-hello";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HDH5B15MQqJhRNCPeg4IJSeX/676AdCNhmJ7iqn8yco=";
-+    hash = "sha256-WNich+DsRvYS4GiLWZLWRvvWxCAlzrK9Q7aRX7dKjeQ=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+  disabled = pythonOlder "3.8";
+```

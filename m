@@ -1,115 +1,49 @@
-From: "Marco Rebhan" <me@dblsaiko.net>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-plugin-pijul: init at 0.1.4
-Date: Sun, 24 Mar 2024 18:10:25 +0000
-Message-ID: <298698.patch.7f17e857c2e4@nixpkgs.nixlore.dev>
-In-Reply-To: <298698@nixpkgs.nixlore.dev>
-References: <298698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] elisp bulk update
+Date: Sun, 24 Mar 2024 18:10:56 +0000
+Message-ID: <298699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298698/commits/7f17e857c2e4094036e0cbe8ac6b78d0235e220f
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298699
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-plugin-pijul/package.nix | 90 ++++++++++++++++++++
- 1 file changed, 90 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-plugin-pijul/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ni/nix-plugin-pijul/package.nix b/pkgs/by-name/ni/nix-plugin-pijul/package.nix
-new file mode 100644
-index 000000000000..0b78c43ba6f1
---- /dev/null
-+++ b/pkgs/by-name/ni/nix-plugin-pijul/package.nix
-@@ -0,0 +1,90 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchzip,
-+  cmake,
-+  pkg-config,
-+  boost,
-+  howard-hinnant-date,
-+  nix,
-+
-+  # for tests
-+  runCommand,
-+  pijul,
-+  nixVersions,
-+  nix-plugin-pijul,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nix-plugin-pijul";
-+  version = "0.1.4";
-+
-+  src = fetchzip {
-+    url = "https://dblsaiko.net/pub/nix-plugin-pijul/nix-plugin-pijul-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-X25tFqcAgNWmkMxbfXGx8KJ25BV6sFWAQM9NvjQeSmQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    howard-hinnant-date
-+    nix
-+  ];
-+
-+  passthru.tests = let
-+    localRepoCheck = nix:
-+      runCommand "localRepoCheck-${nix.name}"
-+      {
-+        nativeBuildInputs = [
-+          pijul
-+          nix
-+        ];
-+      }
-+      ''
-+        export HOME=$(mktemp -d)
-+        export EDITOR=true
-+        pijul identity new --no-link --no-prompt --display-name 'Test User' --email 'test@example.com'
-+
-+        pijul init repo
-+        cd repo
-+
-+        echo "it works" > foo
-+        pijul add foo
-+        pijul record --message 'Add foo'
-+
-+        output=$(
-+          nix \
-+            --option plugin-files ${nix-plugin-pijul.override {inherit nix;}}/lib/nix/plugins/pijul.so \
-+            --extra-experimental-features 'nix-command flakes' \
-+            eval --impure --raw --expr "builtins.readFile ((builtins.fetchTree \"pijul+file://$PWD\") + \"/foo\")"
-+        )
-+
-+        echo $output
-+
-+        [[ "$output" = "it works" ]]
-+
-+        mkdir $out
-+      '';
-+  in {
-+    stable = localRepoCheck nixVersions.stable;
-+    latest = localRepoCheck nixVersions.latest;
-+    git = localRepoCheck nixVersions.git;
-+    nix_2_18 = localRepoCheck nixVersions.nix_2_18;
-+    nix_2_19 = localRepoCheck nixVersions.nix_2_19;
-+    nix_2_20 = localRepoCheck nixVersions.nix_2_20;
-+    nix_2_21 = localRepoCheck nixVersions.nix_2_21;
-+    nix_2_22 = localRepoCheck nixVersions.nix_2_22;
-+    nix_2_23 = localRepoCheck nixVersions.nix_2_23;
-+  };
-+
-+  meta = {
-+    description = "Plugin to add Pijul support to the Nix package manager";
-+    homepage = "https://nest.pijul.com/dblsaiko/nix-plugin-pijul";
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = [lib.maintainers.dblsaiko];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+Triggered by #298664
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298699
+base-commit: 7f09da0f22011112c3df4dc9fcab0e39c1512b7d

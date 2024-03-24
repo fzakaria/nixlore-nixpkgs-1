@@ -1,45 +1,39 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nixos/fzf: fix fish shell commmand
-Date: Sun, 24 Mar 2024 17:30:32 +0000
-Message-ID: <298692.patch.9d27034ebaef@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] doc: replace fzf-share mention with sk-share from Skim package
+Date: Sun, 24 Mar 2024 17:30:33 +0000
+Message-ID: <298692.patch.de5b2ef096cc@nixpkgs.nixlore.dev>
 In-Reply-To: <298692@nixpkgs.nixlore.dev>
 References: <298692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298692/commits/9d27034ebaef4dcca1cff0d966703cfbe38d65d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298692/commits/de5b2ef096cc03796398f7ca627ad5f4306aa065
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`fzf-share` was removed
 ---
- nixos/modules/programs/fzf.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ doc/packages/shell-helpers.section.md | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/programs/fzf.nix b/nixos/modules/programs/fzf.nix
-index b4d05efc8ba9..24fca7b33291 100644
---- a/nixos/modules/programs/fzf.nix
-+++ b/nixos/modules/programs/fzf.nix
-@@ -9,11 +9,11 @@ in
- {
-   imports = [
-     (lib.mkRemovedOptionModule [ "programs" "fzf" "keybindings" ] ''
--      Use "programs.fzf.enabled" instead, due to fzf upstream-change it's not possible to load shell-completion and keybindings seperatly.
-+      Use "programs.fzf.enabled" instead, due to fzf upstream-change it's not possible to load shell-completion and keybindings separately.
-       If you want to change/disable certain keybindings please check the fzf-documentation.
-     '')
-     (lib.mkRemovedOptionModule [ "programs" "fzf" "fuzzyCompletion" ] ''
--      Use "programs.fzf.enabled" instead, due to fzf upstream-change it's not possible to load shell-completion and keybindings seperatly.
-+      Use "programs.fzf.enabled" instead, due to fzf upstream-change it's not possible to load shell-completion and keybindings separately.
-       If you want to change/disable certain keybindings please check the fzf-documentation.
-     '')
-   ];
-@@ -30,7 +30,7 @@ in
-     '';
+diff --git a/doc/packages/shell-helpers.section.md b/doc/packages/shell-helpers.section.md
+index e7c2b0abebfc..1c73303f8284 100644
+--- a/doc/packages/shell-helpers.section.md
++++ b/doc/packages/shell-helpers.section.md
+@@ -2,11 +2,11 @@
  
-     programs.fish.interactiveShellInit = ''
--      eval "$(${getExe pkgs.fzf} --fish)"
-+      ${getExe pkgs.fzf} --fish | source
-     '';
+ Some packages provide the shell integration to be more useful. But unlike other systems, nix doesn't have a standard `share` directory location. This is why a bunch `PACKAGE-share` scripts are shipped that print the location of the corresponding shared folder. Current list of such packages is as following:
  
-     programs.zsh = {
+-- `fzf` : `fzf-share`
++- `sk` : `sk-share`
+ 
+-E.g. `fzf` can then be used in the `.bashrc` like this:
++E.g. `sk` can then be used in the `.bashrc` like this:
+ 
+ ```bash
+-source "$(fzf-share)/completion.bash"
+-source "$(fzf-share)/key-bindings.bash"
++source "$(sk-share)/completion.bash"
++source "$(sk-share)/key-bindings.bash"
+ ```

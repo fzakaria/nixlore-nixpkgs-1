@@ -1,28 +1,15 @@
-From: "JayRovacsek" <JayRovacsek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backgroundremover: init at 0.2.6
-Date: Fri, 22 Mar 2024 23:52:32 +0000
-Message-ID: <277394.c2016176103@nixpkgs.nixlore.dev>
-In-Reply-To: <277394@nixpkgs.nixlore.dev>
-References: <277394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradle: add package tests
+Date: Sun, 24 Mar 2024 21:04:31 +0000
+Message-ID: <277530.merged.1711314271@nixpkgs.nixlore.dev>
+In-Reply-To: <277530@nixpkgs.nixlore.dev>
+References: <277530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277394#issuecomment-2016176103
-X-GitHub-Login: JayRovacsek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277530
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 277394` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- backgroundremover
-- backgroundremover.dist
-- python311Packages.hsh
-- python311Packages.hsh.dist
-- python311Packages.naked
-- python311Packages.naked.dist
-- python312Packages.hsh
-- python312Packages.hsh.dist
-- python312Packages.naked
-- python312Packages.naked.dist
+Merged into master as 2e4d042d910fe8c92fa1c2e1d6117751fca50f26.

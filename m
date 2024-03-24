@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyperrogue: 13.0c -> 13.0d
-Date: Sun, 24 Mar 2024 13:58:32 +0000
-Message-ID: <298638.patch.0b605e08da6f@nixpkgs.nixlore.dev>
-In-Reply-To: <298638@nixpkgs.nixlore.dev>
-References: <298638@nixpkgs.nixlore.dev>
+Subject: Package request: stardict dictionaries
+Date: Sun, 24 Mar 2024 14:00:52 +0000
+Message-ID: <298639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298638/commits/0b605e08da6f98b3e61b56243e0e493eeeb3d882
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298639
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/hyperrogue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/games/hyperrogue/default.nix b/pkgs/games/hyperrogue/default.nix
-index 1177ad59413a..21316d967c5a 100644
---- a/pkgs/games/hyperrogue/default.nix
-+++ b/pkgs/games/hyperrogue/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hyperrogue";
--  version = "13.0c";
-+  version = "13.0d";
- 
-   src = fetchFromGitHub {
-     owner = "zenorogue";
-     repo = "hyperrogue";
-     rev = "v${version}";
--    sha256 = "sha256-eELR/1GzR9wWJ433rIpueMu9omlsl1y5rmvG3GgSHZA=";
-+    sha256 = "sha256-K7KKOumotBx9twgCBF4UkpsgMWb8vAclzbYZK83T66I=";
-   };
- 
-   CXXFLAGS = [
+[sdcv](https://search.nixos.org/packages?channel=23.11&show=sdcv&from=0&size=50&sort=relevance&type=packages&query=sdcv) needs some dictionaries such as <https://aur.archlinux.org/packages?O=0&SeB=nd&K=stardict-&outdated=&SB=p&SO=d&PP=50&submit=Go>
+
+Is it possible be packaged like [rime-data](https://search.nixos.org/packages?channel=23.11&show=sdcv&from=0&size=50&sort=relevance&type=packages&query=sdcv)
+
+**Metadata**
+
+* homepage URL:
+* source URL: http://abloz.com/huzheng/stardict-dic/$lang_code/$pkgname-$pkgver.tar.bz2
+$lang_code is en, zh, ja, ...
+* license: cc-by-sa
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298639

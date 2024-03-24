@@ -1,55 +1,60 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] netdata: 1.44.3 -> 1.45.3
-Date: Sun, 24 Mar 2024 16:00:25 +0000
-Message-ID: <298641.c2016853311@nixpkgs.nixlore.dev>
-In-Reply-To: <298641@nixpkgs.nixlore.dev>
-References: <298641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] botan3: 3.2.0 -> 3.3.0
+Date: Sun, 24 Mar 2024 16:01:29 +0000
+Message-ID: <298669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641#issuecomment-2016853311
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298669
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Check this patch:
-> 
-> ```diff
-> diff --git a/CMakeLists.txt b/CMakeLists.txt
-> index 8bd91c8d..7e1453a8 100644
-> --- a/CMakeLists.txt
-> +++ b/CMakeLists.txt
-> @@ -2138,16 +2138,16 @@ if(NOT CMAKE_INSTALL_PREFIX STREQUAL "")
->    string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
->  endif()
-> 
-> -set(CACHE_DIR "${CMAKE_INSTALL_PREFIX}/var/cache/netdata")
-> -set(CONFIG_DIR "${CMAKE_INSTALL_PREFIX}/etc/netdata")
-> -set(LIBCONFIG_DIR "${CMAKE_INSTALL_PREFIX}/usr/lib/netdata/conf.d")
-> -set(LOG_DIR "${CMAKE_INSTALL_PREFIX}/var/log/netdata")
-> -set(PLUGINS_DIR "${CMAKE_INSTALL_PREFIX}/usr/libexec/netdata/plugins.d")
-> +set(CACHE_DIR "/var/cache/netdata")
-> +set(CONFIG_DIR "/etc/netdata")
-> +set(LIBCONFIG_DIR "${CMAKE_INSTALL_PREFIX}/lib/netdata/conf.d")
-> +set(LOG_DIR "/var/log/netdata")
-> +set(PLUGINS_DIR "${CMAKE_INSTALL_PREFIX}/libexec/netdata/plugins.d")
->  set(VARLIB_DIR "${CMAKE_INSTALL_PREFIX}/var/lib/netdata")
-> 
->  # A non-default value is only used when building Debian packages (/var/lib/netdata/www)
->  if(NOT DEFINED WEB_DIR)
-> -  set(WEB_DIR "usr/share/netdata/web")
-> +  set(WEB_DIR "share/netdata/web")
->  else()
->    string(REGEX REPLACE "^/" "" WEB_DIR "${WEB_DIR}")
->  endif()
-> ```
-> 
-> Duplicate `protobuf`:
-> 
-> ```
->   buildInputs = [ bash curl jemalloc json_c libuv zlib libyaml protobuf ]
-> ...
->      ++ lib.optionals (withCloud || withConnPrometheus) [ protobuf ]
-> ```
+## Description of changes
 
-I already applied in the form of `substituteInPlace` but thanks.
+botan3: 3.2.0 -> 3.3.0
+Release notes: https://botan.randombit.net/news.html#version-3-3-0-2024-02-20
+
+Some highlights:
+
+    * Fix DoS with arbitrary length primes in ASN.1 encoding of ECC
+    * Add FrodoKEM for PQC
+    * Add Blake2s
+    * Fix potential side channels in Kyber
+    * TLS with raw public keys
+
+botan3 experiences very active development atm, so features + bug fixes.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298669
+base-commit: bc79709dee3cbc5d6db8bfbbd6c695eba35e8d3b

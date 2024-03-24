@@ -1,80 +1,38 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] nixos/netdata: add debugfs, logs-management, network-viewer support
-Date: Sun, 24 Mar 2024 16:25:45 +0000
-Message-ID: <298674.patch.2d54fbc84310@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] nixos/netdata: add default programs for netdata (NVMe, WiFi, APCs)
+Date: Sun, 24 Mar 2024 16:25:46 +0000
+Message-ID: <298674.patch.6f03b668b6ef@nixpkgs.nixlore.dev>
 In-Reply-To: <298674@nixpkgs.nixlore.dev>
 References: <298674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298674/commits/2d54fbc84310da4a7a0122fe6d27c189c52fe441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298674/commits/6f03b668b6ef4f070f369b43d5b51916f1c36b22
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those require some capabilities.
+Netdata is zero-config, so we should provide some *default* packages.
+
+If the closure size is a problem for you, reach out to maintainers.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- nixos/modules/services/monitoring/netdata.nix | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ nixos/modules/services/monitoring/netdata.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index 7fec506b5a17..4977ac9eb498 100644
+index 4977ac9eb498..71aeeb01fe65 100644
 --- a/nixos/modules/services/monitoring/netdata.nix
 +++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -13,6 +13,9 @@ let
-     ln -s /run/wrappers/bin/slabinfo.plugin $out/libexec/netdata/plugins.d/slabinfo.plugin
-     ln -s /run/wrappers/bin/freeipmi.plugin $out/libexec/netdata/plugins.d/freeipmi.plugin
-     ln -s /run/wrappers/bin/systemd-journal.plugin $out/libexec/netdata/plugins.d/systemd-journal.plugin
-+    ln -s /run/wrappers/bin/logs-management.plugin $out/libexec/netdata/plugins.d/logs-management.plugin
-+    ln -s /run/wrappers/bin/network-viewer.plugin $out/libexec/netdata/plugins.d/network-viewer.plugin
-+    ln -s /run/wrappers/bin/debugfs.plugin $out/libexec/netdata/plugins.d/debugfs.plugin
-   '';
- 
-   plugins = [
-@@ -312,6 +315,14 @@ in {
-         permissions = "u+rx,g+x,o-rwx";
-       };
- 
-+      "debugfs.plugin" = {
-+        source = "${cfg.package}/libexec/netdata/plugins.d/debugfs.plugin.org";
-+        capabilities = "cap_dac_read_search+ep";
-+        owner = cfg.user;
-+        group = cfg.group;
-+        permissions = "u+rx,g+x,o-rwx";
-+      };
-+
-       "cgroup-network" = {
-         source = "${cfg.package}/libexec/netdata/plugins.d/cgroup-network.org";
-         capabilities = "cap_setuid+ep";
-@@ -336,6 +347,14 @@ in {
-         permissions = "u+rx,g+x,o-rwx";
-       };
- 
-+      "logs-management.plugin" = {
-+        source = "${cfg.package}/libexec/netdata/plugins.d/logs-management.plugin.org";
-+        capabilities = "cap_dac_read_search,cap_syslog+ep";
-+        owner = cfg.user;
-+        group = cfg.group;
-+        permissions = "u+rx,g+x,o-rwx";
-+      };
-+
-       "slabinfo.plugin" = {
-         source = "${cfg.package}/libexec/netdata/plugins.d/slabinfo.plugin.org";
-         capabilities = "cap_dac_override+ep";
-@@ -352,6 +371,14 @@ in {
-         group = cfg.group;
-         permissions = "u+rx,g+x,o-rwx";
-       };
-+    } // optionalAttrs (cfg.package.withNetworkViewer) {
-+      "network-viewer.plugin" = {
-+        source = "${cfg.package}/libexec/netdata/plugins.d/network-viewer.plugin.org";
-+        capabilities = "cap_sys_admin,cap_dac_read_search,cap_sys_ptrace+ep";
-+        owner = cfg.user;
-+        group = cfg.group;
-+        permissions = "u+rx,g+x,o-rwx";
-+      };
-     };
- 
-     security.pam.loginLimits = [
+@@ -220,6 +220,10 @@ in {
+           which
+           procps
+           bash
++          nvme-cli # for go.d
++          iw # for charts.d
++          apcupsd # for charts.d
++          # TODO: firehol # for FireQoS -- this requires more NixOS module support.
+           util-linux # provides logger command; required for syslog health alarms
+       ])
+         ++ lib.optional cfg.python.enable (pkgs.python3.withPackages cfg.python.extraPackages)

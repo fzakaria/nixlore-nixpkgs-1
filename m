@@ -1,58 +1,51 @@
-From: "Amandus Krantz" <krantz.amandus@protonmail.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-slicer: fix build
-Date: Sun, 24 Mar 2024 15:11:50 +0000
-Message-ID: <298652.patch.ac84631a7ddd@nixpkgs.nixlore.dev>
-In-Reply-To: <298652@nixpkgs.nixlore.dev>
-References: <298652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] netdata: 1.44.3 -> 1.45.3
+Date: Sun, 24 Mar 2024 15:12:28 +0000
+Message-ID: <298641.c2016840423@nixpkgs.nixlore.dev>
+In-Reply-To: <298641@nixpkgs.nixlore.dev>
+References: <298641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298652/commits/ac84631a7dddaec014c39701e27a5722e195a8d8
-X-GitHub-Login: krntz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641#issuecomment-2016840423
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cgal bump in #292492 broke the build
----
- .../misc/prusa-slicer/meshboolean-const.patch | 19 +++++++++++++++++++
- .../misc/prusa-slicer/super-slicer.nix        |  1 +
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/applications/misc/prusa-slicer/meshboolean-const.patch
+Check this patch:
+```diff
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8bd91c8d..7e1453a8 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2138,16 +2138,16 @@ if(NOT CMAKE_INSTALL_PREFIX STREQUAL "")
+   string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
+ endif()
 
-diff --git a/pkgs/applications/misc/prusa-slicer/meshboolean-const.patch b/pkgs/applications/misc/prusa-slicer/meshboolean-const.patch
-new file mode 100644
-index 000000000000..7013314779d4
---- /dev/null
-+++ b/pkgs/applications/misc/prusa-slicer/meshboolean-const.patch
-@@ -0,0 +1,19 @@
-+diff --git a/src/libslic3r/MeshBoolean.cpp b/src/libslic3r/MeshBoolean.cpp
-+index 31fdc35..32acbf8 100644
-+--- a/src/libslic3r/MeshBoolean.cpp
-++++ b/src/libslic3r/MeshBoolean.cpp
-+@@ -147,12 +147,12 @@ template<class _Mesh> TriangleMesh cgal_to_triangle_mesh(const _Mesh &cgalmesh)
-+     const auto &vertices = cgalmesh.vertices();
-+     int vsize = int(vertices.size());
-+ 
-+-    for (auto &vi : vertices) {
-++    for (const auto &vi : vertices) {
-+         auto &v = cgalmesh.point(vi); // Don't ask...
-+         its.vertices.emplace_back(to_vec3f(v));
-+     }
-+ 
-+-    for (auto &face : faces) {
-++    for (const auto &face : faces) {
-+         auto vtc = cgalmesh.vertices_around_face(cgalmesh.halfedge(face));
-+ 
-+         int i = 0;
-diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-index 63e547619696..218fe6f96bf3 100644
---- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-+++ b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-@@ -16,6 +16,7 @@ let
-       ];
-       sha256 = "sha256-v0q2MhySayij7+qBTE5q01IOq/DyUcWnjpbzB/AV34c=";
-     })
-+    ./meshboolean-const.patch
-   ];
- 
-   versions = {
+-set(CACHE_DIR "${CMAKE_INSTALL_PREFIX}/var/cache/netdata")
+-set(CONFIG_DIR "${CMAKE_INSTALL_PREFIX}/etc/netdata")
+-set(LIBCONFIG_DIR "${CMAKE_INSTALL_PREFIX}/usr/lib/netdata/conf.d")
+-set(LOG_DIR "${CMAKE_INSTALL_PREFIX}/var/log/netdata")
+-set(PLUGINS_DIR "${CMAKE_INSTALL_PREFIX}/usr/libexec/netdata/plugins.d")
++set(CACHE_DIR "/var/cache/netdata")
++set(CONFIG_DIR "/etc/netdata")
++set(LIBCONFIG_DIR "${CMAKE_INSTALL_PREFIX}/lib/netdata/conf.d")
++set(LOG_DIR "/var/log/netdata")
++set(PLUGINS_DIR "${CMAKE_INSTALL_PREFIX}/libexec/netdata/plugins.d")
+ set(VARLIB_DIR "${CMAKE_INSTALL_PREFIX}/var/lib/netdata")
+
+ # A non-default value is only used when building Debian packages (/var/lib/netdata/www)
+ if(NOT DEFINED WEB_DIR)
+-  set(WEB_DIR "usr/share/netdata/web")
++  set(WEB_DIR "share/netdata/web")
+ else()
+   string(REGEX REPLACE "^/" "" WEB_DIR "${WEB_DIR}")
+ endif()
+```
+
+Duplicate `protobuf`:
+```
+  buildInputs = [ bash curl jemalloc json_c libuv zlib libyaml protobuf ]
+...
+     ++ lib.optionals (withCloud || withConnPrometheus) [ protobuf ]
+```

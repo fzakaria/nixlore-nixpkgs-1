@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.shap: 0.44.1 -> 0.45.0
-Date: Sun, 24 Mar 2024 02:20:05 +0000
-Message-ID: <297944.closed.1711246805@nixpkgs.nixlore.dev>
-In-Reply-To: <297944@nixpkgs.nixlore.dev>
-References: <297944@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: awscli2
+Date: Sun, 24 Mar 2024 03:33:00 +0000
+Message-ID: <298023.c2016680591@nixpkgs.nixlore.dev>
+In-Reply-To: <298023@nixpkgs.nixlore.dev>
+References: <298023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297944
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298023#issuecomment-2016680591
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/awscli-python-dependencies-not-met/42078/2

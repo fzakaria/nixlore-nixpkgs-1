@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rutabaga_gfx: fix build on Darwin
-Date: Sun, 24 Mar 2024 19:45:04 +0000
-Message-ID: <298441.rc1536898979@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 19:56:16 +0000
+Message-ID: <298441.rc1536900639@nixpkgs.nixlore.dev>
 In-Reply-To: <298441.rc1536890600@nixpkgs.nixlore.dev>
 References: <298441@nixpkgs.nixlore.dev> <298441.rc1536890600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298441#discussion_r1536898979
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298441#discussion_r1536900639
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ]
 > +    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libdrm) [
 
-Well, any of it?
+I guess that was kind of an odd question. I’ve been reformatting packages I maintain (or substantially change) with the RFC-166 formatter (nixpkgs-rfc-style) but holding off on other things. I went ahead and reformatted both. The force-push should have the changes.

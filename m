@@ -1,37 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 3.100.26 -> 3.101.24
-Date: Sun, 24 Mar 2024 06:30:53 +0000
-Message-ID: <298547.patch.aa1f35a41cae@nixpkgs.nixlore.dev>
-In-Reply-To: <298547@nixpkgs.nixlore.dev>
-References: <298547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jc: 1.25.1 -> 1.25.2
+Date: Sun, 24 Mar 2024 06:33:04 +0000
+Message-ID: <298520.r1956482602@nixpkgs.nixlore.dev>
+In-Reply-To: <298520@nixpkgs.nixlore.dev>
+References: <298520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298547/commits/aa1f35a41cae0ea89492c04c95a3e1ea44504e12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298520#pullrequestreview-1956482602
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/beeper/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-index ce49c9e8c29a..f36dd6b82966 100644
---- a/pkgs/applications/networking/instant-messengers/beeper/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-@@ -11,11 +11,11 @@
- }:
- let
-   pname = "beeper";
--  version = "3.100.26";
-+  version = "3.101.24";
-   name = "${pname}-${version}";
-   src = fetchurl {
--    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.100.26-build-240314pjsp57xom-x86_64.AppImage";
--    hash = "sha256-KYjB7ZfjoVf6UoXQvmtAqtD23JNQGqboNzXekAiJF7k=";
-+    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.101.24-build-240322frr3t3orv-x86_64.AppImage";
-+    hash = "sha256-yfkWvPYQhI8cfXfmmyi2LoSro1jxJRWy9phycv5TUL8=";
-   };
-   appimage = appimageTools.wrapType2 {
-     inherit version pname src;
+Result of `nixpkgs-review pr 298520` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- jc (python311Packages.jc)
+- jc.dist (python311Packages.jc.dist)
+- python312Packages.jc
+- python312Packages.jc.dist
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

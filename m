@@ -1,42 +1,65 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xfce.automakeAddFlags: Drop
-Date: Sun, 24 Mar 2024 12:27:22 +0000
-Message-ID: <298614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xfce.xfce4-dict: Drop configure-gio.patch
+Date: Sun, 24 Mar 2024 12:27:23 +0000
+Message-ID: <298614.patch.df5407130f00@nixpkgs.nixlore.dev>
+In-Reply-To: <298614@nixpkgs.nixlore.dev>
+References: <298614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298614/commits/df5407130f000b790d219cc7bc672b73d543d2bc
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the remaining references to it are not necessary and can be cleaned up.
-
-(I am trying to [upstream](https://gitlab.xfce.org/xfce/xfce4-session/-/merge_requests/51) the remaining gio-unix-2.0 workarounds to upstream)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Builds fine, build log does not mention gio-unix anywhere so it is
+not accidently pulled in, and does not seem to have optional deps.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/298614
-base-commit: ecd15a99937f54620d368e721b2df793dd5936ca
+ .../xfce/applications/xfce4-dict/configure-gio.patch  | 11 -----------
+ .../desktops/xfce/applications/xfce4-dict/default.nix |  9 ---------
+ 2 files changed, 20 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/applications/xfce4-dict/configure-gio.patch
+
+diff --git a/pkgs/desktops/xfce/applications/xfce4-dict/configure-gio.patch b/pkgs/desktops/xfce/applications/xfce4-dict/configure-gio.patch
+deleted file mode 100644
+index 787b63511a23..000000000000
+--- a/pkgs/desktops/xfce/applications/xfce4-dict/configure-gio.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff -urNZ a/configure.ac.in b/configure.ac.in
+---- a/configure.ac.in	2017-12-16 19:46:13.784914017 +0000
+-+++ b/configure.ac.in	2017-12-16 19:46:38.612477052 +0000
+-@@ -53,6 +53,7 @@
+- dnl ***********************************
+- dnl *** Check for required packages ***
+- dnl ***********************************
+-+XDT_CHECK_PACKAGE([GIO], [gio-unix-2.0], [2.32.0])
+- XDT_CHECK_PACKAGE([GTHREAD], [gthread-2.0], [2.24.0])
+- XDT_CHECK_PACKAGE([GTK], [gtk+-3.0], [3.20.0])
+- XDT_CHECK_PACKAGE([LIBXFCE4UI], [libxfce4ui-2], [4.12.0])
+diff --git a/pkgs/desktops/xfce/applications/xfce4-dict/default.nix b/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+index 1ed27991c443..58141262409d 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-dict/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , mkXfceDerivation
+-, automakeAddFlags
+ , glib
+ , gtk3
+ , libxfce4ui
+@@ -15,14 +14,6 @@ mkXfceDerivation {
+ 
+   sha256 = "sha256-a7St9iH+jzwq/llrMJkuqwgQrDFEjqebs/N6Lxa3dkI=";
+ 
+-  patches = [ ./configure-gio.patch ];
+-
+-  nativeBuildInputs = [ automakeAddFlags ];
+-
+-  postPatch = ''
+-    automakeAddFlags lib/Makefile.am libdict_la_CFLAGS GIO_CFLAGS
+-  '';
+-
+   buildInputs = [
+     glib
+     gtk3

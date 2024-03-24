@@ -1,39 +1,49 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "aou" <aou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] doc: replace fzf-share mention with sk-share from Skim package
-Date: Sun, 24 Mar 2024 17:30:33 +0000
-Message-ID: <298692.patch.de5b2ef096cc@nixpkgs.nixlore.dev>
-In-Reply-To: <298692@nixpkgs.nixlore.dev>
-References: <298692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/buildbot: add environmentFiles option
+Date: Sun, 24 Mar 2024 17:31:03 +0000
+Message-ID: <298693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298692/commits/de5b2ef096cc03796398f7ca627ad5f4306aa065
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298693
+X-GitHub-Login: aou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fzf-share` was removed
----
- doc/packages/shell-helpers.section.md | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This allows secrets management solutions for e.g. worker passwords
 
-diff --git a/doc/packages/shell-helpers.section.md b/doc/packages/shell-helpers.section.md
-index e7c2b0abebfc..1c73303f8284 100644
---- a/doc/packages/shell-helpers.section.md
-+++ b/doc/packages/shell-helpers.section.md
-@@ -2,11 +2,11 @@
- 
- Some packages provide the shell integration to be more useful. But unlike other systems, nix doesn't have a standard `share` directory location. This is why a bunch `PACKAGE-share` scripts are shipped that print the location of the corresponding shared folder. Current list of such packages is as following:
- 
--- `fzf` : `fzf-share`
-+- `sk` : `sk-share`
- 
--E.g. `fzf` can then be used in the `.bashrc` like this:
-+E.g. `sk` can then be used in the `.bashrc` like this:
- 
- ```bash
--source "$(fzf-share)/completion.bash"
--source "$(fzf-share)/key-bindings.bash"
-+source "$(sk-share)/completion.bash"
-+source "$(sk-share)/key-bindings.bash"
- ```
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298693
+base-commit: cba6cf337c5affee95b82fdd318f47bf286055bd

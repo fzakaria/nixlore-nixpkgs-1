@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rutabaga_gfx: fix build on Darwin
-Date: Sun, 24 Mar 2024 09:50:36 +0000
-Message-ID: <298441.c2016754256@nixpkgs.nixlore.dev>
-In-Reply-To: <298441@nixpkgs.nixlore.dev>
-References: <298441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.297 -> 1.2.300
+Date: Sun, 24 Mar 2024 10:33:34 +0000
+Message-ID: <298453.merged.1711276414@nixpkgs.nixlore.dev>
+In-Reply-To: <298453@nixpkgs.nixlore.dev>
+References: <298453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298441#issuecomment-2016754256
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298453
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was confused by this, because gfxstream is not supposed to depend on libdrm.  But it seems that the version we have packaged (which we can't upgrade right now because newer versions are [broken](https://lore.kernel.org/qemu-devel/wxhk5mcmsx2geak75py5ck6u5iis4vffmf7eekfjdyt65ol5qd@imbt42hgvgta/)) does unconditionally depend on DRM.  Perhaps we could just backport the [upstream patch](https://android.googlesource.com/platform/hardware/google/gfxstream/+/a8df2a3eb099b419a7b3638e68ea30b4cffb751b%5E%21/) that makes it optional?  It doesn't look too complicated…
+Merged into master as 11d9b9e97bcb5091c8414bbf9e50eb0d5cd745a9.

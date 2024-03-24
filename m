@@ -1,137 +1,38 @@
-From: "Sean Link" <sean.link@lightdeckdx.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gnutls: run nixpkgs-fmt
-Date: Sun, 24 Mar 2024 11:19:08 +0000
-Message-ID: <298604.patch.838fedc07cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gnutls: 3.8.3 -> 3.8.4 (medium security)
+Date: Sun, 24 Mar 2024 11:19:09 +0000
+Message-ID: <298604.patch.e38cd26b5483@nixpkgs.nixlore.dev>
 In-Reply-To: <298604@nixpkgs.nixlore.dev>
 References: <298604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298604/commits/838fedc07cc167c1dfc4e43f4201ae5073d1a8d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298604/commits/e38cd26b54835a3d91665338b72362f74193ab99
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7b11b26ca862ba41d9da342f12e6b822d4232c3f)
+https://lists.gnupg.org/pipermail/gnutls-help/2024-March/004845.html
+(cherry picked from commit b6d2a4294e4b9452bdc930932902a61e35382224)
 ---
- pkgs/development/libraries/gnutls/default.nix | 76 ++++++++++++-------
- 1 file changed, 49 insertions(+), 27 deletions(-)
+ pkgs/development/libraries/gnutls/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index b8c95653e366..8be6a8f3d8b9 100644
+index 8be6a8f3d8b9..920105615b30 100644
 --- a/pkgs/development/libraries/gnutls/default.nix
 +++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -1,14 +1,36 @@
--{ config, lib, stdenv, fetchurl, zlib, lzo, libtasn1, nettle, pkg-config, lzip
--, perl, gmp, autoconf, automake, libidn2, libiconv
-+{ config
-+, lib
-+, stdenv
-+, fetchurl
-+, zlib
-+, lzo
-+, libtasn1
-+, nettle
-+, pkg-config
-+, lzip
-+, perl
-+, gmp
-+, autoconf
-+, automake
-+, libidn2
-+, libiconv
- , texinfo
--, unbound, dns-root-data, gettext, util-linux
-+, unbound
-+, dns-root-data
-+, gettext
-+, util-linux
- , cxxBindings ? !stdenv.hostPlatform.isStatic # tries to link libstdc++.so
--, tpmSupport ? false, trousers, which, nettools, libunistring
--, withP11-kit ? !stdenv.hostPlatform.isStatic, p11-kit
-+, tpmSupport ? false
-+, trousers
-+, which
-+, nettools
-+, libunistring
-+, withP11-kit ? !stdenv.hostPlatform.isStatic
-+, p11-kit
- , Security  # darwin Security.framework
--# certificate compression - only zlib now, more possible: zstd, brotli
-+  # certificate compression - only zlib now, more possible: zstd, brotli
+@@ -57,11 +57,11 @@ in
  
--# for passthru.tests
-+  # for passthru.tests
- , curlWithGnuTls
- , emacs
- , ffmpeg
-@@ -28,7 +50,7 @@ let
-   # XXX: Gnulib's `test-select' fails on FreeBSD:
-   # https://hydra.nixos.org/build/2962084/nixlog/1/raw .
-   doCheck = !stdenv.isFreeBSD && !stdenv.isDarwin
--      && stdenv.buildPlatform == stdenv.hostPlatform;
-+    && stdenv.buildPlatform == stdenv.hostPlatform;
+ stdenv.mkDerivation rec {
+   pname = "gnutls";
+-  version = "3.8.3";
++  version = "3.8.4";
  
-   inherit (stdenv.hostPlatform) isDarwin;
- in
-@@ -45,7 +67,7 @@ stdenv.mkDerivation rec {
+   src = fetchurl {
+     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
+-    hash = "sha256-90/FlUsn1Oxt+7Ed6ph4iLWxJCiaNwOvytoO5SD0Fz4=";
++    hash = "sha256-K+pOFUeU8/ABgPoqXFH+iwBax6Mc1YvUTN+n8268Ops=";
+   };
+ 
    outputs = [ "bin" "dev" "out" "man" "devdoc" ];
-   # Not normally useful docs.
-   outputInfo = "devdoc";
--  outputDoc  = "devdoc";
-+  outputDoc = "devdoc";
- 
-   patches = [
-     ./nix-ssl-cert-file.patch
-@@ -68,15 +90,15 @@ stdenv.mkDerivation rec {
-   preConfigure = "patchShebangs .";
-   configureFlags =
-     lib.optionals withP11-kit [
--    "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
--    "--with-default-trust-store-pkcs11=pkcs11:"
--  ] ++ [
--    "--disable-dependency-tracking"
--    "--enable-fast-install"
--    "--with-unbound-root-key-file=${dns-root-data}/root.key"
--    (lib.withFeature withP11-kit "p11-kit")
--    (lib.enableFeature cxxBindings "cxx")
--  ];
-+      "--with-default-trust-store-file=/etc/ssl/certs/ca-certificates.crt"
-+      "--with-default-trust-store-pkcs11=pkcs11:"
-+    ] ++ [
-+      "--disable-dependency-tracking"
-+      "--enable-fast-install"
-+      "--with-unbound-root-key-file=${dns-root-data}/root.key"
-+      (lib.withFeature withP11-kit "p11-kit")
-+      (lib.enableFeature cxxBindings "cxx")
-+    ];
- 
-   enableParallelBuilding = true;
- 
-@@ -121,17 +143,17 @@ stdenv.mkDerivation rec {
-     description = "The GNU Transport Layer Security Library";
- 
-     longDescription = ''
--       GnuTLS is a project that aims to develop a library which
--       provides a secure layer, over a reliable transport
--       layer. Currently the GnuTLS library implements the proposed standards by
--       the IETF's TLS working group.
-+      GnuTLS is a project that aims to develop a library which
-+      provides a secure layer, over a reliable transport
-+      layer. Currently the GnuTLS library implements the proposed standards by
-+      the IETF's TLS working group.
- 
--       Quoting from the TLS protocol specification:
-+      Quoting from the TLS protocol specification:
- 
--       "The TLS protocol provides communications privacy over the
--       Internet. The protocol allows client/server applications to
--       communicate in a way that is designed to prevent eavesdropping,
--       tampering, or message forgery."
-+      "The TLS protocol provides communications privacy over the
-+      Internet. The protocol allows client/server applications to
-+      communicate in a way that is designed to prevent eavesdropping,
-+      tampering, or message forgery."
-     '';
- 
-     homepage = "https://gnutls.org/";

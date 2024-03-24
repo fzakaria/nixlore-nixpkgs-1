@@ -1,22 +1,15 @@
-From: "kintrix007" <kintrix007@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
-Date: Sun, 24 Mar 2024 13:43:11 +0000
-Message-ID: <296950.rc1536819532@nixpkgs.nixlore.dev>
-In-Reply-To: <296950.rc1536809095@nixpkgs.nixlore.dev>
-References: <296950@nixpkgs.nixlore.dev> <296950.rc1536809095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.shapely_1_8: normalize pname
+Date: Sun, 24 Mar 2024 14:22:03 +0000
+Message-ID: <297036.c2016825912@nixpkgs.nixlore.dev>
+In-Reply-To: <297036@nixpkgs.nixlore.dev>
+References: <297036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950#discussion_r1536819532
-X-GitHub-Login: kintrix007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297036#issuecomment-2016825912
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -10244,6 +10244,11 @@
->      githubId = 691290;
->      name = "Keshav Kini";
->    };
-> +  kintrix = {
-
-Did just that, thanks
+@imincik seems finished now. Can we merge?

@@ -1,27 +1,29 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dwf" <dwf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atasm: 1.09 -> 1.23, move to an active fork
-Date: Sun, 24 Mar 2024 23:40:34 +0000
-Message-ID: <298386.rc1536938699@nixpkgs.nixlore.dev>
-In-Reply-To: <298386.rc1536875682@nixpkgs.nixlore.dev>
-References: <298386@nixpkgs.nixlore.dev> <298386.rc1536875682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_6.hiprand: init at 6.0.2
+Date: Sun, 24 Mar 2024 23:43:26 +0000
+Message-ID: <298451.rc1536939414@nixpkgs.nixlore.dev>
+In-Reply-To: <298451.rc1536712718@nixpkgs.nixlore.dev>
+References: <298451@nixpkgs.nixlore.dev> <298451.rc1536712718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298386#discussion_r1536938699
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298451#discussion_r1536939414
+X-GitHub-Login: dwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/atasm/default.nix b/pkgs/development/compilers/atasm/default.nix
-> @@ -1,19 +1,22 @@
+> diff --git a/pkgs/development/rocm-modules/6/hiprand/default.nix b/pkgs/development/rocm-modules/6/hiprand/default.nix
+> @@ -0,0 +1,76 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "CycoPH";
-> +    repo = "atasm";
-> +    rev = "V${version}";
-> +    hash = "sha256-U1HNYTiXO6WZEQJl2icY0ZEVy82CsL1mKR7Xgj9OZ14=";
->    };
->  
-> +  makefile = "Makefile";
+> +, rocmUpdateScript
+> +, cmake
+> +, rocm-cmake
+> +, clr
+> +, rocrand
+> +, gtest
+> +, gbenchmark
+> +, buildTests ? false
 
-It is set to `-C ./src/` in the preBuild phase.
+Actually, I decided to `rm -r` the subdirectory inside of it and `rmdir $out/bin` so that it starts failing loudly again if there's more stuff added in there.
+
+I've also updated the derivation for rocRAND, same story.

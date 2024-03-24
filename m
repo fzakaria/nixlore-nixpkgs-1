@@ -1,27 +1,122 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "rlad78" <rlad78@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/scion: init
-Date: Sun, 24 Mar 2024 22:31:14 +0000
-Message-ID: <298737.rc1536925970@nixpkgs.nixlore.dev>
-In-Reply-To: <298737.patch.99e488e2df09@nixpkgs.nixlore.dev>
-References: <298737@nixpkgs.nixlore.dev> <298737.patch.99e488e2df09@nixpkgs.nixlore.dev>
+Subject: Build failure: space-cadet-pinball 2.0.1
+Date: Sun, 24 Mar 2024 22:33:36 +0000
+Message-ID: <298755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298737#discussion_r1536925970
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298755
+X-GitHub-Login: rlad78
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/scion/scion.nix b/nixos/modules/services/networking/scion/scion.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    services.scion = {
-> +      scion-dispatcher.enable = true;
-> +      scion-daemon.enable = true;
-> +      scion-router.enable = true;
-> +      scion-control.enable = true;
-> +    };
-> +    assertions = [
-> +      { assertion = cfg.bypassBootstrapWarning == true;
+### Steps To Reproduce
 
-Sensible default given whats needed to get an SCION AS into an ISD
+Steps to reproduce the behavior:
+1. Attempt to build space-cadet-pinball on NixOS Unstable
+
+### Build log
+```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+Running phase: unpackPhase
+unpacking source archive /nix/store/fa71hv9v2qxhnvzil3rg206mm2291arp-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: patchPhase
+applying patch /nix/store/grsl9f4f6jyly8i4m6xcb9z1rvsvr11g-fix-install-directories
+patching file CMakeLists.txt
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+Running phase: configurePhase
+fixing cmake files...
+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/share/doc/SpaceCadetPinball -DCMAKE_INSTALL_INFODIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/share/man -DCMAKE_INSTALL_OLDINCLUDEDIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/include -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/include -DCMAKE_INSTALL_SBINDIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_OSX_SYSROOT= -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/kvlhk0gpm2iz1asbw1xjac2ch0r8kyw9-gcc-wrapper-13.2.0/bin/strip -DCMAKE_RANLIB=/nix/store/kvlhk0gpm2iz1asbw1xjac2ch0r8kyw9-gcc-wrapper-13.2.0/bin/ranlib -DCMAKE_AR=/nix/store/kvlhk0gpm2iz1asbw1xjac2ch0r8kyw9-gcc-wrapper-13.2.0/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/x0nbnb9lva5q83lk2w74gib07x0kaq53-SpaceCadetPinball-2.0.1  
+CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- The C compiler identification is GNU 13.2.0
+-- The CXX compiler identification is GNU 13.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/kvlhk0gpm2iz1asbw1xjac2ch0r8kyw9-gcc-wrapper-13.2.0/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/kvlhk0gpm2iz1asbw1xjac2ch0r8kyw9-gcc-wrapper-13.2.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found SDL2: /nix/store/8qxsp1bn0grvlw48ww06nqifqw6c5x0p-SDL2-2.30.1/lib/libSDL2.so  
+-- Found SDL2_mixer: /nix/store/l8j811bvmr704z4a84hv0pg233wmqbni-SDL2_mixer-2.8.0/lib/libSDL2_mixer.so (found version "2.8.0") 
+-- Include dir='/nix/store/nzyph04cbq941xhk0v1sb9ny57c8zi87-SDL2-2.30.1-dev/include/SDL2'
+-- Include dir='/nix/store/x3mhll36vgiz0jamry75q559gbqa64r5-SDL2_mixer-2.8.0-dev/include/SDL2'
+-- Configuring done (1.2s)
+-- Generating done (0.0s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    BUILD_TESTING
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_POLICY_DEFAULT_CMP0025
+
+
+-- Build files have been written to: /build/source/build
+cmake: enabled parallel building
+cmake: enabled parallel installing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+Running phase: buildPhase
+build flags: -j8 SHELL=/nix/store/5lr5n3qa4day8l1ivbwlcby2nknczqkq-bash-5.2p26/bin/bash
+[  1%] Building CXX object CMakeFiles/SpaceCadetPinball.dir/SpaceCadetPinball/imgui_sdl.cpp.o
+[  2%] Building CXX object CMakeFiles/SpaceCadetPinball.dir/cmake_pch.hxx.gch
+[  4%] Building CXX object CMakeFiles/SpaceCadetPinball.dir/SpaceCadetPinball/imgui.cpp.o
+[  5%] Building CXX object CMakeFiles/SpaceCadetPinball.dir/SpaceCadetPinball/imgui_draw.cpp.o
+[  7%] Building CXX object CMakeFiles/SpaceCadetPinball.dir/SpaceCadetPinball/imgui_widgets.cpp.o
+[  8%] Building CXX object CMakeFiles/SpaceCadetPinball.dir/SpaceCadetPinball/imgui_tables.cpp.o
+[ 10%] Building CXX object CMakeFiles/SpaceCadetPinball.dir/SpaceCadetPinball/imgui_demo.cpp.o
+[ 11%] Building CXX object CMakeFiles/SpaceCadetPinball.dir/SpaceCadetPinball/imgui_impl_sdl.cpp.o
+In file included from /build/source/build/CMakeFiles/SpaceCadetPinball.dir/cmake_pch.hxx:5,
+                 from <command-line>:
+/build/source/SpaceCadetPinball/pch.h:43:9: error: 'MIX_INIT_FLUIDSYNTH' was not declared in this scope
+   43 |         MIX_INIT_FLUIDSYNTH;
+      |         ^~~~~~~~~~~~~~~~~~~
+make[2]: *** [CMakeFiles/SpaceCadetPinball.dir/build.make:77: CMakeFiles/SpaceCadetPinball.dir/cmake_pch.hxx.gch] Error 1
+make[2]: *** Waiting for unfinished jobs....
+make[1]: *** [CMakeFiles/Makefile2:83: CMakeFiles/SpaceCadetPinball.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2
+
+```
+### Additional context
+
+### Notify maintainers
+@hqurve
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.20240320.f091af0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298755

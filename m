@@ -1,17 +1,27 @@
-From: "Slime90" <Slime90@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: enable amd gpu support
-Date: Sun, 24 Mar 2024 19:13:37 +0000
-Message-ID: <298135.c2016911270@nixpkgs.nixlore.dev>
-In-Reply-To: <298135@nixpkgs.nixlore.dev>
-References: <298135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rutabaga_gfx: fix build on Darwin
+Date: Sun, 24 Mar 2024 19:20:51 +0000
+Message-ID: <298441.rc1536890592@nixpkgs.nixlore.dev>
+In-Reply-To: <298441.patch.a0096da6b5b2@nixpkgs.nixlore.dev>
+References: <298441@nixpkgs.nixlore.dev> <298441.patch.a0096da6b5b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298135#issuecomment-2016911270
-X-GitHub-Login: Slime90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298441#discussion_r1536890592
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried to build and use this derivation on my 6850U APU and get the same issues as described in #297487. 
+> diff --git a/pkgs/development/libraries/rutabaga_gfx/default.nix b/pkgs/development/libraries/rutabaga_gfx/default.nix
+> @@ -29,15 +30,27 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  buildInputs = lib.optionals (lib.meta.availableOn stdenv.hostPlatform gfxstream) ([
+> -    aemu
+> -    gfxstream
+> -  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libdrm) [
+> -    libdrm
+> -  ]);
+> +  buildInputs =
+> +    lib.optionals stdenv.isDarwin [ libiconv ]
 
-`2024/03/24 (15:13:57) | INFO: Failed to load librocm_smi64.so, AMD GPUs will not be detected: librocm_smi64.so.6: cannot open shared object file: No such file or directory`
+libiconv should generally be depended on unconditionally.  On Linux it'll come from libc, but other platforms than Darwin need a separate libiconv.  (Academic for rutabaga_gfx, but it's a good principle in general.)

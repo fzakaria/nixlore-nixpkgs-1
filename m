@@ -1,53 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python27: 2.7.18.7 -> 2.7.18.8
-Date: Sun, 24 Mar 2024 06:36:06 +0000
-Message-ID: <298548.patch.61baca011c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] dav1d: 1.4.0 -> 1.4.1
+Date: Sun, 24 Mar 2024 06:36:07 +0000
+Message-ID: <298548.patch.ecdf55e09167@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/61baca011c1523b596f965df7cb73fa521d178b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/ecdf55e09167b0bd306a22f10002cf8ce751a2cf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ActiveState/cpython/compare/v2.7.18.7...v2.7.18.8
 ---
- .../development/interpreters/python/cpython/2.7/default.nix | 6 ++++++
- pkgs/development/interpreters/python/default.nix            | 4 ++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/dav1d/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index a77206ae3852..dda254fca389 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -131,6 +131,12 @@ let
-       # * https://github.com/python/cpython/commit/e6b247c8e524
-       ../3.7/no-win64-workaround.patch
+diff --git a/pkgs/development/libraries/dav1d/default.nix b/pkgs/development/libraries/dav1d/default.nix
+index 09b15ad4da78..da1eecdabab3 100644
+--- a/pkgs/development/libraries/dav1d/default.nix
++++ b/pkgs/development/libraries/dav1d/default.nix
+@@ -26,13 +26,13 @@ assert useVulkan -> withExamples;
  
-+      # fix openssl detection by reverting irrelevant change for us, to enable hashlib which is required by pip
-+      (fetchpatch {
-+        url = "https://github.com/ActiveState/cpython/pull/35/commits/20ea5b46aaf1e7bdf9d6905ba8bece2cc73b05b0.patch";
-+        revert = true;
-+        hash = "sha256-Lp5fGlcfJJ6p6vKmcLckJiAA2AZz4prjFE0aMEJxotw=";
-+      })
-     ] ++ lib.optionals (x11Support && stdenv.isDarwin) [
-       ./use-correct-tcl-tk-on-darwin.patch
+ stdenv.mkDerivation rec {
+   pname = "dav1d";
+-  version = "1.4.0";
++  version = "1.4.1";
  
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 12050f319fc0..81e1dd49c513 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -35,9 +35,9 @@ in {
-       major = "2";
-       minor = "7";
-       patch = "18";
--      suffix = ".7"; # ActiveState's Python 2 extended support
-+      suffix = ".8"; # ActiveState's Python 2 extended support
-     };
--    hash = "sha256-zcjAoSq6491ePiDySBCKrLIyYoO/5fdH6aBTNg/NH8s=";
-+    hash = "sha256-HUOzu3uJbtd+3GbmGD35KOk/CDlwL4S7hi9jJGRFiqI=";
-     inherit (darwin) configd;
-     inherit passthruFun;
+   src = fetchFromGitHub {
+     owner = "videolan";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-NDv4ZlmrbRoecd0qj/sy+camn4uRTrvte4/84L6oUUg=";
++    hash = "sha256-PBFQrGGP7hKNMuwkl7q/7/C7v41xqdOYW+pJ70fI4Uo=";
    };
+ 
+   outputs = [ "out" "dev" ];

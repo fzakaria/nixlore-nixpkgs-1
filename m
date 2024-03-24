@@ -1,121 +1,49 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] simplotask: migrate to by-name
-Date: Sun, 24 Mar 2024 12:34:22 +0000
-Message-ID: <298616.patch.8392816b82d3@nixpkgs.nixlore.dev>
-In-Reply-To: <298616@nixpkgs.nixlore.dev>
-References: <298616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.jishaku: patch hardcoded /bin/bash default to /bin/sh
+Date: Sun, 24 Mar 2024 12:37:54 +0000
+Message-ID: <298617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298616/commits/8392816b82d3c79bdda61ed3bf951e68609c7a85
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298617
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simplotask/package.nix  | 37 +++++++++++++++++++++++++
- pkgs/tools/admin/simplotask/default.nix | 37 -------------------------
- pkgs/top-level/all-packages.nix         |  2 --
- 3 files changed, 37 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/by-name/si/simplotask/package.nix
- delete mode 100644 pkgs/tools/admin/simplotask/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/si/simplotask/package.nix b/pkgs/by-name/si/simplotask/package.nix
-new file mode 100644
-index 000000000000..8144e7d99e90
---- /dev/null
-+++ b/pkgs/by-name/si/simplotask/package.nix
-@@ -0,0 +1,37 @@
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
-+
-+buildGoModule rec {
-+  pname = "simplotask";
-+  version = "1.14.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "umputun";
-+    repo = "spot";
-+    rev = "v${version}";
-+    hash = "sha256-xflMbumhHBH2K7NP+K89jLwM3Ftr/53h0ZuGqzLAmVo=";
-+  };
-+
-+  vendorHash = null;
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  ldflags = [
-+    "-s -w"
-+    "-X main.revision=v${version}"
-+  ];
-+
-+  doCheck = false;
-+
-+  postInstall = ''
-+    mv $out/bin/{secrets,spot-secrets}
-+    installManPage *.1
-+  '';
-+
-+  meta = with lib; {
-+    description = "A tool for effortless deployment and configuration management";
-+    homepage = "https://spot.umputun.dev/";
-+    maintainers = with maintainers; [ sikmir ];
-+    license = licenses.mit;
-+    mainProgram = "spot";
-+  };
-+}
-diff --git a/pkgs/tools/admin/simplotask/default.nix b/pkgs/tools/admin/simplotask/default.nix
-deleted file mode 100644
-index 8144e7d99e90..000000000000
---- a/pkgs/tools/admin/simplotask/default.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
--
--buildGoModule rec {
--  pname = "simplotask";
--  version = "1.14.1";
--
--  src = fetchFromGitHub {
--    owner = "umputun";
--    repo = "spot";
--    rev = "v${version}";
--    hash = "sha256-xflMbumhHBH2K7NP+K89jLwM3Ftr/53h0ZuGqzLAmVo=";
--  };
--
--  vendorHash = null;
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  ldflags = [
--    "-s -w"
--    "-X main.revision=v${version}"
--  ];
--
--  doCheck = false;
--
--  postInstall = ''
--    mv $out/bin/{secrets,spot-secrets}
--    installManPage *.1
--  '';
--
--  meta = with lib; {
--    description = "A tool for effortless deployment and configuration management";
--    homepage = "https://spot.umputun.dev/";
--    maintainers = with maintainers; [ sikmir ];
--    license = licenses.mit;
--    mainProgram = "spot";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 690d87da8118..b9280b321c3a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13126,8 +13126,6 @@ with pkgs;
- 
-   simple-mtpfs = callPackage ../tools/filesystems/simple-mtpfs { };
- 
--  simplotask = callPackage ../tools/admin/simplotask { };
--
-   simpleproxy = callPackage ../tools/networking/simpleproxy { };
- 
-   simplescreenrecorder = libsForQt5.callPackage ../applications/video/simplescreenrecorder { };
+This adds a patch to `jishaku` by changing the default (`/bin/bash`) to `/bin/sh` if `$SHELL` is not present. I didn't have this problem while initially packaging jishaku as my `$SHELL` was set, but inside a systemd service it isn't set and that's where I got the problem.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298617
+base-commit: 3772198c70accd7c556faf6cf016bde35d21bb7c

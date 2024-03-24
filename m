@@ -1,43 +1,55 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/redmine: Adjust database password conditionally
-Date: Sun, 24 Mar 2024 21:18:19 +0000
-Message-ID: <298740.patch.8391b2c6abf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixos/redmine: Use attribute set for storing database settings
+Date: Sun, 24 Mar 2024 21:18:20 +0000
+Message-ID: <298740.patch.0b11c8f47c29@nixpkgs.nixlore.dev>
 In-Reply-To: <298740@nixpkgs.nixlore.dev>
 References: <298740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298740/commits/8391b2c6abf96b208b98f6b144a1a66c89f0b76d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298740/commits/0b11c8f47c29c8ef93631ca2fd077a661d30addb
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commands for writing the database password string into the final
-configuration file are ran in any case, even if it's not needed. Make
-that conditional on if a password file is set.
-
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- nixos/modules/services/misc/redmine.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/redmine.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
 diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
-index c1209e34a92b..d49e0856c875 100644
+index d49e0856c875..1873d7da4cb9 100644
 --- a/nixos/modules/services/misc/redmine.nix
 +++ b/nixos/modules/services/misc/redmine.nix
-@@ -395,9 +395,13 @@ in
+@@ -10,16 +10,21 @@ let
+   format = pkgs.formats.yaml {};
+   bundle = "${cfg.package}/share/redmine/bin/bundle";
  
- 
-         # handle database.passwordFile & permissions
--        DBPASS=${optionalString (cfg.database.passwordFile != null) "$(head -n1 ${cfg.database.passwordFile})"}
-         cp -f ${databaseYml} "${cfg.stateDir}/config/database.yml"
--        sed -e "s,#dbpass#,$DBPASS,g" -i "${cfg.stateDir}/config/database.yml"
+-  databaseYml = pkgs.writeText "database.yml" ''
+-    production:
+-      adapter: ${cfg.database.type}
+-      database: ${cfg.database.name}
+-      host: ${if (cfg.database.type == "postgresql" && cfg.database.socket != null) then cfg.database.socket else cfg.database.host}
+-      port: ${toString cfg.database.port}
+-      username: ${cfg.database.user}
+-      password: #dbpass#
+-      ${optionalString (cfg.database.type == "mysql2" && cfg.database.socket != null) "socket: ${cfg.database.socket}"}
+-  '';
++  databaseSettings = {
++    production = {
++      adapter = cfg.database.type;
++      database = cfg.database.name;
++      host = if (cfg.database.type == "postgresql" && cfg.database.socket != null) then cfg.database.socket else cfg.database.host;
++      port = cfg.database.port;
++      username = cfg.database.user;
++    } // optionalAttrs (cfg.database.passwordFile != null) {
++      password = "#dbpass#";
++    } // optionalAttrs (cfg.database.type == "mysql2" && cfg.database.socket != null) {
++      socket = cfg.database.socket;
++    };
++  };
 +
-+        ${optionalString (cfg.database.passwordFile != null) ''
-+          DBPASS="$(head -n1 ${cfg.database.passwordFile})"
-+          sed -e "s,#dbpass#,$DBPASS,g" -i "${cfg.stateDir}/config/database.yml"
-+        ''}
-+
-         chmod 440 "${cfg.stateDir}/config/database.yml"
++  databaseYml = format.generate "database.yml" databaseSettings;
  
- 
+   configurationYml = format.generate "configuration.yml" cfg.settings;
+   additionalEnvironment = pkgs.writeText "additional_environment.rb" cfg.extraEnv;

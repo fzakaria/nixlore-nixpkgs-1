@@ -1,22 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lmcloud: 1.1.4 -> 1.1.5
-Date: Sun, 24 Mar 2024 08:21:21 +0000
-Message-ID: <298566.c2016732457@nixpkgs.nixlore.dev>
-In-Reply-To: <298566@nixpkgs.nixlore.dev>
-References: <298566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: fix blasSupport
+Date: Sun, 24 Mar 2024 08:21:55 +0000
+Message-ID: <298567.rc1536764881@nixpkgs.nixlore.dev>
+In-Reply-To: <298567.patch.a2529c11a5db@nixpkgs.nixlore.dev>
+References: <298567@nixpkgs.nixlore.dev> <298567.patch.a2529c11a5db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298566#issuecomment-2016732457
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298567#discussion_r1536764881
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298566` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -94,6 +96,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      ++ optionals mpiSupport mpi
+>      ++ optionals openclSupport [ clblast ]
+>      ++ optionals rocmSupport rocmBuildInputs
+> +    ++ optional blasSupport openblas.dev
 
-  4 packages built:
+Let's use `optionals` here.
 
-- python311Packages.lmcloud
-- python311Packages.lmcloud.dist
-- python312Packages.lmcloud
-- python312Packages.lmcloud.dist
+It's true, it's opinionated. But `optional` vs `optionals` is always an issue for newcomers.
+
+`optional` implicitly wrap the value in a list, while `optionals` doesn't. `optionals` have a lower cognitive load than `optional`, and I think that we should use it here.
+
+```suggestion
+    ++ optionals blasSupport [ openblas.dev ]
+```
+
+Another thing: I also notice that the derivation `mpi` (line 96) should also be written `[ mpi ]`.

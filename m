@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.vilfo-api-client: 0.4.1 -> 0.5.0
-Date: Sun, 24 Mar 2024 00:51:37 +0000
-Message-ID: <298506.patch.0edb8097edf6@nixpkgs.nixlore.dev>
-In-Reply-To: <298506@nixpkgs.nixlore.dev>
-References: <298506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fh: 0.1.9 -> 0.1.10
+Date: Sun, 24 Mar 2024 00:54:09 +0000
+Message-ID: <298116.merged.1711241649@nixpkgs.nixlore.dev>
+In-Reply-To: <298116@nixpkgs.nixlore.dev>
+References: <298116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298506/commits/0edb8097edf6791e9a75fe8e71001d327bf133ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298116
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/vilfo-api-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/vilfo-api-client/default.nix b/pkgs/development/python-modules/vilfo-api-client/default.nix
-index 99a10fd320d3..b4b9f77304ef 100644
---- a/pkgs/development/python-modules/vilfo-api-client/default.nix
-+++ b/pkgs/development/python-modules/vilfo-api-client/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "vilfo-api-client";
--  version = "0.4.1";
-+  version = "0.5.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "ManneW";
-     repo = "vilfo-api-client-python";
--    rev = version;
--    hash = "sha256-j06Bbv0hWSmrlCv8RfgvfGTyOF+vSX+zZnX3AvG5Hys=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-ZlmriBd+M+54ux/UNYa355mkz808/NxSz7IzmWouA0c=";
-   };
- 
-   postPatch = ''
+Merged into master as 188660cbb7ae09a7e408ee15c32cbb1014d3e668.

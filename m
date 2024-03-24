@@ -1,19 +1,59 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hysteria: 2.3.0 -> 2.4.0
-Date: Sun, 24 Mar 2024 17:47:53 +0000
-Message-ID: <298634.r1956612709@nixpkgs.nixlore.dev>
-In-Reply-To: <298634@nixpkgs.nixlore.dev>
-References: <298634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: move flutter-tools' Gradle build files out of Nix Store
+Date: Sun, 24 Mar 2024 17:48:54 +0000
+Message-ID: <298683.c2016884248@nixpkgs.nixlore.dev>
+In-Reply-To: <298683@nixpkgs.nixlore.dev>
+References: <298683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298634#pullrequestreview-1956612709
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298683#issuecomment-2016884248
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 298683` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@NixOS/nixpkgs-merge-bot merge
+  41 packages built:
 
-Reviewed-by: oluceps <oluceps@users.noreply.github.com>
+- expidus.calculator
+- expidus.calculator.debug
+- expidus.calculator.pubcache
+- expidus.file-manager
+- expidus.file-manager.debug
+- expidus.file-manager.pubcache
+- firmware-updater
+- firmware-updater.debug
+- firmware-updater.pubcache
+- flet-client-flutter
+- flet-client-flutter.debug
+- flet-client-flutter.pubcache
+- fluffychat
+- fluffychat-web
+- fluffychat-web.pubcache
+- fluffychat.debug
+- fluffychat.pubcache
+- flutter (flutter319 ,flutterPackages.stable ,flutterPackages.v3_19)
+- flutter313 (flutterPackages.v3_13)
+- flutter316 (flutterPackages.v3_16)
+- hover
+- intiface-central
+- intiface-central.debug
+- intiface-central.pubcache
+- localsend
+- localsend.debug
+- localsend.pubcache
+- python311Packages.flet
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python311Packages.flet.dist
+- python312Packages.flet
+- python312Packages.flet-runtime
+- python312Packages.flet-runtime.dist
+- python312Packages.flet.dist
+- rustdesk-flutter
+- rustdesk-flutter.debug
+- rustdesk-flutter.pubcache
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache

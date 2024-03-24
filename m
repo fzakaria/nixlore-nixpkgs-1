@@ -1,37 +1,31 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python312Packages.ukpostcodeparser: normalize pname
-Date: Sun, 24 Mar 2024 06:37:04 +0000
-Message-ID: <298548.patch.5007c8b574d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python312Packages.send2trash: normalize pname
+Date: Sun, 24 Mar 2024 06:37:05 +0000
+Message-ID: <298548.patch.feb4af11ee9b@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/5007c8b574d96748c78794bf049dc75ed03570f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/feb4af11ee9b2cbdcf80dd0eb00875a9c3ed65a6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ukpostcodeparser/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/send2trash/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ukpostcodeparser/default.nix b/pkgs/development/python-modules/ukpostcodeparser/default.nix
-index a2c452046ab9..486cee90435a 100644
---- a/pkgs/development/python-modules/ukpostcodeparser/default.nix
-+++ b/pkgs/development/python-modules/ukpostcodeparser/default.nix
-@@ -1,11 +1,12 @@
- { lib, buildPythonPackage, fetchPypi }:
+diff --git a/pkgs/development/python-modules/send2trash/default.nix b/pkgs/development/python-modules/send2trash/default.nix
+index 0fab032f93a1..a5aa8f9ddeac 100644
+--- a/pkgs/development/python-modules/send2trash/default.nix
++++ b/pkgs/development/python-modules/send2trash/default.nix
+@@ -6,7 +6,7 @@
+ }:
  
  buildPythonPackage rec {
--  pname = "UkPostcodeParser";
-+  pname = "ukpostcodeparser";
-   version = "1.1.2";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "UkPostcodeParser";
-+    inherit version;
-     sha256 = "930264efa293db80af0103a4fe9c161b06365598d24bb6fe5403f3f57c70530e";
-   };
+-  pname = "Send2Trash";
++  pname = "send2trash";
+   version = "1.8.2";
+   format = "pyproject";
  

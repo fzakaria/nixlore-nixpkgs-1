@@ -1,15 +1,17 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/sddm: allow running on wayland without xserver enabled
-Date: Sun, 24 Mar 2024 19:34:24 +0000
-Message-ID: <291913.c2016916752@nixpkgs.nixlore.dev>
-In-Reply-To: <291913@nixpkgs.nixlore.dev>
-References: <291913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor flashprog
+Date: Sun, 24 Mar 2024 20:35:14 +0000
+Message-ID: <291897.c2016935404@nixpkgs.nixlore.dev>
+In-Reply-To: <291897@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291913#issuecomment-2016916752
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#issuecomment-2016935404
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GDM module still warns, when you integrate that fix everything should be good.
+OfBorg complains on ARM64-Linux:
+
+> The following features are unavailable on your machine: CONFIG_INTERNAL_X86=yes CONFIG_INTERNAL_X86=yes CONFIG_RAYER_SPI=yes

@@ -1,25 +1,27 @@
-From: "chrnola" <chrnola@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.mitmproxy-macos
-Date: Sun, 24 Mar 2024 22:17:02 +0000
-Message-ID: <291753.c2016964165@nixpkgs.nixlore.dev>
-In-Reply-To: <291753@nixpkgs.nixlore.dev>
-References: <291753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Refactor flashprog
+Date: Sun, 24 Mar 2024 23:24:11 +0000
+Message-ID: <291897.rc1536935477@nixpkgs.nixlore.dev>
+In-Reply-To: <291897.rc1536906748@nixpkgs.nixlore.dev>
+References: <291897@nixpkgs.nixlore.dev> <291897.rc1536906748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291753#issuecomment-2016964165
-X-GitHub-Login: chrnola
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291897#discussion_r1536935477
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`aarch64-darwin` is similarly affected. I get the same exact error on:
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.4.0, macOS 14.4`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.21.0`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+> diff --git a/pkgs/by-name/fl/flashprog/package.nix b/pkgs/by-name/fl/flashprog/package.nix
+> @@ -24,24 +26,36 @@ stdenv.mkDerivation rec {
+> [...]
+> +      "libinstall"
+> +      "PREFIX=$(out)"
+> +      "CONFIG_JLINK_SPI=${yesNo withJlink}"
+> +      "CONFIG_LINUX_GPIO_SPI=${yesNo withGpio}"
+> +      "CONFIG_ENABLE_LIBPCI_PROGRAMMERS=${yesNo (!stdenv.isDarwin)}"
+> +      "CONFIG_INTERNAL_X86=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
+> +      "CONFIG_INTERNAL_DMI=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
+> +      "CONFIG_RAYER_SPI=${yesNo (!(stdenv.isDarwin && stdenv.isx86_64))}"
+
+This should be `!stdenv.isDarwin && stdenv.isx86_64`

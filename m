@@ -1,51 +1,53 @@
-From: "apfelkuchen6" <apfelkuchen6@users.noreply.github.com>
+From: "apfelkuchen06" <apfelkuchen@hrnz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mpdevil 1.11.1 -> plattenalbum 2.0.1
-Date: Sun, 24 Mar 2024 15:30:07 +0000
-Message-ID: <298658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mpdevil: 1.11.0 -> 2.0.1
+Date: Sun, 24 Mar 2024 15:30:08 +0000
+Message-ID: <298658.patch.5d850f39dc87@nixpkgs.nixlore.dev>
+In-Reply-To: <298658@nixpkgs.nixlore.dev>
+References: <298658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298658/commits/5d850f39dc8734a49483f0ec2c6255198913b1c1
 X-GitHub-Login: apfelkuchen6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This updates mpdevil to the latest version 2.0.1, which now uses gtk4 and libabwaita.
-
-The project was also rebranded to plattenalbum (See https://github.com/SoongNoonien/mpdevil/discussions/94), so this adjusts the derivation and attribute names accordingly and adds an alias.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/mpdevil/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298658
-base-commit: 0e1cac923d7c9287106e76d565c0d0d7218371f1
+diff --git a/pkgs/applications/audio/mpdevil/default.nix b/pkgs/applications/audio/mpdevil/default.nix
+index 9dff16959447..e0ddfa5f6fb4 100644
+--- a/pkgs/applications/audio/mpdevil/default.nix
++++ b/pkgs/applications/audio/mpdevil/default.nix
+@@ -1,25 +1,25 @@
+ { lib, fetchFromGitHub
+-, pkg-config, meson ,ninja
++, pkg-config, meson, ninja
+ , python3Packages
+-, gdk-pixbuf, glib, gobject-introspection, gtk3
++, gdk-pixbuf, glib, gobject-introspection, gtk4, libadwaita, desktop-file-utils
+ , libnotify
+ , wrapGAppsHook }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "mpdevil";
+-  version = "1.11.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "SoongNoonien";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-ooNZSsVtIeueqgj9hR9OZp08qm8gGokiq8IU3U/ZV5w=";
++    sha256 = "sha256-rxHtcKbvwoOteSD3gC0uEp+3GCUFpKWoicznELVilpY=";
+   };
+ 
+   format = "other";
+ 
+   nativeBuildInputs = [
+-    glib.dev gobject-introspection gtk3 pkg-config meson ninja wrapGAppsHook
++    glib.dev gobject-introspection gtk4 pkg-config meson ninja wrapGAppsHook desktop-file-utils libadwaita
+   ];
+ 
+   buildInputs = [

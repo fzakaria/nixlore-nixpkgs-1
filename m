@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patchelf: 0.15.2 -> 0.15.5
-Date: Sun, 24 Mar 2024 10:45:26 +0000
-Message-ID: <298594.patch.30b9a9a307d8@nixpkgs.nixlore.dev>
-In-Reply-To: <298594@nixpkgs.nixlore.dev>
-References: <298594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib60870: init at 2.3.2
+Date: Sun, 24 Mar 2024 10:47:15 +0000
+Message-ID: <298583.rc1536787616@nixpkgs.nixlore.dev>
+In-Reply-To: <298583.patch.1a4591f71467@nixpkgs.nixlore.dev>
+References: <298583@nixpkgs.nixlore.dev> <298583.patch.1a4591f71467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298594/commits/30b9a9a307d8ed364e5103f9888d0c25c47ec811
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298583#discussion_r1536787616
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/patchelf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/lib60870/package.nix b/pkgs/by-name/li/lib60870/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  preConfigure = "cd lib60870-C";
+> +
+> +  meta = with lib; {
+> +    description = "Implementation of the IEC 60870-5-101/104 protocol";
+> +    homepage = "https://libiec61850.com/";
+> +    license = licenses.gpl3;
 
-diff --git a/pkgs/development/tools/misc/patchelf/default.nix b/pkgs/development/tools/misc/patchelf/default.nix
-index 086e18e94185..678de79d6540 100644
---- a/pkgs/development/tools/misc/patchelf/default.nix
-+++ b/pkgs/development/tools/misc/patchelf/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "patchelf";
--  version = "0.15.2";
-+  version = "0.15.5";
- 
-   src = fetchurl {
-     url = "https://github.com/NixOS/${pname}/releases/download/${version}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
-+    sha256 = "sha256-E02LFkLBmE6FYjvAm/pYKayzIs9sgNzGDVcdzcrQng0=";
-   };
- 
-   strictDeps = true;
+gpl3 is deprecated in favor of gpl3Only and gpl3Plus
+```suggestion
+    license = licenses.gpl3Only;
+```

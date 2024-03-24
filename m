@@ -1,62 +1,79 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tsm-client: 8.1.21.0 -> 8.1.22.0
-Date: Sun, 24 Mar 2024 08:04:26 +0000
-Message-ID: <298563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tsm-client: 8.1.21.0 -> 8.1.22.0
+Date: Sun, 24 Mar 2024 08:04:27 +0000
+Message-ID: <298563.patch.961584c3dc00@nixpkgs.nixlore.dev>
+In-Reply-To: <298563@nixpkgs.nixlore.dev>
+References: <298563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298563/commits/961584c3dc003967c7c96d097aee43e64734911e
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+"Update History" (release notes):
+https://www.ibm.com/support/pages/node/6998343
 
-No security-relevant changes, according to the ["Update History" (release notes)](https://www.ibm.com/support/pages/node/6998343).
+...does not list any security-relevant changes
+(mostly trademark name changes).
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Both tests derivations (cli and gui) build/pass. Also successfully tested with a real tsm-server (uploaded some files for backup without errors/problems).
-
-## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  2 packages built:
-
-- tsm-client
-- tsm-client-withGui
-
+Also, all URLs in package and module comments are updated.
 ---
+ nixos/modules/programs/tsm-client.nix    | 2 +-
+ nixos/modules/services/backup/tsm.nix    | 2 +-
+ pkgs/tools/backup/tsm-client/default.nix | 6 +++---
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298563
-base-commit: a54d54582656b7dea6c4b97b825e8a7f7076aa52
+diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
+index d31a1fb3f375..1669b142f511 100644
+--- a/nixos/modules/programs/tsm-client.nix
++++ b/nixos/modules/programs/tsm-client.nix
+@@ -22,7 +22,7 @@ let
+   serverOptions = { name, config, ... }: {
+     freeformType = attrsOf (either scalarType (listOf scalarType));
+     # Client system-options file directives are explained here:
+-    # https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=commands-processing-options
++    # https://www.ibm.com/docs/en/storage-protect/8.1.22?topic=commands-processing-options
+     options.servername = mkOption {
+       type = servernameType;
+       default = name;
+diff --git a/nixos/modules/services/backup/tsm.nix b/nixos/modules/services/backup/tsm.nix
+index 2d727dccdece..9bd340012265 100644
+--- a/nixos/modules/services/backup/tsm.nix
++++ b/nixos/modules/services/backup/tsm.nix
+@@ -90,7 +90,7 @@ in
+       environment.HOME = "/var/lib/tsm-backup";
+       serviceConfig = {
+         # for exit status description see
+-        # https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=clients-client-return-codes
++        # https://www.ibm.com/docs/en/storage-protect/8.1.22?topic=clients-client-return-codes
+         SuccessExitStatus = "4 8";
+         # The `-se` option must come after the command.
+         # The `-optfile` option suppresses a `dsm.opt`-not-found warning.
+diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
+index dedc7fdcd8e4..49f4989d6428 100644
+--- a/pkgs/tools/backup/tsm-client/default.nix
++++ b/pkgs/tools/backup/tsm-client/default.nix
+@@ -45,7 +45,7 @@
+ # point to this derivations `/dsmi_dir` directory symlink.
+ # Other environment variables might be necessary,
+ # depending on local configuration or usage; see:
+-# https://www.ibm.com/docs/en/storage-protect/8.1.21?topic=solaris-set-api-environment-variables
++# https://www.ibm.com/docs/en/storage-protect/8.1.22?topic=solaris-set-api-environment-variables
+ 
+ 
+ # The newest version of TSM client should be discoverable by
+@@ -104,10 +104,10 @@ let
+ 
+   unwrapped = stdenv.mkDerivation rec {
+     name = "tsm-client-${version}-unwrapped";
+-    version = "8.1.21.0";
++    version = "8.1.22.0";
+     src = fetchurl {
+       url = mkSrcUrl version;
+-      hash = "sha512-iXkVYQsqbNhQJmrYl5a5433iSl6kg6YzlTlgCzpFGslMn+3ynSmYn8Rtxwitp931SwmV4a53tGctSuisz8pOCg==";
++      hash = "sha512-tsmrnZ0zoGCmpp9ey2K6ad8tMVBgB+lYMTx7YgVOSXNeiGT76fUYdr9DmO+PEsj+J/Pg/skd7ywqsBbjQT+eiw==";
+     };
+     inherit meta passthru;
+ 

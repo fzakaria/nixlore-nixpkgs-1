@@ -1,19 +1,17 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strictdoc: 0.0.49 -> 0.0.51
-Date: Sun, 24 Mar 2024 15:27:14 +0000
-Message-ID: <297788.r1956584028@nixpkgs.nixlore.dev>
-In-Reply-To: <297788@nixpkgs.nixlore.dev>
-References: <297788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: fix cross compilation
+Date: Sun, 24 Mar 2024 17:12:06 +0000
+Message-ID: <298001.c2016875088@nixpkgs.nixlore.dev>
+In-Reply-To: <298001@nixpkgs.nixlore.dev>
+References: <298001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297788#pullrequestreview-1956584028
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298001#issuecomment-2016875088
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good!
-
-Reviewed-by: minijackson <minijackson@users.noreply.github.com>
+Tested using 
+`nix-build -E 'with import /path/to/nixpkgs {}; pkgsCross.aarch64-multiplatform.gnupg.override { enableMinimal = true;}'`
+and everything looks good.

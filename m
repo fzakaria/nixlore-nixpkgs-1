@@ -1,123 +1,111 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] testers.lycheeLinkCheck: Generalize remapUrl convenience feature
-Date: Sun, 24 Mar 2024 15:50:07 +0000
-Message-ID: <298665.patch.f6b78913688b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] testers.lycheeLinkCheck: Update docs
+Date: Sun, 24 Mar 2024 15:50:08 +0000
+Message-ID: <298665.patch.076c5afd209e@nixpkgs.nixlore.dev>
 In-Reply-To: <298665@nixpkgs.nixlore.dev>
 References: <298665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298665/commits/f6b78913688bf7096b474923fbdad00e55b23511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298665/commits/076c5afd209e76c4da9d379115e95ef0550d5741
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A deep dive reveals that the needles in our haystack are actually
+regular expressions.
 ---
- doc/build-helpers/testers.chapter.md        | 14 ++++++++++++++
- pkgs/build-support/testers/lychee.nix       | 16 ++++++++++++----
- pkgs/tools/networking/lychee/tests/fail.nix |  4 ++--
- pkgs/tools/networking/lychee/tests/ok.nix   |  4 ++--
- 4 files changed, 30 insertions(+), 8 deletions(-)
+ doc/build-helpers/testers.chapter.md        | 19 +++++++++++--------
+ pkgs/build-support/testers/lychee.nix       |  5 +++--
+ pkgs/tools/networking/lychee/tests/fail.nix |  2 +-
+ pkgs/tools/networking/lychee/tests/ok.nix   |  2 +-
+ 4 files changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-index 02b7f001fb52..677f9ceec107 100644
+index 677f9ceec107..a4ebe4187eb8 100644
 --- a/doc/build-helpers/testers.chapter.md
 +++ b/doc/build-helpers/testers.chapter.md
-@@ -78,6 +78,19 @@ It has two modes:
+@@ -63,9 +63,9 @@ This tester produces a package that does not produce useful outputs, but only su
  
- : The path to the files to check.
+ It has two modes:
  
-+`remap` (attribe set, optional) {#tester-lycheeLinkCheck-param-remap}
+-- Use the returned package directly, and the build process will check that internal hyperlinks are correct. This runs in the sandbox, so it will not check external hyperlinks, but it is quick and reliable.
++- Build the returned derivation; its build process will check that internal hyperlinks are correct. This runs in the sandbox, so it will not check external hyperlinks, but it is quick and reliable.
+ 
+-- Invoke the `.online` attribute with [`nix run`](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-run) ([experimental](https://nixos.org/manual/nix/stable/contributing/experimental-features#xp-feature-nix-command)). This runs outside the sandbox, and check that both internal and external hyperlinks are correct.
++- Invoke the `.online` attribute with [`nix run`](https://nixos.org/manual/nix/stable/command-ref/new-cli/nix3-run) ([experimental](https://nixos.org/manual/nix/stable/contributing/experimental-features#xp-feature-nix-command)). This runs outside the sandbox, and checks that both internal and external hyperlinks are correct.
+   Example:
+ 
+   ```shell
+@@ -80,16 +80,19 @@ It has two modes:
+ 
+ `remap` (attribe set, optional) {#tester-lycheeLinkCheck-param-remap}
+ 
+-: An attribute set where the attribute names are the URLs to remap.
++: An attribute set where the attribute names are regular expressions.
++  The values should be strings, derivations or path values.
+ 
+-  The values should be store path strings, derivations or path values.
++  In the returned check's default configuration, external URLs are only checked when you run the `.online` attribute.
+ 
+-  Before checking the existence of URLs, if it is equal to the attribute name, it is replaced by the value of the attribute.
+-  If it is a subpath of the attribute name, it is replaced by a subpath of the value.
++  By adding remappings, you can check offline that URLs to external resources are correct, by providing a file system based stand-in.
+ 
+-  This is useful for remapping URLs that are not accessible from the build environment.
++  Before checking the existence of a URL, the regular expressions are matched and replaced by their corresponding values.
+ 
+-  Example: `{ "https://blog.example.com" = site; }`
++  Example: `{ "https://blog\\.example\\.com" = site; }`
 +
-+: An attribute set where the attribute names are the URLs to remap.
-+
-+  The values should be store path strings, derivations or path values.
-+
-+  Before checking the existence of URLs, if it is equal to the attribute name, it is replaced by the value of the attribute.
-+  If it is a subpath of the attribute name, it is replaced by a subpath of the value.
-+
-+  This is useful for remapping URLs that are not accessible from the build environment.
-+
-+  Example: `{ "https://blog.example.com" = site; }`
-+
++  Store path in the attribute values are automatically prefixed with `file://`, because lychee requires this for paths in the file system.
++  If this is a problem, or if you need to control the order in which replacements are performed, use `extraConfig.remap` instead.
+ 
  `extraConfig` (attribute set) {#tester-lycheeLinkCheck-param-extraConfig}
  
- : Extra configuration to pass to `lychee` in its [configuration file](https://github.com/lycheeverse/lychee/blob/master/lychee.example.toml).
-@@ -88,6 +101,7 @@ It has two modes:
- `lychee` (derivation, optional) {#tester-lycheeLinkCheck-param-lychee}
- 
- : The `lychee` package to use.
-+
- ## `testVersion` {#tester-testVersion}
- 
- Checks that the output from running a command contains the specified version string in it as a whole word.
 diff --git a/pkgs/build-support/testers/lychee.nix b/pkgs/build-support/testers/lychee.nix
-index 7de375c2f45c..35cf84da9e53 100644
+index 35cf84da9e53..89925c920147 100644
 --- a/pkgs/build-support/testers/lychee.nix
 +++ b/pkgs/build-support/testers/lychee.nix
-@@ -1,11 +1,19 @@
+@@ -1,12 +1,13 @@
  deps@{ formats, lib, lychee, stdenv, writeShellApplication }:
  let
-+  inherit (lib) concatLists isPath mapAttrsToList;
-+  inherit (lib.strings) hasPrefix;
-+
-+  toURL = v:
-+    if builtins.isString v && hasPrefix builtins.storeDir v
-+      || isPath v
-+    then "file://${v}"
-+    else "${v}";
+-  inherit (lib) concatLists isPath mapAttrsToList;
++  inherit (lib) isPath mapAttrsToList;
+   inherit (lib.strings) hasPrefix;
+ 
+   toURL = v:
+     if builtins.isString v && hasPrefix builtins.storeDir v
+       || isPath v
+-    then "file://${v}"
++    then # lychee requires that paths on the file system are prefixed with file://
++      "file://${v}"
+     else "${v}";
  
    # See https://nixos.org/manual/nixpkgs/unstable/#tester-lycheeLinkCheck
-   # or doc/builders/testers.chapter.md
-   lycheeLinkCheck = {
-     site,
--    remapUrl ? null,
-+    remap ? { },
-     lychee ? deps.lychee,
-     extraConfig ? { },
-   }:
-@@ -17,11 +25,11 @@ let
- 
-       # These can be overriden with overrideAttrs if needed.
-       passthru = {
--        inherit lychee remapUrl;
-+        inherit lychee remap;
-         config = {
-           include_fragments = true;
--        } // lib.optionalAttrs (finalAttrs.passthru.remapUrl != null) {
--          remap = [ "${remapUrl} file://${finalAttrs.site}" ];
-+        } // lib.optionalAttrs (finalAttrs.passthru.remap != { }) {
-+          remap = mapAttrsToList (name: value: "${name} ${toURL value}") finalAttrs.passthru.remap;
-         } // extraConfig;
-         online = writeShellApplication {
-           name = "run-lychee-online";
 diff --git a/pkgs/tools/networking/lychee/tests/fail.nix b/pkgs/tools/networking/lychee/tests/fail.nix
-index 3eece61c75ef..970cc6976da1 100644
+index 970cc6976da1..cd98dd383146 100644
 --- a/pkgs/tools/networking/lychee/tests/fail.nix
 +++ b/pkgs/tools/networking/lychee/tests/fail.nix
-@@ -7,9 +7,9 @@ let
-     echo "<html><body><a href=\".\">index</a></body></html>" > $dist/foo.html
-   '';
+@@ -9,7 +9,7 @@ let
  
--  linkCheck = testers.lycheeLinkCheck {
-+  linkCheck = testers.lycheeLinkCheck rec {
+   linkCheck = testers.lycheeLinkCheck rec {
      site = sitePkg + "/dist";
--    remapUrl = "https://example.com";
-+    remap = { "https://example.com"= site; };
+-    remap = { "https://example.com"= site; };
++    remap = { "https://exampl[e]\\.com" = site; };
    };
  
    failure = testers.testBuildFailure linkCheck;
 diff --git a/pkgs/tools/networking/lychee/tests/ok.nix b/pkgs/tools/networking/lychee/tests/ok.nix
-index 80e4d6c227b5..326cf0c6885e 100644
+index 326cf0c6885e..6a6c0b9c87b4 100644
 --- a/pkgs/tools/networking/lychee/tests/ok.nix
 +++ b/pkgs/tools/networking/lychee/tests/ok.nix
-@@ -6,7 +6,7 @@ let
-     echo "<html><body><a href=\"https://example.com/foo.html\">foo</a></body></html>" > $dist/index.html
+@@ -3,7 +3,7 @@ let
+   sitePkg = runCommand "site" { } ''
+     dist=$out/dist
+     mkdir -p $dist
+-    echo "<html><body><a href=\"https://example.com/foo.html\">foo</a></body></html>" > $dist/index.html
++    echo "<html><body><a href=\"https://example.com/foo.html\">foo</a><a href=\"https://nixos.org/this-is-ignored.html\">bar</a></body></html>" > $dist/index.html
      echo "<html><body><a href=\".\">index</a></body></html>" > $dist/foo.html
    '';
--in testers.lycheeLinkCheck {
-+in testers.lycheeLinkCheck rec {
-   site = sitePkg + "/dist";
--  remapUrl = "https://example.com";
-+  remap = { "https://example.com" = site; };
- }
+ in testers.lycheeLinkCheck rec {

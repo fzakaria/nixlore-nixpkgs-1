@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_libremidi_4.2.4_=E2=86=92_4.4.0?=
-Date: Sat, 23 Mar 2024 14:03:54 +0000
-Message-ID: <287254.closed.1711202634@nixpkgs.nixlore.dev>
-In-Reply-To: <287254@nixpkgs.nixlore.dev>
-References: <287254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: add withWaylandClipboard argument
+Date: Sun, 24 Mar 2024 21:11:53 +0000
+Message-ID: <287307.merged.1711314713@nixpkgs.nixlore.dev>
+In-Reply-To: <287307@nixpkgs.nixlore.dev>
+References: <287307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287254
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287307
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1740a345840b47caf4ac2ad19630411785a4e769.

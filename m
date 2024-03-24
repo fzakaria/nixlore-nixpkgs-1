@@ -1,27 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] graphicsmagick: 1.3.42 -> 1.3.43
-Date: Sun, 24 Mar 2024 21:39:33 +0000
-Message-ID: <298535.rc1536916891@nixpkgs.nixlore.dev>
-In-Reply-To: <298535.r1956662121@nixpkgs.nixlore.dev>
-References: <298535@nixpkgs.nixlore.dev> <298535.r1956662121@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 21:39:49 +0000
+Message-ID: <298535.r1956662121@nixpkgs.nixlore.dev>
+In-Reply-To: <298535@nixpkgs.nixlore.dev>
+References: <298535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298535#discussion_r1536916891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298535#pullrequestreview-1956662121
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphicsmagick/imagemagick-compatibility.nix b/pkgs/by-name/gr/graphicsmagick/imagemagick-compatibility.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +
-> +stdenvNoCC.mkDerivation {
-> +  pname = "graphicsmagick-imagemagick-compat";
-> +  inherit (graphicsmagick) version;
-> +
-> +  outputs = [ "out" "man" ];
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-
-I think we should use `makeBinaryWrapper` here since it's available on Darwin.
+Changes requested.

@@ -1,19 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] geoserver: 2.24.0 -> 2.24.2
-Date: Sun, 24 Mar 2024 17:39:56 +0000
-Message-ID: <298647.r1956611594@nixpkgs.nixlore.dev>
-In-Reply-To: <298647@nixpkgs.nixlore.dev>
-References: <298647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fix slither-analyzer by upgrading its python dependencies | slither-analyzer: 0.10.1 -> 0.10.2
+Date: Sun, 24 Mar 2024 17:40:45 +0000
+Message-ID: <298687.rc1536869460@nixpkgs.nixlore.dev>
+In-Reply-To: <298687.rc1536866581@nixpkgs.nixlore.dev>
+References: <298687@nixpkgs.nixlore.dev> <298687.rc1536866581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298647#pullrequestreview-1956611594
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687#discussion_r1536869460
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
+> @@ -46,30 +46,14 @@ buildPythonPackage rec {
+> [...]
+> -    "slither.slither"
+> -    "slither.slithir"
+> -    "slither.solc_parsing"
+> -    "slither.utils"
+> -    "slither.visitors"
+> -    "slither.vyper_parsing"
+> -  ];
+> +    HOME="$TEMP" $out/bin/slither --version
 
-`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. Cherry-picked the nixos test from #268187 which passes
+> `pyproject = true` is already there
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+The other packages still use `format`.

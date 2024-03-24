@@ -1,32 +1,66 @@
 From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unable to build flutter app with flutter 3.19 new Gradle structure
-Date: Sat, 23 Mar 2024 18:12:35 +0000
-Message-ID: <289936.c2016565510@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 03:41:57 +0000
+Message-ID: <289936.c2016681952@nixpkgs.nixlore.dev>
 In-Reply-To: <289936@nixpkgs.nixlore.dev>
 References: <289936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289936#issuecomment-2016565510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289936#issuecomment-2016681952
 X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to build with flutter 3.19.0 the default flutter project.
-I had to use the following flake: https://gist.github.com/FlafyDev/ef5e4f745f924f9980c931da588dbf9d (this is just what I used to make it work. there are probably other ways as well)
-
-And also, since gradle has this line in `<proj>/android/settings.gradle`:
+After a lot of trial and error with gradle, I managed to find a solution.
+Can anybody test this patch to nixpkgs? @hatch01 
+```patch
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+index 03c2968f4ab9..627a40dcb1db 100644
+--- a/pkgs/development/compilers/flutter/flutter.nix
++++ b/pkgs/development/compilers/flutter/flutter.nix
+@@ -82,6 +82,9 @@ let
+           "dartSdkVersion": "${dart.version}"
+         }
+         EOF
++
++        # Suppress error now that `.gradle` location changed from our patch.
++        mkdir -p "$out/packages/flutter_tools/gradle/.gradle"
+       '';
+ 
+       installPhase = ''
+diff --git a/pkgs/development/compilers/flutter/versions/3_19/patches/gradle-tools-wrapper.patch b/pkgs/development/compilers/flutter/versions/3_19/patches/gradle-tools-wrapper.patch
+new file mode 100644
+index 000000000000..e3943fb394df
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/versions/3_19/patches/gradle-tools-wrapper.patch
+@@ -0,0 +1,28 @@
++Adds an intermediate gradle build to change flutter_tools' gradle project from
++creating `build` and `.gradle` directories in the nix store.
++This patch moves them to "$HOME/.cache/flutter/nix-flutter-tools-gradle/$engineShortRev"
++diff --git a/packages/flutter_tools/gradle/settings.gradle b/packages/flutter_tools/gradle/settings.gradle
++new file mode 100644
++index 0000000000..b2485c94b4
++--- /dev/null
+++++ b/packages/flutter_tools/gradle/settings.gradle
++@@ -0,0 +1,19 @@
+++rootProject.buildFileName = "/dev/null"
+++
+++def engineShortRev = (new File("$settingsDir/../../../bin/internal/engine.version")).text.take(10)
+++def dir = new File("$System.env.HOME/.cache/flutter/nix-flutter-tools-gradle/$engineShortRev")
+++dir.mkdirs()
+++def file = new File(dir, "settings.gradle")
+++
+++file.text = """
+++rootProject.projectDir = new File("$settingsDir")
+++apply from: new File("$settingsDir/settings.gradle.kts")
+++
+++gradle.allprojects { project ->
+++  project.beforeEvaluate {
+++    project.layout.buildDirectory = new File("$dir/build")
+++  }
+++}
+++"""
+++
+++includeBuild(dir)
 ```
-includeBuild("${settings.ext.flutterSdkPath}/packages/flutter_tools/gradle")
-```
-it tries to create a .gradle directory in Flutter's sdk, which on NixOS would be readonly.
-To get around this I copied the contents of the directory to a new writable directory and changed the path.
-This is ofc not an ideal solution and I'm currently looking to how(or if) I can change the .gradle path from Flutter's SDK. I don't know gradle very well...
-
-EDIT 1:
-
-just an idea without much knowledge about gradle, but maybe we can build that .gradle directory in the nix package so that it doesn't even need to create anything on when building the project at runtime?
-
-EDIT 2:
-
-edit 1 doesn't seem to be possible, it tries to write lock files in `.gradle` so making it readonly is not possible.. Unless it's possible to make  gradle not care about lock files.

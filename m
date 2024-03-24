@@ -1,42 +1,17 @@
-From: "abysssol" <abysssol@pm.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: fix a symlink and use a smaller rocm path
-Date: Sun, 24 Mar 2024 09:02:05 +0000
-Message-ID: <298575.patch.ea8ab5ba8ee6@nixpkgs.nixlore.dev>
-In-Reply-To: <298575@nixpkgs.nixlore.dev>
-References: <298575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: fix blasSupport
+Date: Sun, 24 Mar 2024 09:07:37 +0000
+Message-ID: <298567.r1956507920@nixpkgs.nixlore.dev>
+In-Reply-To: <298567@nixpkgs.nixlore.dev>
+References: <298567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298575/commits/ea8ab5ba8ee6696d61dbd0aef9241e636b9aca62
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298567#pullrequestreview-1956507920
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ollama/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
-index 6d7f2241fbe8..fc3320d9e0a5 100644
---- a/pkgs/tools/misc/ollama/default.nix
-+++ b/pkgs/tools/misc/ollama/default.nix
-@@ -68,6 +68,10 @@ let
-       cudaPackages.cudatoolkit
-       cudaPackages.cuda_cudart
-     ];
-+    postBuild = ''
-+      rm "$out/lib64"
-+      ln -s "lib" "$out/lib64"
-+    '';
-   };
- 
-   runtimeLibs = lib.optionals enableRocm [
-@@ -166,7 +170,7 @@ goBuild ((lib.optionalAttrs enableRocm {
-     mv "$out/bin/ollama" "$out/bin/.ollama-unwrapped"
-     makeWrapper "$out/bin/.ollama-unwrapped" "$out/bin/ollama" \
-       --suffix LD_LIBRARY_PATH : '/run/opengl-driver/lib:${lib.makeLibraryPath runtimeLibs}' '' + lib.optionalString enableRocm ''\
--      --set-default HIP_PATH ${pkgs.rocmPackages.meta.rocm-hip-libraries}
-+      --set-default HIP_PATH ${rocmPath}
-   '';
- 
-   ldflags = [
+Reviewed-by: drupol <drupol@users.noreply.github.com>

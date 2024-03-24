@@ -1,18 +1,17 @@
 From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package set for standalone manpages
-Date: Sun, 24 Mar 2024 20:37:28 +0000
-Message-ID: <298727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/build-helpers: add missing semicolons
+Date: Sun, 24 Mar 2024 20:40:33 +0000
+Message-ID: <298632.r1956651028@nixpkgs.nixlore.dev>
+In-Reply-To: <298632@nixpkgs.nixlore.dev>
+References: <298632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298632#pullrequestreview-1956651028
 X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently, most of sections 2-7 are pretty barren, and a lot of basic info easily accessible on most linux distros is completely unavailable (eg. `man ascii`, libc manpages).
+Approved.
 
-i propose a `manPages` package set, that would allow installing these, but also the `man` outputs of other packages.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/298727
+Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>

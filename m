@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Omf fixups
-Date: Sun, 17 Mar 2024 12:59:47 +0000
-Message-ID: <269493.c2002455322@nixpkgs.nixlore.dev>
-In-Reply-To: <269493@nixpkgs.nixlore.dev>
-References: <269493@nixpkgs.nixlore.dev>
+Subject: Re: libgbm should be impure
+Date: Sun, 24 Mar 2024 10:27:25 +0000
+Message-ID: <269419.c2016763274@nixpkgs.nixlore.dev>
+In-Reply-To: <269419@nixpkgs.nixlore.dev>
+References: <269419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269493#issuecomment-2002455322
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269419#issuecomment-2016763274
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how was this merged?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-No idea...
+https://discourse.nixos.org/t/help-understanding-the-libgl-abi-problem-and-possible-solutions/42022/25

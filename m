@@ -1,38 +1,61 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] nixos/netdata: add default programs for netdata (NVMe, WiFi, APCs)
-Date: Sun, 24 Mar 2024 14:14:42 +0000
-Message-ID: <298641.patch.0794ea59cd12@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] nixos/netdata: introduce `recommendedPythonPackages`
+Date: Sun, 24 Mar 2024 14:14:43 +0000
+Message-ID: <298641.patch.3386a3aab0d2@nixpkgs.nixlore.dev>
 In-Reply-To: <298641@nixpkgs.nixlore.dev>
 References: <298641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641/commits/0794ea59cd12d52bc4cf0eb1f556306d659b4988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641/commits/3386a3aab0d20f52ce77db76e564a43972f4c42c
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Netdata is zero-config, so we should provide some *default* packages.
+This option furthers the "zero configuration" reputation of netdata by collecting
+some Python packages available in nixpkgs and offering them to the module.
 
-If the closure size is a problem for you, reach out to maintainers.
+It is disabled by default.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- nixos/modules/services/monitoring/netdata.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/modules/services/monitoring/netdata.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
 diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index 09bd06ed4895..6e1e5d5e3c22 100644
+index 6e1e5d5e3c22..f604a6835b08 100644
 --- a/nixos/modules/services/monitoring/netdata.nix
 +++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -216,6 +216,10 @@ in {
-           which
-           procps
-           bash
-+          nvme-cli # for go.d
-+          iw # for charts.d
-+          apcupsd # for charts.d
-+          # TODO: firehol # for FireQoS -- this requires more NixOS module support.
-           util-linux # provides logger command; required for syslog health alarms
-       ])
-         ++ lib.optional cfg.python.enable (pkgs.python3.withPackages cfg.python.extraPackages)
+@@ -89,6 +89,14 @@ in {
+             Whether to enable python-based plugins
+           '';
+         };
++        recommendedPythonPackages = mkOption {
++          type = types.bool;
++          default = false;
++          description = lib.mdDoc ''
++            Whether to enable a set of recommended Python plugins
++            by installing extra Python packages.
++          '';
++        };
+         extraPackages = mkOption {
+           type = types.functionTo (types.listOf types.package);
+           default = ps: [];
+@@ -201,6 +209,17 @@ in {
+         }
+       ];
+ 
++    # Includes a set of recommended Python plugins in exchange of imperfect disk consumption.
++    services.netdata.python.extraPackages = lib.mkIf cfg.python.recommendedPythonPackages (ps: [
++      ps.requests
++      ps.pandas
++      ps.numpy
++      ps.psycopg2
++      ps.python-ldap
++      ps.netdata-pandas
++      ps.changefinder
++    ]);
++
+     services.netdata.configDir.".opt-out-from-anonymous-statistics" = mkIf (!cfg.enableAnalyticsReporting) (pkgs.writeText ".opt-out-from-anonymous-statistics" "");
+     environment.etc."netdata/netdata.conf".source = configFile;
+     environment.etc."netdata/conf.d".source = configDirectory;

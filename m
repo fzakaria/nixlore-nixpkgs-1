@@ -1,15 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.moltenvk: 1.2.7 -> 1.2.8
-Date: Sun, 24 Mar 2024 19:22:59 +0000
-Message-ID: <298437.c2016913550@nixpkgs.nixlore.dev>
-In-Reply-To: <298437@nixpkgs.nixlore.dev>
-References: <298437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rutabaga_gfx: fix build on Darwin
+Date: Sun, 24 Mar 2024 19:29:01 +0000
+Message-ID: <298441.rc1536891889@nixpkgs.nixlore.dev>
+In-Reply-To: <298441.rc1536890600@nixpkgs.nixlore.dev>
+References: <298441@nixpkgs.nixlore.dev> <298441.rc1536890600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298437#issuecomment-2016913550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298441#discussion_r1536891889
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the `__structuredAttrs` change, which should have been included in the cleanup PR.
+> diff --git a/pkgs/development/libraries/rutabaga_gfx/default.nix b/pkgs/development/libraries/rutabaga_gfx/default.nix
+> @@ -29,15 +30,27 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ]);
+> +  buildInputs =
+> +    lib.optionals stdenv.isDarwin [ libiconv ]
+> +    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform gfxstream) ([
+> +      aemu
+> +      gfxstream
+> +    ]
+> +    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libdrm) [
+
+The whole file or just that block?

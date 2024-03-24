@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.mozart-api: init at 3.4.1.8.2
-Date: Sun, 24 Mar 2024 21:33:17 +0000
-Message-ID: <298744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.mozart-api: init at 3.4.1.8.2
+Date: Sun, 24 Mar 2024 21:33:18 +0000
+Message-ID: <298744.patch.b952c2221f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <298744@nixpkgs.nixlore.dev>
+References: <298744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298744/commits/b952c2221f1af740f48a73ecb1b4609196b0d9ca
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,98 @@ Content-Transfer-Encoding: 8bit
 Module for the Mozart platform API
 
 https://pypi.org/project/mozart-api
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/mozart-api/default.nix     | 70 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mozart-api/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298744
-base-commit: 04ac1fbe4db9cd0a6f843162493d21321bd2f4b1
+diff --git a/pkgs/development/python-modules/mozart-api/default.nix b/pkgs/development/python-modules/mozart-api/default.nix
+new file mode 100644
+index 000000000000..bbebd07cc4c2
+--- /dev/null
++++ b/pkgs/development/python-modules/mozart-api/default.nix
+@@ -0,0 +1,70 @@
++{ lib
++, aenum
++, aioconsole
++, aiohttp
++, aiohttp-retry
++, buildPythonPackage
++, fetchPypi
++, inflection
++, poetry-core
++, pydantic
++, python-dateutil
++, pythonOlder
++, typing-extensions
++, urllib3
++, pythonRelaxDepsHook
++, websockets
++, zeroconf
++}:
++
++buildPythonPackage rec {
++  pname = "mozart-api";
++  version = "3.4.1.8.2";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    pname = "mozart_api";
++    inherit version;
++    hash = "sha256-SxKJ+w99rybxutd35JYKJCSo5fTPuwGrAmBggD9Ud4M=";
++  };
++
++  pythonRelaxDeps = [
++    "pydantic"
++  ];
++
++  build-system = [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  dependencies = [
++    aenum
++    aioconsole
++    aiohttp
++    aiohttp-retry
++    inflection
++    pydantic
++    python-dateutil
++    typing-extensions
++    urllib3
++    websockets
++    zeroconf
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "mozart_api"
++  ];
++
++  meta = with lib; {
++    description = "Module for the Mozart platform API";
++    homepage = "https://pypi.org/project/mozart-api";
++    changelog = "https://github.com/bang-olufsen/mozart-open-api/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e2d071a8ec7b..7a9bcc88fbea 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7513,6 +7513,8 @@ self: super: with self; {
+ 
+   mox3 = callPackage ../development/python-modules/mox3 { };
+ 
++  mozart-api = callPackage ../development/python-modules/mozart-api { };
++
+   mpd2 = callPackage ../development/python-modules/mpd2 { };
+ 
+   mpi4py = callPackage ../development/python-modules/mpi4py { };

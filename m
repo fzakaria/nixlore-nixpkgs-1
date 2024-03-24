@@ -1,95 +1,121 @@
 From: "Gabriel Volpe" <volpegabriel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tree-wide: use cartesianProduct
-Date: Sun, 24 Mar 2024 16:42:56 +0000
-Message-ID: <298680.patch.10517cf9abe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] lib/attrsets: introduce mapCartesianProduct
+Date: Sun, 24 Mar 2024 16:42:57 +0000
+Message-ID: <298680.patch.fe2bead78b10@nixpkgs.nixlore.dev>
 In-Reply-To: <298680@nixpkgs.nixlore.dev>
 References: <298680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298680/commits/10517cf9abe8d54c66b1dd5fb18fc4b03750037f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298680/commits/fe2bead78b1034052eca1d695118997f31826924
 X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/misc.nix                                   | 12 ++++++------
- nixos/tests/predictable-interface-names.nix          |  2 +-
- .../ocaml-modules/ocaml-freestanding/default.nix     |  2 +-
- 3 files changed, 8 insertions(+), 8 deletions(-)
+ lib/attrsets.nix   | 34 ++++++++++++++++++++++++++++++++++
+ lib/default.nix    |  2 +-
+ lib/tests/misc.nix | 25 +++++++++++++++++++++++++
+ 3 files changed, 60 insertions(+), 1 deletion(-)
 
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 5c4f735b63da..83f8d0f34186 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -913,6 +913,40 @@ rec {
+     ) [{}] (attrNames attrsOfLists);
+ 
+ 
++  /**
++    Return the result of function f applied to the cartesian product of attribute set value combinations.
++    Equivalent to using cartesianProduct followed by map.
++
++    # Inputs
++
++    `f`
++
++    : A function, given an attribute set, it returns a new value.
++
++    `attrsOfLists`
++
++    : Attribute set with attributes that are lists of values
++
++    # Type
++
++    ```
++    mapCartesianProduct :: (AttrSet -> a) -> AttrSet -> [a]
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.attrsets.mapCartesianProduct` usage example
++
++    ```nix
++    mapCartesianProduct ({a, b}: "${a}-${b}") { a = [ "1" "2" ]; b = [ "3" "4" ]; }
++    => [ "1-3" "1-4" "2-3" "2-4" ]
++    ```
++
++    :::
++
++  */
++  mapCartesianProduct = f: attrsOfLists: map f (cartesianProduct attrsOfLists);
++
+   /**
+     Utility function that creates a `{name, value}` pair as expected by `builtins.listToAttrs`.
+ 
+diff --git a/lib/default.nix b/lib/default.nix
+index 97a81d4763bf..44a2a5216ec7 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -87,7 +87,7 @@ let
+       recursiveUpdate matchAttrs mergeAttrsList overrideExisting showAttrPath getOutput
+       getBin getLib getDev getMan chooseDevOutputs zipWithNames zip
+       recurseIntoAttrs dontRecurseIntoAttrs cartesianProduct cartesianProductOfSets
+-      updateManyAttrsByPath;
++      mapCartesianProduct updateManyAttrsByPath;
+     inherit (self.lists) singleton forEach foldr fold foldl foldl' imap0 imap1
+       concatMap flatten remove findSingle findFirst any all count
+       optional optionals toList range replicate partition zipListsWith zipLists
 diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index accceb4ddf9c..b66f335c74f5 100644
+index b66f335c74f5..e15e110682fb 100644
 --- a/lib/tests/misc.nix
 +++ b/lib/tests/misc.nix
-@@ -33,7 +33,7 @@ let
-     boolToString
-     callPackagesWith
-     callPackageWith
--    cartesianProductOfSets
-+    cartesianProduct
-     cli
-     composeExtensions
-     composeManyExtensions
-@@ -1686,17 +1686,17 @@ runTests {
+@@ -71,6 +71,7 @@ let
+     makeIncludePath
+     makeOverridable
+     mapAttrs
++    mapCartesianProduct
+     matchAttrs
+     mergeAttrs
+     meta
+@@ -1753,6 +1754,30 @@ runTests {
+     ];
    };
  
-   testCartesianProductOfEmptySet = {
--    expr = cartesianProductOfSets {};
-+    expr = cartesianProduct {};
-     expected = [ {} ];
-   };
- 
-   testCartesianProductOfOneSet = {
--    expr = cartesianProductOfSets { a = [ 1 2 3 ]; };
-+    expr = cartesianProduct { a = [ 1 2 3 ]; };
-     expected = [ { a = 1; } { a = 2; } { a = 3; } ];
-   };
- 
-   testCartesianProductOfTwoSets = {
--    expr = cartesianProductOfSets { a = [ 1 ]; b = [ 10 20 ]; };
-+    expr = cartesianProduct { a = [ 1 ]; b = [ 10 20 ]; };
-     expected = [
-       { a = 1; b = 10; }
-       { a = 1; b = 20; }
-@@ -1704,12 +1704,12 @@ runTests {
-   };
- 
-   testCartesianProductOfTwoSetsWithOneEmpty = {
--    expr = cartesianProductOfSets { a = [ ]; b = [ 10 20 ]; };
-+    expr = cartesianProduct { a = [ ]; b = [ 10 20 ]; };
-     expected = [ ];
-   };
- 
-   testCartesianProductOfThreeSets = {
--    expr = cartesianProductOfSets {
-+    expr = cartesianProduct {
-       a = [   1   2   3 ];
-       b = [  10  20  30 ];
-       c = [ 100 200 300 ];
-diff --git a/nixos/tests/predictable-interface-names.nix b/nixos/tests/predictable-interface-names.nix
-index 51d5e8ae59b9..9ac4f8211e6b 100644
---- a/nixos/tests/predictable-interface-names.nix
-+++ b/nixos/tests/predictable-interface-names.nix
-@@ -5,7 +5,7 @@
- 
- let
-   inherit (import ../lib/testing-python.nix { inherit system pkgs; }) makeTest;
--  testCombinations = pkgs.lib.cartesianProductOfSets {
-+  testCombinations = pkgs.lib.cartesianProduct {
-     predictable = [true false];
-     withNetworkd = [true false];
-     systemdStage1 = [true false];
-diff --git a/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix b/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix
-index 85b741dbc199..e3627431d959 100644
---- a/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix
-+++ b/pkgs/development/ocaml-modules/ocaml-freestanding/default.nix
-@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
-     maintainers = [ maintainers.sternenseemann ];
-     homepage = "https://github.com/mirage/ocaml-freestanding";
-     platforms = builtins.map ({ arch, os }: "${arch}-${os}")
--      (cartesianProductOfSets {
-+      (cartesianProduct {
-           arch = [ "aarch64" "x86_64" ];
-           os = [ "linux" ];
-       } ++ [
++  testMapCartesianProductOfOneSet = {
++    expr = mapCartesianProduct ({a}: a * 2) { a = [ 1 2 3 ]; };
++    expected = [ 2 4 6 ];
++  };
++
++  testMapCartesianProductOfTwoSets = {
++    expr = mapCartesianProduct ({a,b}: a + b) { a = [ 1 ]; b = [ 10 20 ]; };
++    expected = [ 11 21 ];
++  };
++
++  testMapCartesianProcutOfTwoSetsWithOneEmpty = {
++    expr = mapCartesianProduct (x: x.a + x.b) { a = [ ]; b = [ 10 20 ]; };
++    expected = [ ];
++  };
++
++  testMapCartesianProductOfThreeSets = {
++    expr = mapCartesianProduct ({a,b,c}: a + b + c) {
++      a = [ 1 2 3 ];
++      b = [ 10 20 30 ];
++      c = [ 100 200 300 ];
++    };
++    expected = [ 111 211 311 121 221 321 131 231 331 112 212 312 122 222 322 132 232 332 113 213 313 123 223 323 133 233 333 ];
++  };
++
+   # The example from the showAttrPath documentation
+   testShowAttrPathExample = {
+     expr = showAttrPath [ "foo" "10" "bar" ];

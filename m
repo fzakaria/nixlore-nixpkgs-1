@@ -1,50 +1,75 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wesnoth: 1.16.11 -> 1.18.0
-Date: Sun, 24 Mar 2024 16:52:50 +0000
-Message-ID: <298688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wesnoth: 1.16.11 -> 1.18.0
+Date: Sun, 24 Mar 2024 16:52:51 +0000
+Message-ID: <298688.patch.a5be355ddc9c@nixpkgs.nixlore.dev>
+In-Reply-To: <298688@nixpkgs.nixlore.dev>
+References: <298688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298688/commits/a5be355ddc9c877bc4f4ecfb74831a4359a3a6de
 X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Wesnoth update to 1.18: https://forums.wesnoth.org/viewtopic.php?t=57844
-
-Superseeds https://github.com/NixOS/nixpkgs/pull/296900
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/wesnoth/default.nix  | 11 ++++++++---
+ pkgs/top-level/all-packages.nix |  6 ++++++
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298688
-base-commit: f0a72af5fc9c9ae89dac844aad655371507eac77
+diff --git a/pkgs/games/wesnoth/default.nix b/pkgs/games/wesnoth/default.nix
+index 9afbdf1913b0..54a7aaa822c3 100644
+--- a/pkgs/games/wesnoth/default.nix
++++ b/pkgs/games/wesnoth/default.nix
+@@ -1,26 +1,31 @@
+ { lib, stdenv, fetchFromGitHub
+ , cmake, pkg-config, SDL2, SDL2_image, SDL2_mixer, SDL2_net, SDL2_ttf
+ , pango, gettext, boost, libvorbis, fribidi, dbus, libpng, pcre, openssl, icu
++, lua, curl
+ , Cocoa, Foundation
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wesnoth";
+-  version = "1.16.11";
++  version = "1.18.0";
+ 
+   src = fetchFromGitHub {
+     rev = version;
+     owner = "wesnoth";
+     repo = "wesnoth";
+-    hash = "sha256-nnAMMc1pPYOziaHGUfh8LevECBb/lzCkaPyzFWs4zTY=";
++    hash = "sha256-Db1OwBTA/2jjhu/fOZhwGo7dWV3mZ40y6hTNCCjaRJQ=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ SDL2 SDL2_image SDL2_mixer SDL2_net SDL2_ttf pango gettext boost
+-                  libvorbis fribidi dbus libpng pcre openssl icu ]
++                  libvorbis fribidi dbus libpng pcre openssl icu lua curl ]
+                 ++ lib.optionals stdenv.isDarwin [ Cocoa Foundation];
+ 
++  cmakeFlags = [
++    "-DENABLE_SYSTEM_LUA=ON"
++  ];
++
+   NIX_LDFLAGS = lib.optionalString stdenv.isDarwin "-framework AppKit";
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5543f7f5560b..d48b6dbe9fc4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37839,6 +37839,12 @@ with pkgs;
+ 
+   wesnoth = callPackage ../games/wesnoth {
+     inherit (darwin.apple_sdk.frameworks) Cocoa Foundation;
++    # wesnoth requires lua built with c++, see https://github.com/wesnoth/wesnoth/pull/8234
++    lua = lua5_4.override {
++      postConfigure = ''
++        makeFlagsArray+=("CC=$CXX")
++      '';
++    };
+   };
+ 
+   wesnoth-dev = wesnoth;

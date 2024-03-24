@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erg: 0.6.32 -> 0.6.33
-Date: Sun, 24 Mar 2024 00:53:54 +0000
-Message-ID: <297770.merged.1711241634@nixpkgs.nixlore.dev>
-In-Reply-To: <297770@nixpkgs.nixlore.dev>
-References: <297770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Brave: add arm64 support
+Date: Sun, 24 Mar 2024 00:53:58 +0000
+Message-ID: <298042.rc1536715911@nixpkgs.nixlore.dev>
+In-Reply-To: <298042.rc1535614627@nixpkgs.nixlore.dev>
+References: <298042@nixpkgs.nixlore.dev> <298042.rc1535614627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297770
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#discussion_r1536715911
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6546cd6fb5f5c2c3677115b0e114197e75eec686.
+> diff --git a/pkgs/applications/networking/browsers/brave/generic.nix b/pkgs/applications/networking/browsers/brave/generic.nix
+> @@ -0,0 +1,221 @@
+> [...]
+> +  installCheckPhase = ''
+> +    # Bypass upstream wrapper which suppresses errors
+> +    $out/opt/brave.com/brave/brave --version
+> +  '';
+> +
+> +  passthru.updateScript = ./update.sh;
+> +
+> +  meta = with lib; {
+
+`meta.platforms` is different. brave-arm64 obviously does not run natively in x86-64.

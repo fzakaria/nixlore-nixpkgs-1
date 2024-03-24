@@ -1,49 +1,50 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "Tali Auster" <taliauster@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alire: 2.0.0 -> 2.0.1
-Date: Sun, 24 Mar 2024 17:21:16 +0000
-Message-ID: <298691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alire: 2.0.0 -> 2.0.1
+Date: Sun, 24 Mar 2024 17:21:17 +0000
+Message-ID: <298691.patch.c844a5236e6d@nixpkgs.nixlore.dev>
+In-Reply-To: <298691@nixpkgs.nixlore.dev>
+References: <298691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298691/commits/c844a5236e6de0f79caf2ce76f74315b122d9e49
 X-GitHub-Login: atalii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/alire-project/alire/releases/tag/v2.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/tools/build-managers/alire/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298691
-base-commit: cba6cf337c5affee95b82fdd318f47bf286055bd
+diff --git a/pkgs/development/tools/build-managers/alire/default.nix b/pkgs/development/tools/build-managers/alire/default.nix
+index 2eb837442ac4..b7613fe6e045 100644
+--- a/pkgs/development/tools/build-managers/alire/default.nix
++++ b/pkgs/development/tools/build-managers/alire/default.nix
+@@ -8,25 +8,19 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "alire";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "alire-project";
+     repo = "alire";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-WF7spXwQR04zIGWazUrbCdeLYOzsk8C6G+cfSS6bwdE=";
++    hash = "sha256-fJXt3mM/v87hWumML6L3MH1O/uKkzmpE58B9nDRohzM=";
+ 
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ gprbuild gnat ];
+ 
+-  patches = [(fetchpatch {
+-    name = "control-build-jobs.patch";
+-    url = "https://github.com/alire-project/alire/pull/1651.patch";
+-    hash = "sha256-CBQm8Doydze/KouLWuYm+WYlvnDguR/OuX8A4y4F6fo=";
+-  })];
+-
+   postPatch = ''
+     patchShebangs ./dev/build.sh
+   '';

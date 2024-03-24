@@ -1,33 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsocks: init at 1.0.4
-Date: Sun, 24 Mar 2024 12:30:10 +0000
-Message-ID: <296852.rc1536804474@nixpkgs.nixlore.dev>
-In-Reply-To: <296852.patch.4d16584c4140@nixpkgs.nixlore.dev>
-References: <296852@nixpkgs.nixlore.dev> <296852.patch.4d16584c4140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
+Date: Sun, 24 Mar 2024 12:48:57 +0000
+Message-ID: <296950.rc1536809095@nixpkgs.nixlore.dev>
+In-Reply-To: <296950.patch.82abe746cf3c@nixpkgs.nixlore.dev>
+References: <296950@nixpkgs.nixlore.dev> <296950.patch.82abe746cf3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852#discussion_r1536804474
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950#discussion_r1536809095
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microsocks/package.nix b/pkgs/by-name/mi/microsocks/package.nix
-> @@ -0,0 +1,29 @@
-> +{
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  lib
-> +}:
-> +stdenv.mkDerivation rec {
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -10244,6 +10244,11 @@
+>      githubId = 691290;
+>      name = "Keshav Kini";
+>    };
+> +  kintrix = {
 
-```suggestion
-{ stdenv,
-  fetchFromGitHub,
-  lib
-}:
-
-stdenv.mkDerivation rec {
-```
-
-It's usual to skip a line after parameters.
+An e-mail is required.
+If not cluttering your mailbox is a concern, I would suggest a Protonmail.

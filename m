@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 24 Mar 2024 21:33:19 +0000
-Message-ID: <298744.patch.df81c242a2ec@nixpkgs.nixlore.dev>
-In-Reply-To: <298744@nixpkgs.nixlore.dev>
-References: <298744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clifm: 1.17 -> 1.18
+Date: Sun, 24 Mar 2024 21:34:26 +0000
+Message-ID: <298618.r1956660942@nixpkgs.nixlore.dev>
+In-Reply-To: <298618@nixpkgs.nixlore.dev>
+References: <298618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298744/commits/df81c242a2ec66d7217a33104611491ef89eae14
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298618#pullrequestreview-1956660942
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index ebed5dab1989..22aeb7721c62 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -392,7 +392,8 @@
-       pybalboa
-     ];
-     "bang_olufsen" = ps: with ps; [
--    ]; # missing inputs: mozart-api
-+      mozart-api
-+    ];
-     "bayesian" = ps: with ps; [
-     ];
-     "bbox" = ps: with ps; [
-@@ -5921,6 +5922,7 @@
-     "backup"
-     "baf"
-     "balboa"
-+    "bang_olufsen"
-     "bayesian"
-     "binary_sensor"
-     "blackbird"
+Please update the commit log message as such:
+
+`clifm: format with nixfmt-rfc-style`

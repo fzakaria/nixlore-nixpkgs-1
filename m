@@ -1,25 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.scipy: remove references to dev outputs
-Date: Sun, 24 Mar 2024 21:24:54 +0000
-Message-ID: <298685.c2016948143@nixpkgs.nixlore.dev>
-In-Reply-To: <298685@nixpkgs.nixlore.dev>
-References: <298685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.11] gnutls: 3.8.3 -> 3.8.4
+Date: Sun, 24 Mar 2024 21:28:54 +0000
+Message-ID: <298604.c2016949688@nixpkgs.nixlore.dev>
+In-Reply-To: <298604@nixpkgs.nixlore.dev>
+References: <298604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298685#issuecomment-2016948143
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298604#issuecomment-2016949688
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the difference between that and `remove-references-to`?
-
-On 24 March 2024 23:06:56 GMT+02:00, Sandro ***@***.***> wrote:
->nuke-reference replaces the paths in the file referencing the build time dependencies with fake nix store paths only containing eeeeees.
->
->-- 
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/298685#issuecomment-2016943189
->You are receiving this because your review was requested.
->
->Message ID: ***@***.***>
+Right, there were two things going on here, so I got confused — there's a transient test failure that I thought was pkgsMusl regressing, but there's _also_ a real, persistent regression of pkgsStatic.gnutls.

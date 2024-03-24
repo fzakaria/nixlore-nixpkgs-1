@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.mousepad: Build shortcuts plugin
-Date: Sun, 24 Mar 2024 06:01:13 +0000
-Message-ID: <298544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.mousepad: Build shortcuts plugin
+Date: Sun, 24 Mar 2024 06:01:14 +0000
+Message-ID: <298544.patch.8b31f1a9da06@nixpkgs.nixlore.dev>
+In-Reply-To: <298544@nixpkgs.nixlore.dev>
+References: <298544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298544/commits/8b31f1a9da067d357b7859c3a67c96acee6b4d8f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,50 @@ Content-Transfer-Encoding: 8bit
 See "Edit" -> "Preferences" -> "Plugins" -> "Shortcuts Editor".
 
 https://gitlab.xfce.org/apps/mousepad/-/commit/8de8f04ca5e3e73d62f0acb5f79920dd8038b937
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/298544
-base-commit: bb13987023c3dec3ccc8d7500cc068e89327df6d
+ .../xfce/applications/mousepad/default.nix         | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/desktops/xfce/applications/mousepad/default.nix b/pkgs/desktops/xfce/applications/mousepad/default.nix
+index f72a08729bc9..a312c0040e99 100644
+--- a/pkgs/desktops/xfce/applications/mousepad/default.nix
++++ b/pkgs/desktops/xfce/applications/mousepad/default.nix
+@@ -1,10 +1,13 @@
+ { lib
+ , mkXfceDerivation
++, fetchpatch2
+ , gobject-introspection
+ , glib
+ , gtk3
+ , gtksourceview4
+ , gspell
++, libxfce4ui
++, xfconf
+ , enablePolkit ? true
+ , polkit
+ }:
+@@ -17,6 +20,15 @@ mkXfceDerivation {
+ 
+   sha256 = "sha256-A4siNxbTf9ObJJg8inPuH7Lo4dckLbFljV6aPFQxRto=";
+ 
++  patches = [
++    # shortcuts-plugin: Fix shortcuts-editor include
++    # https://gitlab.xfce.org/apps/mousepad/-/merge_requests/131
++    (fetchpatch2 {
++      url = "https://gitlab.xfce.org/apps/mousepad/-/commit/d2eb43ae4d692cc4753647111eb3deebfa26abbb.patch";
++      hash = "sha256-Ldn0ZVmCzqG8lOkeaazkodEMip3lTm/lJEhfsL8TyT8=";
++    })
++  ];
++
+   nativeBuildInputs = [ gobject-introspection ];
+ 
+   buildInputs = [
+@@ -24,6 +36,8 @@ mkXfceDerivation {
+     gtk3
+     gtksourceview4
+     gspell
++    libxfce4ui # for shortcut plugin
++    xfconf # required by libxfce4kbd-private-3
+   ] ++ lib.optionals enablePolkit [
+     polkit
+   ];

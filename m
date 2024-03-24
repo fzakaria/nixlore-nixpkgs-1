@@ -1,69 +1,15 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] darwin.apple_sdk.darwin-stubs: add SDK-specific stubs
-Date: Sun, 24 Mar 2024 06:36:30 +0000
-Message-ID: <298548.patch.0fb285678db6@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] Merge staging-next into staging
+Date: Sun, 24 Mar 2024 06:36:31 +0000
+Message-ID: <298548.patch.b74fe245b89e@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/0fb285678db687d8768ccc282a0b6110a57d1544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/b74fe245b89e186a81898ce672c810881b881617
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the 11.0 SDK, base the stubs on the SDK for now.
----
- pkgs/os-specific/darwin/apple-sdk-11.0/default.nix | 11 +++++++++++
- pkgs/os-specific/darwin/apple-sdk/default.nix      |  2 ++
- pkgs/top-level/darwin-packages.nix                 |  4 +++-
- 3 files changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-index 0e908d0179db..518ab4230156 100644
---- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-@@ -143,5 +143,16 @@ let
-       });
-       xcbuild = xcodebuild;
-     }));
-+
-+    darwin-stubs = stdenvNoCC.mkDerivation {
-+      pname = "darwin-stubs";
-+      inherit (MacOSX-SDK) version;
-+
-+      buildCommand = ''
-+        mkdir -p "$out"
-+        ln -s ${MacOSX-SDK}/System "$out/System"
-+        ln -s ${MacOSX-SDK}/usr "$out/usr"
-+      '';
-+    };
-   };
- in packages
-diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-index 5484ba5acb18..962f7f681c49 100644
---- a/pkgs/os-specific/darwin/apple-sdk/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
-@@ -350,5 +350,7 @@ in rec {
- 
-   frameworks = bareFrameworks // overrides bareFrameworks;
- 
-+  inherit darwin-stubs;
-+
-   inherit sdk;
- }
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 78ad4434f1c3..ddec412ccef3 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -199,7 +199,9 @@ impure-cmds // appleSourcePackages // chooseLibs // {
-     xcode_15 xcode_15_1
-     xcode;
- 
--  CoreSymbolication = callPackage ../os-specific/darwin/CoreSymbolication { };
-+  CoreSymbolication = callPackage ../os-specific/darwin/CoreSymbolication {
-+    inherit (apple_sdk) darwin-stubs;
-+  };
- 
-   # TODO: Remove the CF hook if a solution to the crashes is not found.
-   CF =
+[nixlore: commit b74fe245b89e186a81898ce672c810881b881617 is a merge and has no patch of its own.]

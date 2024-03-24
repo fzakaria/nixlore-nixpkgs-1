@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: awscli2
-Date: Sun, 24 Mar 2024 03:33:00 +0000
-Message-ID: <298023.c2016680591@nixpkgs.nixlore.dev>
-In-Reply-To: <298023@nixpkgs.nixlore.dev>
-References: <298023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dk: 2.0 -> 2.1
+Date: Sun, 24 Mar 2024 04:52:20 +0000
+Message-ID: <297885.r1956474302@nixpkgs.nixlore.dev>
+In-Reply-To: <297885@nixpkgs.nixlore.dev>
+References: <297885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298023#issuecomment-2016680591
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297885#pullrequestreview-1956474302
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/awscli-python-dependencies-not-met/42078/2
+Reviewed-by: 3JlOy-PYCCKUi <3JlOy-PYCCKUi@users.noreply.github.com>

@@ -1,68 +1,83 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] nagiosPlugins.check_systemd: 2.3.1 -> 4.1.0
-Date: Sun, 24 Mar 2024 22:43:50 +0000
-Message-ID: <298757.patch.e81cfdb20ba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] nagiosPlugins.check_esxi_hardware: format with nixfmt-rfc-style
+Date: Sun, 24 Mar 2024 22:43:51 +0000
+Message-ID: <298757.patch.82d261a67dcc@nixpkgs.nixlore.dev>
 In-Reply-To: <298757@nixpkgs.nixlore.dev>
 References: <298757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/e81cfdb20ba3d23a3bf326d80d904ec6b12103d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/82d261a67dccedc793bde8825ed2f1b40d74a693
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Josef-Friedrich/check_systemd/compare/v2.3.1...v4.1.0
 ---
- .../nagios-plugins/check_systemd/default.nix  | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ .../check_esxi_hardware/default.nix           | 39 +++++++++++--------
+ 1 file changed, 23 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix
-index 8ca3de991cb1..40a7fb7a2f5c 100644
---- a/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix
-+++ b/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix
-@@ -5,29 +5,32 @@
- }:
- 
- python3Packages.buildPythonApplication rec {
--  pname = "check_systemd";
--  version = "2.3.1";
-+  pname = "check-systemd";
-+  version = "4.1.0";
-+  pyproject = true;
+diff --git a/pkgs/servers/monitoring/nagios-plugins/check_esxi_hardware/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_esxi_hardware/default.nix
+index 85192c0174d1..b54198a132bc 100644
+--- a/pkgs/servers/monitoring/nagios-plugins/check_esxi_hardware/default.nix
++++ b/pkgs/servers/monitoring/nagios-plugins/check_esxi_hardware/default.nix
+@@ -1,37 +1,44 @@
+-{ lib, fetchFromGitHub, python3Packages }:
+-
+-let
+-  bName = "check_esxi_hardware";
+-
+-in python3Packages.buildPythonApplication rec {
+-  pname = lib.replaceStrings [ "_" ] [ "-" ] bName;
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "check_esxi_hardware";
+   version = "20200710";
+   format = "other";
  
    src = fetchFromGitHub {
-     owner = "Josef-Friedrich";
--    repo = pname;
-+    repo = "check_systemd";
-     rev = "refs/tags/v${version}";
--    sha256 = "11sc0gycxzq1vfvin501jnwnky2ky6ns64yjiw8vq9vmkbf8nni6";
-+    hash = "sha256-1e1WtWRTmOxozuOP2ndfsozuiy9LCT/Lsvb+yKH+8eY=";
+-    owner  = "Napsty";
+-    repo   = bName;
+-    rev    = version;
++    owner = "Napsty";
++    repo = "check_esxi_hardware";
++    rev = "refs/tags/${version}";
+     sha256 = "EC6np/01S+5SA2H9z5psJ9Pq/YoEyGdHL9wHUKKsNas=";
    };
  
-+  postPatch = ''
-+    substituteInPlace tests/test_argparse.py \
-+      --replace-fail "./check_systemd.py" "check_systemd"
-+  '';
+   dontBuild = true;
 +
-+  build-system = with python3Packages; [
-+    poetry-core
++  dependencies = with python3Packages; [
++    pywbem
++    requests
++    setuptools
 +  ];
 +
-   dependencies = with python3Packages; [
-     nagiosplugin
-   ];
+   doCheck = false;
  
--  postInstall = ''
--    # check_systemd is only a broken stub calling check_systemd.py
--    mv $out/bin/check_systemd{.py,}
--  '';
--
--  # the test scripts run ./check_systemd.py and check_systemd. Patch to
--  # the installed, patchShebanged executable in $out/bin
-+  # needs to be able to run check_systemd from PATH
-   preCheck = ''
--    find test -name "*.py" -execdir sed -i "s@./check_systemd.py@$out/bin/check_systemd@" '{}' ";"
-     export PATH=$PATH:$out/bin
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm755 ${bName}.py $out/bin/${bName}
++    install -Dm755 check_esxi_hardware.py $out/bin/check_esxi_hardware
+     install -Dm644 -t $out/share/doc/${pname} README.md
+ 
+     runHook postInstall
    '';
  
+-  propagatedBuildInputs = with python3Packages; [ pywbem requests setuptools ];
+-
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.claudiokuenzler.com/nagios-plugins/";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ peterhoeg ];
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "check_esxi_hardware";
++    maintainers = with lib.maintainers; [ peterhoeg ];
+   };
+ }

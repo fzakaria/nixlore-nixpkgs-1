@@ -1,19 +1,23 @@
-From: "rafameou" <rafameou@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayland-pipewire-idle-inhibit: 0.4.5 -> 0.5.0
-Date: Sun, 24 Mar 2024 15:37:42 +0000
-Message-ID: <298629.r1956586086@nixpkgs.nixlore.dev>
-In-Reply-To: <298629@nixpkgs.nixlore.dev>
-References: <298629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llama-cpp: fix blasSupport
+Date: Sun, 24 Mar 2024 15:41:41 +0000
+Message-ID: <298567.rc1536845196@nixpkgs.nixlore.dev>
+In-Reply-To: <298567.rc1536826161@nixpkgs.nixlore.dev>
+References: <298567@nixpkgs.nixlore.dev> <298567.rc1536826161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298629#pullrequestreview-1956586086
-X-GitHub-Login: rafameou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298567#discussion_r1536845196
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -150,7 +153,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      homepage = "https://github.com/ggerganov/llama.cpp/";
+>      license = licenses.mit;
+>      mainProgram = "llama";
+> -    maintainers = with maintainers; [ dit7ya elohmeier philiptaron ];
+> +    maintainers = with maintainers; [ dit7ya elohmeier philiptaron ck3d ];
 
-lgtm, thanks bot
-
-Reviewed-by: rafameou <rafameou@users.noreply.github.com>
+IMHO, having new maintainers is fine.

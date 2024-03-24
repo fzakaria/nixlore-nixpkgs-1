@@ -1,16 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39: 3.9.18 -> 3.9.19; python310: 3.10.13 -> 3.10.14
-Date: Sun, 24 Mar 2024 03:45:24 +0000
-Message-ID: <298085.c2016682472@nixpkgs.nixlore.dev>
-In-Reply-To: <298085@nixpkgs.nixlore.dev>
-References: <298085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: Fix rocm runtime issues
+Date: Sun, 24 Mar 2024 03:47:24 +0000
+Message-ID: <298077.r1956311405@nixpkgs.nixlore.dev>
+In-Reply-To: <298077@nixpkgs.nixlore.dev>
+References: <298077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298085#issuecomment-2016682472
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298077#pullrequestreview-1956311405
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python310Packages.cffi` fails with Segmentation fault on my x86_64-darwin machine.
-@ofborg build python310Packages.cffi
+Approved.
+
+Reviewed-by: abysssol <abysssol@users.noreply.github.com>

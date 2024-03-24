@@ -1,49 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.llama-index-cli: 0.10.20 -> 0.1.11
-Date: Sun, 24 Mar 2024 19:09:11 +0000
-Message-ID: <298711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.llama-index-cli: 0.10.20 -> 0.1.11
+Date: Sun, 24 Mar 2024 19:09:12 +0000
+Message-ID: <298711.patch.30f62e7478f6@nixpkgs.nixlore.dev>
+In-Reply-To: <298711@nixpkgs.nixlore.dev>
+References: <298711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298711/commits/30f62e7478f64f9ccf5017079b10cae619177fd3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer follow the updates of the mono repo
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+No longer use the mono repo for the source as the release
+cylcle don't match
 ---
+ .../llama-index-cli/default.nix               | 30 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298711
-base-commit: ea37b82acd5737fa9f250f1452afafc3903ba4f7
+diff --git a/pkgs/development/python-modules/llama-index-cli/default.nix b/pkgs/development/python-modules/llama-index-cli/default.nix
+index de4aacdd5adc..a82dc25e1cd0 100644
+--- a/pkgs/development/python-modules/llama-index-cli/default.nix
++++ b/pkgs/development/python-modules/llama-index-cli/default.nix
+@@ -1,34 +1,50 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , llama-index-core
+ , llama-index-embeddings-openai
+ , llama-index-llms-openai
+ , llama-index-vector-stores-chroma
+ , poetry-core
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "llama-index-cli";
+-
+-  inherit (llama-index-core) version src meta;
+-
++  version = "0.1.11";
+   pyproject = true;
+ 
+-  sourceRoot = "${src.name}/${pname}";
++  disabled = pythonOlder "3.8";
++
++  src = fetchPypi {
++    pname = "llama_index_cli";
++    inherit version;
++    hash = "sha256-XecH4SWqh31wxh2nDMRP6nKp9623f0E7Ufc7He/911A=";
++  };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     llama-index-core
+     llama-index-embeddings-openai
+     llama-index-llms-openai
+     llama-index-vector-stores-chroma
+   ];
+ 
++  # Tests are only available in the mono repo
++  doCheck = false;
++
+   pythonImportsCheck = [
+     "llama_index.cli"
+   ];
++
++  meta = with lib; {
++    description = "LlamaIndex CLI";
++    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++
+ }

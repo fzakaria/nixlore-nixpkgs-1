@@ -1,68 +1,40 @@
 From: "hellwolf" <hellwolf@freehell.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] slither-analyzer: add testing in the check phase
-Date: Sun, 24 Mar 2024 16:46:56 +0000
-Message-ID: <298687.patch.77e8d6f0583d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] slither-analyzer: 0.10.1 -> 0.10.2
+Date: Sun, 24 Mar 2024 16:46:57 +0000
+Message-ID: <298687.patch.95eca14cb709@nixpkgs.nixlore.dev>
 In-Reply-To: <298687@nixpkgs.nixlore.dev>
 References: <298687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687/commits/77e8d6f0583d251b8f645d216ca9ac0eb436238f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687/commits/95eca14cb709bad9603dbf18e5fab0e43d55b66c
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use setuptools-scm
 ---
- .../slither-analyzer/default.nix              | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/slither-analyzer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index bccc5b97f728..d188aa1557c4 100644
+index d188aa1557c4..2dc276bac48b 100644
 --- a/pkgs/development/python-modules/slither-analyzer/default.nix
 +++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -7,7 +7,7 @@
- , packaging
- , prettytable
- , pythonOlder
--, setuptools
-+, setuptools-scm
- , solc
- , web3
- , withSolc ? false
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
+@@ -17,7 +17,7 @@
  
-   nativeBuildInputs = [
-     makeWrapper
--    setuptools
-+    setuptools-scm
-   ];
+ buildPythonPackage rec {
+   pname = "slither-analyzer";
+-  version = "0.10.1";
++  version = "0.10.2";
+   pyproject = true;
  
-   propagatedBuildInputs = [
-@@ -68,14 +68,19 @@ buildPythonPackage rec {
-     "slither.vyper_parsing"
-   ];
- 
--  # No Python tests
--  doCheck = false;
-+  # Test if the binary works during the build phase.
-+  checkPhase = ''
-+    runHook preCheck
- 
--  passthru.tests = {
--    version = testers.testVersion {
--      package = slither-analyzer;
--      command = "HOME=$TMPDIR slither --version";
--    };
-+    HOME="$TEMP" $out/bin/slither --version
-+
-+    runHook postCheck
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = slither-analyzer;
-+    command = "HOME=$TMPDIR slither --version";
-+    version = "${version}";
+   disabled = pythonOlder "3.8";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "crytic";
+     repo = "slither";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-MjO2ZYFat+byH0DEt2v/wPXaYL2lmlESgQCZXD4Jpt0=";
++    hash = "sha256-KmbmljtmMtrJxgSMJjQ8fdk6RpEXcAVBuo24EsyMV8k=";
    };
  
-   meta = with lib; {
+   nativeBuildInputs = [

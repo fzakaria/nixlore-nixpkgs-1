@@ -1,55 +1,50 @@
-From: "Ka-lua" <Ka-lua@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gedit is missing the pycairo dependency
-Date: Sun, 24 Mar 2024 19:46:40 +0000
-Message-ID: <298716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rsync: Explicitly disable configure feature flags when nixpkgs feature flags are disabled
+Date: Sun, 24 Mar 2024 19:51:28 +0000
+Message-ID: <298717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298716
-X-GitHub-Login: Ka-lua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298717
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-- Gedit is missing the pycairo dependency (python311Packages.pycairo specifically in my case)
-- I'm on the unstable channel
-- I'm new to nix, so maybe an indirect dependency is missing the pycairo dependency instead
+## Description of changes
 
-### Steps To Reproduce
-1. Open a terminal
-2. Start `gedit`
-3. It will periodically (~1 per second) print the error message `TypeError: Couldn't find foreign struct converter for 'cairo.Context'`
-4. I see no errors with: `nix-shell -p python311Packages.pycairo --run gedit`.
+Add some `--disable-xxx` flags to configureFlags gated on `enableXxx`. This was required to build for FreeBSD.
 
-### Expected behavior
-No error message should be printed.
+## Things done
 
-### Additional context
-I'm using the Nix package manager on Manjaro Linux.
-
-### Notify maintainers
-@bobby285271
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-/nix/store/88hr9j7a1r9qrvv7xnfyjmd1ww459krl-nix-info
-copying path '/nix/store/88hr9j7a1r9qrvv7xnfyjmd1ww459krl-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.19-1-MANJARO, Manjaro Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.20.5`
- - nixpkgs: `/nix/store/r66pr19ny80412ghfmn4wa9a8yzxj3c7-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+  - [x] x86_64-freebsd
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/298716
+GitHub: https://github.com/NixOS/nixpkgs/pull/298717
+base-commit: 2ec7013424283ac5d3d0c29a6dbccbdd1a741569

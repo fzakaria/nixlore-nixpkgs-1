@@ -1,38 +1,41 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] netdata: workaround for go.d plugins directory accesses
-Date: Sun, 24 Mar 2024 14:14:51 +0000
-Message-ID: <298641.patch.80db5facb4b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] netdata: drop maintenance from raitobezarius
+Date: Sun, 24 Mar 2024 14:14:52 +0000
+Message-ID: <298641.patch.eb5855eb3ce5@nixpkgs.nixlore.dev>
 In-Reply-To: <298641@nixpkgs.nixlore.dev>
 References: <298641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641/commits/80db5facb4b82fd3ffaca358dbcd78825af891f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641/commits/eb5855eb3ce5a14a60fd173b20133dfa3166b8c6
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change-Id: I1731e8f3d2c53dfed8d1be3f74f9219f7cf84a34
+Change-Id: If98b9f43825ca4f9a4bd80ad6e0a4fe16c7368dc
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/tools/system/netdata/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/tools/system/netdata/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 9e019c0f1b0e..0067f8eb585b 100644
+index 0067f8eb585b..617f40f2bca8 100644
 --- a/pkgs/tools/system/netdata/default.nix
 +++ b/pkgs/tools/system/netdata/default.nix
-@@ -65,6 +65,13 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/netdata/netdata/pull/17240/commits/b108df72281633234b731b223d99ec99f1d36adf.patch";
-       hash = "sha256-tgsnbNY0pxFU3bz1J1qPaAeVsozsk2bpHV2mNy8A9is=";
-     })
-+    # Allow for go.d plugins to access the right directory.
-+    # Can be removed once > v1.45.4 is released
-+    # https://github.com/netdata/netdata/pull/17661
-+    (fetchpatch {
-+      url = "https://patch-diff.githubusercontent.com/raw/netdata/netdata/pull/17661.patch";
-+      sha256 = "sha256-j+mrwkibQio2KO8UnV7sxzCoHmkcsalHNzP+YvrRz74=";
-+    })
-   ];
- 
-   # Guard against unused buld-time development inputs in closure. Without
+@@ -153,8 +153,6 @@ stdenv.mkDerivation rec {
+     (lib.cmakeBool "ENABLE_PLUGIN_SYSTEMD_JOURNAL" withSystemdJournal)
+     (lib.cmakeBool "ENABLE_PLUGIN_NETWORK_VIEWER" withNetworkViewer)
+     (lib.cmakeBool "ENABLE_PLUGIN_EBPF" withEbpf)
+-    # raitobezarius: I do not wish to maintain Xen-related things alone, thus, disabled.
+-    # Feel free to open an issue / PR to fix this.
+     (lib.cmakeBool "ENABLE_PLUGIN_XENSTAT" false)
+     (lib.cmakeBool "ENABLE_PLUGIN_CUPS" withCups)
+     (lib.cmakeBool "ENABLE_EXPORTER_PROMETHEUS_REMOTE_WRITE" withConnPrometheus)
+@@ -209,6 +207,6 @@ stdenv.mkDerivation rec {
+     license = [ licenses.gpl3Plus ]
+       ++ lib.optionals (withCloudUi) [ licenses.ncul1 ];
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ raitobezarius ];
++    maintainers = [ ];
+   };
+ }

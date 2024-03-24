@@ -1,15 +1,30 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bind-9.18.25 (nixpkgs/master)
-Date: Sun, 24 Mar 2024 08:45:57 +0000
-Message-ID: <298475.c2016737911@nixpkgs.nixlore.dev>
-In-Reply-To: <298475@nixpkgs.nixlore.dev>
-References: <298475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfetch: init at 8.1.0
+Date: Sun, 24 Mar 2024 08:46:43 +0000
+Message-ID: <298517.rc1536768473@nixpkgs.nixlore.dev>
+In-Reply-To: <298517.patch.2d682158688e@nixpkgs.nixlore.dev>
+References: <298517@nixpkgs.nixlore.dev> <298517.patch.2d682158688e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298475#issuecomment-2016737911
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298517#discussion_r1536768473
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So let's wait for next update, I'm closing this issue (cache have bin version now)
+> diff --git a/pkgs/by-name/ne/nerdfetch/package.nix b/pkgs/by-name/ne/nerdfetch/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  meta = with lib;{
+> +    description = "A POSIX *nix (Linux, macOS, Android, *BSD, etc) fetch script using Nerdfonts";
+> +    homepage = "https://codeberg.org/thatonecalculator/nerdfetch";
+> +    maintainers = with maintainers; [ ByteSudoer ];
+> +    license = licenses.mit;
+> +    mainProgram = "nerdfetch";
+> +  };
+> +}
+
+See above regarding switch to finalAttrs
+```suggestion
+})
+```

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.15.15 -> 2.15.31
-Date: Sun, 24 Mar 2024 06:31:35 +0000
-Message-ID: <296007.c2016710648@nixpkgs.nixlore.dev>
-In-Reply-To: <296007@nixpkgs.nixlore.dev>
-References: <296007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notify-client: init at 0.1.5
+Date: Sun, 24 Mar 2024 09:38:46 +0000
+Message-ID: <295935.rc1536776560@nixpkgs.nixlore.dev>
+In-Reply-To: <295935.r1956513175@nixpkgs.nixlore.dev>
+References: <295935@nixpkgs.nixlore.dev> <295935.r1956513175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296007#issuecomment-2016710648
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295935#discussion_r1536776560
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/gn/gnome-notify/package.nix b/pkgs/by-name/gn/gnome-notify/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +, desktop-file-utils
+> +, libadwaita
+> +, gtksourceview5
+> +, openssl
+> +, sqlite
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-https://discourse.nixos.org/t/awscli-python-dependencies-not-met/42078/3
+Maybe switch to using finalAttrs instead of rec

@@ -1,50 +1,80 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pikepdf: 8.13.0 -> 8.14.0
-Date: Sun, 24 Mar 2024 19:21:48 +0000
-Message-ID: <298712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pikepdf: 8.13.0 -> 8.14.0
+Date: Sun, 24 Mar 2024 19:21:49 +0000
+Message-ID: <298712.patch.fca0d0bd54bc@nixpkgs.nixlore.dev>
+In-Reply-To: <298712@nixpkgs.nixlore.dev>
+References: <298712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298712/commits/fca0d0bd54bc09a4ebf549dc5511c7a09494454f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/pikepdf/pikepdf/compare/v8.13.0...v8.14.0
 
 Changelog: https://github.com/pikepdf/pikepdf/blob/v8.14.0/docs/releasenotes/version8.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pikepdf/default.nix           |  4 ++--
+ .../python-modules/pikepdf/paths.patch           | 16 ++++++++--------
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298712
-base-commit: 70d1b6178bdc936b9be6f373430b67143a6fe9f4
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index bfcd4c0589c2..ba0ce17b0c3a 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -24,7 +24,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pikepdf";
+-  version = "8.13.0";
++  version = "8.14.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-6HCFPHIQ6+SHt4Zu6CZ0R2Ah+jFnztGOCMhQfvR6FxY=";
++    hash = "sha256-3ORvbhO3eLu/NIE0Lwdf93QtUHUmyMf7LmdMBJpkYIg=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/python-modules/pikepdf/paths.patch b/pkgs/development/python-modules/pikepdf/paths.patch
+index 1bd030c186c2..83cebed5cc23 100644
+--- a/pkgs/development/python-modules/pikepdf/paths.patch
++++ b/pkgs/development/python-modules/pikepdf/paths.patch
+@@ -12,10 +12,10 @@ index da40043f..4f566f01 100644
+              check=True,
+          )
+ diff --git a/src/pikepdf/jbig2.py b/src/pikepdf/jbig2.py
+-index f89b4f90..f187ebdf 100644
++index 901f3b6f..45551820 100644
+ --- a/src/pikepdf/jbig2.py
+ +++ b/src/pikepdf/jbig2.py
+-@@ -63,7 +63,7 @@ class JBIG2Decoder(JBIG2DecoderInterface):
++@@ -72,7 +72,7 @@ class JBIG2Decoder(JBIG2DecoderInterface):
+              output_path = Path(tmpdir) / "outfile"
+  
+              args = [
+@@ -24,12 +24,12 @@ index f89b4f90..f187ebdf 100644
+                  "--embedded",
+                  "--format",
+                  "png",
+-@@ -90,7 +90,7 @@ class JBIG2Decoder(JBIG2DecoderInterface):
++@@ -101,7 +101,7 @@ class JBIG2Decoder(JBIG2DecoderInterface):
+      def _version(self) -> Version:
+          try:
+              proc = self._run(
+--                ['jbig2dec', '--version'], stdout=PIPE, check=True, encoding='ascii'
+-+                ['@jbig2dec@', '--version'], stdout=PIPE, check=True, encoding='ascii'
+-             )
+-         except (CalledProcessError, FileNotFoundError) as e:
+-             raise DependencyError("jbig2dec - not installed or not found") from e
++-                ['jbig2dec', '--version'],
+++                ['@jbig2dec@', '--version'],
++                 stdout=PIPE,
++                 check=True,
++                 encoding='ascii',

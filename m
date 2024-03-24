@@ -1,17 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bind-9.18.25 (nixpkgs/master)
-Date: Sun, 24 Mar 2024 08:15:44 +0000
-Message-ID: <298475.c2016731176@nixpkgs.nixlore.dev>
-In-Reply-To: <298475@nixpkgs.nixlore.dev>
-References: <298475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.exchangelib: 5.1.0 -> 5.2.0
+Date: Sun, 24 Mar 2024 08:15:45 +0000
+Message-ID: <298432.merged.1711268145@nixpkgs.nixlore.dev>
+In-Reply-To: <298432@nixpkgs.nixlore.dev>
+References: <298432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298475#issuecomment-2016731176
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298432
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe we should skip those tests if they are known flaky?
-
-Now I'm sure we can skip them or made them optional for bind users
+Merged into master as 50e5bd0f074b9ef01b84fa1c9243f00e84417da8.

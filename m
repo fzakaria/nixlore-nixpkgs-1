@@ -1,33 +1,20 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbox: 3.7.3 -> 3.7.4
-Date: Sun, 24 Mar 2024 08:37:11 +0000
-Message-ID: <298572.patch.b236a18d08d4@nixpkgs.nixlore.dev>
-In-Reply-To: <298572@nixpkgs.nixlore.dev>
-References: <298572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport staging-23.11] avahi: apply patch for CVE-2023-38469, CVE-2023-38470, CVE-2023-38471, CVE-2023-38472 and CVE-2023-38473
+Date: Sun, 24 Mar 2024 08:46:07 +0000
+Message-ID: <298573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298572/commits/b236a18d08d427fd29849e0ea356ed7d786cab13
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298573
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/netbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-23.11`, triggered by a label in #269599.
 
-diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
-index 494513648c9b..b47ab2cd350b 100644
---- a/pkgs/servers/web-apps/netbox/default.nix
-+++ b/pkgs/servers/web-apps/netbox/default.nix
-@@ -22,8 +22,8 @@ lib.fix (self: {
-   };
- 
-   netbox_3_7 = callPackage generic {
--    version = "3.7.3";
--    hash = "sha256-8apjw3mO3RKT/IgJOG1+2GSjNwFhddZ9rIChdP26leE=";
-+    version = "3.7.4";
-+    hash = "sha256-jQJYtu1K13AsFXx4GTgtMOdppK1Tgoaf2/fKKhS1sQo=";
-     extraPatches = [
-       # Allow setting the STATIC_ROOT from within the configuration and setting a custom redis URL
-       ./config.patch
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298573
+base-commit: 36af6cbe51a0ed209d57fb44cd7172b7e66597e3

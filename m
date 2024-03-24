@@ -1,40 +1,69 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_029/100]_at-spi2-core:_2.50.1_=E2=86=92_2.50.2?=
-Date: Sun, 24 Mar 2024 06:36:29 +0000
-Message-ID: <298548.patch.1e6a3c811514@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] darwin.apple_sdk.darwin-stubs: add SDK-specific stubs
+Date: Sun, 24 Mar 2024 06:36:30 +0000
+Message-ID: <298548.patch.0fb285678db6@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/1e6a3c8115143c1131c8104c0f4a5e4f98122269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/0fb285678db687d8768ccc282a0b6110a57d1544
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/AT_SPI2_CORE_2_50_1...AT_SPI2_CORE_2_50_2
+For the 11.0 SDK, base the stubs on the SDK for now.
 ---
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/darwin/apple-sdk-11.0/default.nix | 11 +++++++++++
+ pkgs/os-specific/darwin/apple-sdk/default.nix      |  2 ++
+ pkgs/top-level/darwin-packages.nix                 |  4 +++-
+ 3 files changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 6ebab7eb4760..270f624965f6 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -23,14 +23,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.50.1";
-+  version = "2.50.2";
- 
-   outputs = [ "out" "dev" ];
-   separateDebugInfo = true;
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "Vye1wGh6xXuoBA55vWcxtxSja4/PMhkPI2uPs2mHiec=";
-+    hash = "sha256-W4GxRhpi3Y++0aJ2+p71txEvmuX/huHjKtlkS2VP94w=";
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+index 0e908d0179db..518ab4230156 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
+@@ -143,5 +143,16 @@ let
+       });
+       xcbuild = xcodebuild;
+     }));
++
++    darwin-stubs = stdenvNoCC.mkDerivation {
++      pname = "darwin-stubs";
++      inherit (MacOSX-SDK) version;
++
++      buildCommand = ''
++        mkdir -p "$out"
++        ln -s ${MacOSX-SDK}/System "$out/System"
++        ln -s ${MacOSX-SDK}/usr "$out/usr"
++      '';
++    };
    };
+ in packages
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index 5484ba5acb18..962f7f681c49 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -350,5 +350,7 @@ in rec {
  
-   nativeBuildInputs = [
+   frameworks = bareFrameworks // overrides bareFrameworks;
+ 
++  inherit darwin-stubs;
++
+   inherit sdk;
+ }
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 78ad4434f1c3..ddec412ccef3 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -199,7 +199,9 @@ impure-cmds // appleSourcePackages // chooseLibs // {
+     xcode_15 xcode_15_1
+     xcode;
+ 
+-  CoreSymbolication = callPackage ../os-specific/darwin/CoreSymbolication { };
++  CoreSymbolication = callPackage ../os-specific/darwin/CoreSymbolication {
++    inherit (apple_sdk) darwin-stubs;
++  };
+ 
+   # TODO: Remove the CF hook if a solution to the crashes is not found.
+   CF =

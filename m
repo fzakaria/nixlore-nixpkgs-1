@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nncp: fix build
-Date: Sun, 24 Mar 2024 21:37:53 +0000
-Message-ID: <298570.merged.1711316273@nixpkgs.nixlore.dev>
-In-Reply-To: <298570@nixpkgs.nixlore.dev>
-References: <298570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/scion: init
+Date: Sun, 24 Mar 2024 21:38:13 +0000
+Message-ID: <298737.r1956661112@nixpkgs.nixlore.dev>
+In-Reply-To: <298737@nixpkgs.nixlore.dev>
+References: <298737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298570
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298737#pullrequestreview-1956661112
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 079394a5fa860fd104ba1506cfdb8890455ab93b.
+I know almost nothing about SCION, so this is not really a review, but from what I can tell the Nix/NixOS sauce looks good. (Also @MatthewCroughan is giving me way too much credit)

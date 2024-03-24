@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal.buildCrystalPackage: fix a precedence mistake that prevents overriding configure phase
-Date: Sun, 24 Mar 2024 20:20:41 +0000
-Message-ID: <297972.merged.1711311641@nixpkgs.nixlore.dev>
-In-Reply-To: <297972@nixpkgs.nixlore.dev>
-References: <297972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varia: 2024.2.29-2 -> 2024.3.20
+Date: Sun, 24 Mar 2024 21:40:18 +0000
+Message-ID: <297754.c2016953720@nixpkgs.nixlore.dev>
+In-Reply-To: <297754@nixpkgs.nixlore.dev>
+References: <297754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297972
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297754#issuecomment-2016953720
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acbdee7e4957fdbbb79d9dcf55157303f8ff843f.
+Result of `nixpkgs-review pr 297754` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- varia

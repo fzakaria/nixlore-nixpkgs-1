@@ -1,32 +1,53 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] ffmpeg: enable ffplay in small variant
-Date: Sun, 24 Mar 2024 06:36:05 +0000
-Message-ID: <298548.patch.4dd9a3526cb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python27: 2.7.18.7 -> 2.7.18.8
+Date: Sun, 24 Mar 2024 06:36:06 +0000
+Message-ID: <298548.patch.61baca011c15@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/4dd9a3526cb396fdf60f0534cedb7b51f0b6c598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/61baca011c1523b596f965df7cb73fa521d178b1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for corrscope, also see https://github.com/NixOS/nixpkgs/issues/271863#issuecomment-1837491781
+Diff: https://github.com/ActiveState/cpython/compare/v2.7.18.7...v2.7.18.8
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../development/interpreters/python/cpython/2.7/default.nix | 6 ++++++
+ pkgs/development/interpreters/python/default.nix            | 4 ++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 7e761e244e1d..f1f0e3dfe732 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -140,7 +140,7 @@
-  *  Program options
-  */
- , buildFfmpeg ? withHeadlessDeps # Build ffmpeg executable
--, buildFfplay ? withFullDeps # Build ffplay executable
-+, buildFfplay ? withSmallDeps # Build ffplay executable
- , buildFfprobe ? withHeadlessDeps # Build ffprobe executable
- , buildQtFaststart ? withFullDeps # Build qt-faststart executable
- , withBin ? buildFfmpeg || buildFfplay || buildFfprobe || buildQtFaststart
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index a77206ae3852..dda254fca389 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -131,6 +131,12 @@ let
+       # * https://github.com/python/cpython/commit/e6b247c8e524
+       ../3.7/no-win64-workaround.patch
+ 
++      # fix openssl detection by reverting irrelevant change for us, to enable hashlib which is required by pip
++      (fetchpatch {
++        url = "https://github.com/ActiveState/cpython/pull/35/commits/20ea5b46aaf1e7bdf9d6905ba8bece2cc73b05b0.patch";
++        revert = true;
++        hash = "sha256-Lp5fGlcfJJ6p6vKmcLckJiAA2AZz4prjFE0aMEJxotw=";
++      })
+     ] ++ lib.optionals (x11Support && stdenv.isDarwin) [
+       ./use-correct-tcl-tk-on-darwin.patch
+ 
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 12050f319fc0..81e1dd49c513 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -35,9 +35,9 @@ in {
+       major = "2";
+       minor = "7";
+       patch = "18";
+-      suffix = ".7"; # ActiveState's Python 2 extended support
++      suffix = ".8"; # ActiveState's Python 2 extended support
+     };
+-    hash = "sha256-zcjAoSq6491ePiDySBCKrLIyYoO/5fdH6aBTNg/NH8s=";
++    hash = "sha256-HUOzu3uJbtd+3GbmGD35KOk/CDlwL4S7hi9jJGRFiqI=";
+     inherit (darwin) configd;
+     inherit passthruFun;
+   };

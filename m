@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: install shell completion
-Date: Sun, 24 Mar 2024 02:10:45 +0000
-Message-ID: <292467.c2016666110@nixpkgs.nixlore.dev>
-In-Reply-To: <292467@nixpkgs.nixlore.dev>
-References: <292467@nixpkgs.nixlore.dev>
+Subject: Re: ZFS import hanging at boot
+Date: Sun, 24 Mar 2024 12:15:25 +0000
+Message-ID: <292293.c2016790083@nixpkgs.nixlore.dev>
+In-Reply-To: <292293@nixpkgs.nixlore.dev>
+References: <292293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292467#issuecomment-2016666110
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292293#issuecomment-2016790083
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I can confirm this issue running `a6a71ed2949881b4bf0b0e51981a39cfc74ffc4f` right now.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3680
+It additionally hangs whilst trying to `zfs-auto-snapshot` during boot.

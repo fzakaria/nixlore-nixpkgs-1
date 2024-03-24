@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport 23.11] sparrow: 1.8.1 -> 1.8.4
-Date: Sun, 24 Mar 2024 03:45:14 +0000
-Message-ID: <298483.merged.1711251914@nixpkgs.nixlore.dev>
-In-Reply-To: <298483@nixpkgs.nixlore.dev>
-References: <298483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39: 3.9.18 -> 3.9.19; python310: 3.10.13 -> 3.10.14
+Date: Sun, 24 Mar 2024 03:45:24 +0000
+Message-ID: <298085.c2016682472@nixpkgs.nixlore.dev>
+In-Reply-To: <298085@nixpkgs.nixlore.dev>
+References: <298085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298483
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298085#issuecomment-2016682472
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 1986a4515fbe898b28c2f92cbb23aee658f7f8a5.
+`python310Packages.cffi` fails with Segmentation fault on my x86_64-darwin machine.
+@ofborg build python310Packages.cffi

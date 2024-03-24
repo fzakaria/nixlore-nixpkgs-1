@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-branchless: fix tests with Git > 2.44.0
-Date: Sun, 24 Mar 2024 08:12:15 +0000
-Message-ID: <298309.merged.1711267935@nixpkgs.nixlore.dev>
-In-Reply-To: <298309@nixpkgs.nixlore.dev>
-References: <298309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.requests-gssapi: 1.2.3 -> 1.3.0
+Date: Sun, 24 Mar 2024 08:15:18 +0000
+Message-ID: <298525.r1956500513@nixpkgs.nixlore.dev>
+In-Reply-To: <298525@nixpkgs.nixlore.dev>
+References: <298525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298309
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298525#pullrequestreview-1956500513
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 505a51ee7d4402258fba8a5a16320a5daf5ad8e9.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,47 +1,345 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [23.05] netdata: 1.43.2 -> 1.45.0
-Date: Sun, 24 Mar 2024 16:25:41 +0000
-Message-ID: <298674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] netdata: 1.43.2 -> 1.45.0
+Date: Sun, 24 Mar 2024 16:25:42 +0000
+Message-ID: <298674.patch.d6b427947612@nixpkgs.nixlore.dev>
+In-Reply-To: <298674@nixpkgs.nixlore.dev>
+References: <298674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298674/commits/d6b4279476124790f321a605b0447f4b891468ef
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport of a major version of netdata #298641, because the older version could contain security issues that are not properly tracked, and netdata is supposed to receive upgrades and is always backward compatible in principle.
+https://github.com/netdata/netdata/releases/tag/v1.45.0
 
-## Things done
+Netdata moved to CMake and required an overhaul of the whole expression.
+`netdata-go-plugins` has been moved back in the monorepo,
+leading to a removal of the standalone Go plugin expression.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+The eBPF plugin is broken for now.
+The patch for disabling the dashboard v2 has been upgraded and sent to upstream again.
+ACLK is correctly rendered optional now.
 
+This adds the network-viewer, logs-management and debugfs plugin
+support.
+
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
+ pkgs/tools/system/netdata/default.nix     | 157 +++++++++++++++++-----
+ pkgs/tools/system/netdata/go.d.plugin.nix |  34 -----
+ pkgs/top-level/all-packages.nix           |   2 -
+ 3 files changed, 121 insertions(+), 72 deletions(-)
+ delete mode 100644 pkgs/tools/system/netdata/go.d.plugin.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298674
-base-commit: 1d8c1c6b821b5f89a1e5fa57c2997fc2fa2e2445
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index e6f65a8c0f5e..2833f1237b14 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -1,9 +1,9 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, makeWrapper
++{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config, makeWrapper
+ , CoreFoundation, IOKit, libossp_uuid
+ , nixosTests
+-, netdata-go-plugins
+-, bash, curl, jemalloc, json_c, libuv, zlib, libyaml
++, bash, curl, jemalloc, json_c, libuv, zlib, libyaml, libelf, libbpf
+ , libcap, libuuid, lm_sensors, protobuf
++, go, buildGoModule, ninja
+ , withCups ? false, cups
+ , withDBengine ? true, lz4
+ , withIpmi ? (!stdenv.isDarwin), freeipmi
+@@ -15,11 +15,13 @@
+ , withSsl ? true, openssl
+ , withSystemdJournal ? (!stdenv.isDarwin), systemd
+ , withDebug ? false
++, withEbpf ? false
++, withNetworkViewer ? (!stdenv.isDarwin)
+ }:
+ 
+ stdenv.mkDerivation rec {
+   # Don't forget to update go.d.plugin.nix as well
+-  version = "1.43.2";
++  version = "1.45.0";
+   pname = "netdata";
+ 
+   src = fetchFromGitHub {
+@@ -27,21 +29,21 @@ stdenv.mkDerivation rec {
+     repo = "netdata";
+     rev = "v${version}";
+     hash = if withCloudUi
+-      then "sha256-ZhSuU2VTJPFJ3ja5eHx5uTuR19LleoID8Efr9FTyg74="
+-      else "sha256-t2awo118mYbuoNiKiAxM5xpRmQSha+/NR5G+shsotek=";
++      then "sha256-AyhS5vwGZLnc+xmf9Qvk2v8rTzhHSUe7LpAbwRYjrKM="
++      else "sha256-11UHXPnXC4pzK/oXOZJ7f9X86EV9uHOvMtOCnxTV86U=";
+     fetchSubmodules = true;
+ 
+     # Remove v2 dashboard distributed under NCUL1. Make sure an empty
+     # Makefile.am exists, as autoreconf will get confused otherwise.
+     postFetch = lib.optionalString (!withCloudUi) ''
+-      rm -rf $out/web/gui/v2/*
+-      touch $out/web/gui/v2/Makefile.am
++      rm -rf $out/src/web/gui/v2/*
++      touch $out/src/web/gui/v2/Makefile.am
+     '';
+   };
+ 
+   strictDeps = true;
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper protobuf ];
++  nativeBuildInputs = [ cmake pkg-config makeWrapper go ninja ];
+   # bash is only used to rewrite shebangs
+   buildInputs = [ bash curl jemalloc json_c libuv zlib libyaml ]
+     ++ lib.optionals stdenv.isDarwin [ CoreFoundation IOKit libossp_uuid ]
+@@ -52,6 +54,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals withNetfilter [ libmnl libnetfilter_acct ]
+     ++ lib.optionals withConnPubSub [ google-cloud-cpp grpc ]
+     ++ lib.optionals withConnPrometheus [ snappy ]
++    ++ lib.optionals withEbpf [ libelf libbpf ]
+     ++ lib.optionals (withCloud || withConnPrometheus) [ protobuf ]
+     ++ lib.optionals withSystemdJournal [ systemd ]
+     ++ lib.optionals withSsl [ openssl ];
+@@ -59,16 +62,16 @@ stdenv.mkDerivation rec {
+   patches = [
+     # required to prevent plugins from relying on /etc
+     # and /var
+-    ./no-files-in-etc-and-var.patch
++    # ./no-files-in-etc-and-var.patch
+ 
+     # Avoid build-only inputs in closure leaked by configure command:
+     #   https://github.com/NixOS/nixpkgs/issues/175693#issuecomment-1143344162
+-    ./skip-CONFIGURE_COMMAND.patch
++    # ./skip-CONFIGURE_COMMAND.patch
+ 
+     # Allow building without non-free v2 dashboard.
+     (fetchpatch {
+-      url = "https://github.com/peat-psuwit/netdata/commit/6ccbdd1500db2b205923968688d5f1777430a326.patch";
+-      hash = "sha256-jAyk5HlxdjFn5IP6jOKP8/SXOraMQSA6r1krThe+s7g=";
++      url = "https://github.com/netdata/netdata/pull/17240.patch";
++      hash = "sha256-tgsnbNY0pxFU3bz1J1qPaAeVsozsk2bpHV2mNy8A9is=";
+     })
+   ];
+ 
+@@ -83,8 +86,8 @@ stdenv.mkDerivation rec {
+   env.NIX_CFLAGS_COMPILE = lib.optionalString withDebug "-O1 -ggdb -DNETDATA_INTERNAL_CHECKS=1";
+ 
+   postInstall = ''
+-    ln -s ${netdata-go-plugins}/lib/netdata/conf.d/* $out/lib/netdata/conf.d
+-    ln -s ${netdata-go-plugins}/bin/godplugin $out/libexec/netdata/plugins.d/go.d.plugin
++    # Relocate one folder above.
++    mv $out/usr/* $out/
+   '' + lib.optionalString (!stdenv.isDarwin) ''
+     # rename this plugin so netdata will look for setuid wrapper
+     mv $out/libexec/netdata/plugins.d/apps.plugin \
+@@ -95,6 +98,10 @@ stdenv.mkDerivation rec {
+        $out/libexec/netdata/plugins.d/perf.plugin.org
+     mv $out/libexec/netdata/plugins.d/slabinfo.plugin \
+        $out/libexec/netdata/plugins.d/slabinfo.plugin.org
++    mv $out/libexec/netdata/plugins.d/debugfs.plugin \
++       $out/libexec/netdata/plugins.d/debugfs.plugin.org
++    mv $out/libexec/netdata/plugins.d/logs-management.plugin \
++       $out/libexec/netdata/plugins.d/logs-management.plugin.org
+     ${lib.optionalString withSystemdJournal ''
+       mv $out/libexec/netdata/plugins.d/systemd-journal.plugin \
+          $out/libexec/netdata/plugins.d/systemd-journal.plugin.org
+@@ -103,47 +110,125 @@ stdenv.mkDerivation rec {
+       mv $out/libexec/netdata/plugins.d/freeipmi.plugin \
+          $out/libexec/netdata/plugins.d/freeipmi.plugin.org
+     ''}
++    ${lib.optionalString withNetworkViewer ''
++      mv $out/libexec/netdata/plugins.d/network-viewer.plugin \
++         $out/libexec/netdata/plugins.d/network-viewer.plugin.org
++    ''}
+   '';
+ 
+   preConfigure = lib.optionalString (!stdenv.isDarwin) ''
+-    substituteInPlace collectors/python.d.plugin/python_modules/third_party/lm_sensors.py \
++    substituteInPlace src/collectors/python.d.plugin/python_modules/third_party/lm_sensors.py \
+       --replace 'ctypes.util.find_library("sensors")' '"${lm_sensors.out}/lib/libsensors${stdenv.hostPlatform.extensions.sharedLibrary}"'
++  '' + ''
++    export GOCACHE=$TMPDIR/go-cache
++    export GOPATH=$TMPDIR/go
++    export GOPROXY=file://${passthru.netdata-go-modules}
++    export GOSUMDB=off
++
++    # Prevent the path to be caught into the Nix store path.
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(CACHE_DIR "''${CMAKE_INSTALL_PREFIX}/var/cache/netdata")' 'set(CACHE_DIR "/var/cache/netdata")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(CONFIG_DIR "''${CMAKE_INSTALL_PREFIX}/etc/netdata")' 'set(CONFIG_DIR "/etc/netdata")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(LIBCONFIG_DIR "''${CMAKE_INSTALL_PREFIX}/usr/lib/netdata/conf.d")' 'set(LIBCONFIG_DIR "${placeholder "out"}/share/netdata/conf.d")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(LOG_DIR "''${CMAKE_INSTALL_PREFIX}/var/log/netdata")' 'set(LOG_DIR "/var/log/netdata")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(PLUGINS_DIR "''${CMAKE_INSTALL_PREFIX}/usr/libexec/netdata/plugins.d")' 'set(PLUGINS_DIR "${placeholder "out"}/libexec/netdata/plugins.d")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(VARLIB_DIR "''${CMAKE_INSTALL_PREFIX}/var/lib/netdata")' 'set(VARLIB_DIR "/var/lib/netdata")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(pkglibexecdir_POST "''${CMAKE_INSTALL_PREFIX}/usr/libexec/netdata")' 'set(pkglibexecdir_POST "${placeholder "out"}/libexec/netdata")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(localstatedir_POST "''${CMAKE_INSTALL_PREFIX}/var")' 'set(localstatedir_POST "/var")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(sbindir_POST "''${CMAKE_INSTALL_PREFIX}/usr/sbin")' 'set(sbindir_POST "${placeholder "out"}/bin")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(configdir_POST "''${CMAKE_INSTALL_PREFIX}/etc/netdata")' 'set(configdir_POST "/etc/netdata")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(libconfigdir_POST "''${CMAKE_INSTALL_PREFIX}/usr/lib/netdata/conf.d")' 'set(libconfigdir_POST "${placeholder "out"}/share/netdata/conf.d")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(cachedir_POST "''${CMAKE_INSTALL_PREFIX}/var/cache/netdata")' 'set(libconfigdir_POST "/var/cache/netdata")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(registrydir_POST "''${CMAKE_INSTALL_PREFIX}/var/lib/netdata/registry")' 'set(registrydir_POST "/var/lib/netdata/registry")'
++
++    substituteInPlace CMakeLists.txt \
++      --replace 'set(varlibdir_POST "''${CMAKE_INSTALL_PREFIX}/var/lib/netdata")' 'set(varlibdir_POST "/var/lib/netdata")'
+   '';
+ 
+-  configureFlags = [
+-    "--localstatedir=/var"
+-    "--sysconfdir=/etc"
+-    "--disable-ebpf"
+-    "--with-jemalloc=${jemalloc}"
+-  ] ++ lib.optionals (withSystemdJournal) [
+-    "--enable-plugin-systemd-journal"
+-  ] ++ lib.optionals (!withDBengine) [
+-    "--disable-dbengine"
+-  ] ++ lib.optionals (!withCloud) [
+-    "--disable-cloud"
+-  ] ++ lib.optionals (!withCloudUi) [
+-    "--disable-cloud-ui"
++  cmakeFlags = [
++    "-DWEB_DIR=share/netdata/web"
++    (lib.cmakeBool "ENABLE_CLOUD" withCloud)
++    # ACLK is agent cloud link.
++    (lib.cmakeBool "ENABLE_ACLK" withCloud)
++    (lib.cmakeBool "ENABLE_DASHBOARD_V2" withCloudUi)
++    (lib.cmakeBool "ENABLE_DBENGINE" withDBengine)
++    (lib.cmakeBool "ENABLE_PLUGIN_SYSTEMD_JOURNAL" withSystemdJournal)
++    (lib.cmakeBool "ENABLE_PLUGIN_NETWORK_VIEWER" withNetworkViewer)
++    (lib.cmakeBool "ENABLE_PLUGIN_EBPF" withEbpf)
++    # raitobezarius: I do not wish to maintain Xen-related things alone, thus, disabled.
++    # Feel free to open an issue / PR to fix this.
++    (lib.cmakeBool "ENABLE_PLUGIN_XENSTAT" false)
++    (lib.cmakeBool "ENABLE_PLUGIN_CUPS" withCups)
++    (lib.cmakeBool "ENABLE_EXPORTER_PROMETHEUS_REMOTE_WRITE" withConnPrometheus)
++    (lib.cmakeBool "ENABLE_JEMALLOC" true)
++    # Suggested by upstream.
++    "-G Ninja"
+   ];
+ 
+   postFixup = ''
+-    # remove once https://github.com/netdata/netdata/pull/16300 merged
+-    substituteInPlace $out/bin/netdata-claim.sh \
+-      --replace /bin/echo echo
+-
+     wrapProgram $out/bin/netdata-claim.sh --prefix PATH : ${lib.makeBinPath [ openssl ]}
+     wrapProgram $out/libexec/netdata/plugins.d/cgroup-network-helper.sh --prefix PATH : ${lib.makeBinPath [ bash ]}
+     wrapProgram $out/bin/netdatacli --set NETDATA_PIPENAME /run/netdata/ipc
++
++    # Time to cleanup the output directory.
++    unlink $out/sbin
++    cp $out/etc/netdata/edit-config $out/bin/netdata-edit-config
++    mv $out/lib/netdata/conf.d $out/share/netdata/conf.d
++    rm -rf $out/{var,usr,etc}
+   '';
+ 
+   enableParallelBuild = true;
+ 
+-  passthru = {
+-    inherit withIpmi;
++  passthru = rec {
++    netdata-go-modules = (buildGoModule {
++      pname = "netdata-go-plugins";
++      inherit version src;
++
++      sourceRoot = "${src.name}/src/go/collectors/go.d.plugin";
++
++      vendorHash = "sha256-KO+xMk6fpZCYRyxxKrsGfOHJ2bwjBaSmkgz1jIUHaZs=";
++      doCheck = false;
++      proxyVendor = true;
++
++      ldflags = [ "-s" "-w" "-X main.version=${version}" ];
++
++      passthru.tests = tests;
++      meta = meta // {
++        description = "Netdata orchestrator for data collection modules written in Go";
++        mainProgram = "godplugin";
++        license = lib.licenses.gpl3Only;
++      };
++    }).goModules;
++    inherit withIpmi withNetworkViewer;
+     tests.netdata = nixosTests.netdata;
+   };
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin || stdenv.buildPlatform != stdenv.hostPlatform;
++    broken = stdenv.isDarwin || stdenv.buildPlatform != stdenv.hostPlatform || withEbpf;
+     description = "Real-time performance monitoring tool";
+     homepage = "https://www.netdata.cloud/";
+     changelog = "https://github.com/netdata/netdata/releases/tag/v${version}";
+diff --git a/pkgs/tools/system/netdata/go.d.plugin.nix b/pkgs/tools/system/netdata/go.d.plugin.nix
+deleted file mode 100644
+index 6e64d33f7fb9..000000000000
+--- a/pkgs/tools/system/netdata/go.d.plugin.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib, fetchFromGitHub, buildGo121Module, nixosTests }:
+-
+-buildGo121Module rec {
+-  pname = "netdata-go-plugins";
+-  version = "0.56.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "netdata";
+-    repo = "go.d.plugin";
+-    rev = "v${version}";
+-    hash = "sha256-7dR1TL2Ycb+7yHoFklrKdXXxIG4Tx+fAG5ScAAtbVRw=";
+-  };
+-
+-  vendorHash = "sha256-Faa+7tT3sPxlT6eQEmFotOJnt9b49ffDPEHt5V7tQa0=";
+-
+-  doCheck = false;
+-
+-  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+-
+-  postInstall = ''
+-    mkdir -p $out/lib/netdata/conf.d
+-    cp -r config/* $out/lib/netdata/conf.d
+-  '';
+-
+-  passthru.tests = { inherit (nixosTests) netdata; };
+-
+-  meta = with lib; {
+-    description = "Netdata orchestrator for data collection modules written in go";
+-    homepage = "https://github.com/netdata/go.d.plugin";
+-    changelog = "https://github.com/netdata/go.d.plugin/releases/tag/v${version}";
+-    license = licenses.gpl3Only;
+-    maintainers = [ maintainers.raitobezarius ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ec53e28fabc5..7fd772038d91 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10293,8 +10293,6 @@ with pkgs;
+     withCloud = !stdenv.isDarwin;
+     withCloudUi = true;
+   };
+-  # Exposed here so the bots can auto-upgrade it
+-  netdata-go-plugins = callPackage ../tools/system/netdata/go.d.plugin.nix { };
+ 
+   netsurf = recurseIntoAttrs (callPackage ../applications/networking/browsers/netsurf { });
+   netsurf-browser = netsurf.browser;

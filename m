@@ -1,53 +1,38 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] pulseaudio: fix crash with alsa_ucm devices
+Subject: [PATCH 1/1] gpxsee: 13.17 -> 13.18
 Date: Sun, 24 Mar 2024 06:36:16 +0000
-Message-ID: <298548.patch.28248506ae9c@nixpkgs.nixlore.dev>
-In-Reply-To: <298548@nixpkgs.nixlore.dev>
-References: <298548@nixpkgs.nixlore.dev>
+Message-ID: <298549.patch.bcd2b8c97b51@nixpkgs.nixlore.dev>
+In-Reply-To: <298549@nixpkgs.nixlore.dev>
+References: <298549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/28248506ae9c6544587c75c98959e5180667063d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298549/commits/bcd2b8c97b51d7c28d4a81d346b36712de89a804
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulseaudio 17 crashes in certain situations with alsa_ucm devices, see https://gitlab.archlinux.org/archlinux/packaging/packages/pulseaudio/-/issues/4.
-This happens for example on the PinePhone, leaving it with no audio.
-Applying the two patches as done on Arch Linux solves this for me.
 ---
- pkgs/servers/pulseaudio/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/applications/misc/gpxsee/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index 5f078d2f6fcf..e32ef9bc1df6 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -6,6 +6,7 @@
- , soxr, speexdsp, systemd, webrtc-audio-processing_1
- , gst_all_1
- , check, libintl, meson, ninja, m4, wrapGAppsHook
-+, fetchpatch2
+diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
+index 227177d14369..b4e2acc645fb 100644
+--- a/pkgs/applications/misc/gpxsee/default.nix
++++ b/pkgs/applications/misc/gpxsee/default.nix
+@@ -18,13 +18,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpxsee";
+-  version = "13.17";
++  version = "13.18";
  
- , x11Support ? false
+   src = fetchFromGitHub {
+     owner = "tumic0";
+     repo = "GPXSee";
+     rev = finalAttrs.version;
+-    hash = "sha256-pk6PMQDPvyfUS5PMRu6pz/QrRrOfbq9oGsMk0ZDawDM=";
++    hash = "sha256-FetXV1D1aW7eanhPQkNzcGwKMMwzXLhBZjrzg1LD980=";
+   };
  
-@@ -48,6 +49,19 @@ stdenv.mkDerivation rec {
-     # Install sysconfdir files inside of the nix store,
-     # but use a conventional runtime sysconfdir outside the store
-     ./add-option-for-installation-sysconfdir.patch
-+
-+    # Fix crashes with some UCM devices
-+    # See https://gitlab.archlinux.org/archlinux/packaging/packages/pulseaudio/-/issues/4
-+    (fetchpatch2 {
-+      name = "alsa-ucm-Check-UCM-verb-before-working-with-device-status.patch";
-+      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/commit/f5cacd94abcc47003bd88ad7ca1450de649ffb15.patch";
-+      hash = "sha256-WyEqCitrqic2n5nNHeVS10vvGy5IzwObPPXftZKy/A8=";
-+    })
-+    (fetchpatch2 {
-+      name = "alsa-ucm-Replace-port-device-UCM-context-assertion-with-an-error.patch";
-+      url = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/commit/ed3d4f0837f670e5e5afb1afa5bcfc8ff05d3407.patch";
-+      hash = "sha256-fMJ3EYq56sHx+zTrG6osvI/QgnhqLvWiifZxrRLMvns=";
-+    })
-   ];
- 
-   outputs = [ "out" "dev" ];
+   buildInputs = [

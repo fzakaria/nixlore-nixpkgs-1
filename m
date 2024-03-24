@@ -1,27 +1,17 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_6.hiprand: init at 6.0.2
-Date: Sun, 24 Mar 2024 00:37:27 +0000
-Message-ID: <298451.rc1536714301@nixpkgs.nixlore.dev>
-In-Reply-To: <298451.rc1536712718@nixpkgs.nixlore.dev>
-References: <298451@nixpkgs.nixlore.dev> <298451.rc1536712718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomato-c: fix build on Darwin
+Date: Sun, 24 Mar 2024 00:40:18 +0000
+Message-ID: <298459.r1956454452@nixpkgs.nixlore.dev>
+In-Reply-To: <298459@nixpkgs.nixlore.dev>
+References: <298459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298451#discussion_r1536714301
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298459#pullrequestreview-1956454452
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/hiprand/default.nix b/pkgs/development/rocm-modules/6/hiprand/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +, rocmUpdateScript
-> +, cmake
-> +, rocm-cmake
-> +, clr
-> +, rocrand
-> +, gtest
-> +, gbenchmark
-> +, buildTests ? false
+Approved.
 
-Looks like this is also the case for `rocrand`. :/
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

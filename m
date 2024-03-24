@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueutil: init at 2.9.1
-Date: Sun, 24 Mar 2024 23:08:45 +0000
-Message-ID: <298690.merged.1711321725@nixpkgs.nixlore.dev>
-In-Reply-To: <298690@nixpkgs.nixlore.dev>
-References: <298690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-album: 6.0.2 -> 6.0.4
+Date: Sun, 24 Mar 2024 23:09:21 +0000
+Message-ID: <298666.merged.1711321761@nixpkgs.nixlore.dev>
+In-Reply-To: <298666@nixpkgs.nixlore.dev>
+References: <298666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298666
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 224ac7015d5c54f11711dad83470ed0336a8a7e4.
+Merged into master as 2bbac2ab85b12e1270994574f564ddfd904aecfd.

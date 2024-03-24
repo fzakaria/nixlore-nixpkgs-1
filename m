@@ -1,15 +1,59 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] Merge staging-next into staging
-Date: Sun, 24 Mar 2024 06:37:30 +0000
-Message-ID: <298548.patch.ffc1886a1615@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] rkbin: init at unstable-2024.02.22
+Date: Sun, 24 Mar 2024 06:37:31 +0000
+Message-ID: <298548.patch.cf38d08863cf@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/ffc1886a1615949a496d161afa601a3ccb25671b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/cf38d08863cf19d67d3bc5798b3a7b126c000f4b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ffc1886a1615949a496d161afa601a3ccb25671b is a merge and has no patch of its own.]
+---
+ pkgs/by-name/rk/rkbin/package.nix | 34 +++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/rk/rkbin/package.nix
+
+diff --git a/pkgs/by-name/rk/rkbin/package.nix b/pkgs/by-name/rk/rkbin/package.nix
+new file mode 100644
+index 000000000000..f0d320dfef95
+--- /dev/null
++++ b/pkgs/by-name/rk/rkbin/package.nix
+@@ -0,0 +1,34 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation {
++  pname = "rkbin";
++  version = "unstable-2024.02.22";
++
++  src = fetchFromGitHub {
++    owner = "rockchip-linux";
++    repo = "rkbin";
++    rev = "a2a0b89b6c8c612dca5ed9ed8a68db8a07f68bc0";
++    hash = "sha256-U/jeUsV7bhqMw3BljmO6SI07NCDAd/+sEp3dZnyXeeA=";
++  };
++
++  installPhase = ''
++    mkdir $out
++    mv bin doc $out/
++  '';
++
++  BL31_RK3568 = "bin/rk35/rk3568_ddr_1056MHz_v1.21.bin";
++  ROCKCHIP_TPL_RK3568 = "bin/rk35/rk3568_ddr_1056MHz_v1.21.bin";
++
++  ROCKCHIP_TPL_RK3588 = "bin/rk35/rk3588_ddr_lp4_2112MHz_lp5_2400MHz_v1.16.bin";
++
++  meta = with lib; {
++    description = "Rockchip proprietary bootloader blobs";
++    homepage = "https://github.com/rockchip-linux/rkbin";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ thefossguy ];
++    platforms = [ "aarch64-linux" ];
++  };
++}

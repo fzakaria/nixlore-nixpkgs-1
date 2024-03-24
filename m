@@ -1,45 +1,31 @@
 From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] netdata: 1.45.0 -> 1.45.3
-Date: Sun, 24 Mar 2024 14:14:46 +0000
-Message-ID: <298641.patch.c1429c606ffd@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] nixos/netdata: remove old lib.mdDoc calls
+Date: Sun, 24 Mar 2024 14:14:47 +0000
+Message-ID: <298641.patch.f058c122ee4d@nixpkgs.nixlore.dev>
 In-Reply-To: <298641@nixpkgs.nixlore.dev>
 References: <298641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641/commits/c1429c606ffd924c6bba267b17703c01ee509d1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641/commits/f058c122ee4d215b2e9b17fb2e0422822a6f27c7
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/netdata/netdata/releases/tag/v1.45.3
 ---
- pkgs/tools/system/netdata/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/monitoring/netdata.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 775a425edb91..ca3d726ccdb4 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -20,8 +20,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  # Don't forget to update go.d.plugin.nix as well
--  version = "1.45.0";
-+  version = "1.45.3";
-   pname = "netdata";
- 
-   src = fetchFromGitHub {
-@@ -29,8 +28,9 @@ stdenv.mkDerivation rec {
-     repo = "netdata";
-     rev = "v${version}";
-     hash = if withCloudUi
--      then "sha256-AyhS5vwGZLnc+xmf9Qvk2v8rTzhHSUe7LpAbwRYjrKM="
--      else "sha256-11UHXPnXC4pzK/oXOZJ7f9X86EV9uHOvMtOCnxTV86U=";
-+      then "sha256-QJqfKo5UFMoACHbVr1Dd9jMo0xkjrW3gUnF25tUvzk8="
-+      # we delete the v2 GUI after fetching
-+      else "sha256-JzCepVfuf6uu/GuGkwnTYeeW1TxmMuPkgS0203pG8YE=";
-     fetchSubmodules = true;
- 
-     # Remove v2 dashboard distributed under NCUL1. Make sure an empty
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index 969fb81ab8ff..0de0e58a8ae9 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -92,7 +92,7 @@ in {
+         recommendedPythonPackages = mkOption {
+           type = types.bool;
+           default = false;
+-          description = lib.mdDoc ''
++          description = ''
+             Whether to enable a set of recommended Python plugins
+             by installing extra Python packages.
+           '';

@@ -1,30 +1,49 @@
 From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: chromium-gost
-Date: Sun, 24 Mar 2024 12:51:33 +0000
-Message-ID: <298621@nixpkgs.nixlore.dev>
+Subject: Re: Package request: chromium-gost
+Date: Sun, 24 Mar 2024 12:54:00 +0000
+Message-ID: <298621.c2016800468@nixpkgs.nixlore.dev>
+In-Reply-To: <298621@nixpkgs.nixlore.dev>
+References: <298621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298621#issuecomment-2016800468
 X-GitHub-Login: andrew-isakov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**cryptopro chromium-gost**
+Пока реализовал оверлеем
+```
+  nixpkgs.overlays = [ 
+      (
+        final: prev: {
+          cryptopro-browser = prev.yandex-browser.overrideAttrs (_: rec {
+            version = "123.0.6312.58";
+            pname = "cryptopro-browser";
+            app = "";
+            src = prev.fetchurl {
+              url = "https://github.com/deemru/Chromium-Gost/releases/download/${version}/chromium-gost-${version}-linux-amd64.deb";
+              hash = "sha256-BEiFP49kVJPUMbEArUAPQeWu+wpH5c6yzs5kl2XExKQ=";
+            };
+            unpackPhase = ''
+              mkdir $TMP/cryptopro/ $out/bin/ -p
+              ar vx $src
+              tar --no-overwrite-dir -xvf data.tar.xz -C $TMP/cryptopro/
+            '';
+            installPhase = ''
+              cp $TMP/cryptopro/{usr/share,opt} $out/ -R
+              cp $out/share/applications/yandex-browser.desktop $out/share/applications/${pname}.desktop || true
+              rm -f $out/share/applications/yandex-browser.desktop
+              ln -sfn $out/opt/chromium-gost/chromium-gost $out/bin/${pname}
+            '';
+              # substituteInPlace $out/share/applications/${pname}.desktop --replace /usr/ $out/
+              # substituteInPlace $out/share/menu/yandex-browser.menu --replace /opt/ $out/opt/
+              # substituteInPlace $out/share/gnome-control-center/default-apps/yandex-browser.xml --replace /opt/ $out/opt/
+              # ln -sf ${vivaldi-ffmpeg-codecs}/lib/libffmpeg.so $out/opt/cryptopro/browser/libffmpeg.so
 
-**Metadata**
-
-* homepage URL: https://www.cryptopro.ru/products/chromium-gost
-* source URL: https://github.com/deemru/Chromium-Gost/releases
-* license: mit
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/298621
+          });
+        }
+      )
+    ];
+```
+its work... but inconvenient - not correct .desktop ~~and no in PATH...~~

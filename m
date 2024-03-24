@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: add meta.repository field
-Date: Sun, 24 Mar 2024 00:51:55 +0000
-Message-ID: <294347.c2016648855@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 01:57:44 +0000
+Message-ID: <294347.c2016663601@nixpkgs.nixlore.dev>
 In-Reply-To: <294347@nixpkgs.nixlore.dev>
 References: <294347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#issuecomment-2016648855
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#issuecomment-2016663601
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ok so instead of `meta.repository = src.meta.homepage`, you want `meta.repository = src.meta.repository = src.meta.homepage`?
+ok, but `src.meta.repository` does not currently exist.
 
-`meta.repository = src.meta.repository` should suffice.
+as i understand it, you want to introduce it as a new field that will have a value identical to `src.meta.homepage` in all cases.

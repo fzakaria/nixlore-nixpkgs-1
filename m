@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdePackages.discover: disable PackageKit backend
-Date: Sun, 24 Mar 2024 10:58:07 +0000
-Message-ID: <298555.r1956525165@nixpkgs.nixlore.dev>
-In-Reply-To: <298555@nixpkgs.nixlore.dev>
-References: <298555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python packages updates
+Date: Sun, 24 Mar 2024 11:03:11 +0000
+Message-ID: <298486.c2016771869@nixpkgs.nixlore.dev>
+In-Reply-To: <298486@nixpkgs.nixlore.dev>
+References: <298486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298555#pullrequestreview-1956525165
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298486#issuecomment-2016771869
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@natsukium sorry to tag you, but if you have any idea about the missing ipython_kernel module failure, I'm happy to test anything.

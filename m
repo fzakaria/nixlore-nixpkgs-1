@@ -1,15 +1,51 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: munin
-Date: Sat, 23 Mar 2024 23:50:48 +0000
-Message-ID: <296276.closed.1711237848@nixpkgs.nixlore.dev>
-In-Reply-To: <296276@nixpkgs.nixlore.dev>
-References: <296276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.3.2 -> 0.3.4
+Date: Sun, 24 Mar 2024 00:04:56 +0000
+Message-ID: <296256.c2016637314@nixpkgs.nixlore.dev>
+In-Reply-To: <296256@nixpkgs.nixlore.dev>
+References: <296256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296276
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296256#issuecomment-2016637314
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 296256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages failed to build:
+
+- nbqa
+- nbqa.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+
+  22 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- maigret
+- maigret.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- sasview
+- sasview.dist

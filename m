@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfpgaloader: 0.12.0 -> 0.12.1
-Date: Sun, 24 Mar 2024 14:44:42 +0000
-Message-ID: <298531.merged.1711291482@nixpkgs.nixlore.dev>
-In-Reply-To: <298531@nixpkgs.nixlore.dev>
-References: <298531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl: 3.8.2 -> 3.8.3
+Date: Sun, 24 Mar 2024 14:46:38 +0000
+Message-ID: <298460.r1956570810@nixpkgs.nixlore.dev>
+In-Reply-To: <298460@nixpkgs.nixlore.dev>
+References: <298460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298531
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298460#pullrequestreview-1956570810
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 282c62089ec0834ee4912f3980059c8035953025.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

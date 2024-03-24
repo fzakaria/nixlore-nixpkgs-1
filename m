@@ -1,17 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/goldwarden: init, goldwarden: package GUI
-Date: Sun, 24 Mar 2024 19:36:56 +0000
-Message-ID: <293117.r1956636394@nixpkgs.nixlore.dev>
-In-Reply-To: <293117@nixpkgs.nixlore.dev>
-References: <293117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.scalene: init at 1.5.38
+Date: Sun, 24 Mar 2024 20:02:23 +0000
+Message-ID: <293107.c2016927210@nixpkgs.nixlore.dev>
+In-Reply-To: <293107@nixpkgs.nixlore.dev>
+References: <293107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293117#pullrequestreview-1956636394
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293107#issuecomment-2016927210
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+Pushed update to 1.5.38 (with a Windows bugfix)

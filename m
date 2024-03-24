@@ -1,15 +1,96 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_033/100]_Merge_pull_request_#296117_from_SuperSandro2000?= =?utf-8?q?/python-relax-deps-hoo=E2=80=A6?=
-Date: Sun, 24 Mar 2024 06:36:33 +0000
-Message-ID: <298548.patch.b54e2bc7fdc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] darwin.CoreSymbolication: build as a framework
+Date: Sun, 24 Mar 2024 06:36:34 +0000
+Message-ID: <298548.patch.b55261221775@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/b54e2bc7fdc75b3258379894a4a0b6eedcbf107e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/b55261221775d99deaea5f67be80c45171120b38
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b54e2bc7fdc75b3258379894a4a0b6eedcbf107e is a merge and has no patch of its own.]
+`zlog` in darwin.system_cmds requires the CoreSymbolication framework.
+
+This change does two things:
+
+- Adds a patch with the required missing symbols; and
+- Uses the stubs to create `CoreSymbolication.framework`.
+
+Co-authored-by: a-n-n-a-l-e-e <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+---
+ .../darwin/CoreSymbolication/default.nix      | 46 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/CoreSymbolication/default.nix b/pkgs/os-specific/darwin/CoreSymbolication/default.nix
+index d9a2b378134a..f6b0e2b79c3d 100644
+--- a/pkgs/os-specific/darwin/CoreSymbolication/default.nix
++++ b/pkgs/os-specific/darwin/CoreSymbolication/default.nix
+@@ -1,8 +1,14 @@
+-{ lib, fetchFromGitHub, fetchpatch, stdenv }:
++{
++  lib,
++  fetchFromGitHub,
++  fetchpatch,
++  stdenvNoCC,
++  darwin-stubs,
++}:
+ 
+-stdenv.mkDerivation {
+-  pname = "core-symbolication";
+-  version = "unstable-2018-06-17";
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "CoreSymbolication";
++  inherit (darwin-stubs) version;
+ 
+   src = fetchFromGitHub {
+     repo = "CoreSymbolication";
+@@ -12,15 +18,35 @@ stdenv.mkDerivation {
+   };
+ 
+   patches = [
+-    # C99 compilation fix
+-    # https://github.com/matthewbauer/CoreSymbolication/pull/1
++    # Add missing symbol definitions needed to build `zlog` in system_cmds.
++    # https://github.com/matthewbauer/CoreSymbolication/pull/2
+     (fetchpatch {
+-      url = "https://github.com/boltzmannrain/CoreSymbolication/commit/1c26cc93f260bda9230a93e91585284e80aa231f.patch";
+-      hash = "sha256-d/ieDEnvZ9kVOjBVUdJzGmdvC1AF3Jk4fbwp04Q6l/I=";
++      url = "https://github.com/matthewbauer/CoreSymbolication/commit/ae7ac6a7043dbae8e63d6ce5e63dfaf02b5977fe.patch";
++      hash = "sha256-IuXGMsaR1LIGs+BpDU1b4YlznKm9VhK5DQ+Dthtb1mI=";
++    })
++    (fetchpatch {
++      url = "https://github.com/matthewbauer/CoreSymbolication/commit/6531da946949a94643e6d8424236174ae64fe0ca.patch";
++      hash = "sha256-+nDX04yY92yVT9KxiAFY2LxKcS7P8JpU539K+YVRqV4=";
+     })
+   ];
+ 
+-  makeFlags = [ "PREFIX=$(out)" "CC=${stdenv.cc.targetPrefix}cc" ];
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/Library/Frameworks/CoreSymbolication.framework/Versions/A/Headers
++
++    ln -s A $out/Library/Frameworks/CoreSymbolication.framework/Versions/Current
++    ln -s Versions/Current/Headers $out/Library/Frameworks/CoreSymbolication.framework/Headers
++    ln -s Versions/Current/CoreSymbolication.tbd $out/Library/Frameworks/CoreSymbolication.framework/CoreSymbolication.tbd
++
++    cp *.h $out/Library/Frameworks/CoreSymbolication.framework/Versions/A/Headers
++    cp ${darwin-stubs}/System/Library/PrivateFrameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication.tbd \
++      $out/Library/Frameworks/CoreSymbolication.framework/Versions/A/CoreSymbolication.tbd
++
++    runHook postInstall
++  '';
+ 
+   meta = with lib; {
+     description = "Reverse engineered headers for Apple's CoreSymbolication framework";
+@@ -29,4 +55,4 @@ stdenv.mkDerivation {
+     platforms = platforms.darwin;
+     maintainers = with maintainers; [ matthewbauer ];
+   };
+-}
++})

@@ -1,15 +1,19 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] redmine: Rework module and update package
-Date: Sun, 24 Mar 2024 21:43:49 +0000
-Message-ID: <298740.c2016954635@nixpkgs.nixlore.dev>
-In-Reply-To: <298740@nixpkgs.nixlore.dev>
-References: <298740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "appium-inspector: init at 2024.3.1"
+Date: Sun, 24 Mar 2024 21:44:15 +0000
+Message-ID: <298746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298740#issuecomment-2016954635
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298746
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems master is broken? Edit: seems it's fixed now.
+Reverts NixOS/nixpkgs#286487
+
+Electron 13 was gone in #296152.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298746
+base-commit: 2f84b0a7e8e97f5c9f6cfbb2c2b29d350f323209

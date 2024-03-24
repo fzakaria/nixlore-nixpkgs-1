@@ -1,17 +1,19 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] fzf: 0.47.0 -> 0.49.0
-Date: Sun, 24 Mar 2024 18:06:28 +0000
-Message-ID: <298692.c2016889439@nixpkgs.nixlore.dev>
-In-Reply-To: <298692@nixpkgs.nixlore.dev>
-References: <298692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wesnoth: 1.16.11 -> 1.18.0
+Date: Sun, 24 Mar 2024 18:06:35 +0000
+Message-ID: <298688.c2016889473@nixpkgs.nixlore.dev>
+In-Reply-To: <298688@nixpkgs.nixlore.dev>
+References: <298688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298692#issuecomment-2016889439
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298688#issuecomment-2016889473
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please split the 236-char commit message line into a subject (<=50 chars) + blank line + body (wrapped to <= 72 chars).
+Result of `nixpkgs-review pr 298688` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the feedback, all done 🙏🏻
+  1 package built:
+
+- wesnoth

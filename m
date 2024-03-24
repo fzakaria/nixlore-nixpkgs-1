@@ -1,56 +1,56 @@
 From: "hellwolf" <hellwolf@freehell.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python311Packages.hexbytes: 0.3.1 -> 1.2.0
-Date: Sun, 24 Mar 2024 16:46:54 +0000
-Message-ID: <298687.patch.ed217bf9ef3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python311Packages.rlp: 3.0.0 -> 4.0.0
+Date: Sun, 24 Mar 2024 16:46:55 +0000
+Message-ID: <298687.patch.ae93076f570e@nixpkgs.nixlore.dev>
 In-Reply-To: <298687@nixpkgs.nixlore.dev>
 References: <298687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687/commits/ed217bf9ef3e3174db63bb998e18cbe8a7cf5a89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687/commits/ae93076f570e692bcd9fafa11a2832ad5dc1fee7
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - use pyproject & setuptools-scm
+- remove the setuptools-markdown post patch
 ---
- pkgs/development/python-modules/hexbytes/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/rlp/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hexbytes/default.nix b/pkgs/development/python-modules/hexbytes/default.nix
-index 9bfb9918bf32..654471ca0f29 100644
---- a/pkgs/development/python-modules/hexbytes/default.nix
-+++ b/pkgs/development/python-modules/hexbytes/default.nix
-@@ -1,6 +1,7 @@
+diff --git a/pkgs/development/python-modules/rlp/default.nix b/pkgs/development/python-modules/rlp/default.nix
+index 9938ad1c4410..8aeee9d0dd9c 100644
+--- a/pkgs/development/python-modules/rlp/default.nix
++++ b/pkgs/development/python-modules/rlp/default.nix
+@@ -1,5 +1,6 @@
  { lib
- , buildPythonPackage
  , fetchFromGitHub
 +, setuptools
+ , buildPythonPackage
  , eth-utils
  , hypothesis
- , pytestCheckHook
-@@ -9,18 +10,19 @@
+@@ -8,20 +9,17 @@
  
  buildPythonPackage rec {
-   pname = "hexbytes";
--  version = "0.3.1";
+   pname = "rlp";
+-  version = "3.0.0";
 -  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
-+  version = "1.2.0";
++  version = "4.0.0";
 +  pyproject = true;
-+  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
      owner = "ethereum";
-     repo = "hexbytes";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-19oY/VPP6qkxHCkIgpC28fOOYKEYcNbVVGoHJmMmOl8=";
-+    hash = "sha256-8st1nQiGApt+aNl8/cftYk0ZzA+MxbLyGi53UWUlAjM=";
+     repo = "pyrlp";
+     rev = "v${version}";
+-    hash = "sha256-GRCq4FU38e08fREg5fweig5Y60jLT2k3Yj1Jk8OA6XY=";
++    hash = "sha256-cRp+ZOPYs9kcqMKGaiYMOFBY+aPCyFqu+1/5wloLwqU=";
    };
  
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "'setuptools-markdown'" ""
+-  '';
 +  build-system = [ setuptools];
-+
-   nativeCheckInputs = [
+ 
+   propagatedBuildInputs = [
      eth-utils
-     hypothesis

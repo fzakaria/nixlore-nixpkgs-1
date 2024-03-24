@@ -1,17 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] doc: improve fetchers overview, deduplicate readme content, follow doc conventions
-Date: Sun, 24 Mar 2024 18:57:48 +0000
-Message-ID: <297654.r1956629482@nixpkgs.nixlore.dev>
-In-Reply-To: <297654@nixpkgs.nixlore.dev>
-References: <297654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal.buildCrystalPackage: fix a precedence mistake that prevents overriding configure phase
+Date: Sun, 24 Mar 2024 20:20:41 +0000
+Message-ID: <297972.merged.1711311641@nixpkgs.nixlore.dev>
+In-Reply-To: <297972@nixpkgs.nixlore.dev>
+References: <297972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#pullrequestreview-1956629482
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297972
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>
+Merged into master as acbdee7e4957fdbbb79d9dcf55157303f8ff843f.

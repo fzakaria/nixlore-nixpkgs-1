@@ -1,41 +1,58 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xfce.xfce4-pulseaudio-plugin: Drop automakeAddFlags
-Date: Sun, 24 Mar 2024 12:27:24 +0000
-Message-ID: <298614.patch.dea81c90bd8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xfce.automakeAddFlags: Drop
+Date: Sun, 24 Mar 2024 12:27:25 +0000
+Message-ID: <298614.patch.7fb812afbff2@nixpkgs.nixlore.dev>
 In-Reply-To: <298614@nixpkgs.nixlore.dev>
 References: <298614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298614/commits/dea81c90bd8b3265294d3ce6b3b830d3f00c1355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298614/commits/7fb812afbff2df569ecaf7e92cd39524862a6927
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't use it anywhere, the substituteInPlace already does the job.
+Not used in Nixpkgs.
 ---
- .../xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix   | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/desktops/xfce/automakeAddFlags.sh | 7 -------
+ pkgs/desktops/xfce/default.nix         | 6 ++----
+ 2 files changed, 2 insertions(+), 11 deletions(-)
+ delete mode 100644 pkgs/desktops/xfce/automakeAddFlags.sh
 
-diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
-index 1b03efdcd4df..b14ebb67374a 100644
---- a/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
-+++ b/pkgs/desktops/xfce/panel-plugins/xfce4-pulseaudio-plugin/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , mkXfceDerivation
--, automakeAddFlags
- , exo
- , gtk3
- , libcanberra
-@@ -20,10 +19,6 @@ mkXfceDerivation {
-   version = "0.4.8";
-   sha256 = "sha256-7vcjARm0O+/hVNFzOpxcgAnqD+wRNg5/eqXLcq4t/iU=";
- 
--  nativeBuildInputs = [
--    automakeAddFlags
--  ];
+diff --git a/pkgs/desktops/xfce/automakeAddFlags.sh b/pkgs/desktops/xfce/automakeAddFlags.sh
+deleted file mode 100644
+index 92d5659d05ca..000000000000
+--- a/pkgs/desktops/xfce/automakeAddFlags.sh
++++ /dev/null
+@@ -1,7 +0,0 @@
+-automakeAddFlags() {
+-    local file="$1"
+-    local target="$2"
+-    local source="$3"
 -
-   postPatch = ''
-     substituteInPlace configure.ac.in --replace gio-2.0 gio-unix-2.0
-   '';
+-    sed "/$target/a\$($source) \\\\" -i $file
+-}
+diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
+index f0c53a4c3892..a1416426a32a 100644
+--- a/pkgs/desktops/xfce/default.nix
++++ b/pkgs/desktops/xfce/default.nix
+@@ -18,10 +18,6 @@ makeScopeWithSplicing' {
+ 
+       mkXfceDerivation = callPackage ./mkXfceDerivation.nix { };
+ 
+-      automakeAddFlags = pkgs.makeSetupHook {
+-        name = "xfce-automake-add-flags-hook";
+-      } ./automakeAddFlags.sh;
+-
+       #### CORE
+ 
+       exo = callPackage ./core/exo { };
+@@ -169,6 +165,8 @@ makeScopeWithSplicing' {
+     } // lib.optionalAttrs config.allowAliases {
+       #### ALIASES
+ 
++      automakeAddFlags = throw "xfce.automakeAddFlags has been removed: this setup-hook is no longer used in Nixpkgs"; # added 2024-03-24
++
+       xinitrc = self.xfce4-session.xinitrc; # added 2019-11-04
+ 
+       thunar-bare = self.thunar.override { thunarPlugins = [ ]; }; # added 2019-11-04

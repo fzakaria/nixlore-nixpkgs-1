@@ -1,18 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bind-9.18.25 (nixpkgs/master)
-Date: Sun, 24 Mar 2024 07:59:02 +0000
-Message-ID: <298475.c2016726790@nixpkgs.nixlore.dev>
-In-Reply-To: <298475@nixpkgs.nixlore.dev>
-References: <298475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prettypst: unstable-2023-11-27 -> unstable-2023-12-06
+Date: Sun, 24 Mar 2024 08:00:09 +0000
+Message-ID: <298419.merged.1711267209@nixpkgs.nixlore.dev>
+In-Reply-To: <298419@nixpkgs.nixlore.dev>
+References: <298419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298475#issuecomment-2016726790
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298419
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it fail reproducibly for you locally as well?
-
-Yes it fail each time, and it was the same with 9.18.24 too
-https://github.com/NixOS/nixpkgs/issues/289554#issuecomment-1950457739
+Merged into master as a54d54582656b7dea6c4b97b825e8a7f7076aa52.

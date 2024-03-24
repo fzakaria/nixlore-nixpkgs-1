@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.requests-gssapi: 1.2.3 -> 1.3.0
-Date: Sun, 24 Mar 2024 08:21:45 +0000
-Message-ID: <298525.merged.1711268505@nixpkgs.nixlore.dev>
-In-Reply-To: <298525@nixpkgs.nixlore.dev>
-References: <298525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfetch: init at 8.1.0
+Date: Sun, 24 Mar 2024 08:26:27 +0000
+Message-ID: <298517.rc1536765454@nixpkgs.nixlore.dev>
+In-Reply-To: <298517.patch.2d682158688e@nixpkgs.nixlore.dev>
+References: <298517@nixpkgs.nixlore.dev> <298517.patch.2d682158688e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298525
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298517#discussion_r1536765454
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 855037ea296a693b61ab452721859c67a79ea164.
+> diff --git a/pkgs/by-name/ne/nerdfetch/package.nix b/pkgs/by-name/ne/nerdfetch/package.nix
+> @@ -0,0 +1,32 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitea
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "nerdfetch";
+> +  version = "8.1.0";
+
+Newest version is 8.1.1 and seems to only be released on github https://github.com/ThatOneCalculator/NerdFetch/releases

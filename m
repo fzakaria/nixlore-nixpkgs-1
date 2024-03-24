@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kubescape: 2.9.1 -> 3.0.7
-Date: Sun, 24 Mar 2024 21:56:42 +0000
-Message-ID: <298660.r1956665282@nixpkgs.nixlore.dev>
-In-Reply-To: <298660@nixpkgs.nixlore.dev>
-References: <298660@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ytmdesktop
+Date: Sun, 24 Mar 2024 21:57:47 +0000
+Message-ID: <298748.c2016958365@nixpkgs.nixlore.dev>
+In-Reply-To: <298748@nixpkgs.nixlore.dev>
+References: <298748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298660#pullrequestreview-1956665282
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298748#issuecomment-2016958365
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed the hash mismatch on `x86_64-darwin`. Do you think we can fix it within this PR ?
+Looks like the account was hacked and shut down for a little bit.
+https://www.reddit.com/r/YoutubeMusic/comments/1b6mi35/comment/ktehk9q/?utm_source=share&utm_medium=web2x&context=3

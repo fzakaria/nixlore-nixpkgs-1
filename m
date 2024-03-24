@@ -1,22 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp: fix blasSupport
-Date: Sun, 24 Mar 2024 14:48:53 +0000
-Message-ID: <298567.rc1536833584@nixpkgs.nixlore.dev>
-In-Reply-To: <298567.patch.a2529c11a5db@nixpkgs.nixlore.dev>
-References: <298567@nixpkgs.nixlore.dev> <298567.patch.a2529c11a5db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lmcloud: 1.1.4 -> 1.1.5
+Date: Sun, 24 Mar 2024 14:49:06 +0000
+Message-ID: <298566.merged.1711291746@nixpkgs.nixlore.dev>
+In-Reply-To: <298566@nixpkgs.nixlore.dev>
+References: <298566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298567#discussion_r1536833584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298566
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -16,6 +16,8 @@
->  , clblast
->  
->  , blasSupport ? builtins.all (x: !x) [ cudaSupport metalSupport openclSupport rocmSupport vulkanSupport ]
-> +, openblas
-
-Or just `blas`?
+Merged into master as 20c6c042d89d246e66e67dbb3918b92241d6d2e6.

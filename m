@@ -1,17 +1,17 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fix slither-analyzer by upgrading its python dependencies | slither-analyzer: 0.10.1 -> 0.10.2
-Date: Sun, 24 Mar 2024 16:54:41 +0000
-Message-ID: <298687.c2016868754@nixpkgs.nixlore.dev>
-In-Reply-To: <298687@nixpkgs.nixlore.dev>
-References: <298687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: 29.2 -> 29.3
+Date: Sun, 24 Mar 2024 16:55:03 +0000
+Message-ID: <298664.c2016868836@nixpkgs.nixlore.dev>
+In-Reply-To: <298664@nixpkgs.nixlore.dev>
+References: <298664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687#issuecomment-2016868754
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298664#issuecomment-2016868836
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build slither-analyzer
+Lemme open a PR updating the packages too.
 
-again
+Edit: done! https://github.com/NixOS/nixpkgs/pull/298699

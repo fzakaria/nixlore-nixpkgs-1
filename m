@@ -1,33 +1,43 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "ineiti" <ineiti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.radio-beam: Fix build
-Date: Sun, 24 Mar 2024 11:49:47 +0000
-Message-ID: <298610.c2016783166@nixpkgs.nixlore.dev>
-In-Reply-To: <298610@nixpkgs.nixlore.dev>
-References: <298610@nixpkgs.nixlore.dev>
+Subject: Packaging request: Bun on non-AVX/AVX2 architectures
+Date: Sun, 24 Mar 2024 12:03:18 +0000
+Message-ID: <298612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298610#issuecomment-2016783166
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298612
+X-GitHub-Login: ineiti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298610` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+The current build for bun is optimized for AVX/AVX2, and if it's run on an architecture which doesn't support these instructions, bun crashes.
 
-  8 packages failed to build:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install bun on an old system
+2. Run it
 
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
+### Expected behavior
+Bun should be able to run also on non-AVX/AVX2 systems
 
-  4 packages built:
+### Additional context
+See also #215517 and #202331
 
-- python311Packages.radio-beam
-- python311Packages.radio-beam.dist
-- python312Packages.radio-beam
-- python312Packages.radio-beam.dist
+One could either
+- compile the `bun` package like the `bun-baseline`
+- add a new package to nixpkgs with the name `bun-baseline`
+
+### Notify maintainers
+
+@DAlperin @jk @thilobillerbeck @cdmistman @coffeeispower
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298612

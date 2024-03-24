@@ -1,15 +1,15 @@
-From: "Tanish2002" <Tanish2002@users.noreply.github.com>
+From: "blakesmith" <blakesmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flutter: 3.19.0 -> 3.19.4
-Date: Sun, 24 Mar 2024 11:19:00 +0000
-Message-ID: <295730.c2016775759@nixpkgs.nixlore.dev>
-In-Reply-To: <295730@nixpkgs.nixlore.dev>
-References: <295730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] gotosocial: 0.14.1 -> 0.14.2
+Date: Sun, 24 Mar 2024 12:56:20 +0000
+Message-ID: <295584.c2016801070@nixpkgs.nixlore.dev>
+In-Reply-To: <295584@nixpkgs.nixlore.dev>
+References: <295584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295730#issuecomment-2016775759
-X-GitHub-Login: Tanish2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295584#issuecomment-2016801070
+X-GitHub-Login: blakesmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now the latest stable sdk version is [3.19.4](https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.19.4-stable.tar.xz)
+@drupol @yayayayaka These tests are now passing. I'll need to spend some time with the upstream test suite to root out any more non-deterministic tests.

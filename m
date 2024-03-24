@@ -1,27 +1,27 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] llvmPackages_18: init
-Date: Sun, 24 Mar 2024 03:53:14 +0000
-Message-ID: <296284.rc1536732084@nixpkgs.nixlore.dev>
-In-Reply-To: <296284.rc1536041744@nixpkgs.nixlore.dev>
-References: <296284@nixpkgs.nixlore.dev> <296284.rc1536041744@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 03:55:27 +0000
+Message-ID: <296284.rc1536732236@nixpkgs.nixlore.dev>
+In-Reply-To: <296284.rc1535913413@nixpkgs.nixlore.dev>
+References: <296284@nixpkgs.nixlore.dev> <296284.rc1535913413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296284#discussion_r1536732084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296284#discussion_r1536732236
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/18/clang/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/18/clang/gnu-install-dirs.patch
-> @@ -0,0 +1,98 @@
+> diff --git a/pkgs/development/compilers/llvm/18/llvm/default.nix b/pkgs/development/compilers/llvm/18/llvm/default.nix
+> @@ -0,0 +1,436 @@
 > [...]
-> +index f2b0c5cddcbb..52f37fc368ce 100644
-> +--- a/lib/Headers/CMakeLists.txt
-> ++++ b/lib/Headers/CMakeLists.txt
-> +@@ -473,6 +473,7 @@ add_header_target("windows-resource-headers" ${windows_only_files})
-> + add_header_target("utility-resource-headers" ${utility_files})
-> + 
-> + get_clang_resource_dir(header_install_dir SUBDIR include)
-> ++set(header_install_dir ${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}/${CLANG_VERSION_MAJOR}/include)
+> +    substituteInPlace "$dev/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
+> +      --replace "\''${_IMPORT_PREFIX}/lib/lib" "$lib/lib/lib" \
+> +      --replace "$out/bin/llvm-config" "$dev/bin/llvm-config"
+> +    substituteInPlace "$dev/lib/cmake/llvm/LLVMConfig.cmake" \
+> +      --replace 'set(LLVM_BINARY_DIR "''${LLVM_INSTALL_PREFIX}")' 'set(LLVM_BINARY_DIR "'"$lib"'")'
+> +  ''
+> +  + optionalString (stdenv.isDarwin && enableSharedLibraries) ''
+> +    ln -s $lib/lib/libLLVM.dylib $lib/lib/libLLVM-${shortVersion}.dylib
 
 Done

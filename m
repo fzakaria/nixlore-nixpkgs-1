@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoserver: 2.24.2 -> 2.25.0
-Date: Sun, 24 Mar 2024 17:45:47 +0000
-Message-ID: <298577.r1956612436@nixpkgs.nixlore.dev>
-In-Reply-To: <298577@nixpkgs.nixlore.dev>
-References: <298577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 2.3.0 -> 2.4.0
+Date: Sun, 24 Mar 2024 17:47:53 +0000
+Message-ID: <298634.r1956612709@nixpkgs.nixlore.dev>
+In-Reply-To: <298634@nixpkgs.nixlore.dev>
+References: <298634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298577#pullrequestreview-1956612436
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298634#pullrequestreview-1956612709
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. `passthru.tests` pass, nixos x86_64. _Seems_ to start ok on macos.
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Reviewed-by: oluceps <oluceps@users.noreply.github.com>

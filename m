@@ -1,56 +1,42 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] nagiosPlugins.check_uptime: 20161112 -> unstable-2016-11-12
-Date: Sun, 24 Mar 2024 22:43:57 +0000
-Message-ID: <298757.patch.ca12846a5903@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] nagiosPlugins.check_wmi_plus: fix meta.{homepage,license}
+Date: Sun, 24 Mar 2024 22:43:58 +0000
+Message-ID: <298757.patch.5c6326e5ba24@nixpkgs.nixlore.dev>
 In-Reply-To: <298757@nixpkgs.nixlore.dev>
 References: <298757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/ca12846a5903bbb6a413a6ff98c31e678d7d4b83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/5c6326e5ba24bd12087db92220ce8800bb15814a
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nagios-plugins/check_uptime/default.nix          | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../monitoring/nagios-plugins/check_wmi_plus/default.nix    | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios-plugins/check_uptime/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_uptime/default.nix
-index 8b16f38ccdd5..7f6913794d02 100644
---- a/pkgs/servers/monitoring/nagios-plugins/check_uptime/default.nix
-+++ b/pkgs/servers/monitoring/nagios-plugins/check_uptime/default.nix
-@@ -6,26 +6,28 @@
- }:
+diff --git a/pkgs/servers/monitoring/nagios-plugins/check_wmi_plus/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_wmi_plus/default.nix
+index 2c0ee634c2a6..f43df1b85650 100644
+--- a/pkgs/servers/monitoring/nagios-plugins/check_wmi_plus/default.nix
++++ b/pkgs/servers/monitoring/nagios-plugins/check_wmi_plus/default.nix
+@@ -13,8 +13,8 @@ stdenv.mkDerivation rec {
+   pname = "check-wmi-plus";
+   version = "1.65";
  
- stdenv.mkDerivation {
--  pname = "check_uptime";
--  version = "20161112";
-+  pname = "check-uptime";
-+  version = "unstable-2016-11-12";
- 
+-  # We fetch from github.com instead of the proper upstream as nix-build errors
+-  # out with 406 when trying to fetch the sources
++  # Upstream has been moved from Github to tarballs on the author's website.
++  # See https://edcint.co.nz/checkwmiplus/releases/
    src = fetchFromGitHub {
-     owner = "madrisan";
-     repo = "nagios-plugins-uptime";
-     rev = "51822dacd1d404b3eabf3b4984c64b2475ed6f3b";
--    sha256 = "18q9ibzqn97dsyr9xs3w9mqk80nmmfw3kcjidrdsj542amlsycyk";
-+    hash = "sha256-0zOvaVWCFKlbblGyObir1QI0cU186J6y1+0ki/+KCaM=";
-   };
+     owner = "speartail";
+     repo = "checkwmiplus";
+@@ -98,7 +98,7 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   enableParallelBuilding = true;
- 
--  postInstall = "ln -sr $out/libexec $out/bin";
-+  postInstall = ''
-+    ln -sr $out/libexec $out/bin
-+  '';
- 
-   meta = {
-     description = "Uptime check plugin for Sensu/Nagios/others";
-     homepage = "https://github.com/madrisan/nagios-plugins-uptime";
--    license = lib.licenses.gpl3;
-+    license = lib.licenses.gpl3Plus;
-     mainProgram = "check_uptime";
-     maintainers = with lib.maintainers; [ peterhoeg ];
-   };
+   meta = with lib; {
+     description = "Sensu/nagios plugin using WMI to query Windows hosts";
+-    homepage = "http://edcint.co.nz/checkwmiplus";
++    homepage = "https://edcint.co.nz/checkwmiplus/";
+     license = licenses.gpl2Plus;
+     mainProgram = "check_wmi_plus";
+     maintainers = with maintainers; [ peterhoeg ];

@@ -1,54 +1,55 @@
-From: "Sophie Tauchert" <sophie@999eagle.moe>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nbdime: fix build for jupyter-server 2.13
-Date: Sun, 24 Mar 2024 15:58:04 +0000
-Message-ID: <298668.patch.9ecd9e01e590@nixpkgs.nixlore.dev>
-In-Reply-To: <298668@nixpkgs.nixlore.dev>
-References: <298668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] netdata: 1.44.3 -> 1.45.3
+Date: Sun, 24 Mar 2024 16:00:25 +0000
+Message-ID: <298641.c2016853311@nixpkgs.nixlore.dev>
+In-Reply-To: <298641@nixpkgs.nixlore.dev>
+References: <298641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298668/commits/9ecd9e01e590ff2b872a7def08d8c4cd688585e5
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298641#issuecomment-2016853311
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see also the upstream issue for this: https://github.com/jupyter/nbdime/issues/749
----
- pkgs/development/python-modules/nbdime/749.patch   | 10 ++++++++++
- pkgs/development/python-modules/nbdime/default.nix |  6 ++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/python-modules/nbdime/749.patch
+> Check this patch:
+> 
+> ```diff
+> diff --git a/CMakeLists.txt b/CMakeLists.txt
+> index 8bd91c8d..7e1453a8 100644
+> --- a/CMakeLists.txt
+> +++ b/CMakeLists.txt
+> @@ -2138,16 +2138,16 @@ if(NOT CMAKE_INSTALL_PREFIX STREQUAL "")
+>    string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
+>  endif()
+> 
+> -set(CACHE_DIR "${CMAKE_INSTALL_PREFIX}/var/cache/netdata")
+> -set(CONFIG_DIR "${CMAKE_INSTALL_PREFIX}/etc/netdata")
+> -set(LIBCONFIG_DIR "${CMAKE_INSTALL_PREFIX}/usr/lib/netdata/conf.d")
+> -set(LOG_DIR "${CMAKE_INSTALL_PREFIX}/var/log/netdata")
+> -set(PLUGINS_DIR "${CMAKE_INSTALL_PREFIX}/usr/libexec/netdata/plugins.d")
+> +set(CACHE_DIR "/var/cache/netdata")
+> +set(CONFIG_DIR "/etc/netdata")
+> +set(LIBCONFIG_DIR "${CMAKE_INSTALL_PREFIX}/lib/netdata/conf.d")
+> +set(LOG_DIR "/var/log/netdata")
+> +set(PLUGINS_DIR "${CMAKE_INSTALL_PREFIX}/libexec/netdata/plugins.d")
+>  set(VARLIB_DIR "${CMAKE_INSTALL_PREFIX}/var/lib/netdata")
+> 
+>  # A non-default value is only used when building Debian packages (/var/lib/netdata/www)
+>  if(NOT DEFINED WEB_DIR)
+> -  set(WEB_DIR "usr/share/netdata/web")
+> +  set(WEB_DIR "share/netdata/web")
+>  else()
+>    string(REGEX REPLACE "^/" "" WEB_DIR "${WEB_DIR}")
+>  endif()
+> ```
+> 
+> Duplicate `protobuf`:
+> 
+> ```
+>   buildInputs = [ bash curl jemalloc json_c libuv zlib libyaml protobuf ]
+> ...
+>      ++ lib.optionals (withCloud || withConnPrometheus) [ protobuf ]
+> ```
 
-diff --git a/pkgs/development/python-modules/nbdime/749.patch b/pkgs/development/python-modules/nbdime/749.patch
-new file mode 100644
-index 000000000000..b88aec0f67e3
---- /dev/null
-+++ b/pkgs/development/python-modules/nbdime/749.patch
-@@ -0,0 +1,10 @@
-+--- a/nbdime/webapp/nbdimeserver.py
-++++ b/nbdime/webapp/nbdimeserver.py
-+@@ -388,6 +388,7 @@
-+         'jinja2_env': env,
-+         'local_hostnames': ['localhost', '127.0.0.1'],
-+         'cookie_secret': base64.encodebytes(os.urandom(32)), # Needed even for an unsecured server.
-++        'allow_unauthenticated_access': True,
-+     }
-+ 
-+     try:
-diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
-index 3f58201e2c92..855192fa5ec5 100644
---- a/pkgs/development/python-modules/nbdime/default.nix
-+++ b/pkgs/development/python-modules/nbdime/default.nix
-@@ -31,6 +31,12 @@ buildPythonPackage rec {
-     hash = "sha256-8adgwLAMG6m0lFwWzpJXfzk/tR0YTzUbdoW6boUCCY4=";
-   };
- 
-+  patches = [
-+    # this fixes the webserver (nbdiff-web) when jupyter-server >=2.13 is used
-+    # see https://github.com/jupyter/nbdime/issues/749
-+    ./749.patch
-+  ];
-+
-   nativeBuildInputs = [
-     hatch-jupyter-builder
-     hatchling
+I already applied in the form of `substituteInPlace` but thanks.

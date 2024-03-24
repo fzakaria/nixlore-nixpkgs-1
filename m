@@ -1,27 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ElnuDev" <ElnuDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rutabaga_gfx: fix build on Darwin
-Date: Sun, 24 Mar 2024 20:18:49 +0000
-Message-ID: <298441.rc1536903837@nixpkgs.nixlore.dev>
-In-Reply-To: <298441.rc1536890600@nixpkgs.nixlore.dev>
-References: <298441@nixpkgs.nixlore.dev> <298441.rc1536890600@nixpkgs.nixlore.dev>
+Subject: Re: anki-bin: Qt fatal: Cannot mix incompatible Qt library (6.6.2) with this library (6.6.1)
+Date: Sun, 24 Mar 2024 20:20:27 +0000
+Message-ID: <298187.c2016931977@nixpkgs.nixlore.dev>
+In-Reply-To: <298187@nixpkgs.nixlore.dev>
+References: <298187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298441#discussion_r1536903837
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298187#issuecomment-2016931977
+X-GitHub-Login: ElnuDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rutabaga_gfx/default.nix b/pkgs/development/libraries/rutabaga_gfx/default.nix
-> @@ -29,15 +30,27 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -  ]);
-> +  buildInputs =
-> +    lib.optionals stdenv.isDarwin [ libiconv ]
-> +    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform gfxstream) ([
-> +      aemu
-> +      gfxstream
-> +    ]
-> +    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libdrm) [
+> Ok I think I found the culprit. I ran `anki-bin` under plasma6 and got the same incompatible QT library error as the OP. Then installed and booted into Pantheon instead where it runs fine. So seems to be plasma6 specific.
 
-Ah, okay. I’ll revert the formatting change and try to reduce the size of the diff further.
+Forgot to mention that I'm running on X.org with i3

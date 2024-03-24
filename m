@@ -1,27 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Slime90" <Slime90@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atasm: 1.09 -> 1.23, move to an active fork
-Date: Sun, 24 Mar 2024 19:10:12 +0000
-Message-ID: <298386.rc1536889242@nixpkgs.nixlore.dev>
-In-Reply-To: <298386.rc1536875682@nixpkgs.nixlore.dev>
-References: <298386@nixpkgs.nixlore.dev> <298386.rc1536875682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: enable amd gpu support
+Date: Sun, 24 Mar 2024 19:13:37 +0000
+Message-ID: <298135.c2016911270@nixpkgs.nixlore.dev>
+In-Reply-To: <298135@nixpkgs.nixlore.dev>
+References: <298135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298386#discussion_r1536889242
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298135#issuecomment-2016911270
+X-GitHub-Login: Slime90
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/atasm/default.nix b/pkgs/development/compilers/atasm/default.nix
-> @@ -1,19 +1,22 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "CycoPH";
-> +    repo = "atasm";
-> +    rev = "V${version}";
-> +    hash = "sha256-U1HNYTiXO6WZEQJl2icY0ZEVy82CsL1mKR7Xgj9OZ14=";
->    };
->  
-> +  makefile = "Makefile";
+I have tried to build and use this derivation on my 6850U APU and get the same issues as described in #297487. 
 
-If the file is found yes, in this case no because the file is not at the root so it does not trigger the `make` call (that's why the derivation currently builds nothing)
+`2024/03/24 (15:13:57) | INFO: Failed to load librocm_smi64.so, AMD GPUs will not be detected: librocm_smi64.so.6: cannot open shared object file: No such file or directory`

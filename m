@@ -1,15 +1,31 @@
-From: "mahmoudk1000" <mahmoudk1000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki-bin: Qt fatal: Cannot mix incompatible Qt library (6.6.2) with this library (6.6.1)
-Date: Sun, 24 Mar 2024 15:36:35 +0000
-Message-ID: <298187.c2016846967@nixpkgs.nixlore.dev>
-In-Reply-To: <298187@nixpkgs.nixlore.dev>
-References: <298187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfetch: init at 8.1.0
+Date: Sun, 24 Mar 2024 15:37:55 +0000
+Message-ID: <298517.rc1536844566@nixpkgs.nixlore.dev>
+In-Reply-To: <298517.patch.2d682158688e@nixpkgs.nixlore.dev>
+References: <298517@nixpkgs.nixlore.dev> <298517.patch.2d682158688e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298187#issuecomment-2016846967
-X-GitHub-Login: mahmoudk1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298517#discussion_r1536844566
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anki itself does vendor qt6 version. But the `anki-bin` package doesn't.
+> diff --git a/pkgs/by-name/ne/nerdfetch/package.nix b/pkgs/by-name/ne/nerdfetch/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  passthru.updateScript = gitUpdater {
+> +    rev-prefix = "v";
+> +  };
+> +
+> +  meta = with lib;{
+> +    description = "A POSIX *nix (Linux, macOS, Android, *BSD, etc) fetch script using Nerdfonts";
+> +    homepage = "https://codeberg.org/thatonecalculator/nerdfetch";
+
+```suggestion
+    homepage = "https://github.com/ThatOneCalculator/NerdFetch";
+```
+
+The codeberg repo is just a mirror which is not up to date.

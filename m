@@ -1,52 +1,56 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] nagiosPlugins.check_esxi_hardware: 20200710 -> 20221230
-Date: Sun, 24 Mar 2024 22:43:56 +0000
-Message-ID: <298757.patch.8715f2d25ba4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] nagiosPlugins.check_uptime: 20161112 -> unstable-2016-11-12
+Date: Sun, 24 Mar 2024 22:43:57 +0000
+Message-ID: <298757.patch.ca12846a5903@nixpkgs.nixlore.dev>
 In-Reply-To: <298757@nixpkgs.nixlore.dev>
 References: <298757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/8715f2d25ba41d1c4f784e51de194d5b96b70b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/ca12846a5903bbb6a413a6ff98c31e678d7d4b83
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Napsty/check_esxi_hardware/compare/20200710...20221230
 ---
- .../nagios-plugins/check_esxi_hardware/default.nix       | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../nagios-plugins/check_uptime/default.nix          | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios-plugins/check_esxi_hardware/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_esxi_hardware/default.nix
-index b54198a132bc..8d5c94fb17aa 100644
---- a/pkgs/servers/monitoring/nagios-plugins/check_esxi_hardware/default.nix
-+++ b/pkgs/servers/monitoring/nagios-plugins/check_esxi_hardware/default.nix
-@@ -5,15 +5,15 @@
+diff --git a/pkgs/servers/monitoring/nagios-plugins/check_uptime/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_uptime/default.nix
+index 8b16f38ccdd5..7f6913794d02 100644
+--- a/pkgs/servers/monitoring/nagios-plugins/check_uptime/default.nix
++++ b/pkgs/servers/monitoring/nagios-plugins/check_uptime/default.nix
+@@ -6,26 +6,28 @@
  }:
  
- python3Packages.buildPythonApplication rec {
--  pname = "check_esxi_hardware";
--  version = "20200710";
-+  pname = "check-esxi-hardware";
-+  version = "20221230";
-   format = "other";
+ stdenv.mkDerivation {
+-  pname = "check_uptime";
+-  version = "20161112";
++  pname = "check-uptime";
++  version = "unstable-2016-11-12";
  
    src = fetchFromGitHub {
-     owner = "Napsty";
-     repo = "check_esxi_hardware";
-     rev = "refs/tags/${version}";
--    sha256 = "EC6np/01S+5SA2H9z5psJ9Pq/YoEyGdHL9wHUKKsNas=";
-+    hash = "sha256-u0LklUrzj92mzSzD61C/lxA37bx6nWlRzE1+1fcTL14=";
+     owner = "madrisan";
+     repo = "nagios-plugins-uptime";
+     rev = "51822dacd1d404b3eabf3b4984c64b2475ed6f3b";
+-    sha256 = "18q9ibzqn97dsyr9xs3w9mqk80nmmfw3kcjidrdsj542amlsycyk";
++    hash = "sha256-0zOvaVWCFKlbblGyObir1QI0cU186J6y1+0ki/+KCaM=";
    };
  
-   dontBuild = true;
-@@ -36,7 +36,8 @@ python3Packages.buildPythonApplication rec {
-   '';
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   enableParallelBuilding = true;
+ 
+-  postInstall = "ln -sr $out/libexec $out/bin";
++  postInstall = ''
++    ln -sr $out/libexec $out/bin
++  '';
  
    meta = {
--    homepage = "https://www.claudiokuenzler.com/nagios-plugins/";
-+    homepage = "https://github.com/Napsty/check_esxi_hardware";
-+    changelog = "https://github.com/Napsty/check_esxi_hardware/releases/tag/${version}";
-     license = lib.licenses.gpl2Plus;
-     mainProgram = "check_esxi_hardware";
+     description = "Uptime check plugin for Sensu/Nagios/others";
+     homepage = "https://github.com/madrisan/nagios-plugins-uptime";
+-    license = lib.licenses.gpl3;
++    license = lib.licenses.gpl3Plus;
+     mainProgram = "check_uptime";
      maintainers = with lib.maintainers; [ peterhoeg ];
+   };

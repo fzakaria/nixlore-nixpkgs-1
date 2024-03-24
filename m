@@ -1,15 +1,15 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: add unreleased upstream patch; fixes NixOS#285141
-Date: Sun, 24 Mar 2024 10:37:23 +0000
-Message-ID: <287631.closed.1711276643@nixpkgs.nixlore.dev>
-In-Reply-To: <287631@nixpkgs.nixlore.dev>
-References: <287631@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/33]_rocmPackages.*_5.7.1=E2=86=92_6.0.2?=
+Date: Sun, 24 Mar 2024 11:37:21 +0000
+Message-ID: <287846.c2016780211@nixpkgs.nixlore.dev>
+In-Reply-To: <287846@nixpkgs.nixlore.dev>
+References: <287846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287631
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846#issuecomment-2016780211
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+And `composable_kernel` exceeds the output limit: https://hydra.nixos.org/build/254015643

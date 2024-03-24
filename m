@@ -1,42 +1,64 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] budgie.budgie-desktop: Use libxfce4windowing 4.19.3
-Date: Sun, 24 Mar 2024 16:25:05 +0000
-Message-ID: <298673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xfce.libxfce4windowing: 4.19.2 -> 4.19.3
+Date: Sun, 24 Mar 2024 16:25:06 +0000
+Message-ID: <298673.patch.0bda80b6faad@nixpkgs.nixlore.dev>
+In-Reply-To: <298673@nixpkgs.nixlore.dev>
+References: <298673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298673/commits/0bda80b6faad95f3147c308d1b916d1bcda53dba
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fedora just did this a few hours ago, assuming it safe to do now.
-
-https://src.fedoraproject.org/rpms/budgie-desktop/c/aea70abb193293571f68ebcf98c35ca0e67474a9?branch=f40
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://gitlab.xfce.org/xfce/libxfce4windowing/-/compare/libxfce4windowing-4.19.2...libxfce4windowing-4.19.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/298673
-base-commit: 3d41d1087707826b3a90685ab69147f8dc8145d5
+ .../xfce/core/libxfce4windowing/default.nix   | 31 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/libxfce4windowing/default.nix b/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
+index 621115616e5c..d18419968b2c 100644
+--- a/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
++++ b/pkgs/desktops/xfce/core/libxfce4windowing/default.nix
+@@ -1,14 +1,35 @@
+-{ lib, mkXfceDerivation, gobject-introspection, glib, gtk3, libwnck, wayland }:
++{ lib
++, mkXfceDerivation
++, gobject-introspection
++, wayland-scanner
++, glib
++, gtk3
++, libwnck
++, libX11
++, wayland
++, wlr-protocols
++}:
+ 
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "libxfce4windowing";
+-  version = "4.19.2";
++  version = "4.19.3";
+ 
+-  sha256 = "sha256-mXxxyfwZB/AJFVVGFAAXLqC5p7pZAeqmhljQym55hyM=";
++  sha256 = "sha256-nsobRyGeagUq1WHzYBq6vd9g5A65KEQC4cX+m7w0pqg=";
+ 
+-  nativeBuildInputs = [ gobject-introspection ];
+-  buildInputs = [ glib gtk3 libwnck wayland ];
++  nativeBuildInputs = [
++    gobject-introspection
++    wayland-scanner
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    libwnck
++    libX11
++    wayland
++    wlr-protocols
++  ];
+ 
+   meta = {
+     description = "Windowing concept abstraction library for X11 and Wayland";

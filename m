@@ -1,40 +1,40 @@
-From: "Siddhartha" <dev@sdht.in>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] systemd: 255.2 -> 255.4
-Date: Sun, 24 Mar 2024 06:37:07 +0000
-Message-ID: <298548.patch.efab38f7655d@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python311Packages.scipy: remove nose dependency
+Date: Sun, 24 Mar 2024 06:37:08 +0000
+Message-ID: <298548.patch.0f8f7d097ae3@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/efab38f7655d668d4c552846e513579436ec6c37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/0f8f7d097ae35dc3bd53d82a0caf87744f23b1db
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Allows the package to build with Python 3.12, which currently isn't
+supported by Nixpkgs's nose (1.3.7) expression.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/scipy/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 05e66dd704af..d07150493fc3 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -176,7 +176,7 @@ assert withBootloader -> withEfi;
- let
-   wantCurl = withRemote || withImportd;
-   wantGcrypt = withResolved || withImportd;
--  version = "255.2";
-+  version = "255.4";
+diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+index b2a58d71c0b1..5da5e881bb00 100644
+--- a/pkgs/development/python-modules/scipy/default.nix
++++ b/pkgs/development/python-modules/scipy/default.nix
+@@ -13,7 +13,6 @@
+ , pkg-config
+ , pythran
+ , wheel
+-, nose
+ , setuptools
+ , hypothesis
+ , pytestCheckHook
+@@ -115,7 +114,6 @@ in buildPythonPackage {
+   __darwinAllowLocalNetworking = true;
  
-   # Use the command below to update `releaseTimestamp` on every (major) version
-   # change. More details in the commentary at mesonFlags.
-@@ -194,7 +194,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "systemd";
-     repo = "systemd-stable";
-     rev = "v${version}";
--    hash = "sha256-8SfJY/pcH4yrDeJi0GfIUpetTbpMwyswvSu+RSfgqfY=";
-+    hash = "sha256-P1mKq+ythrv8MU7y2CuNtEx6qCDacugzfsPRZL+NPys=";
-   };
- 
-   # On major changes, or when otherwise required, you *must* :
+   nativeCheckInputs = [
+-    nose
+     hypothesis
+     pytestCheckHook
+     pytest-xdist

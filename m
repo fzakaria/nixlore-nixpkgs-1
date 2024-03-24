@@ -1,49 +1,62 @@
 From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nerdfetch: init at 8.1.0
-Date: Sun, 24 Mar 2024 02:04:41 +0000
-Message-ID: <298517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nerdfetch: init at 8.1.0
+Date: Sun, 24 Mar 2024 02:04:42 +0000
+Message-ID: <298517.patch.2d682158688e@nixpkgs.nixlore.dev>
+In-Reply-To: <298517@nixpkgs.nixlore.dev>
+References: <298517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298517/commits/2d682158688e242988a3d8446bac8a92264387ad
 X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Nerdfetch: A POSIX *nix (Linux, macOS, Android, BSD, etc) fetch script using Nerdfonts (and others).
-Homepage: https://codeberg.org/thatonecalculator/NerdFetch
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/nerdfetch/package.nix | 37 +++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ne/nerdfetch/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298517
-base-commit: 857fe548ec2610e872db83bd27504159ab756aeb
+diff --git a/pkgs/by-name/ne/nerdfetch/package.nix b/pkgs/by-name/ne/nerdfetch/package.nix
+new file mode 100644
+index 000000000000..de0931d3b685
+--- /dev/null
++++ b/pkgs/by-name/ne/nerdfetch/package.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, gitUpdater
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "nerdfetch";
++  version = "8.1.1";
++
++  src = fetchFromGitHub {
++    owner = "ThatOneCalculator";
++    repo = "NerdFetch";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-mSRS7MUgaa14mgPYkbC4O1/gXxbyDKOiVCRgoh8He/c=";
++  };
++
++  dontUnpack = true;
++  dontConfigure = true;
++  dontBuild = true;
++  installPhase = ''
++    mkdir -p $out/bin
++      cp $src/nerdfetch $out/bin
++  '';
++
++  passthru.updateScript = gitUpdater {
++    rev-prefix = "v";
++  };
++
++  meta = with lib;{
++    description = "A POSIX *nix (Linux, macOS, Android, *BSD, etc) fetch script using Nerdfonts";
++    homepage = "https://github.com/ThatOneCalculator/NerdFetch";
++    maintainers = with maintainers; [ ByteSudoer ];
++    license = licenses.mit;
++    mainProgram = "nerdfetch";
++    platforms = platforms.unix;
++  };
++})

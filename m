@@ -1,16 +1,15 @@
-From: "wr7" <wr7@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betula: 1.1.0 -> 1.2.0
-Date: Sun, 24 Mar 2024 21:02:47 +0000
-Message-ID: <284785.c2016942146@nixpkgs.nixlore.dev>
-In-Reply-To: <284785@nixpkgs.nixlore.dev>
-References: <284785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] armagetronad.*: 0.2.9.1.1 -> 0.2.9.2.3
+Date: Sun, 24 Mar 2024 21:14:33 +0000
+Message-ID: <284626.merged.1711314873@nixpkgs.nixlore.dev>
+In-Reply-To: <284626@nixpkgs.nixlore.dev>
+References: <284626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284785#issuecomment-2016942146
-X-GitHub-Login: wr7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284626
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building and running seems to work for me on x86-64 NixOS.
-(tested with commit ef4d6ccb6f8063e277500e6742a4302014406338 as latest commit).
+Merged into master as 60f419e04708c0c311792fed699f582b8799306a.

@@ -1,60 +1,55 @@
 From: "hellwolf" <hellwolf@freehell.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] python311Packages.eth-keyfile: 0.6.0 -> 0.8.0
-Date: Sun, 24 Mar 2024 16:46:51 +0000
-Message-ID: <298687.patch.ca83cf515c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] python311Packages.eth-keys: 0.4.0 -> 0.5.0
+Date: Sun, 24 Mar 2024 16:46:52 +0000
+Message-ID: <298687.patch.ad60a863f11b@nixpkgs.nixlore.dev>
 In-Reply-To: <298687@nixpkgs.nixlore.dev>
 References: <298687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687/commits/ca83cf515c04953235e60115eb3dde94e3720031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687/commits/ad60a863f11b61016b9006128209b6baece608ac
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - use pyproject & setuptools-scm
-- remove the setuptools-markdown post patch
 ---
- .../python-modules/eth-keyfile/default.nix         | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/eth-keys/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eth-keyfile/default.nix b/pkgs/development/python-modules/eth-keyfile/default.nix
-index b52dde5df2d4..e8e42a56c60f 100644
---- a/pkgs/development/python-modules/eth-keyfile/default.nix
-+++ b/pkgs/development/python-modules/eth-keyfile/default.nix
+diff --git a/pkgs/development/python-modules/eth-keys/default.nix b/pkgs/development/python-modules/eth-keys/default.nix
+index 3f6c633c6487..edf83f065701 100644
+--- a/pkgs/development/python-modules/eth-keys/default.nix
++++ b/pkgs/development/python-modules/eth-keys/default.nix
 @@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
  , fetchFromGitHub
 +, setuptools
- , eth-keys
- , eth-utils
- , pycryptodome
-@@ -10,22 +11,19 @@
+ , asn1tools
+ , coincurve
+ , eth-hash
+@@ -16,17 +17,19 @@
  
  buildPythonPackage rec {
-   pname = "eth-keyfile";
--  version = "0.6.0";
+   pname = "eth-keys";
+-  version = "0.4.0";
 -  format = "setuptools";
--  disabled = pythonOlder "3.7";
-+  version = "0.8.0";
+-  disabled = pythonOlder "3.6";
++  version = "0.5.0";
 +  pyproject = true;
 +  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
      owner = "ethereum";
-     repo = "eth-keyfile";
+     repo = "eth-keys";
      rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-JD4bRoD9L0JXcd+bTZrq/BkWw5QGzOi1RvoyLJC77kk=";
-+    hash = "sha256-797yhHuU9/lm96YKxl3SZ5IQAwDxDSYkLkiBdAHh0Uk=";
+-    hash = "sha256-jG/jJPM4t3z6UQIdc8L6y0DxZiGx5pVuGL8XwbIt60o=";
++    hash = "sha256-vyyaLCG2uIHXX0t93DmFq8/u0rZL+nsBsH2gfgjziyo=";
    };
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "'setuptools-markdown'" ""
--  '';
 +  build-system = [ setuptools];
- 
++
    propagatedBuildInputs = [
-     eth-keys
+     eth-typing
+     eth-utils

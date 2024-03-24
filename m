@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phpstan: 1.10.63 -> 1.10.65
-Date: Sun, 24 Mar 2024 11:29:53 +0000
-Message-ID: <298580.merged.1711279793@nixpkgs.nixlore.dev>
-In-Reply-To: <298580@nixpkgs.nixlore.dev>
-References: <298580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib60870: init at 2.3.2
+Date: Sun, 24 Mar 2024 11:30:39 +0000
+Message-ID: <298583.rc1536793685@nixpkgs.nixlore.dev>
+In-Reply-To: <298583.patch.1a4591f71467@nixpkgs.nixlore.dev>
+References: <298583@nixpkgs.nixlore.dev> <298583.patch.1a4591f71467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298580
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298583#discussion_r1536793685
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ea4f4d8af2f83ca26f804451d985621c130d82a.
+> diff --git a/pkgs/by-name/li/lib60870/package.nix b/pkgs/by-name/li/lib60870/package.nix
+> @@ -0,0 +1,30 @@
+> +{ cmake
+> +, lib
+> +, stdenv
+> +, fetchFromGitHub
+> +}:
+> +stdenv.mkDerivation {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

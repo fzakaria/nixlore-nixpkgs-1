@@ -1,57 +1,46 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] Avoid top-level `with ...;` in pkgs/build-support/release/default.nix
-Date: Sun, 24 Mar 2024 06:37:26 +0000
-Message-ID: <298548.patch.f36441dbd8ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] Avoid top-level `with ...;` in pkgs/build-support/vm/test.nix
+Date: Sun, 24 Mar 2024 06:37:27 +0000
+Message-ID: <298548.patch.102a33d30eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <298548@nixpkgs.nixlore.dev>
 References: <298548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/f36441dbd8eedf6864540b3476e3873c3328258b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298548/commits/102a33d30eb2bb015b264992d46beda33fdac58f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/release/default.nix | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+ pkgs/build-support/vm/test.nix | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/release/default.nix b/pkgs/build-support/release/default.nix
-index 1cc6a5812f1f..f5ab2db1a754 100644
---- a/pkgs/build-support/release/default.nix
-+++ b/pkgs/build-support/release/default.nix
-@@ -1,6 +1,24 @@
- { lib, pkgs }:
- 
--with pkgs;
+diff --git a/pkgs/build-support/vm/test.nix b/pkgs/build-support/vm/test.nix
+index ae6a10dea3b9..50dbfeb750be 100644
+--- a/pkgs/build-support/vm/test.nix
++++ b/pkgs/build-support/vm/test.nix
+@@ -1,5 +1,21 @@
+-with import ../../.. { };
+-with vmTools;
 +let
-+  inherit (lib) optionalString;
++  pkgs = import ../../.. { };
 +
 +  inherit (pkgs)
-+    autoconf
-+    automake
-+    checkinstall
-+    clang-analyzer
-+    cov-build
-+    enableGCOVInstrumentation
-+    lcov
-+    libtool
-+    makeGCOVReport
-+    runCommand
++    hello
++    patchelf
++    pcmanfm
 +    stdenv
-+    vmTools
-+    xz
++    ;
++
++  inherit (pkgs.vmTools)
++    buildRPM
++    diskImages
++    makeImageTestScript
++    runInLinuxImage
++    runInLinuxVM
 +    ;
 +in
  
- rec {
- 
-@@ -91,7 +109,7 @@ rec {
-       dontConfigure = true;
-       dontBuild = true;
- 
--      patchPhase = lib.optionalString isNixOS ''
-+      patchPhase = optionalString isNixOS ''
-         touch .update-on-nixos-rebuild
-       '';
+ {
  

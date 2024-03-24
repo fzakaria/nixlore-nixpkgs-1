@@ -1,27 +1,30 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "LennyLizowzskiy" <LennyLizowzskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csv2md: init at 1.3.0
-Date: Sun, 24 Mar 2024 21:47:13 +0000
-Message-ID: <298707.rc1536918244@nixpkgs.nixlore.dev>
-In-Reply-To: <298707.rc1536912513@nixpkgs.nixlore.dev>
-References: <298707@nixpkgs.nixlore.dev> <298707.rc1536912513@nixpkgs.nixlore.dev>
+Subject: Build failure: ytmdesktop
+Date: Sun, 24 Mar 2024 21:51:01 +0000
+Message-ID: <298748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298707#discussion_r1536918244
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298748
+X-GitHub-Login: LennyLizowzskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/csv2md/default.nix b/pkgs/development/python-modules/csv2md/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "lzakharov";
-> +    repo = "csv2md";
-> +    rev = "v${version}";
-> +    hash = "sha256-INwZRbyJmyDd5SV7PBdqUc/3FO91upTgaxBfP/Giaw4=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
+Project's repository no longer exist.
 
-How about `format = "setuptools";` and removing `propagatedBuildInputs` completely? Seems the cleanest but [manual](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md) doesn't mention it as possibility.
+https://github.com/ytmdesktop/ytmdesktop
+
+### Notify maintainers
+
+@lgcl 
+@khaneliman (last person to edit the derivation's definition)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298748

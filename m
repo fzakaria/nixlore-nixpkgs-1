@@ -1,74 +1,85 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] nagiosPlugins.check_systemd: format with nixfmt-rfc-style
-Date: Sun, 24 Mar 2024 22:43:46 +0000
-Message-ID: <298757.patch.bfe3013989b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] nagiosPlugins.check_zfs: format with nixfmt-rfc-style
+Date: Sun, 24 Mar 2024 22:43:47 +0000
+Message-ID: <298757.patch.1b96b4289ec4@nixpkgs.nixlore.dev>
 In-Reply-To: <298757@nixpkgs.nixlore.dev>
 References: <298757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/bfe3013989b96f1fa4665bd26974db3774e0ab43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/1b96b4289ec43563c0abdf88c907498dba42f732
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nagios-plugins/check_systemd/default.nix  | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ .../nagios-plugins/check_zfs/default.nix      | 36 ++++++++++---------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix
-index fe1500d53f54..8ca3de991cb1 100644
---- a/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix
-+++ b/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix
-@@ -1,4 +1,8 @@
--{ fetchFromGitHub, python3Packages, lib }:
+diff --git a/pkgs/servers/monitoring/nagios-plugins/check_zfs/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_zfs/default.nix
+index 0ec84722d201..bb0187543fc2 100644
+--- a/pkgs/servers/monitoring/nagios-plugins/check_zfs/default.nix
++++ b/pkgs/servers/monitoring/nagios-plugins/check_zfs/default.nix
+@@ -1,30 +1,34 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, python3
+-, zfs
+-, sudo
 +{
 +  fetchFromGitHub,
 +  lib,
-+  python3Packages,
-+}:
++  python3,
++  stdenv,
++  sudo,
++  zfs,
+ }:
  
- python3Packages.buildPythonApplication rec {
-   pname = "check_systemd";
-@@ -7,11 +11,13 @@ python3Packages.buildPythonApplication rec {
+ stdenv.mkDerivation rec {
+-  pname = "check_zfs";
++  pname = "check-zfs";
+   version = "2.0";
+ 
    src = fetchFromGitHub {
-     owner = "Josef-Friedrich";
-     repo = pname;
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     sha256 = "11sc0gycxzq1vfvin501jnwnky2ky6ns64yjiw8vq9vmkbf8nni6";
+     owner = "zlacelle";
+     repo = "nagios_check_zfs_linux";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     sha256 = "gPLCNt6hp4E94s9/PRgsnBN5XXQQ+s2MGcgRFeknXg4=";
    };
  
--  propagatedBuildInputs = with python3Packages; [ nagiosplugin ];
-+  dependencies = with python3Packages; [
-+    nagiosplugin
+-  buildInputs = [ python3 zfs sudo ];
++  buildInputs = [
++    python3
++    zfs
 +  ];
  
-   postInstall = ''
-     # check_systemd is only a broken stub calling check_systemd.py
-@@ -24,15 +30,18 @@ python3Packages.buildPythonApplication rec {
-     find test -name "*.py" -execdir sed -i "s@./check_systemd.py@$out/bin/check_systemd@" '{}' ";"
-     export PATH=$PATH:$out/bin
+   postPatch = ''
+     patchShebangs check_zfs.py
+     substituteInPlace check_zfs.py \
+-      --replace "'/usr/bin/sudo'" "'${sudo}/bin/sudo'" \
+-      --replace "'/sbin/zpool'" "'${zfs}/bin/zpool'" \
+-      --replace "'/sbin/zfs'" "'${zfs}/bin/zfs'"
++      --replace-fail "'/usr/bin/sudo'" "'${sudo}/bin/sudo'" \
++      --replace-fail "'/sbin/zpool'" "'${zfs}/bin/zpool'" \
++      --replace-fail "'/sbin/zfs'" "'${zfs}/bin/zfs'"
    '';
--  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
+ 
+   installPhase = ''
+@@ -35,11 +39,11 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
 -  meta = with lib; {
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+  ];
-+
 +  meta = {
-+    changelog = "https://github.com/Josef-Friedrich/check_systemd/releases";
-     description = "Nagios / Icinga monitoring plugin to check systemd for failed units";
-+    homepage = "https://github.com/Josef-Friedrich/check_systemd";
-+    license = lib.licenses.lgpl2Only;
-     mainProgram = "check_systemd";
--    inherit (src.meta) homepage;
--    changelog = "https://github.com/Josef-Friedrich/check_systemd/releases";
--    maintainers = with maintainers; [ symphorien ];
--    license = licenses.lgpl2Only;
--    platforms = platforms.linux;
-+    maintainers = with lib.maintainers; [ symphorien ];
-+    platforms = lib.platforms.linux;
+     description = "Check the health, capacity, fragmentation, and other things for use with Nagios monitoring";
+-    mainProgram = "check_zfs";
+     homepage = "https://github.com/zlacelle/nagios_check_zfs_linux";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ mariaa144 ];
++    license = lib.licenses.gpl3Only;
++    mainProgram = "check_zfs";
++    maintainers = with lib.maintainers; [ mariaa144 ];
    };
  }

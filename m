@@ -1,65 +1,34 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?rustup_error_:_rustc_:_=E2=80=9Ccannot_execute:_required_file_n?= =?utf-8?q?ot_found=E2=80=9D=3F?=
-Date: Sun, 24 Mar 2024 16:13:14 +0000
-Message-ID: <298671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchWithRocm: fix build
+Date: Sun, 24 Mar 2024 16:20:57 +0000
+Message-ID: <298609.c2016859392@nixpkgs.nixlore.dev>
+In-Reply-To: <298609@nixpkgs.nixlore.dev>
+References: <298609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298671
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298609#issuecomment-2016859392
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I installed https://search.nixos.org/packages#?channel=23.11&show=rustup&from=0&size=50&sort=relevance&type=packages&query=rustup
-like 
+I tried switching back to `rcomPackages_5`, and that succeeds at building `torch`, but my runtime test of running nanoGPT with `nix develop` fails at runtime:
 ```
-environment.systemPackages = [
-    pkgs.rustup
-  ];
+ (Triggered internally at /build/source/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:320.)
+  return node.target(*args, **kwargs)
+/tmp/nix-shell.XPsinF/tmpqculhp7v/main.c:2:10: fatal error: hip/hip_runtime.h: No such file or directory
+    2 | #include <hip/hip_runtime.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
+/tmp/nix-shell.XPsinF/tmpdyfzmrqg/main.c:2:10: fatal error: hip/hip_runtime.h: No such file or directory
+    2 | #include <hip/hip_runtime.h>
+      |          ^~~~~~~~~~~~~~~~~~~
+compilation terminated.
 ```
-and when I launch command to know version of rustc and cargo, I get the same error : “cannot execute: required file not found”
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install rustup as systemPackages
-2. launch `cargo --version` or `rustc --version`
-3. get the following result : 
+I can fix this like so (not sure if it should be in `torchWithRocm` or downstream:
 ```
-$ cargo --version
-bash: /home/thatoo/.cargo/bin/cargo : cannot execute: required file not found
-$ rustc --version
-bash: /home/thatoo/.cargo/bin/rustc : cannot execute: required file not found
+propagatedBuildInputs = [ pkgs.rocmPackages_5.hip-common ];
 ```
+But, then it's complaining about not finding `hip/hip_version.h`, ~and that file is there on the master branch of https://github.com/rocm/hip, but~ not in the version tagged as 5.7.1 tag.
 
-### Expected behavior
-Get an answer to these command like : 
-rustc x.y.z (abcabcabc yyyy-mm-dd)
-cargo x.y.z (abcabcabc yyyy-mm-dd)
-
-### Notify maintainers
-@Mic92 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.5541.56528ee42526`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/298671
+At the same time it does not seem like upstream torch supports ROCm 6.0 already.

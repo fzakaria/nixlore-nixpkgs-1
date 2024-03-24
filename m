@@ -1,41 +1,24 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akku: Add akkuPackages, introduce deps.toml
-Date: Sun, 24 Mar 2024 03:00:28 +0000
-Message-ID: <288691.c2016674873@nixpkgs.nixlore.dev>
-In-Reply-To: <288691@nixpkgs.nixlore.dev>
-References: <288691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: 1.44.0 -> 1.44.3
+Date: Sun, 24 Mar 2024 16:21:21 +0000
+Message-ID: <288620.c2016859493@nixpkgs.nixlore.dev>
+In-Reply-To: <288620@nixpkgs.nixlore.dev>
+References: <288620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288691#issuecomment-2016674873
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288620#issuecomment-2016859493
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates:
-I'm sorry for the extremely long wait. I got testing working somewhat well, but I have yet to write the docs. The most important libraries, such as chez-srfi, are tested successfully. However, there are still a bunch of build errors. Weird metadata merging stuff seems to be gone, but there are still problems with libraries that are not discovered during tests.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-```txt
-Total:  339
-fails: 103
-percent fail: 30 %
-percent built: 69 %
-meta: 3
-module not found: 25
-dependency failed: 57
-other: 18
-optimistic to fix: 46
-
-Total snow: 234
-fails: 61
-percent fail: 26 %
-percent built: 73 %
-meta: 1
-module not found: 18
-dependency failed: 40
-other: 2
-optimistic to fix: 21
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-288620-to-release-23.11 origin/release-23.11
+cd .worktree/backport-288620-to-release-23.11
+git switch --create backport-288620-to-release-23.11
+git cherry-pick -x 9d955937101c7a7a2109bdbbaa69b537638a2775
 ```
-
-Happy screenshot:
-![image](https://github.com/NixOS/nixpkgs/assets/40547702/4d754644-d05d-4189-9240-faafdff2ebae)

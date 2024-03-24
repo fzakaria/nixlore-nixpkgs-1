@@ -1,50 +1,38 @@
-From: "spitulax" <spitulax@users.noreply.github.com>
+From: "Bintang" <bintangadiputrapratama@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keymapper: 3.0.0 -> 3.5.3
-Date: Sun, 24 Mar 2024 10:11:03 +0000
-Message-ID: <298586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add spitulax
+Date: Sun, 24 Mar 2024 10:11:04 +0000
+Message-ID: <298586.patch.db9099eb19ab@nixpkgs.nixlore.dev>
+In-Reply-To: <298586@nixpkgs.nixlore.dev>
+References: <298586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298586/commits/db9099eb19ab351c13ab9a9b431b18e4bcbcd270
 X-GitHub-Login: spitulax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/houmain/keymapper/compare/3.0.0...3.5.3
-Changelog: https://github.com/houmain/keymapper/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298586
-base-commit: edeff1bd7d6adb42f66c1372b12078957eb23051
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8f0dca78eada..e51ed358fdd9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18439,6 +18439,15 @@
+     githubId = 950799;
+     name = "Tomasz Czyż";
+   };
++  spitulax = {
++    name = "Bintang Adiputra Pratama";
++    email = "bintangadiputrapratama@gmail.com";
++    github = "spitulax";
++    githubId = 96517350;
++    keys = [{
++      fingerprint = "652F FAAD 5CB8 AF1D 3F96  9521 929E D6C4 0414 D3F5";
++    }];
++  };
+   spoonbaker = {
+     github = "Spoonbaker";
+     githubId = 47164123;

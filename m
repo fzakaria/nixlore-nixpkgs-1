@@ -1,108 +1,68 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] nagiosPlugins.check_ssl_cert: format with nixfmt-rfc-style
-Date: Sun, 24 Mar 2024 22:43:49 +0000
-Message-ID: <298757.patch.1d8986b021e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] nagiosPlugins.check_systemd: 2.3.1 -> 4.1.0
+Date: Sun, 24 Mar 2024 22:43:50 +0000
+Message-ID: <298757.patch.e81cfdb20ba3@nixpkgs.nixlore.dev>
 In-Reply-To: <298757@nixpkgs.nixlore.dev>
 References: <298757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/1d8986b021e81fee962c6da835046d1ba0170ad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/e81cfdb20ba3d23a3bf326d80d904ec6b12103d9
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Josef-Friedrich/check_systemd/compare/v2.3.1...v4.1.0
 ---
- .../nagios-plugins/check_ssl_cert/default.nix | 65 ++++++++++++-------
- 1 file changed, 40 insertions(+), 25 deletions(-)
+ .../nagios-plugins/check_systemd/default.nix  | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-index a8043d57148a..c31f28dbfdc9 100644
---- a/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-+++ b/pkgs/servers/monitoring/nagios-plugins/check_ssl_cert/default.nix
-@@ -1,18 +1,19 @@
--{ lib
--, stdenv
--, bc
--, bind # host and dig binary
--, coreutils # date and timeout binary
--, curl
--, fetchFromGitHub
--, file
--, iproute2
--, makeWrapper
--, netcat-gnu
--, nmap
--, openssl
--, python3
--, which
-+{
-+  bc,
-+  bind,
-+  coreutils,
-+  curl,
-+  fetchFromGitHub,
-+  file,
-+  iproute2,
-+  lib,
-+  makeWrapper,
-+  netcat-gnu,
-+  nmap,
-+  openssl,
-+  python3,
-+  stdenv,
-+  which,
+diff --git a/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix
+index 8ca3de991cb1..40a7fb7a2f5c 100644
+--- a/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix
++++ b/pkgs/servers/monitoring/nagios-plugins/check_systemd/default.nix
+@@ -5,29 +5,32 @@
  }:
  
- stdenv.mkDerivation rec {
-@@ -26,9 +27,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-HVif2pjVumrf2YFSHbNiL9pfXy8XNeXHRgaIlx/Tzds=";
+ python3Packages.buildPythonApplication rec {
+-  pname = "check_systemd";
+-  version = "2.3.1";
++  pname = "check-systemd";
++  version = "4.1.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Josef-Friedrich";
+-    repo = pname;
++    repo = "check_systemd";
+     rev = "refs/tags/v${version}";
+-    sha256 = "11sc0gycxzq1vfvin501jnwnky2ky6ns64yjiw8vq9vmkbf8nni6";
++    hash = "sha256-1e1WtWRTmOxozuOP2ndfsozuiy9LCT/Lsvb+yKH+8eY=";
    };
  
--  nativeBuildInputs = [
--    makeWrapper
--  ];
-+  nativeBuildInputs = [ makeWrapper ];
++  postPatch = ''
++    substituteInPlace tests/test_argparse.py \
++      --replace-fail "./check_systemd.py" "check_systemd"
++  '';
++
++  build-system = with python3Packages; [
++    poetry-core
++  ];
++
+   dependencies = with python3Packages; [
+     nagiosplugin
+   ];
  
-   makeFlags = [
-     "DESTDIR=$(out)/bin"
-@@ -37,16 +36,32 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     wrapProgram $out/bin/check_ssl_cert \
--      --prefix PATH : "${lib.makeBinPath ([ openssl file which curl bc coreutils bind nmap netcat-gnu python3 ] ++ lib.optional stdenv.hostPlatform.isLinux iproute2) }"
-+      --prefix PATH : "${
-+        lib.makeBinPath (
-+          [
-+            bc
-+            bind # host and dig binary
-+            coreutils # date and timeout binary
-+            curl
-+            file
-+            netcat-gnu
-+            nmap
-+            openssl
-+            python3
-+            which
-+          ]
-+          ++ lib.optional stdenv.hostPlatform.isLinux iproute2
-+        )
-+      }"
+-  postInstall = ''
+-    # check_systemd is only a broken stub calling check_systemd.py
+-    mv $out/bin/check_systemd{.py,}
+-  '';
+-
+-  # the test scripts run ./check_systemd.py and check_systemd. Patch to
+-  # the installed, patchShebanged executable in $out/bin
++  # needs to be able to run check_systemd from PATH
+   preCheck = ''
+-    find test -name "*.py" -execdir sed -i "s@./check_systemd.py@$out/bin/check_systemd@" '{}' ";"
+     export PATH=$PATH:$out/bin
    '';
  
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/matteocorti/check_ssl_cert/releases/tag/v${version}";
-     description = "Nagios plugin to check the CA and validity of an X.509 certificate";
--    mainProgram = "check_ssl_cert";
-     homepage = "https://github.com/matteocorti/check_ssl_cert";
--    changelog = "https://github.com/matteocorti/check_ssl_cert/releases/tag/v${version}";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ fab ];
--    platforms = platforms.all;
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "check_ssl_cert";
-+    maintainers = with lib.maintainers; [ fab ];
-+    platforms = lib.platforms.all;
-   };
- }

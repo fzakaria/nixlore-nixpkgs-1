@@ -1,83 +1,51 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/modules: add `technitium-dns-server` tests
-Date: Sun, 24 Mar 2024 21:33:00 +0000
-Message-ID: <298742.patch.e7cc6269022c@nixpkgs.nixlore.dev>
-In-Reply-To: <298742@nixpkgs.nixlore.dev>
-References: <298742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.mozart-api: init at 3.4.1.8.2
+Date: Sun, 24 Mar 2024 21:33:17 +0000
+Message-ID: <298744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298742/commits/e7cc6269022c0430685c51a86b8b9b5d48e45126
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298744
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/technitium-dns-server.nix         | 21 +++++++++++++++++++
- .../te/technitium-dns-server/package.nix      |  5 +++++
- 3 files changed, 27 insertions(+)
- create mode 100644 nixos/tests/technitium-dns-server.nix
+Module for the Mozart platform API
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index cc8f5959f006..0069610b3f7d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -916,6 +916,7 @@ in {
-   tang = handleTest ./tang.nix {};
-   taskserver = handleTest ./taskserver.nix {};
-   tayga = handleTest ./tayga.nix {};
-+  technitium-dns-server = handleTest ./technitium-dns-server.nix {};
-   teeworlds = handleTest ./teeworlds.nix {};
-   telegraf = handleTest ./telegraf.nix {};
-   teleport = handleTest ./teleport.nix {};
-diff --git a/nixos/tests/technitium-dns-server.nix b/nixos/tests/technitium-dns-server.nix
-new file mode 100644
-index 000000000000..016c9d4ecead
---- /dev/null
-+++ b/nixos/tests/technitium-dns-server.nix
-@@ -0,0 +1,21 @@
-+import ./make-test-python.nix ({pkgs, lib, ...}:
-+{
-+  name = "technitium-dns-server";
-+
-+  nodes = {
-+    machine = {pkgs, ...}: {
-+      services.technitium-dns-server = {
-+        enable = true;
-+        openFirewall = true;
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    start_all()
-+    machine.wait_for_unit("technitium-dns-server.service")
-+    machine.wait_for_open_port(53)
-+  '';
-+
-+  meta.maintainers = with lib.maintainers; [ fabianrig ];
-+})
-diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
-index 774326ae9d1f..47ff83663d99 100644
---- a/pkgs/by-name/te/technitium-dns-server/package.nix
-+++ b/pkgs/by-name/te/technitium-dns-server/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   makeWrapper,
-   dotnet-sdk_8,
-+  nixosTests,
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "technitium-dns-server";
-@@ -35,6 +36,10 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) technitium-dns-server;
-+  };
-+
-   meta = {
-     changelog = "https://github.com/TechnitiumSoftware/DnsServer/blob/master/CHANGELOG.md";
-     description = "Authorative and Recursive DNS server for Privacy and Security";
+https://pypi.org/project/mozart-api
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298744
+base-commit: 04ac1fbe4db9cd0a6f843162493d21321bd2f4b1

@@ -1,38 +1,17 @@
-From: "aleksana" <me@aleksana.moe>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gabutdm: remove unused cmake dependency
-Date: Sun, 24 Mar 2024 15:31:27 +0000
-Message-ID: <298659.patch.876802f97c53@nixpkgs.nixlore.dev>
-In-Reply-To: <298659@nixpkgs.nixlore.dev>
-References: <298659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: fix a symlink and use a smaller rocm path
+Date: Sun, 24 Mar 2024 15:32:05 +0000
+Message-ID: <298575.c2016845666@nixpkgs.nixlore.dev>
+In-Reply-To: <298575@nixpkgs.nixlore.dev>
+References: <298575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298659/commits/876802f97c539b36510050e76b2fb1acebd6172b
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298575#issuecomment-2016845666
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/gabutdm/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+I meant other people testing that ollama correctly uses rocm on their machine (instead of falling back to cpu), which can't practically be tested in the cloud.
 
-diff --git a/pkgs/applications/networking/gabutdm/default.nix b/pkgs/applications/networking/gabutdm/default.nix
-index 0cd0985e840c..cb587ea7f093 100644
---- a/pkgs/applications/networking/gabutdm/default.nix
-+++ b/pkgs/applications/networking/gabutdm/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
- , meson
- , pkg-config
--, cmake
- , ninja
- , vala
- , wrapGAppsHook4
-@@ -32,7 +31,6 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     meson
-     pkg-config
--    cmake
-     ninja
-     vala
-     wrapGAppsHook4
+if you mean `ollama.passthru.tests`, that should have errored on all systems if the nixos tests ran. `nix-build -A ollama.passthru.tests` correctly returns an error when building #296309 locally, but ofborg was all green. So I don't think it's running the nixos service test.

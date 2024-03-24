@@ -1,17 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rutabaga_gfx: fix build on Darwin
-Date: Sun, 24 Mar 2024 19:44:48 +0000
-Message-ID: <298441.c2016923015@nixpkgs.nixlore.dev>
-In-Reply-To: <298441@nixpkgs.nixlore.dev>
-References: <298441@nixpkgs.nixlore.dev>
+Date: Sun, 24 Mar 2024 19:45:04 +0000
+Message-ID: <298441.rc1536898979@nixpkgs.nixlore.dev>
+In-Reply-To: <298441.rc1536890600@nixpkgs.nixlore.dev>
+References: <298441@nixpkgs.nixlore.dev> <298441.rc1536890600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298441#issuecomment-2016923015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298441#discussion_r1536898979
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I looked at submitting the rutabaga_gfx change, but they require signing a CLA, which I’m generally disinclined to do.
+> diff --git a/pkgs/development/libraries/rutabaga_gfx/default.nix b/pkgs/development/libraries/rutabaga_gfx/default.nix
+> @@ -29,15 +30,27 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  ]);
+> +  buildInputs =
+> +    lib.optionals stdenv.isDarwin [ libiconv ]
+> +    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform gfxstream) ([
+> +      aemu
+> +      gfxstream
+> +    ]
+> +    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libdrm) [
 
-Good attitude.  That's fine by me.
+Well, any of it?

@@ -1,85 +1,75 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] nagiosPlugins.check_zfs: format with nixfmt-rfc-style
-Date: Sun, 24 Mar 2024 22:43:47 +0000
-Message-ID: <298757.patch.1b96b4289ec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] nagiosPlugins.check_smartmon: format with nixfmt-rfc-style
+Date: Sun, 24 Mar 2024 22:43:48 +0000
+Message-ID: <298757.patch.96cf86c9bc8b@nixpkgs.nixlore.dev>
 In-Reply-To: <298757@nixpkgs.nixlore.dev>
 References: <298757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/1b96b4289ec43563c0abdf88c907498dba42f732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757/commits/96cf86c9bc8bf9714771778084f81ca67ccae58f
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nagios-plugins/check_zfs/default.nix      | 36 ++++++++++---------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ .../nagios-plugins/check_smartmon/default.nix | 27 ++++++++++---------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/nagios-plugins/check_zfs/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_zfs/default.nix
-index 0ec84722d201..bb0187543fc2 100644
---- a/pkgs/servers/monitoring/nagios-plugins/check_zfs/default.nix
-+++ b/pkgs/servers/monitoring/nagios-plugins/check_zfs/default.nix
-@@ -1,30 +1,34 @@
+diff --git a/pkgs/servers/monitoring/nagios-plugins/check_smartmon/default.nix b/pkgs/servers/monitoring/nagios-plugins/check_smartmon/default.nix
+index ddf13f97a58c..6d658b00803c 100644
+--- a/pkgs/servers/monitoring/nagios-plugins/check_smartmon/default.nix
++++ b/pkgs/servers/monitoring/nagios-plugins/check_smartmon/default.nix
+@@ -1,18 +1,19 @@
 -{ lib
 -, stdenv
 -, fetchFromGitHub
 -, python3
--, zfs
--, sudo
+-, smartmontools
 +{
 +  fetchFromGitHub,
 +  lib,
 +  python3,
++  smartmontools,
 +  stdenv,
-+  sudo,
-+  zfs,
  }:
  
  stdenv.mkDerivation rec {
--  pname = "check_zfs";
-+  pname = "check-zfs";
-   version = "2.0";
+-  pname = "check_smartmon";
++  pname = "check-smartmon";
+   version = "1.0.1";
  
    src = fetchFromGitHub {
-     owner = "zlacelle";
-     repo = "nagios_check_zfs_linux";
--    rev = version;
+-    owner  = "driehuis";
+-    repo   = "Nagios_check_smartmon";
+-    rev    = version;
++    owner = "driehuis";
++    repo = "Nagios_check_smartmon";
 +    rev = "refs/tags/${version}";
-     sha256 = "gPLCNt6hp4E94s9/PRgsnBN5XXQQ+s2MGcgRFeknXg4=";
+     sha256 = "tiIeFiHdDgqoeznk9XdCE7owIMnnsQ0fmtj8foFoUD8=";
    };
  
--  buildInputs = [ python3 zfs sudo ];
-+  buildInputs = [
-+    python3
-+    zfs
-+  ];
- 
+@@ -24,7 +25,7 @@ stdenv.mkDerivation rec {
    postPatch = ''
-     patchShebangs check_zfs.py
-     substituteInPlace check_zfs.py \
--      --replace "'/usr/bin/sudo'" "'${sudo}/bin/sudo'" \
--      --replace "'/sbin/zpool'" "'${zfs}/bin/zpool'" \
--      --replace "'/sbin/zfs'" "'${zfs}/bin/zfs'"
-+      --replace-fail "'/usr/bin/sudo'" "'${sudo}/bin/sudo'" \
-+      --replace-fail "'/sbin/zpool'" "'${zfs}/bin/zpool'" \
-+      --replace-fail "'/sbin/zfs'" "'${zfs}/bin/zfs'"
+     patchShebangs check_smartmon.py
+     substituteInPlace check_smartmon.py \
+-      --replace '"/usr/sbin/smartctl"' '"${smartmontools}/bin/smartctl"'
++      --replace-fail '"/usr/sbin/smartctl"' '"${smartmontools}/bin/smartctl"'
    '';
  
    installPhase = ''
-@@ -35,11 +39,11 @@ stdenv.mkDerivation rec {
+@@ -33,11 +34,11 @@ stdenv.mkDerivation rec {
      runHook postInstall
    '';
  
 -  meta = with lib; {
 +  meta = {
-     description = "Check the health, capacity, fragmentation, and other things for use with Nagios monitoring";
--    mainProgram = "check_zfs";
-     homepage = "https://github.com/zlacelle/nagios_check_zfs_linux";
--    license = licenses.gpl3Only;
+     description = "Nagios-Plugin that uses smartmontools to check disk health status and temperature";
+     mainProgram = "check_smartmon";
+     homepage = "https://github.com/driehuis/Nagios_check_smartmon";
+-    license = licenses.gpl2Plus;
 -    maintainers = with maintainers; [ mariaa144 ];
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "check_zfs";
++    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ mariaa144 ];
    };
  }

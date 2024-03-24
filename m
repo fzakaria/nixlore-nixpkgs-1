@@ -1,52 +1,339 @@
-From: "raph-rc" <raph-rc@users.noreply.github.com>
+From: =?utf-8?q?Rapha=C3=ABl_Christin?= <70120121+raphaelchristin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] espanso: from 2.1.8 -> 2.2.1
-Date: Sun, 24 Mar 2024 04:03:53 +0000
-Message-ID: <298530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] espanso: from 2.1.8 -> 2.2.1
+Date: Sun, 24 Mar 2024 04:03:54 +0000
+Message-ID: <298530.patch.6da354d43089@nixpkgs.nixlore.dev>
+In-Reply-To: <298530@nixpkgs.nixlore.dev>
+References: <298530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298530/commits/6da354d43089176d8745cf631799e385c08a8c0f
 X-GitHub-Login: raph-rc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation: bump version, 2.2.1 fixes bug that prevents the service from running on wayland.
+Motivation: bump version, 2.2.1 fixes bug that prevents the service from
+running on wayland.
 Release notes: https://github.com/espanso/espanso/releases/tag/v2.2.1
-
-## Description of changes
-
-Update espanso from version 2.1.8 to 2.2.1. Changed version and sha256 hash.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/espanso/default.nix | 295 ++++++++++---------
+ 1 file changed, 155 insertions(+), 140 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298530
-base-commit: 39255d5447465e20392a03af2944626fb4e51fe4
+diff --git a/pkgs/applications/office/espanso/default.nix b/pkgs/applications/office/espanso/default.nix
+index 1b02f3be80ec..a78b7d3aa854 100644
+--- a/pkgs/applications/office/espanso/default.nix
++++ b/pkgs/applications/office/espanso/default.nix
+@@ -1,158 +1,173 @@
+-{ lib
+-, coreutils
+-, fetchFromGitHub
+-, rustPlatform
+-, pkg-config
+-, extra-cmake-modules
+-, dbus
+-, libX11
+-, libXi
+-, libXtst
+-, libnotify
+-, libxkbcommon
+-, openssl
+-, xclip
+-, xdotool
+-, setxkbmap
+-, wl-clipboard
+-, wxGTK32
+-, makeWrapper
+-, stdenv
+-, AppKit
+-, Cocoa
+-, Foundation
+-, IOKit
+-, Kernel
+-, AVFoundation
+-, Carbon
+-, QTKit
+-, AVKit
+-, WebKit
+-, waylandSupport ? false
+-, x11Support ? stdenv.isLinux
+-, testers
+-, espanso
++{
++  lib,
++  coreutils,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  extra-cmake-modules,
++  dbus,
++  libX11,
++  libXi,
++  libXtst,
++  libnotify,
++  libxkbcommon,
++  openssl,
++  xclip,
++  xdotool,
++  setxkbmap,
++  wl-clipboard,
++  wxGTK32,
++  makeWrapper,
++  stdenv,
++  AppKit,
++  Cocoa,
++  Foundation,
++  IOKit,
++  Kernel,
++  AVFoundation,
++  Carbon,
++  QTKit,
++  AVKit,
++  WebKit,
++  waylandSupport ? false,
++  x11Support ? stdenv.isLinux,
++  testers,
++  espanso,
+ }:
+ # espanso does not support building with both X11 and Wayland support at the same time
+ assert stdenv.isLinux -> x11Support != waylandSupport;
+ assert stdenv.isDarwin -> !x11Support;
+ assert stdenv.isDarwin -> !waylandSupport;
+-rustPlatform.buildRustPackage rec {
+-  pname = "espanso";
+-  version = "2.1.8";
++  rustPlatform.buildRustPackage rec {
++    pname = "espanso";
++    version = "2.2.1";
+ 
+-  src = fetchFromGitHub {
+-    owner = "espanso";
+-    repo = "espanso";
+-    rev = "v${version}";
+-    hash = "sha256-5TUo5B1UZZARgTHbK2+520e3mGZkZ5tTez1qvZvMnxs=";
+-  };
++    src = fetchFromGitHub {
++      owner = "espanso";
++      repo = "espanso";
++      rev = "v${version}";
++      hash = "sha256-41oF7aBxCy+Vbm1Tbx2qMkdywxVJpnH/kmKMtpgvWwc=";
++    };
+ 
+-  cargoLock = {
+-    lockFile = ./Cargo.lock;
+-    outputHashes = {
+-      "yaml-rust-0.4.6" = "sha256-wXFy0/s4y6wB3UO19jsLwBdzMy7CGX4JoUt5V6cU7LU=";
++    cargoLock = {
++      lockFile = ./Cargo.lock;
++      outputHashes = {
++        "yaml-rust-0.4.6" = "sha256-wXFy0/s4y6wB3UO19jsLwBdzMy7CGX4JoUt5V6cU7LU=";
++      };
+     };
+-  };
+ 
+-  cargoPatches = lib.optionals stdenv.isDarwin [
+-    ./inject-wx-on-darwin.patch
+-  ];
++    cargoPatches = lib.optionals stdenv.isDarwin [
++      ./inject-wx-on-darwin.patch
++    ];
+ 
+-  nativeBuildInputs = [
+-    extra-cmake-modules
+-    pkg-config
+-    makeWrapper
+-    wxGTK32
+-  ];
++    nativeBuildInputs = [
++      extra-cmake-modules
++      pkg-config
++      makeWrapper
++      wxGTK32
++    ];
+ 
+-  # Ref: https://github.com/espanso/espanso/blob/78df1b704fe2cc5ea26f88fdc443b6ae1df8a989/scripts/build_binary.rs#LL49C3-L62C4
+-  buildNoDefaultFeatures = true;
+-  buildFeatures = [
+-    "modulo"
+-  ] ++ lib.optionals waylandSupport[
+-    "wayland"
+-  ] ++ lib.optionals stdenv.isLinux [
+-    "vendored-tls"
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    "native-tls"
+-  ];
++    # Ref: https://github.com/espanso/espanso/blob/78df1b704fe2cc5ea26f88fdc443b6ae1df8a989/scripts/build_binary.rs#LL49C3-L62C4
++    buildNoDefaultFeatures = true;
++    buildFeatures =
++      [
++        "modulo"
++      ]
++      ++ lib.optionals waylandSupport [
++        "wayland"
++      ]
++      ++ lib.optionals stdenv.isLinux [
++        "vendored-tls"
++      ]
++      ++ lib.optionals stdenv.isDarwin [
++        "native-tls"
++      ];
+ 
+-  buildInputs = [
+-    wxGTK32
+-  ] ++ lib.optionals stdenv.isLinux [
+-    openssl
+-    dbus
+-    libnotify
+-    libxkbcommon
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    AppKit
+-    Cocoa
+-    Foundation
+-    IOKit
+-    Kernel
+-    AVFoundation
+-    Carbon
+-    QTKit
+-    AVKit
+-    WebKit
+-  ] ++ lib.optionals waylandSupport [
+-    wl-clipboard
+-  ] ++ lib.optionals x11Support [
+-    libXi
+-    libXtst
+-    libX11
+-    xclip
+-    xdotool
+-  ];
++    buildInputs =
++      [
++        wxGTK32
++      ]
++      ++ lib.optionals stdenv.isLinux [
++        openssl
++        dbus
++        libnotify
++        libxkbcommon
++      ]
++      ++ lib.optionals stdenv.isDarwin [
++        AppKit
++        Cocoa
++        Foundation
++        IOKit
++        Kernel
++        AVFoundation
++        Carbon
++        QTKit
++        AVKit
++        WebKit
++      ]
++      ++ lib.optionals waylandSupport [
++        wl-clipboard
++      ]
++      ++ lib.optionals x11Support [
++        libXi
++        libXtst
++        libX11
++        xclip
++        xdotool
++      ];
+ 
+-  postPatch = lib.optionalString stdenv.isDarwin ''
+-    substituteInPlace scripts/create_bundle.sh \
+-      --replace target/mac/ $out/Applications/ \
+-      --replace /bin/echo ${coreutils}/bin/echo
+-    patchShebangs scripts/create_bundle.sh
+-    substituteInPlace espanso/src/res/macos/Info.plist \
+-      --replace "<string>espanso</string>" "<string>${placeholder "out"}/Applications/Espanso.app/Contents/MacOS/espanso</string>"
+-    substituteInPlace espanso/src/res/macos/com.federicoterzi.espanso.plist \
+-      --replace "<string>/Applications/Espanso.app/Contents/MacOS/espanso</string>" "<string>${placeholder "out"}/Applications/Espanso.app/Contents/MacOS/espanso</string>" \
+-      --replace "<string>/usr/bin" "<string>${placeholder "out"}/bin:/usr/bin"
+-    substituteInPlace espanso/src/path/macos.rs  espanso/src/path/linux.rs \
+-      --replace '"/usr/local/bin/espanso"' '"${placeholder "out"}/bin/espanso"'
+-  '';
++    postPatch = lib.optionalString stdenv.isDarwin ''
++      substituteInPlace scripts/create_bundle.sh \
++        --replace target/mac/ $out/Applications/ \
++        --replace /bin/echo ${coreutils}/bin/echo
++      patchShebangs scripts/create_bundle.sh
++      substituteInPlace espanso/src/res/macos/Info.plist \
++        --replace "<string>espanso</string>" "<string>${placeholder "out"}/Applications/Espanso.app/Contents/MacOS/espanso</string>"
++      substituteInPlace espanso/src/res/macos/com.federicoterzi.espanso.plist \
++        --replace "<string>/Applications/Espanso.app/Contents/MacOS/espanso</string>" "<string>${placeholder "out"}/Applications/Espanso.app/Contents/MacOS/espanso</string>" \
++        --replace "<string>/usr/bin" "<string>${placeholder "out"}/bin:/usr/bin"
++      substituteInPlace espanso/src/path/macos.rs  espanso/src/path/linux.rs \
++        --replace '"/usr/local/bin/espanso"' '"${placeholder "out"}/bin/espanso"'
++    '';
+ 
+-  # Some tests require networking
+-  doCheck = false;
++    # Some tests require networking
++    doCheck = false;
+ 
+-  postInstall = if stdenv.isDarwin then ''
+-    EXEC_PATH=$out/bin/espanso BUILD_ARCH=current ${stdenv.shell} ./scripts/create_bundle.sh
+-  '' else ''
+-    wrapProgram $out/bin/espanso \
+-      --prefix PATH : ${lib.makeBinPath (
+-        lib.optionals stdenv.isLinux [
+-          libnotify
+-          setxkbmap
+-        ] ++ lib.optionals waylandSupport [
+-          wl-clipboard
+-        ] ++ lib.optionals x11Support [
+-          xclip
+-        ]
+-      )}
+-  '';
++    postInstall =
++      if stdenv.isDarwin
++      then ''
++        EXEC_PATH=$out/bin/espanso BUILD_ARCH=current ${stdenv.shell} ./scripts/create_bundle.sh
++      ''
++      else ''
++        wrapProgram $out/bin/espanso \
++          --prefix PATH : ${lib.makeBinPath (
++          lib.optionals stdenv.isLinux [
++            libnotify
++            setxkbmap
++          ]
++          ++ lib.optionals waylandSupport [
++            wl-clipboard
++          ]
++          ++ lib.optionals x11Support [
++            xclip
++          ]
++        )}
++      '';
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = espanso;
+-  };
++    passthru.tests.version = testers.testVersion {
++      package = espanso;
++    };
+ 
+-  meta = with lib; {
+-    description = "Cross-platform Text Expander written in Rust";
+-    mainProgram = "espanso";
+-    homepage = "https://espanso.org";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ kimat thehedgeh0g ];
+-    platforms = platforms.unix;
++    meta = with lib; {
++      description = "Cross-platform Text Expander written in Rust";
++      mainProgram = "espanso";
++      homepage = "https://espanso.org";
++      license = licenses.gpl3Plus;
++      maintainers = with maintainers; [kimat thehedgeh0g];
++      platforms = platforms.unix;
+ 
+-    longDescription = ''
+-      Espanso detects when you type a keyword and replaces it while you're typing.
+-    '';
+-  };
+-}
++      longDescription = ''
++        Espanso detects when you type a keyword and replaces it while you're typing.
++      '';
++    };
++  }

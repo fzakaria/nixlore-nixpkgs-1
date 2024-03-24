@@ -1,15 +1,17 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.inflections: Unbreak
-Date: Sun, 24 Mar 2024 10:46:44 +0000
-Message-ID: <298337.c2016768028@nixpkgs.nixlore.dev>
-In-Reply-To: <298337@nixpkgs.nixlore.dev>
-References: <298337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kdePackages.discover: disable PackageKit backend
+Date: Sun, 24 Mar 2024 10:58:07 +0000
+Message-ID: <298555.r1956525165@nixpkgs.nixlore.dev>
+In-Reply-To: <298555@nixpkgs.nixlore.dev>
+References: <298555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298337#issuecomment-2016768028
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298555#pullrequestreview-1956525165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann can you take a look at this one as well? :) This makes the `inflections` package work by jailbreaking it
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

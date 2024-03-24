@@ -1,27 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_18: init
-Date: Sun, 24 Mar 2024 22:55:43 +0000
-Message-ID: <296284.rc1536930174@nixpkgs.nixlore.dev>
-In-Reply-To: <296284.rc1536829503@nixpkgs.nixlore.dev>
-References: <296284@nixpkgs.nixlore.dev> <296284.rc1536829503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.74 -> 0.0.76
+Date: Sun, 24 Mar 2024 22:56:35 +0000
+Message-ID: <296230.closed.1711320995@nixpkgs.nixlore.dev>
+In-Reply-To: <296230@nixpkgs.nixlore.dev>
+References: <296230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296284#discussion_r1536930174
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296230
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/18/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/18/llvm/gnu-install-dirs.patch
-> @@ -0,0 +1,137 @@
-> [...]
-> +   endforeach()
-> + 
-> +   if( APPLE )
-> +-    set(ocaml_rpath "@executable_path/../../../lib${LLVM_LIBDIR_SUFFIX}")
-> ++    set(ocaml_rpath "@executable_path/../../../${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}")
-> +   elseif( UNIX )
-> +-    set(ocaml_rpath "\\$ORIGIN/../../../lib${LLVM_LIBDIR_SUFFIX}")
-> ++    set(ocaml_rpath "\\$ORIGIN/../../../${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}")
-
-Done
+Closed without merging.

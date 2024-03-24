@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfoundry-cli: 8.7.8 -> 8.7.9
-Date: Sun, 24 Mar 2024 11:21:57 +0000
-Message-ID: <298606.patch.f182ef3a4f77@nixpkgs.nixlore.dev>
-In-Reply-To: <298606@nixpkgs.nixlore.dev>
-References: <298606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib60870: init at 2.3.2
+Date: Sun, 24 Mar 2024 11:26:45 +0000
+Message-ID: <298583.rc1536793039@nixpkgs.nixlore.dev>
+In-Reply-To: <298583.rc1536787616@nixpkgs.nixlore.dev>
+References: <298583@nixpkgs.nixlore.dev> <298583.rc1536787616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298606/commits/f182ef3a4f7735594d7b46dfa000878d5aaa2611
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298583#discussion_r1536793039
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/cloudfoundry-cli/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/li/lib60870/package.nix b/pkgs/by-name/li/lib60870/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  preConfigure = "cd lib60870-C";
+> +
+> +  meta = with lib; {
+> +    description = "Implementation of the IEC 60870-5-101/104 protocol";
+> +    homepage = "https://libiec61850.com/";
+> +    license = licenses.gpl3;
 
-diff --git a/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix b/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
-index 5f1259b351b8..bd640845331f 100644
---- a/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/cloudfoundry-cli/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "cloudfoundry-cli";
--  version = "8.7.8";
-+  version = "8.7.9";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-86FY7SfVZ9aEC72VP7KWj3p+wbAyLXLYtugP+Iv0G80=";
-+    sha256 = "sha256-uFYeiw2hdX25mUBdudNCC4ZuFEoWyfghWmQR8IsQy+w=";
-   };
--  vendorHash = "sha256-Y46d8g4KoS5DjMMnX8YjgJYg6ax891vlgH9INZZflJI=";
-+  vendorHash = "sha256-lvSo8kl2du6Sv7zY3uheXaO6Qg+nblW0jpp2q8+1vyk=";
- 
-   subPackages = [ "." ];
- 
+Thanks. Addressed in e1370a466ca9174fe8ba5f699321d4db48dfefb4

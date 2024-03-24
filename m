@@ -1,48 +1,58 @@
-From: "krntz" <krntz@users.noreply.github.com>
+From: "Amandus Krantz" <krantz.amandus@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] super-slicer: fix build
-Date: Sun, 24 Mar 2024 15:11:49 +0000
-Message-ID: <298652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] super-slicer: fix build
+Date: Sun, 24 Mar 2024 15:11:50 +0000
+Message-ID: <298652.patch.ac84631a7ddd@nixpkgs.nixlore.dev>
+In-Reply-To: <298652@nixpkgs.nixlore.dev>
+References: <298652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298652/commits/ac84631a7dddaec014c39701e27a5722e195a8d8
 X-GitHub-Login: krntz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added patch fixing build issue after cgal bump in #292492. Fixes #294114
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+cgal bump in #292492 broke the build
 ---
+ .../misc/prusa-slicer/meshboolean-const.patch | 19 +++++++++++++++++++
+ .../misc/prusa-slicer/super-slicer.nix        |  1 +
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/applications/misc/prusa-slicer/meshboolean-const.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298652
-base-commit: 2735b578a86297de1f030f07a4763669b7ddbeb1
+diff --git a/pkgs/applications/misc/prusa-slicer/meshboolean-const.patch b/pkgs/applications/misc/prusa-slicer/meshboolean-const.patch
+new file mode 100644
+index 000000000000..7013314779d4
+--- /dev/null
++++ b/pkgs/applications/misc/prusa-slicer/meshboolean-const.patch
+@@ -0,0 +1,19 @@
++diff --git a/src/libslic3r/MeshBoolean.cpp b/src/libslic3r/MeshBoolean.cpp
++index 31fdc35..32acbf8 100644
++--- a/src/libslic3r/MeshBoolean.cpp
+++++ b/src/libslic3r/MeshBoolean.cpp
++@@ -147,12 +147,12 @@ template<class _Mesh> TriangleMesh cgal_to_triangle_mesh(const _Mesh &cgalmesh)
++     const auto &vertices = cgalmesh.vertices();
++     int vsize = int(vertices.size());
++ 
++-    for (auto &vi : vertices) {
+++    for (const auto &vi : vertices) {
++         auto &v = cgalmesh.point(vi); // Don't ask...
++         its.vertices.emplace_back(to_vec3f(v));
++     }
++ 
++-    for (auto &face : faces) {
+++    for (const auto &face : faces) {
++         auto vtc = cgalmesh.vertices_around_face(cgalmesh.halfedge(face));
++ 
++         int i = 0;
+diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+index 63e547619696..218fe6f96bf3 100644
+--- a/pkgs/applications/misc/prusa-slicer/super-slicer.nix
++++ b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+@@ -16,6 +16,7 @@ let
+       ];
+       sha256 = "sha256-v0q2MhySayij7+qBTE5q01IOq/DyUcWnjpbzB/AV34c=";
+     })
++    ./meshboolean-const.patch
+   ];
+ 
+   versions = {

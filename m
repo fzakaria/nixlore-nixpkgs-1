@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] budgie.budgie-desktop: Use libxfce4windowing 4.19.3
-Date: Mon, 25 Mar 2024 12:46:37 +0000
-Message-ID: <298673.merged.1711370797@nixpkgs.nixlore.dev>
-In-Reply-To: <298673@nixpkgs.nixlore.dev>
-References: <298673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.13.1 -> 0.13.2
+Date: Mon, 25 Mar 2024 12:56:11 +0000
+Message-ID: <298786.c2017941959@nixpkgs.nixlore.dev>
+In-Reply-To: <298786@nixpkgs.nixlore.dev>
+References: <298786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298673
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298786#issuecomment-2017941959
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c726225724e681b3626acc941c6f95d2b0602087.
+Seems to work properly on Linux.

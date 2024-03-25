@@ -1,40 +1,26 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam: fix merging of extraEnv with extest enabled
-Date: Mon, 25 Mar 2024 22:39:08 +0000
-Message-ID: <299036.patch.942a38157323@nixpkgs.nixlore.dev>
-In-Reply-To: <299036@nixpkgs.nixlore.dev>
-References: <299036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ffmpeg: some clean up of nvidia stuff and some general improvements
+Date: Mon, 25 Mar 2024 22:41:41 +0000
+Message-ID: <299009.rc1538326235@nixpkgs.nixlore.dev>
+In-Reply-To: <299009.patch.984c056f8622@nixpkgs.nixlore.dev>
+References: <299009@nixpkgs.nixlore.dev> <299009.patch.984c056f8622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299036/commits/942a3815732370d7609a74600c3dbd85de49e7bc
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299009#discussion_r1538326235
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/steam.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -91,7 +93,7 @@
+>  , withSsh ? withHeadlessDeps # SFTP protocol
+>  , withSvg ? withFullDeps # SVG protocol
+>  , withSvtav1 ? withHeadlessDeps && !stdenv.isAarch64 && !stdenv.hostPlatform.isMinGW # AV1 encoder/decoder (focused on speed and correctness)
+> -, withTensorflow ? false # Tensorflow dnn backend support
+> +, withTensorflow ? false # Tensorflow dnn backend support # Increases closure size by ~390 MiB
 
-diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-index c93a34f61849..bab9bf8107b6 100644
---- a/nixos/modules/programs/steam.nix
-+++ b/nixos/modules/programs/steam.nix
-@@ -45,6 +45,8 @@ in {
-       apply = steam: steam.override (prev: {
-         extraEnv = (lib.optionalAttrs (cfg.extraCompatPackages != [ ]) {
-           STEAM_EXTRA_COMPAT_TOOLS_PATHS = makeSearchPathOutput "steamcompattool" "" cfg.extraCompatPackages;
-+        }) // (optionalAttrs cfg.extest.enable {
-+          LD_PRELOAD = "${pkgs.pkgsi686Linux.extest}/lib/libextest.so";
-         }) // (prev.extraEnv or {});
-         extraLibraries = pkgs: let
-           prevLibs = if prev ? extraLibraries then prev.extraLibraries pkgs else [ ];
-@@ -59,8 +61,6 @@ in {
-           # use the setuid wrapped bubblewrap
-           bubblewrap = "${config.security.wrapperDir}/..";
-         };
--      } // optionalAttrs cfg.extest.enable {
--        extraEnv.LD_PRELOAD = "${pkgs.pkgsi686Linux.extest}/lib/libextest.so";
-       });
-       description = lib.mdDoc ''
-         The Steam package to use. Additional libraries are added from the system
+```suggestion
+, withTensorflow ? false # Tensorflow dnn backend support (increases closure size by ~390 MiB)
+```
+I think this is better.

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlauncher: 3.4.35.4 -> 3.4.35.9
-Date: Mon, 25 Mar 2024 10:16:48 +0000
-Message-ID: <296515.merged.1711361808@nixpkgs.nixlore.dev>
-In-Reply-To: <296515@nixpkgs.nixlore.dev>
-References: <296515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] haskellPackages: update stackage and hackage
+Date: Mon, 25 Mar 2024 12:38:42 +0000
+Message-ID: <296524.c2017911126@nixpkgs.nixlore.dev>
+In-Reply-To: <296524@nixpkgs.nixlore.dev>
+References: <296524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296515
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296524#issuecomment-2017911126
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3015f9e91bb47264ea8272a1ccc7a4e4e51163fe.
+I think the [cpython failure on ARM](https://hydra.nixos.org/build/253695083/nixlog/1) has no trivial fix, c2hs chokes on a glibc header. Can I mark the package broken just on ARM by `markBroken` in `configuration-arm.nix` or is there another preferred way?

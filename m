@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puncia: init at 0.15-unstable-2024-03-23
-Date: Mon, 25 Mar 2024 12:15:48 +0000
-Message-ID: <298900.c2017872036@nixpkgs.nixlore.dev>
-In-Reply-To: <298900@nixpkgs.nixlore.dev>
-References: <298900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionshare: 2.6.1 -> 2.6.2
+Date: Mon, 25 Mar 2024 12:16:10 +0000
+Message-ID: <298869.r1957590941@nixpkgs.nixlore.dev>
+In-Reply-To: <298869@nixpkgs.nixlore.dev>
+References: <298869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298900#issuecomment-2017872036
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298869#pullrequestreview-1957590941
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+builds an runs
 
-- puncia
-- puncia.dist
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>

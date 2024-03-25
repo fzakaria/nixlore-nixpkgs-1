@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stackit-cli: init at 0.1.0-prerelease.2
-Date: Mon, 25 Mar 2024 19:44:47 +0000
-Message-ID: <297245.rc1538145486@nixpkgs.nixlore.dev>
-In-Reply-To: <297245.rc1536660769@nixpkgs.nixlore.dev>
-References: <297245@nixpkgs.nixlore.dev> <297245.rc1536660769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra_unstable: 2023-12-24 -> 2024-03-08, use nix_2_20
+Date: Mon, 25 Mar 2024 19:54:03 +0000
+Message-ID: <297392.c2018796056@nixpkgs.nixlore.dev>
+In-Reply-To: <297392@nixpkgs.nixlore.dev>
+References: <297392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297245#discussion_r1538145486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297392#issuecomment-2018796056
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    #   --bash <($out/bin/stackit completion bash) \
-> +    #   --zsh  <($out/bin/stackit completion zsh)  \
-> +    #   --fish <($out/bin/stackit completion fish)
-> +  '';
-> +
-> +  postFixup = ''
-> +    wrapProgram $out/bin/stackit \
-> +      --prefix PATH : ${lib.makeBinPath [ less xdg-utils ]}
+I'm seeing this on my machine sometimes, when builds appear to have failed or are in progress:
 
-Shouldn't hurt and make things easier
+```
+Mar 25 07:44:09 nixos-asus hydra-server[2549]: [error] Couldn't render template "undef error - DBIx::Class::SQLMaker::ClassicExtensions::puke(): Fatal: NULL-within-IN not implemented: The upcoming SQL::Abstract::Classic 2.0 will emit the logically correct SQL instead of raising this exception. at /nix/store/bm7y731g67mf872ab4mnnsrx9cgn94gj-hydra-unstable-2024-03-08_nix_2_20/libexec/hydra/lib/Hydra/Helper/Nix.pm line 190
+```
+
+Not sure what's up with that.

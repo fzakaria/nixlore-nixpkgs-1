@@ -1,17 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.440.1 -> 2.440.2
-Date: Mon, 25 Mar 2024 21:13:11 +0000
-Message-ID: <297514.r1958795409@nixpkgs.nixlore.dev>
-In-Reply-To: <297514@nixpkgs.nixlore.dev>
-References: <297514@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ddcci-driver
+Date: Mon, 25 Mar 2024 21:57:54 +0000
+Message-ID: <297312.c2018990990@nixpkgs.nixlore.dev>
+In-Reply-To: <297312@nixpkgs.nixlore.dev>
+References: <297312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297514#pullrequestreview-1958795409
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297312#issuecomment-2018990990
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+It builds but it doesn't *work* for me on 6.7

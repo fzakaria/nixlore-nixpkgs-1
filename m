@@ -1,47 +1,50 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] urserver: 3.10.0.2467 -> 3.13.0.2505
-Date: Mon, 25 Mar 2024 22:23:26 +0000
-Message-ID: <299033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] urserver: 3.10.0.2467 -> 3.13.0.2505
+Date: Mon, 25 Mar 2024 22:23:27 +0000
+Message-ID: <299033.patch.ad594b450386@nixpkgs.nixlore.dev>
+In-Reply-To: <299033@nixpkgs.nixlore.dev>
+References: <299033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299033/commits/ad594b450386bbc658196638cc778382c4d0a665
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/urserver.nix | 2 +-
+ pkgs/servers/urserver/default.nix       | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299033
-base-commit: dcbfb2b98ae5398888e898c85b720d2cd526fcd8
+diff --git a/nixos/modules/services/x11/urserver.nix b/nixos/modules/services/x11/urserver.nix
+index d0b6e0775e5d..9ba26c574193 100644
+--- a/nixos/modules/services/x11/urserver.nix
++++ b/nixos/modules/services/x11/urserver.nix
+@@ -14,7 +14,7 @@ in {
+       allowedUDPPorts = [ 9511 9512 ];
+     };
+ 
+-    systemd.user.services.urserver =  {
++    systemd.user.services.urserver = {
+       description = ''
+         Server for Unified Remote: The one-and-only remote for your computer.
+       '';
+diff --git a/pkgs/servers/urserver/default.nix b/pkgs/servers/urserver/default.nix
+index c84d40b69c22..933467f895f2 100644
+--- a/pkgs/servers/urserver/default.nix
++++ b/pkgs/servers/urserver/default.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "urserver";
+-  version = "3.10.0.2467";
++  version = "3.13.0.2505";
+ 
+   src = fetchurl {
+     url = "https://www.unifiedremote.com/static/builds/server/linux-x64/${builtins.elemAt (builtins.splitVersion version) 3}/urserver-${version}.tar.gz";
+-    sha256 = "sha256-IaLRhia6mb4h7x5MbBRtPJxJ3uTlkfOzmoTwYzwfbWA=";
++    hash = "sha256-rklv6Ppha1HhEPunbL8ELYdQ9Z1FN4FrVsNwny3/gA4=";
+   };
+ 
+   nativeBuildInputs = [

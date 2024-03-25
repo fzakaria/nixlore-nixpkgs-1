@@ -1,27 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bidict: minor fixes
-Date: Mon, 25 Mar 2024 18:40:08 +0000
-Message-ID: <296187.rc1538071774@nixpkgs.nixlore.dev>
-In-Reply-To: <296187.patch.76ea2eb90fc9@nixpkgs.nixlore.dev>
-References: <296187@nixpkgs.nixlore.dev> <296187.patch.76ea2eb90fc9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workout-tracker: init at 0.10.5
+Date: Mon, 25 Mar 2024 18:51:28 +0000
+Message-ID: <296361.rc1538083549@nixpkgs.nixlore.dev>
+In-Reply-To: <296361.patch.466b994af99a@nixpkgs.nixlore.dev>
+References: <296361@nixpkgs.nixlore.dev> <296361.patch.466b994af99a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296187#discussion_r1538071774
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296361#discussion_r1538083549
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
-> @@ -28,31 +25,37 @@ buildPythonPackage rec {
+> diff --git a/nixos/modules/services/misc/workout-tracker.nix b/nixos/modules/services/misc/workout-tracker.nix
+> @@ -0,0 +1,123 @@
 > [...]
-> -    sphinx
-> +    wheel
->    ];
->  
->    nativeCheckInputs = [
->      hypothesis
-> -    py
-> +    pytest
+> +            };
+> +
+> +            stateDir = lib.mkOption {
+> +              default = "/var/lib/workout-tracker";
+> +              type = types.str;
+> +              description = "Workout-tracker data directory.";
+> +            };
+> +          };
 
-We already provide `pytest` through the `pytestCheckHook`.
+I think I gave you a a bit wrong suggestion.
+The `stateDir` shouldn't be part of `services.workout-tracker.settings`. 
+For `address` and `port`, there are two possible ways to handle that
+1. Replace them with one `WT_BIND` option that has `localhost:8000` as a default
+2. Re-move them out of `services.workout-tracker.settings`. Then instead of setting `WT_BIND` in line 107, set `cfg.settings.WT_BIND = "${cfg.settings.address}:${toString cfg.settings.port}"` somewhere in the `config` block.
+
+I see advantages and disadvantages with both options. Feel free to decide which you think is better (I would probably choose 2., but very light preference)

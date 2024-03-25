@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] elisp bulk update
-Date: Mon, 25 Mar 2024 14:35:44 +0000
-Message-ID: <298699.c2018149370@nixpkgs.nixlore.dev>
-In-Reply-To: <298699@nixpkgs.nixlore.dev>
-References: <298699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: 29.2 -> 29.3
+Date: Mon, 25 Mar 2024 14:35:45 +0000
+Message-ID: <298664.c2018149398@nixpkgs.nixlore.dev>
+In-Reply-To: <298664@nixpkgs.nixlore.dev>
+References: <298664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298699#issuecomment-2018149370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298664#issuecomment-2018149398
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,20 +1,24 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "S-NA" <S-NA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _86Box: bring roms together
-Date: Sun, 24 Mar 2024 14:20:33 +0000
-Message-ID: <288072.c2016825301@nixpkgs.nixlore.dev>
-In-Reply-To: <288072@nixpkgs.nixlore.dev>
-References: <288072@nixpkgs.nixlore.dev>
+Subject: Re: Firefox "toast" desktop notifications don't draw properly
+Date: Mon, 25 Mar 2024 06:17:08 +0000
+Message-ID: <288236.c2017303197@nixpkgs.nixlore.dev>
+In-Reply-To: <288236@nixpkgs.nixlore.dev>
+References: <288236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288072#issuecomment-2016825301
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288236#issuecomment-2017303197
+X-GitHub-Login: S-NA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 288072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> How can I figure that out?
 
-  2 packages built:
-
-- _86Box
-- _86Box-with-roms
+That would be whatever takes `org.freedesktop.Notifications` service on the session bus. You can get the PID via the following command:
+```
+busctl --user call org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus GetConnectionUnixProcessID s org.freedesktop.Notifications
+```
+Then via the PID:
+```
+ps -p <PID # goes here> -o comm=
+```

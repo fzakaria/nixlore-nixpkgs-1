@@ -1,15 +1,27 @@
-From: "jab" <jab@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.bidict: minor fixes
-Date: Mon, 25 Mar 2024 18:22:24 +0000
-Message-ID: <296187.c2018634710@nixpkgs.nixlore.dev>
-In-Reply-To: <296187@nixpkgs.nixlore.dev>
-References: <296187@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 18:40:08 +0000
+Message-ID: <296187.rc1538071774@nixpkgs.nixlore.dev>
+In-Reply-To: <296187.patch.76ea2eb90fc9@nixpkgs.nixlore.dev>
+References: <296187@nixpkgs.nixlore.dev> <296187.patch.76ea2eb90fc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296187#issuecomment-2018634710
-X-GitHub-Login: jab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296187#discussion_r1538071774
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt, since [you did the most recent maintenance on this derivation](https://github.com/NixOS/nixpkgs/commits/master/pkgs/development/python-modules/bidict), may I request a review from you here (assuming @jbaum98 is still too busy, since this has been open for 10 days with no response)?
+> diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
+> @@ -28,31 +25,37 @@ buildPythonPackage rec {
+> [...]
+> -    sphinx
+> +    wheel
+>    ];
+>  
+>    nativeCheckInputs = [
+>      hypothesis
+> -    py
+> +    pytest
+
+We already provide `pytest` through the `pytestCheckHook`.

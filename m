@@ -1,27 +1,31 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] {wayfire, wayfire-plugins-extra}: 0.8.0 -> 0.8.1; wayfirePlugins.{focus-request,wayfire-shadows,wwp-switcher}: init
-Date: Mon, 25 Mar 2024 15:21:34 +0000
-Message-ID: <296824.rc1537777725@nixpkgs.nixlore.dev>
-In-Reply-To: <296824.patch.efae95be3da6@nixpkgs.nixlore.dev>
-References: <296824@nixpkgs.nixlore.dev> <296824.patch.efae95be3da6@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 15:24:52 +0000
+Message-ID: <296824.rc1537783306@nixpkgs.nixlore.dev>
+In-Reply-To: <296824.patch.54b435377ca6@nixpkgs.nixlore.dev>
+References: <296824@nixpkgs.nixlore.dev> <296824.patch.54b435377ca6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296824#discussion_r1537777725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296824#discussion_r1537783306
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/wayfire/wayfire-shadows.nix b/pkgs/applications/window-managers/wayfire/wayfire-shadows.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
+> @@ -52,12 +38,23 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +, pango
-> +, libxkbcommon
-> +, libGL
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "wayfire-shadows";
-> +  version = "unstable-2023-09-09";
+>      xcbutilwm
+>      gtkmm3
+>      gtk-layer-shell
+>    ];
+>  
+> -  mesonFlags = [ "--sysconfdir /etc" ];
+> +  mesonFlags = [
+> +    # plugins in submodule, packaged individually
 
-(Not a change request) Note for myself, this cannot be prefixed with `0-` otherwise `unstableGitUpdater` will happily change it back.
+Since we no longer build these, can any of the `buildInputs` be cleaned up now?
+
+e.g. I managed to remove `gtkmm3` and `gtk-layer-shell` after adding `cairo` `pango` `libGL` `wayland` `wayland-protocols`, the first 4 are required by wayfire and the last one needed by this package.
+
+(~~Ugh, probably we should revisit `wayfire.pc` and check what should be propagated~~ out of scope for this PR and I actually don't know so ignore this)

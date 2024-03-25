@@ -1,32 +1,52 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: fix a symlink and use a smaller rocm path
-Date: Mon, 25 Mar 2024 07:05:04 +0000
-Message-ID: <298575.c2017352527@nixpkgs.nixlore.dev>
-In-Reply-To: <298575@nixpkgs.nixlore.dev>
-References: <298575@nixpkgs.nixlore.dev>
+Subject: Cannot use custom toolchain in maturinBuildhook nor override pgksHostTarget
+Date: Mon, 25 Mar 2024 07:10:32 +0000
+Message-ID: <298859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298575#issuecomment-2017352527
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298859
+X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After this was merged to master I get this when running `ollama serve`
+### Describe the bug
+The following override no longer works:
+
+```nix
+nativeBuildInputs = with (makeRustPlatform { inherit cargo rustc; }); [
+  ...
+  (maturinBuildHook.override { pkgsHostTarget = { inherit maturin cargo rustc; }; })
+];
 ```
-time=2024-03-25T08:03:30.546+01:00 level=INFO source=images.go:806 msg="total blobs: 11"
-time=2024-03-25T08:03:30.547+01:00 level=INFO source=images.go:813 msg="total unused blobs removed: 0"
-time=2024-03-25T08:03:30.547+01:00 level=INFO source=routes.go:1110 msg="Listening on 127.0.0.1:11434 (version 0.1.29)"
-time=2024-03-25T08:03:30.547+01:00 level=INFO source=payload_common.go:112 msg="Extracting dynamic libraries to /tmp/ollama367513290/runners ..."
-time=2024-03-25T08:03:30.567+01:00 level=INFO source=payload_common.go:139 msg="Dynamic LLM libraries [cpu cpu_avx2 cpu_avx]"
-time=2024-03-25T08:03:30.567+01:00 level=INFO source=gpu.go:77 msg="Detecting GPU type"
-time=2024-03-25T08:03:30.567+01:00 level=INFO source=gpu.go:191 msg="Searching for GPU management library libnvidia-ml.so"
-time=2024-03-25T08:03:30.567+01:00 level=INFO source=gpu.go:237 msg="Discovered GPU libraries: []"
-time=2024-03-25T08:03:30.567+01:00 level=INFO source=cpu_common.go:11 msg="CPU has AVX2"
-time=2024-03-25T08:03:30.567+01:00 level=WARN source=amd_linux.go:53 msg="ollama recommends running the https://www.amd.com/en/support/linux-drivers: amdgpu version file missing: /sys/module/amdgpu/version stat /sys/module/amdgpu/version: no such file or directory"
-time=2024-03-25T08:03:30.568+01:00 level=INFO source=amd_linux.go:88 msg="detected amdgpu versions [gfx1101]"
-time=2024-03-25T08:03:30.568+01:00 level=WARN source=amd_linux.go:350 msg="amdgpu detected, but no compatible rocm library found.  Either install rocm v6, or follow manual install instructions at https://github.com/ollama/ollama/blob/main/docs/linux.md#manual-install"
-time=2024-03-25T08:03:30.568+01:00 level=WARN source=amd_linux.go:99 msg="unable to verify rocm library, will use cpu: no suitable rocm found, falling back to CPU"
-time=2024-03-25T08:03:30.568+01:00 level=INFO source=routes.go:1133 msg="no GPU detected"
+(Complete example: https://github.com/vlaci/lzallright/blob/e5ec79a854902eda600529c54be298b76da2d8cf/lzallright.nix#L92)
+
+This happens since https://github.com/NixOS/nixpkgs/commit/72e550dbcc437cef869a0c9bcaf79485b73b9e1e
+
+The underlying problem is that `maturinBuildHook` does not use the rust version passed to `makeRustPlatform` but from `pkgsHostTarget`. I until recently could bypass this issue by using the above pattern.
+
+Now I receive the following error:
+
 ```
-So this does not work for me at least
+        error: function 'anonymous lambda' called with unexpected argument 'pkgsHostTarget'
+
+       at /nix/store/1j3fh7fkb0gy13jbpfsvylpxqpwn2fxp-source/pkgs/build-support/rust/hooks/default.nix:1:1:
+
+            1| { buildPackages
+             | ^
+            2| , callPackage
+```
+
+### Expected behavior
+
+I'd like to use my toolchain in `maturinBuildHook`. 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298859

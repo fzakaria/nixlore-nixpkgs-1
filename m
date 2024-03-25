@@ -1,57 +1,93 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] Avoid top-level `with ...;` in pkgs/development/python-modules/asn1crypto/default.nix
-Date: Mon, 25 Mar 2024 21:35:17 +0000
-Message-ID: <299022.patch.162145d6ee74@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] Avoid top-level `with ...;` in pkgs/development/embedded/platformio/core.nix
+Date: Mon, 25 Mar 2024 21:35:18 +0000
+Message-ID: <299022.patch.fe9d3a72945f@nixpkgs.nixlore.dev>
 In-Reply-To: <299022@nixpkgs.nixlore.dev>
 References: <299022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299022/commits/162145d6ee747dcbf3775c2db64cc1b738e9ece1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299022/commits/fe9d3a72945f5d82bb998077cc3edf36e881e434
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asn1crypto/default.nix            | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/embedded/platformio/core.nix | 40 ++++++++++++++++---
+ 1 file changed, 35 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asn1crypto/default.nix b/pkgs/development/python-modules/asn1crypto/default.nix
-index 426116f5775a..a10ad81c1823 100644
---- a/pkgs/development/python-modules/asn1crypto/default.nix
-+++ b/pkgs/development/python-modules/asn1crypto/default.nix
-@@ -13,8 +13,8 @@
- # Switch version based on python version, as the situation isn't easy:
- #   https://github.com/wbond/asn1crypto/issues/269
- #   https://github.com/MatthiasValvekens/certomancer/issues/12
--with (
--  if lib.versionOlder python.version "3.12" then rec {
+diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
+index b36d5367e65e..4452b724c95d 100644
+--- a/pkgs/development/embedded/platformio/core.nix
++++ b/pkgs/development/embedded/platformio/core.nix
+@@ -8,8 +8,38 @@
+ , substituteAll
+ }:
+ 
 +let
-+  provenance = if lib.versionOlder python.version "3.12" then rec {
-     version = "1.5.1";
-     rev = version;
-     hash = "sha256-M8vASxhaJPgkiTrAckxz7gk/QHkrFlNz7fFbnLEBT+M=";
-@@ -22,19 +22,19 @@ with (
-     version = "1.5.1-unstable-2023-11-03";
-     rev = "b763a757bb2bef2ab63620611ddd8006d5e9e4a2";
-     hash = "sha256-11WajEDtisiJsKQjZMSd5sDog3DuuBzf1PcgSY+uuXY=";
--  }
--);
-+  };
++  inherit (lib) licenses maintainers optionals;
+ 
+-with python3Packages; buildPythonApplication rec {
++  inherit (python3Packages)
++    aiofiles
++    ajsonrpc
++    bottle
++    buildPythonApplication
++    chardet
++    click
++    click-completion
++    colorama
++    jsondiff
++    lockfile
++    marshmallow
++    pyelftools
++    pyserial
++    pytestCheckHook
++    python
++    pythonRelaxDepsHook
++    requests
++    semantic-version
++    setuptools
++    starlette
++    stdenv
++    tabulate
++    uvicorn
++    wsproto
++    zeroconf
++    ;
 +in
- 
- buildPythonPackage rec {
-   pname = "asn1crypto";
++buildPythonApplication rec {
+   pname = "platformio";
+   version = "6.1.11";
    pyproject = true;
--  inherit version;
-+  inherit (provenance) version;
+@@ -27,7 +57,7 @@ with python3Packages; buildPythonApplication rec {
+   patches = [
+     (substituteAll {
+       src = ./interpreter.patch;
+-      interpreter = (python3Packages.python.withPackages (_: propagatedBuildInputs)).interpreter;
++      interpreter = (python.withPackages (_: propagatedBuildInputs)).interpreter;
+     })
+     (substituteAll {
+       src = ./use-local-spdx-license-list.patch;
+@@ -77,7 +107,7 @@ with python3Packages; buildPythonApplication rec {
+     uvicorn
+     wsproto
+     zeroconf
+-  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
++  ] ++ optionals (stdenv.isDarwin && stdenv.isAarch64) [
+     chardet
+   ];
  
-   # Pulling from Github to run tests
-   src = fetchFromGitHub {
-     owner = "wbond";
-     repo = "asn1crypto";
--    inherit rev hash;
-+    inherit (provenance) rev hash;
+@@ -194,10 +224,10 @@ with python3Packages; buildPythonApplication rec {
+   ]);
+ 
+   passthru = {
+-    python = python3Packages.python;
++    inherit python;
    };
  
-   nativeBuildInputs = [
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/platformio/platformio-core/releases/tag/v${version}";
+     description = "An open source ecosystem for IoT development";
+     downloadPage = "https://github.com/platformio/platformio-core";

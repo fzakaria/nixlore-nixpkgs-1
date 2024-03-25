@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civo: 1.0.76 -> 1.0.77
-Date: Mon, 25 Mar 2024 15:34:53 +0000
-Message-ID: <298951.patch.e890f0ac2f43@nixpkgs.nixlore.dev>
-In-Reply-To: <298951@nixpkgs.nixlore.dev>
-References: <298951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add build rust package with meson example
+Date: Mon, 25 Mar 2024 15:37:34 +0000
+Message-ID: <298881.rc1537803446@nixpkgs.nixlore.dev>
+In-Reply-To: <298881.rc1537314723@nixpkgs.nixlore.dev>
+References: <298881@nixpkgs.nixlore.dev> <298881.rc1537314723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298951/commits/e890f0ac2f4376173031e30e5848507d25886044
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298881#discussion_r1537803446
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/civo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+> @@ -651,6 +651,66 @@ buildPythonPackage rec {
+> [...]
+> +, wrapGAppsHook4
+> +, blueprint-compiler
+> +, libadwaita
+> +, libsecret
+> +, tracker
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-diff --git a/pkgs/applications/networking/cluster/civo/default.nix b/pkgs/applications/networking/cluster/civo/default.nix
-index d2f913a765ed..cacdf46f74c3 100644
---- a/pkgs/applications/networking/cluster/civo/default.nix
-+++ b/pkgs/applications/networking/cluster/civo/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "civo";
--  version = "1.0.76";
-+  version = "1.0.77";
- 
-   src = fetchFromGitHub {
-     owner  = "civo";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "sha256-Bk0YfW9KDliaJIqpVxCXTy7EiGGJPZTXcn6SFEmywRE=";
-+    sha256 = "sha256-W9CJAFLGarDG/Y8g2Whoh4v9hxqb8txuLfAkooW8PNM=";
-   };
- 
--  vendorHash = "sha256-22n+ks1D65Gk2acCMHxgj19VHDf4B23ivqHfo3J45j0=";
-+  vendorHash = "sha256-Uh2/4qdJQfqQdjXbOBkUVv2nF1AN+QRKRI0+yta+G5Q=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Personally speaking, I'm not interested in it (`finalAttrs`) either. I just follows what nixpkgs is currently having.

@@ -1,28 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.wsgidav: 4.3.0 -> 4.3.1
-Date: Mon, 25 Mar 2024 12:46:03 +0000
-Message-ID: <298911.c2017924725@nixpkgs.nixlore.dev>
-In-Reply-To: <298911@nixpkgs.nixlore.dev>
-References: <298911@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_qtpass_1.3.2_=E2=86=92_1.4.0?=
+Date: Mon, 25 Mar 2024 12:48:13 +0000
+Message-ID: <298915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298911#issuecomment-2017924725
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298915
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: qtpass
+- Latest released version: 1.4.0
+- Current version on the unstable channel: 1.3.2
+- Current version on the stable/release channel: 1.3.2
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-  10 packages built:
+**Notify maintainers**
 
-- powerhub
-- powerhub.dist
-- python311Packages.webdav4
-- python311Packages.webdav4.dist
-- python311Packages.wsgidav
-- python311Packages.wsgidav.dist
-- python312Packages.webdav4
-- python312Packages.webdav4.dist
-- python312Packages.wsgidav
-- python312Packages.wsgidav.dist
+@hrdinka  
+
+https://github.com/IJHack/QtPass/releases/tag/v1.4.0
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298915

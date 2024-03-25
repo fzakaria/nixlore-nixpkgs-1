@@ -1,50 +1,163 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: cleanup darwin libraries
-Date: Mon, 25 Mar 2024 21:06:35 +0000
-Message-ID: <299014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: cleanup darwin libraries
+Date: Mon, 25 Mar 2024 21:06:36 +0000
+Message-ID: <299014.patch.de72aac807a4@nixpkgs.nixlore.dev>
+In-Reply-To: <299014@nixpkgs.nixlore.dev>
+References: <299014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299014/commits/de72aac807a4a5c125fee1b68d6578b21838f4f3
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update Darwin libraries to the ones that have a configuration option in ffmpeg.
-
-I tested that ffmpeg compiles with all of them disabled and with all of them enabled.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/default.nix |  9 ++---
+ pkgs/development/libraries/ffmpeg/generic.nix | 36 ++++++++++---------
+ 2 files changed, 22 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299014
-base-commit: 5b130e5ecbd77314506313c7a65a7369dc5b5c82
+diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
+index 5c15239541d8..5ce8c4289dd1 100644
+--- a/pkgs/development/libraries/ffmpeg/default.nix
++++ b/pkgs/development/libraries/ffmpeg/default.nix
+@@ -6,13 +6,10 @@ let
+     callPackage ./generic.nix (
+       {
+         inherit (darwin.apple_sdk.frameworks)
+-          Cocoa
+-          CoreServices
+-          CoreAudio
+-          CoreMedia
++          AppKit
++          AudioToolbox
+           AVFoundation
+-          MediaToolbox
+-          VideoDecodeAcceleration
++          CoreImage
+           VideoToolbox
+           ;
+       }
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 6ed7dfc7b757..c1cd1f464a50 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -35,14 +35,18 @@
+   # Feature flags
+ , withAlsa ? withHeadlessDeps && stdenv.isLinux # Alsa in/output supporT
+ , withAom ? withFullDeps # AV1 reference encoder
++, withAppKit ? withHeadlessDeps && stdenv.isDarwin # Apple AppKit framework
+ , withAribcaption ? withFullDeps && lib.versionAtLeast version "6.1" # ARIB STD-B24 Caption Decoder/Renderer
+ , withAss ? withHeadlessDeps && stdenv.hostPlatform == stdenv.buildPlatform # (Advanced) SubStation Alpha subtitle rendering
++, withAudioToolbox ? withHeadlessDeps && stdenv.isDarwin # Apple AudioToolbox
++, withAvFoundation ? withHeadlessDeps && stdenv.isDarwin # Apple AVFoundation framework
+ , withBluray ? withFullDeps # BluRay reading
+ , withBs2b ? withFullDeps # bs2b DSP library
+ , withBzlib ? withHeadlessDeps
+ , withCaca ? withFullDeps # Textual display (ASCII art)
+ , withCelt ? withFullDeps # CELT decoder
+ , withChromaprint ? withFullDeps # Audio fingerprinting
++, withCoreImage ? withHeadlessDeps && stdenv.isDarwin # Apple CoreImage framework
+ , withCuda ? withFullDeps && (with stdenv; (!isDarwin && !hostPlatform.isAarch && !hostPlatform.isRiscV))
+ , withCudaLLVM ? withFullDeps
+ , withDav1d ? withHeadlessDeps # AV1 decoder (focused on speed and correctness)
+@@ -97,6 +101,7 @@
+ , withV4l2M2m ? withV4l2
+ , withVaapi ? withHeadlessDeps && (with stdenv; isLinux || isFreeBSD) # Vaapi hardware acceleration
+ , withVdpau ? withSmallDeps && !stdenv.hostPlatform.isMinGW # Vdpau hardware acceleration
++, withVideoToolbox ? withHeadlessDeps && stdenv.isDarwin # Apple VideoToolbox
+ , withVidStab ? withFullDeps && withGPL # Video stabilization
+ , withVmaf ? withFullDeps && !stdenv.isAarch64 && lib.versionAtLeast version "5" # Netflix's VMAF (Video Multi-Method Assessment Fusion)
+ , withVoAmrwbenc ? withFullDeps && withVersion3 # AMR-WB encoder
+@@ -287,13 +292,10 @@
+ /*
+  *  Darwin frameworks
+  */
++, AppKit
++, AudioToolbox
+ , AVFoundation
+-, Cocoa
+-, CoreAudio
+-, CoreMedia
+-, CoreServices
+-, MediaToolbox
+-, VideoDecodeAcceleration
++, CoreImage
+ , VideoToolbox
+ /*
+  *  Testing
+@@ -491,16 +493,20 @@ stdenv.mkDerivation (finalAttrs: {
+      */
+     (enableFeature withAlsa "alsa")
+     (enableFeature withAom "libaom")
++    (enableFeature withAppKit "appkit")
+   ] ++ optionals (versionAtLeast version "6.1") [
+     (enableFeature withAribcaption "libaribcaption")
+   ] ++ [
+     (enableFeature withAss "libass")
++    (enableFeature withAudioToolbox "audiotoolbox")
++    (enableFeature withAvFoundation "avfoundation")
+     (enableFeature withBluray "libbluray")
+     (enableFeature withBs2b "libbs2b")
+     (enableFeature withBzlib "bzlib")
+     (enableFeature withCaca "libcaca")
+     (enableFeature withCelt "libcelt")
+     (enableFeature withChromaprint "chromaprint")
++    (enableFeature withCoreImage "coreimage")
+     (enableFeature withCuda "cuda")
+     (enableFeature withCudaLLVM "cuda-llvm")
+     (enableFeature withDav1d "libdav1d")
+@@ -565,6 +571,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ optionals (versionAtLeast version "6.0")  [
+     (enableFeature withVpl "libvpl")
+   ] ++ [
++    (enableFeature withVideoToolbox "videotoolbox")
+     (enableFeature withVidStab "libvidstab") # Actual min. version 2.0
+     (enableFeature withVmaf "libvmaf")
+     (enableFeature withVoAmrwbenc "libvo-amrwbenc")
+@@ -619,14 +626,18 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = []
+   ++ optionals withAlsa [ alsa-lib ]
+   ++ optionals withAom [ libaom ]
++  ++ optionals withAppKit [ AppKit ]
+   ++ optionals withAribcaption [ libaribcaption ]
+   ++ optionals withAss [ libass ]
++  ++ optionals withAudioToolbox [ AudioToolbox ]
++  ++ optionals withAvFoundation [ AVFoundation ]
+   ++ optionals withBluray [ libbluray ]
+   ++ optionals withBs2b [ libbs2b ]
+   ++ optionals withBzlib [ bzip2 ]
+   ++ optionals withCaca [ libcaca ]
+   ++ optionals withCelt [ celt ]
+   ++ optionals withChromaprint [ chromaprint ]
++  ++ optionals withCoreImage [ CoreImage ]
+   ++ optionals withDav1d [ dav1d ]
+   ++ optionals withDc1394 [ libdc1394 libraw1394 ]
+   ++ optionals withDrm [ libdrm ]
+@@ -676,6 +687,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withV4l2 [ libv4l ]
+   ++ optionals withVaapi [ (if withSmallDeps then libva else libva-minimal) ]
+   ++ optionals withVdpau [ libvdpau ]
++  ++ optionals withVideoToolbox [ VideoToolbox ]
+   ++ optionals withVidStab [ vid-stab ]
+   ++ optionals withVmaf [ libvmaf ]
+   ++ optionals withVoAmrwbenc [ vo-amrwbenc ]
+@@ -694,17 +706,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withZimg [ zimg ]
+   ++ optionals withZlib [ zlib ]
+   ++ optionals withZmq [ zeromq4 ]
+-  ++ optionals stdenv.isDarwin [
+-    # TODO fine-grained flags
+-    AVFoundation
+-    Cocoa
+-    CoreAudio
+-    CoreMedia
+-    CoreServices
+-    MediaToolbox
+-    VideoDecodeAcceleration
+-    VideoToolbox
+-  ];
++  ;
+ 
+   buildFlags = [ "all" ]
+     ++ optional buildQtFaststart "tools/qt-faststart"; # Build qt-faststart executable

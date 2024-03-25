@@ -1,27 +1,27 @@
 From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/scion: init
-Date: Mon, 25 Mar 2024 17:02:04 +0000
-Message-ID: <298737.rc1537926978@nixpkgs.nixlore.dev>
-In-Reply-To: <298737.rc1536931295@nixpkgs.nixlore.dev>
-References: <298737@nixpkgs.nixlore.dev> <298737.rc1536931295@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 17:02:33 +0000
+Message-ID: <298737.rc1537927566@nixpkgs.nixlore.dev>
+In-Reply-To: <298737.rc1536926953@nixpkgs.nixlore.dev>
+References: <298737@nixpkgs.nixlore.dev> <298737.rc1536926953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298737#discussion_r1537926978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298737#discussion_r1537927566
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/scion/scion-dispatcher.nix b/nixos/modules/services/networking/scion/scion-dispatcher.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/nixos/modules/services/networking/scion/scion-control.nix b/nixos/modules/services/networking/scion/scion-control.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +    '';
-> +
-> +    systemd.services.scion-dispatcher = {
-> +      description = "SCION Dispatcher";
-> +      after = [ "network-online.target" ];
-> +      wants = [ "network-online.target" ];
+> +      description = "SCION Control Service";
+> +      after = [ "network-online.target" "scion-dispatcher.service" ];
+> +      wants = [ "network-online.target" "scion-dispatcher.service" ];
 > +      wantedBy = [ "multi-user.target" ];
 > +      serviceConfig = {
+> +        Type = "simple";
+> +        Group = if (config.services.scion.scion-dispatcher.enable == true) then "scion" else null;
+> +        ExecStart = "${pkgs.scion}/bin/scion-control --config ${configFile}";
 
-I've resolved this in the latest commit, and also added a feature to the VM test to test for robustness of restarting the dispatcher
+Can leave this on the table for now until the next PR, and we can set up /etc any time and it won't make a difference to the user, just aesthetic.

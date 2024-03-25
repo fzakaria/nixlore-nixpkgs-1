@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] graphicsmagick: 1.3.42 -> 1.3.43
-Date: Mon, 25 Mar 2024 20:31:14 +0000
-Message-ID: <298535.c2018861226@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 20:31:24 +0000
+Message-ID: <298535.c2018861724@nixpkgs.nixlore.dev>
 In-Reply-To: <298535@nixpkgs.nixlore.dev>
 References: <298535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298535#issuecomment-2018861226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298535#issuecomment-2018861724
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

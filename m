@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rain: 1.8.1 -> 1.8.2
-Date: Mon, 25 Mar 2024 18:33:00 +0000
-Message-ID: <298982.patch.821d6885b8fa@nixpkgs.nixlore.dev>
-In-Reply-To: <298982@nixpkgs.nixlore.dev>
-References: <298982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mupdf: 1.23.6 -> 1.24.0; pymupdf: 1.23.16 -> 1.24.0
+Date: Mon, 25 Mar 2024 18:35:36 +0000
+Message-ID: <298978.rc1538066850@nixpkgs.nixlore.dev>
+In-Reply-To: <298978.patch.d493ad99f621@nixpkgs.nixlore.dev>
+References: <298978@nixpkgs.nixlore.dev> <298978.patch.d493ad99f621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298982/commits/821d6885b8fa17ff9d88b5cf6a6ef3349a37aab8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298978#discussion_r1538066850
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rain/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+> @@ -37,41 +36,28 @@
+> [...]
+>  , mupdf
+>  }:
+>  
+>  assert enablePython -> enableCxx;
+>  
+> -let
+> -
+> -  freeglut-mupdf = freeglut.overrideAttrs (old: rec {
 
-diff --git a/pkgs/development/tools/rain/default.nix b/pkgs/development/tools/rain/default.nix
-index 878d9827a12a..3ad07c761b91 100644
---- a/pkgs/development/tools/rain/default.nix
-+++ b/pkgs/development/tools/rain/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "rain";
--  version = "1.8.1";
-+  version = "1.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "aws-cloudformation";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-II+SJkdlmtPuVEK+s9VLAwoe7+jYYXA+6uxAXD5NZHU=";
-+    sha256 = "sha256-QJAcIk+XPQF5iLlcK62t2htOVjne3K/74Am0pvLS1r8=";
-   };
- 
--  vendorHash = "sha256-Ea83gPSq7lReS2KXejY9JlDDEncqS1ouVyIEKbn+VAw=";
-+  vendorHash = "sha256-+UJyPwb4/KPeXyrsGQvX2SfYWfTeoR93WGyTTBf3Ya8=";
- 
-   subPackages = [ "cmd/rain" ];
- 
+I'd be happy to remove this in my PR as well. What made you remove it?

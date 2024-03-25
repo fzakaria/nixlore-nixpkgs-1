@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: MediaWiki
-Date: Mon, 25 Mar 2024 19:11:43 +0000
-Message-ID: <298902.c2018722837@nixpkgs.nixlore.dev>
-In-Reply-To: <298902@nixpkgs.nixlore.dev>
-References: <298902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg24: fix cross compilation
+Date: Mon, 25 Mar 2024 19:12:08 +0000
+Message-ID: <298991.closed.1711393928@nixpkgs.nixlore.dev>
+In-Reply-To: <298991@nixpkgs.nixlore.dev>
+References: <298991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298902#issuecomment-2018722837
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298991
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe there are spaces in the wiki name?
+Closed without merging.

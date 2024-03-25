@@ -1,48 +1,83 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/20] Avoid top-level `with ...;` in pkgs/development/tools/vcstool/default.nix
-Date: Mon, 25 Mar 2024 21:35:01 +0000
-Message-ID: <299022.patch.35e500ef64ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/20] Avoid top-level `with ...;` in pkgs/development/tools/skjold/default.nix
+Date: Mon, 25 Mar 2024 21:35:02 +0000
+Message-ID: <299022.patch.5fe678869a51@nixpkgs.nixlore.dev>
 In-Reply-To: <299022@nixpkgs.nixlore.dev>
 References: <299022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299022/commits/35e500ef64ba395897d32ebf3a97325dec200bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299022/commits/5fe678869a51b505344e872f452dbed07c8c5d19
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/vcstool/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/tools/skjold/default.nix | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/vcstool/default.nix b/pkgs/development/tools/vcstool/default.nix
-index 0350c7296fde..78b7413afbd3 100644
---- a/pkgs/development/tools/vcstool/default.nix
-+++ b/pkgs/development/tools/vcstool/default.nix
-@@ -1,7 +1,10 @@
- { lib, python3Packages, fetchPypi
- , git, breezy, subversion }:
+diff --git a/pkgs/development/tools/skjold/default.nix b/pkgs/development/tools/skjold/default.nix
+index e827e727a957..926b862af0f1 100644
+--- a/pkgs/development/tools/skjold/default.nix
++++ b/pkgs/development/tools/skjold/default.nix
+@@ -4,6 +4,8 @@
+ }:
  
--with python3Packages;
-+let
-+  inherit (lib) licenses maintainers makeBinPath;
-+  inherit (python3Packages) buildPythonApplication pyyaml setuptools;
-+in
+ let
++  inherit (lib) licenses maintainers;
++
+   py = python3.override {
+     packageOverrides = self: super: {
+       packaging = super.packaging.overridePythonAttrs (oldAttrs: rec {
+@@ -17,8 +19,19 @@ let
+       });
+     };
+   };
++
++  inherit (py.pkgs)
++    buildPythonApplication
++    click
++    packaging
++    poetry-core
++    pytestCheckHook
++    pytest-mock
++    pytest-watch
++    pyyaml
++    toml
++    ;
+ in
+-with py.pkgs;
  
  buildPythonApplication rec {
-   pname = "vcstool";
-@@ -14,11 +17,11 @@ buildPythonApplication rec {
+   pname = "skjold";
+@@ -32,18 +45,18 @@ buildPythonApplication rec {
+     hash = "sha256-rsdstzNZvokYfTjEyPrWR+0SJpf9wL0HAesq8+A+tPY=";
+   };
  
-   propagatedBuildInputs = [ pyyaml setuptools ];
+-  nativeBuildInputs = with py.pkgs; [
++  nativeBuildInputs = [
+     poetry-core
+   ];
  
--  makeWrapperArgs = ["--prefix" "PATH" ":" (lib.makeBinPath [ git breezy subversion ])];
-+  makeWrapperArgs = ["--prefix" "PATH" ":" (makeBinPath [ git breezy subversion ])];
+-  propagatedBuildInputs = with py.pkgs; [
++  propagatedBuildInputs = [
+     click
+     packaging
+     pyyaml
+     toml
+   ];
  
-   doCheck = false; # requires network
+-  nativeCheckInputs = with py.pkgs; [
++  nativeCheckInputs = [
+     pytest-mock
+     pytest-watch
+     pytestCheckHook
+@@ -71,7 +84,7 @@ buildPythonApplication rec {
+     "skjold"
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Provides a command line tool to invoke vcs commands on multiple repositories";
-     homepage = "https://github.com/dirk-thomas/vcstool";
-     license = licenses.asl20;
+     description = "Tool to Python dependencies against security advisory databases";
+     homepage = "https://github.com/twu/skjold";
+     changelog = "https://github.com/twu/skjold/releases/tag/v${version}";

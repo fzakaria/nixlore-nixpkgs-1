@@ -1,59 +1,58 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] Avoid top-level `with ...;` in pkgs/development/tools/agda-pkg/default.nix
-Date: Mon, 25 Mar 2024 21:35:14 +0000
-Message-ID: <299022.patch.0a6599a6a3e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] Avoid top-level `with ...;` in pkgs/development/python-modules/tasklib/default.nix
+Date: Mon, 25 Mar 2024 21:35:15 +0000
+Message-ID: <299022.patch.591f2aec8a8b@nixpkgs.nixlore.dev>
 In-Reply-To: <299022@nixpkgs.nixlore.dev>
 References: <299022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299022/commits/0a6599a6a3e900f2dbe47539cdff7b1504aac77d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299022/commits/591f2aec8a8b2d8eedbe43f3e38d3454d234b916
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/agda-pkg/default.nix | 23 +++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ .../python-modules/tasklib/default.nix        | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/agda-pkg/default.nix b/pkgs/development/tools/agda-pkg/default.nix
-index 81af5e195895..c789fcc5cd63 100644
---- a/pkgs/development/tools/agda-pkg/default.nix
-+++ b/pkgs/development/tools/agda-pkg/default.nix
-@@ -3,7 +3,26 @@
- , fetchPypi
+diff --git a/pkgs/development/python-modules/tasklib/default.nix b/pkgs/development/python-modules/tasklib/default.nix
+index b7fdbcd5a9fb..e8703ad6b153 100644
+--- a/pkgs/development/python-modules/tasklib/default.nix
++++ b/pkgs/development/python-modules/tasklib/default.nix
+@@ -5,13 +5,22 @@
+ , writeShellScriptBin
  }:
  
--with python3Packages;
-+let
-+  inherit (lib) licenses maintainers;
+-with pythonPackages;
+-
+ let
++  inherit (lib) licenses maintainers platforms;
 +
-+  inherit (python3Packages)
-+    buildPythonApplication
-+    click
-+    click-log
-+    distlib
-+    gitpython
-+    humanize
-+    jinja2
-+    natsort
-+    pony
-+    ponywhoosh
-+    pythonOlder
-+    pyyaml
-+    requests
-+    whoosh
++  inherit (pythonPackages)
++    buildPythonPackage
++    pytz
++    setuptools
++    six
++    tzlocal
 +    ;
++
++  wsl_stub = writeShellScriptBin "wsl" "true";
+ 
+-wsl_stub = writeShellScriptBin "wsl" "true";
 +in
  
- buildPythonApplication rec {
-   pname = "agda-pkg";
-@@ -38,7 +57,7 @@ buildPythonApplication rec {
-     ponywhoosh
+-in buildPythonPackage rec {
++buildPythonPackage rec {
+   pname = "tasklib";
+   version = "2.5.1";
+   format = "setuptools";
+@@ -32,7 +41,7 @@ in buildPythonPackage rec {
+     wsl_stub
    ];
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://agda.github.io/agda-pkg/";
-     description = "Package manager for Agda";
-     license = licenses.mit;
+     homepage = "https://github.com/robgolding/tasklib";
+     description = "Library for interacting with taskwarrior databases";
+     changelog = "https://github.com/GothenburgBitFactory/tasklib/releases/tag/${version}";

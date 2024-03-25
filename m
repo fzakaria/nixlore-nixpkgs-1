@@ -1,19 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot use docker in nix-build
-Date: Mon, 25 Mar 2024 09:00:06 +0000
-Message-ID: <298427.c2017507184@nixpkgs.nixlore.dev>
-In-Reply-To: <298427@nixpkgs.nixlore.dev>
-References: <298427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s/nixos/tests: sync meta.maintainers to k3s package
+Date: Mon, 25 Mar 2024 09:11:53 +0000
+Message-ID: <298481.r1957189077@nixpkgs.nixlore.dev>
+In-Reply-To: <298481@nixpkgs.nixlore.dev>
+References: <298481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298427#issuecomment-2017507184
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298481#pullrequestreview-1957189077
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running a service inside a derivation, I've never seen that yet.
+Approved.
 
-I don't think this is how this is supposed to be done. I also don't think you should use that docker image as `src`.
+Welcome back!
 
-To be honest, I don't have the solution, but I'm sure that the approach is wrong here.
+Reviewed-by: yajo <yajo@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appium-inspector: init at 2024.3.1
-Date: Sun, 24 Mar 2024 22:29:45 +0000
-Message-ID: <286487.c2016968519@nixpkgs.nixlore.dev>
-In-Reply-To: <286487@nixpkgs.nixlore.dev>
-References: <286487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 1.9 -> 1.11
+Date: Mon, 25 Mar 2024 10:54:33 +0000
+Message-ID: <286273.merged.1711364073@nixpkgs.nixlore.dev>
+In-Reply-To: <286273@nixpkgs.nixlore.dev>
+References: <286273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286487#issuecomment-2016968519
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286273
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you for telling me, I probably won't reintroduce this, as it seems upstream doesn't care about the EOL version
+Merged into master as 8621265c46da02ad812a17fe382316fc360750bb.

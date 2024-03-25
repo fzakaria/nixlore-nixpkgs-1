@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restinio: 0.6.19 -> 0.7.2
-Date: Wed, 20 Mar 2024 22:08:31 +0000
-Message-ID: <267907.closed.1710972511@nixpkgs.nixlore.dev>
-In-Reply-To: <267907@nixpkgs.nixlore.dev>
-References: <267907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geonkick: 2.9.1 -> 3.3.1
+Date: Mon, 25 Mar 2024 02:27:50 +0000
+Message-ID: <267887.merged.1711333670@nixpkgs.nixlore.dev>
+In-Reply-To: <267887@nixpkgs.nixlore.dev>
+References: <267887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267907
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267887
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 552e0cdef6063217d29d100781aaa7feb6299ef3.

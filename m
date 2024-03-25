@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] checkov: 3.2.43 -> 3.2.44
-Date: Mon, 25 Mar 2024 15:58:20 +0000
-Message-ID: <298867.merged.1711382300@nixpkgs.nixlore.dev>
-In-Reply-To: <298867@nixpkgs.nixlore.dev>
-References: <298867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nvidia: update manual
+Date: Mon, 25 Mar 2024 16:00:15 +0000
+Message-ID: <298956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298867
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298956
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d6adae20032ac57d44d7fda633ca95f8144995c.
+Remove the `nvidiaLegacy*` video drivers from the manual: not only are they deprecated, their deprecation notice was removed in https://github.com/NixOS/nixpkgs/pull/244060.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298956
+base-commit: 9dcbbe1a1ad8c6778968257889985bf49d010aac

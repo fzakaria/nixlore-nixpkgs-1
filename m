@@ -1,51 +1,47 @@
-From: "tmyllymaki" <tmyllymaki@users.noreply.github.com>
+From: =?utf-8?q?Timo_Myllym=C3=A4ki?= <tmyllymaki@myllymaki.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.ddterm: fix gjs path and dependencies
-Date: Mon, 25 Mar 2024 17:43:54 +0000
-Message-ID: <298973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.ddterm: fix gjs path
+Date: Mon, 25 Mar 2024 17:43:55 +0000
+Message-ID: <298973.patch.d89c0a9689b3@nixpkgs.nixlore.dev>
+In-Reply-To: <298973@nixpkgs.nixlore.dev>
+References: <298973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298973/commits/d89c0a9689b34a8e649e13b9a10b8ecf35028190
 X-GitHub-Login: tmyllymaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new version has `#!@GJS_SHEBANG@` which ended up as `#!/usr/bin/gjs` -> `#!/usr/bin//nix/store../bin/gjs`. This change changes the whole line before building.
+The new version has #!@GJS_SHEBANG@ which ended up as #!/usr/bin/gjs -> #!/usr/bin//nix/store../bin/gjs.
 
-Also added `libhandy` as dependency which is added in commit https://github.com/ddterm/gnome-shell-extension-ddterm/commit/eade14f6f4994f501c5290c6e2318c1e7eaee2d3.
+gnomeExtensions.ddterm: add libhandy as dependency
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libhandy was added as dependency on commit: https://github.com/ddterm/gnome-shell-extension-ddterm/commit/eade14f6f4994f501c5290c6e2318c1e7eaee2d3
 ---
+ pkgs/desktops/gnome/extensions/extensionOverrides.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298973
-base-commit: efbc75c9329af47fb85ecb3aeb1818bfc332461b
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index 373715d357ed..22eff684afc4 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -9,6 +9,7 @@
+ , hddtemp
+ , libgda
+ , libgtop
++, libhandy
+ , liquidctl
+ , lm_sensors
+ , netcat-gnu
+@@ -47,9 +48,9 @@ super: lib.trivial.pipe super [
+ 
+   (patchExtension "ddterm@amezin.github.com" (old: {
+     nativeBuildInputs = [ gobject-introspection wrapGAppsHook3 ];
+-    buildInputs = [ vte ];
++    buildInputs = [ vte libhandy gjs ];
+     postFixup = ''
+-      substituteInPlace "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm" --replace "gjs" "${gjs}/bin/gjs"
++      patchShebangs "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm"
+       wrapGApp "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm"
+     '';
+   }))

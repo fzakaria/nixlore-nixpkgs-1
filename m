@@ -1,19 +1,23 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "zebreus" <zebreus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: 2.10.3 -> 2.10.5
-Date: Mon, 25 Mar 2024 00:25:25 +0000
-Message-ID: <298730.c2017011033@nixpkgs.nixlore.dev>
-In-Reply-To: <298730@nixpkgs.nixlore.dev>
-References: <298730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] redmine: Rework module and update package
+Date: Mon, 25 Mar 2024 00:26:23 +0000
+Message-ID: <298740.rc1536948706@nixpkgs.nixlore.dev>
+In-Reply-To: <298740.rc1536937334@nixpkgs.nixlore.dev>
+References: <298740@nixpkgs.nixlore.dev> <298740.rc1536937334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298730#issuecomment-2017011033
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298740#discussion_r1536948706
+X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298730` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/re/redmine/package.nix b/pkgs/by-name/re/redmine/package.nix
+> @@ -1,7 +1,7 @@
+>  { lib, stdenv, fetchurl, bundlerEnv, ruby, defaultGemConfig, makeWrapper, nixosTests }:
 
-  1 package built:
+You should probably also run nixpkgs-hammering and do what it tells you.
 
-- stats
+```bash
+nix run github:jtojnar/nixpkgs-hammering -- redmine
+```

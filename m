@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cppheaderparser: normalize pname
-Date: Mon, 25 Mar 2024 20:32:08 +0000
-Message-ID: <296008.merged.1711398728@nixpkgs.nixlore.dev>
-In-Reply-To: <296008@nixpkgs.nixlore.dev>
-References: <296008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numba: unbreak cuda
+Date: Mon, 25 Mar 2024 20:40:16 +0000
+Message-ID: <295653.rc1538208696@nixpkgs.nixlore.dev>
+In-Reply-To: <295653.rc1523849284@nixpkgs.nixlore.dev>
+References: <295653@nixpkgs.nixlore.dev> <295653.rc1523849284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296008
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295653#discussion_r1538208696
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5119e8a4af63222de2ff35406d806be29cac0e95.
+> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+> @@ -104,6 +112,13 @@ in buildPythonPackage rec {
+>      "numba"
+>    ];
+>  
+> +  passthru.testers.cuda-detect =
+
+Ah gotcha, thanks for sending this chat! I don't always check matrix... I see the issue now -- i think it's fine to do whatever here and leave a little comment explaining the situation

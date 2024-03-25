@@ -1,33 +1,37 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] emacs: pass patches through mkArgs
-Date: Mon, 25 Mar 2024 18:46:18 +0000
-Message-ID: <298986.patch.a22eb1a5f880@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] emacs28: patch CVE-2022-45939
+Date: Mon, 25 Mar 2024 18:46:19 +0000
+Message-ID: <298986.patch.0ccce9b3e6c9@nixpkgs.nixlore.dev>
 In-Reply-To: <298986@nixpkgs.nixlore.dev>
 References: <298986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298986/commits/a22eb1a5f88039c04584f5cbd3ec10584a524ec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298986/commits/0ccce9b3e6c969f2db54e9b28c9ca2c68894af4d
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.cve.org/CVERecord?id=CVE-2022-45939
 ---
- pkgs/applications/editors/emacs/sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/emacs/sources.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 8cd257302cd6..c921a075d8fd 100644
+index c921a075d8fd..7b0f893a4e43 100644
 --- a/pkgs/applications/editors/emacs/sources.nix
 +++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -4,8 +4,8 @@
- }:
+@@ -73,6 +73,13 @@ in
+     variant = "mainline";
+     rev = "28.2";
+     hash = "sha256-4oSLcUDR0MOEt53QOiZSVU8kPJ67GwugmBxdX3F15Ag=";
++    patches = fetchpatch: [
++      # CVE-2022-45939
++      (fetchpatch {
++        url = "https://git.savannah.gnu.org/cgit/emacs.git/patch/?id=d48bb4874bc6cd3e69c7a15fc3c91cc141025c51";
++        hash = "sha256-TiBQkexn/eb6+IqJNDqR/Rn7S7LVdHmL/21A5tGsyJs=";
++      })
++    ];
+   });
  
- let
--  mkArgs = { pname, version, variant, rev, hash }: {
--    inherit pname version variant;
-+  mkArgs = { pname, version, variant, patches ? _: [ ], rev, hash }: {
-+    inherit pname version variant patches;
- 
-     src = {
-       "mainline" = (fetchFromSavannah {
+   emacs29 = import ./make-emacs.nix (mkArgs {

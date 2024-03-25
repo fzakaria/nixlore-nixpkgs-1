@@ -1,27 +1,17 @@
-From: "ri-char" <ri-char@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] affine: init at 0.13.1
-Date: Mon, 25 Mar 2024 01:06:23 +0000
-Message-ID: <294925.rc1536960452@nixpkgs.nixlore.dev>
-In-Reply-To: <294925.rc1536832241@nixpkgs.nixlore.dev>
-References: <294925@nixpkgs.nixlore.dev> <294925.rc1536832241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.gfilogisreg: fixed build
+Date: Mon, 25 Mar 2024 15:03:28 +0000
+Message-ID: <294813.c2018214429@nixpkgs.nixlore.dev>
+In-Reply-To: <294813@nixpkgs.nixlore.dev>
+References: <294813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294925#discussion_r1536960452
-X-GitHub-Login: ri-char
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294813#issuecomment-2018214429
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +, fetchurl
-> +, stdenvNoCC
-> +, copyDesktopItems
-> +, makeDesktopItem
-> +, unzip
-> +, bash
-> +, electron
-> +, commandLineArgs ? ""
+put into draft while waiting for results of latest evaluation
 
-Electron applications usually need this. It allows user to pass extra arguments to electron. For example, `--enable-wayland-ime` is needed if someone wants to use input method in wayland.
+https://github.com/NixOS/nixpkgs/pull/298837

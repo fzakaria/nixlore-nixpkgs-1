@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/strings: Add makeIncludePath
-Date: Mon, 25 Mar 2024 18:07:22 +0000
-Message-ID: <296237.r1958456324@nixpkgs.nixlore.dev>
-In-Reply-To: <296237@nixpkgs.nixlore.dev>
-References: <296237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 0.20.1-unstable-2024-02-18 -> 0.20.1-unstable-2024-03-08
+Date: Mon, 25 Mar 2024 18:08:24 +0000
+Message-ID: <296371.c2018604760@nixpkgs.nixlore.dev>
+In-Reply-To: <296371@nixpkgs.nixlore.dev>
+References: <296371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237#pullrequestreview-1958456324
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296371#issuecomment-2018604760
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-It looks good to me, but it's unfortunate that all `makeSearchPath` functions are entirely untested, and I'd rather not merge new untested code (also in the new [`lib` contribution guidelines](https://github.com/NixOS/nixpkgs/tree/master/lib#write-tests)).
-
-So could you write some tests for these functions? `lib/tests/misc.nix` should work here
+i see -- so it is the passthru.tests which are failing on darwin.

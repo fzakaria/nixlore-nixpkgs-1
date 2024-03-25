@@ -1,19 +1,32 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "ilovethensa" <ilovethensa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtualboxKvm: 20240225 -> 20240325
-Date: Mon, 25 Mar 2024 14:07:05 +0000
-Message-ID: <298931.c2018087146@nixpkgs.nixlore.dev>
-In-Reply-To: <298931@nixpkgs.nixlore.dev>
-References: <298931@nixpkgs.nixlore.dev>
+Subject: Package request: playit
+Date: Mon, 25 Mar 2024 14:07:53 +0000
+Message-ID: <298933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298931#issuecomment-2018087146
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298933
+X-GitHub-Login: ilovethensa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298931` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+playit.gg is a global proxy that allows anyone to host a server without port forwarding.
 
-- virtualboxKvm
+**Metadata**
+
+* homepage URL: https://playit.gg/
+* source URL: https://github.com/playit-cloud/playit-agent
+* license:  BSD-2-Clause
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298933

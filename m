@@ -1,23 +1,19 @@
-From: "Rusted-Silver" <Rusted-Silver@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.ollama: init at 0.5.0
-Date: Mon, 25 Mar 2024 21:43:54 +0000
-Message-ID: <298676.rc1538274075@nixpkgs.nixlore.dev>
-In-Reply-To: <298676.rc1538259818@nixpkgs.nixlore.dev>
-References: <298676@nixpkgs.nixlore.dev> <298676.rc1538259818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/attrsets: add mapCartesianProduct function
+Date: Mon, 25 Mar 2024 21:44:14 +0000
+Message-ID: <298680.c2018971799@nixpkgs.nixlore.dev>
+In-Reply-To: <298680@nixpkgs.nixlore.dev>
+References: <298680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298676#discussion_r1538274075
-X-GitHub-Login: Rusted-Silver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298680#issuecomment-2018971799
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
-> @@ -34375,7 +34375,7 @@ let
->        version = "2.5.2";
->        src = fetchurl {
->          url = "https://registry.npmjs.org/jsesc/-/jsesc-2.5.2.tgz";
-> -        sha512 = "OYu7XEzjkCQ3C5Ps3QIZsQfNpqoJyZZA99wd9aWd05NCtC5pWOkShK2mkL6HXQR6/Cy2lbNdPlZBpuQHXE63gA==";
-> +        sha512 = /OYu7XEzjkCQ3C5Ps3QIZsQfNpqoJyZZA99wd9aWd05NCtC5pWOkShK2mkL6HXQR6/Cy2lbNdPlZBpuQHXE63gA==";
+Should've looked at your profile before, we could discuss ZipLists another day 😄 
 
-I can't believe i made a mistake twice, I'm so sorry...
+> Applying lints
+
+Can you elaborate on what this means? I guess it's running some kind of formatter, but I'm not familiar with the current process.

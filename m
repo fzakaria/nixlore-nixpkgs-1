@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ricochet-refresh: 3.0.18 -> 3.0.22
-Date: Mon, 25 Mar 2024 12:14:38 +0000
-Message-ID: <298866.c2017870180@nixpkgs.nixlore.dev>
-In-Reply-To: <298866@nixpkgs.nixlore.dev>
-References: <298866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puncia: init at 0.15-unstable-2024-03-23
+Date: Mon, 25 Mar 2024 12:15:48 +0000
+Message-ID: <298900.c2017872036@nixpkgs.nixlore.dev>
+In-Reply-To: <298900@nixpkgs.nixlore.dev>
+References: <298900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298866#issuecomment-2017870180
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298900#issuecomment-2017872036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair enough, can you adjust `meta.platforms` so it doesn't build on darwin?
+Result of `nixpkgs-review pr 298900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- puncia
+- puncia.dist

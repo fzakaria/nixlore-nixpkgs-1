@@ -1,30 +1,46 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Avoid top-level `with ...;` in `pkgs/development/compilers/dotnet/`
-Date: Mon, 25 Mar 2024 19:46:51 +0000
-Message-ID: <298996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Avoid top-level `with ...;` in pkgs/development/compilers/dotnet/combine-deps.nix
+Date: Mon, 25 Mar 2024 19:46:52 +0000
+Message-ID: <298996.patch.46dbbca3e523@nixpkgs.nixlore.dev>
+In-Reply-To: <298996@nixpkgs.nixlore.dev>
+References: <298996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298996/commits/46dbbca3e523f45d96adee519932dbaa33385416
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Using `with` at a top-level scope is [an anti-pattern](https://nix.dev/guides/best-practices#with-scopes). The tracking issue is #208242. This is a pure refactor: there is no functional change contained in this PR.
-
-I used the refactor strategy that looks for the uses of names [coming from `lib`, `pkgs`, `python3Packages`, and more](https://gist.github.com/philiptaron/04326000d5ff20cb72c2805efd09701c). 
-
-Following advice, I also preferred to inherit names from `lib` instead of `builtins` where there was a choice. I also preferred to inherit from `lib` in one place, rather than to have a mixture of `lib.thing` and `inherit (lib) thing`.
-
-There are no rebuilds when I run `nixpkgs-review rev HEAD`, so I've targeted master with this PR.
-
-## Things done
-
-- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review rev HEAD`.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/298996
-base-commit: 4617c089d200fee8f7de3119f950049e799f436d
+ pkgs/development/compilers/dotnet/combine-deps.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/dotnet/combine-deps.nix b/pkgs/development/compilers/dotnet/combine-deps.nix
+index a7c4356b34b0..90db947667a8 100644
+--- a/pkgs/development/compilers/dotnet/combine-deps.nix
++++ b/pkgs/development/compilers/dotnet/combine-deps.nix
+@@ -4,11 +4,22 @@
+   otherRids,
+   pkgs ? import ../../../.. {}
+ }:
+-with pkgs.lib;
+ let
+   inherit (pkgs) writeText;
+ 
++  inherit (pkgs.lib)
++    concatMap
++    concatMapStringsSep
++    generators
++    optionals
++    replaceStrings
++    sortOn
++    strings
++    unique
++    ;
++
+   fns = map (file: import file) list;
++
+   packages = unique
+     (concatMap (fn: fn { fetchNuGet = package: package; }) fns);
+ 

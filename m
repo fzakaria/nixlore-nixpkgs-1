@@ -1,18 +1,18 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xapian tests fail
-Date: Mon, 25 Mar 2024 07:31:36 +0000
-Message-ID: <298828.c2017382915@nixpkgs.nixlore.dev>
-In-Reply-To: <298828@nixpkgs.nixlore.dev>
-References: <298828@nixpkgs.nixlore.dev>
+Subject: bash: hash mismatch?
+Date: Mon, 25 Mar 2024 07:34:17 +0000
+Message-ID: <298864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298828#issuecomment-2017382915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298864
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I `nix build .#xapian --offline --rebuild` as of ea37b82acd5737fa9f250f1452afafc3903ba4f7 I get:
+### Describe the bug
+
+I tried to `nix build .#xapian --offline --rebuild` because of #298828 and got a hash mismatch for the bash derivation:
 
 ```
 error: hash mismatch in fixed-output derivation '/nix/store/5jrd75v747s76s16zxk59384xfcjqn58-bash-5.2.tar.gz.drv':                                                                                                  
@@ -32,3 +32,37 @@ error: 1 dependencies of derivation '/nix/store/ix0fw97g0qrlsdalpvwxvybbnmnciwpf
 error: 1 dependencies of derivation '/nix/store/jvx31y3f5pal2clcvh0lwym3d7iy8nr5-autoreconf-hook.drv' failed to build                                                                                               
 error: 1 dependencies of derivation '/nix/store/p86l093gmrzhci3h4ac13j1b04xb2zl1-xapian-1.4.25.drv' failed to build 
 ```
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. `git fetch https://github.com/nixos/nixpkgs master`
+2. `git checkout ea37b82acd5737fa9f250f1452afafc3903ba4f7`
+3. `nix build .#xapian --offline --rebuild`
+
+### Notify maintainers
+
+@dtzWill 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`                                                                                                                                                                                         
+ - host os: `Linux 6.1.77, NixOS, 23.11 (Tapir), 23.11.git.878ef7d9721b`                                                                                                                                            
+ - multi-user?: `yes`                                                                                                                                                                                               
+ - sandbox: `yes`                                                                                                                                                                                                   
+ - version: `nix-env (Nix) 2.18.1`                                                                                                                                                                                  
+ - nixpkgs: `/var/src/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298864

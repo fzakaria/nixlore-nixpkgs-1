@@ -1,19 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-gtk: fix nix derivation for build scripts
-Date: Sat, 23 Mar 2024 00:51:13 +0000
-Message-ID: <290297.r1956194638@nixpkgs.nixlore.dev>
-In-Reply-To: <290297@nixpkgs.nixlore.dev>
-References: <290297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: added nvidiaLegacy driver version 470 to available options in nixos manual
+Date: Mon, 25 Mar 2024 16:02:17 +0000
+Message-ID: <290231.c2018354115@nixpkgs.nixlore.dev>
+In-Reply-To: <290231@nixpkgs.nixlore.dev>
+References: <290231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290297#pullrequestreview-1956194638
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290231#issuecomment-2018354115
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I don't understand this PR: were you actually able to enable the legacy nvidia drivers using `nvidiaLegacy470`? From what I understand, this option should cause an error to be thrown since https://github.com/NixOS/nixpkgs/pull/99323 (2020), and even *that* was removed in https://github.com/NixOS/nixpkgs/pull/244060 so now it does nothing.
 
-LGTM
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+I'm proposing to update the docs in https://github.com/NixOS/nixpkgs/pull/298956

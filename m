@@ -1,27 +1,27 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] limine: init at 7.3.0
-Date: Mon, 25 Mar 2024 11:39:24 +0000
-Message-ID: <298048.rc1537452099@nixpkgs.nixlore.dev>
-In-Reply-To: <298048.rc1535693586@nixpkgs.nixlore.dev>
-References: <298048@nixpkgs.nixlore.dev> <298048.rc1535693586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracee: 0.13.1 -> 0.20.0
+Date: Mon, 25 Mar 2024 11:47:01 +0000
+Message-ID: <297661.rc1537460272@nixpkgs.nixlore.dev>
+In-Reply-To: <297661.patch.e6bfa045b1f8@nixpkgs.nixlore.dev>
+References: <297661@nixpkgs.nixlore.dev> <297661.patch.e6bfa045b1f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#discussion_r1537452099
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297661#discussion_r1537460272
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/tools/security/tracee/default.nix b/pkgs/tools/security/tracee/default.nix
+> @@ -12,22 +12,25 @@
 > [...]
-> +
-> +{
-> +  # Helpers
-> +  fetchurl
-> +, lib
-> +, stdenvNoCC
-> +, # Dependencies
-> +  llvmPackages
+> +    hash = "sha256-OnOayDxisvDd802kDKGctaQc5LyoyFfdfvC+2JpRjHY=";
+>    };
+> -  vendorHash = "sha256-swMvJe+Dz/kwPIStPlQ7d6U/UwXSMcJ3eONxjzebXCc=";
+> +  vendorHash = "sha256-26sAKTJQ7Rf5KRlu7j5XiZVr6CkAC6fm60Pam7KH0uA=";
+>  
+>    patches = [
+>      ./use-our-libbpf.patch
+> +    ./update-pyroscope.patch
 
-It builds without errors, so when should this be a problem?
+I would add a comment here explaining why this patch is needed and when is it supposed to be removed.

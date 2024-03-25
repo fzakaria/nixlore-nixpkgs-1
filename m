@@ -1,38 +1,17 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/20] Avoid top-level `with ...;` in pkgs/development/tools/pew/default.nix
-Date: Mon, 25 Mar 2024 21:35:07 +0000
-Message-ID: <299022.patch.b102c18646f1@nixpkgs.nixlore.dev>
-In-Reply-To: <299022@nixpkgs.nixlore.dev>
-References: <299022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-android-debloater: 1.0.2 -> 1.0.3
+Date: Mon, 25 Mar 2024 21:35:08 +0000
+Message-ID: <298987.r1958825166@nixpkgs.nixlore.dev>
+In-Reply-To: <298987@nixpkgs.nixlore.dev>
+References: <298987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299022/commits/b102c18646f1626dd6734e46fb0807a905b7a188
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298987#pullrequestreview-1958825166
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pew/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/pew/default.nix b/pkgs/development/tools/pew/default.nix
-index adcfc0efd4c7..e7e6105d304d 100644
---- a/pkgs/development/tools/pew/default.nix
-+++ b/pkgs/development/tools/pew/default.nix
-@@ -1,6 +1,13 @@
--{ lib, python3, fetchPypi }:
-+{ lib, python3Packages, fetchPypi }:
- 
--with python3.pkgs;
-+let
-+  inherit (python3Packages)
-+    buildPythonApplication
-+    setuptools
-+    virtualenv
-+    virtualenv-clone
-+    ;
-+in
- 
- buildPythonApplication rec {
-   pname = "pew";
+Reviewed-by: sugar700 <sugar700@users.noreply.github.com>

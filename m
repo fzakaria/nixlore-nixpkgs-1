@@ -1,17 +1,28 @@
-From: "Tchekda" <Tchekda@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.sphinxcontrib-trio: init at 1.1.2
-Date: Mon, 25 Mar 2024 18:03:15 +0000
-Message-ID: <296880.r1958448665@nixpkgs.nixlore.dev>
-In-Reply-To: <296880@nixpkgs.nixlore.dev>
-References: <296880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] microsocks: init at 1.0.4
+Date: Mon, 25 Mar 2024 18:42:23 +0000
+Message-ID: <296852.rc1538074146@nixpkgs.nixlore.dev>
+In-Reply-To: <296852.patch.cef226e55339@nixpkgs.nixlore.dev>
+References: <296852@nixpkgs.nixlore.dev> <296852.patch.cef226e55339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296880#pullrequestreview-1958448665
-X-GitHub-Login: Tchekda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852#discussion_r1538074146
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/microsocks.nix b/nixos/modules/services/networking/microsocks.nix
+> @@ -0,0 +1,140 @@
+> +{ config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +with lib; let
 
-Reviewed-by: Tchekda <Tchekda@users.noreply.github.com>
+```suggestion
+let
+```
+Avoid `with` like the plague.

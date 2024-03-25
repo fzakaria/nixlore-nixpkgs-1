@@ -1,43 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ffmpeg: cherry-pick build fix for latest vulkan-headers
-Date: Mon, 25 Mar 2024 06:06:04 +0000
-Message-ID: <298854.patch.229b4d208a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <298854@nixpkgs.nixlore.dev>
-References: <298854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-23.11] discord: 0.0.45 -> 0.0.46; discord-ptb: 0.0.74 -> 0.0.76; discord-canary: 0.0.300 -> 0.0.323; discord-development: 0.0.14 -> 0.0.16;
+Date: Mon, 25 Mar 2024 06:08:04 +0000
+Message-ID: <298855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298854/commits/229b4d208a7bff2325f426c32e2e0c8dab93ba38
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298855
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #298166.
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index bc071539b56b..6ed7dfc7b757 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -394,13 +394,18 @@ stdenv.mkDerivation (finalAttrs: {
-         '';
-       }
-     ]
--    ++ (lib.optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2")
-+    ++ (lib.optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
-       { # this can be removed post 6.1
-         name = "fix_build_failure_due_to_PropertyKey_EncoderID";
-         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/cb049d377f54f6b747667a93e4b719380c3e9475";
-         hash = "sha256-sxRXKKgUak5vsQTiV7ge8vp+N22CdTIvuczNgVRP72c=";
-       }
--    ));
-+      {
-+        name = "fix_vulkan_av1";
-+        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/e06ce6d2b45edac4a2df04f304e18d4727417d24";
-+        hash = "sha256-73mlX1rdJrguw7OXaSItfHtI7gflDrFj+7SepVvvUIg=";
-+      }
-+    ]));
- 
-   configurePlatforms = [];
-   setOutputFlags = false; # Only accepts some of them
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298855
+base-commit: 55cca434b7ee466df8ab30dff67b39a6ab6c526a

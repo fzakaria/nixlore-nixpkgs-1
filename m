@@ -1,12 +1,12 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ffmpeg: enable rtmp on full variant
-Date: Mon, 25 Mar 2024 20:49:39 +0000
-Message-ID: <299009.patch.782da363e977@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ffmpeg: add comment about why tensorflow is disabled
+Date: Mon, 25 Mar 2024 20:49:40 +0000
+Message-ID: <299009.patch.887dd17f4543@nixpkgs.nixlore.dev>
 In-Reply-To: <299009@nixpkgs.nixlore.dev>
 References: <299009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299009/commits/782da363e9774edd6377492403719f7f8bebc7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299009/commits/887dd17f4543aae6b0bfe78f95f5313d02d00d01
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 7ff1a2347f92..b8b3669125a1 100644
+index b8b3669125a1..8d1693db38f8 100644
 --- a/pkgs/development/libraries/ffmpeg/generic.nix
 +++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -85,7 +85,7 @@
- , withPlacebo ? withFullDeps && !stdenv.isDarwin # libplacebo video processing library
- , withPulse ? withSmallDeps && stdenv.isLinux # Pulseaudio input support
- , withRav1e ? withFullDeps # AV1 encoder (focused on speed and safety)
--, withRtmp ? false # RTMP[E] support
-+, withRtmp ? withFullDeps # RTMP[E] support
- , withSamba ? withFullDeps && !stdenv.isDarwin && withGPLv3 # Samba protocol
- , withSdl2 ? withSmallDeps
- , withShaderc ? withFullDeps && !stdenv.isDarwin && lib.versionAtLeast version "5.0"
+@@ -95,7 +95,7 @@
+ , withSsh ? withHeadlessDeps # SFTP protocol
+ , withSvg ? withFullDeps # SVG protocol
+ , withSvtav1 ? withHeadlessDeps && !stdenv.isAarch64 && !stdenv.hostPlatform.isMinGW # AV1 encoder/decoder (focused on speed and correctness)
+-, withTensorflow ? false # Tensorflow dnn backend support
++, withTensorflow ? false # Tensorflow dnn backend support (Increases closure size by ~390 MiB)
+ , withTheora ? withHeadlessDeps # Theora encoder
+ , withV4l2 ? withHeadlessDeps && stdenv.isLinux  # Video 4 Linux support
+ , withV4l2M2m ? withV4l2

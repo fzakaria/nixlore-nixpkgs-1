@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 28.1.0 -> 29.0.3
-Date: Mon, 25 Mar 2024 13:41:34 +0000
-Message-ID: <298739.merged.1711374094@nixpkgs.nixlore.dev>
-In-Reply-To: <298739@nixpkgs.nixlore.dev>
-References: <298739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.11.0 -> 1.12.2
+Date: Mon, 25 Mar 2024 13:43:28 +0000
+Message-ID: <298809.rc1537621805@nixpkgs.nixlore.dev>
+In-Reply-To: <298809.rc1537155330@nixpkgs.nixlore.dev>
+References: <298809@nixpkgs.nixlore.dev> <298809.rc1537155330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298739
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298809#discussion_r1537621805
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d44e591f308aa93c9a590ccb42debfc7bc6ddbab.
+> diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
+> @@ -27,20 +27,22 @@ let
+> [...]
+>      owner = "usebruno";
+>      repo = "bruno";
+>      rev = "v${version}";
+> -    hash = "sha256-Urskhzs00OEucoR17NDXNtnrcXk9h75E806Re0HvYyw=";
+> +    hash = "sha256-DJFZk3yPg2YYqTy4rXXZ18slI2e3+pLk2Tk0UHH3MHk=";
+> 
+>      postFetch = ''
+> +      patch -d $out <${./bruno-1-12-lockfile.patch}
+
+Just add a comment on top of the patch explaining that this patch is only for version 1.12.2 and that it needs to be removed at the next point release and that will be enough.

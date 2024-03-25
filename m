@@ -1,15 +1,32 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] microsocks: init at 1.0.4
-Date: Mon, 25 Mar 2024 11:38:51 +0000
-Message-ID: <296852.c2017809736@nixpkgs.nixlore.dev>
-In-Reply-To: <296852@nixpkgs.nixlore.dev>
-References: <296852@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 11:39:56 +0000
+Message-ID: <296852.rc1537452623@nixpkgs.nixlore.dev>
+In-Reply-To: <296852.patch.4d16584c4140@nixpkgs.nixlore.dev>
+References: <296852@nixpkgs.nixlore.dev> <296852.patch.4d16584c4140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852#issuecomment-2017809736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852#discussion_r1537452623
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Always squash commits. It should be a commit per package/module/etc.
+> diff --git a/pkgs/by-name/mi/microsocks/package.nix b/pkgs/by-name/mi/microsocks/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  };
+> +
+> +  installPhase = ''
+> +    install -Dm 755 microsocks -t $out/bin/
+> +  '';
+> +
+> +  meta = {
+> +    description = "Tiny, portable SOCKS5 server with very moderate resource usage";
+
+```suggestion
+  meta = {
+    changelog = "https://github.com/rofl0r/microsocks/releases/tag/v${version}";
+    description = "Tiny, portable SOCKS5 server with very moderate resource usage";
+```
+Changelog is missing.

@@ -1,51 +1,44 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] omniorbpy: init at 4.3.2
-Date: Mon, 25 Mar 2024 08:44:52 +0000
-Message-ID: <298875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] omniorb: allow installation of other backends than cxx
+Date: Mon, 25 Mar 2024 08:44:53 +0000
+Message-ID: <298875.patch.c35d5cf5fdff@nixpkgs.nixlore.dev>
+In-Reply-To: <298875@nixpkgs.nixlore.dev>
+References: <298875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298875/commits/c35d5cf5fdff84440b81d87b708a3ab15df99a22
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add omniORBpy, https://omniorb.sourceforge.io/
-
-ping @grwlf for review omniORB
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/omniorb/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298875
-base-commit: 4069e75ab7a68937aea2ef50724bef506685b73a
+diff --git a/pkgs/development/tools/omniorb/default.nix b/pkgs/development/tools/omniorb/default.nix
+index d9bca7061c1a..acc1dd1403dd 100644
+--- a/pkgs/development/tools/omniorb/default.nix
++++ b/pkgs/development/tools/omniorb/default.nix
+@@ -21,6 +21,21 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+   hardeningDisable = [ "format" ];
+ 
++  # Transform omniidl_be into a PEP420 namespace to allow other projects to define
++  # their omniidl backends. Especially useful for omniorbpy, the python backend.
++  postInstall = ''
++    rm $out/${python3.sitePackages}/omniidl_be/__init__.py
++    rm $out/${python3.sitePackages}/omniidl_be/__pycache__/__init__.*.pyc
++  '';
++
++  # Ensure postInstall didn't break cxx backend
++  # Same as 'pythonImportsCheck = ["omniidl_be.cxx"];', but outside buildPythonPackage
++  doInstallCheck = true;
++  postInstallCheck = ''
++    export PYTHONPATH=$out/${python3.sitePackages}:$PYTHONPATH
++    ${lib.getExe python3} -c "import omniidl_be.cxx"
++  '';
++
+   meta = with lib; {
+     description = "A robust high performance CORBA ORB for C++ and Python";
+     longDescription = ''

@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glibc: 2.38-44 -> 2.39-5
-Date: Sun, 24 Mar 2024 05:42:18 +0000
-Message-ID: <287594.merged.1711258938@nixpkgs.nixlore.dev>
-In-Reply-To: <287594@nixpkgs.nixlore.dev>
-References: <287594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] darwin.stdenv: improvements and overrideSDK rewrite
+Date: Mon, 25 Mar 2024 16:06:09 +0000
+Message-ID: <287609.rc1537845854@nixpkgs.nixlore.dev>
+In-Reply-To: <287609.patch.f61e189ad369@nixpkgs.nixlore.dev>
+References: <287609@nixpkgs.nixlore.dev> <287609.patch.f61e189ad369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287594
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287609#discussion_r1537845854
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ddc361cfcae587fa40446df4f5a72f50574d06da.
+> diff --git a/pkgs/stdenv/darwin/override-sdk.nix b/pkgs/stdenv/darwin/override-sdk.nix
+> @@ -0,0 +1,412 @@
+> [...]
+> +        replacement = sdk.frameworks.CoreFoundation;
+> +      }
+> +      # libobjc needs to be handled specially because it’s not actually in the SDK.
+> +      {
+> +        original = pkgs.darwin.libobjc;
+> +        replacement = sdk.objc4;
+> +      }
+> +      # Unfortunately, this is not consistent between Dariwn SDKs in nixpkgs, so
+
+```suggestion
+      # Unfortunately, this is not consistent between Darwin SDKs in nixpkgs, so
+```

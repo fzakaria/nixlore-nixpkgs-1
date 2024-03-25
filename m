@@ -1,27 +1,48 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sage: fix dependencies on Darwin/Clang16
-Date: Mon, 25 Mar 2024 16:13:07 +0000
-Message-ID: <298957.rc1537855185@nixpkgs.nixlore.dev>
-In-Reply-To: <298957.patch.56ceb0cc7d7f@nixpkgs.nixlore.dev>
-References: <298957@nixpkgs.nixlore.dev> <298957.patch.56ceb0cc7d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wslay: fix package
+Date: Mon, 25 Mar 2024 16:15:00 +0000
+Message-ID: <298958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298957#discussion_r1537855185
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298958
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
-> @@ -13,12 +13,9 @@
-> [...]
-> -# upstream generates docs with texinfo 4. later versions of texinfo
-> -# use letters instead of numbers for post-appendix chapters, and we
-> -# want it to match the upstream format because sage depends on it.
-> -, texinfo4
-> +, texinfo
->  , texliveSmall
-> -, enableDocs ? true
-> +, enableDocs ? !stdenv.isDarwin
+## Description of changes
+Follow the steps on [package homepage](https://github.com/tatsuhiro-t/wslay) to build the correct library files
 
-Ideally this would be kept as `true` if [the gfan patch I suggested in the other PR](https://github.com/NixOS/nixpkgs/pull/264126#issuecomment-2017885064) works, since Sage tests require the Singular documentation. But this can be done in a follow-up or in #264126.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298958
+base-commit: 2f4ba842f9419509d2ce7ff1765023f83e1007c6

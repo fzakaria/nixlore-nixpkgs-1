@@ -1,32 +1,15 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] megacli: use runPhase to run a phase manually
-Date: Mon, 25 Mar 2024 23:26:41 +0000
-Message-ID: <299045.patch.b5bb442403e3@nixpkgs.nixlore.dev>
-In-Reply-To: <299045@nixpkgs.nixlore.dev>
-References: <299045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pinecone-client: 3.1.0 -> 3.2.1
+Date: Mon, 25 Mar 2024 23:32:32 +0000
+Message-ID: <299019.merged.1711409552@nixpkgs.nixlore.dev>
+In-Reply-To: <299019@nixpkgs.nixlore.dev>
+References: <299019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299045/commits/b5bb442403e365a90a22c9fa9d6ee16560ace4bf
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299019
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't assume if a phase is a Bash function or a Bash variable.
----
- pkgs/tools/misc/megacli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/megacli/default.nix b/pkgs/tools/misc/megacli/default.nix
-index b198b030f3ea..338b54d5428e 100644
---- a/pkgs/tools/misc/megacli/default.nix
-+++ b/pkgs/tools/misc/megacli/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-       $out/opt/MegaRAID/MegaCli/MegaCli64
- 
-     ln -s $out/opt/MegaRAID/MegaCli/MegaCli64 $out/bin/MegaCli64
--    eval fixupPhase
-+    runPhase fixupPhase
-   '';
- 
-   meta = {
+Merged into master as 2b8521c464b0f0c587839545b9d70b2d0b7574d0.

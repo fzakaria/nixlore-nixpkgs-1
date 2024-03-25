@@ -1,17 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frankenphp: 1.1.0 -> 1.1.2
-Date: Mon, 25 Mar 2024 11:37:43 +0000
-Message-ID: <297649.c2017807977@nixpkgs.nixlore.dev>
-In-Reply-To: <297649@nixpkgs.nixlore.dev>
-References: <297649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] limine: init at 7.3.0
+Date: Mon, 25 Mar 2024 11:39:24 +0000
+Message-ID: <298048.rc1537452099@nixpkgs.nixlore.dev>
+In-Reply-To: <298048.rc1535693586@nixpkgs.nixlore.dev>
+References: <298048@nixpkgs.nixlore.dev> <298048.rc1535693586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297649#issuecomment-2017807977
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#discussion_r1537452099
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against `master` and now I get the same hash as in the CI.
+> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +{
+> +  # Helpers
+> +  fetchurl
+> +, lib
+> +, stdenvNoCC
+> +, # Dependencies
+> +  llvmPackages
 
-Weird... but OK. I hope that all the Go module doesn't need an update, or else it's going to be painful.
+It builds without errors, so when should this be a problem?

@@ -1,17 +1,15 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.image_textlinedetector: fixed build
-Date: Mon, 25 Mar 2024 15:06:07 +0000
-Message-ID: <293082.c2018220371@nixpkgs.nixlore.dev>
-In-Reply-To: <293082@nixpkgs.nixlore.dev>
-References: <293082@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_jextract_2023-11-27_(JDK_21)_=E2=86=92_22-j?= =?utf-8?q?extract+3-13_(2024/2/21)?=
+Date: Mon, 25 Mar 2024 17:28:16 +0000
+Message-ID: <293102.c2018529940@nixpkgs.nixlore.dev>
+In-Reply-To: <293102@nixpkgs.nixlore.dev>
+References: <293102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293082#issuecomment-2018220371
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293102#issuecomment-2018529940
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let’s wait for results of latest evaluation
-
-https://github.com/NixOS/nixpkgs/pull/298837
+PR #295440 has been merged. I gave it a quick test on macOS/aarch64 and it seems to be working. (I used it to build https://github.com/bitcoinj/secp256k1-jdk which uses JDK 22 and Panama via Gradle's Java toolchains)

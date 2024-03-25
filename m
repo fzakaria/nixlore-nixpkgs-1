@@ -1,43 +1,20 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/hyprland: Add possible bin directory paths, ie, user packages bin
-Date: Mon, 25 Mar 2024 11:01:52 +0000
-Message-ID: <298896.patch.dfa44e80da5f@nixpkgs.nixlore.dev>
-In-Reply-To: <298896@nixpkgs.nixlore.dev>
-References: <298896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forbidden: init at 10.8
+Date: Mon, 25 Mar 2024 11:07:30 +0000
+Message-ID: <298895.c2017747169@nixpkgs.nixlore.dev>
+In-Reply-To: <298895@nixpkgs.nixlore.dev>
+References: <298895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298896/commits/dfa44e80da5f1695dc4c0c66a59c7bea5a43a450
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298895#issuecomment-2017747169
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If user chooses, they can `exec-once=dbus-update-activation-environment --systemd --all` in hyprland.conf
-To import all path variables from the system's environment to systemd's environment
+Result of `nixpkgs-review pr 298895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Also set option example to false
----
- nixos/modules/programs/wayland/hyprland.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+  2 packages built:
 
-diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
-index a295843267e1..bb2641762cad 100644
---- a/nixos/modules/programs/wayland/hyprland.nix
-+++ b/nixos/modules/programs/wayland/hyprland.nix
-@@ -44,6 +44,7 @@ in
- 
-     systemd.setPath.enable = mkEnableOption null // {
-       default = true;
-+      example = false;
-       description = ''
-         Set environment path of systemd to include the current system's bin directory.
-         This is needed in Hyprland setups, where opening links in applications do not work.
-@@ -75,7 +76,7 @@ in
- 
-     systemd = mkIf cfg.systemd.setPath.enable {
-       user.extraConfig = ''
--        DefaultEnvironment="PATH=$PATH:/run/current-system/sw/bin"
-+        DefaultEnvironment="PATH=$PATH:/run/current-system/sw/bin:/etc/profiles/per-user/$USER/bin:/run/wrappers/bin"
-       '';
-     };
-   };
+- forbidden
+- forbidden.dist

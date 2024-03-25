@@ -1,13 +1,13 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tetrio-desktop: 8.0.0 -> 9.0.0
-Date: Mon, 25 Mar 2024 21:14:43 +0000
-Message-ID: <296454.rc1538248718@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 21:28:59 +0000
+Message-ID: <296454.rc1538261543@nixpkgs.nixlore.dev>
 In-Reply-To: <296454.rc1538240749@nixpkgs.nixlore.dev>
 References: <296454@nixpkgs.nixlore.dev> <296454.rc1538240749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#discussion_r1538248718
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#discussion_r1538261543
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    testVersion = testers.testVersion; # Added 2022-04-20
 > +  tetrio-desktop = TETR.IO; # Added 2024-03-25
 
-My concern for backwards compatibility was about the name of the binary (rather than that of the package) changing from `tetrio-desktop` to `TETR.IO`.
+Right, I undo my commit.

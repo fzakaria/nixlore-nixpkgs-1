@@ -1,49 +1,83 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging-next] ffmpeg_6: fix build
-Date: Mon, 25 Mar 2024 06:06:02 +0000
-Message-ID: <298854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ffmpeg: switch to fetchpatch2, remove unused patch
+Date: Mon, 25 Mar 2024 06:06:03 +0000
+Message-ID: <298854.patch.304768b6eac2@nixpkgs.nixlore.dev>
+In-Reply-To: <298854@nixpkgs.nixlore.dev>
+References: <298854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298854/commits/304768b6eac2a5a6f2707c3381af2918d08f7805
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Also switches all patches to fetchpatch2, because fetchpatch1 does not track renames properly.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This will be important later
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 21 +++++++------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298854
-base-commit: df8426f14155025a6760d77db34af42c3039237b
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 538c93ae3fda..bc071539b56b 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -30,7 +30,7 @@
+ , withFullDeps ? ffmpegVariant == "full"
+ 
+ , fetchgit
+-, fetchpatch
++, fetchpatch2
+ 
+   # Feature flags
+ , withAlsa ? withHeadlessDeps && stdenv.isLinux # Alsa in/output supporT
+@@ -368,25 +368,25 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace /usr/local/lib/frei0r-1 ${frei0r}/lib/frei0r-1
+   '';
+ 
+-  patches = map (patch: fetchpatch patch) ([ ]
++  patches = map (patch: fetchpatch2 patch) ([ ]
+     ++ optionals (versionOlder version "5") [
+       {
+         name = "libsvtav1-1.5.0-compat-compressed_ten_bit_format.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/031f1561cd286596cdb374da32f8aa816ce3b135";
+-        hash = "sha256-mSnmAkoNikDpxcN+A/hpB7mUbbtcMvm4tG6gZFuroe8=";
++        hash = "sha256-agJgzIzrBTQBAypuCmGXXFo7vw6Iodw5Ny5O5QCKCn8=";
+       }
+       {
+         # Backport fix for binutils-2.41.
+         name = "binutils-2.41.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/effadce6c756247ea8bae32dc13bb3e6f464f0eb";
+-        hash = "sha256-vlBUMJ1bORQHRNpuzc5iXsTWwS/CN5BmGIA8g7H7mJE=";
++        hash = "sha256-vLSltvZVMcQ0CnkU0A29x6fJSywE8/aU+Mp9os8DZYY=";
+       }
+       # The upstream patch isn’t for ffmpeg 4, but it will apply with a few tweaks.
+       # Fixes a crash when built with clang 16 due to UB in ff_seek_frame_binary.
+       {
+         name = "utils-fix_crash_in_ff_seek_frame_binary.patch";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/ab792634197e364ca1bb194f9abe36836e42f12d";
+-        hash = "sha256-UxZ4VneZpw+Q/UwkEUDNdb2nOx1QnMrZ40UagspNTxI=";
++        hash = "sha256-vqqVACjbCcGL9Qvmg1QArSKqVmOqr8BEr+OxTBDt6mA=";
+         postFetch = ''
+           substituteInPlace "$out" \
+             --replace libavformat/seek.c libavformat/utils.c \
+@@ -394,18 +394,11 @@ stdenv.mkDerivation (finalAttrs: {
+         '';
+       }
+     ]
+-    ++ (lib.optional (lib.versionAtLeast version "6" && lib.versionOlder version "6.1")
+-      { # this can be removed post 6.1
+-        name = "fix_aacps_tablegen";
+-        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/814178f92647be2411516bbb82f48532373d2554";
+-        hash = "sha256-FQV9/PiarPXCm45ldtCsxGHjlrriL8DKpn1LaKJ8owI=";
+-      }
+-    )
+-    ++ (lib.optional (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2")
++    ++ (lib.optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2")
+       { # this can be removed post 6.1
+         name = "fix_build_failure_due_to_PropertyKey_EncoderID";
+         url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/cb049d377f54f6b747667a93e4b719380c3e9475";
+-        hash = "sha256-Ittka0mId1N/BwJ0FQ0ygpTSS6Y11u2SjWDpbGN+KXo=";
++        hash = "sha256-sxRXKKgUak5vsQTiV7ge8vp+N22CdTIvuczNgVRP72c=";
+       }
+     ));
+ 

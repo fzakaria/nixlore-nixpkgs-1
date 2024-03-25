@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyahocorasick: 2.0.0 -> 2.1.0
-Date: Sun, 24 Mar 2024 23:59:01 +0000
-Message-ID: <298289.closed.1711324741@nixpkgs.nixlore.dev>
-In-Reply-To: <298289@nixpkgs.nixlore.dev>
-References: <298289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] wolfssl: add patches for CVE-2024-0901 & CVE-2024-1545
+Date: Mon, 25 Mar 2024 00:07:35 +0000
+Message-ID: <298191.r1956696089@nixpkgs.nixlore.dev>
+In-Reply-To: <298191@nixpkgs.nixlore.dev>
+References: <298191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298289
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298191#pullrequestreview-1956696089
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM, thanks for explaining!
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>

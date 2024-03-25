@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.oracledb: 2.1.0 -> 2.1.1
-Date: Mon, 25 Mar 2024 22:40:40 +0000
-Message-ID: <298714.merged.1711406440@nixpkgs.nixlore.dev>
-In-Reply-To: <298714@nixpkgs.nixlore.dev>
-References: <298714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mupdf: 1.23.6 -> 1.24.0
+Date: Mon, 25 Mar 2024 22:50:05 +0000
+Message-ID: <298783.rc1538332487@nixpkgs.nixlore.dev>
+In-Reply-To: <298783.patch.b476b9681d4d@nixpkgs.nixlore.dev>
+References: <298783@nixpkgs.nixlore.dev> <298783.patch.b476b9681d4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298714
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298783#discussion_r1538332487
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f37b9320231296edf69da822c521116b45a05e13.
+> diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+> @@ -83,15 +84,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +        --replace-fail 'struct (unnamed' '(unnamed struct'
+>      done
+>    '';
+>  
+>    makeFlags = [
+>      "prefix=$(out)"
+>      "shared=yes"
+> +    "USE_SONAME=no"
+
+You need `env.USE_SONAME = "no"`, the python wrap script doesn't get the memo otherwise and that is (indirectly) causing the pymupdf imports to fail
+
+There's also pymupdf test failures, but I don't have time to dig further right now

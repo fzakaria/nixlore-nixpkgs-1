@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ffmpeg: some more improvements
-Date: Mon, 25 Mar 2024 20:32:23 +0000
-Message-ID: <292498.closed.1711398743@nixpkgs.nixlore.dev>
-In-Reply-To: <292498@nixpkgs.nixlore.dev>
-References: <292498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: install shell completion
+Date: Mon, 25 Mar 2024 21:55:59 +0000
+Message-ID: <292467.merged.1711403759@nixpkgs.nixlore.dev>
+In-Reply-To: <292467@nixpkgs.nixlore.dev>
+References: <292467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292498
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292467
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as eaa7f097ba663b754831391261e7360f5b9d3c87.

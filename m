@@ -1,53 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.enterpriseattack: init at 0.1.8
-Date: Mon, 25 Mar 2024 10:04:27 +0000
-Message-ID: <298887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.enterpriseattack: init at 0.1.8
+Date: Mon, 25 Mar 2024 10:04:28 +0000
+Message-ID: <298887.patch.e5a2f3d996fa@nixpkgs.nixlore.dev>
+In-Reply-To: <298887@nixpkgs.nixlore.dev>
+References: <298887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298887/commits/e5a2f3d996fa7e207fb447e4511f60ce3523970e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Module to interact with the Mitre Att&ck Enterprise dataset
 
 https://github.com/xakepnz/enterpriseattack
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../enterpriseattack/default.nix              | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/enterpriseattack/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298887
-base-commit: e8fb28b6d978dfecce7c5c5b175e9d349a21cfe3
+diff --git a/pkgs/development/python-modules/enterpriseattack/default.nix b/pkgs/development/python-modules/enterpriseattack/default.nix
+new file mode 100644
+index 000000000000..745cc331c604
+--- /dev/null
++++ b/pkgs/development/python-modules/enterpriseattack/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, requests
++, setuptools
++, ujson
++}:
++
++buildPythonPackage rec {
++  pname = "enterpriseattack";
++  version = "0.1.8";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "xakepnz";
++    repo = "enterpriseattack";
++    rev = "refs/tags/v.${version}";
++    hash = "sha256-cxbGc9iQe94Th6MSUldI17oVCclFhUM78h1w+6KXzm4=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    requests
++    ujson
++  ];
++
++  # Tests require network access
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "enterpriseattack"
++  ];
++
++  meta = with lib; {
++    description = "Module to interact with the Mitre Att&ck Enterprise dataset";
++    homepage = "https://github.com/xakepnz/enterpriseattack";
++    changelog = "https://github.com/xakepnz/enterpriseattack/releases/tag/v.${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 920adf4d088f..61088fc5a017 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3749,6 +3749,8 @@ self: super: with self; {
+ 
+   enrich = callPackage ../development/python-modules/enrich { };
+ 
++  enterpriseattack = callPackage ../development/python-modules/enterpriseattack { };
++
+   entrance = callPackage ../development/python-modules/entrance {
+     routerFeatures = false;
+   };

@@ -1,19 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuradioPackages.osmosdr: fix source URL
-Date: Mon, 25 Mar 2024 15:54:23 +0000
-Message-ID: <298954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuradioPackages.osmosdr: fix source URL
+Date: Mon, 25 Mar 2024 15:54:24 +0000
+Message-ID: <298954.patch.631e26fd77a1@nixpkgs.nixlore.dev>
+In-Reply-To: <298954@nixpkgs.nixlore.dev>
+References: <298954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298954/commits/631e26fd77a1900b6b8678f505473f3fccc92db4
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 The current URL doesn't work anymore:
-```
+
   $ nix-build -A gnuradioPackages.osmosdr.src --check
   checking outputs of '/nix/store/3jmqk57y5214iadfi6ivbgfd1rr9fyib-gr-osmosdr.drv'...
   exporting git://git.osmocom.org/gr-osmosdr (rev v0.2.4) into /nix/store/m1qa9ipmdf4xrc6gl1r0zd0c5r0ns7bk-gr-osmosdr
@@ -21,39 +21,22 @@ The current URL doesn't work anymore:
   fatal: unable to connect to git.osmocom.org:
   git.osmocom.org[0: 78.46.96.155]: errno=Connection refused
   git.osmocom.org[1: 2a01:4f8:120:8470::2]: errno=Network is unreachable
-```
+
 Fixes https://github.com/NixOS/nixpkgs/issues/298876.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/gnuradio-modules/osmosdr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298954
-base-commit: a01132bc4648327e179607b0f783d3f9bf4bc9aa
+diff --git a/pkgs/development/gnuradio-modules/osmosdr/default.nix b/pkgs/development/gnuradio-modules/osmosdr/default.nix
+index 8e46ac561493..053d0a8e99f1 100644
+--- a/pkgs/development/gnuradio-modules/osmosdr/default.nix
++++ b/pkgs/development/gnuradio-modules/osmosdr/default.nix
+@@ -33,7 +33,7 @@ let
+     "3.10" = "0.2.4";
+   }.${gnuradio.versionAttr.major};
+   src = fetchgit {
+-    url = "git://git.osmocom.org/gr-osmosdr";
++    url = "https://gitea.osmocom.org/sdr/gr-osmosdr";
+     rev = "v${version}";
+     sha256 = {
+       "3.7" = "0bf9bnc1c3c4yqqqgmg3nhygj6rcfmyk6pybi27f7461d2cw1drv";

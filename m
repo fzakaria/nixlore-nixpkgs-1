@@ -1,33 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epub-thumbnailer: init at unstable-2024-03-16
-Date: Mon, 25 Mar 2024 07:53:35 +0000
-Message-ID: <298771.rc1537167852@nixpkgs.nixlore.dev>
-In-Reply-To: <298771.patch.8a085eb56fd0@nixpkgs.nixlore.dev>
-References: <298771@nixpkgs.nixlore.dev> <298771.patch.8a085eb56fd0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_ocamlPackages.topkg:_1?= =?utf-8?q?.0.5_=E2=86=92_1.0.7?=
+Date: Mon, 25 Mar 2024 07:54:31 +0000
+Message-ID: <298845.merged.1711353271@nixpkgs.nixlore.dev>
+In-Reply-To: <298845@nixpkgs.nixlore.dev>
+References: <298845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298771#discussion_r1537167852
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298845
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epub-thumbnailer/package.nix b/pkgs/by-name/ep/epub-thumbnailer/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    mv $out/bin/epub-thumbnailer.py $out/bin/epub-thumbnailer
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Script to extract the cover of an epub book and create a thumbnail for it";
-> +    homepage = "https://github.com/marianosimone/epub-thumbnailer";
-> +    # No license yet (https://github.com/marianosimone/epub-thumbnailer/issues/45)
-> +    license = licenses.unfree;
-
-License is gpl3Plus found  in the header of [epub-thumnailer.py](https://github.com/marianosimone/epub-thumbnailer/blob/master/src/epub-thumbnailer.py)
-
-```suggestion
-    license = licenses.gpl3Plus;
-```
-
-There is also a mit license listed in the pyproject.toml
+Merged into release-23.11 as 707aeb42b1daf39bd7646390b30d0a71f279b2ad.

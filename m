@@ -1,32 +1,40 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] Avoid top-level `with ...;` in `pkgs/development/haskell-modules`
-Date: Mon, 25 Mar 2024 21:10:58 +0000
-Message-ID: <299015@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] Avoid top-level `with ...;` in pkgs/development/haskell-modules/configuration-arm.nix
+Date: Mon, 25 Mar 2024 21:10:59 +0000
+Message-ID: <299015.patch.fe8d85587d2b@nixpkgs.nixlore.dev>
+In-Reply-To: <299015@nixpkgs.nixlore.dev>
+References: <299015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299015/commits/fe8d85587d2ba4e04d82bc0795eaa97a575efc26
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Using `with` at a top-level scope is [an anti-pattern](https://nix.dev/guides/best-practices#with-scopes). The tracking issue is #208242. This is a pure refactor: there is no functional change contained in this PR.
-
-I used the refactor strategy that looks for the uses of names [coming from `lib`, `pkgs`, and `haskellLib`](https://gist.github.com/philiptaron/04326000d5ff20cb72c2805efd09701c).
-
-<del>Following advice, I also preferred to inherit names from `lib` instead of `builtins` where there was a choice. I also preferred to inherit from `lib` in one place, rather than to have a mixture of `lib.thing`, `pkgs.lib.thing`, and `inherit (lib) thing`. **I can revert these changes if you all feel them to be net-negative.**</del> I have reverted them.
-
-<del>There are no rebuilds when I run `nixpkgs-review rev HEAD`, so I've targeted master with this PR.</del> @maralorn asked me to target `haskell-updates`, so I have done so.
-
-On a personal note, I don't particularly like the long list of inherited names in (say) `configuration-common.nix` but I think it's better than a top-level with statement.
-
-## Things done
-
-- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review rev HEAD`.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/299015
-base-commit: 574f1a6205e63e9870c6e6132c393f9082d58d2a
+ pkgs/development/haskell-modules/configuration-arm.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
+index 2f4e085855a4..3128bbccec3a 100644
+--- a/pkgs/development/haskell-modules/configuration-arm.nix
++++ b/pkgs/development/haskell-modules/configuration-arm.nix
+@@ -23,9 +23,15 @@
+ 
+ let
+   inherit (pkgs) lib;
+-in
+ 
+-with haskellLib;
++  inherit (haskellLib)
++    doDistribute
++    dontCheck
++    dontHaddock
++    overrideCabal
++    triggerRebuild
++    ;
++in
+ 
+ self: super: {
+   # COMMON ARM OVERRIDES

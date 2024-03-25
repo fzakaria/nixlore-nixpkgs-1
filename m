@@ -1,49 +1,54 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/hyprland: Add systemd.setPath.enable option to include system and user bin directory in PATH
-Date: Mon, 25 Mar 2024 11:01:49 +0000
-Message-ID: <298896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/hyprland: add systemd.setPath.enable option
+Date: Mon, 25 Mar 2024 11:01:50 +0000
+Message-ID: <298896.patch.888accda88df@nixpkgs.nixlore.dev>
+In-Reply-To: <298896@nixpkgs.nixlore.dev>
+References: <298896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298896/commits/888accda88df3e66ecc79d08d9fbd495200f5228
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This PR adds systemd.setPath.enable option to hyprland module which sets systemd default environment path to include the current system's bin, profile bin and current user's bin.
-This is needed in Hyprland only setups, where opening links in applications like VS code do not work without explicitly importing PATH using systemctl.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit adds systemd.setPath.enable option to hyprland module
+which sets the systemd path to include the current system's bin
+This is needed in Hyprland only setups, where opening links in applications like VS code do not work.
 ---
+ nixos/modules/programs/wayland/hyprland.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298896
-base-commit: 5c9bfde33c9a2afb2f5ab9c7965ce49cea5a997f
+diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+index 9061ce5da83a..86f8b570f920 100644
+--- a/nixos/modules/programs/wayland/hyprland.nix
++++ b/nixos/modules/programs/wayland/hyprland.nix
+@@ -41,6 +41,15 @@ in
+     portalPackage = mkPackageOption pkgs "xdg-desktop-portal-hyprland" { };
+ 
+     xwayland.enable = mkEnableOption (mdDoc "XWayland") // { default = true; };
++
++    systemd.setPath.enable = mkEnableOption null // {
++      default = true;
++      description = mdDoc ''
++        Set environment path of systemd to include the current system's bin directory.
++        This is needed in Hyprland setups, where opening links in applications do not work.
++        Enabled by default.
++      '';
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -63,6 +72,12 @@ in
+       extraPortals = [ finalPortalPackage ];
+       configPackages = mkDefault [ cfg.finalPackage ];
+     };
++
++    systemd = mkIf cfg.systemd.setPath.enable {
++      user.extraConfig = ''
++        DefaultEnvironment="PATH=$PATH:/run/current-system/sw/bin"
++      '';
++    };
+   };
+ 
+   imports = with lib; [

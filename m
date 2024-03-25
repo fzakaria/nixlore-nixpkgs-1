@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Contributors for catppucin, why cant you just agree on a default across packages?
-Date: Mon, 25 Mar 2024 15:29:50 +0000
-Message-ID: <298926.c2018282099@nixpkgs.nixlore.dev>
-In-Reply-To: <298926@nixpkgs.nixlore.dev>
-References: <298926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.4.29 -> 0.4.30
+Date: Mon, 25 Mar 2024 15:30:39 +0000
+Message-ID: <298946.r1958078128@nixpkgs.nixlore.dev>
+In-Reply-To: <298946@nixpkgs.nixlore.dev>
+References: <298946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298926#issuecomment-2018282099
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298946#pullrequestreview-1958078128
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's uppercase before 0.6.1, lowercase in 0.6.1, and uppercase again starting from 0.6.2 onwards.
+Approved.
 
-Yes and my rice broke twice lol
+Reviewed-by: shyim <shyim@users.noreply.github.com>

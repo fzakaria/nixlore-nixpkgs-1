@@ -1,49 +1,80 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betterbird: 115.6.0-bb21-correct-series-take2 -> 115.9.0-bb26-build2
-Date: Mon, 25 Mar 2024 22:00:21 +0000
-Message-ID: <299026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterbird: 115.6.0-bb21-correct-series-take2 -> 115.9.0-bb26-build2
+Date: Mon, 25 Mar 2024 22:00:22 +0000
+Message-ID: <299026.patch.f21355bf8edc@nixpkgs.nixlore.dev>
+In-Reply-To: <299026@nixpkgs.nixlore.dev>
+References: <299026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299026/commits/f21355bf8edc7852538c90178cf1808639420723
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Closes #294238
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mailreaders/betterbird/default.nix          | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299026
-base-commit: eaa7f097ba663b754831391261e7360f5b9d3c87
+diff --git a/pkgs/applications/networking/mailreaders/betterbird/default.nix b/pkgs/applications/networking/mailreaders/betterbird/default.nix
+index 6ca7c348969f..b62b30ae60b3 100644
+--- a/pkgs/applications/networking/mailreaders/betterbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/betterbird/default.nix
+@@ -12,13 +12,13 @@
+ let
+   thunderbird-unwrapped = thunderbirdPackages.thunderbird-115;
+ 
+-  version = "115.6.0";
++  version = "115.9.0";
+   majVer = lib.versions.major version;
+ 
+   betterbird-patches = fetchFromGitHub {
+     owner = "Betterbird";
+     repo = "thunderbird-patches";
+-    rev = "${version}-bb21-correct-series-take2";
++    rev = "${version}-bb26-build2";
+     postFetch = ''
+       echo "Retrieving external patches"
+ 
+@@ -36,7 +36,7 @@ let
+       . ./external.sh
+       rm external.sh
+     '';
+-    hash = "sha256-YERSRyLfFTexvAYmP9qG6joQkK5fSIvU4pNLhCyIbOY=";
++    hash = "sha256-0RlI30zxiueeXdLEXPZevc8QyKr667juHk0bTcqBB1w=";
+   };
+ in ((buildMozillaMach {
+   pname = "betterbird";
+@@ -50,7 +50,7 @@ in ((buildMozillaMach {
+   src = fetchurl {
+     # https://download.cdn.mozilla.net/pub/thunderbird/releases/
+     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-    hash = "sha256-Oxz5drDQ9IJVpgP4/+jiQ5Ds1b0oX8TRD+SOG6JRN0Q=";
++    hash = "sha256-Kut3ynA43289MG+cPSpOphWvDtzw9ykCFcpfMMEpDlc=";
+   };
+ 
+   extraPostPatch = thunderbird-unwrapped.extraPostPatch or "" + /* bash */ ''
+@@ -65,8 +65,8 @@ in ((buildMozillaMach {
+     cd $patches
+     # fix FHS paths to libdbusmenu
+     substituteInPlace 12-feature-linux-systray.patch \
+-      --replace "/usr/include/libdbusmenu-glib-0.4/" "${lib.getDev libdbusmenu-gtk3}/include/libdbusmenu-glib-0.4/" \
+-      --replace "/usr/include/libdbusmenu-gtk3-0.4/" "${lib.getDev libdbusmenu-gtk3}/include/libdbusmenu-gtk3-0.4/"
++      --replace-fail "/usr/include/libdbusmenu-glib-0.4/" "${lib.getDev libdbusmenu-gtk3}/include/libdbusmenu-glib-0.4/" \
++      --replace-fail "/usr/include/libdbusmenu-gtk3-0.4/" "${lib.getDev libdbusmenu-gtk3}/include/libdbusmenu-gtk3-0.4/"
+     cd -
+ 
+     chmod -R +w dom/base/test/gtest/
+@@ -78,6 +78,11 @@ in ((buildMozillaMach {
+         continue
+       fi
+ 
++      # requires vendored icu, fails to link with our icu
++      if [[ $patch == 14-feature-regexp-searchterm.patch || $patch == 14-feature-regexp-searchterm-m-c.patch ]]; then
++        continue
++      fi
++
+       echo Applying patch $patch.
+       if [[ $patch == *-m-c.patch ]]; then
+         git apply -p1 -v < $patches/$patch

@@ -1,43 +1,30 @@
 From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] m4rie: fix build on aarch64-darwin
-Date: Mon, 25 Mar 2024 16:01:39 +0000
-Message-ID: <298957.patch.178fe4e17f85@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] tachyon: build on aarch64-darwin
+Date: Mon, 25 Mar 2024 16:01:40 +0000
+Message-ID: <298957.patch.1a7ea453d772@nixpkgs.nixlore.dev>
 In-Reply-To: <298957@nixpkgs.nixlore.dev>
 References: <298957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298957/commits/178fe4e17f85295c738e128640e7e34aceb21154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298957/commits/1a7ea453d7721859d149ba7be9fc57a54a445063
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears m4rie only builds properly on Apple Clang; turning off
-optimizations seems to resolve the failing test cases. See
-https://bitbucket.org/malb/m4rie/issues/23/trying-to-compile-on-apple-m1
 ---
- pkgs/development/libraries/science/math/m4rie/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/tachyon/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/science/math/m4rie/default.nix b/pkgs/development/libraries/science/math/m4rie/default.nix
-index 214f27046527..ac513297f159 100644
---- a/pkgs/development/libraries/science/math/m4rie/default.nix
-+++ b/pkgs/development/libraries/science/math/m4rie/default.nix
-@@ -21,6 +21,9 @@ stdenv.mkDerivation rec {
-     m4ri
-   ];
- 
-+  # does not compile correctly with -O2 on LLVM clang; see
-+  # https://bitbucket.org/malb/m4rie/issues/23/trying-to-compile-on-apple-m1
-+  makeFlags = [] ++ lib.optionals stdenv.isDarwin [ "CFLAGS=-O0" ];
-   nativeBuildInputs = [
-     autoreconfHook
-   ];
-@@ -35,7 +38,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     maintainers = teams.sage.members;
-     platforms = platforms.unix;
--    # never built on aarch64-darwin since first introduction in nixpkgs
--    broken = stdenv.isDarwin && stdenv.isAarch64;
-   };
- }
+diff --git a/pkgs/development/libraries/tachyon/default.nix b/pkgs/development/libraries/tachyon/default.nix
+index 02fb1fbc1324..2efee140a7e3 100644
+--- a/pkgs/development/libraries/tachyon/default.nix
++++ b/pkgs/development/libraries/tachyon/default.nix
+@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
+          # see https://github.com/NixOS/nixpkgs/pull/117465
+          if stdenv.hostPlatform.system == "aarch64-linux"  then "linux-arm"     else
+          if stdenv.hostPlatform.system == "armv7l-linux"   then "linux-arm"     else
++         if stdenv.hostPlatform.system == "aarch64-darwin" then "macosx"        else
+          if stdenv.hostPlatform.system == "x86_64-darwin"  then "macosx-thr"    else
+          if stdenv.hostPlatform.system == "i686-darwin"    then "macosx-64-thr" else
+          if stdenv.hostPlatform.system == "i686-cygwin"    then "win32"         else

@@ -1,19 +1,17 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: document upkeep process
-Date: Mon, 25 Mar 2024 16:09:11 +0000
-Message-ID: <298479.c2018368980@nixpkgs.nixlore.dev>
-In-Reply-To: <298479@nixpkgs.nixlore.dev>
-References: <298479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] graphicsmagick: 1.3.42 -> 1.3.43
+Date: Mon, 25 Mar 2024 16:12:12 +0000
+Message-ID: <298535.r1958176912@nixpkgs.nixlore.dev>
+In-Reply-To: <298535@nixpkgs.nixlore.dev>
+References: <298535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298479#issuecomment-2018368980
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298535#pullrequestreview-1958176912
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please not mention my user in the commit msg? Github spams me otherwise.
+Approved.
 
-You can use:
-
-    Co-authored-by: <973709+yajo@users.noreply.github.com>
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,65 +1,77 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epub-thumbnailer: init at unstable-2024-03-16
-Date: Sun, 24 Mar 2024 23:51:23 +0000
-Message-ID: <298771.patch.8a085eb56fd0@nixpkgs.nixlore.dev>
-In-Reply-To: <298771@nixpkgs.nixlore.dev>
-References: <298771@nixpkgs.nixlore.dev>
+Subject: Build failure: srtp/libsrtp
+Date: Mon, 25 Mar 2024 00:03:22 +0000
+Message-ID: <298772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298771/commits/8a085eb56fd0051a65a5b08a5e9fd7669635cd74
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298772
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ep/epub-thumbnailer/package.nix | 40 ++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ep/epub-thumbnailer/package.nix
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/ep/epub-thumbnailer/package.nix b/pkgs/by-name/ep/epub-thumbnailer/package.nix
-new file mode 100644
-index 000000000000..b1e45ff99b37
---- /dev/null
-+++ b/pkgs/by-name/ep/epub-thumbnailer/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, unstableGitUpdater
-+}:
-+
-+python3.pkgs.buildPythonApplication {
-+  pname = "epub-thumbnailer";
-+  version = "0-unstable-2024-03-16";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "marianosimone";
-+    repo = "epub-thumbnailer";
-+    rev = "035c31e9269bcb30dcc20fed31b6dc54e9bfed63";
-+    hash = "sha256-G/CeYmr+wgJidbavfvIuCbRLJGQzoxAnpo3t4YFJq0c=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    pillow
-+  ];
-+
-+  postInstall = ''
-+    mv $out/bin/epub-thumbnailer.py $out/bin/epub-thumbnailer
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = with lib; {
-+    description = "Script to extract the cover of an epub book and create a thumbnail for it";
-+    homepage = "https://github.com/marianosimone/epub-thumbnailer";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ GaetanLepage ];
-+    mainProgram = "epub-thumbnailer";
-+  };
-+}
+Steps to reproduce the behavior:
+1. build *srtp* from nixos-unstable
+
+### Build log
+
+```
+error: builder for '/nix/store/hyp2x2qba6szl12jp19py740akkcihf9-libsrtp-2.6.0.drv' failed with exit code 1;
+       last 25 log lines:
+       > [65/67] Linking target test/srtp_driver
+       > [66/67] Compiling C object test/test_srtp.p/test_srtp.c.o
+       > [67/67] Linking target test/test_srtp
+       > Running phase: checkPhase
+       > mesonCheckPhase flags: ''
+       > 1/9 cipher_driver           OK              0.21s
+       > 2/9 kernel_driver           OK              0.17s
+       > 3/9 env                     OK              0.16s
+       > 4/9 srtp_driver             OK              0.15s
+       > 5/9 datatypes_driver        OK              0.23s
+       > 6/9 test_srtp               OK              0.12s
+       > 7/9 rdbx_driver             OK              1.10s
+       > 8/9 replay_driver           OK              6.65s
+       > 9/9 roc_driver              TIMEOUT        30.07s   killed by signal 15 SIGTERM
+       > >>> UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 LD_LIBRARY_PATH=/build/source/build/ MALLOC_PERTURB_=217 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 /build/source/build/test/roc_driver -v
+       >
+       >
+       > Ok:                 8
+       > Expected Fail:      0
+       > Fail:               0
+       > Unexpected Pass:    0
+       > Skipped:            0
+       > Timeout:            1
+       >
+       > Full log written to /build/source/build/meson-logs/testlog.txt
+```
+
+### Additional context
+
+This fails reliably (3 out of 3 tries) on my laptop.
+
+### Notify maintainers
+
+@r-burns
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.22, NixOS, 24.05 (Uakari), 24.05pre598982.b06025f1533a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - channels(username): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/298772

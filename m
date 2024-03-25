@@ -1,49 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.llama-index-readers-file: 0.1.7 -> 0.1.12
-Date: Mon, 25 Mar 2024 21:00:25 +0000
-Message-ID: <298992.c2018906367@nixpkgs.nixlore.dev>
-In-Reply-To: <298992@nixpkgs.nixlore.dev>
-References: <298992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coq-modules: avoid top-level `with ...;` expressions
+Date: Mon, 25 Mar 2024 21:00:59 +0000
+Message-ID: <299010.rc1538235126@nixpkgs.nixlore.dev>
+In-Reply-To: <299010.rc1538231861@nixpkgs.nixlore.dev>
+References: <299010@nixpkgs.nixlore.dev> <299010.rc1538231861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298992#issuecomment-2018906367
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299010#discussion_r1538235126
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298992` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+> @@ -28,7 +45,7 @@ let
+>    release."0.3.1".sha256 = "1iad288yvrjv8ahl9v18vfblgqb1l5z6ax644w49w9hwxs93f2k8";
+>    release."0.2.3".sha256 = "0p9mr8g1qma6h10qf7014dv98ln90dfkwn76ynagpww7qap8s966";
+>  
+> -  defaultVersion = with versions; lib.switch [ coq.version mathcomp.version ]  [
 
-  8 packages failed to build:
-
-- khoj
-- khoj.dist
-- python311Packages.pdf2docx
-- python311Packages.pdf2docx.dist
-- python312Packages.llama-index
-- python312Packages.llama-index.dist
-- python312Packages.pdf2docx
-- python312Packages.pdf2docx.dist
-
-  20 packages built:
-
-- browsr
-- browsr.dist
-- mcomix
-- mcomix.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index.dist
-- python311Packages.pymupdf
-- python311Packages.pymupdf.dist
-- python311Packages.pytikz-allefeld
-- python311Packages.pytikz-allefeld.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.pymupdf
-- python312Packages.pymupdf.dist
-- python312Packages.pytikz-allefeld
-- python312Packages.pytikz-allefeld.dist
-- termpdfpy
-- termpdfpy.dist
+I hope so. Note that this `lib` is the `extra-lib` -- it's `lib` with `coq` extras.

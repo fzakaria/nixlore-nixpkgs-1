@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim: 9.1.0148 -> 9.1.0200
-Date: Mon, 25 Mar 2024 07:29:20 +0000
-Message-ID: <298863.patch.51434a095d6f@nixpkgs.nixlore.dev>
-In-Reply-To: <298863@nixpkgs.nixlore.dev>
-References: <298863@nixpkgs.nixlore.dev>
+Subject: Re: xapian tests fail
+Date: Mon, 25 Mar 2024 07:31:36 +0000
+Message-ID: <298828.c2017382915@nixpkgs.nixlore.dev>
+In-Reply-To: <298828@nixpkgs.nixlore.dev>
+References: <298828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298863/commits/51434a095d6fb6efb999bcfc69a7973927b0afa5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298828#issuecomment-2017382915
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/common.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When I `nix build .#xapian --offline --rebuild` as of ea37b82acd5737fa9f250f1452afafc3903ba4f7 I get:
 
-diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index a32285f19e7a..d33891c37d26 100644
---- a/pkgs/applications/editors/vim/common.nix
-+++ b/pkgs/applications/editors/vim/common.nix
-@@ -1,6 +1,6 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "9.1.0148";
-+  version = "9.1.0200";
- 
-   outputs = [ "out" "xxd" ];
- 
-@@ -8,7 +8,7 @@ rec {
-     owner = "vim";
-     repo = "vim";
-     rev = "v${version}";
--    hash = "sha256-lBs9PwNE3GoxtMka9oftYx3gegjCv6D3sEyAWK6RZzM=";
-+    hash = "sha256-MAMd+k4GpFUwEZzQTWtzSpYY6AEez+FMiqexozYK3Y4=";
-   };
- 
-   enableParallelBuilding = true;
+```
+error: hash mismatch in fixed-output derivation '/nix/store/5jrd75v747s76s16zxk59384xfcjqn58-bash-5.2.tar.gz.drv':                                                                                                  
+         specified: sha256-oTnBZt9/9EccXgczBRZC7lVWwcyKSnjxRVg8XIGrMvs=                                                                                                                                             
+            got:    sha256-0ofL38Lr0XXVdJAbqpJb2oCQelqqUmG2z6JLdIRjUkE=                                                                                                                                             
+error: 1 dependencies of derivation '/nix/store/1fvk81nk6b0zvcrn14whs2c3zn9pbq0q-bash-5.2p26.drv' failed to build                                                                                                   
+error: 1 dependencies of derivation '/nix/store/nhjzpkf3mp8cana2769sapgkyviyrb1w-bash-5.2p26.drv' failed to build                                                                                                   
+error: 1 dependencies of derivation '/nix/store/rx8nvf07w150qpnj2b33fvrvli61xk6j-bash-5.2p26.drv' failed to build                                                                                                   
+error: 1 dependencies of derivation '/nix/store/vkz515grgl3dakz3n8qc7zz2ww3yaljk-bash-5.2p26.drv' failed to build                                                                                                   
+error (ignored): error: cannot unlink '/tmp/nix-build-perl-5.38.2.drv-0/perl-5.38.2': Directory not empty                                                                                                           
+error: 1 dependencies of derivation '/nix/store/6g8pm5l0g8y05sqia9d0j1xdvdif2avk-autoconf-2.72.tar.xz.drv' failed to build                                                                                          
+error: 1 dependencies of derivation '/nix/store/p5y13bnrsb3vjl66m7dq8mvdlwikfmgm-automake-1.16.5.tar.xz.drv' failed to build                                                                                        
+error: 1 dependencies of derivation '/nix/store/pb22q0s864syfqrzv22clvkvv933mfma-gnum4-1.4.19.drv' failed to build                                                                                                  
+error: 1 dependencies of derivation '/nix/store/q6s4pv3ck6qrhzilcwll41jpvsl14dbk-install-shell-files.drv' failed to build                                                                                           
+error: 1 dependencies of derivation '/nix/store/rkxzihjaskwm8b598575awyq388v9b8h-libtool-2.4.7.drv' failed to build                                                                                                 
+error: 1 dependencies of derivation '/nix/store/ix0fw97g0qrlsdalpvwxvybbnmnciwpf-linux-pam-1.6.0.drv' failed to build                                                                                               
+error: 1 dependencies of derivation '/nix/store/jvx31y3f5pal2clcvh0lwym3d7iy8nr5-autoreconf-hook.drv' failed to build                                                                                               
+error: 1 dependencies of derivation '/nix/store/p86l093gmrzhci3h4ac13j1b04xb2zl1-xapian-1.4.25.drv' failed to build 
+```

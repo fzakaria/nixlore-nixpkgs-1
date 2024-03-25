@@ -1,31 +1,32 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "k-e-l-p" <k-e-l-p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: enable webrtcSupport on riscv
-Date: Mon, 25 Mar 2024 22:01:19 +0000
-Message-ID: <299027.patch.034f0dbf728a@nixpkgs.nixlore.dev>
-In-Reply-To: <299027@nixpkgs.nixlore.dev>
-References: <299027@nixpkgs.nixlore.dev>
+Subject: Package request: HEMTT
+Date: Mon, 25 Mar 2024 22:02:30 +0000
+Message-ID: <299028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299027/commits/034f0dbf728a78cf9674f6eef8c2819967551679
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299028
+X-GitHub-Login: k-e-l-p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+HEMTT
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 25a25e8f358d..5166fdf85153 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -121,7 +121,7 @@ in
- , geolocationSupport ? !privacySupport
- , googleAPISupport ? geolocationSupport
- , mlsAPISupport ? geolocationSupport
--, webrtcSupport ? !privacySupport && !stdenv.hostPlatform.isRiscV
-+, webrtcSupport ? !privacySupport
- 
- # digital rights managemewnt
- 
+A build system for Arma 3 mods. Works entirely via CLI. Written in Rust. Uses cargo to build.
+
+**Metadata**
+
+* homepage URL: https://brettmayson.github.io/HEMTT/
+* source URL: https://github.com/BrettMayson/HEMTT
+* license: gpl2
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299028

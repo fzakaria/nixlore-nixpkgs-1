@@ -1,139 +1,33 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.13.3 -> 1.14.2
-Date: Mon, 25 Mar 2024 18:06:40 +0000
-Message-ID: <298769.c2018601822@nixpkgs.nixlore.dev>
-In-Reply-To: <298769@nixpkgs.nixlore.dev>
-References: <298769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mupdf: 1.23.6 -> 1.24.0
+Date: Mon, 25 Mar 2024 18:07:21 +0000
+Message-ID: <298783.c2018603042@nixpkgs.nixlore.dev>
+In-Reply-To: <298783@nixpkgs.nixlore.dev>
+References: <298783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298769#issuecomment-2018601822
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298783#issuecomment-2018603042
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298769` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-- khoj
-- khoj.dist
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.clarifai
-- python311Packages.clarifai.dist
-- python312Packages.clarifai
-- python312Packages.clarifai.dist
-
-  74 packages failed to build:
-
-- checkov
-- checkov.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-agent-openai
-- python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-embeddings-openai
-- python311Packages.llama-index-embeddings-openai.dist
-- python311Packages.llama-index-indices-managed-llama-cloud
-- python311Packages.llama-index-indices-managed-llama-cloud.dist
-- python311Packages.llama-index-llms-openai
-- python311Packages.llama-index-llms-openai.dist
-- python311Packages.llama-index-multi-modal-llms-openai
-- python311Packages.llama-index-multi-modal-llms-openai.dist
-- python311Packages.llama-index-program-openai
-- python311Packages.llama-index-program-openai.dist
-- python311Packages.llama-index-question-gen-openai
-- python311Packages.llama-index-question-gen-openai.dist
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-json
-- python311Packages.llama-index-readers-json.dist
-- python311Packages.llama-index-readers-llama-parse
-- python311Packages.llama-index-readers-llama-parse.dist
-- python311Packages.llama-index-readers-weather
-- python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index.dist
-- python311Packages.llama-parse
-- python311Packages.llama-parse.dist
-- python312Packages.guidance
-- python312Packages.guidance.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-agent-openai
-- python312Packages.llama-index-agent-openai.dist
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-program-openai
-- python312Packages.llama-index-program-openai.dist
-- python312Packages.llama-index-question-gen-openai
-- python312Packages.llama-index-question-gen-openai.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
-
-  31 packages built:
-
-- chatblade
-- chatblade.dist
-- imaginer
-- llm (python311Packages.llm)
-- llm.dist (python311Packages.llm.dist)
-- open-interpreter (python311Packages.open-interpreter)
-- open-interpreter.dist (python311Packages.open-interpreter.dist)
-- openai (python311Packages.openai)
-- openai.dist (python311Packages.openai.dist)
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.litellm
-- python311Packages.litellm.dist
-- python311Packages.llama-index-core
-- python311Packages.llama-index-core.dist
-- python311Packages.llama-index-legacy
-- python311Packages.llama-index-legacy.dist
-- python312Packages.litellm
-- python312Packages.litellm.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.open-interpreter
-- python312Packages.open-interpreter.dist
-- python312Packages.openai
-- python312Packages.openai.dist
-- shell-genie
-- shell-genie.dist
-- shell_gpt
-- shell_gpt.dist
+pymupdf import fails with
+```
+Traceback (most recent call last):
+  File "/nix/store/inmx8af946vr0lnvrcjd393mxh54sqbp-python3.11-pymupdf-1.24.0/lib/python3.11/site-packages/fitz/extra.py", line 14, in swig_import_helper
+    return importlib.import_module(mname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/7wz6hm9i8wljz0hgwz1wqmn2zlbgavrq-python3-3.11.8/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 676, in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 573, in module_from_spec
+  File "<frozen importlib._bootstrap_external>", line 1233, in create_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+ImportError: libmupdfcpp.so.24.0: cannot open shared object file: No such file or directory
+```
+Help is appreciated!

@@ -1,93 +1,61 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] Avoid top-level `with ...;` in pkgs/development/embedded/platformio/core.nix
-Date: Mon, 25 Mar 2024 21:35:18 +0000
-Message-ID: <299022.patch.fe9d3a72945f@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] Avoid top-level `with ...;` in pkgs/development/embedded/fpga/tinyprog/default.nix
+Date: Mon, 25 Mar 2024 21:35:19 +0000
+Message-ID: <299022.patch.973595c4b052@nixpkgs.nixlore.dev>
 In-Reply-To: <299022@nixpkgs.nixlore.dev>
 References: <299022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299022/commits/fe9d3a72945f5d82bb998077cc3edf36e881e434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299022/commits/973595c4b0521b907d5f884ce07542bab08ff643
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/embedded/platformio/core.nix | 40 ++++++++++++++++---
- 1 file changed, 35 insertions(+), 5 deletions(-)
+ .../embedded/fpga/tinyprog/default.nix        | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
-index b36d5367e65e..4452b724c95d 100644
---- a/pkgs/development/embedded/platformio/core.nix
-+++ b/pkgs/development/embedded/platformio/core.nix
-@@ -8,8 +8,38 @@
- , substituteAll
+diff --git a/pkgs/development/embedded/fpga/tinyprog/default.nix b/pkgs/development/embedded/fpga/tinyprog/default.nix
+index e5a448b6fb3d..1e5f7d596fca 100644
+--- a/pkgs/development/embedded/fpga/tinyprog/default.nix
++++ b/pkgs/development/embedded/fpga/tinyprog/default.nix
+@@ -3,10 +3,27 @@
+ , fetchFromGitHub
  }:
  
-+let
-+  inherit (lib) licenses maintainers optionals;
- 
 -with python3Packages; buildPythonApplication rec {
++let
++  inherit (lib) licenses maintainers substring;
++
 +  inherit (python3Packages)
-+    aiofiles
-+    ajsonrpc
-+    bottle
 +    buildPythonApplication
-+    chardet
-+    click
-+    click-completion
-+    colorama
-+    jsondiff
-+    lockfile
-+    marshmallow
-+    pyelftools
++    intelhex
++    jsonmerge
++    packaging
 +    pyserial
-+    pytestCheckHook
-+    python
-+    pythonRelaxDepsHook
-+    requests
-+    semantic-version
++    pyusb
 +    setuptools
-+    starlette
-+    stdenv
-+    tabulate
-+    uvicorn
-+    wsproto
-+    zeroconf
++    setuptools-scm
++    six
++    tqdm
 +    ;
 +in
++
 +buildPythonApplication rec {
-   pname = "platformio";
-   version = "6.1.11";
-   pyproject = true;
-@@ -27,7 +57,7 @@ with python3Packages; buildPythonApplication rec {
-   patches = [
-     (substituteAll {
-       src = ./interpreter.patch;
--      interpreter = (python3Packages.python.withPackages (_: propagatedBuildInputs)).interpreter;
-+      interpreter = (python.withPackages (_: propagatedBuildInputs)).interpreter;
-     })
-     (substituteAll {
-       src = ./use-local-spdx-license-list.patch;
-@@ -77,7 +107,7 @@ with python3Packages; buildPythonApplication rec {
-     uvicorn
-     wsproto
-     zeroconf
--  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-+  ] ++ optionals (stdenv.isDarwin && stdenv.isAarch64) [
-     chardet
-   ];
+   pname = "tinyprog";
+   # `python setup.py --version` from repo checkout
+-  version = "1.0.24.dev114+g${lib.substring 0 7 src.rev}";
++  version = "1.0.24.dev114+g${substring 0 7 src.rev}";
  
-@@ -194,10 +224,10 @@ with python3Packages; buildPythonApplication rec {
-   ]);
+   src = fetchFromGitHub {
+     owner = "tinyfpga";
+@@ -30,7 +47,7 @@ with python3Packages; buildPythonApplication rec {
  
-   passthru = {
--    python = python3Packages.python;
-+    inherit python;
-   };
+   nativeBuildInputs = [ setuptools-scm ];
  
 -  meta = with lib; {
 +  meta = {
-     changelog = "https://github.com/platformio/platformio-core/releases/tag/v${version}";
-     description = "An open source ecosystem for IoT development";
-     downloadPage = "https://github.com/platformio/platformio-core";
+     homepage = "https://github.com/tinyfpga/TinyFPGA-Bootloader/tree/master/programmer";
+     description = "Programmer for FPGA boards using the TinyFPGA USB Bootloader";
+     mainProgram = "tinyprog";

@@ -1,19 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bidict: minor fixes
-Date: Mon, 25 Mar 2024 19:25:19 +0000
-Message-ID: <296187.r1958604154@nixpkgs.nixlore.dev>
-In-Reply-To: <296187@nixpkgs.nixlore.dev>
-References: <296187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lib/strings: Add makeIncludePath
+Date: Mon, 25 Mar 2024 19:45:04 +0000
+Message-ID: <296237.c2018780336@nixpkgs.nixlore.dev>
+In-Reply-To: <296237@nixpkgs.nixlore.dev>
+References: <296237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296187#pullrequestreview-1958604154
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237#issuecomment-2018780336
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It looks good to me, but it's unfortunate that all `makeSearchPath` functions are entirely untested, and I'd rather not merge new untested code (also in the new [`lib` contribution guidelines](https://github.com/NixOS/nixpkgs/tree/master/lib#write-tests)).
+> 
+> So could you write some tests for these functions? `lib/tests/misc.nix` should work here
 
-LGTM. Waiting for CI to finish.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+I add it soon as possible, i didn't know where to put the tests ^^

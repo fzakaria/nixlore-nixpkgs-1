@@ -1,15 +1,15 @@
-From: "physics-enthusiast" <physics-enthusiast@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature Request: emulatedPkgs
-Date: Mon, 25 Mar 2024 03:43:23 +0000
-Message-ID: <296787.c2017155080@nixpkgs.nixlore.dev>
-In-Reply-To: <296787@nixpkgs.nixlore.dev>
-References: <296787@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.topkg:_1.0.5_=E2=86=92_1.0.7?=
+Date: Mon, 25 Mar 2024 05:09:56 +0000
+Message-ID: <296822.merged.1711343396@nixpkgs.nixlore.dev>
+In-Reply-To: <296822@nixpkgs.nixlore.dev>
+References: <296822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296787#issuecomment-2017155080
-X-GitHub-Login: physics-enthusiast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296822
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently trying to figure out a way to test for `binfmt_misc` namespace capability in the kernel that isn't just attempting to register an interpreter directly, in case someone who disabled/relaxed the sandbox attempts to build one of these derivations. In those cases if the user also somehow ends up with root (not sure whether this is likely/possible), the build could potentially "succeed" but silently alter global `binfmt` settings, which would be fairly problematic. In the worst case it's possible to make a system unbootable this way (by attempting to register an interpreter for the native platform). The last scenario requires that a user alters precisely the right settings in precisely the wrong ways, but it *is* still *possible*. If anyone has any ideas do feel free to let me know.
+Merged into master as f3a5ac034aacf9be8eae292b78da80efea6021b1.

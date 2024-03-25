@@ -1,38 +1,37 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] libfprint: use runPhase to run a phase manually
-Date: Mon, 25 Mar 2024 23:26:36 +0000
-Message-ID: <299045.patch.fd2fc1fee3ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] godot3-mono.make-deps: run specific phases with genericBuld
+Date: Mon, 25 Mar 2024 23:26:37 +0000
+Message-ID: <299045.patch.7e7bf02660bd@nixpkgs.nixlore.dev>
 In-Reply-To: <299045@nixpkgs.nixlore.dev>
 References: <299045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299045/commits/fd2fc1fee3ef73c30be89b450240bdeb38bc86dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299045/commits/7e7bf02660bd05b046b79413442053b713422fb9
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use runPhase to run ninjaCheckPhase so that it runs no matter if
-ninjaCheckPhase is a Bash function or a regular Bash variable.
-
-Supress ninjaCheckPhase's preCheck and postCheck when called inside
-installCheckPhase.
 ---
- pkgs/development/libraries/libfprint/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/tools/godot/3/mono/make-deps.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libfprint/default.nix b/pkgs/development/libraries/libfprint/default.nix
-index 41eef399162a..10cd79c64664 100644
---- a/pkgs/development/libraries/libfprint/default.nix
-+++ b/pkgs/development/libraries/libfprint/default.nix
-@@ -78,7 +78,9 @@ stdenv.mkDerivation rec {
-   installCheckPhase = ''
-     runHook preInstallCheck
+diff --git a/pkgs/development/tools/godot/3/mono/make-deps.nix b/pkgs/development/tools/godot/3/mono/make-deps.nix
+index e47a5a68d64b..5aa7a41a1381 100644
+--- a/pkgs/development/tools/godot/3/mono/make-deps.nix
++++ b/pkgs/development/tools/godot/3/mono/make-deps.nix
+@@ -37,10 +37,10 @@ godot3-mono.overrideAttrs (self: base: {
+     wrkdir="$(mktemp -d)"
+     trap 'rm -rf -- "$wrkdir"' EXIT
+     pushd "$wrkdir" > /dev/null
+-      unpackPhase
+-      cd source
+-      patchPhase
+-      configurePhase
++      # Unpack, patch, and configure
++      phases="''${prePhases[*]-} unpackPhase patchPhase \
++        ''${preConfigurePhases[*]-} configurePhase" \
++        genericBuild
  
--    ninjaCheckPhase
-+    installCheckPhase=ninjaCheckPhase \
-+      preCheck="" postCheck="" \
-+      runPhase installCheckPhase
- 
-     runHook postInstallCheck
-   '';
+       # Without RestorePackagesPath set, it restores packages to a temp directory. Specifying
+       # a path ensures we have a place to run nuget-to-nix.

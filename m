@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Panadestein" <Panadestein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: fix cross compilation
-Date: Mon, 25 Mar 2024 09:09:02 +0000
-Message-ID: <298001.c2017522351@nixpkgs.nixlore.dev>
-In-Reply-To: <298001@nixpkgs.nixlore.dev>
-References: <298001@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: papis
+Date: Mon, 25 Mar 2024 10:02:08 +0000
+Message-ID: <298051.c2017630243@nixpkgs.nixlore.dev>
+In-Reply-To: <298051@nixpkgs.nixlore.dev>
+References: <298051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298001#issuecomment-2017522351
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298051#issuecomment-2017630243
+X-GitHub-Login: Panadestein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If possible it may also be a good idea to enable strictDeps. But make sure to verify native compilation for that.
+Seems to be a `whoosh` issue,  I think?

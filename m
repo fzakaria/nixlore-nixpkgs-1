@@ -1,17 +1,25 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-psutil: 5.9.5.20240205 -> 5.9.5.20240316
-Date: Mon, 25 Mar 2024 20:25:27 +0000
-Message-ID: <298733.r1958713300@nixpkgs.nixlore.dev>
-In-Reply-To: <298733@nixpkgs.nixlore.dev>
-References: <298733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] redmine: Rework module and update package
+Date: Mon, 25 Mar 2024 20:29:08 +0000
+Message-ID: <298740.rc1538197009@nixpkgs.nixlore.dev>
+In-Reply-To: <298740.rc1537733213@nixpkgs.nixlore.dev>
+References: <298740@nixpkgs.nixlore.dev> <298740.rc1537733213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298733#pullrequestreview-1958713300
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298740#discussion_r1538197009
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+> @@ -248,8 +254,8 @@ in
+>          };
+>  
+>          minimagick_font_path = mkOption {
+> -          type = types.str;
+> -          default = "";
+> +          type = types.nullOr types.str;
+> +          default = null;
 
-Reviewed-by: schuelermine <schuelermine@users.noreply.github.com>
+Dropped the commit.

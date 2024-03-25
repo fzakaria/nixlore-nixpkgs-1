@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bt-migrate: init at 0-unstable-2023-08-17
-Date: Mon, 25 Mar 2024 14:40:15 +0000
-Message-ID: <293588.r1957925266@nixpkgs.nixlore.dev>
-In-Reply-To: <293588@nixpkgs.nixlore.dev>
-References: <293588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat-uos: init at 1.0.0.238
+Date: Mon, 25 Mar 2024 16:15:42 +0000
+Message-ID: <293730.c2018382162@nixpkgs.nixlore.dev>
+In-Reply-To: <293730@nixpkgs.nixlore.dev>
+References: <293730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293588#pullrequestreview-1957925266
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293730#issuecomment-2018382162
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> ibus seems not work on Gnome + wayland
+
+now works, good job

@@ -1,26 +1,31 @@
-From: "muggenhor" <muggenhor@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix/avahi handle bogus services gracefully
-Date: Mon, 25 Mar 2024 10:30:58 +0000
-Message-ID: <298069.rc1537370330@nixpkgs.nixlore.dev>
-In-Reply-To: <298069.rc1536768986@nixpkgs.nixlore.dev>
-References: <298069@nixpkgs.nixlore.dev> <298069.rc1536768986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: document upkeep process
+Date: Mon, 25 Mar 2024 10:47:28 +0000
+Message-ID: <298479.rc1537387943@nixpkgs.nixlore.dev>
+In-Reply-To: <298479.rc1537263244@nixpkgs.nixlore.dev>
+References: <298479@nixpkgs.nixlore.dev> <298479.rc1537263244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298069#discussion_r1537370330
-X-GitHub-Login: muggenhor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298479#discussion_r1537387943
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-> @@ -79,12 +79,27 @@ stdenv.mkDerivation rec {
->        sha256 = "sha256-4dG+5ZHDa+A4/CszYS8uXWlpmA89m7/jhbZ7rheMs7U=";
->      })
->      # https://github.com/lathiat/avahi/pull/499 merged Oct 25
-> -    # (but with the changes to '.github/workflows/smoke-tests.sh removed)
-> -    ./CVE-2023-38471-2.patch
-> +    (fetchpatch {
-> +      name = "CVE-2023-38471-2.patch";
-> +      url = "https://github.com/avahi/avahi/commit/b9419c64a20e79e4467aca13a4119af2a5d41ff3.patch";
+> diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
+> @@ -71,3 +71,44 @@ In order to resolve this issue, we propose backporting not just new patch releas
+> [...]
+> +## K3s upkeep for nixpkgs maintainers
+> +
+> +* Whenever adding a new major/minor K3s version to nixpkgs:
+> +  - update `k3s` alias to the latest version.
+> +  - add a NixOS release note scheduling the removal of all K3s packages but the latest
+> +  - include migration information from both Kubernetes and K3s projects
+> +
+> +* After every NixOS release, all K3s versions but the latest should be removed by K3s maintainers.
 
-I'll do that where possible (for the new patches). This neat separation of commits doesn't exist for all PRs though.
+@yajo Thanks for your suggestion.
+
+I have tried to integrate what you said. Let me know how it went.
+
+Also, feel free to nitpick on anything here.

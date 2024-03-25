@@ -1,51 +1,91 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencsg: 1.4.2 -> 1.6.0
-Date: Mon, 25 Mar 2024 09:04:27 +0000
-Message-ID: <298877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencsg: 1.4.2 -> 1.6.0
+Date: Mon, 25 Mar 2024 09:04:28 +0000
+Message-ID: <298877.patch.8dd5c21550dd@nixpkgs.nixlore.dev>
+In-Reply-To: <298877@nixpkgs.nixlore.dev>
+References: <298877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298877/commits/8dd5c21550ddd3e057db55393cd008d0e2ce9087
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-http://www.opencsg.org/news.html
-
-Closes #295883.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/opencsg/default.nix | 10 ++++-----
+ .../libraries/opencsg/fix-pro-files.patch     | 21 -------------------
+ 2 files changed, 4 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/development/libraries/opencsg/fix-pro-files.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298877
-base-commit: 2f779ace5ff7e62cae68b71497f8cfa21f90420d
+diff --git a/pkgs/development/libraries/opencsg/default.nix b/pkgs/development/libraries/opencsg/default.nix
+index 4adebaf72b16..a2675b2d79dc 100644
+--- a/pkgs/development/libraries/opencsg/default.nix
++++ b/pkgs/development/libraries/opencsg/default.nix
+@@ -2,11 +2,11 @@
+ , qmake, GLUT, fixDarwinDylibNames }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.4.2";
++  version = "1.6.0";
+   pname = "opencsg";
+   src = fetchurl {
+     url = "http://www.opencsg.org/OpenCSG-${version}.tar.gz";
+-    sha256 = "1ysazynm759gnw1rdhn9xw9nixnzrlzrc462340a6iif79fyqlnr";
++    hash = "sha256-v4+4Dj4M4R2H3XjdFaDehy27iXLYf1+Jz/xGHvrUe+g=";
+   };
+ 
+   nativeBuildInputs = [ qmake ]
+@@ -18,15 +18,13 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false;
+ 
+-  patches = [ ./fix-pro-files.patch ];
+-
+   preConfigure = ''
+     rm example/Makefile src/Makefile
+     qmakeFlags=("''${qmakeFlags[@]}" "INSTALLDIR=$out")
+   '';
+ 
+   postInstall = ''
+-    install -D license.txt "$out/share/doc/opencsg/license.txt"
++    install -D copying.txt "$out/share/doc/opencsg/copying.txt"
+   '' + lib.optionalString stdenv.isDarwin ''
+     mkdir -p $out/Applications
+     mv $out/bin/*.app $out/Applications
+@@ -49,7 +47,7 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.opencsg.org/";
+     platforms = platforms.unix;
+     maintainers = [ maintainers.raskin ];
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+   };
+ }
+ 
+diff --git a/pkgs/development/libraries/opencsg/fix-pro-files.patch b/pkgs/development/libraries/opencsg/fix-pro-files.patch
+deleted file mode 100644
+index 462b44c8f40c..000000000000
+--- a/pkgs/development/libraries/opencsg/fix-pro-files.patch
++++ /dev/null
+@@ -1,21 +0,0 @@
+-diff -ur OpenCSG-1.4.2-pristine/example/example.pro OpenCSG-1.4.2/example/example.pro
+---- OpenCSG-1.4.2-pristine/example/example.pro	2016-09-27 06:11:16.000000000 +0900
+-+++ OpenCSG-1.4.2/example/example.pro	2019-05-07 10:45:18.785251737 +0900
+-@@ -6,7 +6,9 @@
+- INCLUDEPATH += ../include
+- LIBS += -L../lib -lopencsg -lGLEW
+- 
+--INSTALLDIR = /usr/local
+-+isEmpty(INSTALLDIR) {
+-+  INSTALLDIR = /usr/local
+-+}
+- INSTALLS += target
+- target.path = $$INSTALLDIR/bin
+- 
+-diff -ur OpenCSG-1.4.2-pristine/opencsg.pro OpenCSG-1.4.2/opencsg.pro
+---- OpenCSG-1.4.2-pristine/opencsg.pro	2016-09-27 06:11:16.000000000 +0900
+-+++ OpenCSG-1.4.2/opencsg.pro	2019-05-07 10:44:50.578698165 +0900
+-@@ -1,2 +1,3 @@
+- TEMPLATE = subdirs
+- SUBDIRS  = src example
+-+CONFIG   += ordered

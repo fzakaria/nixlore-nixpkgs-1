@@ -1,18 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: 29.2 -> 29.3
-Date: Mon, 25 Mar 2024 10:43:32 +0000
-Message-ID: <298664.c2017705623@nixpkgs.nixlore.dev>
-In-Reply-To: <298664@nixpkgs.nixlore.dev>
-References: <298664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] gnutls: apply patches for CVE-2024-28834 and CVE-2024-28835
+Date: Mon, 25 Mar 2024 11:12:52 +0000
+Message-ID: <298806.r1957454831@nixpkgs.nixlore.dev>
+In-Reply-To: <298806@nixpkgs.nixlore.dev>
+References: <298806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298664#issuecomment-2017705623
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298806#pullrequestreview-1957454831
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you can, please try to patch emacs28. Perhaps other distros have created such a patch already.  
-Is it even vulnerable though?
-
-If that's too much work, I'd mark emacs28 as insecure. It's then up to the user to either opt to use emacs29 or allow the insecure emacs28.
+Copy&paste error in the CVE IDs?

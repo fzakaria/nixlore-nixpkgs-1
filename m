@@ -1,24 +1,15 @@
 From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] microsocks: init at 1.0.4
-Date: Mon, 25 Mar 2024 11:44:30 +0000
-Message-ID: <296852.rc1537457642@nixpkgs.nixlore.dev>
-In-Reply-To: <296852.rc1537456690@nixpkgs.nixlore.dev>
-References: <296852@nixpkgs.nixlore.dev> <296852.rc1537456690@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 12:39:18 +0000
+Message-ID: <296852.c2017912174@nixpkgs.nixlore.dev>
+In-Reply-To: <296852@nixpkgs.nixlore.dev>
+References: <296852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852#discussion_r1537457642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852#issuecomment-2017912174
 X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microsocks/package.nix b/pkgs/by-name/mi/microsocks/package.nix
-> @@ -0,0 +1,33 @@
-> +{
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  lib,
-> +}:
-> +stdenv.mkDerivation rec {
-
-Ah.. my alejandra formatter doesn't  like that extra line break.
+@superherointj  I have a nixos module for microsocks.. should I include it in this PR or make a new one after this is merged?

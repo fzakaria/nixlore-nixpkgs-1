@@ -1,24 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezor-suite: mark as broken
-Date: Mon, 25 Mar 2024 12:12:38 +0000
-Message-ID: <298862.rc1537490196@nixpkgs.nixlore.dev>
-In-Reply-To: <298862.patch.2beb7de23e38@nixpkgs.nixlore.dev>
-References: <298862@nixpkgs.nixlore.dev> <298862.patch.2beb7de23e38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] FreeBSD: Rework scope + building libc
+Date: Mon, 25 Mar 2024 12:12:56 +0000
+Message-ID: <298849.c2017867495@nixpkgs.nixlore.dev>
+In-Reply-To: <298849@nixpkgs.nixlore.dev>
+References: <298849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298862#discussion_r1537490196
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298849#issuecomment-2017867495
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
-> @@ -53,6 +53,10 @@ appimageTools.wrapType2 rec {
->    '';
->  
->    meta = with lib; {
-> +    # this application does not perform its core functionality.
-> +    # ref: https://github.com/NixOS/nixpkgs/issues/281975
-> +    broken = true;
+The build just failed for me with 
 
-I saw the discussion in #281975. Is the package only broken for you or is it also the case for @prusnak, the package maintainer?
+```
+/build/xinstall-bootstrap-filtered-src/lib/libnetbsd/sha2.h:38:10: fatal error: sha384.h: No such file or directory
+```
+
+-----------
+
+I definitely like the `by-name` thing! I wonder if it makes sense to do that separately, without any semantic changes.

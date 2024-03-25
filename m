@@ -1,36 +1,34 @@
 From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] givaro: fix clang build
-Date: Mon, 25 Mar 2024 16:01:42 +0000
-Message-ID: <298957.patch.69c71fc68357@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] gfan: fix clang build
+Date: Mon, 25 Mar 2024 16:01:43 +0000
+Message-ID: <298957.patch.909b7ce7bb69@nixpkgs.nixlore.dev>
 In-Reply-To: <298957@nixpkgs.nixlore.dev>
 References: <298957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298957/commits/69c71fc6835785ffef9e5ebe05abf4485ee3819c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298957/commits/909b7ce7bb691d52e4894c1f21606064171643de
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Usage of `std::bool_constant` prevents compilation using Clang; see
-https://github.com/linbox-team/givaro/issues/225
+Internal logging macro shadows std's `log2`, so we rename it.
 ---
- pkgs/development/libraries/givaro/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/science/math/gfan/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/givaro/default.nix b/pkgs/development/libraries/givaro/default.nix
-index a7b1eaa43831..aca83ec4b8d6 100644
---- a/pkgs/development/libraries/givaro/default.nix
-+++ b/pkgs/development/libraries/givaro/default.nix
-@@ -25,6 +25,11 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/linbox-team/givaro/commit/c7744bb133496cd7ac04688f345646d505e1bf52.patch";
-       hash = "sha256-aAA5o8Va10v0Pqgcpx7qM0TAZiNQgXoR6N9xecj7tDA=";
-     })
-+    (fetchpatch {
-+      name = "clang-16.patch";
-+      url = "https://github.com/linbox-team/givaro/commit/a81d44b3b57c275bcb04ab00db79be02561deaa2.patch";
-+      hash = "sha256-sSk+VWffoEjZRTJcHRISLHPyW6yuvI1u8knBOfxNUIE=";
-+    })
-   ];
+diff --git a/pkgs/applications/science/math/gfan/default.nix b/pkgs/applications/science/math/gfan/default.nix
+index 11a42d1cfdf8..8fa6da16e336 100644
+--- a/pkgs/applications/science/math/gfan/default.nix
++++ b/pkgs/applications/science/math/gfan/default.nix
+@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
  
-   enableParallelBuilding = true;
+   postPatch = lib.optionalString stdenv.cc.isClang ''
+     substituteInPlace Makefile --replace "-fno-guess-branch-probability" ""
++
++    for f in $(find -name "*.h" -or -name "*.cpp"); do
++        substituteInPlace "$f" --replace-quiet "log2" "_log2"
++    done
+   '';
+ 
+   buildFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "CXX=${stdenv.cc.targetPrefix}c++" ];

@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.linux-builder: Exit scripts on error
-Date: Mon, 25 Mar 2024 11:21:06 +0000
-Message-ID: <293846.c2017780692@nixpkgs.nixlore.dev>
-In-Reply-To: <293846@nixpkgs.nixlore.dev>
-References: <293846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.cartogramR: added geos
+Date: Mon, 25 Mar 2024 15:05:55 +0000
+Message-ID: <293839.c2018219906@nixpkgs.nixlore.dev>
+In-Reply-To: <293839@nixpkgs.nixlore.dev>
+References: <293839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293846#issuecomment-2017780692
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293839#issuecomment-2018219906
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Let’s wait for results of latest evaluation
+
+https://github.com/NixOS/nixpkgs/pull/298837

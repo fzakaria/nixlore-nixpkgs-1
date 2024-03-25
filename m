@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-sddm: init at 0-unstable-2023-12-05
-Date: Sat, 23 Mar 2024 16:59:20 +0000
-Message-ID: <279136.closed.1711213160@nixpkgs.nixlore.dev>
-In-Reply-To: <279136@nixpkgs.nixlore.dev>
-References: <279136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Insync: bugfix of 3.8.6.50504, and upgrade to 3.8.7.50516
+Date: Mon, 25 Mar 2024 17:57:21 +0000
+Message-ID: <279426.c2018585063@nixpkgs.nixlore.dev>
+In-Reply-To: <279426@nixpkgs.nixlore.dev>
+References: <279426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279426#issuecomment-2018585063
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Good news!
+
+https://github.com/NixOS/nixpkgs/pull/286360 is now merged.
+
+This package should now be okay!
+
+I also upgrade it to 3.8.7.

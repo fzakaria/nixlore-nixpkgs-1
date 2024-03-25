@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llama-index-readers-llama-parse: 0.10.20 -> 0.1.4
-Date: Mon, 25 Mar 2024 22:42:09 +0000
-Message-ID: <299035.c2019046861@nixpkgs.nixlore.dev>
-In-Reply-To: <299035@nixpkgs.nixlore.dev>
-References: <299035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] raycast: 1.66.2 -> 1.70.2
+Date: Mon, 25 Mar 2024 22:44:29 +0000
+Message-ID: <299020.r1958921075@nixpkgs.nixlore.dev>
+In-Reply-To: <299020@nixpkgs.nixlore.dev>
+References: <299020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299035#issuecomment-2019046861
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299020#pullrequestreview-1958921075
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299035` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
-
-- python312Packages.llama-index
-- python312Packages.llama-index.dist
-
-  6 packages built:
-
-- python311Packages.llama-index
-- python311Packages.llama-index-readers-llama-parse
-- python311Packages.llama-index-readers-llama-parse.dist
-- python311Packages.llama-index.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrio-desktop: 8.0.0 -> 9.0.0
-Date: Mon, 25 Mar 2024 15:04:08 +0000
-Message-ID: <296454.c2018215919@nixpkgs.nixlore.dev>
-In-Reply-To: <296454@nixpkgs.nixlore.dev>
-References: <296454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.delorean: normalize pname
+Date: Mon, 25 Mar 2024 20:33:43 +0000
+Message-ID: <296511.merged.1711398823@nixpkgs.nixlore.dev>
+In-Reply-To: <296511@nixpkgs.nixlore.dev>
+References: <296511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#issuecomment-2018215919
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296511
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that this is a breaking change and that something should be done. (However, I don't have experience with nixpkgs' procedure for this)
+Merged into master as 0a1fd6f3e907cd437f61ca25abcfec0f3285c7e7.

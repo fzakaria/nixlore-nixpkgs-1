@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bcachefs: support unlock with clevis in systemd stage 1
-Date: Sun, 24 Mar 2024 23:03:41 +0000
-Message-ID: <295736.c2016979079@nixpkgs.nixlore.dev>
-In-Reply-To: <295736@nixpkgs.nixlore.dev>
-References: <295736@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_opencsg_1.4.2_=E2=86=92_1.6.0?=
+Date: Mon, 25 Mar 2024 09:51:24 +0000
+Message-ID: <295883.closed.1711360284@nixpkgs.nixlore.dev>
+In-Reply-To: <295883@nixpkgs.nixlore.dev>
+References: <295883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295736#issuecomment-2016979079
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295883
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll test this on my device during this week
+Closed.

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.10.5_=E2=86=92_5.11.0?=
-Date: Mon, 25 Mar 2024 03:47:59 +0000
-Message-ID: <298292.c2017158222@nixpkgs.nixlore.dev>
-In-Reply-To: <298292@nixpkgs.nixlore.dev>
-References: <298292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] graphicsmagick: 1.3.42 -> 1.3.43
+Date: Mon, 25 Mar 2024 04:08:06 +0000
+Message-ID: <298535.rc1537034174@nixpkgs.nixlore.dev>
+In-Reply-To: <298535.patch.dd65942c9a5a@nixpkgs.nixlore.dev>
+References: <298535@nixpkgs.nixlore.dev> <298535.patch.dd65942c9a5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298292#issuecomment-2017158222
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298535#discussion_r1537034174
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +    url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${finalAttrs.version}.tar.xz";
+> +    hash = "sha256-K4hYBzLNfkCdniLGEWI4vvSuBvzaEUUb8z0ln5y/OZ8=";
+> +  };
+> +
+> +  outputs = [ "out" "man" ];
+> +
+> +  patches = [
+> +    ./001-disable-popen.patch
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3687
+No patch comment?

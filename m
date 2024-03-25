@@ -1,25 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/profile/all-hardware: remove simplefb
-Date: Mon, 25 Mar 2024 02:48:37 +0000
-Message-ID: <298663.rc1537001548@nixpkgs.nixlore.dev>
-In-Reply-To: <298663.patch.5fbc09439396@nixpkgs.nixlore.dev>
-References: <298663@nixpkgs.nixlore.dev> <298663.patch.5fbc09439396@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: space-cadet-pinball 2.0.1
+Date: Mon, 25 Mar 2024 02:52:09 +0000
+Message-ID: <298755.c2017119024@nixpkgs.nixlore.dev>
+In-Reply-To: <298755@nixpkgs.nixlore.dev>
+References: <298755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298663#discussion_r1537001548
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298755#issuecomment-2017119024
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/all-hardware.nix b/nixos/modules/profiles/all-hardware.nix
-> @@ -58,15 +58,7 @@ in
->        # Hyper-V support.
->        "hv_storvsc"
->      ] ++ lib.optionals pkgs.stdenv.hostPlatform.isAarch [
-> -      # Most of the following falls into two categories:
-> -      #  - early KMS / early display
-> -      #  - early storage (e.g. USB) support
-> -
-
-I know I'm a bit late, but this is still true and needed.
+Fixed in https://github.com/NixOS/nixpkgs/pull/297929

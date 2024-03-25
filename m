@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/podgrab: add user/group/dataDirectory options
-Date: Mon, 25 Mar 2024 18:40:17 +0000
-Message-ID: <297805.c2018664469@nixpkgs.nixlore.dev>
-In-Reply-To: <297805@nixpkgs.nixlore.dev>
-References: <297805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 10.4.0 -> 10.4.1
+Date: Mon, 25 Mar 2024 19:06:34 +0000
+Message-ID: <298016.c2018710526@nixpkgs.nixlore.dev>
+In-Reply-To: <298016@nixpkgs.nixlore.dev>
+References: <298016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297805#issuecomment-2018664469
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298016#issuecomment-2018710526
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It's an "actual" x86_64 darwin machine.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3691
+I'm wondering if it's related to #297968 - and I forgot to check if it was already broken on darwin - and it is.

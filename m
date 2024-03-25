@@ -1,45 +1,27 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newsboat: 2.34 -> 2.35
-Date: Mon, 25 Mar 2024 18:52:21 +0000
-Message-ID: <298988.patch.30d1d1cf2822@nixpkgs.nixlore.dev>
-In-Reply-To: <298988@nixpkgs.nixlore.dev>
-References: <298988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] sage: fix dependencies on Darwin/Clang16
+Date: Mon, 25 Mar 2024 18:57:45 +0000
+Message-ID: <298957.rc1538089925@nixpkgs.nixlore.dev>
+In-Reply-To: <298957.rc1537855185@nixpkgs.nixlore.dev>
+References: <298957@nixpkgs.nixlore.dev> <298957.rc1537855185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298988/commits/30d1d1cf28224c95149b9bb3c2b4078add355192
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298957#discussion_r1538089925
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/newsboat/newsboat/blob/master/CHANGELOG.md#235---2024-03-24
+> diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
+> @@ -13,12 +13,9 @@
+> [...]
+> -# upstream generates docs with texinfo 4. later versions of texinfo
+> -# use letters instead of numbers for post-appendix chapters, and we
+> -# want it to match the upstream format because sage depends on it.
+> -, texinfo4
+> +, texinfo
+>  , texliveSmall
+> -, enableDocs ? true
+> +, enableDocs ? !stdenv.isDarwin
 
-Diff: https://github.com/newsboat/newsboat/compare/r2.34...r2.35
----
- .../networking/feedreaders/newsboat/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/feedreaders/newsboat/default.nix b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-index c522210bb6e7..bd89a2a0a329 100644
---- a/pkgs/applications/networking/feedreaders/newsboat/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsboat/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "newsboat";
--  version = "2.34";
-+  version = "2.35";
- 
-   src = fetchFromGitHub {
-     owner = "newsboat";
-     repo = "newsboat";
-     rev = "r${version}";
--    hash = "sha256-knF+N/HHL/E6C973t+ww5XTLV2thwy7lMAeqTyXspHY=";
-+    hash = "sha256-WbicKP46N8MVjUeerYUdcHJO5Qf7rQFyYCpxexd2wDY=";
-   };
- 
--  cargoHash = "sha256-IsDym+tqF040SxCJF575OPm45IROYMFsCrxJcM1SAJ4=";
-+  cargoHash = "sha256-B6U+DxIRm9Sn4x+dZCfNKENNDsTUVZFT6i0Yz47gjTs=";
- 
-   # TODO: Check if that's still needed
-   postPatch = lib.optionalString stdenv.isDarwin ''
+Yes, I saw that this had been explicitly changed a few commits ago, but the issue is building the Singular docs fails *only when building Sage*. I agree that in the context of only this PR we could switch this back, but I believe this adds additional context ofborg can't provide (and, ideally, it will be fixed in https://github.com/NixOS/nixpkgs/pull/264126).

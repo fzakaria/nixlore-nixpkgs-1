@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.13.3 -> 1.14.2
-Date: Mon, 25 Mar 2024 18:08:38 +0000
-Message-ID: <298769.r1958458465@nixpkgs.nixlore.dev>
-In-Reply-To: <298769@nixpkgs.nixlore.dev>
-References: <298769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 19.13.0 -> 19.18.1
+Date: Mon, 25 Mar 2024 18:08:53 +0000
+Message-ID: <298861.merged.1711390133@nixpkgs.nixlore.dev>
+In-Reply-To: <298861@nixpkgs.nixlore.dev>
+References: <298861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298769#pullrequestreview-1958458465
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298861
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-A lot of build failures for dependent packages I don't know much about, but update to `openai` itself looks good to me.
-
-Reviewed-by: malob <malob@users.noreply.github.com>
+Merged into master as 18d903cf2f1322e57a752d32355b2c39361b3281.

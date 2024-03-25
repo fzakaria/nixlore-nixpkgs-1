@@ -1,47 +1,136 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] level-zero: 1.16.1 -> 1.16.11
-Date: Mon, 25 Mar 2024 23:19:45 +0000
-Message-ID: <299043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] level-zero: 1.16.1 -> 1.16.11
+Date: Mon, 25 Mar 2024 23:19:46 +0000
+Message-ID: <299043.patch.6e4f93892fbd@nixpkgs.nixlore.dev>
+In-Reply-To: <299043@nixpkgs.nixlore.dev>
+References: <299043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299043/commits/6e4f93892fbde110100b15bc3c4956016c256679
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/level-zero/default.nix          | 20 ++++--
+ .../libraries/level-zero/system-spdlog.diff   | 66 +++++++++++++++++++
+ 2 files changed, 82 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/libraries/level-zero/system-spdlog.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299043
-base-commit: 5d9aed5ac5dfbe1da0779ca7fac7e7a7cb33d43f
+diff --git a/pkgs/development/libraries/level-zero/default.nix b/pkgs/development/libraries/level-zero/default.nix
+index fb5c3ba283b6..74dc4a09f389 100644
+--- a/pkgs/development/libraries/level-zero/default.nix
++++ b/pkgs/development/libraries/level-zero/default.nix
+@@ -1,23 +1,35 @@
+ { lib
+-, stdenv
+-, fetchFromGitHub
+ , addOpenGLRunpath
+ , cmake
++, fetchFromGitHub
++, fmt_9
++, spdlog
++, stdenv
++, substituteAll
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "level-zero";
+-  version = "1.16.1";
++  version = "1.16.11";
+ 
+   src = fetchFromGitHub {
+     owner = "oneapi-src";
+     repo = "level-zero";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-iPWEZ9aJ3uI4cAKRgur78zdVwGtD6q1TqwNpK+mg5hw=";
++    hash = "sha256-ER7ceIC7d00uH8NTBgwtKgQ/YMPr9ardAE8+D+RVHmY=";
+   };
+ 
++  patches = [
++    (substituteAll {
++      src = ./system-spdlog.diff;
++      spdlog = lib.getDev spdlog;
++    })
++  ];
++
+   nativeBuildInputs = [ cmake addOpenGLRunpath ];
+ 
++  buildInputs = [ fmt_9 ];
++
+   postFixup = ''
+     addOpenGLRunpath $out/lib/libze_loader.so
+   '';
+diff --git a/pkgs/development/libraries/level-zero/system-spdlog.diff b/pkgs/development/libraries/level-zero/system-spdlog.diff
+new file mode 100644
+index 000000000000..dee5432d0f7f
+--- /dev/null
++++ b/pkgs/development/libraries/level-zero/system-spdlog.diff
+@@ -0,0 +1,66 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 5e4af80..a54eecb 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -1,6 +1,9 @@
++ # Copyright (C) 2020-2024 Intel Corporation
++ # SPDX-License-Identifier: MIT
++ 
+++add_compile_definitions(SPDLOG_FMT_EXTERNAL)
+++add_compile_definitions(FMT_HEADER_ONLY)
+++
++ cmake_minimum_required(VERSION 3.2.0 FATAL_ERROR)
++ set(CMAKE_CXX_STANDARD 14)
++ set(CMAKE_CXX_STANDARD_REQUIRED ON)
++@@ -58,7 +60,7 @@ elseif(Git_FOUND)
++ endif()
++ 
++ include(FetchContent)
++-set(SPDLOG_ROOT "${FETCHCONTENT_BASE_DIR}/spdlog-src")
+++set(SPDLOG_ROOT "@spdlog@")
++ 
++ # Update other relevant variables to include the patch
++ set(PROJECT_VERSION "${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}")
++diff --git a/source/utils/CMakeLists.txt b/source/utils/CMakeLists.txt
++index cb6cfb1..599338a 100644
++--- a/source/utils/CMakeLists.txt
+++++ b/source/utils/CMakeLists.txt
++@@ -1,16 +1,6 @@
++ # Copyright (C) 2024 Intel Corporation
++ # SPDX-License-Identifier: MIT
++ 
++-include(FetchContent)
++-set(SPDLOG_REPO https://github.com/gabime/spdlog)
++-set(SPDLOG_TAG v1.13.0)
++-FetchContent_Declare(
++-    spdlog
++-    GIT_REPOSITORY ${SPDLOG_REPO}
++-    GIT_TAG ${SPDLOG_TAG}
++-)
++-FetchContent_makeAvailable(spdlog)
++-
++ add_library(utils
++   STATIC
++   "logging.h"
++@@ -19,5 +9,5 @@ add_library(utils
++ 
++ target_include_directories(utils
++   PUBLIC
++-  ${FETCHCONTENT_BASE_DIR}/spdlog-src/include
+++  @spdlog@/include
++ )
++diff --git a/source/utils/logging.h b/source/utils/logging.h
++index 4aad451..c8c4cc3 100644
++--- a/source/utils/logging.h
+++++ b/source/utils/logging.h
++@@ -16,8 +16,8 @@
++ #include <string>
++ #include <vector>
++ 
++-#include "spdlog/sinks/basic_file_sink.h"
++-#include "spdlog/spdlog.h"
+++#include <spdlog/sinks/basic_file_sink.h>
+++#include <spdlog/spdlog.h>
++ 
++ namespace loader {
++ 

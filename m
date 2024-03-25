@@ -1,86 +1,48 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "mahmoudk1000" <mahmoudk1000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] sage: fix dependencies on Darwin/Clang16
-Date: Mon, 25 Mar 2024 18:30:15 +0000
-Message-ID: <298957.c2018647513@nixpkgs.nixlore.dev>
-In-Reply-To: <298957@nixpkgs.nixlore.dev>
-References: <298957@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki-bin: clear plugin path environment variable
+Date: Mon, 25 Mar 2024 18:31:43 +0000
+Message-ID: <298981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298957#issuecomment-2018647513
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298981
+X-GitHub-Login: mahmoudk1000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On x86_64-darwin, ofBorg reports the error below while building sympow. The error looks like it comes from PARI.
-```
-  ***   Warning: new stack size = 268435456 (256.000 Mbytes).
-  ***   at top-level: ...,-(-1)^l/(l-1)!*polcoeff(F(k),-l,X)*L^(l-1))*X
-  ***                                             ^---------------------
-  ***   in function F: if(k%2==0,J(k-2,X)/1!*J(k/2-1,X/2)*sinv(k,X),s
-  ***                            ^------------------------------------
-  ***   not a function in function call
-  ***   at top-level: K=40;Ds=vector(K);Ds[1]=DERIV(P);for(i=2,K,Ds[
-  ***                                         ^----------------------
-  ***   not a function in function call
-  ***   at top-level: ...0;while(log(10^(-70)+abs(ev(P,MM,N)))>-148,MM*
-  ***                                             ^---------------------
-  ***   not a function in function call
-  ***   at top-level: ...TAFILE,STR,",",precision(IEEE(MM),18))
-  ***                                             ^-------------
-  ***   in function IEEE: ...h(x)<2,return(0));y=ceil(log(abs(x))/log(2));i
-  ***                                                 ^---------------------
-  *** log: domain error in log: series valuation != 0
-  ***   at top-level: ...0;while(log(10^(-70)+abs(ch(2^l,20)))<-148,l+=
-  ***                                             ^---------------------
-  ***   in function ch: ev(P,x,C)-ev(P,x,C+20)
-  ***                   ^----------------------
-  ***   not a function in function call
-  ***   at top-level: while(2^l<MM,while(log(10^(-70)+abs(ch(2*2^l,n
-  ***                          ^-------------------------------------
-  *** _<_: forbidden comparison t_SER , t_POL.
-  ***   at top-level: coeffs(0)
-  ***                 ^---------
-  ***   in function coeffs: ...or(i=0,19,print("PS ",i);QD(polcoeff(polcoeff(
-  ***                                                   ^---------------------
-  ***   in function QD: local(A);A=[IEEE(x),0,0,0];A[2]=IEEE(x-A[1]);A
-  ***                               ^----------------------------------
-  ***   in function IEEE: ...h(x)<2,return(0));y=ceil(log(abs(x))/log(2));i
-  ***                                                 ^---------------------
-  *** log: domain error in log: series valuation != 0
-  ***   Warning: new stack size = 268435456 (256.000 Mbytes).
-  ***   at top-level: ...,-(-1)^l/(l-1)!*polcoeff(F(k),-l,X)*L^(l-1))*X
-  ***                                             ^---------------------
-  ***   in function F: .../2)*sinv(k,X),sqrt(Pi)/2*J(k-1,X)/1!*J(k-1,X)/
-  ***                                              ^---------------------
-  ***   not a function in function call
-  ***   at top-level: K=40;Ds=vector(K);Ds[1]=DERIV(P);for(i=2,K,Ds[
-  ***                                         ^----------------------
-  ***   not a function in function call
-  ***   at top-level: ...0;while(log(10^(-70)+abs(ev(P,MM,N)))>-148,MM*
-  ***                                             ^---------------------
-  ***   not a function in function call
-  ***   at top-level: ...TAFILE,STR,",",precision(IEEE(MM),18))
-  ***                                             ^-------------
-  ***   in function IEEE: ...h(x)<2,return(0));y=ceil(log(abs(x))/log(2));i
-  ***                                                 ^---------------------
-  *** log: domain error in log: series valuation != 0
-  ***   at top-level: ...0;while(log(10^(-70)+abs(ch(2^l,20)))<-148,l+=
-  ***                                             ^---------------------
-  ***   in function ch: ev(P,x,C)-ev(P,x,C+20)
-  ***                   ^----------------------
-  ***   not a function in function call
-  ***   at top-level: while(2^l<MM,while(log(10^(-70)+abs(ch(2*2^l,n
-  ***                          ^-------------------------------------
-  *** _<_: forbidden comparison t_SER , t_POL.
-  ***   at top-level: coeffs(0)
-  ***                 ^---------
-  ***   in function coeffs: ...or(i=0,19,print("PS ",i);QD(polcoeff(polcoeff(
-  ***                                                   ^---------------------
-  ***   in function QD: local(A);A=[IEEE(x),0,0,0];A[2]=IEEE(x-A[1]);A
-  ***                               ^----------------------------------
-  ***   in function IEEE: ...h(x)<2,return(0));y=ceil(log(abs(x))/log(2));i
-  ***                                                 ^---------------------
-  *** log: domain error in log: series valuation != 0
-**ERROR** P02L not found in param_data file in second round
-```
+## Description of changes
+
+Closes #298187
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298981
+base-commit: 07262b18b97000d16a4bdb003418bd2fb067a932

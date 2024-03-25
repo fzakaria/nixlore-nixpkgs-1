@@ -1,17 +1,15 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tetrio-desktop: 8.0.0 -> 9.0.0
-Date: Mon, 25 Mar 2024 13:53:28 +0000
-Message-ID: <296454.r1957819484@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 13:54:25 +0000
+Message-ID: <296454.c2018060188@nixpkgs.nixlore.dev>
 In-Reply-To: <296454@nixpkgs.nixlore.dev>
 References: <296454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#pullrequestreview-1957819484
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#issuecomment-2018060188
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wackbyte <wackbyte@users.noreply.github.com>
+@wackbyte What's your point of view regarding backward compatibility ?

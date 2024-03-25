@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-gvm: 24.1.0 -> 24.3.0
-Date: Mon, 25 Mar 2024 21:04:59 +0000
-Message-ID: <298924.merged.1711400699@nixpkgs.nixlore.dev>
-In-Reply-To: <298924@nixpkgs.nixlore.dev>
-References: <298924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.wsgidav: 4.3.0 -> 4.3.1
+Date: Mon, 25 Mar 2024 21:05:14 +0000
+Message-ID: <298911.merged.1711400714@nixpkgs.nixlore.dev>
+In-Reply-To: <298911@nixpkgs.nixlore.dev>
+References: <298911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298911
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b34ed01a4be90643efbd52a2aa19e1d393cdb20a.
+Merged into master as 29b0c4ed70a55a7445ba287d6d8f81b2741337e2.

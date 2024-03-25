@@ -1,49 +1,32 @@
-From: "jarod" <jarod@users.noreply.github.com>
+From: "Jarod Liu" <liuyuanzhi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dool: set meta.platforms to linux
-Date: Mon, 25 Mar 2024 02:29:52 +0000
-Message-ID: <298814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dool: platforms -> linux
+Date: Mon, 25 Mar 2024 02:29:53 +0000
+Message-ID: <298814.patch.91535f6020ef@nixpkgs.nixlore.dev>
+In-Reply-To: <298814@nixpkgs.nixlore.dev>
+References: <298814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298814/commits/91535f6020ef754b0cfd3f20d8b5dd4c202554e2
 X-GitHub-Login: jarod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dool is a python3 support fork of [dstat](https://github.com/NixOS/nixpkgs/blob/44d0940ea560dee511026a53f0e2e2cde489b4d4/pkgs/os-specific/linux/dstat/default.nix#L39), but not support darwin platform
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+dool only support linux not darwin
 ---
+ pkgs/tools/system/dool/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298814
-base-commit: f0850972708cea377b39a03a52c8ae628868d191
+diff --git a/pkgs/tools/system/dool/default.nix b/pkgs/tools/system/dool/default.nix
+index b312e0a363c1..fc0da53123ca 100644
+--- a/pkgs/tools/system/dool/default.nix
++++ b/pkgs/tools/system/dool/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/scottchiefbaker/dool/blob/${src.rev}/ChangeLog";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ figsoda ];
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+     mainProgram = "dool";
+   };
+ }

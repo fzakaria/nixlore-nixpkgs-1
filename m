@@ -1,35 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
-Date: Mon, 25 Mar 2024 09:43:57 +0000
-Message-ID: <271342.rc1537311907@nixpkgs.nixlore.dev>
-In-Reply-To: <271342.patch.286d741f474e@nixpkgs.nixlore.dev>
-References: <271342@nixpkgs.nixlore.dev> <271342.patch.286d741f474e@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 09:45:00 +0000
+Message-ID: <271342.rc1537313275@nixpkgs.nixlore.dev>
+In-Reply-To: <271342.rc1536914316@nixpkgs.nixlore.dev>
+References: <271342@nixpkgs.nixlore.dev> <271342.rc1536914316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1537311907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1537313275
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/ryzen-monitor-ng.nix b/nixos/modules/programs/ryzen-monitor-ng.nix
-> @@ -0,0 +1,44 @@
-> [...]
+> diff --git a/pkgs/by-name/ry/ryzen_monitor_ng/package.nix b/pkgs/by-name/ry/ryzen_monitor_ng/package.nix
+> @@ -0,0 +1,45 @@
+> +{ lib, stdenv, fetchFromGitHub }:
 > +
-> +  cfg = config.programs.ryzen_monitor_ng;
-> +
-> +in
-> +{
-> +
-> +  options = {
-> +
+> +stdenv.mkDerivation rec {
+> +  pname = "ryzen_monitor_ng";
 
-```suggestion
-let
-  inherit (lib) mkEnableOption mkPackageOption mkIf;
-  cfg = config.programs.ryzen_monitor_ng;
-in
-{
-  options = {
-```
-nit
+> However, I see I have used underscores in the nixos modules and `linux_kernels.nix`. Do you recommend changing those?
+
+Changing existing names is always harder than new ones.
+
+> My understanding of `pname` is that it should match upstream:
+
+That mainly focuses on the name. We should not name this package ``amd-monitoring-new``

@@ -1,27 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/scion: init
-Date: Mon, 25 Mar 2024 17:02:33 +0000
-Message-ID: <298737.rc1537927566@nixpkgs.nixlore.dev>
-In-Reply-To: <298737.rc1536926953@nixpkgs.nixlore.dev>
-References: <298737@nixpkgs.nixlore.dev> <298737.rc1536926953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-jena: 4.10.0 -> 5.0.0
+Date: Mon, 25 Mar 2024 17:13:47 +0000
+Message-ID: <298857.merged.1711386827@nixpkgs.nixlore.dev>
+In-Reply-To: <298857@nixpkgs.nixlore.dev>
+References: <298857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298737#discussion_r1537927566
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298857
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/scion/scion-control.nix b/nixos/modules/services/networking/scion/scion-control.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      description = "SCION Control Service";
-> +      after = [ "network-online.target" "scion-dispatcher.service" ];
-> +      wants = [ "network-online.target" "scion-dispatcher.service" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        Type = "simple";
-> +        Group = if (config.services.scion.scion-dispatcher.enable == true) then "scion" else null;
-> +        ExecStart = "${pkgs.scion}/bin/scion-control --config ${configFile}";
-
-Can leave this on the table for now until the next PR, and we can set up /etc any time and it won't make a difference to the user, just aesthetic.
+Merged into master as f6f6375d7a9808917ad9030fd26f7064759d8c26.

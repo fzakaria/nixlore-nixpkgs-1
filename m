@@ -1,17 +1,25 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: programs.steam.extraCompatPackages not propagating STEAM_EXTRA_COMPAT_TOOLS_PATHS
-Date: Mon, 25 Mar 2024 20:36:24 +0000
-Message-ID: <298919.c2018870063@nixpkgs.nixlore.dev>
-In-Reply-To: <298919@nixpkgs.nixlore.dev>
-References: <298919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: fix gjs path and dependencies
+Date: Mon, 25 Mar 2024 20:37:10 +0000
+Message-ID: <298973.rc1538205754@nixpkgs.nixlore.dev>
+In-Reply-To: <298973.patch.d89c0a9689b3@nixpkgs.nixlore.dev>
+References: <298973@nixpkgs.nixlore.dev> <298973.patch.d89c0a9689b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298919#issuecomment-2018870063
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298973#discussion_r1538205754
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I think I found it. This seems to happen when `programs.steam.extest.enable` is enabled.
+> diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+> @@ -47,9 +48,11 @@ super: lib.trivial.pipe super [
+>  
+>    (patchExtension "ddterm@amezin.github.com" (old: {
+>      nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
+> -    buildInputs = [ vte ];
+> +    buildInputs = [ vte libhandy ];
+> +    postPatch = ''
+> +      sed -i '1s|^.*$|#!${gjs}/bin/gjs|' bin/com.github.amezin.ddterm
 
-I guess this is overwriting? https://github.com/NixOS/nixpkgs/blob/d9171cf69066599d8fa2a7d55f6e3b4f8958678e/nixos/modules/programs/steam.nix#L62-L64
+Could you use `substituteInPlace` with `--replace-fail` so that changes can be easily detected?

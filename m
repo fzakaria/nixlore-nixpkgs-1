@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] graphicsmagick: 1.3.42 -> 1.3.43
-Date: Mon, 25 Mar 2024 04:08:06 +0000
-Message-ID: <298535.rc1537034174@nixpkgs.nixlore.dev>
-In-Reply-To: <298535.patch.dd65942c9a5a@nixpkgs.nixlore.dev>
-References: <298535@nixpkgs.nixlore.dev> <298535.patch.dd65942c9a5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-displays: 0.3.14 -> 0.3.16
+Date: Mon, 25 Mar 2024 04:40:35 +0000
+Message-ID: <298277.r1956859545@nixpkgs.nixlore.dev>
+In-Reply-To: <298277@nixpkgs.nixlore.dev>
+References: <298277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298535#discussion_r1537034174
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298277#pullrequestreview-1956859545
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +    url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${finalAttrs.version}.tar.xz";
-> +    hash = "sha256-K4hYBzLNfkCdniLGEWI4vvSuBvzaEUUb8z0ln5y/OZ8=";
-> +  };
-> +
-> +  outputs = [ "out" "man" ];
-> +
-> +  patches = [
-> +    ./001-disable-popen.patch
+Approved.
 
-No patch comment?
+Tested + working for me on Sway 1.9.
+
+Reviewed-by: jchv <jchv@users.noreply.github.com>

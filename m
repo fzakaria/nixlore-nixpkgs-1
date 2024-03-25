@@ -1,54 +1,15 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devenv: 1.0.1 -> 1.0.2
-Date: Mon, 25 Mar 2024 12:52:03 +0000
-Message-ID: <298918.patch.e2060936d6ca@nixpkgs.nixlore.dev>
-In-Reply-To: <298918@nixpkgs.nixlore.dev>
-References: <298918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] path-of-building.data: 2.40.1 -> 2.41.0
+Date: Mon, 25 Mar 2024 12:52:26 +0000
+Message-ID: <298917.merged.1711371146@nixpkgs.nixlore.dev>
+In-Reply-To: <298917@nixpkgs.nixlore.dev>
+References: <298917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298918/commits/e2060936d6ca73b8ccef150701f9022d424f52fe
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298917
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/devenv/Cargo.lock  | 2 +-
- pkgs/by-name/de/devenv/package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/de/devenv/Cargo.lock b/pkgs/by-name/de/devenv/Cargo.lock
-index c7c39688f5c7..37df5751911b 100644
---- a/pkgs/by-name/de/devenv/Cargo.lock
-+++ b/pkgs/by-name/de/devenv/Cargo.lock
-@@ -385,7 +385,7 @@ dependencies = [
- 
- [[package]]
- name = "devenv"
--version = "1.0.1"
-+version = "1.0.2"
- dependencies = [
-  "ansiterm",
-  "clap 4.5.1",
-diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
-index 17755df44b31..21877f043c00 100644
---- a/pkgs/by-name/de/devenv/package.nix
-+++ b/pkgs/by-name/de/devenv/package.nix
-@@ -25,7 +25,7 @@ let
-     doInstallCheck = false;
-   });
- 
--  version = "1.0.1";
-+  version = "1.0.2";
- in rustPlatform.buildRustPackage {
-   pname = "devenv";
-   inherit version;
-@@ -34,7 +34,7 @@ in rustPlatform.buildRustPackage {
-     owner = "cachix";
-     repo = "devenv";
-     rev = "v${version}";
--    hash = "sha256-9LnGe0KWqXj18IV+A1panzXQuTamrH/QcasaqnuqiE0=";
-+    hash = "sha256-JCxjmWr2+75KMPOoVybNZhy9zhhrg9BAKA8D+J6MNBc=";
-   };
- 
-   cargoLock = {
+Merged into master as 9f629579f5b18451f1d29679f317b9e379b0dd4c.

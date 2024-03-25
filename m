@@ -1,17 +1,19 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] github-desktop 3.3.6 -> 3.3.12
-Date: Mon, 25 Mar 2024 07:51:14 +0000
-Message-ID: <298087.r1957049128@nixpkgs.nixlore.dev>
-In-Reply-To: <298087@nixpkgs.nixlore.dev>
-References: <298087@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use docker in nix-build
+Date: Mon, 25 Mar 2024 09:00:06 +0000
+Message-ID: <298427.c2017507184@nixpkgs.nixlore.dev>
+In-Reply-To: <298427@nixpkgs.nixlore.dev>
+References: <298427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298087#pullrequestreview-1957049128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298427#issuecomment-2017507184
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Running a service inside a derivation, I've never seen that yet.
 
-Do you mind adding all the missing phase hooks within this PR ?
+I don't think this is how this is supposed to be done. I also don't think you should use that docker image as `src`.
+
+To be honest, I don't have the solution, but I'm sure that the approach is wrong here.

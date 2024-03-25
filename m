@@ -1,35 +1,27 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_18: init
-Date: Mon, 25 Mar 2024 12:40:54 +0000
-Message-ID: <296284.rc1537529602@nixpkgs.nixlore.dev>
-In-Reply-To: <296284.patch.aac3118ab56b@nixpkgs.nixlore.dev>
-References: <296284@nixpkgs.nixlore.dev> <296284.patch.aac3118ab56b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 0.20.1-unstable-2024-02-18 -> 0.20.1-unstable-2024-03-08
+Date: Mon, 25 Mar 2024 14:45:27 +0000
+Message-ID: <296371.c2018170552@nixpkgs.nixlore.dev>
+In-Reply-To: <296371@nixpkgs.nixlore.dev>
+References: <296371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296284#discussion_r1537529602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296371#issuecomment-2018170552
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/18/llvm/default.nix b/pkgs/development/compilers/llvm/18/llvm/default.nix
-> @@ -0,0 +1,435 @@
-> [...]
-> +    # However these functions are glibc specific so the test fails:
-> +    #   - https://www.gnu.org/software/gnulib/manual/html_node/roundevenf.html
-> +    #   - https://www.gnu.org/software/gnulib/manual/html_node/roundeven.html
-> +    #
-> +    substituteInPlace test/ExecutionEngine/Interpreter/intrinsics.ll \
-> +      --replace "%roundeven32 = call float @llvm.roundeven.f32(float 0.000000e+00)" "" \
-> +      --replace "%roundeven64 = call double @llvm.roundeven.f64(double 0.000000e+00)" ""
-> +  '' + optionalString (stdenv.isDarwin && stdenv.hostPlatform.isx86) ''
+unrelated to the changes in this commit, but the auto-update script looks like it is failing.
+https://r.ryantm.com/log/invidious/2024-03-15.log
+```console
+o auto update branch exists
+Successfully finished processing
+cachix "/nix/store/217j2bf0fjal95p8mfglwkyr22f5f6dq-invidious-0.20.1-unstable-2024-03-08"
+Received ExitFailure 1 when running
+Raw command: /nix/store/fmx804pc0bs1966xq5bb67kark2mww9r-git-2.43.2/bin/git commit -am "invidious: 0.20.1-unstable-2024-02-18 -> 0.20.1-unstable-2024-03-08"
+Standard output:
 
-```suggestion
-
-    # fails when run in sandbox
-    substituteInPlace unittests/Support/VirtualFileSystemTest.cpp \
-      --replace "PhysicalFileSystemWorkingDirFailure" "DISABLED_PhysicalFileSystemWorkingDirFailure"
-  '' + optionalString (stdenv.isDarwin && stdenv.hostPlatform.isx86) ''
+On branch auto-update/invidious
+nothing to commit, working tree clean
 ```
-
-disable a test that fails on darwin when run in the sandbox

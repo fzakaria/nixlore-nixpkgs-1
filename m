@@ -1,19 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucap: deprecate phases
-Date: Mon, 25 Mar 2024 21:03:31 +0000
-Message-ID: <299011.c2018911097@nixpkgs.nixlore.dev>
-In-Reply-To: <299011@nixpkgs.nixlore.dev>
-References: <299011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-gvm: 24.1.0 -> 24.3.0
+Date: Mon, 25 Mar 2024 21:04:59 +0000
+Message-ID: <298924.merged.1711400699@nixpkgs.nixlore.dev>
+In-Reply-To: <298924@nixpkgs.nixlore.dev>
+References: <298924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299011#issuecomment-2018911097
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298924
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299011` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gnucap-full
+Merged into master as b34ed01a4be90643efbd52a2aa19e1d393cdb20a.

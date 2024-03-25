@@ -1,42 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.mypy-boto3-*: updates
-Date: Mon, 25 Mar 2024 09:57:26 +0000
-Message-ID: <298883.c2017621479@nixpkgs.nixlore.dev>
-In-Reply-To: <298883@nixpkgs.nixlore.dev>
-References: <298883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] cargo-machete: 0.6.1 -> 0.6.2
+Date: Mon, 25 Mar 2024 10:01:38 +0000
+Message-ID: <298885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298883#issuecomment-2017621479
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298885
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298883` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #298790.
 
-  24 packages built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.mypy-boto3-codeartifact
-- python311Packages.mypy-boto3-codeartifact.dist
-- python311Packages.mypy-boto3-firehose
-- python311Packages.mypy-boto3-firehose.dist
-- python311Packages.mypy-boto3-kendra
-- python311Packages.mypy-boto3-kendra.dist
-- python311Packages.mypy-boto3-pricing
-- python311Packages.mypy-boto3-pricing.dist
-- python311Packages.mypy-boto3-rolesanywhere
-- python311Packages.mypy-boto3-rolesanywhere.dist
-- python311Packages.mypy-boto3-securityhub
-- python311Packages.mypy-boto3-securityhub.dist
-- python312Packages.mypy-boto3-codeartifact
-- python312Packages.mypy-boto3-codeartifact.dist
-- python312Packages.mypy-boto3-firehose
-- python312Packages.mypy-boto3-firehose.dist
-- python312Packages.mypy-boto3-kendra
-- python312Packages.mypy-boto3-kendra.dist
-- python312Packages.mypy-boto3-pricing
-- python312Packages.mypy-boto3-pricing.dist
-- python312Packages.mypy-boto3-rolesanywhere
-- python312Packages.mypy-boto3-rolesanywhere.dist
-- python312Packages.mypy-boto3-securityhub
-- python312Packages.mypy-boto3-securityhub.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298885
+base-commit: 707aeb42b1daf39bd7646390b30d0a71f279b2ad

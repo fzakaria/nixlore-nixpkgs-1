@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autosuspend: 6.0.0 -> 6.1.1
-Date: Mon, 25 Mar 2024 09:59:58 +0000
-Message-ID: <298735.merged.1711360798@nixpkgs.nixlore.dev>
-In-Reply-To: <298735@nixpkgs.nixlore.dev>
-References: <298735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] elisp bulk update
+Date: Mon, 25 Mar 2024 10:00:50 +0000
+Message-ID: <298699.rc1537334199@nixpkgs.nixlore.dev>
+In-Reply-To: <298699.rc1537306852@nixpkgs.nixlore.dev>
+References: <298699@nixpkgs.nixlore.dev> <298699.rc1537306852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298735
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298699#discussion_r1537334199
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 682dc91691562463a8fb3a8a17001d787bac71a3.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
+> @@ -3915,10 +4009,10 @@
+> [...]
+>          pname = "org";
+>          ename = "org";
+> -        version = "9.6.19";
+> +        version = "9.6.22";
+>          src = fetchurl {
+> -          url = "https://elpa.gnu.org/packages/org-9.6.19.tar";
+> -          sha256 = "0ibgw0i7nsn589k0ynifwdp1f3ia6p8369myhjqgmwy392cwrcxg";
+> +          url = "https://elpa.gnu.org/packages/org-9.6.22.tar";
+
+I guess we should also update Org mode to 9.6.23 for NixOS 23.11.

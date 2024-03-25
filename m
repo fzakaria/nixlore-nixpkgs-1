@@ -1,19 +1,23 @@
-From: "mrdev023" <mrdev023@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] lib/strings: Add makeIncludePath
-Date: Mon, 25 Mar 2024 19:45:04 +0000
-Message-ID: <296237.c2018780336@nixpkgs.nixlore.dev>
-In-Reply-To: <296237@nixpkgs.nixlore.dev>
-References: <296237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workout-tracker: init at 0.10.5
+Date: Mon, 25 Mar 2024 20:02:43 +0000
+Message-ID: <296361.rc1538166632@nixpkgs.nixlore.dev>
+In-Reply-To: <296361.patch.466b994af99a@nixpkgs.nixlore.dev>
+References: <296361@nixpkgs.nixlore.dev> <296361.patch.466b994af99a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237#issuecomment-2018780336
-X-GitHub-Login: mrdev023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296361#discussion_r1538166632
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks good to me, but it's unfortunate that all `makeSearchPath` functions are entirely untested, and I'd rather not merge new untested code (also in the new [`lib` contribution guidelines](https://github.com/NixOS/nixpkgs/tree/master/lib#write-tests)).
-> 
-> So could you write some tests for these functions? `lib/tests/misc.nix` should work here
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -465,3 +465,5 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - `documentation.man.mandoc` now by default uses `MANPATH` to set the directories where mandoc will search for manual pages.
+>    This enables mandoc to find manual pages in Nix profiles. To set the manual search paths via the `mandoc.conf` configuration file like before, use `documentation.man.mandoc.settings.manpath` instead.
+> +
+> +- A new module `services.workout-tracker` has been added for [Workout-tracker](https://github.com/jovandeginste/workout-tracker) service.
 
-I add it soon as possible, i didn't know where to put the tests ^^
+Please see the comment below the next headline

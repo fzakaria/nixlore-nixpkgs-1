@@ -1,15 +1,16 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Kropatz" <Kropatz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: update stackage and hackage
-Date: Mon, 25 Mar 2024 12:38:42 +0000
-Message-ID: <296524.c2017911126@nixpkgs.nixlore.dev>
-In-Reply-To: <296524@nixpkgs.nixlore.dev>
-References: <296524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetrio-desktop: 8.0.0 -> 9.0.0
+Date: Mon, 25 Mar 2024 13:02:44 +0000
+Message-ID: <296454.c2017960390@nixpkgs.nixlore.dev>
+In-Reply-To: <296454@nixpkgs.nixlore.dev>
+References: <296454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296524#issuecomment-2017911126
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#issuecomment-2017960390
+X-GitHub-Login: Kropatz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the [cpython failure on ARM](https://hydra.nixos.org/build/253695083/nixlog/1) has no trivial fix, c2hs chokes on a glibc header. Can I mark the package broken just on ARM by `markBroken` in `configuration-arm.nix` or is there another preferred way?
+Thanks for the comment. I added `meta.mainProgram` and learned from reading the docs that this affects nix run. So I tested it by running `NIXPKGS_ALLOW_UNFREE=1 nix run --impure .#tetrio-desktop`.
+It launched the app successfully

@@ -1,24 +1,33 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvme-cli: 2.7.1 -> 2.8
-Date: Mon, 25 Mar 2024 09:13:47 +0000
-Message-ID: <298236.rc1537255520@nixpkgs.nixlore.dev>
-In-Reply-To: <298236.rc1536602019@nixpkgs.nixlore.dev>
-References: <298236@nixpkgs.nixlore.dev> <298236.rc1536602019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: document upkeep process
+Date: Mon, 25 Mar 2024 09:20:13 +0000
+Message-ID: <298479.rc1537263244@nixpkgs.nixlore.dev>
+In-Reply-To: <298479.patch.7bdab22812e3@nixpkgs.nixlore.dev>
+References: <298479@nixpkgs.nixlore.dev> <298479.patch.7bdab22812e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298236#discussion_r1537255520
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298479#discussion_r1537263244
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
-> @@ -60,7 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
->    '';
->  
->    # mocked ioctl conflicts with the musl one: https://github.com/NixOS/nixpkgs/pull/263768#issuecomment-1782877974
-> -  doCheck = !stdenv.hostPlatform.isMusl;
-> +  # tests/sysfs is failing, so disable completely.
-> +  doCheck = false;
+> diff --git a/pkgs/applications/networking/cluster/k3s/README.md b/pkgs/applications/networking/cluster/k3s/README.md
+> @@ -71,3 +71,44 @@ In order to resolve this issue, we propose backporting not just new patch releas
+> [...]
+> +## K3s upkeep for nixpkgs maintainers
+> +
+> +* Whenever adding a new major/minor K3s version to nixpkgs:
+> +  - update `k3s` alias to the latest version.
+> +  - add a NixOS release note scheduling the removal of all K3s packages but the latest
+> +  - include migration information from both Kubernetes and K3s projects
+> +
+> +* After every NixOS release, all K3s versions but the latest should be removed by K3s maintainers.
 
-it's like a one-line change, it could even be done with sed/substituteInPlace, probably
+I'd clarify this point a little bit more, to avoid having the problem we had in the past (remember https://github.com/NixOS/nixpkgs/issues/213943#issue-1565759962?):
+
+```suggestion
+* After every NixOS release, all K3s versions but the latest should be removed by K3s maintainers.
+  This way, next NixOS release will have at least one K3s release in common with the previous
+  NixOS release. This will provide a smooth upgrade path for users.
+```

@@ -1,75 +1,49 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apptainer, singularity: reuse $stdenv/setup phases
-Date: Mon, 25 Mar 2024 04:36:16 +0000
-Message-ID: <298838.patch.71353abfd5d9@nixpkgs.nixlore.dev>
-In-Reply-To: <298838@nixpkgs.nixlore.dev>
-References: <298838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruffle: nightly-2024-02-09 -> nightly-2024-03-25
+Date: Mon, 25 Mar 2024 04:37:09 +0000
+Message-ID: <298839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298838/commits/71353abfd5d955eb5187085f4ab248bc572a3688
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298839
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/singularity/generic.nix    | 34 +++++++++----------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-index a4d4e5f2271d..30c360be6727 100644
---- a/pkgs/applications/virtualization/singularity/generic.nix
-+++ b/pkgs/applications/virtualization/singularity/generic.nix
-@@ -153,6 +153,9 @@ in
-   configureScript = "./mconfig";
- 
-   configureFlags = [
-+    "-V"
-+    version
-+
-     "--localstatedir=${
-       if externalLocalStateDir != null then externalLocalStateDir else "${placeholder "out"}/var/lib"
-     }"
-@@ -205,29 +208,24 @@ in
-     '') sourceFilesWithDefaultPaths}
-   '';
- 
-+  # Run configure script with `$stdenv/setup`-provided scriptConfigure function
-   postConfigure = ''
--    # Code borrowed from pkgs/stdenv/generic/setup.sh configurePhase()
--
--    # set to empty if unset
--    : ''${configureFlags=}
-+    scriptConfigure
-+  '';
- 
--    # shellcheck disable=SC2086
--    $configureScript -V ${version} "''${prefixKey:---prefix=}$prefix" $configureFlags "''${configureFlagsArray[@]}"
-+  makeFlags = [
-+    "-Cbuilddir"
-+  ];
- 
--    # End of the code from pkgs/stdenv/generic/setup.sh configurPhase()
--  '';
-+  # Use `$stdenv/setup`'s buildPhase
-+  buildPhase = "";
- 
--  buildPhase = ''
--    runHook preBuild
--    make -C builddir -j"$NIX_BUILD_CORES"
--    runHook postBuild
--  '';
-+  installFlags = [
-+    "LOCALSTATEDIR=${placeholder "out"}/var/lib"
-+  ];
- 
--  installPhase = ''
--    runHook preInstall
--    make -C builddir install LOCALSTATEDIR="$out/var/lib"
--    runHook postInstall
--  '';
-+  # Use `$stdenv/setup`'s installPhase
-+  installPhase = "";
- 
-   postFixup = ''
-     substituteInPlace "$out/bin/run-singularity" \
+Approximately a couple months of updates. A few dependencies, like egui and winit, have updated. There are various bugfixes and improvements for AVM2 support, As far as features go, there are a couple new ones; there is now a feature that allows remapping gamepad buttons to keyboard keys. Currently it is only accessible via the flags to desktop, there is no GUI for remapping keys yet.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298839
+base-commit: 57e6b3a9e4ebec5aa121188301f04a6b8c354c9b

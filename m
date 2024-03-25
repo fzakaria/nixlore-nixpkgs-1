@@ -1,49 +1,45 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "Qusic" <qusicx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] st: add updateScript
-Date: Mon, 25 Mar 2024 01:44:39 +0000
-Message-ID: <298793@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] st: add updateScript
+Date: Mon, 25 Mar 2024 01:44:40 +0000
+Message-ID: <298793.patch.2eacbec59539@nixpkgs.nixlore.dev>
+In-Reply-To: <298793@nixpkgs.nixlore.dev>
+References: <298793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298793/commits/2eacbec59539108d16e09d26d828858a926a0212
 X-GitHub-Login: Qusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Add updateScript to check for new tagged upstream release
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/terminal-emulators/st/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298793
-base-commit: 9078780158b1a7364735c133eb8cb5d6276d7ccf
+diff --git a/pkgs/applications/terminal-emulators/st/default.nix b/pkgs/applications/terminal-emulators/st/default.nix
+index 823777abe898..92bede34f381 100644
+--- a/pkgs/applications/terminal-emulators/st/default.nix
++++ b/pkgs/applications/terminal-emulators/st/default.nix
+@@ -12,6 +12,8 @@
+ , patches ? [ ]
+ , extraLibs ? [ ]
+ , nixosTests
++# update script dependencies
++, gitUpdater
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -60,7 +62,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   installFlags = [ "PREFIX=$(out)" ];
+ 
+-  passthru.tests.test = nixosTests.terminal-emulators.st;
++  passthru = {
++    tests.test = nixosTests.terminal-emulators.st;
++    updateScript = gitUpdater {
++      url = "git://git.suckless.org/st";
++    };
++  };
+ 
+   meta = with lib; {
+     homepage = "https://st.suckless.org/";

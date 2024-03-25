@@ -1,12 +1,12 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] trezor-suite: mark as broken
-Date: Mon, 25 Mar 2024 12:17:46 +0000
-Message-ID: <298862.rc1537495352@nixpkgs.nixlore.dev>
-In-Reply-To: <298862.rc1537490786@nixpkgs.nixlore.dev>
-References: <298862@nixpkgs.nixlore.dev> <298862.rc1537490786@nixpkgs.nixlore.dev>
+Date: Mon, 25 Mar 2024 12:17:57 +0000
+Message-ID: <298862.rc1537495555@nixpkgs.nixlore.dev>
+In-Reply-To: <298862.rc1537490196@nixpkgs.nixlore.dev>
+References: <298862@nixpkgs.nixlore.dev> <298862.rc1537490196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298862#discussion_r1537495352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298862#discussion_r1537495555
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,7 @@ Content-Transfer-Encoding: 8bit
 >  
 >    meta = with lib; {
 > +    # this application does not perform its core functionality.
+> +    # ref: https://github.com/NixOS/nixpkgs/issues/281975
+> +    broken = true;
 
-@sudoforge yes, please rework the message to be more specific
+yes, i see the same issue, but have no time to fix this now

@@ -1,38 +1,30 @@
 From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/53] rPackages.gdalcubes: fixed build
-Date: Mon, 25 Mar 2024 04:19:01 +0000
-Message-ID: <298837.patch.f436ae5115e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/53] rPackages.iemisc: fixed build
+Date: Mon, 25 Mar 2024 04:19:02 +0000
+Message-ID: <298837.patch.08cf03a45a8b@nixpkgs.nixlore.dev>
 In-Reply-To: <298837@nixpkgs.nixlore.dev>
 References: <298837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298837/commits/f436ae5115e8d823f8d67c9109a5e20b6637f273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298837/commits/08cf03a45a8baaa997df1d3b49d5da47772ee25a
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 72722d7e9e10..b578451b5a22 100644
+index 72722d7e9e10..a7392629377c 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -404,6 +404,7 @@ let
-     RcppZiggurat = [ pkgs.gsl ];
-     reprex = [ pkgs.which ];
-     rgdal = with pkgs; [ proj.dev gdal ];
-+    gdalcubes = [ pkgs.pkg-config ];
-     rgeos = [ pkgs.geos ];
-     Rglpk = [ pkgs.glpk ];
-     RGtk2 = [ pkgs.gtk2.dev ];
-@@ -560,6 +561,7 @@ let
-     fftw = [ pkgs.pkg-config ];
-     gdtools = [ pkgs.pkg-config ];
-     archive = [ pkgs.libarchive];
-+    gdalcubes = with pkgs; [ proj.dev gdal sqlite.dev netcdf ];
-     SuperGauss = [ pkgs.pkg-config pkgs.fftw.dev];
-     cartogramR = [ pkgs.fftw.dev ];
-     jqr = [ pkgs.jq.lib ];
+@@ -895,6 +895,7 @@ let
+     "OmnipathR"
+     "precommit"
+     "PSCBS"
++    "iemisc"
+     "repmis"
+     "R_cache"
+     "R_filesets"

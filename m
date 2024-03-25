@@ -1,50 +1,72 @@
-From: "jdek" <jdek@users.noreply.github.com>
+From: "J. Dekker" <jdek@itanimul.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xed: 2022.08.11 -> 2024.02.22
-Date: Mon, 25 Mar 2024 04:45:14 +0000
-Message-ID: <298840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xed: 2022.08.11 -> 2024.02.22
+Date: Mon, 25 Mar 2024 04:45:15 +0000
+Message-ID: <298840.patch.df89f69f1985@nixpkgs.nixlore.dev>
+In-Reply-To: <298840@nixpkgs.nixlore.dev>
+References: <298840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298840/commits/df89f69f1985fea90d8fc5d26bd415232af48335
 X-GitHub-Login: jdek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Additionally, build `xed` tool (this is the primary motivation for updating this package). I couldn't find a Changelog, I have absolutely no idea what relies on xed, but Linux perf uses the tool by default and it's not built on NixOS without this change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Additionally, build xed tool.
 ---
+ pkgs/development/libraries/xed/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298840
-base-commit: f0d74452855ce80495b2cc07230ca0f6d3163624
+diff --git a/pkgs/development/libraries/xed/default.nix b/pkgs/development/libraries/xed/default.nix
+index dc6495d0cf38..1fb634a80b90 100644
+--- a/pkgs/development/libraries/xed/default.nix
++++ b/pkgs/development/libraries/xed/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, python3Packages }:
++{ lib, stdenv, fetchFromGitHub, python3Packages, llvmPackages }:
+ 
+ let
+   # mbuild is a custom build system used only to build xed
+@@ -10,34 +10,37 @@ let
+       owner = "intelxed";
+       repo = "mbuild";
+       rev = "v${version}";
+-      sha256 = "sha256-eOAqmoPotdXGcBmrD9prXph4XOL6noJU6GYT/ud/VXk=";
++      sha256 = "sha256-nVHHiaPbf+b+RntjUGjLLGS53e6c+seXIBx7AcTtiWU=";
+     };
+   };
+ 
+ in stdenv.mkDerivation rec {
+   pname = "xed";
+-  version = "2022.08.11";
++  version = "2024.02.22";
+ 
+   src = fetchFromGitHub {
+     owner = "intelxed";
+     repo = "xed";
+     rev = "v${version}";
+-    sha256 = "sha256-Iil+dfjuWYPbzmSjgwKTKScSE/IsWuHEKQ5HsBJDqWM=";
++    sha256 = "sha256-LF4iJ1/Z3OifCiir/kU3ufZqtiRLeaJeAwuBqP2BCF4=";
+   };
+ 
+-  nativeBuildInputs = [ mbuild ];
++  nativeBuildInputs = [ mbuild ] ++ lib.optionals stdenv.isDarwin [ llvmPackages.bintools ];
+ 
+   buildPhase = ''
+     patchShebangs mfile.py
+ 
+     # this will build, test and install
+     ./mfile.py test --prefix $out
++    ./mfile.py examples
++    mkdir -p $out/bin
++    cp ./obj/wkit/examples/obj/xed $out/bin/
+   '';
+ 
+   dontInstall = true; # already installed during buildPhase
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
++    broken = stdenv.isAarch64;
+     description = "Intel X86 Encoder Decoder (Intel XED)";
+     homepage    = "https://intelxed.github.io/";
+     license     = licenses.asl20;

@@ -1,27 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add build rust package with meson example
-Date: Mon, 25 Mar 2024 15:37:34 +0000
-Message-ID: <298881.rc1537803446@nixpkgs.nixlore.dev>
-In-Reply-To: <298881.rc1537314723@nixpkgs.nixlore.dev>
-References: <298881@nixpkgs.nixlore.dev> <298881.rc1537314723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-23.11] Fix/avahi handle bogus services gracefully
+Date: Mon, 25 Mar 2024 15:40:49 +0000
+Message-ID: <298952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298881#discussion_r1537803446
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298952
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-> @@ -651,6 +651,66 @@ buildPythonPackage rec {
-> [...]
-> +, wrapGAppsHook4
-> +, blueprint-compiler
-> +, libadwaita
-> +, libsecret
-> +, tracker
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+Bot-based backport to `staging-23.11`, triggered by a label in #298069.
 
-Personally speaking, I'm not interested in it (`finalAttrs`) either. I just follows what nixpkgs is currently having.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/298952
+base-commit: cd81f1155a4a711fb9c2ea98b7d754d6e9e7255a

@@ -1,15 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "jab" <jab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workout-tracker: init at 0.10.5
-Date: Mon, 25 Mar 2024 18:53:00 +0000
-Message-ID: <296361.r1958532748@nixpkgs.nixlore.dev>
-In-Reply-To: <296361@nixpkgs.nixlore.dev>
-References: <296361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bidict: minor fixes
+Date: Mon, 25 Mar 2024 18:54:16 +0000
+Message-ID: <296187.rc1538086395@nixpkgs.nixlore.dev>
+In-Reply-To: <296187.rc1538071774@nixpkgs.nixlore.dev>
+References: <296187@nixpkgs.nixlore.dev> <296187.rc1538071774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296361#pullrequestreview-1958532748
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296187#discussion_r1538086395
+X-GitHub-Login: jab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module looks much better. I have one more suggestion and after that still need to test the module :)
+> diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
+> @@ -28,31 +25,37 @@ buildPythonPackage rec {
+> [...]
+> -    sphinx
+> +    wheel
+>    ];
+>  
+>    nativeCheckInputs = [
+>      hypothesis
+> -    py
+> +    pytest
+
+Thanks for the quick response and for catching that! Removed `pytest` in the latest revision. Is this now good to merge?

@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.jdinhlife.gruvbox: 1.8.0 -> 1.18.0
-Date: Sun, 24 Mar 2024 23:46:47 +0000
-Message-ID: <297957.merged.1711324007@nixpkgs.nixlore.dev>
-In-Reply-To: <297957@nixpkgs.nixlore.dev>
-References: <297957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerrit: 3.9.1 -> 3.9.2
+Date: Mon, 25 Mar 2024 00:22:09 +0000
+Message-ID: <298027.r1956700833@nixpkgs.nixlore.dev>
+In-Reply-To: <298027@nixpkgs.nixlore.dev>
+References: <298027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297957
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298027#pullrequestreview-1956700833
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23244f866a01b146f5ab6fc8983cdd49c4a0512e.
+Approved.
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>

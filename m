@@ -1,52 +1,68 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "Dilip" <igoldlip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts.manga-reader: init at unstable-2024-03-17
-Date: Mon, 25 Mar 2024 14:06:31 +0000
-Message-ID: <298932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts.manga-reader: init at unstable-2024-03-17
+Date: Mon, 25 Mar 2024 14:06:32 +0000
+Message-ID: <298932.patch.82f4bbd46fec@nixpkgs.nixlore.dev>
+In-Reply-To: <298932@nixpkgs.nixlore.dev>
+References: <298932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298932/commits/82f4bbd46fecbca223a203b5c5872d0c083bd9bc
 X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 * mpv script to read manga files
-- https://github.com/Dudemanguy/mpv-manga-reader
-
-mpv-manga-reader is a script aimed at making mpv a usable manga reader.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/mpv/scripts/default.nix             |  1 +
+ .../video/mpv/scripts/manga-reader.nix        | 29 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/video/mpv/scripts/manga-reader.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/298932
-base-commit: 7e244f728153478e89d6ba5660aeff1e46d9eb53
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index c20ac69ab068..7e7d3e1892d3 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -70,6 +70,7 @@ let
+     dynamic-crop = callPackage ./dynamic-crop.nix { };
+     inhibit-gnome = callPackage ./inhibit-gnome.nix { };
+     memo = callPackage ./memo.nix { };
++    manga-reader = callPackage ./manga-reader.nix { };
+     modernx = callPackage ./modernx.nix { };
+     modernx-zydezu = callPackage ./modernx-zydezu.nix { };
+     mpris = callPackage ./mpris.nix { };
+diff --git a/pkgs/applications/video/mpv/scripts/manga-reader.nix b/pkgs/applications/video/mpv/scripts/manga-reader.nix
+new file mode 100644
+index 000000000000..9a9621cb34d0
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/manga-reader.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  fetchFromGitHub,
++  unstableGitUpdater,
++  buildLua,
++}:
++
++buildLua rec {
++  pname = "manga-reader";
++
++  version = "0-unstable-2024-03-17";
++  src = fetchFromGitHub {
++    owner = "Dudemanguy";
++    repo = "mpv-manga-reader";
++    rev = "6b65d98be7d20c8e272a4caa6c5018ed3a8bb2b3";
++    hash = "sha256-54n513lpn1KCErXJHqL+GKdDE1P52LolS6xDott/epY=";
++  };
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Manga reading script for mpv";
++    longDescription = ''
++      mpv-manga-reader is a script aimed at making mpv a usable manga reader.
++    '';
++    homepage = "https://github.com//mpv-manga-reader";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ idlip ];
++  };
++}

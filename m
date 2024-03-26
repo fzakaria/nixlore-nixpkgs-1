@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.huggingface-hub: 0.22.0 -> 0.22.2, python311Packages.transformers: 4.39.1 -> 4.39.2
-Date: Tue, 26 Mar 2024 22:29:51 +0000
-Message-ID: <299198.c2021579343@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 22:33:19 +0000
+Message-ID: <299198.c2021582925@nixpkgs.nixlore.dev>
 In-Reply-To: <299198@nixpkgs.nixlore.dev>
 References: <299198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299198#issuecomment-2021579343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299198#issuecomment-2021582925
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299198` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 299198` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  40 packages marked as broken and skipped:
+  26 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
@@ -22,26 +22,16 @@ Result of `nixpkgs-review pr 299198` run on aarch64-darwin [1](https://github.co
 - libretranslate.dist
 - openai-whisper
 - openai-whisper.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
 - python311Packages.cleanlab
 - python311Packages.cleanlab.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
 - python311Packages.farm-haystack
 - python311Packages.farm-haystack.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
 - python311Packages.libretranslate
 - python311Packages.libretranslate.dist
 - python311Packages.openai-whisper
 - python311Packages.openai-whisper.dist
 - python311Packages.openllm
 - python311Packages.openllm.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
 - python311Packages.vllm
 - python311Packages.vllm.dist
 - python312Packages.cleanlab
@@ -52,21 +42,33 @@ Result of `nixpkgs-review pr 299198` run on aarch64-darwin [1](https://github.co
 - python312Packages.openai-whisper.dist
 - tts
 - tts.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
 
-  46 packages failed to build:
+  66 packages failed to build:
 
 - python311Packages.anthropic
 - python311Packages.anthropic.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
 - python311Packages.fastembed
 - python311Packages.fastembed.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
 - python311Packages.gradio
 - python311Packages.gradio.dist
 - python311Packages.k-diffusion
 - python311Packages.k-diffusion.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
 - python311Packages.manifest-ml
 - python311Packages.manifest-ml.dist
 - python311Packages.pyannote-audio
@@ -75,6 +77,8 @@ Result of `nixpkgs-review pr 299198` run on aarch64-darwin [1](https://github.co
 - python311Packages.spacy-transformers.dist
 - python311Packages.tinygrad
 - python311Packages.tinygrad.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
 - python312Packages.anthropic
 - python312Packages.anthropic.dist
 - python312Packages.chromadb
@@ -99,21 +103,21 @@ Result of `nixpkgs-review pr 299198` run on aarch64-darwin [1](https://github.co
 - python312Packages.llama-index.dist
 - python312Packages.manifest-ml
 - python312Packages.manifest-ml.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
 - python312Packages.spacy-transformers
 - python312Packages.spacy-transformers.dist
 - python312Packages.txtai
 - python312Packages.txtai.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
 
-  86 packages built:
+  80 packages built:
 
 - open-interpreter (python311Packages.open-interpreter)
 - open-interpreter.dist (python311Packages.open-interpreter.dist)
 - python311Packages.accelerate
 - python311Packages.accelerate.dist
-- python311Packages.chromadb
-- python311Packages.chromadb.dist
 - python311Packages.datasets
 - python311Packages.datasets.dist
 - python311Packages.diffusers
@@ -130,12 +134,6 @@ Result of `nixpkgs-review pr 299198` run on aarch64-darwin [1](https://github.co
 - python311Packages.huggingface-hub.dist
 - python311Packages.litellm
 - python311Packages.litellm.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index.dist
 - python311Packages.open-clip-torch
 - python311Packages.open-clip-torch.dist
 - python311Packages.optimum
@@ -170,6 +168,8 @@ Result of `nixpkgs-review pr 299198` run on aarch64-darwin [1](https://github.co
 - python312Packages.huggingface-hub.dist
 - python312Packages.litellm
 - python312Packages.litellm.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
 - python312Packages.open-interpreter
 - python312Packages.open-interpreter.dist
 - python312Packages.optimum

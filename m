@@ -1,13 +1,13 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mousecape: init at 1813
-Date: Tue, 26 Mar 2024 10:01:32 +0000
-Message-ID: <299032.rc1538923077@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 10:10:52 +0000
+Message-ID: <299032.rc1538937241@nixpkgs.nixlore.dev>
 In-Reply-To: <299032.rc1538793280@nixpkgs.nixlore.dev>
 References: <299032@nixpkgs.nixlore.dev> <299032.rc1538793280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299032#discussion_r1538923077
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299032#discussion_r1538937241
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,15 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-Hey! First of all, I want to thank you a lot for explaining things in a simple manner and providing me with resources. I'm still pretty new to Nix, so this is super helpful.
+Hello there,
 
-I have two questions, though. You say that I'm missing `meta.mainProgram`, which is true. But, when I looked at the other programs in the `darwin` folder, none of them have it. 🤔
+Maintainers are here to help, so thank you for your kind words, much appreciated.
 
-Also, I'm curious, why remove `with lib;`? Isn't it better that way instead of having `with lib;` on every single property inside meta?
+Replying to your questions now:
+
+1. No, your assertion is not true. Counter example: https://github.com/DontEatOreo/nixpkgs/blob/91f212d4699be23336ec13f738227b6dbfa6f802/pkgs/os-specific/darwin/apparency/default.nix#L35
+  ```
+  ❯ rg mainProgram ./pkgs/os-specific/darwin | wc -l
+  15
+  ```
+2. It's a good practice. Technically, using `with lib;` is fine. There are [initiative](https://github.com/NixOS/nixpkgs/issues/208242) cleaning toplevel `with lib;`, but I somehow enforce it when it is applied to sets when doing reviews.

@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.inflections: Unbreak
-Date: Tue, 26 Mar 2024 10:53:32 +0000
-Message-ID: <298337.merged.1711450412@nixpkgs.nixlore.dev>
-In-Reply-To: <298337@nixpkgs.nixlore.dev>
-References: <298337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] graphicsmagick: 1.3.42 -> 1.3.43
+Date: Tue, 26 Mar 2024 11:09:57 +0000
+Message-ID: <298535.c2020142596@nixpkgs.nixlore.dev>
+In-Reply-To: <298535@nixpkgs.nixlore.dev>
+References: <298535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298337
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298535#issuecomment-2020142596
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 13461228bb38440740786c47140460517f9f327c.
+Since the bot refused *and* this is a security issue, I will do this later.

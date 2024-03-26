@@ -1,42 +1,17 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talosctl: 1.6.5 -> 1.7.0
-Date: Tue, 26 Mar 2024 06:42:51 +0000
-Message-ID: <299102.patch.489c3d29dfd2@nixpkgs.nixlore.dev>
-In-Reply-To: <299102@nixpkgs.nixlore.dev>
-References: <299102@nixpkgs.nixlore.dev>
+Subject: Re: xdg-user-dir man page missing XDG user dir names
+Date: Tue, 26 Mar 2024 06:59:01 +0000
+Message-ID: <299081.c2019524421@nixpkgs.nixlore.dev>
+In-Reply-To: <299081@nixpkgs.nixlore.dev>
+References: <299081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299102/commits/489c3d29dfd2f36bfa835a8699ad138c2dc72ab8
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299081#issuecomment-2019524421
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/talosctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> It's due to the borked formatting of the manpage itself:
 
-diff --git a/pkgs/applications/networking/cluster/talosctl/default.nix b/pkgs/applications/networking/cluster/talosctl/default.nix
-index 3651d4652fc7..5a46b80749b0 100644
---- a/pkgs/applications/networking/cluster/talosctl/default.nix
-+++ b/pkgs/applications/networking/cluster/talosctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "talosctl";
--  version = "1.6.5";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "talos";
-     rev = "v${version}";
--    hash = "sha256-TEQnbQux+rN2WdlIbxh836Lx/ipqTDkoUsjQP8Ubl6s=";
-+    hash = "sha256-E5pu37R2y0hQezM/p6LJXZv2L6QnV89Ir2HoKaqcOqI=";
-   };
- 
--  vendorHash = "sha256-xdcHd/LvIm4rawwXtsGMF8Es9pMGMaJJaZ6UQwc24ZU=";
-+  vendorHash = "sha256-5vWAZsLQxPZGpTiT/OowCLNPdE5e+HrAGXpFRw6jgbU=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+I'd rather suspect that our parser is non-standard, since other places have generated correct man pages: [1](https://man.archlinux.org/man/xdg-user-dir.1.en), [2](https://manpages.ubuntu.com/manpages/trusty/man1/xdg-user-dir.1.html), [3](https://www.man.page/1/xdg-user-dir).

@@ -1,33 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.typing-validation: init at 1.2.11
-Date: Tue, 26 Mar 2024 05:35:27 +0000
-Message-ID: <298613.rc1538618607@nixpkgs.nixlore.dev>
-In-Reply-To: <298613.patch.11d1c33c86f9@nixpkgs.nixlore.dev>
-References: <298613@nixpkgs.nixlore.dev> <298613.patch.11d1c33c86f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: 29.2 -> 29.3
+Date: Tue, 26 Mar 2024 06:17:57 +0000
+Message-ID: <298664.c2019483684@nixpkgs.nixlore.dev>
+In-Reply-To: <298664@nixpkgs.nixlore.dev>
+References: <298664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298613#discussion_r1538618607
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298664#issuecomment-2019483684
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/typing-validation/default.nix b/pkgs/development/python-modules/typing-validation/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  build-system = [
-> +    setuptools-scm
-> +  ];
-> +
-> +  dependencies = [
-> +    numpy
-> +    typing-extensions
+Result of `nixpkgs-review pr 298664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  dependencies = lib.optionals (pythonOlder "3.11") [
-    typing-extensions
-```
-Yes, this package can be used for numpy, but it is not a required dependency.
-So that we don't add it to the dependencies.
-https://github.com/hashberg-io/typing-validation/blob/26de9324d98aa908e6767973325bd8d73aa541bb/setup.cfg#L31-L32
+  1 package built:
+
+- emacs29

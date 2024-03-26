@@ -1,80 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] discourse: rely on packaging module for version comparison
-Date: Tue, 26 Mar 2024 18:14:31 +0000
-Message-ID: <299269.patch.3106519f148c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] discourse: strip markers from plugin compat spec
+Date: Tue, 26 Mar 2024 18:14:32 +0000
+Message-ID: <299269.patch.5cf005119ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <299269@nixpkgs.nixlore.dev>
 References: <299269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299269/commits/3106519f148cc4dac68d02c4a8787bf07d35ae1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299269/commits/5cf005119ab3f2d3ce18b83ce9321f18e23d9585
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The distutils module is deprecated and was removed in Python 3.12, which
-would eventually break this updater.
+The plugin updater would previously stumble over compat spec version
+entries that begin with angled brackets.
+
+````
+< 3.3.0.beta1-dev: 56b0de3896361b6a87523537c8f5b450d2fe0807
+3.2.0: 33c43ca51ac7b7baa8a309a269dcf8685b8bd638
+< 3.2.0.beta2-dev: ac930c509e2a5b0c37b84bcea28d332e686add95
+3.1.999: a304cd2028ccf1f5b00f5137633aa7027a1fd334
+3.1.0.beta3: 9c270cac9abc1c2b30574d8c655fb3a90546236b
+[...]
+````
 ---
- pkgs/servers/web-apps/discourse/update.py | 32 +++++------------------
- 1 file changed, 7 insertions(+), 25 deletions(-)
+ pkgs/servers/web-apps/discourse/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/web-apps/discourse/update.py b/pkgs/servers/web-apps/discourse/update.py
-index 9b300d1d4959..6983c449dfbf 100755
+index 6983c449dfbf..bfece592a10d 100755
 --- a/pkgs/servers/web-apps/discourse/update.py
 +++ b/pkgs/servers/web-apps/discourse/update.py
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#! nix-shell -i python3 -p bundix bundler nix-update nix-universal-prefetch python3 python3Packages.requests python3Packages.click python3Packages.click-log prefetch-yarn-deps
-+#! nix-shell -i python3 -p bundix bundler nix-update nix-universal-prefetch "python3.withPackages (ps: with ps; [ requests click click-log packaging ])" prefetch-yarn-deps
- from __future__ import annotations
- 
- import click
-@@ -15,8 +15,7 @@ import json
- import requests
- import textwrap
- from functools import total_ordering
--from distutils.version import LooseVersion
--from itertools import zip_longest
-+from packaging.version import Version
- from pathlib import Path
- from typing import Union, Iterable
- 
-@@ -47,33 +46,16 @@ class DiscourseVersion:
-         else:
-             self.tag = 'v' + version
-             self.version = version
--        self.split_version = LooseVersion(self.version).version
-+
-+        self._version = Version(self.version)
- 
-     def __eq__(self, other: DiscourseVersion):
-         """Versions are equal when their individual parts are."""
--        return self.split_version == other.split_version
-+        return self._version == other._version
- 
-     def __gt__(self, other: DiscourseVersion):
--        """Check if this version is greater than the other.
--
--        Goes through the parts of the version numbers from most to
--        least significant, only continuing on to the next if the
--        numbers are equal and no decision can be made. If one version
--        ends in 'betaX' and the other doesn't, all else being equal,
--        the one without 'betaX' is considered greater, since it's the
--        release version.
--
--        """
--        for (this_ver, other_ver) in zip_longest(self.split_version, other.split_version):
--            if this_ver == other_ver:
--                continue
--            if type(this_ver) is int and type(other_ver) is int:
--                return this_ver > other_ver
--            elif 'beta' in [this_ver, other_ver]:
--                # release version (None) is greater than beta
--                return this_ver is None
--        else:
--            return False
-+        """Check if this version is greater than the other."""
-+        return self._version > other._version
- 
- 
- class DiscourseRepo:
+@@ -302,7 +302,7 @@ def update_plugins():
+             compatibility_spec = repo.get_file('.discourse-compatibility', repo.latest_commit_sha)
+             versions = [(DiscourseVersion(discourse_version), plugin_rev.strip(' '))
+                         for [discourse_version, plugin_rev]
+-                        in [line.split(':')
++                        in [line.lstrip("< ").split(':')
+                             for line
+                             in compatibility_spec.splitlines() if line != '']]
+             discourse_version = DiscourseVersion(_get_current_package_version('discourse'))

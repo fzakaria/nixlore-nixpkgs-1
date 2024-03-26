@@ -1,15 +1,15 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM: Can't login into plasma wayland sessions / sddm-helper exited with 1
-Date: Tue, 26 Mar 2024 10:23:37 +0000
-Message-ID: <287646.c2020047661@nixpkgs.nixlore.dev>
-In-Reply-To: <287646@nixpkgs.nixlore.dev>
-References: <287646@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/33]_rocmPackages.*_5.7.1=E2=86=92_6.0.2?=
+Date: Tue, 26 Mar 2024 11:13:56 +0000
+Message-ID: <287846.c2020149536@nixpkgs.nixlore.dev>
+In-Reply-To: <287846@nixpkgs.nixlore.dev>
+References: <287846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287646#issuecomment-2020047661
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846#issuecomment-2020149536
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm https://github.com/sddm/sddm/issues/1391#issuecomment-2018562365 fixed the issue. Perhaps we apply this patch to SDDM in nixpkgs?
+Turns out I should have used the `--apparent-size` flag with `du` to get the actual size of the uncompressed data on ZFS, so the `composable_kernel` output is (probably) really too large for the cache.

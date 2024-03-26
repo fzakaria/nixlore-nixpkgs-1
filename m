@@ -1,31 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wslay: fix package
-Date: Tue, 26 Mar 2024 08:55:23 +0000
-Message-ID: <298958.rc1538815720@nixpkgs.nixlore.dev>
-In-Reply-To: <298958.patch.9b795711fa45@nixpkgs.nixlore.dev>
-References: <298958@nixpkgs.nixlore.dev> <298958.patch.9b795711fa45@nixpkgs.nixlore.dev>
+Subject: Re: Switch error when disabling attachments on ntfy-sh service
+Date: Tue, 26 Mar 2024 09:07:21 +0000
+Message-ID: <299003.c2019882134@nixpkgs.nixlore.dev>
+In-Reply-To: <299003@nixpkgs.nixlore.dev>
+References: <299003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298958#discussion_r1538815720
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299003#issuecomment-2019882134
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ws/wslay/package.nix b/pkgs/by-name/ws/wslay/package.nix
-> @@ -12,22 +20,21 @@ stdenv.mkDerivation rec {
->    };
->  
->    strictDeps = true;
-> +  postPatch = ''
-> +    sed -i 's!add_stylesheet!add_css_file!' doc/sphinx/conf.py.in
-> +  '';
-
-```suggestion
-  postPatch = ''
-    substituteInPlace doc/sphinx/conf.py.in \
-      --replace-fail "add_stylesheet" "add_css_file"
-  '';
-```
-
-[substituteInPlace](https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/stdenv.chapter.md#substitute-infile-outfile-subs-fun-substitute) is preferred for regex-free substitutions.
+It looks like this should be made null or string.
+Im a little short on time to make a PR. If you do have time to make a PR, i would be happy to help you get it merged.
+Thank you for taking the time to report !

@@ -1,22 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1115 -> 3.0.1116
-Date: Tue, 26 Mar 2024 10:34:55 +0000
-Message-ID: <299137.c2020072284@nixpkgs.nixlore.dev>
-In-Reply-To: <299137@nixpkgs.nixlore.dev>
-References: <299137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.duo-client: 5.2.0 -> 5.3.0
+Date: Tue, 26 Mar 2024 10:38:00 +0000
+Message-ID: <299126.r1959973258@nixpkgs.nixlore.dev>
+In-Reply-To: <299126@nixpkgs.nixlore.dev>
+References: <299126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299137#issuecomment-2020072284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299126#pullrequestreview-1959973258
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299137` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Change looks good to me.
 
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

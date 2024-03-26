@@ -1,60 +1,57 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsamplerate: 0.1.9 -> 0.2.2
-Date: Tue, 26 Mar 2024 22:30:43 +0000
-Message-ID: <299321.patch.2a6ec422f3e6@nixpkgs.nixlore.dev>
-In-Reply-To: <299321@nixpkgs.nixlore.dev>
-References: <299321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.examples: init at 1.0.2
+Date: Tue, 26 Mar 2024 22:39:41 +0000
+Message-ID: <299322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299321/commits/2a6ec422f3e61646fad13b2f23a1e647c5649b3b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299322
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://github.com/libsndfile/libsamplerate/releases/tag/0.2.0
-- https://github.com/libsndfile/libsamplerate/releases/tag/0.2.1
-- https://github.com/libsndfile/libsamplerate/releases/tag/0.2.2
----
- pkgs/development/libraries/libsamplerate/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libsamplerate/default.nix b/pkgs/development/libraries/libsamplerate/default.nix
-index 198bc7362826..fc2ce115e61a 100644
---- a/pkgs/development/libraries/libsamplerate/default.nix
-+++ b/pkgs/development/libraries/libsamplerate/default.nix
-@@ -5,11 +5,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "libsamplerate";
--  version = "0.1.9";
-+  version = "0.2.2";
- 
-   src = fetchurl {
--    url = "http://www.mega-nerd.com/SRC/${pname}-${version}.tar.gz";
--    sha256 = "1ha46i0nbibq0pl0pjwcqiyny4hj8lp1bnl4dpxm64zjw9lb2zha";
-+    url = "https://github.com/libsndfile/libsamplerate/releases/download/${version}/libsamplerate-${version}.tar.xz";
-+    hash = "sha256-MljaKAUR0ktJ1rCGFbvoJNDKzJhCsOTK8RxSzysEOJM=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -18,7 +18,7 @@ in stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--disable-fftw" ];
- 
--  outputs = [ "bin" "dev" "out" ];
-+  outputs = [ "dev" "out" ];
- 
-   postConfigure = optionalString stdenv.isDarwin ''
-     # need headers from the Carbon.framework in /System/Library/Frameworks to
-@@ -30,8 +30,7 @@ in stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Sample Rate Converter for audio";
--    mainProgram = "sndfile-resample";
--    homepage    = "http://www.mega-nerd.com/SRC/index.html";
-+    homepage    = "https://libsndfile.github.io/libsamplerate/";
-     license     = licenses.bsd2;
-     maintainers = with maintainers; [ lovek323 ];
-     platforms   = platforms.all;
+https://github.com/timothycrosley/examples/
+
+~~This is a required dependency for [cruft](https://pypi.org/project/cruft/)'s tests, which I want to package for Nix.~~ Turns out it is not required, but this package still might be useful for someone.
+
+Related: #299346.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+    - Builds on Python 3.10, 3.11, 3.12
+    - Fails on Python 3.9, because of `ipython-8.22.2 not supported for interpreter python3.9` (dependency line: examples -> pydantic -> python-dotenv -> ipython; python-dotenv supports IPython runtime (AFAIU), and it is not an optional feature)
+    - Fails on Python 3.13 because of `numpy-1.26.4 not supported for interpreter python3.13` (dependency line: examples -> pydantic -> python-dotenv -> ipython -> stack-data -> executing -> rich -> markdown-it-py -> pytest-regressions -> matplotlib)
+    - BTW, `examples` uses pydantic only to verify function signature; extremely absurd dependency chain to be honest.
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299322
+base-commit: 06d251bedc53d1591f0ce796cc86c56a5e48323a

@@ -1,53 +1,51 @@
-From: "kescherCode" <kescherCode@users.noreply.github.com>
+From: "Nathan Ringo" <nathan@remexre.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/systemd: Make kbrequest.target configurable
-Date: Tue, 26 Mar 2024 21:35:55 +0000
-Message-ID: <299310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/systemd: make kbrequest target configurable
+Date: Tue, 26 Mar 2024 21:35:56 +0000
+Message-ID: <299310.patch.96595d60dadb@nixpkgs.nixlore.dev>
+In-Reply-To: <299310@nixpkgs.nixlore.dev>
+References: <299310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299310/commits/96595d60dadb9d036cfc8e4127d4b661544253e5
 X-GitHub-Login: kescherCode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Successor to #181783.
-
-Adds an option for kbrequest.target rather than hard-coding a symlink to rescue.target, and changes the old default from `rescue.target` to not creating a symlink at all (if null is set).
-
-Rationale: https://github.com/systemd/systemd/issues/6451
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/systemd-lib.nix             | 2 +-
+ nixos/modules/system/boot/systemd.nix | 8 ++++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299310
-base-commit: 2483c2d61a53cc55fd9a3285c03cf472bf64e003
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index c00b2d0f207c..5dc8465f8805 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -279,7 +279,7 @@ in rec {
+         # Stupid misc. symlinks.
+         ln -s ${cfg.defaultUnit} $out/default.target
+         ln -s ${cfg.ctrlAltDelUnit} $out/ctrl-alt-del.target
+-        ln -s rescue.target $out/kbrequest.target
++        ln -s ${cfg.kbrequestUnit} $out/kbrequest.target
+ 
+         mkdir -p $out/getty.target.wants/
+         ln -s ../autovt@tty1.service $out/getty.target.wants/
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index a8885aee78f2..ccd039f826df 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -293,6 +293,14 @@ in
+       '';
+     };
+ 
++    systemd.kbrequestUnit = mkOption {
++      type = types.str;
++      example = "rescue.target";
++      description = ''
++        Target that should be started when Alt+ArrowUp is pressed on the console.
++      '';
++    };
++
+     globalEnvironment = mkOption {
+       type = with types; attrsOf (nullOr (oneOf [ str path package ]));
+       default = {};

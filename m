@@ -1,21 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python packages updates
-Date: Tue, 26 Mar 2024 15:26:50 +0000
-Message-ID: <298486.c2020743282@nixpkgs.nixlore.dev>
-In-Reply-To: <298486@nixpkgs.nixlore.dev>
-References: <298486@nixpkgs.nixlore.dev>
+Subject: Re: Package request: keydb
+Date: Tue, 26 Mar 2024 15:44:07 +0000
+Message-ID: <298493.c2020788853@nixpkgs.nixlore.dev>
+In-Reply-To: <298493@nixpkgs.nixlore.dev>
+References: <298493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298486#issuecomment-2020743282
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298493#issuecomment-2020788853
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that unwrapped Python is called somewhere. It may work if you explicitly set PYTHONPATH.
-
-```
-  makeWrapperArgs = [
-    "--prefix PYTHONPATH : ${python3.pkgs.makePythonPath propagatedBuildInputs}"
-  ];
-```
+Maybe we can package redict? https://codeberg.org/redict/redict/releases 🤔

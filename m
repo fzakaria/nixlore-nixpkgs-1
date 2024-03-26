@@ -1,27 +1,19 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: hardening flags, package option, dataDir option
-Date: Tue, 26 Mar 2024 07:34:36 +0000
-Message-ID: <293830.rc1538708418@nixpkgs.nixlore.dev>
-In-Reply-To: <293830.rc1533413462@nixpkgs.nixlore.dev>
-References: <293830@nixpkgs.nixlore.dev> <293830.rc1533413462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] postgresql: more cleanup
+Date: Tue, 26 Mar 2024 09:44:18 +0000
+Message-ID: <293996.c2019960708@nixpkgs.nixlore.dev>
+In-Reply-To: <293996@nixpkgs.nixlore.dev>
+References: <293996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293830#discussion_r1538708418
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293996#issuecomment-2019960708
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/mautrix-telegram.nix b/nixos/modules/services/matrix/mautrix-telegram.nix
-> @@ -157,35 +215,46 @@ in {
-> [...]
-> +        UMask = 0027;
->  
->          DynamicUser = true;
-> -        PrivateTmp = true;
-> -        WorkingDirectory = pkgs.mautrix-telegram; # necessary for the database migration scripts to be found
-> +        WorkingDirectory = pkg; # necessary for the database migration scripts to be found
-> +        ReadWritePaths = dataDir;
->          StateDirectory = baseNameOf dataDir;
+Please note that the commit `pkgsMusl.postgresql: run all regression tests` will not stay as it is right now, the upstream discussion has evolved a lot further. This is likely to be fixed in all stable versions, so might be solved with the next minor release updates.
 
-So I've changed the definition of `dataDir` to be path under /var/lib. From systemd manual it looks like it can be nested as well, just have to be inside of `/var/lib`. What do you think about this?
+Other than that, the commits here are in good shape, I think.
+
+Can I do anything to help the review process?

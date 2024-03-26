@@ -1,51 +1,49 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ludusavi: install shell completions
-Date: Tue, 26 Mar 2024 21:53:50 +0000
-Message-ID: <299312.patch.364a2779e9ff@nixpkgs.nixlore.dev>
-In-Reply-To: <299312@nixpkgs.nixlore.dev>
-References: <299312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.onnx: 1.15.0 -> 1.16.0
+Date: Tue, 26 Mar 2024 21:53:55 +0000
+Message-ID: <299313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299312/commits/364a2779e9ff739b0a1fbc987e6d62c283d58a78
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299313
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/backup/ludusavi/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/backup/ludusavi/default.nix b/pkgs/applications/backup/ludusavi/default.nix
-index 29e0950775cb..17b006f38566 100644
---- a/pkgs/applications/backup/ludusavi/default.nix
-+++ b/pkgs/applications/backup/ludusavi/default.nix
-@@ -1,6 +1,8 @@
- { lib
-+, stdenv
- , rustPlatform
- , fetchFromGitHub
-+, installShellFiles
- , cmake
- , pkg-config
- , makeWrapper
-@@ -34,6 +36,7 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [
-     cmake
-+    installShellFiles
-     pkg-config
-     makeWrapper
-   ];
-@@ -57,6 +60,11 @@ rustPlatform.buildRustPackage rec {
-     install -Dm644 "assets/ludusavi.desktop" -t "$out/share/applications/"
-     install -Dm644 assets/MaterialIcons-Regular.ttf -t "$out/share/fonts/TTF/"
-     install -Dm644 LICENSE -t "$out/share/licenses/ludusavi/"
-+  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd ludusavi \
-+      --bash <($out/bin/ludusavi complete bash) \
-+      --fish <($out/bin/ludusavi complete fish) \
-+      --zsh <($out/bin/ludusavi complete zsh)
-   '';
- 
-   postFixup =
+Bump enabling us to get rid of patches.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299313
+base-commit: e80d1b630036fe33badbc168dfcd071d463b92cf

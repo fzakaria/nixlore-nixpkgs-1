@@ -1,51 +1,105 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "Ian M. Jones" <ian@ianmjones.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wails: enable darwin
-Date: Tue, 26 Mar 2024 23:09:20 +0000
-Message-ID: <299326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wails: enable darwin
+Date: Tue, 26 Mar 2024 23:09:21 +0000
+Message-ID: <299326.patch.e2e0d4630878@nixpkgs.nixlore.dev>
+In-Reply-To: <299326@nixpkgs.nixlore.dev>
+References: <299326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299326/commits/e2e0d46308785007c95a6384d5daff0a0bcf331c
 X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enable build on Darwin by making Linux only dependencies optionals.
-
-Inspired by #293576, fixed up, nixpkgs-fmt'd, and tested on both NixOS and macOS (x86_64).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/wails/default.nix | 30 +++++++++++++-----------
+ pkgs/top-level/all-packages.nix          |  4 +++-
+ 2 files changed, 19 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299326
-base-commit: a74a22b1ffa132bd7b6febdb25411e10959b729b
+diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
+index 34c4ae6aa371..a12193603fb3 100644
+--- a/pkgs/development/tools/wails/default.nix
++++ b/pkgs/development/tools/wails/default.nix
+@@ -5,23 +5,24 @@
+ , pkg-config
+ , makeWrapper
+ , go
+-, gcc
+-, gtk3
+-, webkitgtk
+ , nodejs
+ , zlib
++  # Linux specific dependencies
++, gtk3
++, webkitgtk
+ }:
+ 
+ buildGoModule rec {
+   pname = "wails";
+   version = "2.8.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "wailsapp";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-MHwIRanmgpjTKM+ILSQheCd9+XUwVTCVrREqntxpv7Q=";
+-  } + "/v2";
++  src = fetchFromGitHub
++    {
++      owner = "wailsapp";
++      repo = pname;
++      rev = "v${version}";
++      hash = "sha256-MHwIRanmgpjTKM+ILSQheCd9+XUwVTCVrREqntxpv7Q=";
++    } + "/v2";
+ 
+   vendorHash = "sha256-0cGmJEi7OfMZS7ObPBLHOVqKfvnlpHBiGRjSdV6wxE4=";
+ 
+@@ -44,10 +45,11 @@ buildGoModule rec {
+   propagatedBuildInputs = [
+     pkg-config
+     go
+-    gcc
++    stdenv.cc
++    nodejs
++  ] ++ lib.optionals stdenv.isLinux [
+     gtk3
+     webkitgtk
+-    nodejs
+   ];
+ 
+   ldflags = [
+@@ -58,8 +60,8 @@ buildGoModule rec {
+   # As Wails calls a compiler, certain apps and libraries need to be made available.
+   postFixup = ''
+     wrapProgram $out/bin/wails \
+-      --prefix PATH : ${lib.makeBinPath [ pkg-config go gcc nodejs ]} \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gtk3 webkitgtk ]} \
++      --prefix PATH : ${lib.makeBinPath [ pkg-config go stdenv.cc nodejs ]} \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath ([ ] ++ lib.optionals stdenv.isLinux [ gtk3 webkitgtk ])}" \
+       --set PKG_CONFIG_PATH "$PKG_CONFIG_PATH" \
+       --set CGO_LDFLAGS "-L${lib.makeLibraryPath [ zlib ]}"
+   '';
+@@ -70,6 +72,6 @@ buildGoModule rec {
+     homepage = "https://wails.io";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ianmjones ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b5f1f62cd09b..de88aef4d995 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20055,7 +20055,9 @@ with pkgs;
+ 
+   vtable-dumper = callPackage ../development/tools/misc/vtable-dumper { };
+ 
+-  wails = callPackage ../development/tools/wails { };
++  wails = callPackage ../development/tools/wails {
++    stdenv = gccStdenv;
++  };
+ 
+   wasmer-pack = callPackage ../development/tools/misc/wasmer-pack { };
+ 

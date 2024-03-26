@@ -1,27 +1,40 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "gvolpe" <gvolpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kshutdown: init at 5.91-beta
-Date: Tue, 26 Mar 2024 10:50:03 +0000
-Message-ID: <298729.rc1538997685@nixpkgs.nixlore.dev>
-In-Reply-To: <298729.patch.fe78a1b27bb5@nixpkgs.nixlore.dev>
-References: <298729@nixpkgs.nixlore.dev> <298729.patch.fe78a1b27bb5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/attrsets: add mapCartesianProduct function
+Date: Tue, 26 Mar 2024 10:50:59 +0000
+Message-ID: <298680.rc1538998946@nixpkgs.nixlore.dev>
+In-Reply-To: <298680.rc1538250524@nixpkgs.nixlore.dev>
+References: <298680@nixpkgs.nixlore.dev> <298680.rc1538250524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298729#discussion_r1538997685
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298680#discussion_r1538998946
+X-GitHub-Login: gvolpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ks/kshutdown/package.nix b/pkgs/by-name/ks/kshutdown/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -1688,17 +1688,22 @@ rec {
 > [...]
-> +
-> +  src = fetchurl {
-> +    url = "https://sf.net/projects/kshutdown/files/KShutdown/5.91-beta/kshutdown-source${version}.zip/download";
-> +    sha256 = "sha256-gWXpVBhoZ57kaQV1C+xCBYc2gZjzJfFViD/SI9D+BRc=";
-> +    name = "kshutdown-source-5.91-beta.zip";
-> +  };
-> +
-> +  nativeBuildInputs = with libsForQt5; [ extra-cmake-modules unzip kxmlgui knotifyconfig kidletime wrapQtAppsHook ];
+> +    mapCartesianProduct (x: "${toString x.a}${toString x.b}") { a = [1 2]; b = [3 4]; }
+> +    => [ "13" "14" "23" "24" ]
+> +    ```
+>      :::
+>    */
+>    crossLists = warn
+> -    "lib.crossLists is deprecated, use lib.cartesianProductOfSets instead."
+> +    "lib.crossLists is deprecated, use lib.mapCartesianProduct instead."
 
-all the `kXXXXX` dependencies are not `nativeBuildInputs`.
+If that's the case, do we use something like this for multi-line warning messages (using double `'` single quotes)?
+
+```nix
+ crossLists = warn ''
+  lib.crossLists is deprecated, use lib.mapCartesianProduct instead.
+
+  To migrate to `lib.mapCartesianProduct` we need to pass an attrset as input instead of a list:
+
+  ```nix
+  mapCartesianProduct (x: "${toString x.a}${toString x.b}") { a = [1 2]; b = [3 4]; }
+  => [ "13" "14" "23" "24" ]
+  \```
+''
+```

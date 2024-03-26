@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: 5.9.13 -> 5.9.14
-Date: Tue, 26 Mar 2024 01:14:46 +0000
-Message-ID: <297396.merged.1711415686@nixpkgs.nixlore.dev>
-In-Reply-To: <297396@nixpkgs.nixlore.dev>
-References: <297396@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_juce_7.0.9_=E2=86=92_7.0.10?=
+Date: Tue, 26 Mar 2024 01:22:33 +0000
+Message-ID: <297322.closed.1711416153@nixpkgs.nixlore.dev>
+In-Reply-To: <297322@nixpkgs.nixlore.dev>
+References: <297322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297396
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297322
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67431bcf1b8c6e378c55ff12408ac36e75dda485.
+Closed.

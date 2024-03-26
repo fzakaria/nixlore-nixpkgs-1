@@ -1,15 +1,24 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2024-03-18 -> 2024-03-25
-Date: Tue, 26 Mar 2024 11:05:30 +0000
-Message-ID: <298985.merged.1711451130@nixpkgs.nixlore.dev>
-In-Reply-To: <298985@nixpkgs.nixlore.dev>
-References: <298985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: unstable-2023-11-27 -> unstable-2024-03-13
+Date: Tue, 26 Mar 2024 11:05:37 +0000
+Message-ID: <299001.rc1539017875@nixpkgs.nixlore.dev>
+In-Reply-To: <299001.patch.47fe73f5b6c8@nixpkgs.nixlore.dev>
+References: <299001@nixpkgs.nixlore.dev> <299001.patch.47fe73f5b6c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298985
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299001#discussion_r1539017875
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as addf44e7a3be70847513774b64c0a4b0ed87472e.
+> diff --git a/pkgs/by-name/je/jextract/package.nix b/pkgs/by-name/je/jextract/package.nix
+> @@ -0,0 +1,97 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, emptyDirectory
+> +, writeText
+> +, makeWrapper
+
+Use preferred `makeBinaryWrapper`.

@@ -1,37 +1,44 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/25] Avoid top-level `with ...;` in pkgs/tools/misc/noteshrink/default.nix
-Date: Tue, 26 Mar 2024 19:01:21 +0000
-Message-ID: <299278.patch.3c109ab20fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/25] Avoid top-level `with ...;` in pkgs/tools/misc/kargo/default.nix
+Date: Tue, 26 Mar 2024 19:01:22 +0000
+Message-ID: <299278.patch.3b5e5a5d5655@nixpkgs.nixlore.dev>
 In-Reply-To: <299278@nixpkgs.nixlore.dev>
 References: <299278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278/commits/3c109ab20fe8b6183b16dcda675a061fb8f34114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278/commits/3b5e5a5d5655a5b1d1c4c72ac8128324270718f7
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/noteshrink/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/kargo/default.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/noteshrink/default.nix b/pkgs/tools/misc/noteshrink/default.nix
-index 4c76c332645f..2eeaf1cc01be 100644
---- a/pkgs/tools/misc/noteshrink/default.nix
-+++ b/pkgs/tools/misc/noteshrink/default.nix
-@@ -1,6 +1,13 @@
- { lib, fetchFromGitHub, python3, imagemagick }:
+diff --git a/pkgs/tools/misc/kargo/default.nix b/pkgs/tools/misc/kargo/default.nix
+index 2097d47aa1ba..ba6e91e55bbf 100644
+--- a/pkgs/tools/misc/kargo/default.nix
++++ b/pkgs/tools/misc/kargo/default.nix
+@@ -1,6 +1,20 @@
+ { lib, fetchurl, python3Packages }:
  
--with python3.pkgs;
+-with python3Packages;
 +let
-+  inherit (python3.pkgs)
++  inherit (python3Packages)
++    ansible-core
++    boto
 +    buildPythonApplication
-+    numpy
-+    pillow
-+    scipy
++    cffi
++    cryptography
++    libcloud
++    markupsafe
++    netaddr
++    pyasn1
++    requests
++    setuptools
 +    ;
 +in
  
  buildPythonApplication rec {
-   pname = "noteshrink";
+   version = "0.4.8";

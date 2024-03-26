@@ -1,31 +1,30 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] multicharge: build with meson
-Date: Tue, 26 Mar 2024 18:46:13 +0000
-Message-ID: <299273.patch.3bb4d3e8f74d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] dftd4: build with meson
+Date: Tue, 26 Mar 2024 18:46:14 +0000
+Message-ID: <299273.patch.9eea60a6314d@nixpkgs.nixlore.dev>
 In-Reply-To: <299273@nixpkgs.nixlore.dev>
 References: <299273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299273/commits/3bb4d3e8f74d08ab9e2189ccde4059802d50f925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299273/commits/9eea60a6314d852d26571f61bda073130cfb6b97
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/chemistry/multicharge/default.nix | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ .../science/chemistry/dftd4/default.nix       | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/chemistry/multicharge/default.nix b/pkgs/development/libraries/science/chemistry/multicharge/default.nix
-index 020390737139..3660705242f6 100644
---- a/pkgs/development/libraries/science/chemistry/multicharge/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/multicharge/default.nix
-@@ -1,8 +1,12 @@
+diff --git a/pkgs/development/libraries/science/chemistry/dftd4/default.nix b/pkgs/development/libraries/science/chemistry/dftd4/default.nix
+index 087c6e7d01de..ea7aafd156ae 100644
+--- a/pkgs/development/libraries/science/chemistry/dftd4/default.nix
++++ b/pkgs/development/libraries/science/chemistry/dftd4/default.nix
+@@ -1,8 +1,11 @@
  { stdenv
  , lib
  , fetchFromGitHub
 -, cmake
-+, fetchpatch2
  , gfortran
 +, meson
 +, ninja
@@ -34,24 +33,14 @@ index 020390737139..3660705242f6 100644
  , blas
  , lapack
  , mctc-lib
-@@ -22,23 +26,28 @@ stdenv.mkDerivation rec {
-     hash = "sha256-oUI5x5/Gd0EZBb1w+0jlJUF9X51FnkHFu8H7KctqXl0=";
+@@ -23,23 +26,20 @@ stdenv.mkDerivation rec {
+     hash = "sha256-VIV9953hx0MZupOARdH+P1h7JtZeJmTlqtO8si+lwdU=";
    };
  
 -  nativeBuildInputs = [ cmake gfortran ];
-+  patches = [
-+    # Fix finding of MKL for Intel 2021 and newer
-+    # Also fix finding mstore
-+    # https://github.com/grimme-lab/multicharge/pull/20
-+    (fetchpatch2 {
-+      url = "https://github.com/grimme-lab/multicharge/commit/98a11ac524cd2a1bd9e2aeb8f4429adb2d76ee8.patch";
-+      hash = "sha256-zZ2pcbyaHjN2ZxpMhlqUtIXImrVsLk/8WIcb9IYPgBw=";
-+    })
-+  ];
-+
 +  nativeBuildInputs = [ gfortran meson ninja pkg-config python3 ];
  
-   buildInputs = [ blas lapack mctc-lib mstore ];
+   buildInputs = [ blas lapack mctc-lib mstore multicharge ];
  
    outputs = [ "out" "dev" ];
  
@@ -61,7 +50,9 @@ index 020390737139..3660705242f6 100644
    postPatch = ''
 -    substituteInPlace config/template.pc \
 -      --replace "\''${prefix}/" ""
-+    patchShebangs --build config/install-mod.py
++    patchShebangs --build \
++      config/install-mod.py \
++      app/tester.py
    '';
  
 -  cmakeFlags = [

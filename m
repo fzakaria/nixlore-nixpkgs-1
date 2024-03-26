@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.gradio: 4.20.1 -> 4.22.0
-Date: Tue, 26 Mar 2024 15:56:26 +0000
-Message-ID: <298153.merged.1711468586@nixpkgs.nixlore.dev>
-In-Reply-To: <298153@nixpkgs.nixlore.dev>
-References: <298153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-nextcloud-exporter: 0.6.2 -> 0.7.0
+Date: Tue, 26 Mar 2024 17:08:49 +0000
+Message-ID: <298118.merged.1711472929@nixpkgs.nixlore.dev>
+In-Reply-To: <298118@nixpkgs.nixlore.dev>
+References: <298118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298153
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298118
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e46dc89e01f75959ea3bb62e83b51bdeb1887f72.
+Merged into master as fcf597ff880071d571128705cb568de0615d908f.

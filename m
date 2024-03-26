@@ -1,15 +1,31 @@
-From: "Schweber" <Schweber@users.noreply.github.com>
+From: "arvigeus" <arvigeus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kcmutils: add option to remove dependency on `qtspeech` and other accessiblity packages
-Date: Tue, 26 Mar 2024 12:32:08 +0000
-Message-ID: <299101.c2020308190@nixpkgs.nixlore.dev>
-In-Reply-To: <299101@nixpkgs.nixlore.dev>
-References: <299101@nixpkgs.nixlore.dev>
+Subject: Package request: mpv-kscreen-doctor
+Date: Tue, 26 Mar 2024 12:35:48 +0000
+Message-ID: <299171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299101#issuecomment-2020308190
-X-GitHub-Login: Schweber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299171
+X-GitHub-Login: arvigeus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, thank you for trying!
+**Project description**
+
+Set the display refresh rate that best approximates the content fps
+
+**Metadata**
+
+* homepage URL: https://gitlab.com/smaniottonicola/mpv-kscreen-doctor
+* license: unlicense
+* platforms: all
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299171

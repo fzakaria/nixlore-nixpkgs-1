@@ -1,32 +1,35 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] Avoid top-level `with ...;` in pkgs/tools/security/pass/extensions/default.nix
-Date: Tue, 26 Mar 2024 19:23:17 +0000
-Message-ID: <299284.patch.edfdd20d1149@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] Avoid top-level `with ...;` in pkgs/tools/backup/ugarit/default.nix
+Date: Tue, 26 Mar 2024 19:23:18 +0000
+Message-ID: <299284.patch.1277d22ba298@nixpkgs.nixlore.dev>
 In-Reply-To: <299284@nixpkgs.nixlore.dev>
 References: <299284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299284/commits/edfdd20d114994f7ddfdff3f8a8b46ddef03020a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299284/commits/1277d22ba298141d7cb5ed739f482bd3566868b1
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pass/extensions/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/backup/ugarit/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/pass/extensions/default.nix b/pkgs/tools/security/pass/extensions/default.nix
-index f7ac0a3d16ba..b9c45a1096d3 100644
---- a/pkgs/tools/security/pass/extensions/default.nix
-+++ b/pkgs/tools/security/pass/extensions/default.nix
-@@ -1,6 +1,8 @@
- { pkgs, ... }:
- 
--with pkgs;
-+let
-+  inherit (pkgs) callPackage python3Packages;
+diff --git a/pkgs/tools/backup/ugarit/default.nix b/pkgs/tools/backup/ugarit/default.nix
+index 39c11cc0c91a..c7b3c40284da 100644
+--- a/pkgs/tools/backup/ugarit/default.nix
++++ b/pkgs/tools/backup/ugarit/default.nix
+@@ -1,7 +1,10 @@
+-{ pkgs, lib, eggDerivation, fetchegg }:
++{ lib, eggDerivation, fetchegg, z3 }:
++
+ let
+   eggs = import ./eggs.nix { inherit eggDerivation fetchegg; };
+-in with pkgs; eggDerivation rec {
 +in
- 
- {
-   pass-audit = callPackage ./audit {
++
++eggDerivation rec {
+   pname = "ugarit";
+   version = "2.0";
+   name = "${pname}-${version}";

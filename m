@@ -1,17 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] darwin.stdenv: improvements and overrideSDK rewrite
-Date: Mon, 25 Mar 2024 20:59:26 +0000
-Message-ID: <287609.c2018904821@nixpkgs.nixlore.dev>
-In-Reply-To: <287609@nixpkgs.nixlore.dev>
-References: <287609@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 00:44:31 +0000
+Message-ID: <287609.rc1538447290@nixpkgs.nixlore.dev>
+In-Reply-To: <287609.rc1538031441@nixpkgs.nixlore.dev>
+References: <287609@nixpkgs.nixlore.dev> <287609.rc1538031441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287609#issuecomment-2018904821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287609#discussion_r1538447290
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toonn I think I addressed most of the feedback in the latest commit. I’m refraining from squashing due to the complexity of the changes. Once everything is approved, I can squash the optimization commit down.
+> diff --git a/pkgs/stdenv/darwin/override-sdk.nix b/pkgs/stdenv/darwin/override-sdk.nix
+> @@ -0,0 +1,412 @@
+> [...]
+> +        dependencies = lib.pipe propagatedInputs [
+> +          lib.flatten
+> +          (lib.concatMapStrings (
+> +            dep:
+> +            let
+> +              replacement = getReplacement newPackages dep;
+> +            in
+> +            lib.optionalString (dep != replacement) "s|${dep}|${replacement}|g;"
 
-The only thing I haven’t addressed is the remapping logic. I need to recursively walk `nix-support` and figure out a solution to the replacement issue.
+Would `lib.escapeRegex` be sufficient to avoid that problem?

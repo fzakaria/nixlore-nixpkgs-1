@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spikespaz" <spikespaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_6_7_hardened.akvcam: 1.2.5 -> 1.2.6
-Date: Tue, 26 Mar 2024 08:24:50 +0000
-Message-ID: <299113.patch.784d823e93d0@nixpkgs.nixlore.dev>
-In-Reply-To: <299113@nixpkgs.nixlore.dev>
-References: <299113@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fprintd (tests timeout)
+Date: Tue, 26 Mar 2024 08:26:29 +0000
+Message-ID: <299111.c2019805278@nixpkgs.nixlore.dev>
+In-Reply-To: <299111@nixpkgs.nixlore.dev>
+References: <299111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299113/commits/784d823e93d0416a28554c2146ae675c77f148dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299111#issuecomment-2019805278
+X-GitHub-Login: spikespaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/akvcam/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Overlay:
+```nix
+pkgs: pkgs0: {
+  fprintd = pkgs0.fprintd.overrideAttrs {
+    doCheck = false;
+    doInstallCheck = false;
+  };
+}
+```
+Result:
+```
+> meson.build:140:18: ERROR: Dependency "pam_wrapper" not found, tried pkgconfig
+```
 
-diff --git a/pkgs/os-specific/linux/akvcam/default.nix b/pkgs/os-specific/linux/akvcam/default.nix
-index ddf9fed60bfd..ca36850bdcc6 100644
---- a/pkgs/os-specific/linux/akvcam/default.nix
-+++ b/pkgs/os-specific/linux/akvcam/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "akvcam";
--  version = "1.2.5";
-+  version = "1.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "webcamoid";
-     repo = "akvcam";
-     rev = version;
--    sha256 = "sha256-SzyamP6kcJI/GEeFp3uf1APdoBtwoUj0/9Otwtmygvs=";
-+    sha256 = "sha256-8jQxBvWRE9Bsh0oz76gO7o+ROm6Z5QGAIe3WERIouUw=";
-   };
-   sourceRoot = "${src.name}/src";
- 
+Overlay:
+```nix
+pkgs: pkgs0: {
+  fprintd = pkgs0.fprintd.overrideAttrs (self: super: {
+    doCheck = false;
+    doInstallCheck = false;
+    buildInputs = super.buildInputs or [ ] ++ (with pkgs; [ libpam-wrapper ]);
+  });
+}
+```
+Result:
+```
+> Run-time dependency pam_wrapper found: YES 1.1.3
+> Program xmllint found: NO
+> Program python3 found: YES
+> WARNING: You should add the boolean check kwarg to the run_command call.
+>          It currently defaults to false,
+>          but it will default to true in future releases of meson.
+>          See also: https://github.com/mesonbuild/meson/issues/9300
+>
+> meson.build:156:8: ERROR: Problem encountered: Python3 module 'cairo' required by test suite not found
+```
+
+`pycairo` is already in the `buildInputs` of the package as it currently stands.

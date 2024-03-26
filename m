@@ -1,43 +1,49 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "dz0ny" <dz0ny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xdg-user-dir man page missing XDG user dir names
-Date: Tue, 26 Mar 2024 11:51:12 +0000
-Message-ID: <299081.c2020216907@nixpkgs.nixlore.dev>
-In-Reply-To: <299081@nixpkgs.nixlore.dev>
-References: <299081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add Ogen package
+Date: Tue, 26 Mar 2024 11:54:11 +0000
+Message-ID: <299164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299081#issuecomment-2020216907
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299164
+X-GitHub-Login: dz0ny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has nothing to do with any "parser". Arch for example correctly puts each macro on its own line.
-```
-$ gzip -d /usr/share/man/man1/xdg-user-dir.1.gz -c | bat -r 40:43 -p
-This command expects the name of an XDG user dir as argument\&. The possible names are:
-.RS 4
-DESKTOP
-```
-Something's borked on the DocBook XSLT side of things.
+## Description of changes
 
-Though the stylesheet has the newlines, same as Arch:
-```sh
-$ bat $(nix-build '<nixpkgs>' -A docbook_xsl)/xml/xsl/docbook/manpages/lists.xsl -r 344:356 -p
-```
-```xml
-<xsl:template match="simplelist">
-  <xsl:for-each select="member">
-    <xsl:text>.RS</xsl:text>
-    <xsl:if test="not($list-indent = '')">
-      <xsl:text> </xsl:text>
-      <xsl:value-of select="$list-indent"/>
-    </xsl:if>
-    <xsl:text>&#10;</xsl:text>
-    <xsl:apply-templates/>
-    <xsl:text>&#10;</xsl:text>
-    <xsl:text>.RE&#10;</xsl:text>
-  </xsl:for-each>
-</xsl:template>
-```
-so I gave up figuring out what's going on.
+OpenAPI v3 code generator for go. https://github.com/ogen-go/ogen
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299164
+base-commit: 29b03c9fc153729a1a74fe2406ca4b2240c4a47b

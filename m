@@ -1,52 +1,50 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] mctc-lib: build with meson
-Date: Tue, 26 Mar 2024 18:46:11 +0000
-Message-ID: <299273.patch.14e08254a25d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] mstore: build with meson
+Date: Tue, 26 Mar 2024 18:46:12 +0000
+Message-ID: <299273.patch.99da45c20f07@nixpkgs.nixlore.dev>
 In-Reply-To: <299273@nixpkgs.nixlore.dev>
 References: <299273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299273/commits/14e08254a25da2e065eac1a0af4c52fc803b8a23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299273/commits/99da45c20f07083e6f5b45037e392be3aa19e716
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/chemistry/mctc-lib/default.nix     | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ .../science/chemistry/mstore/default.nix          | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix b/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix
-index a8c27b3eec56..58c1fdaf04e2 100644
---- a/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix
-+++ b/pkgs/development/libraries/science/chemistry/mctc-lib/default.nix
-@@ -2,9 +2,11 @@
+diff --git a/pkgs/development/libraries/science/chemistry/mstore/default.nix b/pkgs/development/libraries/science/chemistry/mstore/default.nix
+index 948d11435461..e187a9a9833f 100644
+--- a/pkgs/development/libraries/science/chemistry/mstore/default.nix
++++ b/pkgs/development/libraries/science/chemistry/mstore/default.nix
+@@ -1,8 +1,11 @@
+ { stdenv
  , lib
  , fetchFromGitHub
+-, cmake
  , gfortran
 +, meson
 +, ninja
- , pkg-config
++, pkg-config
 +, python3
- , json-fortran
--, cmake
+ , mctc-lib
  }:
  
- stdenv.mkDerivation rec {
-@@ -18,24 +20,18 @@ stdenv.mkDerivation rec {
-     hash = "sha256-AXjg/ZsitdDf9fNoGVmVal1iZ4/sxjJb7A9W4yye/rg=";
+@@ -17,22 +20,16 @@ stdenv.mkDerivation rec {
+     hash = "sha256-dN2BulLS/ENRFVdJIrZRxgBV8S4d5+7BjTCGnhBbf4I=";
    };
  
--  nativeBuildInputs = [ gfortran pkg-config cmake ];
+-  nativeBuildInputs = [ cmake gfortran ];
 +  nativeBuildInputs = [ gfortran meson ninja pkg-config python3 ];
  
-   buildInputs = [ json-fortran ];
+   buildInputs = [ mctc-lib ];
  
    outputs = [ "out" "dev" ];
  
 -  # Fix the Pkg-Config files for doubled store paths
-+  doCheck = true;
-+
    postPatch = ''
 -    substituteInPlace config/template.pc \
 -      --replace "\''${prefix}/" ""
@@ -57,8 +55,6 @@ index a8c27b3eec56..58c1fdaf04e2 100644
 -    "-DBUILD_SHARED_LIBS=${if stdenv.hostPlatform.isStatic then "OFF" else "ON"}"
 -  ];
 -
--  doCheck = true;
--
    meta = with lib; {
-     description = "Modular computation tool chain library";
-     mainProgram = "mctc-convert";
+     description = "Molecular structure store for testing";
+     license = licenses.asl20;

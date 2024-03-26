@@ -1,47 +1,64 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clight-gui: init at 0-unstable-2023-02-21
-Date: Tue, 26 Mar 2024 14:33:08 +0000
-Message-ID: <299208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clight-gui: init
+Date: Tue, 26 Mar 2024 14:33:09 +0000
+Message-ID: <299208.patch.f8bfc24b5960@nixpkgs.nixlore.dev>
+In-Reply-To: <299208@nixpkgs.nixlore.dev>
+References: <299208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299208/commits/f8bfc24b596046b3ca7bc1d3af3d4138402bf980
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/clight-gui/package.nix | 39 ++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clight-gui/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299208
-base-commit: d3bdb7a53afbf45552386c129260e22c66bf9079
+diff --git a/pkgs/by-name/cl/clight-gui/package.nix b/pkgs/by-name/cl/clight-gui/package.nix
+new file mode 100644
+index 000000000000..e7f28729c189
+--- /dev/null
++++ b/pkgs/by-name/cl/clight-gui/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, libsForQt5
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "clight-gui";
++  version = "0-unstable-2023-02-21";
++
++  src = fetchFromGitHub {
++    owner = "nullobsi";
++    repo = "clight-gui";
++    rev = "29e7216bfcc68135350a695ce446134bcb0463a6";
++    hash = "sha256-U4vaMwnVDZnYLc+K3/yD81Q1vyBL8uSrrhOHbjbox5U=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/src";
++
++  nativeBuildInputs = [
++    cmake
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    libsForQt5.qtbase
++    libsForQt5.qtcharts
++  ];
++
++  meta = {
++    description = "Qt GUI for clight";
++    homepage = "https://github.com/nullobsi/clight-gui";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ fgaz ];
++    mainProgram = "clight-gui";
++    platforms = lib.platforms.linux;
++  };
++})

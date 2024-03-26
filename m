@@ -1,71 +1,49 @@
-From: "vncsb" <vncsb@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: impacket: Error when running "example" scripts from the command line.
-Date: Tue, 26 Mar 2024 14:23:42 +0000
-Message-ID: <299206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] validator-nu: fix version output and modernize package
+Date: Tue, 26 Mar 2024 14:24:06 +0000
+Message-ID: <299207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299206
-X-GitHub-Login: vncsb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299207
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When running various example scripts from the `impacket` package at the command line, we are faced with the following error, this example is running the `psexec.py` script:
-```console
-[nix-shell:~]$ psexec.py
-Traceback (most recent call last):
-  File "/nix/store/clcl35gymxwz3iywwh5fnkzd3mcnlcml-python3.11-impacket-0.11.0/bin/.psexec.py-wrapped", line 34, in <module>
-    from impacket import version, smb
-  File "/nix/store/clcl35gymxwz3iywwh5fnkzd3mcnlcml-python3.11-impacket-0.11.0/lib/python3.11/site-packages/impacket/version.py", line 10, in <module>
-    import pkg_resources
-ModuleNotFoundError: No module named 'pkg_resources'
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Get the master version of the `impacket` package:
-```console
-nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz -p python3Packages.impacket
-```
-2. Run any of the "example" scripts (`psexec.py`)
+## Description of changes
 
-### Expected behavior
-When running `psexec.py` or other available scripts without arguments it should show us the help message.
+As noted in [my comment on #294774](https://github.com/NixOS/nixpkgs/pull/294774#pullrequestreview-1936527224) the reported version by `vnu` does not match the version from the derivation. This PR seeks to remedy that.
 
-### Additional context
-Some places of the `impacket` codebase uses the `pkg_resources` module of `setuptools`. As far as I understood, `pkg_resources` is used at runtime and in #281309 the `setuptools` dependence was moved to `nativeBuildInputs` leaving `pkg_resources` not acessible at runtime anymore. I have confirmed locally that adding `setuptools` back to `propagatedBuildInputs` fixes the error but I am not sure if this is the best approach.
+## Things done
 
-### Screenshots
-![psexec-error](https://github.com/NixOS/nixpkgs/assets/19562240/700c614e-b3f7-42c2-99e9-68ba6835f675)
-*No `setuptools` in the environment*
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-![psexec-success](https://github.com/NixOS/nixpkgs/assets/19562240/70d2ed03-df64-48ab-a420-bf77fc28cbe3)
-*Adding `setuptools` to the environment resolves the issue*
-
-### Notify maintainers
-@fabaff
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/2bk3cqpj26fi3fwgshgg3k0fxwz0h55g-nix-info
-copying path '/nix/store/2bk3cqpj26fi3fwgshgg3k0fxwz0h55g-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.9-arch1-1, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/299206
+GitHub: https://github.com/NixOS/nixpkgs/pull/299207
+base-commit: ec2cb66cbeac92550b324009773b83401a9e2477

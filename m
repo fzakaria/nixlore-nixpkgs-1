@@ -1,43 +1,91 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] python311Packages.llama-index-core: 0.10.20 -> 0.10.23
-Date: Tue, 26 Mar 2024 07:47:50 +0000
-Message-ID: <299110.patch.5fb1b865205d@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] python311Packages.clarifai: 10.1.1 -> 10.2.1
+Date: Tue, 26 Mar 2024 07:47:51 +0000
+Message-ID: <299110.patch.b3246705addb@nixpkgs.nixlore.dev>
 In-Reply-To: <299110@nixpkgs.nixlore.dev>
 References: <299110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110/commits/5fb1b865205d608f4e53b16b2cad07eb773f8dd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110/commits/b3246705addbe566bb3877dd3a1f022eab463fd6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.20...v0.10.23
-
-Changelog: https://github.com/run-llama/llama_index/blob/0.10.23/CHANGELOG.md
+Changelog: https://github.com/Clarifai/clarifai-python/releases/tag/10.2.1
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/clarifai/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index df6e3b92e289..45b92fdae27b 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/development/python-modules/clarifai/default.nix b/pkgs/development/python-modules/clarifai/default.nix
+index a6a28221ce66..54faa5fd47c8 100644
+--- a/pkgs/development/python-modules/clarifai/default.nix
++++ b/pkgs/development/python-modules/clarifai/default.nix
+@@ -17,13 +17,14 @@
+ , rich
+ , schema
+ , setuptools
++, tabulate
+ , tqdm
+ , tritonclient
+ }:
  
  buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.20";
-+  version = "0.10.23";
+   pname = "clarifai";
+-  version = "10.1.1";
++  version = "10.2.1";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-F7k5gtmhFdn369Ws5PSJ/xTid6ONstoWPotk+DmDtLw=";
-+    hash = "sha256-koFdHpcMX4Qg+LLDcjHx4wYxHnrJaAqebpba0ejINzo=";
+@@ -32,7 +33,7 @@ buildPythonPackage rec {
+     owner = "Clarifai";
+     repo = "clarifai-python";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-36XceC40cL0SywY0Mus/s8OCO0ujWqxEIKZW+fvd7lw=";
++    hash = "sha256-jI85xMApeEd0Hl6h4Am5qxWoSSTWHsmb7FxUjJPmBQM=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
+   pythonRelaxDeps = [
+@@ -43,12 +44,12 @@ buildPythonPackage rec {
+     "opencv-python"
+   ];
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     pythonRelaxDepsHook
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     clarifai-grpc
+     inquirerpy
+     llama-index-core
+@@ -60,6 +61,7 @@ buildPythonPackage rec {
+     pyyaml
+     rich
+     schema
++    tabulate
+     tqdm
+     tritonclient
+   ];
+@@ -87,6 +89,7 @@ buildPythonPackage rec {
+     # Tests require network access and API key
+     "tests/test_app.py"
+     "tests/test_data_upload.py"
++    "tests/test_eval.py"
+     "tests/test_model_predict.py"
+     "tests/test_model_train.py"
+     "tests/test_search.py"
+@@ -102,10 +105,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Clarifai Python Utilities";
+-    mainProgram = "clarifai";
+     homepage = "https://github.com/Clarifai/clarifai-python";
+     changelog = "https://github.com/Clarifai/clarifai-python/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ natsukium ];
++    mainProgram = "clarifai";
+   };
+ }

@@ -1,46 +1,33 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add option "programs.kde-pim.enable"
-Date: Tue, 26 Mar 2024 10:55:31 +0000
-Message-ID: <299152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boto3-stubs: 1.34.69 -> 1.34.70
+Date: Tue, 26 Mar 2024 10:57:30 +0000
+Message-ID: <299150.c2020119159@nixpkgs.nixlore.dev>
+In-Reply-To: <299150@nixpkgs.nixlore.dev>
+References: <299150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299152
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299150#issuecomment-2020119159
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Result of `nixpkgs-review pr 299150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-There is currently no documentation, on how to combine the different PIM libraries, and what is needed to get a full Kontact experience.
+  6 packages failed to build:
 
-I installed all the seemingly relevant libraries, and it is still resulting in an error.
+- pacu
+- pacu.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.dsnap
+- python312Packages.dsnap.dist
 
-I question the sense of shipping Kontact without Akonadi.
+  6 packages built:
 
-## Proposal
-
-Document on how to combine the different PIM libraries, and clearly stating, which one is needed in which case, and what combinations lead to what outcome.
-
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299152
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

@@ -1,19 +1,15 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmalloc: init at 5.6.5
-Date: Tue, 26 Mar 2024 12:56:06 +0000
-Message-ID: <298346.c2020355701@nixpkgs.nixlore.dev>
-In-Reply-To: <298346@nixpkgs.nixlore.dev>
-References: <298346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd-efi: 1.4 -> 1.5
+Date: Tue, 26 Mar 2024 12:56:09 +0000
+Message-ID: <298249.merged.1711457769@nixpkgs.nixlore.dev>
+In-Reply-To: <298249@nixpkgs.nixlore.dev>
+References: <298249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298346#issuecomment-2020355701
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298249
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298346` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dmalloc
+Merged into master as 78ae080c3c34dfb432002c90a0df90697128213c.

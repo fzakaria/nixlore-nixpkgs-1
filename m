@@ -1,15 +1,17 @@
-From: "jdek" <jdek@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xed: 2022.08.11 -> 2024.02.22
-Date: Tue, 26 Mar 2024 18:58:07 +0000
-Message-ID: <298840.c2021244990@nixpkgs.nixlore.dev>
-In-Reply-To: <298840@nixpkgs.nixlore.dev>
-References: <298840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csv2md: init at 1.3.0
+Date: Tue, 26 Mar 2024 19:17:41 +0000
+Message-ID: <298707.c2021283072@nixpkgs.nixlore.dev>
+In-Reply-To: <298707@nixpkgs.nixlore.dev>
+References: <298707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298840#issuecomment-2021244990
-X-GitHub-Login: jdek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298707#issuecomment-2021283072
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m not sure if it is expected to work on non-x86 platforms.
+Yeah, that's a good idea.
+
+BTW, is there any docs whether we should prefer `python3Packages` or `python3.pkgs`?

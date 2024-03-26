@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steampipePackages.steampipe-plugins-aws: init at 0.132.0
-Date: Tue, 26 Mar 2024 19:21:37 +0000
-Message-ID: <299274.c2021289206@nixpkgs.nixlore.dev>
-In-Reply-To: <299274@nixpkgs.nixlore.dev>
-References: <299274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: fix extraordinarily minor typo
+Date: Tue, 26 Mar 2024 19:21:52 +0000
+Message-ID: <299258.r1961506522@nixpkgs.nixlore.dev>
+In-Reply-To: <299258@nixpkgs.nixlore.dev>
+References: <299258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299274#issuecomment-2021289206
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299258#pullrequestreview-1961506522
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build steampipePackages
+Approved.
+
+Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>

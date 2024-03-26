@@ -1,117 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python311Packages.llama-index-legacy: 0.10.22 -> 0.9.48
-Date: Tue, 26 Mar 2024 09:40:14 +0000
-Message-ID: <299110.c2019950761@nixpkgs.nixlore.dev>
-In-Reply-To: <299110@nixpkgs.nixlore.dev>
-References: <299110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] postgresql{12,13}Packages.pg_safeupdate: 1.5 -> 1.4
+Date: Tue, 26 Mar 2024 09:41:12 +0000
+Message-ID: <299136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110#issuecomment-2019950761
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299136
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+pg_safeupdate was updated to 1.5 in #269755 (@marsam). v1.5 is not compatible with PostgreSQL 12 and 13 anymore, so those were marked as broken.
 
-  10 packages failed to build:
+However, this blocks anyone using PostgreSQL 12 or 13 with pg_safeupdate from updating nixpkgs.
 
-- python311Packages.clarifai
-- python311Packages.clarifai.dist
-- python312Packages.clarifai
-- python312Packages.clarifai.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index.dist
+Instead, the old version should have been kept for PG 12 and 13. If we don't do this, then it's kind of pointless to keep older versions of PostgreSQL in nixpkgs at all.
 
-  86 packages built:
+A general guideline would be:
+- It's fine to introduce a new extension only supporting some of the PG versions.
+- It's not fine to remove an extension via update + marking broken.
 
-- python311Packages.llama-index
-- python311Packages.llama-index-agent-openai
-- python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-core
-- python311Packages.llama-index-core.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-embeddings-openai
-- python311Packages.llama-index-embeddings-openai.dist
-- python311Packages.llama-index-indices-managed-llama-cloud
-- python311Packages.llama-index-indices-managed-llama-cloud.dist
-- python311Packages.llama-index-legacy
-- python311Packages.llama-index-legacy.dist
-- python311Packages.llama-index-llms-openai
-- python311Packages.llama-index-llms-openai.dist
-- python311Packages.llama-index-multi-modal-llms-openai
-- python311Packages.llama-index-multi-modal-llms-openai.dist
-- python311Packages.llama-index-program-openai
-- python311Packages.llama-index-program-openai.dist
-- python311Packages.llama-index-question-gen-openai
-- python311Packages.llama-index-question-gen-openai.dist
-- python311Packages.llama-index-readers-database
-- python311Packages.llama-index-readers-database.dist
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-json
-- python311Packages.llama-index-readers-json.dist
-- python311Packages.llama-index-readers-llama-parse
-- python311Packages.llama-index-readers-llama-parse.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python311Packages.llama-index-readers-twitter
-- python311Packages.llama-index-readers-twitter.dist
-- python311Packages.llama-index-readers-txtai
-- python311Packages.llama-index-readers-txtai.dist
-- python311Packages.llama-index-readers-weather
-- python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index.dist
-- python311Packages.llama-parse
-- python311Packages.llama-parse.dist
-- python312Packages.llama-index-agent-openai
-- python312Packages.llama-index-agent-openai.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-program-openai
-- python312Packages.llama-index-program-openai.dist
-- python312Packages.llama-index-question-gen-openai
-- python312Packages.llama-index-question-gen-openai.dist
-- python312Packages.llama-index-readers-database
-- python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-twitter
-- python312Packages.llama-index-readers-twitter.dist
-- python312Packages.llama-index-readers-txtai
-- python312Packages.llama-index-readers-txtai.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
+One case where this is blocking an update is CI/devtools for PostgREST:
+
+https://github.com/PostgREST/postgrest/blob/a5bb20bbf8e96cdc024bedfacf3b2df186305efe/default.nix#L59-L63
+
+Here we test with all PG versions down to v12 - but can't update now, because pg_safeupdate won't build for 12 and 13 anymore.
+
+Note: The same happened with `timescaledb` in #257439. Updating to v2.12 removed support for PostgreSQL 12 (this was marked broken in a later commit). From what I can tell, no other packages are currently affected. Let's discuss the general approach how to deal with this first, before I fix that, too.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299136
+base-commit: 7cd68c3dc8260a107a32f532a648e5ec32fbfe75

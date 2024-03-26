@@ -1,29 +1,28 @@
-From: "j-brn" <j-brn@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] looking-glass-client: B6 -> B7-rc1
-Date: Tue, 26 Mar 2024 08:05:02 +0000
-Message-ID: <295287.rc1538742753@nixpkgs.nixlore.dev>
-In-Reply-To: <295287.rc1538071121@nixpkgs.nixlore.dev>
-References: <295287@nixpkgs.nixlore.dev> <295287.rc1538071121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.spylls: init at 0.1.5
+Date: Tue, 26 Mar 2024 12:49:11 +0000
+Message-ID: <295371.rc1539161685@nixpkgs.nixlore.dev>
+In-Reply-To: <295371.rc1538623006@nixpkgs.nixlore.dev>
+References: <295371@nixpkgs.nixlore.dev> <295371.rc1538623006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295287#discussion_r1538742753
-X-GitHub-Login: j-brn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295371#discussion_r1539161685
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
-> @@ -43,35 +45,39 @@ let
+> diff --git a/pkgs/development/python-modules/spylls/default.nix b/pkgs/development/python-modules/spylls/default.nix
+> @@ -0,0 +1,67 @@
 > [...]
-> +    sha256 = "sha256-ne1Q+67+P8RHcTsqdiSSwkFf0g3pSNT91WN/lsSzssU=";
->      fetchSubmodules = true;
->    };
->  
-> +  patches = [
-> +    # Fix failing cmake assertion when disabling X11 whithout explicitly enabling Wayland.
-> +    ./0001-client-cmake-move-X11-config-directives-to-displayse.patch
-> +  ];
+> +    inherit pname version;
+> +    hash = "sha256-cEWJLcvTJNNoX2nFp2AGPnj7g5kTckzhgHfPCgyT8iA=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +    --replace poetry.masonry.api poetry.core.masonry.api \
+> +    --replace "poetry>=" "poetry-core>="
 
-That's what I tried at first, but I couldn't get the patch to apply without formatting it with the `--no-prefix` option, which GitHub doesn't seem to do on its own.
-
-fetchpatch would also be my preferred solution, but then we would need to tell GitHub to format the patch differently, and I didn't find any way to do this yet.
+Done
+https://github.com/zverok/spylls/pull/27

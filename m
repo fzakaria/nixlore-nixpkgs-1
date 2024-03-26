@@ -1,15 +1,18 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: 9.6.3-binary -> 9.6.4-binary
-Date: Tue, 26 Mar 2024 07:19:11 +0000
-Message-ID: <297418.closed.1711437551@nixpkgs.nixlore.dev>
-In-Reply-To: <297418@nixpkgs.nixlore.dev>
-References: <297418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stackit-cli: init at 0.1.0-prerelease.2
+Date: Tue, 26 Mar 2024 08:29:57 +0000
+Message-ID: <297245.c2019811669@nixpkgs.nixlore.dev>
+In-Reply-To: <297245@nixpkgs.nixlore.dev>
+References: <297245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297418
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297245#issuecomment-2019811669
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the review @SuperSandro2000 ❤️
+I've incorporated your feedback.
+
+Do you also have insights regarding my question (PR description) about multiple go main packages?

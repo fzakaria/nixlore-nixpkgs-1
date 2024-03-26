@@ -1,49 +1,89 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aria2: deprecate aria alias
-Date: Tue, 26 Mar 2024 03:24:55 +0000
-Message-ID: <299087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aria2: deprecate aria alias
+Date: Tue, 26 Mar 2024 03:24:56 +0000
+Message-ID: <299087.patch.9c961f0990af@nixpkgs.nixlore.dev>
+In-Reply-To: <299087@nixpkgs.nixlore.dev>
+References: <299087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299087/commits/9c961f0990af5ff27520e758393a2d2ab11acc34
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`aria2` was never called `aria` since [its first release](https://github.com/aria2/aria2/blob/release-0.1.0/README) 19 years ago. And no other distro calls it differently: https://repology.org/project/aria2/versions
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/tartube/default.nix  | 4 ++--
+ pkgs/tools/networking/persepolis/default.nix | 4 ++--
+ pkgs/top-level/aliases.nix                   | 1 +
+ pkgs/top-level/all-packages.nix              | 1 -
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299087
-base-commit: e8a2bbf079f59cfd21826535573144021ba884f2
+diff --git a/pkgs/applications/video/tartube/default.nix b/pkgs/applications/video/tartube/default.nix
+index 180315e5072f..5b62399a0465 100644
+--- a/pkgs/applications/video/tartube/default.nix
++++ b/pkgs/applications/video/tartube/default.nix
+@@ -10,7 +10,7 @@
+ , youtube-dl
+ , glib
+ , ffmpeg
+-, aria
++, aria2
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+@@ -40,7 +40,7 @@ python3Packages.buildPythonApplication rec {
+     playsound
+     ffmpeg
+     matplotlib
+-    aria
++    aria2
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
+index 28d5b113c336..b3b084c22596 100644
+--- a/pkgs/tools/networking/persepolis/default.nix
++++ b/pkgs/tools/networking/persepolis/default.nix
+@@ -2,7 +2,7 @@
+ , stdenv
+ , buildPythonApplication
+ , fetchFromGitHub
+-, aria
++, aria2
+ , ffmpeg
+ , libnotify
+ , pulseaudio
+@@ -67,7 +67,7 @@ buildPythonApplication rec {
+ 
+   # feed args to wrapPythonApp
+   makeWrapperArgs = [
+-    "--prefix PATH : ${lib.makeBinPath [ aria ffmpeg libnotify ]}"
++    "--prefix PATH : ${lib.makeBinPath [ aria2 ffmpeg libnotify ]}"
+     "\${qtWrapperArgs[@]}"
+   ];
+ 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1f53f0ebfe7c..1abe8914de99 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -78,6 +78,7 @@ mapAliases ({
+   arcanPackages = throw "arcanPackages was removed and its sub-attributes were promoted to top-level"; # Added 2023-11-26
+   archiveopteryx = throw "archiveopteryx depended on an unsupported version of OpenSSL and was unmaintained"; # Added 2024-01-03
+   ardour_6 = throw "ardour_6 has been removed in favor of newer versions"; # Added 2023-10-13
++  aria = aria2; # Added 2024-03-26
+   aseprite-unfree = aseprite; # Added 2023-08-26
+   asls = throw "asls has been removed: abandoned by upstream"; # Added 2023-03-16
+   asterisk_16 = throw "asterisk_16: Asterisk 16 is end of life and has been removed"; # Added 2023-04-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8fbc09e2afac..034f16ef0a61 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4195,7 +4195,6 @@ with pkgs;
+   aria2 = callPackage ../tools/networking/aria2 {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+-  aria = aria2;
+ 
+   as-tree = callPackage ../tools/misc/as-tree { };
+ 

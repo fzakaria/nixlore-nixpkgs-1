@@ -1,52 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python311Packages.deal: 4.24.3 -> 4.24.4
-Date: Tue, 26 Mar 2024 15:31:50 +0000
-Message-ID: <299223.patch.a48a34965754@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python311Packages.scikit-fuzzy: refactor
+Date: Tue, 26 Mar 2024 15:31:51 +0000
+Message-ID: <299223.patch.312523f9f507@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/a48a34965754c5c44ae892578e6d9f50a85724d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/312523f9f5078106bba947979fadb7ed775e42c3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/life4/deal/compare/refs/tags/4.24.3...4.24.4
 ---
- pkgs/development/python-modules/deal/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ .../python-modules/scikit-fuzzy/default.nix   | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deal/default.nix b/pkgs/development/python-modules/deal/default.nix
-index b24d8be44826..506913d616fa 100644
---- a/pkgs/development/python-modules/deal/default.nix
-+++ b/pkgs/development/python-modules/deal/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/scikit-fuzzy/default.nix b/pkgs/development/python-modules/scikit-fuzzy/default.nix
+index 5ed9d994c0e0..03f10f129cbd 100644
+--- a/pkgs/development/python-modules/scikit-fuzzy/default.nix
++++ b/pkgs/development/python-modules/scikit-fuzzy/default.nix
+@@ -1,22 +1,24 @@
+ { lib
+ , buildPythonPackage
+-, pythonOlder
+ , fetchFromGitHub
+ , fetchpatch
++, pythonAtLeast
++, setuptools
+ , matplotlib
+ , networkx
+ , nose
+ , numpy
+ , scipy
+-, pytestCheckHook
++, pytest7CheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "deal";
--  version = "4.24.3";
-+  version = "4.24.4";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+   pname = "scikit-fuzzy";
+   version = "unstable-2022-11-07";
+-  format = "setuptools";
++  pyproject = true;
  
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "life4";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-QlM3d/jmg6v3L3D45+cgcCej71U1dl4uZ6sAYGGm3tU=";
-+    hash = "sha256-4orpoYfPGSvquhg9w63uUe8QbBa2RUpxaEJ9uy28+fU=";
-   };
+-  disabled = pythonOlder "3.6";
++  # code depends on distutils
++  disabled = pythonAtLeast "3.12";
  
-   postPatch = ''
-@@ -62,10 +62,6 @@ buildPythonPackage rec {
-     flake8
+   src = fetchFromGitHub {
+     owner = pname;
+@@ -44,11 +46,20 @@ buildPythonPackage rec {
+     })
    ];
+ 
+-  propagatedBuildInputs = [ networkx numpy scipy ];
+-  nativeCheckInputs = [ matplotlib nose pytestCheckHook ];
++  build-system = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    networkx
++    numpy
++    scipy
++  ];
  
 -  pytestFlagsArray = [
 -    "-W" "ignore::pytest.PytestRemovedIn8Warning"
--  ];
--
-   disabledTests = [
-     # needs internet access
-     "test_smoke_has"
++  nativeCheckInputs = [
++    matplotlib
++    nose
++    pytest7CheckHook
+   ];
+ 
+   pythonImportsCheck = [ "skfuzzy" ];

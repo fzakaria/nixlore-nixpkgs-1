@@ -1,32 +1,707 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] check-by-name: Remove now-unnecessary scripts/pinned-tool.json
-Date: Tue, 26 Mar 2024 20:41:14 +0000
-Message-ID: <299301.patch.b42fbdd7ea72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests.nixpkgs-check-by-name: Remove now that a separate repo is used
+Date: Tue, 26 Mar 2024 20:41:15 +0000
+Message-ID: <299301.patch.56837f26e277@nixpkgs.nixlore.dev>
 In-Reply-To: <299301@nixpkgs.nixlore.dev>
 References: <299301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299301/commits/b42fbdd7ea72e95fad3e7595b68b440b6f4665a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299301/commits/56837f26e277c3beb8f23afad551d6297badc438
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was not removed in https://github.com/NixOS/nixpkgs/pull/297901 so
-that CI for that PR itself would not fail since CI runs from the base
-branch.
+Since https://github.com/NixOS/nixpkgs/pull/297901, the tool is fetched
+from https://github.com/NixOS/nixpkgs-check-by-name, so there's no need
+to keep it around in Nixpkgs anymore
 ---
- pkgs/test/nixpkgs-check-by-name/scripts/pinned-tool.json | 4 ----
- 1 file changed, 4 deletions(-)
- delete mode 100644 pkgs/test/nixpkgs-check-by-name/scripts/pinned-tool.json
+ pkgs/test/default.nix                         |   2 +-
+ pkgs/test/nixpkgs-check-by-name/.envrc        |   1 -
+ pkgs/test/nixpkgs-check-by-name/.gitignore    |   2 -
+ pkgs/test/nixpkgs-check-by-name/Cargo.lock    | 643 ------------------
+ pkgs/test/nixpkgs-check-by-name/Cargo.toml    |  23 -
+ pkgs/test/nixpkgs-check-by-name/README.md     | 102 ---
+ pkgs/test/nixpkgs-check-by-name/default.nix   |  82 ---
+ pkgs/test/nixpkgs-check-by-name/shell.nix     |   6 -
+ pkgs/test/nixpkgs-check-by-name/src/eval.nix  | 116 ----
+ pkgs/test/nixpkgs-check-by-name/src/eval.rs   | 559 ---------------
+ pkgs/test/nixpkgs-check-by-name/src/main.rs   | 293 --------
+ .../nixpkgs-check-by-name/src/nix_file.rs     | 555 ---------------
+ .../src/nixpkgs_problem.rs                    | 425 ------------
+ .../test/nixpkgs-check-by-name/src/ratchet.rs | 184 -----
+ .../nixpkgs-check-by-name/src/references.rs   | 176 -----
+ .../nixpkgs-check-by-name/src/structure.rs    | 184 -----
+ pkgs/test/nixpkgs-check-by-name/src/utils.rs  |  95 ---
+ .../nixpkgs-check-by-name/src/validation.rs   | 111 ---
+ .../tests/aliases/aliases.nix                 |   3 -
+ .../tests/aliases/all-packages.nix            |   3 -
+ .../tests/aliases/default.nix                 |   1 -
+ .../tests/aliases/expected                    |   1 -
+ .../aliases/pkgs/by-name/fo/foo/package.nix   |   1 -
+ .../tests/alt-callPackage/all-packages.nix    |   7 -
+ .../tests/alt-callPackage/default.nix         |   1 -
+ .../tests/alt-callPackage/expected            |   9 -
+ .../pkgs/by-name/fo/foo/package.nix           |   1 -
+ .../tests/base-fixed/base/default.nix         |   1 -
+ .../tests/base-fixed/base/pkgs/by-name/foo    |   0
+ .../tests/base-fixed/default.nix              |   1 -
+ .../tests/base-fixed/expected                 |   1 -
+ .../tests/base-fixed/pkgs/by-name/README.md   |   0
+ .../tests/base-still-broken/base/default.nix  |   1 -
+ .../base-still-broken/base/pkgs/by-name/foo   |   0
+ .../tests/base-still-broken/default.nix       |   1 -
+ .../tests/base-still-broken/expected          |   3 -
+ .../tests/base-still-broken/pkgs/by-name/bar  |   0
+ .../tests/broken-autocall/default.nix         |   4 -
+ .../tests/broken-autocall/expected            |   2 -
+ .../pkgs/by-name/fo/foo/package.nix           |   1 -
+ .../tests/callPackage-syntax/all-packages.nix |   7 -
+ .../tests/callPackage-syntax/default.nix      |   1 -
+ .../tests/callPackage-syntax/expected         |   1 -
+ .../callPackage-syntax/pkgs/by-name/README.md |   0
+ .../tests/empty-base/default.nix              |   1 -
+ .../tests/empty-base/expected                 |   1 -
+ .../tests/empty-base/pkgs/by-name/README.md   |   0
+ .../tests/incorrect-shard/default.nix         |   1 -
+ .../tests/incorrect-shard/expected            |   2 -
+ .../pkgs/by-name/aa/FOO/package.nix           |   1 -
+ .../internalCallPackage/all-packages.nix      |   4 -
+ .../tests/internalCallPackage/default.nix     |   1 -
+ .../tests/internalCallPackage/expected        |   2 -
+ .../tests/internalCallPackage/foo.nix         |   1 -
+ .../pkgs/by-name/README.md                    |   0
+ .../pkgs/by-name/fo/foo/package.nix           |   1 -
+ .../tests/invalid-package-name/default.nix    |   1 -
+ .../tests/invalid-package-name/expected       |   2 -
+ .../pkgs/by-name/fo/fo@/package.nix           |   1 -
+ .../tests/invalid-shard-name/default.nix      |   1 -
+ .../tests/invalid-shard-name/expected         |   2 -
+ .../pkgs/by-name/A/A/.git-keep                |   0
+ .../pkgs/by-name/A/A/package.nix              |   1 -
+ .../tests/manual-definition/all-packages.nix  |  10 -
+ .../manual-definition/base/all-packages.nix   |   9 -
+ .../tests/manual-definition/base/default.nix  |   1 -
+ .../base/pkgs/by-name/README.md               |   0
+ .../tests/manual-definition/base/some-pkg.nix |   1 -
+ .../tests/manual-definition/default.nix       |   1 -
+ .../tests/manual-definition/expected          |  21 -
+ .../pkgs/by-name/no/noEval/package.nix        |   1 -
+ .../pkgs/by-name/on/onlyMove/package.nix      |   1 -
+ .../tests/missing-package-nix/default.nix     |   1 -
+ .../tests/missing-package-nix/expected        |   2 -
+ .../pkgs/by-name/fo/foo/.git-keep             |   0
+ .../tests/mock-nixpkgs.nix                    | 110 ---
+ .../move-to-non-by-name/all-packages.nix      |  10 -
+ .../move-to-non-by-name/base/default.nix      |   1 -
+ .../base/pkgs/by-name/fo/foo1/package.nix     |   1 -
+ .../base/pkgs/by-name/fo/foo2/package.nix     |   1 -
+ .../base/pkgs/by-name/fo/foo3/package.nix     |   1 -
+ .../base/pkgs/by-name/fo/foo4/package.nix     |   1 -
+ .../tests/move-to-non-by-name/default.nix     |   1 -
+ .../tests/move-to-non-by-name/expected        |  13 -
+ .../pkgs/by-name/README.md                    |   0
+ .../tests/move-to-non-by-name/with-config.nix |   1 -
+ .../move-to-non-by-name/without-config.nix    |   1 -
+ .../tests/multiple-failures/default.nix       |   1 -
+ .../tests/multiple-failures/expected          |  14 -
+ .../multiple-failures/pkgs/by-name/A/fo@/foo  |   1 -
+ .../pkgs/by-name/A/fo@/package.nix            |   1 -
+ .../tests/multiple-failures/pkgs/by-name/aa   |   0
+ .../multiple-failures/pkgs/by-name/ba/bar     |   0
+ .../by-name/ba/baz/package.nix/default.nix    |   1 -
+ .../pkgs/by-name/ba/foo/package.nix           |   6 -
+ .../pkgs/by-name/fo/foo/.git-keep             |   0
+ .../tests/multiple-failures/someDrv.nix       |   1 -
+ .../new-package-non-by-name/all-packages.nix  |  11 -
+ .../base/all-packages.nix                     |   5 -
+ .../new-package-non-by-name/base/default.nix  |   1 -
+ .../base/pkgs/by-name/README.md               |   0
+ .../tests/new-package-non-by-name/default.nix |   1 -
+ .../tests/new-package-non-by-name/expected    |  21 -
+ .../pkgs/by-name/README.md                    |   0
+ .../new-package-non-by-name/with-config.nix   |   1 -
+ .../without-config.nix                        |   1 -
+ .../tests/no-by-name/default.nix              |   1 -
+ .../tests/no-by-name/expected                 |   1 -
+ .../tests/no-eval/all-packages.nix            |   5 -
+ .../tests/no-eval/base/all-packages.nix       |   3 -
+ .../tests/no-eval/base/default.nix            |   1 -
+ .../tests/no-eval/base/pkgs/by-name/README.md |   0
+ .../tests/no-eval/default.nix                 |   1 -
+ .../tests/no-eval/expected                    |   1 -
+ .../tests/no-eval/pkgs/by-name/README.md      |   0
+ .../tests/non-attrs/default.nix               |   1 -
+ .../tests/non-attrs/expected                  |   2 -
+ .../pkgs/by-name/no/nonDerivation/package.nix |   1 -
+ .../tests/non-derivation/default.nix          |   1 -
+ .../tests/non-derivation/expected             |   2 -
+ .../pkgs/by-name/no/nonDerivation/package.nix |   1 -
+ .../all-packages.nix                          |   6 -
+ .../default.nix                               |   1 -
+ .../expected                                  |   9 -
+ .../pkgs/by-name/fo/foo/package.nix           |   1 -
+ .../tests/one-letter/default.nix              |   1 -
+ .../tests/one-letter/expected                 |   1 -
+ .../one-letter/pkgs/by-name/a/a/package.nix   |   1 -
+ .../all-packages.nix                          |  16 -
+ .../only-callPackage-derivations/default.nix  |   1 -
+ .../only-callPackage-derivations/expected     |   1 -
+ .../pkgs/by-name/README.md                    |   0
+ .../override-different-file/all-packages.nix  |   3 -
+ .../tests/override-different-file/default.nix |   1 -
+ .../tests/override-different-file/expected    |   9 -
+ .../pkgs/by-name/no/nonDerivation/package.nix |   1 -
+ .../tests/override-different-file/someDrv.nix |   1 -
+ .../all-packages.nix                          |   3 -
+ .../base/all-packages.nix                     |   3 -
+ .../base/default.nix                          |   1 -
+ .../pkgs/by-name/no/nonDerivation/package.nix |   1 -
+ .../override-empty-arg-gradual/default.nix    |   1 -
+ .../tests/override-empty-arg-gradual/expected |   1 -
+ .../pkgs/by-name/no/nonDerivation/package.nix |   1 -
+ .../tests/override-empty-arg/all-packages.nix |   3 -
+ .../tests/override-empty-arg/base/default.nix |   1 -
+ .../base/pkgs/by-name/README.md               |   0
+ .../tests/override-empty-arg/default.nix      |   1 -
+ .../tests/override-empty-arg/expected         |  11 -
+ .../pkgs/by-name/no/nonDerivation/package.nix |   1 -
+ .../override-no-call-package/all-packages.nix |   3 -
+ .../override-no-call-package/default.nix      |   1 -
+ .../tests/override-no-call-package/expected   |   9 -
+ .../pkgs/by-name/no/nonDerivation/package.nix |   1 -
+ .../tests/override-no-file/all-packages.nix   |   3 -
+ .../tests/override-no-file/default.nix        |   1 -
+ .../tests/override-no-file/expected           |   9 -
+ .../pkgs/by-name/no/nonDerivation/package.nix |   1 -
+ .../tests/override-non-path/all-packages.nix  |   5 -
+ .../tests/override-non-path/default.nix       |   1 -
+ .../tests/override-non-path/expected          |   9 -
+ .../pkgs/by-name/fo/foo/package.nix           |   1 -
+ .../tests/override-success/all-packages.nix   |   5 -
+ .../tests/override-success/default.nix        |   1 -
+ .../tests/override-success/expected           |   1 -
+ .../pkgs/by-name/fo/foo/package.nix           |   8 -
+ .../tests/package-dir-is-file/default.nix     |   1 -
+ .../tests/package-dir-is-file/expected        |   2 -
+ .../package-dir-is-file/pkgs/by-name/fo/foo   |   0
+ .../tests/package-nix-dir/default.nix         |   1 -
+ .../tests/package-nix-dir/expected            |   2 -
+ .../by-name/fo/foo/package.nix/default.nix    |   1 -
+ .../tests/package-variants/all-packages.nix   |   5 -
+ .../package-variants/base/all-packages.nix    |   3 -
+ .../tests/package-variants/base/default.nix   |   1 -
+ .../base/pkgs/by-name/fo/foo/package.nix      |   1 -
+ .../tests/package-variants/default.nix        |   1 -
+ .../tests/package-variants/expected           |   1 -
+ .../tests/package-variants/package.nix        |   1 -
+ .../pkgs/by-name/fo/foo/package.nix           |   1 -
+ .../tests/ref-absolute/default.nix            |   1 -
+ .../tests/ref-absolute/expected               |   2 -
+ .../pkgs/by-name/aa/aa/package.nix            |   3 -
+ .../tests/ref-escape/default.nix              |   1 -
+ .../tests/ref-escape/expected                 |   2 -
+ .../ref-escape/pkgs/by-name/aa/aa/package.nix |   3 -
+ .../tests/ref-nix-path/default.nix            |   1 -
+ .../tests/ref-nix-path/expected               |   2 -
+ .../pkgs/by-name/aa/aa/package.nix            |   3 -
+ .../tests/ref-path-subexpr/default.nix        |   1 -
+ .../tests/ref-path-subexpr/expected           |   2 -
+ .../pkgs/by-name/aa/aa/package.nix            |   3 -
+ .../tests/ref-success/default.nix             |   1 -
+ .../tests/ref-success/expected                |   1 -
+ .../pkgs/by-name/aa/aa/dir/default.nix        |   2 -
+ .../tests/ref-success/pkgs/by-name/aa/aa/file |   0
+ .../ref-success/pkgs/by-name/aa/aa/file.nix   |   2 -
+ .../pkgs/by-name/aa/aa/package.nix            |   5 -
+ .../tests/shard-file/default.nix              |   1 -
+ .../tests/shard-file/expected                 |   2 -
+ .../tests/shard-file/pkgs/by-name/fo          |   0
+ .../tests/sorted-order/all-packages.nix       |   6 -
+ .../tests/sorted-order/default.nix            |   1 -
+ .../tests/sorted-order/expected               |  31 -
+ .../sorted-order/pkgs/by-name/a/a/package.nix |   1 -
+ .../sorted-order/pkgs/by-name/c/c/package.nix |   1 -
+ .../tests/success/default.nix                 |   1 -
+ .../tests/success/expected                    |   1 -
+ .../success/pkgs/by-name/fo/foo/package.nix   |   1 -
+ .../tests/symlink-escape/default.nix          |   1 -
+ .../tests/symlink-escape/expected             |   2 -
+ .../pkgs/by-name/fo/foo/package.nix           |   1 -
+ .../tests/symlink-escape/someDrv.nix          |   1 -
+ .../tests/symlink-invalid/default.nix         |   1 -
+ .../tests/symlink-invalid/expected            |   2 -
+ .../symlink-invalid/pkgs/by-name/fo/foo/foo   |   1 -
+ .../pkgs/by-name/fo/foo/package.nix           |   1 -
+ .../tests/symlink-invalid/someDrv.nix         |   1 -
+ .../tests/unknown-location/all-packages.nix   |   3 -
+ .../tests/unknown-location/default.nix        |   1 -
+ .../tests/unknown-location/expected           |   2 -
+ .../pkgs/by-name/fo/foo/package.nix           |   1 -
+ .../tests/uppercase/default.nix               |   1 -
+ .../tests/uppercase/expected                  |   1 -
+ .../uppercase/pkgs/by-name/fo/FOO/package.nix |   1 -
+ .../tests/with-readme/default.nix             |   1 -
+ .../tests/with-readme/expected                |   1 -
+ .../tests/with-readme/pkgs/by-name/README.md  |   0
+ 228 files changed, 1 insertion(+), 4173 deletions(-)
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/.envrc
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/.gitignore
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/Cargo.lock
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/Cargo.toml
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/shell.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/eval.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/eval.rs
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/main.rs
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/nix_file.rs
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/references.rs
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/structure.rs
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/utils.rs
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/src/validation.rs
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/aliases/aliases.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/aliases/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/aliases/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/aliases/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/aliases/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-fixed/base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-fixed/base/pkgs/by-name/foo
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-fixed/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-fixed/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-fixed/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/base/pkgs/by-name/foo
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/pkgs/by-name/bar
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/broken-autocall/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/broken-autocall/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/broken-autocall/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/empty-base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/empty-base/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/empty-base/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/incorrect-shard/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/incorrect-shard/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/incorrect-shard/pkgs/by-name/aa/FOO/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/foo.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/invalid-package-name/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/invalid-package-name/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/invalid-package-name/pkgs/by-name/fo/fo@/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/pkgs/by-name/A/A/.git-keep
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/pkgs/by-name/A/A/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/manual-definition/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/some-pkg.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/manual-definition/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/manual-definition/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/manual-definition/pkgs/by-name/no/noEval/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/manual-definition/pkgs/by-name/on/onlyMove/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/missing-package-nix/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/missing-package-nix/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/missing-package-nix/pkgs/by-name/fo/foo/.git-keep
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/mock-nixpkgs.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo1/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo2/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo3/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo4/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/with-config.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/without-config.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/expected
+ delete mode 120000 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/foo
+ delete mode 120000 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/aa
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/bar
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/baz/package.nix/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/fo/foo/.git-keep
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/someDrv.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/base/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/base/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/with-config.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/without-config.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-by-name/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-by-name/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-attrs/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-attrs/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-attrs/pkgs/by-name/no/nonDerivation/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-derivation/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-derivation/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-derivation/pkgs/by-name/no/nonDerivation/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/one-letter/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/one-letter/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/one-letter/pkgs/by-name/a/a/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-different-file/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-different-file/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-different-file/pkgs/by-name/no/nonDerivation/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-different-file/someDrv.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/pkgs/by-name/no/nonDerivation/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/pkgs/by-name/no/nonDerivation/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/pkgs/by-name/README.md
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/pkgs/by-name/no/nonDerivation/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/pkgs/by-name/no/nonDerivation/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-no-file/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-no-file/pkgs/by-name/no/nonDerivation/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-non-path/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-non-path/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-non-path/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-success/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-success/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-success/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/override-success/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-dir-is-file/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-dir-is-file/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-dir-is-file/pkgs/by-name/fo/foo
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-nix-dir/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-nix-dir/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-nix-dir/pkgs/by-name/fo/foo/package.nix/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-variants/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-variants/base/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-variants/base/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-variants/base/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-variants/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-variants/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-variants/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/package-variants/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-absolute/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-absolute/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-absolute/pkgs/by-name/aa/aa/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-escape/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-escape/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-escape/pkgs/by-name/aa/aa/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-nix-path/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-nix-path/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-nix-path/pkgs/by-name/aa/aa/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-path-subexpr/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-path-subexpr/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-path-subexpr/pkgs/by-name/aa/aa/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-success/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-success/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/dir/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/file
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/file.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/shard-file/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/shard-file/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/shard-file/pkgs/by-name/fo
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/a/a/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/c/c/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/success/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/success/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/success/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/expected
+ delete mode 120000 pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/someDrv.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/expected
+ delete mode 120000 pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/pkgs/by-name/fo/foo/foo
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/someDrv.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/unknown-location/all-packages.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/unknown-location/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/unknown-location/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/unknown-location/pkgs/by-name/fo/foo/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/uppercase/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/uppercase/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/uppercase/pkgs/by-name/fo/FOO/package.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/with-readme/default.nix
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/with-readme/expected
+ delete mode 100644 pkgs/test/nixpkgs-check-by-name/tests/with-readme/pkgs/by-name/README.md
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/scripts/pinned-tool.json b/pkgs/test/nixpkgs-check-by-name/scripts/pinned-tool.json
-deleted file mode 100644
-index 350e71bffc79..000000000000
---- a/pkgs/test/nixpkgs-check-by-name/scripts/pinned-tool.json
-+++ /dev/null
-@@ -1,4 +0,0 @@
--{
--  "rev": "b8697e57f10292a6165a20f03d2f42920dfaf973",
--  "ci-path": "/nix/store/w6w7khwfq6qzm4bsyijhg7m2kqv9f9jl-nixpkgs-check-by-name"
--}
+[nixlore: this patch is 266900 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/.envrc b/pkgs/test/nixpkgs-check-by-name/.envrc
+diff --git a/pkgs/test/nixpkgs-check-by-name/.gitignore b/pkgs/test/nixpkgs-check-by-name/.gitignore
+diff --git a/pkgs/test/nixpkgs-check-by-name/Cargo.lock b/pkgs/test/nixpkgs-check-by-name/Cargo.lock
+diff --git a/pkgs/test/nixpkgs-check-by-name/Cargo.toml b/pkgs/test/nixpkgs-check-by-name/Cargo.toml
+diff --git a/pkgs/test/nixpkgs-check-by-name/README.md b/pkgs/test/nixpkgs-check-by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/shell.nix b/pkgs/test/nixpkgs-check-by-name/shell.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.nix b/pkgs/test/nixpkgs-check-by-name/src/eval.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/main.rs b/pkgs/test/nixpkgs-check-by-name/src/main.rs
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs b/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs b/pkgs/test/nixpkgs-check-by-name/src/nixpkgs_problem.rs
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs b/pkgs/test/nixpkgs-check-by-name/src/ratchet.rs
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/references.rs b/pkgs/test/nixpkgs-check-by-name/src/references.rs
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/structure.rs b/pkgs/test/nixpkgs-check-by-name/src/structure.rs
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/utils.rs b/pkgs/test/nixpkgs-check-by-name/src/utils.rs
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/validation.rs b/pkgs/test/nixpkgs-check-by-name/src/validation.rs
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/aliases/aliases.nix b/pkgs/test/nixpkgs-check-by-name/tests/aliases/aliases.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/aliases/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/aliases/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/aliases/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/aliases/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/aliases/expected b/pkgs/test/nixpkgs-check-by-name/tests/aliases/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/aliases/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/aliases/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected b/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/alt-callPackage/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/base/pkgs/by-name/foo b/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/base/pkgs/by-name/foo
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/expected b/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/base-fixed/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/base/pkgs/by-name/foo b/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/base/pkgs/by-name/foo
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/expected b/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/pkgs/by-name/bar b/pkgs/test/nixpkgs-check-by-name/tests/base-still-broken/pkgs/by-name/bar
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/broken-autocall/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/broken-autocall/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/broken-autocall/expected b/pkgs/test/nixpkgs-check-by-name/tests/broken-autocall/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/broken-autocall/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/broken-autocall/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/expected b/pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/callPackage-syntax/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/empty-base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/empty-base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/empty-base/expected b/pkgs/test/nixpkgs-check-by-name/tests/empty-base/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/empty-base/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/empty-base/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/incorrect-shard/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/incorrect-shard/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/incorrect-shard/expected b/pkgs/test/nixpkgs-check-by-name/tests/incorrect-shard/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/incorrect-shard/pkgs/by-name/aa/FOO/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/incorrect-shard/pkgs/by-name/aa/FOO/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/expected b/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/foo.nix b/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/foo.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/internalCallPackage/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/invalid-package-name/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/invalid-package-name/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/invalid-package-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/invalid-package-name/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/invalid-package-name/pkgs/by-name/fo/fo@/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/invalid-package-name/pkgs/by-name/fo/fo@/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/pkgs/by-name/A/A/.git-keep b/pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/pkgs/by-name/A/A/.git-keep
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/pkgs/by-name/A/A/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/invalid-shard-name/pkgs/by-name/A/A/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/some-pkg.nix b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/base/some-pkg.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/expected b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/pkgs/by-name/no/noEval/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/pkgs/by-name/no/noEval/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/pkgs/by-name/on/onlyMove/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/manual-definition/pkgs/by-name/on/onlyMove/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/missing-package-nix/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/missing-package-nix/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/missing-package-nix/expected b/pkgs/test/nixpkgs-check-by-name/tests/missing-package-nix/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/missing-package-nix/pkgs/by-name/fo/foo/.git-keep b/pkgs/test/nixpkgs-check-by-name/tests/missing-package-nix/pkgs/by-name/fo/foo/.git-keep
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/mock-nixpkgs.nix b/pkgs/test/nixpkgs-check-by-name/tests/mock-nixpkgs.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo1/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo1/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo2/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo2/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo3/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo3/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo4/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/base/pkgs/by-name/fo/foo4/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/with-config.nix b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/with-config.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/without-config.nix b/pkgs/test/nixpkgs-check-by-name/tests/move-to-non-by-name/without-config.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/expected b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/foo b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/foo
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/A/fo@/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/aa b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/aa
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/bar b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/bar
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/baz/package.nix/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/baz/package.nix/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/ba/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/fo/foo/.git-keep b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/pkgs/by-name/fo/foo/.git-keep
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/someDrv.nix b/pkgs/test/nixpkgs-check-by-name/tests/multiple-failures/someDrv.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/base/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/base/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/base/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/base/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/with-config.nix b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/with-config.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/without-config.nix b/pkgs/test/nixpkgs-check-by-name/tests/new-package-non-by-name/without-config.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/no-by-name/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-by-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/no-by-name/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/expected b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-attrs/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/non-attrs/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-attrs/expected b/pkgs/test/nixpkgs-check-by-name/tests/non-attrs/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-attrs/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/non-attrs/pkgs/by-name/no/nonDerivation/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-derivation/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/non-derivation/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-derivation/expected b/pkgs/test/nixpkgs-check-by-name/tests/non-derivation/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-derivation/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/non-derivation/pkgs/by-name/no/nonDerivation/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected b/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/non-syntactical-callPackage-by-name/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/one-letter/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/one-letter/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/one-letter/expected b/pkgs/test/nixpkgs-check-by-name/tests/one-letter/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/one-letter/pkgs/by-name/a/a/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/one-letter/pkgs/by-name/a/a/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/expected b/pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/only-callPackage-derivations/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/pkgs/by-name/no/nonDerivation/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/someDrv.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-different-file/someDrv.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/base/pkgs/by-name/no/nonDerivation/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg-gradual/pkgs/by-name/no/nonDerivation/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/base/pkgs/by-name/README.md
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-empty-arg/pkgs/by-name/no/nonDerivation/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-call-package/pkgs/by-name/no/nonDerivation/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/pkgs/by-name/no/nonDerivation/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-no-file/pkgs/by-name/no/nonDerivation/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-non-path/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-success/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-success/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-success/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-success/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-success/expected b/pkgs/test/nixpkgs-check-by-name/tests/override-success/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/override-success/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/override-success/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-dir-is-file/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-dir-is-file/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-dir-is-file/expected b/pkgs/test/nixpkgs-check-by-name/tests/package-dir-is-file/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-dir-is-file/pkgs/by-name/fo/foo b/pkgs/test/nixpkgs-check-by-name/tests/package-dir-is-file/pkgs/by-name/fo/foo
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-nix-dir/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-nix-dir/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-nix-dir/expected b/pkgs/test/nixpkgs-check-by-name/tests/package-nix-dir/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-nix-dir/pkgs/by-name/fo/foo/package.nix/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-nix-dir/pkgs/by-name/fo/foo/package.nix/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-variants/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-variants/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-variants/base/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-variants/base/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-variants/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-variants/base/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-variants/base/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-variants/base/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-variants/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-variants/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-variants/expected b/pkgs/test/nixpkgs-check-by-name/tests/package-variants/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-variants/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-variants/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/package-variants/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/package-variants/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-absolute/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-absolute/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-absolute/expected b/pkgs/test/nixpkgs-check-by-name/tests/ref-absolute/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-absolute/pkgs/by-name/aa/aa/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-absolute/pkgs/by-name/aa/aa/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-escape/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-escape/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-escape/expected b/pkgs/test/nixpkgs-check-by-name/tests/ref-escape/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-escape/pkgs/by-name/aa/aa/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-escape/pkgs/by-name/aa/aa/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-nix-path/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-nix-path/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-nix-path/expected b/pkgs/test/nixpkgs-check-by-name/tests/ref-nix-path/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-nix-path/pkgs/by-name/aa/aa/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-nix-path/pkgs/by-name/aa/aa/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-path-subexpr/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-path-subexpr/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-path-subexpr/expected b/pkgs/test/nixpkgs-check-by-name/tests/ref-path-subexpr/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-path-subexpr/pkgs/by-name/aa/aa/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-path-subexpr/pkgs/by-name/aa/aa/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-success/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-success/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-success/expected b/pkgs/test/nixpkgs-check-by-name/tests/ref-success/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/dir/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/dir/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/file b/pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/file
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/file.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/file.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/ref-success/pkgs/by-name/aa/aa/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/shard-file/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/shard-file/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/shard-file/expected b/pkgs/test/nixpkgs-check-by-name/tests/shard-file/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/shard-file/pkgs/by-name/fo b/pkgs/test/nixpkgs-check-by-name/tests/shard-file/pkgs/by-name/fo
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/a/a/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/a/a/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/c/c/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/sorted-order/pkgs/by-name/c/c/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/success/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/success/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/success/expected b/pkgs/test/nixpkgs-check-by-name/tests/success/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/success/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/success/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/expected b/pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/someDrv.nix b/pkgs/test/nixpkgs-check-by-name/tests/symlink-escape/someDrv.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/expected b/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/pkgs/by-name/fo/foo/foo b/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/pkgs/by-name/fo/foo/foo
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/someDrv.nix b/pkgs/test/nixpkgs-check-by-name/tests/symlink-invalid/someDrv.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/unknown-location/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/unknown-location/all-packages.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/unknown-location/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/unknown-location/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/unknown-location/expected b/pkgs/test/nixpkgs-check-by-name/tests/unknown-location/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/unknown-location/pkgs/by-name/fo/foo/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/unknown-location/pkgs/by-name/fo/foo/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/uppercase/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/uppercase/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/uppercase/expected b/pkgs/test/nixpkgs-check-by-name/tests/uppercase/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/uppercase/pkgs/by-name/fo/FOO/package.nix b/pkgs/test/nixpkgs-check-by-name/tests/uppercase/pkgs/by-name/fo/FOO/package.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/with-readme/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/with-readme/default.nix
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/with-readme/expected b/pkgs/test/nixpkgs-check-by-name/tests/with-readme/expected
+diff --git a/pkgs/test/nixpkgs-check-by-name/tests/with-readme/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/with-readme/pkgs/by-name/README.md
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/56837f26e277c3beb8f23afad551d6297badc438.patch

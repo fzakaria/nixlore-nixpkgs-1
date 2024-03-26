@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.mousepad: Build shortcuts plugin
-Date: Tue, 26 Mar 2024 13:26:32 +0000
-Message-ID: <298544.merged.1711459592@nixpkgs.nixlore.dev>
-In-Reply-To: <298544@nixpkgs.nixlore.dev>
-References: <298544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vilfo-api-client: 0.4.1 -> 0.5.0
+Date: Tue, 26 Mar 2024 15:03:53 +0000
+Message-ID: <298541.c2020680040@nixpkgs.nixlore.dev>
+In-Reply-To: <298541@nixpkgs.nixlore.dev>
+References: <298541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298544
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298541#issuecomment-2020680040
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ba8a9afcf097a8fc28709f55df2471469f31a71.
+Duplicate of #298506

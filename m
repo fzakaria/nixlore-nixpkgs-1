@@ -1,51 +1,42 @@
-From: "JoanMassachs" <JoanMassachs@users.noreply.github.com>
+From: "Joan Massachs" <22916782+JoanMassachs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvimpager: unbreak on darwin
-Date: Tue, 26 Mar 2024 17:18:33 +0000
-Message-ID: <299252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvimpager: etc
+Date: Tue, 26 Mar 2024 17:18:34 +0000
+Message-ID: <299252.patch.e41e6810c93a@nixpkgs.nixlore.dev>
+In-Reply-To: <299252@nixpkgs.nixlore.dev>
+References: <299252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299252/commits/e41e6810c93a11af4134e136fae8454f616eca41
 X-GitHub-Login: JoanMassachs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes nvimpager in darwin.
-
-## Description of changes
-
-Just excluding tests tagged with `mac` (as we currently do with the ones tagged with `nix`), build succeeds.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/nvimpager/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299252
-base-commit: fcf597ff880071d571128705cb568de0615d908f
+diff --git a/pkgs/tools/misc/nvimpager/default.nix b/pkgs/tools/misc/nvimpager/default.nix
+index f2679259fa1f..fb10d0ad89c9 100644
+--- a/pkgs/tools/misc/nvimpager/default.nix
++++ b/pkgs/tools/misc/nvimpager/default.nix
+@@ -31,14 +31,15 @@ stdenv.mkDerivation rec {
+   doCheck = true;
+   nativeCheckInputs = [ lua51Packages.busted util-linux neovim ];
+   # filter out one test that fails in the sandbox of nix
+-  checkPhase = ''
++  checkPhase = let
++    exclude-tags = if stdenv.isDarwin then "nix,mac" else "nix";
++  in ''
+     runHook preCheck
+-    make test BUSTED='busted --output TAP --exclude-tags=nix'
++    make test BUSTED='busted --output TAP --exclude-tags=${exclude-tags}'
+     runHook postCheck
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "Use neovim as pager";
+     longDescription = ''
+       Use neovim as a pager to view manpages, diffs, etc with nvim's syntax

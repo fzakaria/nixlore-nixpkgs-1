@@ -1,27 +1,23 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] workout-tracker: init at 0.10.5
-Date: Tue, 26 Mar 2024 15:58:21 +0000
-Message-ID: <296361.rc1539551985@nixpkgs.nixlore.dev>
-In-Reply-To: <296361.rc1538083549@nixpkgs.nixlore.dev>
-References: <296361@nixpkgs.nixlore.dev> <296361.rc1538083549@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 16:06:54 +0000
+Message-ID: <296361.rc1539566289@nixpkgs.nixlore.dev>
+In-Reply-To: <296361.rc1538166632@nixpkgs.nixlore.dev>
+References: <296361@nixpkgs.nixlore.dev> <296361.rc1538166632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296361#discussion_r1539551985
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296361#discussion_r1539566289
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/workout-tracker.nix b/nixos/modules/services/misc/workout-tracker.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +            };
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -465,3 +465,5 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - `documentation.man.mandoc` now by default uses `MANPATH` to set the directories where mandoc will search for manual pages.
+>    This enables mandoc to find manual pages in Nix profiles. To set the manual search paths via the `mandoc.conf` configuration file like before, use `documentation.man.mandoc.settings.manpath` instead.
 > +
-> +            stateDir = lib.mkOption {
-> +              default = "/var/lib/workout-tracker";
-> +              type = types.str;
-> +              description = "Workout-tracker data directory.";
-> +            };
-> +          };
+> +- A new module `services.workout-tracker` has been added for [Workout-tracker](https://github.com/jovandeginste/workout-tracker) service.
 
-But shouldn't they then change `services.workout-tracker.address` instead of `services.workout-tracker.settings.WT_BIND`
+I got it, fixed now.

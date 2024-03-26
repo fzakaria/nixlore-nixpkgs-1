@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Avoid top-level `with ...;` in the OCaml packages in `pkgs/development/`
-Date: Tue, 26 Mar 2024 15:19:14 +0000
-Message-ID: <299056.r1960777809@nixpkgs.nixlore.dev>
-In-Reply-To: <299056@nixpkgs.nixlore.dev>
-References: <299056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newtonwars: 20150609 -> unstable-2023-04-08
+Date: Tue, 26 Mar 2024 15:19:42 +0000
+Message-ID: <299061.merged.1711466382@nixpkgs.nixlore.dev>
+In-Reply-To: <299061@nixpkgs.nixlore.dev>
+References: <299061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299056#pullrequestreview-1960777809
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299061
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+Merged into master as 71c7097220cf92a2b005d82904afc590e05b3a5a.

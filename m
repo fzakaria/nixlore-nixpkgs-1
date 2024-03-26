@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] attic-client: init at unstable-2024-02-08
-Date: Tue, 26 Mar 2024 19:45:42 +0000
-Message-ID: <274481.rc1540000621@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 19:48:39 +0000
+Message-ID: <274481.rc1540003818@nixpkgs.nixlore.dev>
 In-Reply-To: <274481.rc1539996933@nixpkgs.nixlore.dev>
 References: <274481@nixpkgs.nixlore.dev> <274481.rc1539996933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274481#discussion_r1540000621
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274481#discussion_r1540003818
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-Please, provide some feedback at https://github.com/NixOS/nixpkgs/pull/299288
+Thanks @drupol 
+I am trying to build your fix PR on aarch64-darwin, then I approve it :)

@@ -1,27 +1,51 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workout-tracker: init at 0.10.5
-Date: Tue, 26 Mar 2024 16:13:49 +0000
-Message-ID: <296361.rc1539578556@nixpkgs.nixlore.dev>
-In-Reply-To: <296361.rc1538083549@nixpkgs.nixlore.dev>
-References: <296361@nixpkgs.nixlore.dev> <296361.rc1538083549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.3.2 -> 0.3.4
+Date: Tue, 26 Mar 2024 16:17:06 +0000
+Message-ID: <296256.c2020871616@nixpkgs.nixlore.dev>
+In-Reply-To: <296256@nixpkgs.nixlore.dev>
+References: <296256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296361#discussion_r1539578556
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296256#issuecomment-2020871616
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/workout-tracker.nix b/nixos/modules/services/misc/workout-tracker.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +            };
-> +
-> +            stateDir = lib.mkOption {
-> +              default = "/var/lib/workout-tracker";
-> +              type = types.str;
-> +              description = "Workout-tracker data directory.";
-> +            };
-> +          };
+Result of `nixpkgs-review pr 296256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You need also a `defaultText` for `.settings` so that the NixOS docs build
+  8 packages failed to build:
+
+- maigret
+- maigret.dist
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+
+  22 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- emacsPackages.lsp-bridge
+- nbqa
+- nbqa.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- sasview
+- sasview.dist

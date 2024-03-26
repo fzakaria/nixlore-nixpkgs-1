@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_git: remove
-Date: Tue, 26 Mar 2024 05:57:53 +0000
-Message-ID: <269994.c2019464626@nixpkgs.nixlore.dev>
-In-Reply-To: <269994@nixpkgs.nixlore.dev>
-References: <269994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.getOptionalAttrs: init
+Date: Tue, 26 Mar 2024 11:12:15 +0000
+Message-ID: <269586.rc1539027746@nixpkgs.nixlore.dev>
+In-Reply-To: <269586.patch.37b853dc21e0@nixpkgs.nixlore.dev>
+References: <269586@nixpkgs.nixlore.dev> <269586.patch.37b853dc21e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269994#issuecomment-2019464626
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269586#discussion_r1539027746
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably shouldn't kill `llvmPackages_git`. Since LLVM 17, I've been using it as a template for the next LLVM version. Once 18 is merged, I plan on trying to keep `llvmPackages_git` more up to date and I even am aiming to make everything common.
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -575,6 +575,46 @@ rec {
+> [...]
+> +    ```
+> +    :::
+> +  */
+> +  getExistingAttrs =
+> +    # A list of attribute names to get out of `attrs`.
+> +    names:
+> +    # The set to get the named attributes from.
+> +    attrs: getAttrs (intersectLists (attrNames attrs) names) attrs;
+
+I believe an implementation using `intersectAttrs` would be more efficient.

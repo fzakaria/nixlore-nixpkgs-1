@@ -1,15 +1,33 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swaymux: init at 1.0
-Date: Tue, 26 Mar 2024 20:40:31 +0000
-Message-ID: <299286.c2021428954@nixpkgs.nixlore.dev>
-In-Reply-To: <299286@nixpkgs.nixlore.dev>
-References: <299286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tests.nixpkgs-check-by-name: Remove now that a separate repo is used
+Date: Tue, 26 Mar 2024 20:41:13 +0000
+Message-ID: <299301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299286#issuecomment-2021428954
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299301
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh? [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) says maintainer additions should be a seperate commit. My understanding was that one at least should be seperate, but if i misunderstood i can squash all of them into one
+## Description of changes
+
+Since https://github.com/NixOS/nixpkgs/pull/297901, the tool is fetched from https://github.com/NixOS/nixpkgs-check-by-name, so there's no need to keep it around in Nixpkgs anymore. This is the last step to addressing https://github.com/NixOS/nixpkgs/issues/286559.
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+## Things done
+
+- [x] Added a warning for the removed attribute
+  - Not strictly necessary, since `tests.*` shouldn't be considered a stable API, but it doesn't hurt
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299301
+base-commit: ab14a429cb1a6cc7b7b843a8ad2661ad1570e57c

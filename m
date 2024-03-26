@@ -1,90 +1,50 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.snakemake-storage-plugin-xrootd: init at unstable-2023-12-16
-Date: Tue, 26 Mar 2024 17:30:32 +0000
-Message-ID: <299256.patch.2f5200175fa9@nixpkgs.nixlore.dev>
-In-Reply-To: <299256@nixpkgs.nixlore.dev>
-References: <299256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] itsycal: init at 0.15.3
+Date: Tue, 26 Mar 2024 17:30:43 +0000
+Message-ID: <299257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299256/commits/2f5200175fa9da14e5a328e878ffe97d3483cb04
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299257
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/snakemake-storage-plugin-xrootd/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/snakemake-storage-plugin-xrootd/default.nix b/pkgs/development/python-modules/snakemake-storage-plugin-xrootd/default.nix
-new file mode 100644
-index 000000000000..82d8c2928c3c
---- /dev/null
-+++ b/pkgs/development/python-modules/snakemake-storage-plugin-xrootd/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, snakemake
-+, snakemake-interface-storage-plugins
-+, snakemake-interface-common
-+, xrootd
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "snakemake-storage-plugin-xrootd";
-+  version = "unstable-2023-12-16";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "snakemake";
-+    repo = pname;
-+    rev = "408f1e956b5427c34b49eeca340492a438e8eccb";
-+    hash = "sha256-CcSG//D9kz0Q4LtaSngJpCtY0dbNFFuKMVmBxR1fcMo=";
-+  };
-+
-+  # xrootd<6.0.0,>=5.6.4 not satisfied by version 5.7rc20240303
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'xrootd = "^5.6.4"' ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    snakemake-interface-storage-plugins
-+    snakemake-interface-common
-+    xrootd
-+  ];
-+
-+  nativeCheckInputs = [
-+    snakemake
-+  ];
-+
-+  pythonImportsCheck = [ "snakemake_storage_plugin_xrootd" ];
-+
-+  meta = with lib; {
-+    description = "A Snakemake storage plugin for handling input and output via XRootD";
-+    homepage = "https://github.com/snakemake/snakemake-storage-plugin-xrootd";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ veprbl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8fad03dc3c27..26c1526aedfd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13706,6 +13706,8 @@ self: super: with self; {
- 
-   snakemake-storage-plugin-s3 = callPackage ../development/python-modules/snakemake-storage-plugin-s3 { };
- 
-+  snakemake-storage-plugin-xrootd = callPackage ../development/python-modules/snakemake-storage-plugin-xrootd { };
-+
-   snakebite = callPackage ../development/python-modules/snakebite { };
- 
-   snakeviz = callPackage ../development/python-modules/snakeviz { };
+A small macOS calendar program
+
+GitHub Repo: https://github.com/sfsam/Itsycal
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299257
+base-commit: 33389fcdc54ddef464d3458f645e006237f7cba0

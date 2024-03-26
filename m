@@ -1,25 +1,25 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] toml-f: build with meson, expand platforms to all linux
-Date: Tue, 26 Mar 2024 18:46:08 +0000
-Message-ID: <299273.patch.760faab4ec0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] simple-dftd3: build with meson, expand platforms to all linux
+Date: Tue, 26 Mar 2024 18:46:09 +0000
+Message-ID: <299273.patch.1ba8e8ae6662@nixpkgs.nixlore.dev>
 In-Reply-To: <299273@nixpkgs.nixlore.dev>
 References: <299273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299273/commits/760faab4ec0a8527f94cb3b0b1c02bec4f520c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299273/commits/1ba8e8ae6662700100b30cda255bff98e0e54c41
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/toml-f/default.nix | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ .../science/chemistry/simple-dftd3/default.nix  | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/toml-f/default.nix b/pkgs/development/libraries/toml-f/default.nix
-index 28fb3dadce48..e24ceec58c07 100644
---- a/pkgs/development/libraries/toml-f/default.nix
-+++ b/pkgs/development/libraries/toml-f/default.nix
+diff --git a/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix b/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix
+index d4f81e3a24cb..eb8fa56455e4 100644
+--- a/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix
++++ b/pkgs/development/libraries/science/chemistry/simple-dftd3/default.nix
 @@ -2,7 +2,9 @@
  , lib
  , fetchFromGitHub
@@ -28,17 +28,17 @@ index 28fb3dadce48..e24ceec58c07 100644
 +, meson
 +, ninja
 +, pkg-config
- , test-drive
- }:
- 
-@@ -17,29 +19,19 @@ stdenv.mkDerivation rec {
-     hash = "sha256-+cac4rUNpd2w3yBdH1XoCKdJ9IgOHZioZg8AhzGY0FE=";
+ , mctc-lib
+ , mstore
+ , toml-f
+@@ -22,21 +24,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-dfXiKKCGJ69aExSKpVC3Bp//COy256R9PDyxCNmDsfo=";
    };
  
--  nativeBuildInputs = [ gfortran cmake ];
+-  nativeBuildInputs = [ cmake gfortran ];
 +  nativeBuildInputs = [ gfortran meson ninja pkg-config ];
  
-   buildInputs = [ test-drive ];
+   buildInputs = [ mctc-lib mstore toml-f blas ];
  
    outputs = [ "out" "dev" ];
  
@@ -47,17 +47,17 @@ index 28fb3dadce48..e24ceec58c07 100644
 -    substituteInPlace config/template.pc \
 -      --replace "\''${prefix}/" ""
 -  '';
--
 -  cmakeFlags = [
 -    "-DBUILD_SHARED_LIBS=${if stdenv.hostPlatform.isStatic then "OFF" else "ON"}"
 -  ];
 -
    doCheck = true;
- 
-   meta = with lib; {
-     description = "TOML parser implementation for data serialization and deserialization in Fortran";
-     license = with licenses; [ asl20 mit ];
-     homepage = "https://github.com/toml-f/toml-f";
+   preCheck = ''
+     export OMP_NUM_THREADS=2
+@@ -47,7 +40,7 @@ stdenv.mkDerivation rec {
+     mainProgram = "s-dftd3";
+     license = with licenses; [ lgpl3Only gpl3Only ];
+     homepage = "https://github.com/dftd3/simple-dftd3";
 -    platforms = [ "x86_64-linux" ];
 +    platforms = platforms.linux;
      maintainers = [ maintainers.sheepforce ];

@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.13.3 -> 1.14.2
-Date: Tue, 26 Mar 2024 18:07:45 +0000
-Message-ID: <298769.c2021148527@nixpkgs.nixlore.dev>
-In-Reply-To: <298769@nixpkgs.nixlore.dev>
-References: <298769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csv2md: init at 1.3.0
+Date: Tue, 26 Mar 2024 18:23:42 +0000
+Message-ID: <298707.r1961362615@nixpkgs.nixlore.dev>
+In-Reply-To: <298707@nixpkgs.nixlore.dev>
+References: <298707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298769#issuecomment-2021148527
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298707#pullrequestreview-1961362615
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/299110 fixed a bunch of failures.
+Approved.
+
+Builds and runs fine on x86_64-linux and aarch64-darwin :heavy_check_mark: 
+
+If you want to make csv2md available as `csv2md` python application, you can add this in the `pkgs/top-level/all-packages.nix` as well :)
+
+```nix
+csv2md = with python3.pkgs; toPythonApplication csv2md;
+```
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

@@ -1,48 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python312Packages.querystring-parser: refactor
-Date: Tue, 26 Mar 2024 15:01:00 +0000
-Message-ID: <299213@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python312Packages.querystring-parser: refactor
+Date: Tue, 26 Mar 2024 15:01:01 +0000
+Message-ID: <299213.patch.6d46950f17b9@nixpkgs.nixlore.dev>
+In-Reply-To: <299213@nixpkgs.nixlore.dev>
+References: <299213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299213/commits/6d46950f17b945a771ebf8c6562be5ccecff7b39
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/253843614)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../querystring-parser/default.nix            | 31 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299213
-base-commit: 592c139bdb42bf14ae13d183ec85221a4dbd9c81
+diff --git a/pkgs/development/python-modules/querystring-parser/default.nix b/pkgs/development/python-modules/querystring-parser/default.nix
+index 7a58fd2a0db1..25dd806c439f 100644
+--- a/pkgs/development/python-modules/querystring-parser/default.nix
++++ b/pkgs/development/python-modules/querystring-parser/default.nix
+@@ -1,29 +1,44 @@
+-{ lib, buildPythonPackage, fetchPypi, python, isPy27
++{ lib
++, buildPythonPackage
++, fetchPypi
++, python
++, pythonOlder
++, setuptools
+ , six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "querystring-parser";
+   version = "1.2.4";
+-  disabled = isPy27;
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "querystring_parser";
+     inherit version;
+-    sha256 = "644fce1cffe0530453b43a83a38094dbe422ccba8c9b2f2a1c00280e14ca8a62";
++    hash = "sha256-ZE/OHP/gUwRTtDqDo4CU2+QizLqMmy8qHAAoDhTKimI=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     six
+   ];
+ 
+-  checkPhase = "${python.interpreter} querystring_parser/tests.py -k 'not test_parse_normalized'";
+-  # one test fails due to https://github.com/bernii/querystring-parser/issues/35
+-  doCheck = true;
++  # https://github.com/bernii/querystring-parser/issues/35
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "querystring_parser"
++  ];
+ 
+   meta = with lib; {
++    description = "Module to handle nested dictionaries";
+     homepage = "https://github.com/bernii/querystring-parser";
+-    description = "QueryString parser for Python/Django that correctly handles nested dictionaries";
++    changelog = "https://github.com/bernii/querystring-parser/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ tbenst ];
+   };

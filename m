@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Switch the `pkgs/by-name` check to a separate repository
-Date: Tue, 26 Mar 2024 20:33:15 +0000
-Message-ID: <297901.merged.1711485195@nixpkgs.nixlore.dev>
-In-Reply-To: <297901@nixpkgs.nixlore.dev>
-References: <297901@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: awscli2
+Date: Tue, 26 Mar 2024 20:33:54 +0000
+Message-ID: <298023.c2021417474@nixpkgs.nixlore.dev>
+In-Reply-To: <298023@nixpkgs.nixlore.dev>
+References: <298023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297901
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298023#issuecomment-2021417474
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a1110b5e6de839fc649feadde97f71ad3f4d1b3.
+Yes we can close now :)

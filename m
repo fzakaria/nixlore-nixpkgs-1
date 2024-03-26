@@ -1,23 +1,28 @@
-From: "tw0flower" <tw0flower@users.noreply.github.com>
+From: "zaldnoay" <zaldnoay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: rtl-sdr-blog
-Date: Sat, 23 Mar 2024 10:03:41 +0000
-Message-ID: <279621.c2016433906@nixpkgs.nixlore.dev>
-In-Reply-To: <279621@nixpkgs.nixlore.dev>
-References: <279621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crust: init at 0.6
+Date: Tue, 26 Mar 2024 08:52:37 +0000
+Message-ID: <279769.rc1538811907@nixpkgs.nixlore.dev>
+In-Reply-To: <279769.patch.5241a5ea4149@nixpkgs.nixlore.dev>
+References: <279769@nixpkgs.nixlore.dev> <279769.patch.5241a5ea4149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279621#issuecomment-2016433906
-X-GitHub-Login: tw0flower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279769#discussion_r1538811907
+X-GitHub-Login: zaldnoay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have installed both and while the rtl-sdr-osmocom package did allow me to receive signal from the dongle, it was overly saturated. Even with a 0 db gain the waterfall in SDR++ was bright yellow.
+> diff --git a/pkgs/misc/crust/default.nix b/pkgs/misc/crust/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +      (fetchurl {
+> +        url = "https://raw.githubusercontent.com/armbian/build/fd06307ebae7cc170f072f71687adbb65d707953/patch/crust/add-defconfig-for-orangepi-3-lts.patch";
+> +        sha256 = "11dzphqzf8547fp35dj9n5zj55cqqbn7dzba6ybkrgkm0r66imx2";
+> +      })
+> +    ];
+> +    defconfig = "orangepi_3_lts_defconfig";
+> +  };
+> +}
 
-On the other hand, with the packageOverride @nonnull-ca describes, I was able to use the dongle. 
-
-Did you do anything specific to make it work @crazyminecuber ?
-
-I also think it would be nice to have the rtl-sdr-blog modified library available as a binary. While most CLI applications and SDR++ are fairly okay to build I had to give up on building SDRAngel on an older laptop as it would have taken hours for the build to finish.
-
-I couldn't find any discussions about integrating the specific modifications made by the rtl-sdr-blog team to the upstream osmocom version and so I'm doubtful it will happen in the near future.
+@Kreyren Hi, Teres1 has been added to the code, I used the name from following code. Please check it again.
+https://github.com/NixOS/nixpkgs/blob/1c2041f9dda44a9890933560d12c3b616636ec7b/pkgs/misc/uboot/default.nix#L367

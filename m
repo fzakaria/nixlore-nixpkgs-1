@@ -1,71 +1,49 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "activeshadow" <activeshadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_roaringbitmap: init at 0.5.4
-Date: Tue, 26 Mar 2024 04:55:37 +0000
-Message-ID: <299094.patch.2d8a9a0bf4d9@nixpkgs.nixlore.dev>
-In-Reply-To: <299094@nixpkgs.nixlore.dev>
-References: <299094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] citrix_workspace: preload pcsclite lib
+Date: Tue, 26 Mar 2024 04:56:21 +0000
+Message-ID: <299095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299094/commits/2d8a9a0bf4d9b433ee70323f26ef69b60d5dbe9f
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299095
+X-GitHub-Login: activeshadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/default.nix   |  2 ++
- .../sql/postgresql/ext/pg_roaringbitmap.nix   | 32 +++++++++++++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix
+## Description of changes
 
-diff --git a/pkgs/servers/sql/postgresql/ext/default.nix b/pkgs/servers/sql/postgresql/ext/default.nix
-index b6181da6cf02..404d7b67d044 100644
---- a/pkgs/servers/sql/postgresql/ext/default.nix
-+++ b/pkgs/servers/sql/postgresql/ext/default.nix
-@@ -89,6 +89,8 @@ self: super: {
- 
-     pg_relusage = super.callPackage ./pg_relusage.nix { };
- 
-+    pg_roaringbitmap = super.callPackage ./pg_roaringbitmap.nix { };
-+
-     pg_safeupdate = super.callPackage ./pg_safeupdate.nix { };
- 
-     pg_squeeze = super.callPackage ./pg_squeeze.nix { };
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix b/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix
-new file mode 100644
-index 000000000000..11cee5389b97
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/pg_roaringbitmap.nix
-@@ -0,0 +1,32 @@
-+{ lib, stdenv, fetchFromGitHub, postgresql, postgresqlTestHook }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pg_roaringbitmap";
-+  version = "0.5.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "ChenHuajun";
-+    repo = "pg_roaringbitmap";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-E6vqawnsRsAIajGDgJcTUWV1H8GFFboTjhmVfemUGbs=";
-+  };
-+
-+  buildInputs = [
-+    postgresql
-+  ];
-+
-+  installPhase = ''
-+    install -D -t $out/lib roaringbitmap${postgresql.dlSuffix}
-+    install -D -t $out/share/postgresql/extension roaringbitmap-*.sql
-+    install -D -t $out/share/postgresql/extension roaringbitmap.control
-+  '';
-+
-+  meta = with lib; {
-+    description = "RoaringBitmap extension for PostgreSQL";
-+    homepage = "https://github.com/ChenHuajun/pg_roaringbitmap";
-+    changelog = "https://github.com/ChenHuajun/pg_roaringbitmap/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.marsam ];
-+    inherit (postgresql.meta) platforms;
-+  };
-+})
+Fixes issue where Citrix Workspace client cannot load libpcsclite.so by adding it to `LD_PRELOAD` in wrapped program.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299095
+base-commit: e7eeffbc76db5deaf27243cb1fee225452eb5049

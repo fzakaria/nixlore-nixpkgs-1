@@ -1,15 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] extest: init at 1.0.2
-Date: Mon, 25 Mar 2024 22:44:10 +0000
-Message-ID: <269881.c2019048919@nixpkgs.nixlore.dev>
-In-Reply-To: <269881@nixpkgs.nixlore.dev>
-References: <269881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_git: remove
+Date: Tue, 26 Mar 2024 05:57:53 +0000
+Message-ID: <269994.c2019464626@nixpkgs.nixlore.dev>
+In-Reply-To: <269994@nixpkgs.nixlore.dev>
+References: <269994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269881#issuecomment-2019048919
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269994#issuecomment-2019464626
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi https://github.com/NixOS/nixpkgs/pull/299036
+Probably shouldn't kill `llvmPackages_git`. Since LLVM 17, I've been using it as a template for the next LLVM version. Once 18 is merged, I plan on trying to keep `llvmPackages_git` more up to date and I even am aiming to make everything common.

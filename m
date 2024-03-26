@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python311Packages.llama-index-legacy: 0.10.22 -> 0.9.48
-Date: Tue, 26 Mar 2024 15:12:17 +0000
-Message-ID: <299110.merged.1711465937@nixpkgs.nixlore.dev>
-In-Reply-To: <299110@nixpkgs.nixlore.dev>
-References: <299110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nbqa: 1.8.4 -> 1.8.5
+Date: Tue, 26 Mar 2024 15:13:16 +0000
+Message-ID: <299165.c2020705307@nixpkgs.nixlore.dev>
+In-Reply-To: <299165@nixpkgs.nixlore.dev>
+References: <299165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299165#issuecomment-2020705307
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc50837c0ef04954cdb89961042f11acafc43dd0.
+> @ofborg build nbqa nbqa.passthru.tests
+
+Seems to work now !

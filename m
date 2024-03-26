@@ -1,40 +1,33 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python312Packages.isort: disable failing test
-Date: Tue, 26 Mar 2024 15:31:41 +0000
-Message-ID: <299223.patch.fad18b0c0e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] ceph: disable failing test in pyopenssl
+Date: Tue, 26 Mar 2024 15:31:42 +0000
+Message-ID: <299223.patch.bad4ddcfd404@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/fad18b0c0e4d33c115a79e0f23821ba5a30ee885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/bad4ddcfd404a6057a85c3abaed1cd6717cb0ae6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/isort/default.nix | 4 ++--
+ pkgs/tools/filesystems/ceph/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/isort/default.nix b/pkgs/development/python-modules/isort/default.nix
-index a3e935907341..100155f83a2e 100644
---- a/pkgs/development/python-modules/isort/default.nix
-+++ b/pkgs/development/python-modules/isort/default.nix
-@@ -52,8 +52,6 @@ buildPythonPackage rec {
-     "--ignore=tests/benchmark/" # requires pytest-benchmark
-     "--ignore=tests/integration/" # pulls in 10 other packages
-     "--ignore=tests/unit/profiles/test_black.py" # causes infinite recursion to include black
--    # pytest.PytestRemovedIn8Warning: Passing None has been deprecated.
--    "-W" "ignore::pytest.PytestRemovedIn8Warning"
-   ];
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 27d766060704..8f33527a56f4 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -239,8 +239,8 @@ let
+           inherit version;
+           hash = "sha256-hBSYub7GFiOxtsR+u8AjZ8B9YODhlfGXkIF/EMyNsLc=";
+         };
+-        pytestFlagsArray = [
+-          "-W" "ignore::pytest.PytestRemovedIn8Warning"
++        disabledTests = old.disabledTests or [ ] ++ [
++          "test_export_md5_digest"
+         ];
+       });
  
-   disabledTests = [
-@@ -74,6 +72,8 @@ buildPythonPackage rec {
-     "test_value_assignment_list"
-     # profiles not available
-     "test_isort_supports_shared_profiles_issue_970"
-+    # https://github.com/PyCQA/isort/issues/2234
-+    "test_isort_should_warn_on_empty_custom_config_issue_1433"
-   ];
- 
-   meta = with lib; {

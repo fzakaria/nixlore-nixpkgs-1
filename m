@@ -1,29 +1,17 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texpresso: init at 0-unstable-2024-03-24
-Date: Tue, 26 Mar 2024 14:30:54 +0000
-Message-ID: <299168.rc1539368948@nixpkgs.nixlore.dev>
-In-Reply-To: <299168.patch.ccd2b1f74037@nixpkgs.nixlore.dev>
-References: <299168@nixpkgs.nixlore.dev> <299168.patch.ccd2b1f74037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Avoid top-level `with ...;` in the OCaml packages in `pkgs/development/`
+Date: Tue, 26 Mar 2024 14:31:27 +0000
+Message-ID: <299056.c2020593443@nixpkgs.nixlore.dev>
+In-Reply-To: <299056@nixpkgs.nixlore.dev>
+References: <299056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299168#discussion_r1539368948
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299056#issuecomment-2020593443
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texpresso/default.nix b/pkgs/tools/typesetting/tex/texpresso/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +      tectonic_version="$(curl -s "https://api.github.com/repos/let-def/texpresso/contents/tectonic" | jq -r '.sha')"
-> +      nix-update --version=branch texpresso
-> +      nix-update --version=branch=$tectonic_version texpresso.tectonic
-> +    '';
-> +  };
-> +
-> +  meta = {
-> +    homepage = "https://github.com/let-def/texpresso";
+@vbgl: from the PR cover letter
 
-```suggestion
-    inherit (src.meta) homepage;
-```
+> I also preferred to inherit from `lib` in one place, rather than to have a mixture of `lib.thing` and `inherit (lib) thing`. I can drop those changes if package owners desire.

@@ -1,78 +1,91 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python311Packages.taskw: fix build, use pep517 build, reformat
-Date: Tue, 26 Mar 2024 15:32:34 +0000
-Message-ID: <299223.patch.4913815067f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python311Packages.mido: fix build, set up optional dependencies
+Date: Tue, 26 Mar 2024 15:32:35 +0000
+Message-ID: <299223.patch.97011cdd1c9f@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/4913815067f023c627d1ebab0bc0b99c8e15c119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/97011cdd1c9f3c8ac713e82653447a46830eb769
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/taskw/default.nix          | 32 +++++++++++++------
- 1 file changed, 23 insertions(+), 9 deletions(-)
+ .../python-modules/mido/default.nix           | 38 ++++++++++++++++---
+ 1 file changed, 32 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/taskw/default.nix b/pkgs/development/python-modules/taskw/default.nix
-index 40acca5735e3..36ac9293e1d4 100644
---- a/pkgs/development/python-modules/taskw/default.nix
-+++ b/pkgs/development/python-modules/taskw/default.nix
-@@ -1,20 +1,26 @@
- { lib
+diff --git a/pkgs/development/python-modules/mido/default.nix b/pkgs/development/python-modules/mido/default.nix
+index 90b5128e4747..b5375b4f1dff 100644
+--- a/pkgs/development/python-modules/mido/default.nix
++++ b/pkgs/development/python-modules/mido/default.nix
+@@ -3,12 +3,27 @@
  , buildPythonPackage
  , fetchPypi
--, nose
--, tox
--, six
--, python-dateutil
+ , substituteAll
 +
 +# build-system
 +, setuptools
-+
-+# native dependencies
-+, pkgs
++, setuptools-scm
++, pythonRelaxDepsHook
 +
 +# dependencies
- , kitchen
--, pytestCheckHook
-+, python-dateutil
- , pytz
--, pkgs
++, packaging
++
++# native dependencies
+ , portmidi
++
++# optional-dependencies
++, pygame
+ , python-rtmidi
++, rtmidi-python
 +
 +# tests
-+, pytest7CheckHook
+ , pytestCheckHook
+ , pythonOlder
+-, setuptools
+-, setuptools-scm
++
  }:
  
  buildPythonPackage rec {
-   pname = "taskw";
-   version = "2.0.0";
--  format = "setuptools";
-+  pyproject = true;
+@@ -20,7 +35,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
-@@ -31,11 +37,19 @@ buildPythonPackage rec {
-       --replace '@@taskwarrior@@' '${pkgs.taskwarrior}'
-   '';
+-    sha256 = "sha256-Ouootu1zD3N9WxLaNXjevp3FAFj6Nw/pzt7ZGJtnw0g=";
++    hash = "sha256-Ouootu1zD3N9WxLaNXjevp3FAFj6Nw/pzt7ZGJtnw0g=";
+   };
  
+   patches = [
+@@ -30,15 +45,26 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [
 +  build-system = [
-+    setuptools
+     setuptools
+     setuptools-scm
++    pythonRelaxDepsHook
+   ];
+ 
+-  propagatedBuildInputs = [
+-    python-rtmidi
++  pythonRelaxDeps = [
++    "packaging"
+   ];
+ 
++  dependencies = [
++    packaging
 +  ];
 +
-   buildInputs = [ pkgs.taskwarrior ];
- 
--  propagatedBuildInputs = [ six python-dateutil kitchen pytz ];
-+  dependencies = [
-+    kitchen
-+    python-dateutil
-+    pytz
-+  ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [ pytest7CheckHook ];
- 
-   meta = with lib; {
-     homepage =  "https://github.com/ralphbean/taskw";
++  optional-dependencies = {
++    ports-pygame = [ pygame ];
++    ports-rtmidi = [ python-rtmidi ];
++    ports-rtmidi-python = [ rtmidi-python ];
++  };
++
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];

@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mkdocs-autolinks-plugin: init at 0.7.1
-Date: Tue, 26 Mar 2024 05:48:48 +0000
-Message-ID: <297453.c2019443359@nixpkgs.nixlore.dev>
-In-Reply-To: <297453@nixpkgs.nixlore.dev>
-References: <297453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: 9.6.3-binary -> 9.6.4-binary
+Date: Tue, 26 Mar 2024 07:19:11 +0000
+Message-ID: <297418.closed.1711437551@nixpkgs.nixlore.dev>
+In-Reply-To: <297418@nixpkgs.nixlore.dev>
+References: <297418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297453#issuecomment-2019443359
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297418
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You forgot to add `mkdocs-autolinks-plugin` to `pkgs/top-level/python-packages.nix`!
+Closed without merging.

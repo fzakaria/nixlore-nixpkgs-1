@@ -1,39 +1,70 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/25] Avoid top-level `with ...;` in pkgs/tools/misc/sonota/default.nix
-Date: Tue, 26 Mar 2024 19:01:17 +0000
-Message-ID: <299278.patch.a42dbb3a644a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/25] Avoid top-level `with ...;` in pkgs/tools/misc/pre-commit/default.nix
+Date: Tue, 26 Mar 2024 19:01:18 +0000
+Message-ID: <299278.patch.dce404742fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <299278@nixpkgs.nixlore.dev>
 References: <299278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278/commits/a42dbb3a644a9506ba07420909012aa0ea32929a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278/commits/dce404742fc039707eb8c3630538766d0fe5484c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/sonota/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/pre-commit/default.nix | 27 +++++++++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/sonota/default.nix b/pkgs/tools/misc/sonota/default.nix
-index 5f341bbc98ee..be97c827dd11 100644
---- a/pkgs/tools/misc/sonota/default.nix
-+++ b/pkgs/tools/misc/sonota/default.nix
-@@ -3,9 +3,14 @@
- , coreSize    ? "1MB"    # size of the binary image to flash
- , coreSha256  ? "0pkb2nmml0blrfiqpc46xpjc2dw927i89k1lfyqx827wanhc704x" }:
+diff --git a/pkgs/tools/misc/pre-commit/default.nix b/pkgs/tools/misc/pre-commit/default.nix
+index 04b485427547..102f738eb938 100644
+--- a/pkgs/tools/misc/pre-commit/default.nix
++++ b/pkgs/tools/misc/pre-commit/default.nix
+@@ -15,7 +15,28 @@
+ , pre-commit
+ }:
  
 -with python3Packages;
--
- let
++let
++  inherit (lib) licenses maintainers optionalString;
++
 +  inherit (python3Packages)
 +    buildPythonApplication
-+    httplib2
-+    netifaces
-+    tornado
++    cfgv
++    identify
++    nodeenv
++    pytestCheckHook
++    pytest-env
++    pytest-forked
++    pytest-xdist
++    pythonOlder
++    pyyaml
++    re-assert
++    setuptools
++    stdenv
++    toml
++    virtualenv
 +    ;
++in
 +
-   core = fetchurl {
-     url    = "https://github.com/xoseperez/espurna/releases/download/${coreVersion}/espurna-${coreVersion}-espurna-core-${coreSize}.bin";
-     sha256 = coreSha256;
+ buildPythonApplication rec {
+   pname = "pre-commit";
+   version = "3.6.2";
+@@ -81,7 +102,7 @@ buildPythonApplication rec {
+     "--forked"
+   ];
+ 
+-  preCheck = lib.optionalString (!(stdenv.isLinux && stdenv.isAarch64)) ''
++  preCheck = optionalString (!(stdenv.isLinux && stdenv.isAarch64)) ''
+     # Disable outline atomics for rust tests on aarch64-linux.
+     export RUSTFLAGS="-Ctarget-feature=-outline-atomics"
+   '' + ''
+@@ -182,7 +203,7 @@ buildPythonApplication rec {
+     package = pre-commit;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A framework for managing and maintaining multi-language pre-commit hooks";
+     homepage = "https://pre-commit.com/";
+     license = licenses.mit;

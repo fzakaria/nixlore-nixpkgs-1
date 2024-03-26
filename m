@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pipdeptree: 2.16.1 -> 2.16.2
-Date: Tue, 26 Mar 2024 10:18:10 +0000
-Message-ID: <299145.patch.3bd94e764eb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pipdeptree: refactor
+Date: Tue, 26 Mar 2024 10:18:11 +0000
+Message-ID: <299145.patch.b6dfa1ce7cc5@nixpkgs.nixlore.dev>
 In-Reply-To: <299145@nixpkgs.nixlore.dev>
 References: <299145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299145/commits/3bd94e764eb93ccdf8356298e03b85ea2980ef2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299145/commits/b6dfa1ce7cc5d1b75f290a7972da4f31232aca9a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pipdeptree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pipdeptree/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
-index d4d289e07888..67cfd7abaa18 100644
+index 67cfd7abaa18..a7b132c23088 100644
 --- a/pkgs/development/python-modules/pipdeptree/default.nix
 +++ b/pkgs/development/python-modules/pipdeptree/default.nix
-@@ -14,7 +14,7 @@
- 
+@@ -15,7 +15,7 @@
  buildPythonPackage rec {
    pname = "pipdeptree";
--  version = "2.16.1";
-+  version = "2.16.2";
-   format = "pyproject";
+   version = "2.16.2";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "tox-dev";
-     repo = "pipdeptree";
-     rev = "refs/tags/${version}";
--    hash = "sha256-aOAFM8b0kOZT5/afZigZjJDvS2CyqghY6GATzeyySB4=";
-+    hash = "sha256-g0O0ndHd2ehBUmHwb0HoWgCGSsqbjmlPFOd6KrkUv2Y=";
+ 
+@@ -26,12 +26,12 @@ buildPythonPackage rec {
+     hash = "sha256-g0O0ndHd2ehBUmHwb0HoWgCGSsqbjmlPFOd6KrkUv2Y=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+     hatch-vcs
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     pip
+   ];
+ 

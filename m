@@ -1,18 +1,30 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ddcci-driver
-Date: Tue, 26 Mar 2024 16:33:41 +0000
-Message-ID: <297312.c2020932218@nixpkgs.nixlore.dev>
-In-Reply-To: <297312@nixpkgs.nixlore.dev>
-References: <297312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/67] Avoid top-level `with` in `pkgs/development`
+Date: Tue, 26 Mar 2024 16:39:41 +0000
+Message-ID: <297289.c2020946424@nixpkgs.nixlore.dev>
+In-Reply-To: <297289@nixpkgs.nixlore.dev>
+References: <297289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297312#issuecomment-2020932218
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297289#issuecomment-2020946424
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```❯ uname -a
-Linux fw 6.8.1 #1-NixOS SMP PREEMPT_DYNAMIC Fri Mar 15 18:19:29 UTC 2024 x86_64 GNU/Linux
-```
-6.8.1 works at least.
+All changes in this PR are landed in more specific ones, or obviated by intervening changes.
+
+- https://github.com/NixOS/nixpkgs/pull/299057
+- https://github.com/NixOS/nixpkgs/pull/299245
+- https://github.com/NixOS/nixpkgs/pull/299241
+- https://github.com/NixOS/nixpkgs/pull/299236
+- https://github.com/NixOS/nixpkgs/pull/299058
+- https://github.com/NixOS/nixpkgs/pull/299022
+- https://github.com/NixOS/nixpkgs/pull/299015
+- https://github.com/NixOS/nixpkgs/pull/299010
+- https://github.com/NixOS/nixpkgs/pull/299002
+- https://github.com/NixOS/nixpkgs/pull/298996
+- https://github.com/NixOS/nixpkgs/pull/299056
+
+Obviated by other changes:
+- https://github.com/NixOS/nixpkgs/pull/293124

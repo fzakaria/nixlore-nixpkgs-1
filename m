@@ -1,27 +1,27 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: guest additions resize & clipboard fixes
-Date: Tue, 26 Mar 2024 10:25:49 +0000
-Message-ID: <290122.rc1538958230@nixpkgs.nixlore.dev>
-In-Reply-To: <290122.rc1530115386@nixpkgs.nixlore.dev>
-References: <290122@nixpkgs.nixlore.dev> <290122.rc1530115386@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 10:26:51 +0000
+Message-ID: <290122.rc1538959660@nixpkgs.nixlore.dev>
+In-Reply-To: <290122.rc1530118044@nixpkgs.nixlore.dev>
+References: <290122@nixpkgs.nixlore.dev> <290122.rc1530118044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290122#discussion_r1538958230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290122#discussion_r1538959660
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/virtualisation/virtualbox-guest.nix b/nixos/modules/virtualisation/virtualbox-guest.nix
-> @@ -9,6 +9,28 @@ let
+> @@ -67,27 +116,39 @@ in
 > [...]
-> +    # The graphical session may not be ready when starting the service
-> +    # Hence, check if the DISPLAY env var is set, otherwise fail, wait and retry again
-> +    startLimitBurst = 20;
-> +
-> +    unitConfig.ConditionVirtualization = cfg.conditionVirtualization;
-> +
-> +    # Check if the display environment is ready, otherwise fail
-> +    preStart = "${pkgs.bash}/bin/bash -c \"if [ -z $DISPLAY ]; then exit 1; fi\"";
+> -        PATH=${makeBinPath [ pkgs.gnugrep pkgs.which pkgs.xorg.xorgserver.out ]}:$PATH \
+> -          ${kernel.virtualboxGuestAdditions}/bin/VBoxClient-all
+> -      '';
+> -  })]);
+> +  }
+> +    (
+> +      mkIf cfg.clipboard {
+> +        systemd.user.services.virtualboxClientClipboard = mkVirtualBoxUserService "--clipboard";
 
-Do you have a way to reproduce this? If this happens, it's indicative of a deeper ordering issue somewhere.
+`--draganddrop` is still missing?

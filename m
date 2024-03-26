@@ -1,22 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.maestral: 1.8.0 -> 1.9.2, maestral-qt: 1.8.0 -> 1.9.2
-Date: Tue, 26 Mar 2024 09:33:58 +0000
-Message-ID: <298161.c2019936583@nixpkgs.nixlore.dev>
-In-Reply-To: <298161@nixpkgs.nixlore.dev>
-References: <298161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl: 3.8.2 -> 3.8.3
+Date: Tue, 26 Mar 2024 10:00:52 +0000
+Message-ID: <298460.c2020000605@nixpkgs.nixlore.dev>
+In-Reply-To: <298460@nixpkgs.nixlore.dev>
+References: <298460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298161#issuecomment-2019936583
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298460#issuecomment-2020000605
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- maestral (python311Packages.maestral)
-- maestral-gui
-- maestral-gui.dist
-- maestral.dist (python311Packages.maestral.dist)
+https://github.com/NixOS/nixpkgs/pull/299139

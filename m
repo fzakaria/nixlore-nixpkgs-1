@@ -1,52 +1,60 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termusic: 0.7.11 -> 0.9.0
-Date: Tue, 26 Mar 2024 13:07:40 +0000
-Message-ID: <299184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] termusic: 0.7.11 -> 0.9.0
+Date: Tue, 26 Mar 2024 13:07:41 +0000
+Message-ID: <299184.patch.5e9074583781@nixpkgs.nixlore.dev>
+In-Reply-To: <299184@nixpkgs.nixlore.dev>
+References: <299184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299184/commits/5e9074583781c074c6d34b63ee4e6b069a9f7ab7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/tramhao/termusic/compare/v0.7.11...v0.9.0
-
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/298929
-cc: @Airradda
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/termusic/default.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299184
-base-commit: e5920b7b3cfd227a861ca9cea0e8483ea61c8a74
+diff --git a/pkgs/applications/audio/termusic/default.nix b/pkgs/applications/audio/termusic/default.nix
+index 0df3cfcb46b8..c36240558b72 100644
+--- a/pkgs/applications/audio/termusic/default.nix
++++ b/pkgs/applications/audio/termusic/default.nix
+@@ -22,16 +22,26 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "termusic";
+-  version = "0.7.11";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tramhao";
+     repo = "termusic";
+     rev = "v${version}";
+-    hash = "sha256-ykOBXM/WF+zasAt+6mgY2aSFCpGaYcqk+YI7YLM3MWs=";
++    hash = "sha256-FOFZg32hrWpKVsjkMDkiqah7jmUZw0HRWGqOvsN0t8Q=";
+   };
+ 
+-  cargoHash = "sha256-BrOpU0RFdlRXQIMjfHfs/XYIdBCYKFSA+5by/rGzC8Y=";
++  postPatch = ''
++    pushd $cargoDepsCopy/stream-download
++    oldHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
++    substituteInPlace $cargoDepsCopy/stream-download/src/lib.rs \
++      --replace-warn '#![doc = include_str!("../README.md")]' ""
++    substituteInPlace .cargo-checksum.json \
++      --replace $oldHash $(sha256sum src/lib.rs | cut -d " " -f 1)
++    popd
++  '';
++
++  cargoHash = "sha256-r5FOl3Bp3GYhOhvWj/y6FXsuG2wvuFcMcYKBzVBVqiM=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -62,5 +72,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/tramhao/termusic";
+     license = with lib.licenses; [ gpl3Only ];
+     maintainers = with lib.maintainers; [ devhell ];
++    mainProgram = "termusic";
+   };
+ }

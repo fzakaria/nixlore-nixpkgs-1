@@ -1,15 +1,27 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-tray: use buildGoModule
-Date: Tue, 26 Mar 2024 03:40:44 +0000
-Message-ID: <296060.closed.1711424444@nixpkgs.nixlore.dev>
-In-Reply-To: <296060@nixpkgs.nixlore.dev>
-References: <296060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] llvmPackages_18: init
+Date: Tue, 26 Mar 2024 04:17:19 +0000
+Message-ID: <296284.rc1538564596@nixpkgs.nixlore.dev>
+In-Reply-To: <296284.rc1537529602@nixpkgs.nixlore.dev>
+References: <296284@nixpkgs.nixlore.dev> <296284.rc1537529602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296060
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296284#discussion_r1538564596
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/llvm/18/llvm/default.nix b/pkgs/development/compilers/llvm/18/llvm/default.nix
+> @@ -0,0 +1,435 @@
+> [...]
+> +    # However these functions are glibc specific so the test fails:
+> +    #   - https://www.gnu.org/software/gnulib/manual/html_node/roundevenf.html
+> +    #   - https://www.gnu.org/software/gnulib/manual/html_node/roundeven.html
+> +    #
+> +    substituteInPlace test/ExecutionEngine/Interpreter/intrinsics.ll \
+> +      --replace "%roundeven32 = call float @llvm.roundeven.f32(float 0.000000e+00)" "" \
+> +      --replace "%roundeven64 = call double @llvm.roundeven.f64(double 0.000000e+00)" ""
+> +  '' + optionalString (stdenv.isDarwin && stdenv.hostPlatform.isx86) ''
+
+missing the comment why disabled.

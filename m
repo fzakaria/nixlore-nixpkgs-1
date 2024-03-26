@@ -1,19 +1,16 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "Krzysztof Nazarewski" <gpg@kdn.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeModulesClosure: include /lib/firmware/edid
-Date: Tue, 26 Mar 2024 20:40:16 +0000
-Message-ID: <299300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeModulesClosure: include /lib/firmware/edid
+Date: Tue, 26 Mar 2024 20:40:17 +0000
+Message-ID: <299300.patch.7657f1b311e8@nixpkgs.nixlore.dev>
+In-Reply-To: <299300@nixpkgs.nixlore.dev>
+References: <299300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299300/commits/7657f1b311e8c32299684c135d04239692317194
 X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-## Description of changes
-
-this is pulled out of https://github.com/NixOS/nixpkgs/pull/279789 so we can merge it faster (there is surprising number of people interested in EDIDs every few weeks). I am using it in my own configs for weeks/months already.
 
 modules-closure.sh seems to consider everything under
  /lib/firmware to be a kernel module,
@@ -21,37 +18,26 @@ modules-closure.sh seems to consider everything under
  which does not contain kernel modules
 
 fixes #279739
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/kernel/modules-closure.sh | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299300
-base-commit: e19e9bceda53148e8dd6e8f54bf19375e5e60af9
+diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+index 5f61bac751af..678fdb4471bb 100644
+--- a/pkgs/build-support/kernel/modules-closure.sh
++++ b/pkgs/build-support/kernel/modules-closure.sh
+@@ -89,6 +89,14 @@ for module in $(< ~-/closure); do
+     done || :
+ done
+ 
++if test -e lib/firmware/edid ; then
++    echo "lib/firmware/edid found, copying."
++    mkdir -p "$out/lib/firmware"
++    cp -v --no-preserve=mode --recursive --dereference --no-target-directory lib/firmware/edid "$out/lib/firmware/edid"
++else
++    echo "lib/firmware/edid not found, skipping."
++fi
++
+ # copy module ordering hints for depmod
+ cp $kernel/lib/modules/"$version"/modules.order $out/lib/modules/"$version"/.
+ cp $kernel/lib/modules/"$version"/modules.builtin $out/lib/modules/"$version"/.

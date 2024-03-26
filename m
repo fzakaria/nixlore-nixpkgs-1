@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: enable webrtcSupport on riscv
-Date: Tue, 26 Mar 2024 00:28:30 +0000
-Message-ID: <299027.merged.1711412910@nixpkgs.nixlore.dev>
-In-Reply-To: <299027@nixpkgs.nixlore.dev>
-References: <299027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mystmd: 1.1.47 -> 1.1.48
+Date: Tue, 26 Mar 2024 00:30:20 +0000
+Message-ID: <299037.merged.1711413020@nixpkgs.nixlore.dev>
+In-Reply-To: <299037@nixpkgs.nixlore.dev>
+References: <299037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299027
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299037
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f5c3267e6e93e1aabf389c84658f136b1efc53b.
+Merged into master as 8dbdbe089e01e6a5583492f275aa39b57c614113.

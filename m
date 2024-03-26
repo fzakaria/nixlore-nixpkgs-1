@@ -1,30 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Ogen package
-Date: Tue, 26 Mar 2024 17:10:17 +0000
-Message-ID: <299164.rc1539757085@nixpkgs.nixlore.dev>
-In-Reply-To: <299164.patch.360e95fb4803@nixpkgs.nixlore.dev>
-References: <299164@nixpkgs.nixlore.dev> <299164.patch.360e95fb4803@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_koreader_2023.04_=E2=86=92_2024.03.1?=
+Date: Tue, 26 Mar 2024 17:15:31 +0000
+Message-ID: <299211.c2021028005@nixpkgs.nixlore.dev>
+In-Reply-To: <299211@nixpkgs.nixlore.dev>
+References: <299211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299164#discussion_r1539757085
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299211#issuecomment-2021028005
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ogen/default.nix b/pkgs/tools/networking/ogen/default.nix
-> @@ -0,0 +1,25 @@
-> +{
-> +  pkgs,
-> +  lib,
-> +}:
-
-You should import the dependencies directly, not use them via `pkgs`:
-
-```suggestion
-{ buildGoModule
-, fetchFromGitHub
-, lib
-,
-}:
-```
+please test #299251

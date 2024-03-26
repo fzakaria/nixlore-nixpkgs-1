@@ -1,19 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Switch the `pkgs/by-name` check to a separate repository
-Date: Tue, 26 Mar 2024 20:27:08 +0000
-Message-ID: <297901.r1961641467@nixpkgs.nixlore.dev>
-In-Reply-To: <297901@nixpkgs.nixlore.dev>
-References: <297901@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: awscli2
+Date: Tue, 26 Mar 2024 20:32:53 +0000
+Message-ID: <298023.c2021416059@nixpkgs.nixlore.dev>
+In-Reply-To: <298023@nixpkgs.nixlore.dev>
+References: <298023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297901#pullrequestreview-1961641467
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298023#issuecomment-2021416059
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Yeah, let's go x2
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Its arrived in [nixos-unstable](https://nixpk.gs/pr-tracker.html?pr=296007). I think this can be closed now 👍🏻

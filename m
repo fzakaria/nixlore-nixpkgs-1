@@ -1,17 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromedriver,chromium: 123.0.6312.58 -> 123.0.6312.86
-Date: Tue, 26 Mar 2024 23:20:19 +0000
-Message-ID: <299319.r1961930845@nixpkgs.nixlore.dev>
-In-Reply-To: <299319@nixpkgs.nixlore.dev>
-References: <299319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itsycal: init at 0.15.3
+Date: Tue, 26 Mar 2024 23:21:30 +0000
+Message-ID: <299294.c2021628752@nixpkgs.nixlore.dev>
+In-Reply-To: <299294@nixpkgs.nixlore.dev>
+References: <299294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299319#pullrequestreview-1961930845
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299294#issuecomment-2021628752
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sounds good, let's keep it as is.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Btw, seems like the package introduced in #299032 doesn't have an entry in `all-packages.nix`? Also, it's using `fetchurl`.

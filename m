@@ -1,39 +1,17 @@
-From: "mrozycki" <mrozycki@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_libtorch-bin_2.0.0_=E2=86=92_2.2.1?=
-Date: Tue, 26 Mar 2024 21:52:26 +0000
-Message-ID: <299311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itsycal: init at 0.15.3
+Date: Tue, 26 Mar 2024 21:52:31 +0000
+Message-ID: <299294.c2021535889@nixpkgs.nixlore.dev>
+In-Reply-To: <299294@nixpkgs.nixlore.dev>
+References: <299294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299311
-X-GitHub-Login: mrozycki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299294#issuecomment-2021535889
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: libtorch-bin
-- Latest released version: 2.2.1
+> The eval bug was fixed in #299288
 
-- Current version on the unstable channel: 2.0.0
-- Current version on the stable/release channel: 2.0.0
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@junjihashimoto
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
-libtorch 2.2.1 has a version for aarch64-darwin-cpu, while the current version on the unstable channel does not. I am specifically after Apple silicon mac support, so it's important for me that the aarch64-darwin version is added.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299311
+Oh, nice I thought I did something wrong glad it was fix this fast as well! I guess you could ping OfBerg to eval it again, good to know for the future!

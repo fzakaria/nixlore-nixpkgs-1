@@ -1,52 +1,58 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stratisd: use --replace-fail flag on substitute{,InPlace}
-Date: Tue, 26 Mar 2024 17:27:35 +0000
-Message-ID: <299254.patch.5c773ed76dec@nixpkgs.nixlore.dev>
-In-Reply-To: <299254@nixpkgs.nixlore.dev>
-References: <299254@nixpkgs.nixlore.dev>
+Subject: Documentation: changelog targeting contributors
+Date: Tue, 26 Mar 2024 17:28:44 +0000
+Message-ID: <299255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299254/commits/5c773ed76decaa6b16d726c0ee8cddd1d9147bbb
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299255
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/stratisd/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Problem
 
-diff --git a/pkgs/tools/filesystems/stratisd/default.nix b/pkgs/tools/filesystems/stratisd/default.nix
-index 7582d40b8f3f..0f585f631878 100644
---- a/pkgs/tools/filesystems/stratisd/default.nix
-+++ b/pkgs/tools/filesystems/stratisd/default.nix
-@@ -43,14 +43,14 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace udev/61-stratisd.rules \
--      --replace stratis-base32-decode "$out/lib/udev/stratis-base32-decode" \
--      --replace stratis-str-cmp       "$out/lib/udev/stratis-str-cmp"
-+      --replace-fail stratis-base32-decode "$out/lib/udev/stratis-base32-decode" \
-+      --replace-fail stratis-str-cmp       "$out/lib/udev/stratis-str-cmp"
- 
-     substituteInPlace systemd/stratis-fstab-setup \
--      --replace stratis-min           "$out/bin/stratis-min" \
--      --replace systemd-ask-password  "${systemd}/bin/systemd-ask-password" \
--      --replace sleep                 "${coreutils}/bin/sleep" \
--      --replace udevadm               "${systemd}/bin/udevadm"
-+      --replace-fail stratis-min           "$out/bin/stratis-min" \
-+      --replace-fail systemd-ask-password  "${systemd}/bin/systemd-ask-password" \
-+      --replace-fail sleep                 "${coreutils}/bin/sleep" \
-+      --replace-fail udevadm               "${systemd}/bin/udevadm"
-   '';
- 
-   nativeBuildInputs = [
-@@ -101,7 +101,7 @@ stdenv.mkDerivation rec {
-     mkdir -p "$initrd/lib/systemd/system"
-     substitute "$out/lib/dracut/modules.d/90stratis/stratisd-min.service" \
-       "$initrd/lib/systemd/system/stratisd-min.service" \
--      --replace mkdir "${coreutils}/bin/mkdir"
-+      --replace-fail mkdir "${coreutils}/bin/mkdir"
-     mkdir -p "$initrd/lib/udev/rules.d"
-     cp udev/61-stratisd.rules "$initrd/lib/udev/rules.d"
-     rm -r "$out/lib/dracut"
+People often propose modifications to the package and module structure and contribution guidelines. However, even if such a proposal is adopted, many contributors still won't know about it until some committers keep mentioning changes to them. Some major changes have corresponding RFCs, which is better in this case. Otherwise, we often need to explain it repeatedly.
+
+Here are some historical or ongoing modifications that might fall into this category:
+
+> NOTE: This is not a reliable source. This is just a list of things that I remembered. If you want to know the progress of these changes, please search the relevant issues yourself.
+
+1. Enforcing `by-name` directory structure for new packages
+2. Manually adding `mainProgram` in `meta` field
+3. Discouraging nested and toplevel `with`, especially `meta = with lib; {` which was written in nearly every package
+4. Advocating `mkDerivation (finalAttrs: {` instead of `mkDerivation rec {`
+5. Using `pyproject` instead of `format` in python packaging
+6. Advocating `fetchpatch2` instead of `fetchpatch` (?)
+7. Adding `strictDeps = true;` where possible (Seems not continued?)
+
+## Proposal
+
+1. After a proposal is fully discussed and consensus is reached, add an explanation about the content of the modification, the reason, possible regression and workarounds, and the planned treatment of existing packages/modules in the changelog. Each piece of content should still be sorted by the time when the PR that modified the changelog was proposed.
+
+2. Remind all contributors in the PR template that they should check out the changelog regularly.
+
+3. Adding the changelog should indicate that the modification proposal has been approved. Before this, we should not do treewide modifications to packages/modules, modify the documentation, or request related changes to other people's PRs. However, the process of modifying the basic building functions and documentation can be completed at the same time as the process of modifying the changelog.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299255

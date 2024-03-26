@@ -1,181 +1,49 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] steampipe: move to pkgs/by-name
-Date: Tue, 26 Mar 2024 09:08:51 +0000
-Message-ID: <299130.patch.e766848d816c@nixpkgs.nixlore.dev>
-In-Reply-To: <299130@nixpkgs.nixlore.dev>
-References: <299130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntfy-sh: 2.9.0 -> 2.10.0
+Date: Tue, 26 Mar 2024 09:09:04 +0000
+Message-ID: <299131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299130/commits/e766848d816c0e3fef8643000e30008dd8d92960
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299131
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/steampipe/package.nix | 67 +++++++++++++++++++++++++++
- pkgs/tools/misc/steampipe/default.nix | 67 ---------------------------
- pkgs/top-level/all-packages.nix       |  2 -
- 3 files changed, 67 insertions(+), 69 deletions(-)
- create mode 100644 pkgs/by-name/st/steampipe/package.nix
- delete mode 100644 pkgs/tools/misc/steampipe/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/st/steampipe/package.nix b/pkgs/by-name/st/steampipe/package.nix
-new file mode 100644
-index 000000000000..d14aed0d376d
---- /dev/null
-+++ b/pkgs/by-name/st/steampipe/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  lib,
-+  nix-update-script,
-+  stdenv,
-+  steampipe,
-+  testers,
-+}:
-+
-+buildGoModule rec {
-+  pname = "steampipe";
-+  version = "0.22.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "turbot";
-+    repo = "steampipe";
-+    rev = "v${version}";
-+    hash = "sha256-Oz1T9koeXnmHc5oru1apUtmhhvKi/gAtg/Hb7HKkkP0=";
-+  };
-+
-+  vendorHash = "sha256-U0BeGCRLjL56ZmVKcKqrrPTCXpShJzJq5/wnXDKax6g=";
-+  proxyVendor = true;
-+
-+  patchPhase = ''
-+    runHook prePatch
-+    # Patch test that relies on looking up homedir in user struct to prefer ~
-+    substituteInPlace pkg/steampipeconfig/shared_test.go \
-+      --replace 'filehelpers "github.com/turbot/go-kit/files"' "" \
-+      --replace 'filepaths.SteampipeDir, _ = filehelpers.Tildefy("~/.steampipe")' 'filepaths.SteampipeDir = "~/.steampipe"';
-+    runHook postPatch
-+  '';
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  # panic: could not create backups directory: mkdir /var/empty/.steampipe: operation not permitted
-+  doCheck = !stdenv.isDarwin;
-+
-+  postInstall = ''
-+    INSTALL_DIR=$(mktemp -d)
-+    installShellCompletion --cmd steampipe \
-+      --bash <($out/bin/steampipe --install-dir $INSTALL_DIR completion bash) \
-+      --fish <($out/bin/steampipe --install-dir $INSTALL_DIR completion fish) \
-+      --zsh <($out/bin/steampipe --install-dir $INSTALL_DIR completion zsh)
-+  '';
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      command = "${lib.getExe steampipe} --version";
-+      package = steampipe;
-+      version = "v${version}";
-+    };
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://steampipe.io/";
-+    description = "select * from cloud;";
-+    license = licenses.agpl3Only;
-+    mainProgram = "steampipe";
-+    maintainers = with maintainers; [ hardselius ];
-+    changelog = "https://github.com/turbot/steampipe/blob/v${version}/CHANGELOG.md";
-+  };
-+}
-diff --git a/pkgs/tools/misc/steampipe/default.nix b/pkgs/tools/misc/steampipe/default.nix
-deleted file mode 100644
-index d14aed0d376d..000000000000
---- a/pkgs/tools/misc/steampipe/default.nix
-+++ /dev/null
-@@ -1,67 +0,0 @@
--{
--  buildGoModule,
--  fetchFromGitHub,
--  installShellFiles,
--  lib,
--  nix-update-script,
--  stdenv,
--  steampipe,
--  testers,
--}:
--
--buildGoModule rec {
--  pname = "steampipe";
--  version = "0.22.1";
--
--  src = fetchFromGitHub {
--    owner = "turbot";
--    repo = "steampipe";
--    rev = "v${version}";
--    hash = "sha256-Oz1T9koeXnmHc5oru1apUtmhhvKi/gAtg/Hb7HKkkP0=";
--  };
--
--  vendorHash = "sha256-U0BeGCRLjL56ZmVKcKqrrPTCXpShJzJq5/wnXDKax6g=";
--  proxyVendor = true;
--
--  patchPhase = ''
--    runHook prePatch
--    # Patch test that relies on looking up homedir in user struct to prefer ~
--    substituteInPlace pkg/steampipeconfig/shared_test.go \
--      --replace 'filehelpers "github.com/turbot/go-kit/files"' "" \
--      --replace 'filepaths.SteampipeDir, _ = filehelpers.Tildefy("~/.steampipe")' 'filepaths.SteampipeDir = "~/.steampipe"';
--    runHook postPatch
--  '';
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  ldflags = [ "-s" "-w" ];
--
--  # panic: could not create backups directory: mkdir /var/empty/.steampipe: operation not permitted
--  doCheck = !stdenv.isDarwin;
--
--  postInstall = ''
--    INSTALL_DIR=$(mktemp -d)
--    installShellCompletion --cmd steampipe \
--      --bash <($out/bin/steampipe --install-dir $INSTALL_DIR completion bash) \
--      --fish <($out/bin/steampipe --install-dir $INSTALL_DIR completion fish) \
--      --zsh <($out/bin/steampipe --install-dir $INSTALL_DIR completion zsh)
--  '';
--
--  passthru = {
--    tests.version = testers.testVersion {
--      command = "${lib.getExe steampipe} --version";
--      package = steampipe;
--      version = "v${version}";
--    };
--    updateScript = nix-update-script { };
--  };
--
--  meta = with lib; {
--    homepage = "https://steampipe.io/";
--    description = "select * from cloud;";
--    license = licenses.agpl3Only;
--    mainProgram = "steampipe";
--    maintainers = with maintainers; [ hardselius ];
--    changelog = "https://github.com/turbot/steampipe/blob/v${version}/CHANGELOG.md";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31b97fc21e1c..4d5db66f9882 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6333,8 +6333,6 @@ with pkgs;
- 
-   statserial = callPackage ../tools/misc/statserial { };
- 
--  steampipe = callPackage ../tools/misc/steampipe { };
--
-   step-ca = callPackage ../tools/security/step-ca {
-     inherit (darwin.apple_sdk.frameworks) PCSC;
-   };
+https://github.com/binwiederhier/ntfy/releases/tag/v2.10.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299131
+base-commit: fa1c6edd0b6416ca126e141325c5d16febc5ee1c

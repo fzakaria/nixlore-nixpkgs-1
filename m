@@ -1,38 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python311Packages.papermill: disable failing test
-Date: Tue, 26 Mar 2024 15:31:57 +0000
-Message-ID: <299223.patch.91b95f5b1eff@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python311Packages.hid-parser: test with pytest 7
+Date: Tue, 26 Mar 2024 15:31:58 +0000
+Message-ID: <299223.patch.4607bde20282@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/91b95f5b1eff9a00a309e1f00937c31abe38497c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/4607bde2028226993d03fc52c7956d9f74a1f6c1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/papermill/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/hid-parser/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/papermill/default.nix b/pkgs/development/python-modules/papermill/default.nix
-index 6124b14b4b93..5f29603ff217 100644
---- a/pkgs/development/python-modules/papermill/default.nix
-+++ b/pkgs/development/python-modules/papermill/default.nix
-@@ -91,11 +91,10 @@ buildPythonPackage rec {
-     "papermill"
+diff --git a/pkgs/development/python-modules/hid-parser/default.nix b/pkgs/development/python-modules/hid-parser/default.nix
+index 15b7f3c587f3..dc0bbb433fd1 100644
+--- a/pkgs/development/python-modules/hid-parser/default.nix
++++ b/pkgs/development/python-modules/hid-parser/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , setuptools
+-, pytestCheckHook
++, pytest7CheckHook
+ , hypothesis
+ }:
+ 
+@@ -21,14 +21,10 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
++    pytest7CheckHook
+     hypothesis
    ];
  
 -  pytestFlagsArray = [
 -    "-W" "ignore::pytest.PytestRemovedIn8Warning"
 -  ];
 -
--  disabledTests = lib.optionals stdenv.isDarwin [
-+  disabledTests = [
-+    # pytest 8 compat
-+    "test_read_with_valid_file_extension"
-+  ] ++ lib.optionals stdenv.isDarwin [
-     # might fail due to the sandbox
-     "test_end2end_autosave_slow_notebook"
-   ];
+   pythonImportsCheck = [ "hid_parser" ];
+ 
+   meta = with lib; {

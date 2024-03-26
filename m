@@ -1,49 +1,128 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] expat: apply patch CVE-2024-28757
-Date: Tue, 26 Mar 2024 21:23:03 +0000
-Message-ID: <299306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] expat: apply patch CVE-2024-28757
+Date: Tue, 26 Mar 2024 21:23:04 +0000
+Message-ID: <299306.patch.65637e94c4ce@nixpkgs.nixlore.dev>
+In-Reply-To: <299306@nixpkgs.nixlore.dev>
+References: <299306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299306/commits/65637e94c4ce7246738591fb9c2d0549ca8734cd
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Patch has been backported directly from upstream source repository.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/expat/CVE-2024-28757.patch      | 86 +++++++++++++++++++
+ pkgs/development/libraries/expat/default.nix  |  4 +
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/development/libraries/expat/CVE-2024-28757.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299306
-base-commit: 74b94428b013aeeb99809cb6f9782d96ddf517d9
+diff --git a/pkgs/development/libraries/expat/CVE-2024-28757.patch b/pkgs/development/libraries/expat/CVE-2024-28757.patch
+new file mode 100644
+index 000000000000..413b29a0cd50
+--- /dev/null
++++ b/pkgs/development/libraries/expat/CVE-2024-28757.patch
+@@ -0,0 +1,86 @@
++From c645f5996f3a8cff10606182a8031d3c3ade6ea3 Mon Sep 17 00:00:00 2001
++From: Sebastian Pipping <sebastian@pipping.org>
++Date: Sun, 3 Mar 2024 02:19:58 +0100
++Subject: [PATCH 1/2] lib/xmlparse.c: Reject directly recursive parameter
++ entities
++
++(cherry picked from commit a4c86a395ee447c59175c762af3d17f7107b2261)
++---
++ lib/xmlparse.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/lib/xmlparse.c b/lib/xmlparse.c
++index b6c2eca9..2858946d 100644
++--- a/lib/xmlparse.c
+++++ b/lib/xmlparse.c
++@@ -6139,7 +6139,7 @@ storeEntityValue(XML_Parser parser, const ENCODING *enc,
++           dtd->keepProcessing = dtd->standalone;
++           goto endEntityValue;
++         }
++-        if (entity->open) {
+++        if (entity->open || (entity == parser->m_declEntity)) {
++           if (enc == parser->m_encoding)
++             parser->m_eventPtr = entityTextPtr;
++           result = XML_ERROR_RECURSIVE_ENTITY_REF;
++-- 
++2.44.0
++
++
++From b2170839eab38624df1d9842d738e4a2b6a08a2b Mon Sep 17 00:00:00 2001
++From: Sebastian Pipping <sebastian@pipping.org>
++Date: Mon, 4 Mar 2024 23:49:06 +0100
++Subject: [PATCH 2/2] lib/xmlparse.c: Detect billion laughs attack with
++ isolated external parser
++
++When parsing DTD content with code like ..
++
++  XML_Parser parser = XML_ParserCreate(NULL);
++  XML_Parser ext_parser = XML_ExternalEntityParserCreate(parser, NULL, NULL);
++  enum XML_Status status = XML_Parse(ext_parser, doc, (int)strlen(doc), XML_TRUE);
++
++.. there are 0 bytes accounted as direct input and all input from `doc` accounted
++as indirect input.  Now function accountingGetCurrentAmplification cannot calculate
++the current amplification ratio as "(direct + indirect) / direct", and it did refuse
++to divide by 0 as one would expect, but it returned 1.0 for this case to indicate
++no amplification over direct input.  As a result, billion laughs attacks from
++DTD-only input were not detected with this isolated way of using an external parser.
++
++The new approach is to assume direct input of length not 0 but 22 -- derived from
++ghost input "<!ENTITY a SYSTEM 'b'>", the shortest possible way to include an external
++DTD --, and do the usual "(direct + indirect) / direct" math with "direct := 22".
++
++GitHub issue #839 has more details on this issue and its origin in ClusterFuzz
++finding 66812.
++
++(cherry picked from commit 1d50b80cf31de87750103656f6eb693746854aa8)
++---
++ lib/xmlparse.c | 6 +++++-
++ 1 file changed, 5 insertions(+), 1 deletion(-)
++
++diff --git a/lib/xmlparse.c b/lib/xmlparse.c
++index 2858946d..9458b092 100644
++--- a/lib/xmlparse.c
+++++ b/lib/xmlparse.c
++@@ -7655,6 +7655,8 @@ copyString(const XML_Char *s, const XML_Memory_Handling_Suite *memsuite) {
++ 
++ static float
++ accountingGetCurrentAmplification(XML_Parser rootParser) {
+++  //                                          1.........1.........12 => 22
+++  const size_t lenOfShortestInclude = sizeof("<!ENTITY a SYSTEM 'b'>") - 1;
++   const XmlBigCount countBytesOutput
++       = rootParser->m_accounting.countBytesDirect
++         + rootParser->m_accounting.countBytesIndirect;
++@@ -7662,7 +7664,9 @@ accountingGetCurrentAmplification(XML_Parser rootParser) {
++       = rootParser->m_accounting.countBytesDirect
++             ? (countBytesOutput
++                / (float)(rootParser->m_accounting.countBytesDirect))
++-            : 1.0f;
+++            : ((lenOfShortestInclude
+++                + rootParser->m_accounting.countBytesIndirect)
+++               / (float)lenOfShortestInclude);
++   assert(! rootParser->m_parentParser);
++   return amplificationFactor;
++ }
++-- 
++2.44.0
++
+diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
+index ac6e9bfdc386..d55addc41cc1 100644
+--- a/pkgs/development/libraries/expat/default.nix
++++ b/pkgs/development/libraries/expat/default.nix
+@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1gnwihpfz4x18rwd6cbrdggmfqjzwsdfh1gpmc0ph21c4gq2097g";
+   };
+ 
++  patches = [
++    ./CVE-2024-28757.patch
++  ];
++
+   strictDeps = true;
+ 
+   outputs = [ "out" "dev" ]; # TODO: fix referrers

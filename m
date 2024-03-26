@@ -1,31 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] python311Packages.chart-studio: fix hash
-Date: Tue, 26 Mar 2024 15:32:43 +0000
-Message-ID: <299223.patch.34c24ad3c178@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python311Packages.awswrangler: relax packaging constraint
+Date: Tue, 26 Mar 2024 15:32:44 +0000
+Message-ID: <299223.patch.729d8031257e@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/34c24ad3c178092e674fb413505d8f4ad4e85439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/729d8031257e18718820d0af80b048d69018f5fc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chart-studio/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/awswrangler/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/chart-studio/default.nix b/pkgs/development/python-modules/chart-studio/default.nix
-index 998174d6ccbb..4f78d8728120 100644
---- a/pkgs/development/python-modules/chart-studio/default.nix
-+++ b/pkgs/development/python-modules/chart-studio/default.nix
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "plotly";
-     repo = "plotly.py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LSZGaefxQC6h9VAJ2wgZyaQPR6vs0wrp2oxd51I3pL8=";
-+    hash = "sha256-i//LKTNmoIrusBnpfSGc9cDijPxg/dY/7fumV3kfTAY=";
-   };
+diff --git a/pkgs/development/python-modules/awswrangler/default.nix b/pkgs/development/python-modules/awswrangler/default.nix
+index 7cd356214d56..17453da82d32 100644
+--- a/pkgs/development/python-modules/awswrangler/default.nix
++++ b/pkgs/development/python-modules/awswrangler/default.nix
+@@ -19,6 +19,7 @@
+ , pyparsing
+ , pytestCheckHook
+ , pythonOlder
++, pythonRelaxDepsHook
+ , redshift-connector
+ , requests-aws4auth
+ }:
+@@ -39,6 +40,11 @@ buildPythonPackage rec {
  
-   sourceRoot = "${src.name}/packages/python/chart-studio";
+   nativeBuildInputs = [
+     poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "packaging"
+   ];
+ 
+   propagatedBuildInputs = [

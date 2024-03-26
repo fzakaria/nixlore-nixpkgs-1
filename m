@@ -1,17 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kshutdown: init at 5.91-beta
-Date: Tue, 26 Mar 2024 11:01:02 +0000
-Message-ID: <298729.r1959992127@nixpkgs.nixlore.dev>
-In-Reply-To: <298729@nixpkgs.nixlore.dev>
-References: <298729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fix slither-analyzer by upgrading its python dependencies | slither-analyzer: 0.10.1 -> 0.10.2
+Date: Tue, 26 Mar 2024 12:02:42 +0000
+Message-ID: <298687.c2020242402@nixpkgs.nixlore.dev>
+In-Reply-To: <298687@nixpkgs.nixlore.dev>
+References: <298687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298729#pullrequestreview-1959992127
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298687#issuecomment-2020242402
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Lastly, we will be deprecating all the kf5/plasma5 soonish, so I would just build this for plasma6.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3699

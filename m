@@ -1,32 +1,28 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsocks: init at 1.0.4
-Date: Tue, 26 Mar 2024 06:09:15 +0000
-Message-ID: <296852.rc1538640186@nixpkgs.nixlore.dev>
-In-Reply-To: <296852.rc1538121539@nixpkgs.nixlore.dev>
-References: <296852@nixpkgs.nixlore.dev> <296852.rc1538121539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {wayfire, wayfire-plugins-extra}: 0.8.0 -> 0.8.1; wayfirePlugins.{focus-request,wayfire-shadows,wwp-switcher}: init
+Date: Tue, 26 Mar 2024 10:46:04 +0000
+Message-ID: <296824.rc1538992244@nixpkgs.nixlore.dev>
+In-Reply-To: <296824.rc1537783306@nixpkgs.nixlore.dev>
+References: <296824@nixpkgs.nixlore.dev> <296824.rc1537783306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852#discussion_r1538640186
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296824#discussion_r1538992244
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/microsocks.nix b/nixos/modules/services/networking/microsocks.nix
-> @@ -0,0 +1,140 @@
+> diff --git a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
+> @@ -52,12 +38,23 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +        NoNewPrivileges = true;
-> +        ProtectSystem = "strict";
-> +        ProtectHome = true;
-> +        ProtectKernelModules = true;
-> +        ProtectKernelTunables = true;
-> +        PrivateDevices = true;
-> +        RestrictSUIDSGID = true;
-> +        RestrictNamespaces = ["uts" "ipc" "pid" "user" "cgroup"];
+>      xcbutilwm
+>      gtkmm3
+>      gtk-layer-shell
+>    ];
+>  
+> -  mesonFlags = [ "--sysconfdir /etc" ];
+> +  mesonFlags = [
+> +    # plugins in submodule, packaged individually
 
-A formatter would be nice. All the nits you've identified are table stakes for any formatter.
-
-It's quite a shame that [Alejandra](https://github.com/kamadorueda/alejandra)
-isn't formatting how you'd like since it seems to be the most common formatter. 
-
-Anyways I'll fix them up.
+Actually they have never been compiled before，so `buildInputs` should not need to be cleaned up
+https://github.com/WayfireWM/wayfire-plugins-extra/blob/master/meson_options.txt

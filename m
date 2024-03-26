@@ -1,21 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltatouch: init at 1.4.0
-Date: Mon, 25 Mar 2024 18:33:21 +0000
-Message-ID: <289642.r1958500400@nixpkgs.nixlore.dev>
-In-Reply-To: <289642@nixpkgs.nixlore.dev>
-References: <289642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gitbutler: init at 0.10.11
+Date: Tue, 26 Mar 2024 05:31:33 +0000
+Message-ID: <289664.c2019427384@nixpkgs.nixlore.dev>
+In-Reply-To: <289664@nixpkgs.nixlore.dev>
+References: <289664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289642#pullrequestreview-1958500400
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289664#issuecomment-2019427384
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works well with the hints. I didn't test translations etc though.
-
-Selecting the Suru icon theme in qt5ct was not necessary btw.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Sorry for the long silence, I'll update this PR shortly. Thanks everyone!

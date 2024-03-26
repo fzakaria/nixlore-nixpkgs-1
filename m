@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dust: 0.9.0 -> 1.0.0
-Date: Tue, 26 Mar 2024 21:43:54 +0000
-Message-ID: <299050.c2021525687@nixpkgs.nixlore.dev>
-In-Reply-To: <299050@nixpkgs.nixlore.dev>
-References: <299050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ffmpeg: some clean up of nvidia stuff and some general improvements
+Date: Tue, 26 Mar 2024 21:58:13 +0000
+Message-ID: <299009.r1961814278@nixpkgs.nixlore.dev>
+In-Reply-To: <299009@nixpkgs.nixlore.dev>
+References: <299009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299050#issuecomment-2021525687
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299009#pullrequestreview-1961814278
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you be interested in taking over maintainer-ship for this package? You could replace my handle with yours in `lib.maintainers`, I don't have a lot of time to maintain packages recently :)
+Approved.
+
+Diff LGTM
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

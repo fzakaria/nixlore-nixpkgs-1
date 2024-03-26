@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.duo-client: 5.2.0 -> 5.3.0
-Date: Tue, 26 Mar 2024 15:11:31 +0000
-Message-ID: <299126.merged.1711465891@nixpkgs.nixlore.dev>
-In-Reply-To: <299126@nixpkgs.nixlore.dev>
-References: <299126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python311Packages.llama-index-legacy: 0.10.22 -> 0.9.48
+Date: Tue, 26 Mar 2024 15:12:17 +0000
+Message-ID: <299110.merged.1711465937@nixpkgs.nixlore.dev>
+In-Reply-To: <299110@nixpkgs.nixlore.dev>
+References: <299110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 994e8b66dde3ddfa32f3eeb7b0893f32d6a1dc06.
+Merged into master as bc50837c0ef04954cdb89961042f11acafc43dd0.

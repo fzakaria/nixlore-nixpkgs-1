@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.scalene: init at 1.5.38
-Date: Tue, 26 Mar 2024 17:09:37 +0000
-Message-ID: <293107.c2021011261@nixpkgs.nixlore.dev>
-In-Reply-To: <293107@nixpkgs.nixlore.dev>
-References: <293107@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_roon-server_2.0-1272_=E2=86=92_2.0-1368?=
+Date: Tue, 26 Mar 2024 17:45:30 +0000
+Message-ID: <293281.c2021092583@nixpkgs.nixlore.dev>
+In-Reply-To: <293281@nixpkgs.nixlore.dev>
+References: <293281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293107#issuecomment-2021011261
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293281#issuecomment-2021092583
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Hi Robert, are you available to complete the review?
+done in https://github.com/NixOS/nixpkgs/pull/295971

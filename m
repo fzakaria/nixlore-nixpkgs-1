@@ -1,15 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] organicmaps: 2024.03.05-4 -> 2024.03.18-5
-Date: Tue, 26 Mar 2024 14:38:56 +0000
-Message-ID: <297251.merged.1711463936@nixpkgs.nixlore.dev>
-In-Reply-To: <297251@nixpkgs.nixlore.dev>
-References: <297251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages/aliases: init
+Date: Tue, 26 Mar 2024 15:10:40 +0000
+Message-ID: <297218.r1960743684@nixpkgs.nixlore.dev>
+In-Reply-To: <297218@nixpkgs.nixlore.dev>
+References: <297218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297251
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297218#pullrequestreview-1960743684
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3117888b2345bef331f46e9ea1c5feb07c6829f0.
+Approved.
+
+I buy the arguments in this thread, especially those about ofBorg making this pattern a necessity.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

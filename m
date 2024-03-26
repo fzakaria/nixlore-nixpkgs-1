@@ -1,64 +1,45 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mousecape: init at 1813
-Date: Tue, 26 Mar 2024 17:08:06 +0000
-Message-ID: <299249.patch.c9943c1bda2f@nixpkgs.nixlore.dev>
-In-Reply-To: <299249@nixpkgs.nixlore.dev>
-References: <299249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] treewide: gate `elfutils` on `lib.meta.availableOn stdenv.hostPlatform elfutils`
+Date: Tue, 26 Mar 2024 17:11:04 +0000
+Message-ID: <299250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299249/commits/c9943c1bda2f1e161be4d97de6db1a512ea2bb9f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299250
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 539f801b60e34a7871d8b46872a64e2107ef9593)
----
- pkgs/os-specific/darwin/mousecape/default.nix | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/mousecape/default.nix
+## Description of changes
 
-diff --git a/pkgs/os-specific/darwin/mousecape/default.nix b/pkgs/os-specific/darwin/mousecape/default.nix
-new file mode 100644
-index 000000000000..39ee1e5ca072
---- /dev/null
-+++ b/pkgs/os-specific/darwin/mousecape/default.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, unzip
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "mousecape";
-+  version = "1813";
-+
-+  src = fetchurl {
-+    url = "https://github.com/alexzielenski/Mousecape/releases/download/${finalAttrs.version}/Mousecape_${finalAttrs.version}.zip";
-+    hash = "sha256-lp7HFGr1J+iQCUWVDplF8rFcTrGf+DX4baYzLsUi/9I=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    mv Mousecape.app $out/Applications
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "A cursor manager for macOS built using private, nonintrusive CoreGraphics APIs";
-+    homepage = "https://github.com/alexzielenski/Mousecape";
-+    license = with lib; licenses.free;
-+    maintainers = with lib; with maintainers; [ DontEatOreo ];
-+    platforms = with lib; platforms.darwin;
-+    sourceProvenance = with lib; with sourceTypes; [ binaryNativeCode ];
-+  };
-+})
-+
+In #298177, @alyssais pointed out that:
+
+> `stdenv.isLinux` is not a sufficient check for whether `elfutils` is supported, because it's not supported on static Linux.
+
+I went through every mention of elfutils and any that were gated on `stdenv.isLinux` are moved to 
+
+1. `lib.meta.availableOn stdenv.hostPlatform elfutils` (if in `buildInputs`) 
+2. `lib.meta.availableOn stdenv.buildPlatform elfutils` (if in `nativeBuildInputs`)
+
+... just as #298177 did for `glib`.
+
+There are many other ungated uses of `elfutils`, and I didn't touch those.
+
+I've targeted staging for this PR out of an abundance of caution, though it ought to be a pure refactor.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299250
+base-commit: 44f4ca9ce45042cf6cdaa2f89fc19844f40c12cd

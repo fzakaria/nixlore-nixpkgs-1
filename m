@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_fahclient_8.3.1_=E2=86=92_8.3.3?=
-Date: Tue, 26 Mar 2024 17:50:22 +0000
-Message-ID: <286705.closed.1711475422@nixpkgs.nixlore.dev>
-In-Reply-To: <286705@nixpkgs.nixlore.dev>
-References: <286705@nixpkgs.nixlore.dev>
+Subject: Re: Move `nixpkgs-check-by-name` to a separate repository
+Date: Tue, 26 Mar 2024 21:03:08 +0000
+Message-ID: <286559.closed.1711486988@nixpkgs.nixlore.dev>
+In-Reply-To: <286559@nixpkgs.nixlore.dev>
+References: <286559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286705
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286559
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

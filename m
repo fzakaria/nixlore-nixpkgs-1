@@ -1,32 +1,34 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Avoid top-level `with ...;` in pkgs/development/tools/headache/default.nix
-Date: Tue, 26 Mar 2024 01:05:34 +0000
-Message-ID: <299056.patch.781ad969ff14@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Avoid top-level `with ...;` in pkgs/development/interpreters/eff/default.nix
+Date: Tue, 26 Mar 2024 01:05:35 +0000
+Message-ID: <299056.patch.a3d4442cdf7e@nixpkgs.nixlore.dev>
 In-Reply-To: <299056@nixpkgs.nixlore.dev>
 References: <299056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299056/commits/781ad969ff14922c2a00a980722a21eb4cdff6a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299056/commits/a3d4442cdf7e02ce37d161dfffb1ab319d295f69
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/headache/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/eff/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/headache/default.nix b/pkgs/development/tools/headache/default.nix
-index 52e7da939b22..5781a8a54c18 100644
---- a/pkgs/development/tools/headache/default.nix
-+++ b/pkgs/development/tools/headache/default.nix
-@@ -1,6 +1,8 @@
- { lib, fetchFromGitHub, nix-update-script, ocamlPackages }:
+diff --git a/pkgs/development/interpreters/eff/default.nix b/pkgs/development/interpreters/eff/default.nix
+index 3ef2831a72e8..db815c281609 100644
+--- a/pkgs/development/interpreters/eff/default.nix
++++ b/pkgs/development/interpreters/eff/default.nix
+@@ -1,6 +1,10 @@
+ { lib, fetchFromGitHub, ocamlPackages }:
  
--with ocamlPackages;
+-with ocamlPackages; buildDunePackage rec {
 +let
-+  inherit (ocamlPackages) buildDunePackage camomile;
++  inherit (ocamlPackages) buildDunePackage js_of_ocaml menhir;
 +in
++
++buildDunePackage rec {
+   pname = "eff";
+   version = "5.1";
  
- buildDunePackage rec {
-   pname = "headache";

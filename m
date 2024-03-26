@@ -1,65 +1,67 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: steampipe
-Date: Tue, 26 Mar 2024 08:50:39 +0000
-Message-ID: <299117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.pcre-heavy: unbreak for ghc9.8
+Date: Tue, 26 Mar 2024 08:54:07 +0000
+Message-ID: <299118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299117
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299118
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build *steampipe*
-
-### Build log
+Currently `pcre-heavy` fails with this error:
 ```
-these 2 derivations will be built:
-  /nix/store/wyf4h6qdm515kyldlbrj16zbnza3y6dp-steampipe-0.22.1-go-modules.drv
-  /nix/store/0r0km7qdb51czbb3yc25f117rlycwgx1-steampipe-0.22.1.drv
-building '/nix/store/wyf4h6qdm515kyldlbrj16zbnza3y6dp-steampipe-0.22.1-go-modules.drv'...
-Running phase: unpackPhase
-unpacking source archive /nix/store/7qrxkf1djvza1bf5d4nacn9xbv4s2wcx-source
-source root is source
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-Running phase: buildPhase
-Running phase: installPhase
-error: hash mismatch in fixed-output derivation '/nix/store/wyf4h6qdm515kyldlbrj16zbnza3y6dp-steampipe-0.22.1-go-modules.drv':
-         specified: sha256-jC77z/1EerJSMK75np9R5kX+cLzTh55cFFlliAXASEw=
-            got:    sha256-U0BeGCRLjL56ZmVKcKqrrPTCXpShJzJq5/wnXDKax6g=
-error: 1 dependencies of derivation '/nix/store/0r0km7qdb51czbb3yc25f117rlycwgx1-steampipe-0.22.1.drv' failed to build
+Running phase: checkPhase
+Running 1 test suites...
+Test suite examples: RUNNING...
+library/Text/Regex/PCRE/Heavy.hs:123: failure in expression `head $ scan [re|\s*entry (\d+) (\w+)\s*&?|] (" entry 1 hello  &entry 2 hi" :: String)'
+expected: (" entry 1 hello  &",["1","hello"])
+ but got:
+          ^
+          <interactive>:55:1: warning: [GHC-63394] [-Wx-partial]
+              In the use of ‘head’
+              (imported from Prelude.Compat, but defined in GHC.List):
+              "This is a partial function, it throws an error on empty lists. Use pattern matching or Data.List.uncons instead. Consider refactoring to use Data.List.NonEmpty."
+          (" entry 1 hello  &",["1","hello"])
+
+Examples: 22  Tried: 22  Errors: 0  Failures: 1
+Test suite examples: FAIL
+Test suite logged to: dist/test/pcre-heavy-1.0.0.3-examples.log
+0 of 1 test suites (0 of 1 test cases) passed.
 ```
-### Additional context
+## Things done
 
-Occurred after a `nixflake update` and a `home-manager switch`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-@hardselius @wegank
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.20240322.56528ee`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixos-23.11, nixpkgs-23.11"`
- - nixpkgs: `/home/aroussel/.nix-defexpr/channels/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/299117
+GitHub: https://github.com/NixOS/nixpkgs/pull/299118
+base-commit: 39a71cf239c585c3b740f94760ed20695acfcc35

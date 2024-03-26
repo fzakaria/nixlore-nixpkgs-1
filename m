@@ -1,63 +1,33 @@
 From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] makeFontsConf: refactor for readibility
-Date: Tue, 26 Mar 2024 15:17:26 +0000
-Message-ID: <299220.patch.b141a81575c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Update pkgs/development/libraries/fontconfig/make-fonts-conf.nix
+Date: Tue, 26 Mar 2024 15:17:27 +0000
+Message-ID: <299220.patch.fb59ea272a5d@nixpkgs.nixlore.dev>
 In-Reply-To: <299220@nixpkgs.nixlore.dev>
 References: <299220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299220/commits/b141a81575c841ac69f83018c6ace62c1a5b8bdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299220/commits/fb59ea272a5d58802cde939f57d9a45299d8ad9c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and to ease the possibility to override impureFontsDirectories
+Co-authored-by: Vincenzo Mantova <1962985+xworld21@users.noreply.github.com>
 ---
- .../libraries/fontconfig/make-fonts-conf.nix         | 12 +++++++++---
- pkgs/top-level/all-packages.nix                      |  5 +----
- 2 files changed, 10 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/fontconfig/make-fonts-conf.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/fontconfig/make-fonts-conf.nix b/pkgs/development/libraries/fontconfig/make-fonts-conf.nix
-index cfe0a21e1d35..f8938df9b86f 100644
+index f8938df9b86f..08efe44c73d7 100644
 --- a/pkgs/development/libraries/fontconfig/make-fonts-conf.nix
 +++ b/pkgs/development/libraries/fontconfig/make-fonts-conf.nix
-@@ -1,5 +1,10 @@
--{ runCommand, stdenv, lib, libxslt, fontconfig, dejavu_fonts, fontDirectories
--, impureFontDirectories ? [
-+{ runCommand, stdenv, lib, libxslt, fontconfig, dejavu_fonts }:
-+
-+{
-+  # an array of fonts, e.g. `[ pkgs.dejavu_fonts.minimal ]`
-+
-+  fontDirectories
-+  , impureFontDirectories ? [
+@@ -3,7 +3,8 @@
+ {
+   # an array of fonts, e.g. `[ pkgs.dejavu_fonts.minimal ]`
+ 
+-  fontDirectories
++  fontconfig ? fontconfig
++,  fontDirectories
+   , impureFontDirectories ? [
      # nix user profile
      "~/.nix-profile/lib/X11/fonts" "~/.nix-profile/share/fonts"
-   ]
-@@ -11,7 +16,8 @@
-   # darwin paths
-   ++ lib.optionals stdenv.isDarwin [ "/Library/Fonts" "/System/Library/Fonts" ]
-   # nix default profile
--  ++ [ "/nix/var/nix/profiles/default/lib/X11/fonts" "/nix/var/nix/profiles/default/share/fonts" ] }:
-+  ++ [ "/nix/var/nix/profiles/default/lib/X11/fonts" "/nix/var/nix/profiles/default/share/fonts" ]
-+}:
- 
- runCommand "fonts.conf"
-   {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1b026907c960..f5b860948d6d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20995,10 +20995,7 @@ with pkgs;
- 
-   fortify-headers = callPackage ../development/libraries/fortify-headers { };
- 
--  makeFontsConf = let fontconfig_ = fontconfig; in {fontconfig ? fontconfig_, fontDirectories}:
--    callPackage ../development/libraries/fontconfig/make-fonts-conf.nix {
--      inherit fontconfig fontDirectories;
--    };
-+  makeFontsConf = callPackage ../development/libraries/fontconfig/make-fonts-conf.nix { };
- 
-   makeFontsCache = let fontconfig_ = fontconfig; in {fontconfig ? fontconfig_, fontDirectories}:
-     callPackage ../development/libraries/fontconfig/make-fonts-cache.nix {

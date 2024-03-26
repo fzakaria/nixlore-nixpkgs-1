@@ -1,27 +1,26 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "skaphi" <skaphi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mattermost-desktop gitlab sso login fix.
-Date: Tue, 26 Mar 2024 21:09:33 +0000
-Message-ID: <279645.rc1540116541@nixpkgs.nixlore.dev>
-In-Reply-To: <279645.rc1534257706@nixpkgs.nixlore.dev>
-References: <279645@nixpkgs.nixlore.dev> <279645.rc1534257706@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rtl-sdr-blog
+Date: Tue, 26 Mar 2024 21:26:40 +0000
+Message-ID: <279621.c2021503139@nixpkgs.nixlore.dev>
+In-Reply-To: <279621@nixpkgs.nixlore.dev>
+References: <279621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279645#discussion_r1540116541
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279621#issuecomment-2021503139
+X-GitHub-Login: skaphi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/mime-type.patch b/pkgs/applications/networking/instant-messengers/mattermost-desktop/mime-type.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index 63aabe8b..dd9cf292 100755
-> +--- a/create_desktop_file.sh
-> ++++ b/create_desktop_file.sh
-> +@@ -12,6 +12,7 @@ Comment=Mattermost Desktop application for Linux
-> + Exec="${FULL_PATH}/mattermost-desktop" %U
-> + Terminal=false
-> + Type=Application
-> ++MimeType=x-scheme-handler/mattermost-dev
+I did this to overlay the osmocom driver since gqrx for example is built against it.
+ ```
+nixpkgs.overlays = [
+    (final: prev: {
+      rtl-sdr = prev.rtl-sdr-osmocom;
+    })
+  ];
+```
 
-Setting the `NODE_ENV` won't actually change that, because the `electron-is-dev` package uses `electron.app.isPackaged`. It provides an escape hatch for using an environment vairable to disable it, however, so the derivation could just add `--set-default ELECTRON_IS_DEV 0` to the `makeWrapper` flags instead of doing all of this patching
+But I have not tested that it works 100 % perfectly but at least it seemed to be working and I did not find any obvious issues with oversaturation. How did you "install" the driver?
+
+What specific modifications are you talking about that the blog driver has done exactly? This and a few later commits seem to add support for the v4 dongle in the osmocom driver [https://gitea.osmocom.org/sdr/rtl-sdr/commit/1261fbb285297da08f4620b18871b6d6d9ec2a7b](https://gitea.osmocom.org/sdr/rtl-sdr/commit/1261fbb285297da08f4620b18871b6d6d9ec2a7b)

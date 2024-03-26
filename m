@@ -1,47 +1,147 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dust: 0.9.0 -> 1.0.0
-Date: Tue, 26 Mar 2024 00:11:04 +0000
-Message-ID: <299050@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pymeshlab: init at 2023.12
+Date: Tue, 26 Mar 2024 00:11:05 +0000
+Message-ID: <299049.patch.fc7d8b347a6d@nixpkgs.nixlore.dev>
+In-Reply-To: <299049@nixpkgs.nixlore.dev>
+References: <299049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299050
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299049/commits/fc7d8b347a6d3deb8dd765e8bc026cdcaf0eed1f
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
+ .../graphics/pymeshlab/default.nix            | 107 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 109 insertions(+)
+ create mode 100644 pkgs/applications/graphics/pymeshlab/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299050
-base-commit: 2d96747851e5c635234001bbe482d445204fc57b
+diff --git a/pkgs/applications/graphics/pymeshlab/default.nix b/pkgs/applications/graphics/pymeshlab/default.nix
+new file mode 100644
+index 000000000000..5bf8339797b4
+--- /dev/null
++++ b/pkgs/applications/graphics/pymeshlab/default.nix
+@@ -0,0 +1,107 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, libGLU
++, qtbase
++, qtscript
++, qtxmlpatterns
++, lib3ds
++, bzip2
++, muparser
++, eigen
++, glew
++, gmp
++, levmar
++, qhull
++, cmake
++, cgal
++, boost
++, mpfr
++, xercesc
++, tbb
++, embree
++, vcg
++, libigl
++, corto
++, openctm
++, structuresynth
++, wrapQtAppsHook
++, python3Packages
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pymeshlab";
++  version = "2023.12";
++
++  src = fetchFromGitHub {
++    owner = "cnr-isti-vclab";
++    repo = "pymeshlab";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-IOlRdXoUPOJt67g3HqsLchV5aL+JUEks2y1Sy+wpwsg=";
++    fetchSubmodules = true;
++  };
++
++  buildInputs = [
++    libGLU
++    qtbase
++    qtscript
++    qtxmlpatterns
++    lib3ds
++    bzip2
++    muparser
++    eigen
++    glew
++    gmp
++    levmar
++    qhull
++    cgal
++    boost
++    mpfr
++    xercesc
++    tbb
++    embree
++    vcg
++    libigl
++    corto
++    structuresynth
++    openctm
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    wrapQtAppsHook
++    python3Packages.pybind11
++  ];
++
++  propagatedBuildInputs = [
++    python3Packages.numpy
++  ];
++
++  preConfigure = ''
++    substituteInPlace src/meshlab/src/external/libigl.cmake \
++      --replace-fail '$'{MESHLAB_EXTERNAL_DOWNLOAD_DIR}/libigl-2.4.0 ${libigl}
++    substituteInPlace src/meshlab/src/external/nexus.cmake \
++      --replace-fail '$'{NEXUS_DIR}/src/corto ${corto.src}
++    substituteInPlace src/meshlab/src/external/levmar.cmake \
++      --replace-fail '$'{LEVMAR_LINK} ${levmar.src} \
++      --replace-warn "MD5 ''${LEVMAR_MD5}" ""
++    substituteInPlace src/meshlab/src/external/ssynth.cmake \
++      --replace-fail '$'{SSYNTH_LINK} ${structuresynth.src} \
++      --replace-warn "MD5 ''${SSYNTH_MD5}" ""
++    export cmakeFlags="cmakeFlags
++      -DCMAKE_INSTALL_PREFIX=$out/${python3Packages.python.sitePackages}/pymeshlab
++    "
++  '';
++
++  cmakeFlags = [
++    "-DVCGDIR=${vcg.src}"
++  ];
++
++  meta = {
++    description = "The open source mesh processing python library";
++    homepage = "https://github.com/cnr-isti-vclab/PyMeshLab";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ nim65s ];
++    platforms = with lib.platforms; linux;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4731c7459fcd..62ac589cebae 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9664,6 +9664,8 @@ self: super: with self; {
+ 
+   pypemicro = callPackage ../development/python-modules/pypemicro { };
+ 
++  pymeshlab = toPythonModule (pkgs.libsForQt5.callPackage ../applications/graphics/pymeshlab { });
++
+   pyprecice = callPackage ../development/python-modules/pyprecice { };
+ 
+   pyprobables = callPackage ../development/python-modules/pyprobables { };

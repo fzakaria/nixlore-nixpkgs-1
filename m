@@ -1,65 +1,50 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/25] Avoid top-level `with ...;` in pkgs/tools/graphics/escrotum/default.nix
-Date: Tue, 26 Mar 2024 19:01:27 +0000
-Message-ID: <299278.patch.fabd839e9127@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/25] Avoid top-level `with ...;` in pkgs/tools/admin/oci-cli/default.nix
+Date: Tue, 26 Mar 2024 19:01:28 +0000
+Message-ID: <299278.patch.ad1a5841da07@nixpkgs.nixlore.dev>
 In-Reply-To: <299278@nixpkgs.nixlore.dev>
 References: <299278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278/commits/fabd839e9127f123140412f7e66ba1f62a2c9317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278/commits/ad1a5841da075df3130870bf9b9931689744b792
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/escrotum/default.nix | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+ pkgs/tools/admin/oci-cli/default.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/graphics/escrotum/default.nix b/pkgs/tools/graphics/escrotum/default.nix
-index c2e5a7ec9a71..3495f6ee7921 100644
---- a/pkgs/tools/graphics/escrotum/default.nix
-+++ b/pkgs/tools/graphics/escrotum/default.nix
-@@ -6,7 +6,24 @@
- , wrapGAppsHook
- }:
+diff --git a/pkgs/tools/admin/oci-cli/default.nix b/pkgs/tools/admin/oci-cli/default.nix
+index a84c62ca6330..66b2bd00adb0 100644
+--- a/pkgs/tools/admin/oci-cli/default.nix
++++ b/pkgs/tools/admin/oci-cli/default.nix
+@@ -32,8 +32,26 @@ let
  
--with python3Packages; buildPythonApplication {
-+let
-+  inherit (lib)
-+    licenses
-+    maintainers
-+    makeBinPath
-+    platforms
-+    ;
+     };
+   };
 +
-+  inherit (python3Packages)
++  inherit (py.pkgs)
++    arrow
 +    buildPythonApplication
-+    numpy
-+    pycairo
-+    pygobject3
-+    xcffib
++    certifi
++    click
++    cryptography
++    jmespath
++    oci
++    prompt-toolkit
++    pyopenssl
++    python-dateutil
++    pytz
++    pyyaml
++    retrying
++    setuptools
++    six
++    terminaltables
 +    ;
-+in
-+
-+buildPythonApplication {
-   pname = "escrotum";
-   version = "unstable-2020-12-07";
+ in
+-with py.pkgs;
  
-@@ -34,14 +51,14 @@ with python3Packages; buildPythonApplication {
- 
-   outputs = [ "out" "man" ];
- 
--  makeWrapperArgs = ["--prefix PATH : ${lib.makeBinPath [ ffmpeg-full ]}"];
-+  makeWrapperArgs = ["--prefix PATH : ${makeBinPath [ ffmpeg-full ]}"];
- 
-   postInstall = ''
-     mkdir -p $man/share/man/man1
-     cp man/escrotum.1 $man/share/man/man1/
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/Roger/escrotum";
-     description = "Linux screen capture using pygtk, inspired by scrot";
-     platforms = platforms.linux;
+ buildPythonApplication rec {
+   pname = "oci-cli";

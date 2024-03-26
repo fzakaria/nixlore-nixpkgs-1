@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saml2aws: 2.36.13 -> 2.36.14
-Date: Tue, 26 Mar 2024 02:06:23 +0000
-Message-ID: <297300.merged.1711418783@nixpkgs.nixlore.dev>
-In-Reply-To: <297300@nixpkgs.nixlore.dev>
-References: <297300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabbed: 0.7 -> 0.8
+Date: Tue, 26 Mar 2024 02:07:49 +0000
+Message-ID: <297299.merged.1711418869@nixpkgs.nixlore.dev>
+In-Reply-To: <297299@nixpkgs.nixlore.dev>
+References: <297299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297299
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd0ac6cd5551dcb2b0e0dbc9e5a1d0a0b4588171.
+Merged into master as 3487b1d0f99a478d97bd5dda575727b9011426dc.

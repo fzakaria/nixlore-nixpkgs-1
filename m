@@ -1,17 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtualbox: guest additions resize & clipboard fixes
-Date: Tue, 26 Mar 2024 09:30:08 +0000
-Message-ID: <290122.r1959807669@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 09:33:11 +0000
+Message-ID: <290122.c2019935108@nixpkgs.nixlore.dev>
 In-Reply-To: <290122@nixpkgs.nixlore.dev>
 References: <290122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290122#pullrequestreview-1959807669
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290122#issuecomment-2019935108
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: blitz <blitz@users.noreply.github.com>
+@K900 ping

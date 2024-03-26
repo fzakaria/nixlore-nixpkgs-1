@@ -1,41 +1,49 @@
 From: "Jeremy Wall" <jeremy@marzhillstudios.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] podman: v4.9.3 -> v5.0.0
-Date: Tue, 26 Mar 2024 20:41:55 +0000
-Message-ID: <299302.patch.eef4cadc9bff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] podman: Remove mac helper message
+Date: Tue, 26 Mar 2024 20:41:56 +0000
+Message-ID: <299302.patch.6cdc09e684ea@nixpkgs.nixlore.dev>
 In-Reply-To: <299302@nixpkgs.nixlore.dev>
 References: <299302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299302/commits/eef4cadc9bff3b0bc356fd48d3fa4d0f4c071428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299302/commits/6cdc09e684ea3fb6b6a7807127745747806aac69
 X-GitHub-Login: zaphar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update podman sources to v5.0.0 tag.
-
-Release notes: https://github.com/containers/podman/releases/tag/v5.0.0
 ---
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../podman/rm-podman-mac-helper-msg.patch        | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index b3ea9bd94a92..d56da3806735 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -62,13 +62,13 @@ let
- in
- buildGoModule rec {
-   pname = "podman";
--  version = "4.9.3";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    hash = "sha256-PdAXcXtc/Jl3ttWWB6TciiOwWescJ51Glhf2ZhOw550=";
-+    hash = "sha256-wJXpLH/Mtg3P7osNtw1bDRU0i67C+tlV4VrzV0GoJTw=";
-   };
- 
-   patches = [
+diff --git a/pkgs/applications/virtualization/podman/rm-podman-mac-helper-msg.patch b/pkgs/applications/virtualization/podman/rm-podman-mac-helper-msg.patch
+index 179ce41f02b2..3f994f10f23f 100644
+--- a/pkgs/applications/virtualization/podman/rm-podman-mac-helper-msg.patch
++++ b/pkgs/applications/virtualization/podman/rm-podman-mac-helper-msg.patch
+@@ -2,18 +2,18 @@ diff --git a/pkg/machine/machine_common.go b/pkg/machine/machine_common.go
+ index 4e43dd54c..a981d93bf 100644
+ --- a/pkg/machine/machine_common.go
+ +++ b/pkg/machine/machine_common.go
+-@@ -127,14 +127,6 @@ address can't be used by podman. `
+- 
++@@ -60,14 +60,7 @@ address can't be used by podman. `
++
+  				if len(helper) < 1 {
+- 					fmt.Print(fmtString)
++					fmt.Print(fmtString)
+ -				} else {
+ -					fmtString += `If you would like to install it, run the following commands:
+ -
+ -        sudo %s install
+ -        podman machine stop%[2]s; podman machine start%[2]s
+ -
+--                `
+--					fmt.Printf(fmtString, helper, suffix)
+- 				}
+- 			case MachineLocal:
+- 				fmt.Printf("\nAnother process was listening on the default Docker API socket address.\n")
++-`
++					fmt.Printf(fmtString, helper, suffix)
++				}
++			case MachineLocal:
++				fmt.Printf("\nAnother process was listening on the default Docker API socket address.\n")

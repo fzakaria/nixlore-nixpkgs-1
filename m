@@ -1,71 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] python311Packages.llama-index-legacy: 0.10.22 -> 0.9.48
-Date: Tue, 26 Mar 2024 07:47:35 +0000
-Message-ID: <299110.patch.ebf712b1b16e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] python311Packages.llama-index-readers-s3: init at 0.1.4
+Date: Tue, 26 Mar 2024 07:47:36 +0000
+Message-ID: <299110.patch.98f3dcf3406c@nixpkgs.nixlore.dev>
 In-Reply-To: <299110@nixpkgs.nixlore.dev>
 References: <299110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110/commits/ebf712b1b16e13a5a8234a6b2754e56de3ff8324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110/commits/98f3dcf3406ca5d0d0dd6c6403c5540418cd16f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release cycle don't match with llama-index-core
 ---
- .../llama-index-legacy/default.nix            | 31 ++++++++++++++-----
- 1 file changed, 23 insertions(+), 8 deletions(-)
+ .../llama-index-readers-s3/default.nix        | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llama-index-readers-s3/default.nix
 
-diff --git a/pkgs/development/python-modules/llama-index-legacy/default.nix b/pkgs/development/python-modules/llama-index-legacy/default.nix
-index e490c3db7e88..120a210d8eeb 100644
---- a/pkgs/development/python-modules/llama-index-legacy/default.nix
-+++ b/pkgs/development/python-modules/llama-index-legacy/default.nix
-@@ -1,24 +1,39 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
--, poetry-core
+diff --git a/pkgs/development/python-modules/llama-index-readers-s3/default.nix b/pkgs/development/python-modules/llama-index-readers-s3/default.nix
+new file mode 100644
+index 000000000000..dd6648605777
+--- /dev/null
++++ b/pkgs/development/python-modules/llama-index-readers-s3/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
 +, fetchPypi
- , llama-index-core
++, llama-index-core
++, llama-index-readers-file
 +, poetry-core
 +, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "llama-index-legacy";
--
--  inherit (llama-index-core) version src meta;
--
-+  version = "0.9.48";
-   pyproject = true;
- 
--  sourceRoot = "${src.name}/${pname}";
++, s3fs
++}:
++
++buildPythonPackage rec {
++  pname = "llama-index-readers-s3";
++  version = "0.1.4";
++  pyproject = true;
++
 +  disabled = pythonOlder "3.8";
- 
--  nativeBuildInputs = [
++
 +  src = fetchPypi {
-+    pname = "llama_index_legacy";
++    pname = "llama_index_readers_s3";
 +    inherit version;
-+    hash = "sha256-gt3EaR7b9JUz1lWCwkm6IsA/6W+9PpL3dY3M7yjkODQ=";
++    hash = "sha256-FjRIo0sJGJikX4T4Esew3pBxEp7E3kK7Ds2uXDJqMzQ=";
 +  };
 +
-+  build-system = [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     llama-index-core
-   ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    llama-index-core
++    llama-index-readers-file
++    s3fs
++  ];
 +
 +  # Tests are only available in the mono repo
 +  doCheck = false;
 +
++  pythonImportsCheck = [
++    "llama_index.readers.s3"
++  ];
++
 +  meta = with lib; {
-+    description = "LlamaIndex Readers Integration for files";
-+    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-legacy";
++    description = "LlamaIndex Readers Integration for S3";
++    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-integrations/readers/llama-index-readers-s3";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
- }
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5a95fad89ace..a500f05a157a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6788,6 +6788,8 @@ self: super: with self; {
+ 
+   llama-index-readers-llama-parse = callPackage ../development/python-modules/llama-index-readers-llama-parse { };
+ 
++  llama-index-readers-s3 = callPackage ../development/python-modules/llama-index-readers-s3 { };
++
+   llama-index-readers-weather = callPackage ../development/python-modules/llama-index-readers-weather { };
+ 
+   llama-index-vector-stores-chroma = callPackage ../development/python-modules/llama-index-vector-stores-chroma { };

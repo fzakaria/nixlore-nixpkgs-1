@@ -1,25 +1,19 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csv2md: init at 1.3.0
-Date: Tue, 26 Mar 2024 18:23:42 +0000
-Message-ID: <298707.r1961362615@nixpkgs.nixlore.dev>
-In-Reply-To: <298707@nixpkgs.nixlore.dev>
-References: <298707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xed: 2022.08.11 -> 2024.02.22
+Date: Tue, 26 Mar 2024 18:53:47 +0000
+Message-ID: <298840.c2021237962@nixpkgs.nixlore.dev>
+In-Reply-To: <298840@nixpkgs.nixlore.dev>
+References: <298840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298707#pullrequestreview-1961362615
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298840#issuecomment-2021237962
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 298840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Builds and runs fine on x86_64-linux and aarch64-darwin :heavy_check_mark: 
+  1 package built:
 
-If you want to make csv2md available as `csv2md` python application, you can add this in the `pkgs/top-level/all-packages.nix` as well :)
-
-```nix
-csv2md = with python3.pkgs; toPythonApplication csv2md;
-```
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+- xed

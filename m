@@ -1,51 +1,54 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.texpresso-vim: init at 2024-03-08
-Date: Tue, 26 Mar 2024 13:21:17 +0000
-Message-ID: <299188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.texpresso-vim: init at 2024-03-08
+Date: Tue, 26 Mar 2024 13:21:18 +0000
+Message-ID: <299188.patch.b30b6a9eaf6f@nixpkgs.nixlore.dev>
+In-Reply-To: <299188@nixpkgs.nixlore.dev>
+References: <299188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299188/commits/b30b6a9eaf6f7acc293edaa8d67855703b4f4bff
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the [texpresso.vim](https://github.com/let-def/texpresso.vim) plugin.
-
-Related https://github.com/NixOS/nixpkgs/pull/299168
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299188
-base-commit: 7db66e1697b642fdfb48803311cc7b1a3781688a
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 426e2224254b..86b33b3ec407 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -16985,6 +16985,18 @@ final: prev:
+     meta.homepage = "https://github.com/samodostal/image.nvim/";
+   };
+ 
++  texpresso-vim = buildVimPlugin {
++    pname = "texpresso.vim";
++    version = "2024-03-08";
++    src = fetchFromGitHub {
++      owner = "let-def";
++      repo = "texpresso.vim";
++      rev = "04816dcdddc27e6c50fc2a4faff0ef1675a7ee8e";
++      sha256 = "08lzl0g1b287agscd345yg9cmxsj2vlbg83s1mgsa13qn81y6jga";
++    };
++    meta.homepage = "https://github.com/let-def/texpresso.vim/";
++  };
++
+   tinykeymap = buildVimPlugin {
+     pname = "tinykeymap";
+     version = "2024-02-17";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 986d67c5e819..48858ea58820 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -900,6 +900,7 @@ https://github.com/wincent/terminus/,,
+ https://github.com/oberblastmeister/termwrapper.nvim/,,
+ https://github.com/ternjs/tern_for_vim/,,
+ https://github.com/KeitaNakamura/tex-conceal.vim/,,
++https://github.com/let-def/texpresso.vim/,HEAD,
+ https://github.com/johmsalas/text-case.nvim/,HEAD,
+ https://github.com/ron89/thesaurus_query.vim/,,
+ https://github.com/itchyny/thumbnail.vim/,,

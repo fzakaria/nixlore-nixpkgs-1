@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aou" <aou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/buildbot: add environmentFiles option
-Date: Tue, 26 Mar 2024 16:35:49 +0000
-Message-ID: <298693.rc1539700823@nixpkgs.nixlore.dev>
-In-Reply-To: <298693.patch.de8859abec6d@nixpkgs.nixlore.dev>
-References: <298693@nixpkgs.nixlore.dev> <298693.patch.de8859abec6d@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 16:53:04 +0000
+Message-ID: <298693.rc1539730047@nixpkgs.nixlore.dev>
+In-Reply-To: <298693.rc1539700823@nixpkgs.nixlore.dev>
+References: <298693@nixpkgs.nixlore.dev> <298693.rc1539700823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298693#discussion_r1539700823
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298693#discussion_r1539730047
+X-GitHub-Login: aou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,24 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          will be interpolated into the config file using envsubst with this
 > +          syntax: `$ENVIRONMENT` or `''${VARIABLE}`.
 
-Mhm. I got one problem with that `master.cfg` contains python code and `{FOO}` is also a valid and common python construct. Given that we have python, Is `serviceConfig.LoadCredential` not enough?
-
-In buildbot-nix, I hook up buildbot's secret engine with systemd's `LoadCredential` like this:
-
-```
-secrets.SecretInAFile(dirname=os.environ["CREDENTIALS_DIRECTORY"])
-config["secretsProviders"].append(systemd_secrets)
-```
-
-For thinks like worker passwords, I use this:
-
-```
-def read_secret_file(secret_name: str) -> str:
-    directory = os.environ.get("CREDENTIALS_DIRECTORY")
-    if directory is None:
-        print("directory not set", file=sys.stderr)
-        sys.exit(1)
-    return Path(directory).joinpath(secret_name).read_text().rstrip()
-```
-
-The advantage is that environment variables are not accidentally leaked to child processes as easy through environment variables and we don't perform sneaky text replacements. Furthermore we can also have secrets that contain binary as we are not limited to text.
+ahh thank you! I thought of using buildbot's secrets but did not know you could use it in things other than steps and services. But your solution is much better. Also I should've looked in buildbot-nix.

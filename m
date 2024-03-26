@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: 2.20.3-1 -> 2.20.5-1
-Date: Tue, 26 Mar 2024 11:41:05 +0000
-Message-ID: <293555.merged.1711453265@nixpkgs.nixlore.dev>
-In-Reply-To: <293555@nixpkgs.nixlore.dev>
-References: <293555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glfw: 3.3.10 -> 3.4
+Date: Tue, 26 Mar 2024 11:45:47 +0000
+Message-ID: <293296.c2020207577@nixpkgs.nixlore.dev>
+In-Reply-To: <293296@nixpkgs.nixlore.dev>
+References: <293296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293296#issuecomment-2020207577
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29b03c9fc153729a1a74fe2406ca4b2240c4a47b.
+> I would also suggest following upstream here and enabling both X11 and Wayland on supported platforms (which is done by default), removing the need for the `glfw-wayland` package; this hasn't been implemented for now though as I wanted to get some feedback.
+
+:+1: IMHO we should follow upstream here. It makes things so much easier for wayland users.

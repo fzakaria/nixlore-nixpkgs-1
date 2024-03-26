@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rockcraft: init at 1.2.2
-Date: Tue, 26 Mar 2024 10:57:37 +0000
-Message-ID: <295646.c2020119369@nixpkgs.nixlore.dev>
-In-Reply-To: <295646@nixpkgs.nixlore.dev>
-References: <295646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Avoid top-level `with` in `pkgs/games`
+Date: Tue, 26 Mar 2024 16:23:12 +0000
+Message-ID: <295949.c2020896086@nixpkgs.nixlore.dev>
+In-Reply-To: <295949@nixpkgs.nixlore.dev>
+References: <295949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646#issuecomment-2020119369
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295949#issuecomment-2020896086
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thank you! I've addressed your comments all bar one on `pythonRelaxDepsHook` which didn't seem to work for these cases.
+Ping for merge. 🙂

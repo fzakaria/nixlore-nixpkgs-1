@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rm-improved: 0.13.0 -> 0.13.1
-Date: Tue, 26 Mar 2024 14:00:05 +0000
-Message-ID: <296436.c2020508041@nixpkgs.nixlore.dev>
-In-Reply-To: <296436@nixpkgs.nixlore.dev>
-References: <296436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workout-tracker: init at 0.10.5
+Date: Tue, 26 Mar 2024 15:35:16 +0000
+Message-ID: <296361.rc1539504279@nixpkgs.nixlore.dev>
+In-Reply-To: <296361.rc1538083549@nixpkgs.nixlore.dev>
+References: <296361@nixpkgs.nixlore.dev> <296361.rc1538083549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296436#issuecomment-2020508041
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296361#discussion_r1539504279
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/misc/workout-tracker.nix b/nixos/modules/services/misc/workout-tracker.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +            };
+> +
+> +            stateDir = lib.mkOption {
+> +              default = "/var/lib/workout-tracker";
+> +              type = types.str;
+> +              description = "Workout-tracker data directory.";
+> +            };
+> +          };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3700
+This looks good to me! I would probably remove `WT_BIND` from the example, as a user can think that they should set it

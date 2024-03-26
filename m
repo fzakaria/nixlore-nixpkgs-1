@@ -1,17 +1,18 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: add mailutils support
-Date: Tue, 26 Mar 2024 02:32:55 +0000
-Message-ID: <291209.c2019275653@nixpkgs.nixlore.dev>
-In-Reply-To: <291209@nixpkgs.nixlore.dev>
-References: <291209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_45_=E2=86=92_46?=
+Date: Tue, 26 Mar 2024 08:28:35 +0000
+Message-ID: <291339.c2019809073@nixpkgs.nixlore.dev>
+In-Reply-To: <291339@nixpkgs.nixlore.dev>
+References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291209#issuecomment-2019275653
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-2019809073
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix question if you happen to know this: if I wanted to build this file as if it were transplanted into e.g. nixpkgs-unstable, what would be the way? The only thing I can think of is to create a copy of <nixpkgs>, patch in this one file, IFD that, then build .emacs from it... not very scalable if there are many changed files, among other things.
+@amaxine 
+Hello, what is the package " Package Papers (gtk4 port of evince)" that you are referring to ? Do you have a link to share, please ?
 
-Is there some sort of .overrideFrom , which lets a pkgs.callPackage "reimport" a previous call with its own context?
+I couldn't find any gtk4 port on evince on the web and I am very interested. Thank you

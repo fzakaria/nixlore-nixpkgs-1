@@ -1,15 +1,27 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_nextcloud-client_3.10.1=E2=86=92_3.12.2?=
-Date: Tue, 26 Mar 2024 19:05:42 +0000
-Message-ID: <299280.closed.1711479942@nixpkgs.nixlore.dev>
-In-Reply-To: <299280@nixpkgs.nixlore.dev>
-References: <299280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itsycal: init at 0.15.3
+Date: Tue, 26 Mar 2024 19:07:19 +0000
+Message-ID: <299257.rc1539949916@nixpkgs.nixlore.dev>
+In-Reply-To: <299257.rc1539912187@nixpkgs.nixlore.dev>
+References: <299257@nixpkgs.nixlore.dev> <299257.rc1539912187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299280
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299257#discussion_r1539949916
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/os-specific/darwin/itsycal/default.nix b/pkgs/os-specific/darwin/itsycal/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Itsycal is a tiny menu bar calendar";
+> +    homepage = "https://www.mowglii.com/itsycal/";
+> +    license = lib.licenses.free;
+
+You are right! It's MIT: https://github.com/sfsam/Itsycal/blob/master/LICENSE.txt

@@ -1,17 +1,23 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charm-freeze: init at 0.1.4
-Date: Tue, 26 Mar 2024 14:24:08 +0000
-Message-ID: <299189.r1960582071@nixpkgs.nixlore.dev>
-In-Reply-To: <299189@nixpkgs.nixlore.dev>
-References: <299189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texpresso: init at 0-unstable-2024-03-24
+Date: Tue, 26 Mar 2024 14:25:44 +0000
+Message-ID: <299168.rc1539358144@nixpkgs.nixlore.dev>
+In-Reply-To: <299168.rc1539111582@nixpkgs.nixlore.dev>
+References: <299168@nixpkgs.nixlore.dev> <299168.rc1539111582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299189#pullrequestreview-1960582071
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299168#discussion_r1539358144
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -24870,6 +24870,10 @@ with pkgs;
+>  
+>    tet = callPackage ../development/tools/misc/tet { };
+>  
+> +  texpresso = callPackage ../tools/typesetting/tex/texpresso {
+> +    tectonic-unwrapped = callPackage ../tools/typesetting/tex/texpresso/tectonic.nix { };
 
-Reviewed-by: maaslalani <maaslalani@users.noreply.github.com>
+Renamed to `texpresso-tectonic`

@@ -1,49 +1,47 @@
-From: "Hraban Luyat" <hraban@0brg.net>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mupdf: use darwin.fixDylibReferences to find libs
-Date: Tue, 26 Mar 2024 03:28:37 +0000
-Message-ID: <299088.patch.da7b2cf18ddc@nixpkgs.nixlore.dev>
-In-Reply-To: <299088@nixpkgs.nixlore.dev>
-References: <299088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mamba: 2.3 -> 2.6
+Date: Tue, 26 Mar 2024 03:30:10 +0000
+Message-ID: <299089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299088/commits/da7b2cf18ddc03d9b83b025b4ba730b9d4f6283e
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299089
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proof of concept for the new setup hook
----
- pkgs/applications/misc/mupdf/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index 492722d33f49..48dd9dda5676 100644
---- a/pkgs/applications/misc/mupdf/default.nix
-+++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -101,7 +101,11 @@ stdenv.mkDerivation rec {
-     ++ lib.optional (stdenv.isDarwin && (enableGL || enableX11)) desktopToDarwinBundle
-     ++ lib.optionals (enableCxx || enablePython) [ python3 python3.pkgs.setuptools python3.pkgs.libclang ]
-     ++ lib.optionals (enablePython) [ which swig ]
--    ++ lib.optionals stdenv.isDarwin [ fixDarwinDylibNames xcbuild ];
-+    ++ lib.optionals stdenv.isDarwin [
-+      darwin.fixDylibReferences
-+      fixDarwinDylibNames
-+      xcbuild
-+    ];
- 
-   buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg gumbo ]
-     ++ lib.optionals enableX11 [ libX11 libXext libXi libXrandr ]
-@@ -166,11 +170,7 @@ stdenv.mkDerivation rec {
-     EOF
- 
-     moveToOutput "bin" "$bin"
--  '' + (lib.optionalString (stdenv.isDarwin) ''
--    for exe in $bin/bin/*; do
--      install_name_tool -change build/shared-release/libmupdf.dylib $out/lib/libmupdf.dylib "$exe"
--    done
--  '') + (lib.optionalString (enableX11 || enableGL) ''
-+  '' + (lib.optionalString (enableX11 || enableGL) ''
-     mkdir -p $bin/share/icons/hicolor/48x48/apps
-     cp docs/logo/mupdf.png $bin/share/icons/hicolor/48x48/apps
-   '') + (if enableGL then ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299089
+base-commit: 3fe9cce88e31f3a2d971d9a55140317c9574c30a

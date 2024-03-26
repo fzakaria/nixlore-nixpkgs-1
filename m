@@ -1,42 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] streamlit: relax packaging constraint
-Date: Tue, 26 Mar 2024 15:32:54 +0000
-Message-ID: <299223.patch.ae7d16c46ba2@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] virt-manager: test with pytest 7
+Date: Tue, 26 Mar 2024 15:32:55 +0000
+Message-ID: <299223.patch.44ebcb5ea735@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/ae7d16c46ba277f23aaa9fa8a126319e810d3120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/44ebcb5ea735c651f8620a744f283dde3e933ce0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/streamlit/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/virtualization/virt-manager/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
-index 94144c92ab08..4ce529ef5c06 100644
---- a/pkgs/development/python-modules/streamlit/default.nix
-+++ b/pkgs/development/python-modules/streamlit/default.nix
-@@ -18,6 +18,7 @@
- , pympler
- , python-dateutil
- , pythonOlder
-+, pythonRelaxDepsHook
- , setuptools
- , requests
- , rich
-@@ -44,6 +45,11 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+index 3e0c24877fdf..813e77db435c 100644
+--- a/pkgs/applications/virtualization/virt-manager/default.nix
++++ b/pkgs/applications/virtualization/virt-manager/default.nix
+@@ -76,7 +76,7 @@ python3.pkgs.buildPythonApplication rec {
+   '';
  
-   nativeBuildInputs = [
-     setuptools
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "packaging"
-   ];
- 
-   propagatedBuildInputs = [
+   nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
++    pytest7CheckHook
+     cpio
+     cdrtools
+     xorriso

@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbqa: 1.8.4 -> 1.8.5
-Date: Tue, 26 Mar 2024 12:11:06 +0000
-Message-ID: <299165.c2020263561@nixpkgs.nixlore.dev>
-In-Reply-To: <299165@nixpkgs.nixlore.dev>
-References: <299165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] robotframework-tidy: move from python3Packages.robotframework-tidy
+Date: Tue, 26 Mar 2024 12:11:24 +0000
+Message-ID: <299133.r1960177030@nixpkgs.nixlore.dev>
+In-Reply-To: <299133@nixpkgs.nixlore.dev>
+References: <299133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299165#issuecomment-2020263561
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299133#pullrequestreview-1960177030
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299165` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- nbqa
-- nbqa.dist
+Reviewed-by: otavio <otavio@users.noreply.github.com>

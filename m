@@ -1,27 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] meshlab: 2022.02 -> 2023.12
-Date: Tue, 26 Mar 2024 00:17:18 +0000
-Message-ID: <299049.rc1538392387@nixpkgs.nixlore.dev>
-In-Reply-To: <299049.patch.df69ac58f030@nixpkgs.nixlore.dev>
-References: <299049@nixpkgs.nixlore.dev> <299049.patch.df69ac58f030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python311Packages.llama-index-readers-file: 0.1.7 -> 0.1.12"
+Date: Tue, 26 Mar 2024 00:20:21 +0000
+Message-ID: <299051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299049#discussion_r1538392387
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299051
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openctm/package.nix b/pkgs/by-name/op/openctm/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  makeFlags = [
-> +    "BINDIR=$(bin)/bin/"
-> +    "INCDIR=$(dev)/include/"
-> +    "LIBDIR=$(out)/lib/"
-> +    "MAN1DIR=$(man)/share/man//man1"
-> +  ];
-> +
-> +  makefile = if stdenv.isDarwin then "Makefile.macosx" else "Makefile.linux";
+Reverts NixOS/nixpkgs#298992 because it was merged without review and I'm not interested in rebasing https://github.com/NixOS/nixpkgs/pull/298783.
 
-NB: I didn't test on darwin
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299051
+base-commit: dda0c576b23846cc25749d28abc0ff6263c174b1

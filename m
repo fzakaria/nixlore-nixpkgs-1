@@ -1,15 +1,15 @@
-From: "fkautz" <fkautz@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spire: 1.9.1 -> 1.9.2
-Date: Tue, 26 Mar 2024 15:29:26 +0000
-Message-ID: <299162.c2020749836@nixpkgs.nixlore.dev>
-In-Reply-To: <299162@nixpkgs.nixlore.dev>
-References: <299162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildGraalvm: fix build in x86_64-darwin
+Date: Tue, 26 Mar 2024 15:32:40 +0000
+Message-ID: <299203.c2020758126@nixpkgs.nixlore.dev>
+In-Reply-To: <299203@nixpkgs.nixlore.dev>
+References: <299203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299162#issuecomment-2020749836
-X-GitHub-Login: fkautz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299203#issuecomment-2020758126
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was able to build and run the package without issues.
+@ofborg build babashka clojure-lsp

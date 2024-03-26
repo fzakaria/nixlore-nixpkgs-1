@@ -1,22 +1,27 @@
 From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] darwin: setup hook to fix dylib references
-Date: Tue, 26 Mar 2024 16:05:26 +0000
-Message-ID: <299088.rc1539563726@nixpkgs.nixlore.dev>
-In-Reply-To: <299088.rc1539562282@nixpkgs.nixlore.dev>
-References: <299088@nixpkgs.nixlore.dev> <299088.rc1539562282@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 16:06:00 +0000
+Message-ID: <299088.rc1539564610@nixpkgs.nixlore.dev>
+In-Reply-To: <299088.patch.da7b2cf18ddc@nixpkgs.nixlore.dev>
+References: <299088@nixpkgs.nixlore.dev> <299088.patch.da7b2cf18ddc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299088#discussion_r1539563726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299088#discussion_r1539564610
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libcs50/default.nix b/pkgs/development/libraries/libcs50/default.nix
-> @@ -11,6 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-A4CEU5wfwykVTDIsKZnQ8co+6RwBGYGZEZxRFzQTKBI=";
->    };
+> diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+> @@ -166,11 +170,7 @@ stdenv.mkDerivation rec {
+> [...]
 >  
-> +  nativeBuildInputs = lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
+>      moveToOutput "bin" "$bin"
+> -  '' + (lib.optionalString (stdenv.isDarwin) ''
+> -    for exe in $bin/bin/*; do
+> -      install_name_tool -change build/shared-release/libmupdf.dylib $out/lib/libmupdf.dylib "$exe"
+> -    done
+> -  '') + (lib.optionalString (enableX11 || enableGL) ''
+> +  '' + (lib.optionalString (enableX11 || enableGL) ''
 
-This does raise the question: why isn't any of this default in stdenv? Isn't this all default on Linux?
+POC of my PR. This is how you can use it, this is what people won't have to do manually anymore.

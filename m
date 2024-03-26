@@ -1,24 +1,30 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: steampipe
+Subject: [PATCH 1/1] haskellPackages.pcre-heavy: unbreak for ghc9.8
 Date: Tue, 26 Mar 2024 08:54:08 +0000
-Message-ID: <299117.c2019855770@nixpkgs.nixlore.dev>
-In-Reply-To: <299117@nixpkgs.nixlore.dev>
-References: <299117@nixpkgs.nixlore.dev>
+Message-ID: <299118.patch.feae2b1e6993@nixpkgs.nixlore.dev>
+In-Reply-To: <299118@nixpkgs.nixlore.dev>
+References: <299118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299117#issuecomment-2019855770
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299118/commits/feae2b1e69939cf6c5169b098deb944592a841b7
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the `vendorHash` is invalid:
+---
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-```
-error: build of '/nix/store/pv2fvwlbasy72fncs4csih23m6rqyvbw-steampipe-0.22.1-go-modules.drv' on 'ssh://anthonyroussel@darwin-build-box.nix-community.org' failed: hash mismatch in fixed-output derivation '/nix/store/pv2fvwlbasy72fncs4csih23m6rqyvbw-steampipe-0.22.1-go-modules.drv':
-         specified: sha256-jC77z/1EerJSMK75np9R5kX+cLzTh55cFFlliAXASEw=
-            got:    sha256-U0BeGCRLjL56ZmVKcKqrrPTCXpShJzJq5/wnXDKax6g=
-error: builder for '/nix/store/pv2fvwlbasy72fncs4csih23m6rqyvbw-steampipe-0.22.1-go-modules.drv' failed with exit code 1;
-```
-
-I’ll open a PR to fix this.
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index 2206d72fffc5..f9e600fed3e3 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -107,6 +107,7 @@ self: super: {
+   lifted-base = dontCheck super.lifted-base; # doesn't compile with transformers == 0.6.*
+   hourglass = dontCheck super.hourglass; # umaintained, test suite doesn't compile anymore
+   bsb-http-chunked = dontCheck super.bsb-http-chunked; # umaintained, test suite doesn't compile anymore
++  pcre-heavy = dontCheck super.pcre-heavy; # GHC warnings cause the tests to fail
+ 
+   #
+   # Other build fixes

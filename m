@@ -1,85 +1,67 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] Avoid top-level `with ...;` in pkgs/tools/misc/bepasty/default.nix
-Date: Tue, 26 Mar 2024 19:23:21 +0000
-Message-ID: <299284.patch.528674a203d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] Avoid top-level `with ...;` in pkgs/tools/virtualization/awsebcli/default.nix
+Date: Tue, 26 Mar 2024 19:23:22 +0000
+Message-ID: <299284.patch.006302f4299b@nixpkgs.nixlore.dev>
 In-Reply-To: <299284@nixpkgs.nixlore.dev>
 References: <299284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299284/commits/528674a203d06b0716281e35acc6c3f12d85611b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299284/commits/006302f4299b6027d2872c795901d3bad2f50d31
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/bepasty/default.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ pkgs/tools/virtualization/awsebcli/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/bepasty/default.nix b/pkgs/tools/misc/bepasty/default.nix
-index c38963ade2f3..1e3f22642321 100644
---- a/pkgs/tools/misc/bepasty/default.nix
-+++ b/pkgs/tools/misc/bepasty/default.nix
-@@ -2,6 +2,7 @@
- , python3
- , fetchPypi
- }:
+diff --git a/pkgs/tools/virtualization/awsebcli/default.nix b/pkgs/tools/virtualization/awsebcli/default.nix
+index 594b7a30b2ed..3b7c7bf4033b 100644
+--- a/pkgs/tools/virtualization/awsebcli/default.nix
++++ b/pkgs/tools/virtualization/awsebcli/default.nix
+@@ -1,4 +1,5 @@
+ { lib, python3, fetchFromGitHub, glibcLocales, git }:
 +
  let
-   # bepasty 1.2 needs xstatic-font-awesome < 5, see
-   # https://github.com/bepasty/bepasty-server/issues/305
-@@ -17,16 +18,18 @@ let
-       });
+   changeVersion = overrideFunc: version: hash: overrideFunc (oldAttrs: rec {
+     inherit version;
+@@ -13,8 +14,10 @@ let
+       cement = changeVersion super.cement.overridePythonAttrs "2.8.2" "sha256-h2XtBSwGHXTk0Bia3cM9Jo3lRMohmyWdeXdB9yXkItI=";
      };
    };
-+in
 +
-+# We need to use buildPythonPackage here to get the PYTHONPATH build correctly.
-+# This is needed for services.bepasty
-+# https://github.com/NixOS/nixpkgs/pull/38300
+ in
+-with localPython.pkgs; buildPythonApplication rec {
++
++localPython.pkgs.buildPythonApplication rec {
+   pname = "awsebcli";
+   version = "3.20.10";
+   format = "setuptools";
+@@ -31,7 +34,7 @@ with localPython.pkgs; buildPythonApplication rec {
+     substituteInPlace setup.py --replace "scripts=['bin/eb']," ""
+   '';
  
--#We need to use buildPythonPackage here to get the PYTHONPATH build correctly.
--#This is needed for services.bepasty
--#https://github.com/NixOS/nixpkgs/pull/38300
--in with bepastyPython.pkgs; buildPythonPackage rec {
-+bepastyPython.pkgs.buildPythonPackage rec {
-   pname = "bepasty";
-   version = "1.2.1";
-   format = "pyproject";
+-  nativeBuildInputs = [
++  nativeBuildInputs = with localPython.pkgs; [
+     pythonRelaxDepsHook
+   ];
+ 
+@@ -39,7 +42,7 @@ with localPython.pkgs; buildPythonApplication rec {
+     glibcLocales
+   ];
  
 -  propagatedBuildInputs = [
-+  propagatedBuildInputs = with bepastyPython.pkgs; [
-     flask
-     markupsafe
-     pygments
-@@ -42,14 +45,14 @@ in with bepastyPython.pkgs; buildPythonPackage rec {
-     xstatic-pygments
++  propagatedBuildInputs = with localPython.pkgs; [
+     blessed
+     botocore
+     cement
+@@ -64,7 +67,7 @@ with localPython.pkgs; buildPythonApplication rec {
+     "termcolor"
    ];
- 
--  buildInputs = [ setuptools-scm ];
-+  buildInputs = with bepastyPython.pkgs; [ setuptools-scm ];
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "sha256-08cyr2AruGAfHAwHHS8WMfJh7DBKymaYyz4AxI/ubkE=";
-   };
  
 -  nativeCheckInputs = [
-+  nativeCheckInputs = with bepastyPython.pkgs; [
-     build
-     codecov
-     flake8
-@@ -70,10 +73,10 @@ in with bepastyPython.pkgs; buildPythonPackage rec {
-     "src/bepasty/tests/test_website.py"
-   ];
- 
--  meta = {
-+  meta = with lib; {
-     homepage = "https://github.com/bepasty/bepasty-server";
-     description = "Binary pastebin server";
--    license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ aither64 makefu ];
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ aither64 makefu ];
-   };
- }
++  nativeCheckInputs = with localPython.pkgs; [
+     pytestCheckHook
+     pytest-socket
+     mock

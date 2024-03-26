@@ -1,63 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python312Packages.flexmock: 0.11.3 -> 0.12.0
-Date: Tue, 26 Mar 2024 15:31:34 +0000
-Message-ID: <299223.patch.b984244adb53@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python311Packages.alembic: test with pytest_7
+Date: Tue, 26 Mar 2024 15:31:35 +0000
+Message-ID: <299223.patch.885b5666f2fd@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/b984244adb53de0238ded48a0e04cd0a0f7f83f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/885b5666f2fd7b1fe4f6d8498823c285536d0aba
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flexmock/default.nix           | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/alembic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flexmock/default.nix b/pkgs/development/python-modules/flexmock/default.nix
-index 437868b70c82..45b2981ba959 100644
---- a/pkgs/development/python-modules/flexmock/default.nix
-+++ b/pkgs/development/python-modules/flexmock/default.nix
-@@ -3,32 +3,33 @@
- , fetchPypi
- , pytestCheckHook
- , pythonOlder
-+, poetry-core
- , teamcity-messages
- , testtools
+diff --git a/pkgs/development/python-modules/alembic/default.nix b/pkgs/development/python-modules/alembic/default.nix
+index 9f4131778818..cd7b0696afd4 100644
+--- a/pkgs/development/python-modules/alembic/default.nix
++++ b/pkgs/development/python-modules/alembic/default.nix
+@@ -14,7 +14,7 @@
+ , typing-extensions
+ 
+ # tests
+-, pytestCheckHook
++, pytest7CheckHook
+ , pytest-xdist
+ , python-dateutil
  }:
- 
- buildPythonPackage rec {
-   pname = "flexmock";
--  version = "0.11.3";
--  format = "setuptools";
-+  version = "0.12.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-sf419qXzJUe1zTGhXAYNmrhj3Aiv8BjNc9x40bZR7dQ=";
-+    hash = "sha256-YdBvPRRCuBW3qoWh9HvoONBW9fXRTO/teuv7A0c9FKs=";
-   };
- 
-+  build-system = [
-+    poetry-core
-+  ];
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     teamcity-messages
-     testtools
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
    ];
  
--  disabledTests = [
--    "test_failed_test_case"
--  ];
--
-   pythonImportsCheck = [
-     "flexmock"
+   nativeCheckInputs = [
+-    pytestCheckHook
++    pytest7CheckHook
+     pytest-xdist
+     python-dateutil
    ];

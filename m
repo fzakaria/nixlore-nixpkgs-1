@@ -1,25 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: 5.9.0 -> 5.10.0
-Date: Tue, 26 Mar 2024 02:48:46 +0000
-Message-ID: <298821.c2019287226@nixpkgs.nixlore.dev>
-In-Reply-To: <298821@nixpkgs.nixlore.dev>
-References: <298821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gabutdm: add aria2 to wrapper path and remove unused cmake
+Date: Tue, 26 Mar 2024 03:12:47 +0000
+Message-ID: <298659.rc1538532294@nixpkgs.nixlore.dev>
+In-Reply-To: <298659.patch.876802f97c53@nixpkgs.nixlore.dev>
+References: <298659@nixpkgs.nixlore.dev> <298659.patch.876802f97c53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298821#issuecomment-2019287226
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298659#discussion_r1538532294
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NickCao I see your eyes emoji but I think this would be a reasonable policy. Since I am listed as a maintainer of this package, I feel like it is my responsibility to test, and twice now I have felt like it has been a race to find issues before somebody merges it. If it gets merged before I test, I feel as if I have failed my responsibilities.
+> diff --git a/pkgs/applications/networking/gabutdm/default.nix b/pkgs/applications/networking/gabutdm/default.nix
+> @@ -15,6 +14,7 @@
+>  , json-glib
+>  , qrencode
+>  , curl
+> +, aria
 
-There are actually a large number of maintainers who never respond to review requests, so committers have to make a choice between waiting for a indefinite amount of time or proactively merge PRs they are confident with. Indeed, we need a clear policy on this.
+```suggestion
+, aria2
+```
 
-> I would like to open discussion on this topic.
+I don't understand why there was an `aria = aria2;` in all-packages.nix, it doesn't make sense...
 
-Yes, please open an issue. 
-
-> Addendum: Especially since Electron packages are prone to breakage, I think it should be at least run before merge.
-
-I mostly do test run packages before merging.
+EDIT: opened #299087.

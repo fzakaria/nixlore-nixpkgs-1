@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbqa: 1.8.4 -> 1.8.5
-Date: Tue, 26 Mar 2024 13:31:22 +0000
-Message-ID: <299165.c2020438535@nixpkgs.nixlore.dev>
-In-Reply-To: <299165@nixpkgs.nixlore.dev>
-References: <299165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orchard: 0.15.1 -> 0.15.2
+Date: Tue, 26 Mar 2024 13:31:45 +0000
+Message-ID: <299119.merged.1711459905@nixpkgs.nixlore.dev>
+In-Reply-To: <299119@nixpkgs.nixlore.dev>
+References: <299119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299165#issuecomment-2020438535
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299119
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One test is failing on x86_64-linux
-
-Which tests are those ? Do you get this when building `nbqa` ?
+Merged into master as 19ba5e00dea6673036a424b82f7c1048eddee8e1.

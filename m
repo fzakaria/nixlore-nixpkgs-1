@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python39: 3.9.18 -> 3.9.19; python310: 3.10.13 -> 3.10.14
-Date: Tue, 26 Mar 2024 00:49:07 +0000
-Message-ID: <298085.c2019191896@nixpkgs.nixlore.dev>
-In-Reply-To: <298085@nixpkgs.nixlore.dev>
-References: <298085@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_freeimage_unstable-2021-11-01_=E2=86=92_uns?= =?utf-8?q?table-2023-05-20?=
+Date: Tue, 26 Mar 2024 01:01:01 +0000
+Message-ID: <298114.c2019200771@nixpkgs.nixlore.dev>
+In-Reply-To: <298114@nixpkgs.nixlore.dev>
+References: <298114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298085#issuecomment-2019191896
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298114#issuecomment-2019200771
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-23.11
-git worktree add -d .worktree/backport-298085-to-staging-23.11 origin/staging-23.11
-cd .worktree/backport-298085-to-staging-23.11
-git switch --create backport-298085-to-staging-23.11
-git cherry-pick -x f99f5b440950bd80567602f3adf68a4323b698ae ffdc76613b4771c294097b4e78df626684ba875a
-```
+freeimage is probably full of many more security holes that are yet to be found, agree with above, but updating it probably isn't too hard if upstream hasn't changed much

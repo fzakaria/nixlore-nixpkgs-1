@@ -1,44 +1,52 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python311Packages.aws-encryption-sdk: disable failing test
-Date: Tue, 26 Mar 2024 15:31:49 +0000
-Message-ID: <299223.patch.375a4132df27@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python311Packages.deal: 4.24.3 -> 4.24.4
+Date: Tue, 26 Mar 2024 15:31:50 +0000
+Message-ID: <299223.patch.a48a34965754@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/375a4132df27d7eec92e346193ffc18bb45180e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/a48a34965754c5c44ae892578e6d9f50a85724d1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/life4/deal/compare/refs/tags/4.24.3...4.24.4
 ---
- .../python-modules/aws-encryption-sdk/default.nix        | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/deal/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aws-encryption-sdk/default.nix b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
-index c525d79e4b6d..13f8d29ca913 100644
---- a/pkgs/development/python-modules/aws-encryption-sdk/default.nix
-+++ b/pkgs/development/python-modules/aws-encryption-sdk/default.nix
-@@ -41,16 +41,17 @@ buildPythonPackage rec {
-     pytestCheckHook
+diff --git a/pkgs/development/python-modules/deal/default.nix b/pkgs/development/python-modules/deal/default.nix
+index b24d8be44826..506913d616fa 100644
+--- a/pkgs/development/python-modules/deal/default.nix
++++ b/pkgs/development/python-modules/deal/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "deal";
+-  version = "4.24.3";
++  version = "4.24.4";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "life4";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-QlM3d/jmg6v3L3D45+cgcCej71U1dl4uZ6sAYGGm3tU=";
++    hash = "sha256-4orpoYfPGSvquhg9w63uUe8QbBa2RUpxaEJ9uy28+fU=";
+   };
+ 
+   postPatch = ''
+@@ -62,10 +62,6 @@ buildPythonPackage rec {
+     flake8
    ];
  
 -  pytestFlagsArray = [
 -    "-W" "ignore::pytest.PytestRemovedIn8Warning"
 -  ];
 -
-   disabledTestPaths = [
-     # Tests require networking
-     "examples"
-     "test/integration"
-   ];
- 
-+  disabledTests = [
-+    # pytest 8 compat issue
-+    "test_happy_version"
-+  ];
-+
-   pythonImportsCheck = [
-     "aws_encryption_sdk"
-   ];
+   disabledTests = [
+     # needs internet access
+     "test_smoke_has"

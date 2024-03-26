@@ -1,65 +1,101 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] buildGraalvm: use macOS SDK 11
-Date: Tue, 26 Mar 2024 14:14:11 +0000
-Message-ID: <299203.patch.2fea24593686@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] graalvm-ce: make it a scope
+Date: Tue, 26 Mar 2024 14:14:12 +0000
+Message-ID: <299203.patch.e1a7ec5583b2@nixpkgs.nixlore.dev>
 In-Reply-To: <299203@nixpkgs.nixlore.dev>
 References: <299203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299203/commits/2fea2459368625067a730446fbd97f2ea8744042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299203/commits/e1a7ec5583b2c1b5fef89153ee0727d1f4d61904
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix x86_64-darwin builds.
 ---
- .../graalvm/community-edition/buildGraalvm.nix   | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../community-edition/buildGraalvm.nix        | 14 +++------
+ .../graalvm/community-edition/default.nix     | 29 +++++++++++--------
+ 2 files changed, 21 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-index 99e1a053769d..0e899a0a17d5 100644
+index 0e899a0a17d5..34ed06e1de12 100644
 --- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
 +++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-@@ -51,7 +51,13 @@ let
+@@ -51,13 +51,7 @@ let
      "meta"
    ];
  
--  cLibs = lib.optionals stdenv.isLinux (
-+  stdenv' =
-+    if stdenv.isDarwin then
-+      darwin.apple_sdk_11_0.stdenv
-+    else
-+      stdenv;
-+
-+  cLibs = lib.optionals stdenv'.isLinux (
+-  stdenv' =
+-    if stdenv.isDarwin then
+-      darwin.apple_sdk_11_0.stdenv
+-    else
+-      stdenv;
+-
+-  cLibs = lib.optionals stdenv'.isLinux (
++  cLibs = lib.optionals stdenv.isLinux (
      [ glibc zlib.static ]
      ++ lib.optionals (!useMusl) [ glibc.static ]
      ++ lib.optionals useMusl [ musl ]
-@@ -61,14 +67,14 @@ let
+@@ -67,14 +61,14 @@ let
    # GraalVM 21.3.0+ expects musl-gcc as <system>-musl-gcc
    musl-gcc = (runCommandCC "musl-gcc" { } ''
      mkdir -p $out/bin
--    ln -s ${lib.getDev musl}/bin/musl-gcc $out/bin/${stdenv.hostPlatform.system}-musl-gcc
-+    ln -s ${lib.getDev musl}/bin/musl-gcc $out/bin/${stdenv'.hostPlatform.system}-musl-gcc
+-    ln -s ${lib.getDev musl}/bin/musl-gcc $out/bin/${stdenv'.hostPlatform.system}-musl-gcc
++    ln -s ${lib.getDev musl}/bin/musl-gcc $out/bin/${stdenv.hostPlatform.system}-musl-gcc
    '');
--  binPath = lib.makeBinPath (lib.optionals useMusl [ musl-gcc ] ++ [ stdenv.cc ]);
-+  binPath = lib.makeBinPath (lib.optionals useMusl [ musl-gcc ] ++ [ stdenv'.cc ]);
+-  binPath = lib.makeBinPath (lib.optionals useMusl [ musl-gcc ] ++ [ stdenv'.cc ]);
++  binPath = lib.makeBinPath (lib.optionals useMusl [ musl-gcc ] ++ [ stdenv.cc ]);
  
    runtimeLibraryPath = lib.makeLibraryPath
      ([ cups ] ++ lib.optionals gtkSupport [ cairo glib gtk3 ]);
  
--  graalvm-ce = stdenv.mkDerivation ({
-+  graalvm-ce = stdenv'.mkDerivation ({
+-  graalvm-ce = stdenv'.mkDerivation ({
++  graalvm-ce = stdenv.mkDerivation ({
      pname = "graalvm-ce";
  
      unpackPhase = ''
-@@ -107,7 +113,7 @@ let
-       ++ lib.optional stdenv.isLinux autoPatchelfHook;
+diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
+index a29a81783c9c..bfc9c729689c 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/default.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/default.nix
+@@ -1,23 +1,28 @@
+ { lib
+-, stdenv
+-, callPackage
+-, fetchurl
++, pkgs
+ }:
  
-     propagatedBuildInputs = [ setJavaClassPath zlib ]
--      ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Foundation;
-+      ++ lib.optional stdenv.isDarwin darwin.apple_sdk_11_0.frameworks.Foundation;
++lib.makeScope pkgs.newScope (self:
+ {
+-  buildGraalvm = callPackage ./buildGraalvm.nix;
++  stdenv =
++    if pkgs.stdenv.isDarwin then
++      pkgs.darwin.apple_sdk_11_0.stdenv
++    else
++      pkgs.stdenv;
  
-     buildInputs = lib.optionals stdenv.isLinux [
-       alsa-lib # libasound.so wanted by lib/libjsound.so
+-  buildGraalvmProduct = callPackage ./buildGraalvmProduct.nix;
++  buildGraalvm = self.callPackage ./buildGraalvm.nix;
+ 
+-  graalvm-ce = callPackage ./graalvm-ce { };
++  buildGraalvmProduct = self.callPackage ./buildGraalvmProduct.nix;
+ 
+-  graalvm-ce-musl = callPackage ./graalvm-ce { useMusl = true; };
++  graalvm-ce = self.callPackage ./graalvm-ce { };
+ 
+-  graaljs = callPackage ./graaljs { };
++  graalvm-ce-musl = self.callPackage ./graalvm-ce { useMusl = true; };
+ 
+-  graalnodejs = callPackage ./graalnodejs { };
++  graaljs = self.callPackage ./graaljs { };
+ 
+-  graalpy = callPackage ./graalpy { };
++  graalnodejs = self.callPackage ./graalnodejs { };
+ 
+-  truffleruby = callPackage ./truffleruby { };
+-}
++  graalpy = self.callPackage ./graalpy { };
++
++  truffleruby = self.callPackage ./truffleruby { };
++})

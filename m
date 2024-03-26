@@ -1,27 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] job-security: init at unstable-0-2024-03-24
-Date: Tue, 26 Mar 2024 16:29:38 +0000
-Message-ID: <294017.rc1539673277@nixpkgs.nixlore.dev>
-In-Reply-To: <294017.rc1527629765@nixpkgs.nixlore.dev>
-References: <294017@nixpkgs.nixlore.dev> <294017.rc1527629765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.12.0 -> 3.12.1
+Date: Tue, 26 Mar 2024 23:29:18 +0000
+Message-ID: <293920.c2021637240@nixpkgs.nixlore.dev>
+In-Reply-To: <293920@nixpkgs.nixlore.dev>
+References: <293920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294017#discussion_r1539673277
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293920#issuecomment-2021637240
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/job-security/package.nix b/pkgs/by-name/jo/job-security/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    repo = "job-security";
-> +    rev = "50163cb4259b86aa3c9bd4eaccef83d73a0747db";
-> +    hash = "sha256-OXLL6jMCc+1XkOZjK/FQY1hBthi1CkWt/CX8uqf3C/E=";
-> +  };
-> +
-> +  cargoHash = "sha256-s/oL2NYZXPVQSzdH3p815156kYmLJ294edh7vBzRNT4=";
-> +
-> +  # unresolved import `ptyprocess`
-
-Fixed upstream
+Successfully created backport PR for `release-23.11`:
+- #299334

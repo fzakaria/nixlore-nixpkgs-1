@@ -1,70 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python311Packages.palace: fix build, refactor
-Date: Tue, 26 Mar 2024 15:32:33 +0000
-Message-ID: <299223.patch.86fcd19953e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python311Packages.taskw: fix build, use pep517 build, reformat
+Date: Tue, 26 Mar 2024 15:32:34 +0000
+Message-ID: <299223.patch.4913815067f0@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/86fcd19953e0380435d085ca9e8fc183d1b180d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/4913815067f023c627d1ebab0bc0b99c8e15c119
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/palace/default.nix         | 27 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ .../python-modules/taskw/default.nix          | 32 +++++++++++++------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/palace/default.nix b/pkgs/development/python-modules/palace/default.nix
-index 09aa409a42c1..5529d344dfff 100644
---- a/pkgs/development/python-modules/palace/default.nix
-+++ b/pkgs/development/python-modules/palace/default.nix
-@@ -1,11 +1,19 @@
--{ lib, buildPythonPackage, fetchFromSourcehut, pythonOlder
--, cmake, cython, alure2, typing-extensions
-+{ lib
-+, buildPythonPackage
-+, fetchFromSourcehut
-+, pythonOlder
-+, cmake
-+, cython_0
+diff --git a/pkgs/development/python-modules/taskw/default.nix b/pkgs/development/python-modules/taskw/default.nix
+index 40acca5735e3..36ac9293e1d4 100644
+--- a/pkgs/development/python-modules/taskw/default.nix
++++ b/pkgs/development/python-modules/taskw/default.nix
+@@ -1,20 +1,26 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, nose
+-, tox
+-, six
+-, python-dateutil
++
++# build-system
 +, setuptools
-+, alure2
-+, typing-extensions
++
++# native dependencies
++, pkgs
++
++# dependencies
+ , kitchen
+-, pytestCheckHook
++, python-dateutil
+ , pytz
+-, pkgs
++
++# tests
++, pytest7CheckHook
  }:
  
  buildPythonPackage rec {
-   pname = "palace";
-   version = "0.2.5";
+   pname = "taskw";
+   version = "2.0.0";
 -  format = "setuptools";
 +  pyproject = true;
-+
-   disabled = pythonOlder "3.6";
  
-   src = fetchFromSourcehut {
-@@ -21,15 +29,20 @@ buildPythonPackage rec {
-       --replace IMPORTED_LOCATION_NOCONFIG IMPORTED_LOCATION_RELEASE
+   src = fetchPypi {
+     inherit pname version;
+@@ -31,11 +37,19 @@ buildPythonPackage rec {
+       --replace '@@taskwarrior@@' '${pkgs.taskwarrior}'
    '';
  
 +  build-system = [
-+    cmake
-+    cython_0
 +    setuptools
 +  ];
 +
-   dontUseCmakeConfigure = true;
+   buildInputs = [ pkgs.taskwarrior ];
  
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ cython ];
--  propagatedBuildInputs = [ alure2 ] ++ lib.optionals (pythonOlder "3.8") [
--    typing-extensions
-+  propagatedBuildInputs = [
-+    alure2
-   ];
+-  propagatedBuildInputs = [ six python-dateutil kitchen pytz ];
++  dependencies = [
++    kitchen
++    python-dateutil
++    pytz
++  ];
  
-   doCheck = false; # FIXME: tests need an audio device
-+
-   pythonImportsCheck = [ "palace" ];
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [ pytest7CheckHook ];
  
    meta = with lib; {
+     homepage =  "https://github.com/ralphbean/taskw";

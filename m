@@ -1,48 +1,32 @@
-From: "Joshua Bronson" <jabronson@gmail.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add @jab as a bidict maintainer
-Date: Tue, 26 Mar 2024 15:15:14 +0000
-Message-ID: <299218.patch.f10b44b1fc35@nixpkgs.nixlore.dev>
-In-Reply-To: <299218@nixpkgs.nixlore.dev>
-References: <299218@nixpkgs.nixlore.dev>
+Subject: Package request: metaphlan
+Date: Tue, 26 Mar 2024 15:15:56 +0000
+Message-ID: <299219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299218/commits/f10b44b1fc35babd251d1cc199dd1f407ed8137e
-X-GitHub-Login: jab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299219
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                    | 6 ++++++
- pkgs/development/python-modules/bidict/default.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 367d5bb22aa9..0aec09985c3a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8666,6 +8666,12 @@
-     github = "j4m3s-s";
-     githubId = 9413812;
-   };
-+  jab = {
-+    name = "Joshua Bronson";
-+    email = "jabronson@gmail.com";
-+    github = "jab";
-+    githubId = 64992;
-+  };
-   jacbart = {
-     name = "Jack Bartlett";
-     email = "jacbart@gmail.com";
-diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
-index c42ebffad538..871e896dbd95 100644
---- a/pkgs/development/python-modules/bidict/default.nix
-+++ b/pkgs/development/python-modules/bidict/default.nix
-@@ -50,6 +50,6 @@ buildPythonPackage rec {
-     changelog = "https://bidict.readthedocs.io/changelog.html";
-     description = "The bidirectional mapping library for Python.";
-     license = licenses.mpl20;
--    maintainers = with maintainers; [ jakewaksbaum ];
-+    maintainers = with maintainers; [ jab jakewaksbaum ];
-   };
- }
+MetaPhlAn is a computational tool for species-level microbial profiling (bacteria, archaea, eukaryotes, and viruses) from metagenomic shotgun sequencing data. StrainPhlAn (available within MetaPhlAn) allows strain-level microbial population genomics.
+
+**Metadata**
+
+* homepage URL: https://huttenhower.sph.harvard.edu/metaphlan/
+* source URL: https://github.com/biobakery/MetaPhlAn
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299219

@@ -1,109 +1,117 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: passExtensions.pass-audit
-Date: Tue, 26 Mar 2024 10:03:17 +0000
-Message-ID: <299140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python311Packages.llama-index-legacy: 0.10.22 -> 0.9.48
+Date: Tue, 26 Mar 2024 10:05:13 +0000
+Message-ID: <299110.c2020009185@nixpkgs.nixlore.dev>
+In-Reply-To: <299110@nixpkgs.nixlore.dev>
+References: <299110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299140
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110#issuecomment-2020009185
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 299110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-1. build *X*
+  6 packages failed to build:
 
-### Build log
-```
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/1sydxc00rpcw3wm3bpfd7141wkajqp2s-pass-audit-1.2.drv^*'
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/ycfz05qr4nw2rapz694ljzyxpnn10qif-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-applying patch /nix/store/wvh9l9f85nq06br1gjn0rq7xn9pf8w4s-0001-Set-base-to-an-empty-va>
-patching file setup.py
-applying patch /nix/store/xn6iadx452dr401kvqqhvp3q623ynjvw-0002-Fix-audit.bash-setup.pa>
-patching file audit.bash
-substituteStream(): WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}>
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: buildPhase
-build flags: SHELL=/nix/store/5lr5n3qa4day8l1ivbwlcby2nknczqkq-bash-5.2p26/bin/bash
-running build
-running build_py
-creating build
-creating build/lib
-lines 1-23...skipping...
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/ycfz05qr4nw2rapz694ljzyxpnn10qif-source
-source root is source
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-applying patch /nix/store/wvh9l9f85nq06br1gjn0rq7xn9pf8w4s-0001-Set-base-to-an-empty-value.patch
-patching file setup.py
-applying patch /nix/store/xn6iadx452dr401kvqqhvp3q623ynjvw-0002-Fix-audit.bash-setup.patch
-patching file audit.bash
-substituteStream(): WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'audit.bash')
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: buildPhase
-build flags: SHELL=/nix/store/5lr5n3qa4day8l1ivbwlcby2nknczqkq-bash-5.2p26/bin/bash
-running build
-running build_py
-creating build
-creating build/lib
-creating build/lib/pass_audit
-copying pass_audit/__init__.py -> build/lib/pass_audit
-copying pass_audit/__main__.py -> build/lib/pass_audit
-copying pass_audit/audit.py -> build/lib/pass_audit
-copying pass_audit/msg.py -> build/lib/pass_audit
-copying pass_audit/passwordstore.py -> build/lib/pass_audit
-pass-audit was built successfully. You can now install it wit "make install"
-@nix { "action": "setPhase", "phase": "checkPhase" }
-Running phase: checkPhase
-usage: setup.py [global_opts] cmd1 [cmd1_opts] [cmd2 [cmd2_opts] ...]
-   or: setup.py --help [cmd1 cmd2 ...]
-   or: setup.py --help-commands
-   or: setup.py cmd --help
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
 
-error: invalid command 'green'
-```
-### Notify maintainers
+  90 packages built:
 
-@ma27
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05.20240317.34ad8c9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.21.0`
- - nixpkgs: `/nix/store/077ml1dr29rgcgn97vi0z1fq7rm8a4zk-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299140
+- python311Packages.clarifai
+- python311Packages.clarifai.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python312Packages.clarifai
+- python312Packages.clarifai.dist
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist

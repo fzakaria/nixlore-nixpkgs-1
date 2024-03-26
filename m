@@ -1,13 +1,13 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tetrio-desktop: 8.0.0 -> 9.0.0
-Date: Tue, 26 Mar 2024 14:06:09 +0000
-Message-ID: <296454.rc1539308926@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 14:07:14 +0000
+Message-ID: <296454.rc1539311007@nixpkgs.nixlore.dev>
 In-Reply-To: <296454.rc1538885159@nixpkgs.nixlore.dev>
 References: <296454@nixpkgs.nixlore.dev> <296454.rc1538885159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#discussion_r1539308926
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296454#discussion_r1539311007
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +, withTetrioPlus ? false # For backwards compatibility. At the time of writing, the latest released tetrio plus version is not compatible with tetrio desktop.
 > +, tetrio-plus ? throw "tetrio-plus is not supported on version 9"
 
-So those params should be removed for now, and everything can be re-added once TETR.IO Plus is working?
+Yes, that's what I would do.

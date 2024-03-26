@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] validator-nu: 22.9.29 -> 23.4.11-unstable-2023-12-18
-Date: Tue, 26 Mar 2024 12:09:00 +0000
-Message-ID: <294774.merged.1711454940@nixpkgs.nixlore.dev>
-In-Reply-To: <294774@nixpkgs.nixlore.dev>
-References: <294774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sunshine: init
+Date: Tue, 26 Mar 2024 12:47:46 +0000
+Message-ID: <294641.rc1539159984@nixpkgs.nixlore.dev>
+In-Reply-To: <294641.rc1536904306@nixpkgs.nixlore.dev>
+References: <294641@nixpkgs.nixlore.dev> <294641.rc1536904306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294774
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#discussion_r1539159984
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9da0495cfff1a7dfb4ac253db0e88ca4d1b59699.
+> diff --git a/nixos/tests/sunshine.nix b/nixos/tests/sunshine.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  enableOCR = true;
+> +
+> +  testScript = ''
+> +    # start the tests, wait for sunshine to be up
+> +    start_all()
+> +    sunshine.wait_for_open_port(48010,"localhost")
+> +    sunshine.sleep(5)
+
+@Scrumplex it's an interesting thought -- not sure it would 100% solve the issue here , as `wait_for_port` seems adequate to understand when Sunshine is ready

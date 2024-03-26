@@ -1,13 +1,13 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texpresso: init at 0-unstable-2024-03-24
-Date: Tue, 26 Mar 2024 12:20:11 +0000
-Message-ID: <299168.rc1539118963@nixpkgs.nixlore.dev>
-In-Reply-To: <299168.patch.111f39d7f231@nixpkgs.nixlore.dev>
-References: <299168@nixpkgs.nixlore.dev> <299168.patch.111f39d7f231@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 12:22:48 +0000
+Message-ID: <299168.rc1539124417@nixpkgs.nixlore.dev>
+In-Reply-To: <299168.rc1539118963@nixpkgs.nixlore.dev>
+References: <299168@nixpkgs.nixlore.dev> <299168.rc1539118963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299168#discussion_r1539118963
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299168#discussion_r1539124417
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,5 @@ Content-Transfer-Encoding: 8bit
 > +{ tectonic-unwrapped, fetchFromGitHub }:
 > +tectonic-unwrapped.override (old: {
 
-Can a simple overrideAttrs not be used here instead of overriding rustPlatform to inject the new src field?
+I tried that first, but it doesn't work because of the way `buildRustPackage` works:
+https://discourse.nixos.org/t/is-it-possible-to-override-cargosha256-in-buildrustpackage/4393/3

@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] validator-nu: fix version output and modernize package
-Date: Tue, 26 Mar 2024 18:56:45 +0000
-Message-ID: <299207.rc1539934227@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 19:14:48 +0000
+Message-ID: <299207.rc1539959160@nixpkgs.nixlore.dev>
 In-Reply-To: <299207.rc1539905066@nixpkgs.nixlore.dev>
 References: <299207@nixpkgs.nixlore.dev> <299207.rc1539905066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299207#discussion_r1539934227
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299207#discussion_r1539959160
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installCheckPhase = ''
 > +    $out/bin/vnu --version | grep ${finalAttrs.version}
 
-Thanks for the review and suggestion, @andersk, great catch.
-What's the motivation for quoting the binary path? Is there a possibility `$out` contains characters interpreted by the shell if not escaped, e.g. blank space? I'd expect it to be something along the lines of `/nix/store/*validator-nu`, that said I'm wondering how nix behaves when doing a `nix build` and the current working directory contains a blank space 🤔
+Using correct shell quoting everywhere is simpler, easier, and more correct than trying to reason about exactly where it’s strictly necessary. I wouldn’t complain about it in other people’s nixpkgs code if it were my only comment, but yeah, in my own suggestion for my own package I’m going to hold myself to that standard.

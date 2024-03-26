@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.28.3 -> 3.28.4
-Date: Tue, 26 Mar 2024 17:28:08 +0000
-Message-ID: <297545.c2021054618@nixpkgs.nixlore.dev>
-In-Reply-To: <297545@nixpkgs.nixlore.dev>
-References: <297545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.124.0 -> 0.124.1
+Date: Tue, 26 Mar 2024 17:45:00 +0000
+Message-ID: <297471.r1961265168@nixpkgs.nixlore.dev>
+In-Reply-To: <297471@nixpkgs.nixlore.dev>
+References: <297471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297545#issuecomment-2021054618
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297471#pullrequestreview-1961265168
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin users, we need help!
+Approved.
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: awscli2
-Date: Tue, 26 Mar 2024 20:33:55 +0000
-Message-ID: <298023.closed.1711485235@nixpkgs.nixlore.dev>
-In-Reply-To: <298023@nixpkgs.nixlore.dev>
-References: <298023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codux: 15.22.2 -> 15.23.1
+Date: Tue, 26 Mar 2024 20:40:18 +0000
+Message-ID: <297702.r1961680157@nixpkgs.nixlore.dev>
+In-Reply-To: <297702@nixpkgs.nixlore.dev>
+References: <297702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298023
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297702#pullrequestreview-1961680157
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

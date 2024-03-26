@@ -1,49 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python311Packages.smart-open: 7.0.1 -> 7.0.3
-Date: Tue, 26 Mar 2024 15:32:24 +0000
-Message-ID: <299223.patch.8b50e4c4be8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python312Packages.pytest-bdd: 6.1.1 -> 7.1.2
+Date: Tue, 26 Mar 2024 15:32:25 +0000
+Message-ID: <299223.patch.befeb64a9c88@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/8b50e4c4be8b9ef81a77ce7915584355744a4422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/befeb64a9c8872bef95a4798468aa69f4353b24d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/piskvorky/smart_open/releases/tag/v7.0.3
+https://github.com/pytest-dev/pytest-bdd/compare/refs/tags/6.1.1...7.1.2
 ---
- pkgs/development/python-modules/smart-open/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/pytest-bdd/default.nix           | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smart-open/default.nix b/pkgs/development/python-modules/smart-open/default.nix
-index 53aa2d76f6aa..b9fe9338f1c9 100644
---- a/pkgs/development/python-modules/smart-open/default.nix
-+++ b/pkgs/development/python-modules/smart-open/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/pytest-bdd/default.nix b/pkgs/development/python-modules/pytest-bdd/default.nix
+index 3660dc709f31..82ece96bfc01 100644
+--- a/pkgs/development/python-modules/pytest-bdd/default.nix
++++ b/pkgs/development/python-modules/pytest-bdd/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , mako
+ , parse
+ , parse-type
+@@ -14,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "smart-open";
--  version = "7.0.1";
-+  version = "7.0.3";
-   pyproject = true;
+   pname = "pytest-bdd";
+-  version = "6.1.1";
++  version = "7.1.2";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "RaRe-Technologies";
-     repo = "smart_open";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yGy4xNoHCE+LclBBTMVtTKP6GYZ5w09NJ0OmsUPnir4=";
-+    hash = "sha256-2G0sAAUc+fpEY/ggPSRbJjclSJwTFetKmMEBJcz8YFY=";
+@@ -23,17 +22,9 @@ buildPythonPackage rec {
+     owner = "pytest-dev";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-+76jIgfDQPdIoesTr1+QUu8wmOnrdf4KT+TJr9F2Hqk=";
++    hash = "sha256-PC4VSsUU5qEFp/C/7OTgHINo8wmOo0w2d1Hpe0EnFzE=";
    };
  
-   build-system = [
-@@ -88,6 +88,7 @@ buildPythonPackage rec {
+-  patches = [
+-    (fetchpatch {
+-      name = "remove-setuptools.patch";
+-      url = "https://github.com/pytest-dev/pytest-bdd/commit/5d8eda3a30b47d3bd27849884a851adafca765cb.patch";
+-      hash = "sha256-G2WHaRKlQ9HINufh8wl7+ly7HfDGobMLzzlbwDwd+o8=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     poetry-core
    ];
- 
-   meta = with lib; {
-+    changelog =  "https://github.com/piskvorky/smart_open/releases/tag/v${version}";
-     description = "Library for efficient streaming of very large file";
-     homepage = "https://github.com/RaRe-Technologies/smart_open";
-     license = licenses.mit;

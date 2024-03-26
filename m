@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv/generic/setup.sh: extract Make logic
-Date: Tue, 26 Mar 2024 22:42:16 +0000
-Message-ID: <298838.c2021591803@nixpkgs.nixlore.dev>
-In-Reply-To: <298838@nixpkgs.nixlore.dev>
-References: <298838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethercat: init at 1.6-alpha
+Date: Tue, 26 Mar 2024 22:57:46 +0000
+Message-ID: <298581.c2021606506@nixpkgs.nixlore.dev>
+In-Reply-To: <298581@nixpkgs.nixlore.dev>
+References: <298581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298838#issuecomment-2021591803
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298581#issuecomment-2021606506
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test cases produced with `testers.runNixOSTest` is complaining `TimeoutError`. Is it normal on a world rebuild?
-
-@ofborg build tests.testers.runNixOSTest-example
+@a-n-n-a-l-e-e Oh sorry, I forgot to stage the changes before committing.

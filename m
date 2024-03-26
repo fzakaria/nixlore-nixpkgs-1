@@ -1,27 +1,28 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sunshine: init
-Date: Tue, 26 Mar 2024 07:01:07 +0000
-Message-ID: <294641.rc1538678779@nixpkgs.nixlore.dev>
-In-Reply-To: <294641.rc1536904306@nixpkgs.nixlore.dev>
-References: <294641@nixpkgs.nixlore.dev> <294641.rc1536904306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xemu: refactor
+Date: Tue, 26 Mar 2024 11:07:10 +0000
+Message-ID: <294762.rc1539019689@nixpkgs.nixlore.dev>
+In-Reply-To: <294762.rc1527633360@nixpkgs.nixlore.dev>
+References: <294762@nixpkgs.nixlore.dev> <294762.rc1527633360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#discussion_r1538678779
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294762#discussion_r1539019689
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/sunshine.nix b/nixos/tests/sunshine.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +
-> +  enableOCR = true;
-> +
-> +  testScript = ''
-> +    # start the tests, wait for sunshine to be up
-> +    start_all()
-> +    sunshine.wait_for_open_port(48010,"localhost")
-> +    sunshine.sleep(5)
+> diff --git a/pkgs/by-name/xe/xemu/package.nix b/pkgs/by-name/xe/xemu/package.nix
+> @@ -91,13 +92,18 @@ stdenv.mkDerivation (finalAttrs: {
+>      })
+>    ];
+>  
+> -  preConfigure = ''
+> +  postPatch = ''
+>      patchShebangs .
 
-This might be an opportunity to contribute support for systemd notifications, so we can use `Type=notify` for the service
+
+
+Well, I tried to list the scripts but it became unmanageable too fast.
+
+I will review this later.

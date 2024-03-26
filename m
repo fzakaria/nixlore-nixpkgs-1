@@ -1,17 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] unstableGitUpdater: Use stableVersion, update to new format, offer hardcoded 0 version
-Date: Mon, 25 Mar 2024 12:08:32 +0000
-Message-ID: <280501.c2017860346@nixpkgs.nixlore.dev>
-In-Reply-To: <280501@nixpkgs.nixlore.dev>
-References: <280501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: add support for experimental features
+Date: Tue, 26 Mar 2024 06:55:29 +0000
+Message-ID: <280554.rc1538674143@nixpkgs.nixlore.dev>
+In-Reply-To: <280554.rc1467880153@nixpkgs.nixlore.dev>
+References: <280554@nixpkgs.nixlore.dev> <280554.rc1467880153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501#issuecomment-2017860346
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280554#discussion_r1538674143
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As much as I dislike temporarily breaking updaters by not fixing all uses of `unstableGitUpdater` together with this, you're prolly right… Rebuild counts aside, some of the packages get auto-updated very frequently which causes merge conflicts, and I kinda don't have as much spare time as I'd like to keep this updated every day.
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -201,6 +207,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-DUSE_LIBHYPHEN=OFF"
+>      "-DUSE_SOUP2=${cmakeBool (lib.versions.major libsoup.version == "2")}"
+>      "-DUSE_LIBSECRET=${cmakeBool withLibsecret}"
+> +    "-DENABLE_EXPERIMENTAL_FEATURES=${cmakeBool enableExperimental}"
 
-Leaving only the changes to `unstableGitUpdater` here, will submit the treewide changes to everything afterwards.
+@lilyinstarlight Are you OK with this proposal, IMHO it LGTM.

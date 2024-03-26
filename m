@@ -1,15 +1,29 @@
-From: "mpscholten" <mpscholten@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'haskell-updates' into stripe-packages
-Date: Tue, 26 Mar 2024 09:08:11 +0000
-Message-ID: <299129.patch.71bccf1ae3a5@nixpkgs.nixlore.dev>
-In-Reply-To: <299129@nixpkgs.nixlore.dev>
-References: <299129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python311Packages.llama-index-legacy: 0.10.22 -> 0.9.48
+Date: Tue, 26 Mar 2024 09:08:22 +0000
+Message-ID: <299110.c2019883992@nixpkgs.nixlore.dev>
+In-Reply-To: <299110@nixpkgs.nixlore.dev>
+References: <299110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299129/commits/71bccf1ae3a5ae8ea78ad4c81290e9d3f2be2abd
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110#issuecomment-2019883992
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 71bccf1ae3a5ae8ea78ad4c81290e9d3f2be2abd is a merge and has no patch of its own.]
+Result of `nixpkgs-review pr 299110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python312Packages.llama-index
+- python312Packages.llama-index.dist
+
+  6 packages built:
+
+- python311Packages.llama-index
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist

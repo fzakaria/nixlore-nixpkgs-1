@@ -1,51 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.3.2 -> 0.3.4
-Date: Tue, 26 Mar 2024 16:52:44 +0000
-Message-ID: <296256.c2020975746@nixpkgs.nixlore.dev>
-In-Reply-To: <296256@nixpkgs.nixlore.dev>
-References: <296256@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_`TCLLIBPATH`_does_not_get_passed_to_git=E2=80=99s_gui_tools?= =?utf-8?q?_(gitk_&_git-gui).?=
+Date: Tue, 26 Mar 2024 18:09:39 +0000
+Message-ID: <296232.c2021151936@nixpkgs.nixlore.dev>
+In-Reply-To: <296232@nixpkgs.nixlore.dev>
+References: <296232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296256#issuecomment-2020975746
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296232#issuecomment-2021151936
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 296256` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+i meant that the process of selecting and customizing themes should be handled outside of nixpkgs, not that themes can't be packages within nixpkgs.
 
-  6 packages failed to build:
-
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-
-  24 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- maigret
-- maigret.dist
-- nbqa
-- nbqa.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- sasview
-- sasview.dist
+you could try overriding gitFull to apply `wrapProgram --prefix TCLLIBPATH /* ... */` to git-gui in postFixup, maybe that would work? it should also result in a lot less rebuilds i think.

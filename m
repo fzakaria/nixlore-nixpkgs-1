@@ -1,23 +1,20 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itsycal: init at 0.15.3
-Date: Tue, 26 Mar 2024 23:27:47 +0000
-Message-ID: <299294.c2021634964@nixpkgs.nixlore.dev>
-In-Reply-To: <299294@nixpkgs.nixlore.dev>
-References: <299294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nextcloud-client: 3.11.1 -> 3.12.0
+Date: Tue, 26 Mar 2024 23:28:03 +0000
+Message-ID: <299333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299294#issuecomment-2021634964
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299333
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sounds good, let's keep it as is.
+Bot-based backport to `release-23.11`, triggered by a label in #288771.
 
-I'm not sure what you mean here? Do you want me to move over to `pkgs/by-name` OR stay in `os-specific/darwin` and remove the entry from `all-packages.nix`?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-> Btw, seems like the package introduced in #299032 doesn't have an entry in `all-packages.nix`? Also, it's using `fetchurl`.
-
-That's what I was saying, because if it had an entry, then it would have to be moved to `pkgs/by-name`.
-
-I see some other packages like `raycast` for example, which is in `os-specific/darwin/` that is also in the `all-packages.nix`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299333
+base-commit: ead4062de7ab63f537bd0110c44c2788c9e3e328

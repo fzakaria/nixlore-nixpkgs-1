@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.vobject: 0.9.6.1 -> 0.9.7
-Date: Tue, 26 Mar 2024 22:15:02 +0000
-Message-ID: <299317.patch.9629f921796a@nixpkgs.nixlore.dev>
-In-Reply-To: <299317@nixpkgs.nixlore.dev>
-References: <299317@nixpkgs.nixlore.dev>
+Subject: unable to access writeShellApplication from flake
+Date: Tue, 26 Mar 2024 22:17:36 +0000
+Message-ID: <299318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299317/commits/9629f921796ad5810387e6cdc51dd98b3223165a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299318
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vobject/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+writeShellApplication is not present on the `nixpkgs` input of a flake.
 
-diff --git a/pkgs/development/python-modules/vobject/default.nix b/pkgs/development/python-modules/vobject/default.nix
-index bcf4d016dec2..50ebd8c52824 100644
---- a/pkgs/development/python-modules/vobject/default.nix
-+++ b/pkgs/development/python-modules/vobject/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildPythonPackage, fetchPypi, isPyPy, python, python-dateutil }:
- 
- buildPythonPackage rec {
--  version = "0.9.6.1";
-+  version = "0.9.7";
-   format = "setuptools";
-   pname = "vobject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "96512aec74b90abb71f6b53898dd7fe47300cc940104c4f79148f0671f790101";
-+    sha256 = "sha256-q3J7+B3oiYStpcEfBm8eFkmQPT49fskfHOloFyr9UlY=";
-   };
- 
-   disabled = isPyPy;
+### Steps To Reproduce
+put this in flake.nix:
+```nix
+{
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.11";
+  outputs = { self, nixpkgs }:
+    assert nixpkgs ? writeShellApplication;
+    {
+      packages.x86_64-linux.default = nixpkgs.hello;
+    };
+}
+```
+### Expected behavior
+everything normally available from nixpkgs should be available from nixpkgs when it is a flake.
+
+### Additional context
+this problem exists on stable and unstable branches.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299318

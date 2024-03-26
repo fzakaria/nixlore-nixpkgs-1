@@ -1,30 +1,24 @@
-From: "Marc Scholten" <marc@digitallyinduced.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.packages.ghc98.string-random: jailbreak
-Date: Tue, 26 Mar 2024 08:59:53 +0000
-Message-ID: <299122.patch.7332fdc7e606@nixpkgs.nixlore.dev>
-In-Reply-To: <299122@nixpkgs.nixlore.dev>
-References: <299122@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: goModules using go workspaces with Go >= 1.22
+Date: Tue, 26 Mar 2024 09:01:00 +0000
+Message-ID: <299096.c2019869392@nixpkgs.nixlore.dev>
+In-Reply-To: <299096@nixpkgs.nixlore.dev>
+References: <299096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299122/commits/7332fdc7e6069bb47a80a42eb91ccfb189a85315
-X-GitHub-Login: mpscholten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299096#issuecomment-2019869392
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+I think possible solutions include
+1. passing `GOWORK=off` to the goModules derivation
+2. not setting `GOWORK=off`, and using proxyVendor
+3. not setting `GOWORK=off`, and using `go work vendor`, added in 1.22
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 2206d72fffc5..a1e816073f50 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -99,6 +99,7 @@ self: super: {
-   terminfo_0_4_1_6 = doJailbreak super.terminfo_0_4_1_6;
-   HaskellNet-SSL = doJailbreak super.HaskellNet-SSL; # bytestring >=0.9 && <0.12
-   raven-haskell = doJailbreak super.raven-haskell; # aeson <2.2
-+  string-random = doJailbreak super.string-random; # text >=1.2.2.1 && <2.1
- 
-   #
-   # Test suite issues
+Things I noticed when testing w/ talosctl
+- vendoring w/ `GOWORK=off` (option 1) results in replaced modules in the talos repository appearing in the vendor directory
+  - Ideally this should not be vendored, and it should be using `$src/pkg/machinery/...`, and not `vendor/github.com/siderolabs/talos/pkg/machinery/...`, 
+- proxyVendor (option 2) results in a much larger goModules package, ~100MiB vs 500MiB. Unsure as to exactly why.
+- `go work vendor` (option 3) results in vendoring the packages used by eg. the modules in `hack/` which are not actually required when building the main module.

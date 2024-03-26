@@ -1,19 +1,31 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] makeFontsConf: refactor for readibility
-Date: Tue, 26 Mar 2024 18:21:04 +0000
-Message-ID: <299220.r1961356744@nixpkgs.nixlore.dev>
-In-Reply-To: <299220@nixpkgs.nixlore.dev>
-References: <299220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] validator-nu: fix version output and modernize package
+Date: Tue, 26 Mar 2024 18:41:33 +0000
+Message-ID: <299207.rc1539905066@nixpkgs.nixlore.dev>
+In-Reply-To: <299207.patch.c4415d2272ec@nixpkgs.nixlore.dev>
+References: <299207@nixpkgs.nixlore.dev> <299207.patch.c4415d2272ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299220#pullrequestreview-1961356744
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299207#discussion_r1539905066
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/text/validator-nu/default.nix b/pkgs/tools/text/validator-nu/default.nix
+> @@ -40,29 +40,44 @@ let
+> [...]
+>        --add-flags "-jar '$out/share/java/vnu.jar'"
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  doInstallCheck = true;
+> +  installCheckPhase = ''
+> +    $out/bin/vnu --version | grep ${finalAttrs.version}
 
-This all sounds sensible to me, unless there is some Nixpkgs convention that `callPackage` must always return a derivation (?!?). OfBorg seems happy anyway.
+The version number contains `.`, which matches any character when reinterpreted as a regex.
 
-Reviewed-by: xworld21 <xworld21@users.noreply.github.com>
+```suggestion
+    "$out/bin/vnu" --version | grep -Fx '${finalAttrs.version}'
+```

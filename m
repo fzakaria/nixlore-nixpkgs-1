@@ -1,107 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.kubernetes: refactor
-Date: Tue, 26 Mar 2024 10:21:22 +0000
-Message-ID: <299146.patch.4d403ea87ef5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.kubernetes: fix test failure
+Date: Tue, 26 Mar 2024 10:21:23 +0000
+Message-ID: <299146.patch.00532e60bfa2@nixpkgs.nixlore.dev>
 In-Reply-To: <299146@nixpkgs.nixlore.dev>
 References: <299146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299146/commits/4d403ea87ef517595567beb4ecbd47c447939f6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299146/commits/00532e60bfa21c45ce8aee94c60ddb9094dbb4f4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kubernetes/default.nix     | 38 ++++++++++++-------
- 1 file changed, 24 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/kubernetes/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/python-modules/kubernetes/default.nix b/pkgs/development/python-modules/kubernetes/default.nix
-index 569ce11033cb..2ed3307f26a3 100644
+index 2ed3307f26a3..7818871db1b7 100644
 --- a/pkgs/development/python-modules/kubernetes/default.nix
 +++ b/pkgs/development/python-modules/kubernetes/default.nix
-@@ -1,14 +1,15 @@
- { lib
- , stdenv
--, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--
--# propgatedBuildInputs
- , adal
-+, buildPythonPackage
- , certifi
-+, fetchFromGitHub
- , google-auth
-+, mock
-+, pytestCheckHook
- , python-dateutil
-+, pythonOlder
-+, pythonRelaxDepsHook
- , pyyaml
- , requests
- , requests-oauthlib
-@@ -16,16 +17,12 @@
- , six
- , urllib3
- , websocket-client
--
--# tests
--, pytestCheckHook
--, mock
- }:
- 
- buildPythonPackage rec {
-   pname = "kubernetes";
-   version = "28.1.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -36,20 +33,33 @@ buildPythonPackage rec {
+@@ -33,6 +33,11 @@ buildPythonPackage rec {
      hash = "sha256-NKrxv5a5gkgpNG7yViTKYBYnU249taWl6fkPJa7/Rzo=";
    };
  
--  propagatedBuildInputs = [
--    adal
-+  pythonRelaxDeps = [
-+    "urllib3"
-+  ];
++  postPatch = ''
++    substituteInPlace kubernetes/base/config/kube_config_test.py \
++      --replace-fail "assertEquals" "assertEqual"
++  '';
 +
-+  build-system = [
-+    pythonRelaxDepsHook
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     certifi
-     google-auth
-     python-dateutil
-     pyyaml
-     requests
-     requests-oauthlib
--    setuptools
-     six
-     urllib3
-     websocket-client
+   pythonRelaxDeps = [
+     "urllib3"
    ];
- 
-+  passthru.optional-dependencies = {
-+    adal = [
-+      adal
-+    ];
-+  };
-+
-   pythonImportsCheck = [
-     "kubernetes"
-   ];
-@@ -57,7 +67,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     mock
-     pytestCheckHook
--  ];
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
-   disabledTests = lib.optionals stdenv.isDarwin [
-     # AssertionError: <class 'urllib3.poolmanager.ProxyManager'> != <class 'urllib3.poolmanager.Poolmanager'>

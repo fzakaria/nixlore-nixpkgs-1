@@ -1,52 +1,44 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/25] Avoid top-level `with ...;` in pkgs/tools/security/expliot/default.nix
-Date: Tue, 26 Mar 2024 19:01:09 +0000
-Message-ID: <299278.patch.cd8241077741@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/25] Avoid top-level `with ...;` in pkgs/tools/package-management/poetry2conda/default.nix
+Date: Tue, 26 Mar 2024 19:01:10 +0000
+Message-ID: <299278.patch.76f2c8f92d66@nixpkgs.nixlore.dev>
 In-Reply-To: <299278@nixpkgs.nixlore.dev>
 References: <299278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278/commits/cd8241077741f208a39e43b799ad439a8a374044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278/commits/76f2c8f92d663048299c91f827542871182177d2
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/expliot/default.nix | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ .../package-management/poetry2conda/default.nix   | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/expliot/default.nix b/pkgs/tools/security/expliot/default.nix
-index 88fd1cf84b61..04e7c27c4b9b 100644
---- a/pkgs/tools/security/expliot/default.nix
-+++ b/pkgs/tools/security/expliot/default.nix
-@@ -16,8 +16,28 @@ let
-       });
-     };
-   };
-+
-+  inherit (py.pkgs)
-+    aiocoap
-+    awsiotpythonsdk
-+    bluepy
-+    buildPythonApplication
-+    can
-+    cmd2
-+    cryptography
-+    paho-mqtt
-+    pyi2cflash
-+    pymodbus
-+    pynetdicom
-+    pyparsing
-+    pyserial
-+    pyspiflash
-+    pythonRelaxDepsHook
-+    upnpy
-+    xmltodict
-+    zeroconf
-+    ;
- in
--with py.pkgs;
+diff --git a/pkgs/tools/package-management/poetry2conda/default.nix b/pkgs/tools/package-management/poetry2conda/default.nix
+index 7aa821d678ac..3cfc136f54ca 100644
+--- a/pkgs/tools/package-management/poetry2conda/default.nix
++++ b/pkgs/tools/package-management/poetry2conda/default.nix
+@@ -4,7 +4,20 @@
+ , python3
+ }:
  
- buildPythonApplication rec {
-   pname = "expliot";
+-with python3.pkgs; buildPythonApplication rec {
++let
++  inherit (python3.pkgs)
++    buildPythonApplication
++    poetry2conda
++    poetry-core
++    poetry-semver
++    pytestCheckHook
++    pytest-mock
++    pyyaml
++    toml
++    ;
++in
++
++buildPythonApplication rec {
+   pname = "poetry2conda";
+   version = "0.3.0";
+ 

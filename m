@@ -1,51 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kanidm: update to latest rc.16 commit
-Date: Tue, 26 Mar 2024 02:50:12 +0000
-Message-ID: <299080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanidm: update to latest rc.16 commit
+Date: Tue, 26 Mar 2024 02:50:13 +0000
+Message-ID: <299080.patch.c12dedfe6f65@nixpkgs.nixlore.dev>
+In-Reply-To: <299080@nixpkgs.nixlore.dev>
+References: <299080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299080/commits/c12dedfe6f654950e868b58e93888f19dabf4c2d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes an administrator triggered thread crash in oauth2 claim maps.
-
-https://github.com/kanidm/kanidm/pull/2686
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/kanidm/Cargo.lock  | 1 +
+ pkgs/servers/kanidm/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299080
-base-commit: e579156a5feb10f368bafb612cb0dd2bbcc288f7
+diff --git a/pkgs/servers/kanidm/Cargo.lock b/pkgs/servers/kanidm/Cargo.lock
+index 5b6349079aba..29d869effc6e 100644
+--- a/pkgs/servers/kanidm/Cargo.lock
++++ b/pkgs/servers/kanidm/Cargo.lock
+@@ -3192,6 +3192,7 @@ dependencies = [
+  "hex",
+  "idlset",
+  "image 0.24.8",
++ "itertools 0.12.1",
+  "kanidm_build_profiles",
+  "kanidm_lib_crypto",
+  "kanidm_proto",
+diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
+index 39d86c36a9de..57a235da0554 100644
+--- a/pkgs/servers/kanidm/default.nix
++++ b/pkgs/servers/kanidm/default.nix
+@@ -25,8 +25,8 @@ rustPlatform.buildRustPackage rec {
+     owner = pname;
+     repo = pname;
+     # Latest revision of 1.1.0-rc.16 stable branch
+-    rev = "4c88d6b27c9b82ad5b2482bda140025d7068293f";
+-    hash = "sha256-tatZ56uIusNvAAGwJ731rfmHvheOtPXjPUxLuAPFxXs=";
++    rev = "e51d0dee44ecabbf7be9e855753453bb2f61cced";
++    hash = "sha256-YgrlmSrjOzn/oFWmYy/71xwcq53lJbmiLIFzn2sIFAk=";
+   };
+ 
+   cargoLock = {

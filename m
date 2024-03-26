@@ -1,27 +1,19 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin: setup hook to fix dylib references
-Date: Tue, 26 Mar 2024 16:09:29 +0000
-Message-ID: <299088.rc1539570589@nixpkgs.nixlore.dev>
-In-Reply-To: <299088.patch.49250ca93047@nixpkgs.nixlore.dev>
-References: <299088@nixpkgs.nixlore.dev> <299088.patch.49250ca93047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payme: 1.2.0 -> 1.2.1
+Date: Tue, 26 Mar 2024 16:10:10 +0000
+Message-ID: <299210.c2020853078@nixpkgs.nixlore.dev>
+In-Reply-To: <299210@nixpkgs.nixlore.dev>
+References: <299210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299088#discussion_r1539570589
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299210#issuecomment-2020853078
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/fix-dylib-references-in-binaries.sh b/pkgs/os-specific/darwin/fix-dylib-references-in-binaries.sh
-> @@ -0,0 +1,47 @@
-> [...]
-> +# path, this hook looks for those libraries in all this package’s dependencies
-> +# (and in this package’s own lib folder).
-> +
-> +# First, for every dependency that has a /lib/ dir, put it in a search path.
-> +fixDarwinDylibReferencesHook() {
-> +    addToSearchPath FIX_DYNLIB_PATH "$1/lib"
-> +}
-> +addEnvHooks "$targetOffset" fixDarwinDylibReferencesHook
+I tested the package, and it works as expected.
 
-I have no idea how cross compiling works 😂🫣
+There is an [ongoing discussion](https://github.com/jovandeginste/payme/issues/4#issuecomment-2020004099) related to showing the date in the version string. I will add those changes soon, but I am unsure what the nix approach is here. Do we merge this pull request and open a new one with the changes, or do we reject this and do I open a pull request with all the changes?
+
+To be clear, functionally this pull request works, it only does not show the build date in the `payme --version` output.

@@ -1,25 +1,24 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fprintd (tests timeout)
-Date: Tue, 26 Mar 2024 17:33:43 +0000
-Message-ID: <299111.c2021067280@nixpkgs.nixlore.dev>
-In-Reply-To: <299111@nixpkgs.nixlore.dev>
-References: <299111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] floorp: 11.10.5 -> 11.11.2
+Date: Tue, 26 Mar 2024 17:39:39 +0000
+Message-ID: <299183.c2021079308@nixpkgs.nixlore.dev>
+In-Reply-To: <299183@nixpkgs.nixlore.dev>
+References: <299183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299111#issuecomment-2021067280
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299183#issuecomment-2021079308
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe this was resolved by #298491
+What about https://blog.ablaze.one/4125/2024-03-11/?
 
-I will reiterate the failing build command:
+This [change](https://github.com/Floorp-Projects/Floorp/commit/39f7da3ec844c21f52a7cf1516425d3cfe4f1748) makes floorp unfree software and requires an update to `meta.license`.
 
+```nix
+  meta.license = with licenses; [
+    mpl20
+    cc-by-nc-sa-40
+  ];
 ```
-nix build 'github:nixos/nixpkgs/nixos-unstable#fprintd'
-```
-
-This was run today (March 26) while the PR referenced was merged two days ago (March 24).
-
-I believe this command will fetch that branch every time if necessary to get the latest revision. Am I mistaken?

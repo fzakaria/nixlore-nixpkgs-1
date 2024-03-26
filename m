@@ -1,131 +1,70 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.openai: refactor
-Date: Tue, 26 Mar 2024 14:17:47 +0000
-Message-ID: <299204.patch.87f77d86d586@nixpkgs.nixlore.dev>
-In-Reply-To: <299204@nixpkgs.nixlore.dev>
-References: <299204@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: graalvm-ce 22.0.0 fails to build on x86_64-darwin
+Date: Tue, 26 Mar 2024 14:21:00 +0000
+Message-ID: <299170.c2020564541@nixpkgs.nixlore.dev>
+In-Reply-To: <299170@nixpkgs.nixlore.dev>
+References: <299170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299204/commits/87f77d86d586870492992b28f23c3e913d09b174
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299170#issuecomment-2020564541
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/openai/default.nix         | 50 ++++++++-----------
- 1 file changed, 20 insertions(+), 30 deletions(-)
+So it seems the issue is that `native-image` is now compiled with SDK 11.0 in `x86_64-darwin`. I opened a PR changing it in https://github.com/NixOS/nixpkgs/pull/299203, however it still doesn't work with the following errors:
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index 73170e9c236f..3d58f1aec7ef 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -1,27 +1,23 @@
- { lib
-+, anyio
- , buildPythonPackage
-+, dirty-equals
-+, distro
- , fetchFromGitHub
--, pythonOlder
- , hatchling
--# propagated
- , httpx
--, pydantic
--, typing-extensions
--, anyio
--, distro
--, sniffio
--, cached-property
--, tqdm
--# optional
- , numpy
- , pandas
- , pandas-stubs
--# tests
--, pytestCheckHook
-+, pydantic
- , pytest-asyncio
- , pytest-mock
-+, pytestCheckHook
-+, pythonOlder
- , respx
--, dirty-equals
-+, sniffio
-+, tqdm
-+, typing-extensions
- }:
- 
- buildPythonPackage rec {
-@@ -29,7 +25,7 @@ buildPythonPackage rec {
-   version = "1.14.3";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7.1";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-@@ -38,20 +34,18 @@ buildPythonPackage rec {
-     hash = "sha256-d2alP0jcpExYezSrxhT/2Dr7hylJBqNfvrXh3+MFa34=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
-   ];
- 
--  propagatedBuildInputs = [
--    httpx
--    pydantic
--    typing-extensions
-+  dependencies = [
-     anyio
-     distro
-+    httpx
-+    pydantic
-     sniffio
-     tqdm
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    cached-property
-+    typing-extensions
-   ];
- 
-   passthru.optional-dependencies = {
-@@ -62,20 +56,16 @@ buildPythonPackage rec {
-     ];
-   };
- 
--  pythonImportsCheck = [
--    "openai"
--  ];
--
-   nativeCheckInputs = [
--    pytestCheckHook
-+    dirty-equals
-     pytest-asyncio
-     pytest-mock
-+    pytestCheckHook
-     respx
--    dirty-equals
-   ];
- 
--  pytestFlagsArray = [
--    "-W" "ignore::DeprecationWarning"
-+  pythonImportsCheck = [
-+    "openai"
-   ];
- 
-   disabledTests = [
-@@ -94,10 +84,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python client library for the OpenAI API";
--    mainProgram = "openai";
-     homepage = "https://github.com/openai/openai-python";
-     changelog = "https://github.com/openai/openai-python/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ malo ];
-+    mainProgram = "openai";
-   };
- }
+```
+[1/8] Initializing...                                                                                    (0.0s @ 0.10GB)
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/ybqjzlwc8iazf693ffkvifj23zlsqf8p-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/Headers/CFURL.h:1189:83: error: expected ','
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/ybqjzlwc8iazf693ffkvifj23zlsqf8p-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/Headers/CFURL.h:1190:98: error: expected ','
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/ybqjzlwc8iazf693ffkvifj23zlsqf8p-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/Headers/CFURL.h:1200:85: error: expected ','
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSOrderedCollectionChange.h:51:11: error: expected ';' after method prototype
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSBundle.h:156:21: error: expected ';' after method prototype
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSCalendar.h:115:21: error: expected ';' after method prototype
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSUnit.h:96:21: error: expected ';' after method prototype
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSUnit.h:97:20: error: expected ';' after method prototype
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSMeasurement.h:22:21: error: expected ';' after method prototype
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSLocale.h:89:21: error: expected ';' after method prototype
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSURL.h:395:82: error: expected ','
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSURL.h:396:97: error: expected ','
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSURL.h:402:84: error: expected ','
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSProxy.h:28:28: error: expected ';' after method prototype
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSProxy.h:29:28: error: expected ';' after method prototype
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/i9rkqff9chanrbhqfb314nivcd7c2hz8-apple-framework-Security-11.0.0/Library/Frameworks/Security.framework/Headers/SecBase.h:142:73: error: expected ';' after top level declarator
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/i9rkqff9chanrbhqfb314nivcd7c2hz8-apple-framework-Security-11.0.0/Library/Frameworks/Security.framework/Headers/SecBase.h:148:77: error: expected ';' after top level declarator
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/i9rkqff9chanrbhqfb314nivcd7c2hz8-apple-framework-Security-11.0.0/Library/Frameworks/Security.framework/Headers/SecBase.h:154:35: error: expected ';' after top level declarator
+Error: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/i9rkqff9chanrbhqfb314nivcd7c2hz8-apple-framework-Security-11.0.0/Library/Frameworks/Security.framework/Headers/SecBase.h:163:27: error: expected ')'
+com.oracle.svm.core.util.UserError$UserException: Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/ybqjzlwc8iazf693ffkvifj23zlsqf8p-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/Headers/CFURL.h:1189:83: error: expected ','
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/ybqjzlwc8iazf693ffkvifj23zlsqf8p-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/Headers/CFURL.h:1190:98: error: expected ','
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/ybqjzlwc8iazf693ffkvifj23zlsqf8p-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/Headers/CFURL.h:1200:85: error: expected ','
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSOrderedCollectionChange.h:51:11: error: expected ';' after method prototype
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSBundle.h:156:21: error: expected ';' after method prototype
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSCalendar.h:115:21: error: expected ';' after method prototype
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSUnit.h:96:21: error: expected ';' after method prototype
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSUnit.h:97:20: error: expected ';' after method prototype
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSMeasurement.h:22:21: error: expected ';' after method prototype
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSLocale.h:89:21: error: expected ';' after method prototype
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSURL.h:395:82: error: expected ','
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSURL.h:396:97: error: expected ','
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSURL.h:402:84: error: expected ','
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSProxy.h:28:28: error: expected ';' after method prototype
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/182hz8xnj1kdp7h3bi3cqj1fs1kdm90r-apple-framework-Foundation-11.0.0/Library/Frameworks/Foundation.framework/Headers/NSProxy.h:29:28: error: expected ';' after method prototype
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/i9rkqff9chanrbhqfb314nivcd7c2hz8-apple-framework-Security-11.0.0/Library/Frameworks/Security.framework/Headers/SecBase.h:142:73: error: expected ';' after top level declarator
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/i9rkqff9chanrbhqfb314nivcd7c2hz8-apple-framework-Security-11.0.0/Library/Frameworks/Security.framework/Headers/SecBase.h:148:77: error: expected ';' after top level declarator
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/i9rkqff9chanrbhqfb314nivcd7c2hz8-apple-framework-Security-11.0.0/Library/Frameworks/Security.framework/Headers/SecBase.h:154:35: error: expected ';' after top level declarator
+Error compiling query code (in /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c). Compiler command '/nix/store/yjzqlbr324ijwya7wgja90f6apjcfq77-clang-wrapper-16.0.6/bin/cc -Wall -Werror -Wno-tautological-compare -ObjC -o /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives /var/folders/ck/_4mg843x0_g3k2ycvg1vlm3800009d/T/SVM-7289511215535823425/PosixDirectives.c' output included error: /nix/store/i9rkqff9chanrbhqfb314nivcd7c2hz8-apple-framework-Security-11.0.0/Library/Frameworks/Security.framework/Headers/SecBase.h:163:27: error: expected ')'
+        at org.graalvm.nativeimage.builder/com.oracle.svm.core.util.UserError.abort(UserError.java:138)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.c.NativeLibraries.reportErrors(NativeLibraries.java:380)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.NativeImageGenerator.processNativeLibraryImports(NativeImageGenerator.java:1791)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.NativeImageGenerator.setupNativeLibraries(NativeImageGenerator.java:1237)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.NativeImageGenerator.setupNativeImage(NativeImageGenerator.java:979)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.NativeImageGenerator.doRun(NativeImageGenerator.java:569)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.NativeImageGenerator.run(NativeImageGenerator.java:537)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.NativeImageGeneratorRunner.buildImage(NativeImageGeneratorRunner.java:526)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.NativeImageGeneratorRunner.build(NativeImageGeneratorRunner.java:701)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.NativeImageGeneratorRunner.start(NativeImageGeneratorRunner.java:140)
+        at org.graalvm.nativeimage.builder/com.oracle.svm.hosted.NativeImageGeneratorRunner.main(NativeImageGeneratorRunner.java:95)
+```
+
+I think there is a missing define somewhere, but I am not sure what it is missing.

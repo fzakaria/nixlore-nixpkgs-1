@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hyprland: Add systemd.setPath.enable option to include system and user bin directory in PATH
-Date: Tue, 26 Mar 2024 18:54:16 +0000
-Message-ID: <298896.c2021238765@nixpkgs.nixlore.dev>
-In-Reply-To: <298896@nixpkgs.nixlore.dev>
-References: <298896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hacompanion: init at 1.0.11
+Date: Tue, 26 Mar 2024 19:19:33 +0000
+Message-ID: <298943.r1961502265@nixpkgs.nixlore.dev>
+In-Reply-To: <298943@nixpkgs.nixlore.dev>
+References: <298943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298896#issuecomment-2021238765
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298943#pullrequestreview-1961502265
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. Also added possible binary dirs such as the user packages bin, profiles/default/bin...
+Approved.
 
-@fufexan please check.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

@@ -1,76 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python311Packages.scikit-fuzzy: refactor
-Date: Tue, 26 Mar 2024 15:31:51 +0000
-Message-ID: <299223.patch.312523f9f507@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python311PAckages.detect-secrets: test with pytest 7
+Date: Tue, 26 Mar 2024 15:31:52 +0000
+Message-ID: <299223.patch.41aace96d25b@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/312523f9f5078106bba947979fadb7ed775e42c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/41aace96d25b87e0f5ae4985045e1f5870ea0509
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scikit-fuzzy/default.nix   | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
+ .../python-modules/detect-secrets/default.nix            | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-fuzzy/default.nix b/pkgs/development/python-modules/scikit-fuzzy/default.nix
-index 5ed9d994c0e0..03f10f129cbd 100644
---- a/pkgs/development/python-modules/scikit-fuzzy/default.nix
-+++ b/pkgs/development/python-modules/scikit-fuzzy/default.nix
-@@ -1,22 +1,24 @@
- { lib
- , buildPythonPackage
--, pythonOlder
- , fetchFromGitHub
- , fetchpatch
-+, pythonAtLeast
-+, setuptools
- , matplotlib
- , networkx
- , nose
- , numpy
- , scipy
+diff --git a/pkgs/development/python-modules/detect-secrets/default.nix b/pkgs/development/python-modules/detect-secrets/default.nix
+index 589df5624778..a50b6dbd810c 100644
+--- a/pkgs/development/python-modules/detect-secrets/default.nix
++++ b/pkgs/development/python-modules/detect-secrets/default.nix
+@@ -5,7 +5,7 @@
+ , mock
+ , pkgs
+ , pyahocorasick
 -, pytestCheckHook
 +, pytest7CheckHook
- }:
+ , pythonOlder
+ , pyyaml
+ , requests
+@@ -37,17 +37,12 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "scikit-fuzzy";
-   version = "unstable-2022-11-07";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  # code depends on distutils
-+  disabled = pythonAtLeast "3.12";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-@@ -44,11 +46,20 @@ buildPythonPackage rec {
-     })
+   nativeCheckInputs = [
+     mock
+-    pytestCheckHook
++    pytest7CheckHook
+     responses
+     unidiff
+     pkgs.gitMinimal
    ];
- 
--  propagatedBuildInputs = [ networkx numpy scipy ];
--  nativeCheckInputs = [ matplotlib nose pytestCheckHook ];
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    networkx
-+    numpy
-+    scipy
-+  ];
  
 -  pytestFlagsArray = [
+-    # Pytest.PytestRemovedIn8Warning: Support for nose tests is deprecated and will be removed in a future release.
 -    "-W" "ignore::pytest.PytestRemovedIn8Warning"
-+  nativeCheckInputs = [
-+    matplotlib
-+    nose
-+    pytest7CheckHook
-   ];
- 
-   pythonImportsCheck = [ "skfuzzy" ];
+-  ];
+-
+   preCheck = ''
+     export HOME=$(mktemp -d);
+   '';

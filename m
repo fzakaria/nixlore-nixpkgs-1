@@ -1,15 +1,16 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.jaxlib-bin` does not work with `cudaSupport` due to CUDA version mismatch
-Date: Mon, 25 Mar 2024 20:22:55 +0000
-Message-ID: <284861.c2018845924@nixpkgs.nixlore.dev>
-In-Reply-To: <284861@nixpkgs.nixlore.dev>
-References: <284861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 3.11.0 -> 3.11.1
+Date: Tue, 26 Mar 2024 23:26:47 +0000
+Message-ID: <285007.c2021634191@nixpkgs.nixlore.dev>
+In-Reply-To: <285007@nixpkgs.nixlore.dev>
+References: <285007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284861#issuecomment-2018845924
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285007#issuecomment-2021634191
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah damn, yeah we'll have to go back to 0.4.23. Unless @GaetanLepage or someone else has any other ideas?
+Successfully created backport PR for `release-23.11`:
+- #299332

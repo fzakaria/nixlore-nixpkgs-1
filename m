@@ -1,30 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] pretalx: relax django-filter constraint
-Date: Tue, 26 Mar 2024 15:32:41 +0000
-Message-ID: <299223.patch.107e42fe1a82@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python311Packages.betterproto: test with pytest 7
+Date: Tue, 26 Mar 2024 15:32:42 +0000
+Message-ID: <299223.patch.1aaa4413765f@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/107e42fe1a824bd73a628db4f7bf341a38fe5286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/1aaa4413765f3155455c08b948c06db232a98a28
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/pretalx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/betterproto/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index bea6f3cc41c4..faf0d0912aee 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -86,6 +86,7 @@ python.pkgs.buildPythonApplication rec {
- 
-   pythonRelaxDeps = [
-     "django-csp"
-+    "django-filter"
-     "python-dateutil"
-   ];
+diff --git a/pkgs/development/python-modules/betterproto/default.nix b/pkgs/development/python-modules/betterproto/default.nix
+index e1d9f75a9a90..32b19be4dc4c 100644
+--- a/pkgs/development/python-modules/betterproto/default.nix
++++ b/pkgs/development/python-modules/betterproto/default.nix
+@@ -10,7 +10,7 @@
+ , isort
+ , python
+ , pydantic
+-, pytestCheckHook
++, pytest7CheckHook
+ , pytest-asyncio
+ , pytest-mock
+ , typing-extensions
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     pydantic
+     pytest-asyncio
+     pytest-mock
+-    pytestCheckHook
++    pytest7CheckHook
+     tomlkit
+   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
  

@@ -1,57 +1,40 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] openimagedenoise: Formatting
-Date: Tue, 26 Mar 2024 17:51:08 +0000
-Message-ID: <299259.patch.15abe6224401@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] openimagedenoise: 1.4.3 -> 2.2.2
+Date: Tue, 26 Mar 2024 17:51:09 +0000
+Message-ID: <299259.patch.acb367ce1fd1@nixpkgs.nixlore.dev>
 In-Reply-To: <299259@nixpkgs.nixlore.dev>
 References: <299259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299259/commits/15abe62244012bf1ae4c00b0d6fb717622498c0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299259/commits/acb367ce1fd156c3138eb46c1f1bcb5a1c8e5a12
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With nixfmt-rfc-style. Also use cmakeFeature to build cmake args.
+Diff: https://github.com/OpenImageDenoise/oidn/compare/v1.4.3...v2.2.2
+
+Changelog: https://github.com/OpenImageDenoise/oidn/blob/v2.2.2/CHANGELOG.md
 ---
- .../libraries/openimagedenoise/default.nix    | 20 +++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/openimagedenoise/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/openimagedenoise/default.nix b/pkgs/development/libraries/openimagedenoise/default.nix
-index 532ee7a09571..a9e441784fa7 100644
+index a9e441784fa7..136143468783 100644
 --- a/pkgs/development/libraries/openimagedenoise/default.nix
 +++ b/pkgs/development/libraries/openimagedenoise/default.nix
-@@ -1,4 +1,12 @@
--{ lib, stdenv, fetchzip, cmake, tbb, python3, ispc }:
-+{
-+  cmake,
-+  fetchzip,
-+  ispc,
-+  lib,
-+  python3,
-+  stdenv,
-+  tbb,
-+}:
+@@ -10,12 +10,12 @@
  
  stdenv.mkDerivation rec {
    pname = "openimagedenoise";
-@@ -10,12 +18,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-i73w/Vkr5TPLB1ulPbPU4OVGwdNlky1brfarueD7akE=";
+-  version = "1.4.3";
++  version = "2.2.2";
+ 
+   # The release tarballs include pretrained weights, which would otherwise need to be fetched with git-lfs
+   src = fetchzip {
+     url = "https://github.com/OpenImageDenoise/oidn/releases/download/v${version}/oidn-${version}.src.tar.gz";
+-    sha256 = "sha256-i73w/Vkr5TPLB1ulPbPU4OVGwdNlky1brfarueD7akE=";
++    sha256 = "sha256-ZIrs4oEb+PzdMh2x2BUFXKyu/HBlFb3CJX24ciEHy3Q=";
    };
  
--  nativeBuildInputs = [ cmake python3 ispc ];
-+  nativeBuildInputs = [
-+    cmake
-+    python3
-+    ispc
-+  ];
-   buildInputs = [ tbb ];
- 
-   cmakeFlags = [
--    "-DTBB_ROOT=${tbb}"
--    "-DTBB_INCLUDE_DIR=${tbb.dev}/include"
-+    (lib.cmakeFeature "TBB_INCLUDE_DIR" "${tbb.dev}/include")
-+    (lib.cmakeFeature "TBB_ROOT" "${tbb}")
-   ];
- 
-   meta = with lib; {
+   nativeBuildInputs = [

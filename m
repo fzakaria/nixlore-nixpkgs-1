@@ -1,78 +1,52 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] floorp: add `updateScript`
-Date: Tue, 26 Mar 2024 13:02:35 +0000
-Message-ID: <299183.patch.1901177c9e60@nixpkgs.nixlore.dev>
-In-Reply-To: <299183@nixpkgs.nixlore.dev>
-References: <299183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termusic: 0.7.11 -> 0.9.0
+Date: Tue, 26 Mar 2024 13:07:40 +0000
+Message-ID: <299184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299183/commits/1901177c9e601beff5071e32be0c1da517b0cf9b
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299184
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
----
- .../networking/browsers/floorp/default.nix    |  2 +
- .../networking/browsers/floorp/update.sh      | 38 +++++++++++++++++++
- 2 files changed, 40 insertions(+)
- create mode 100755 pkgs/applications/networking/browsers/floorp/update.sh
+Diff: https://github.com/tramhao/termusic/compare/v0.7.11...v0.9.0
 
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index 941accbd9434..3824d7dee449 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -31,6 +31,8 @@
-     "--with-unsigned-addon-scopes=app,system"
-   ];
- 
-+  updateScript = ./update.sh;
-+
-   meta = {
-     description = "A fork of Firefox, focused on keeping the Open, Private and Sustainable Web alive, built in Japan";
-     homepage = "https://floorp.app/";
-diff --git a/pkgs/applications/networking/browsers/floorp/update.sh b/pkgs/applications/networking/browsers/floorp/update.sh
-new file mode 100755
-index 000000000000..08216123c54c
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/floorp/update.sh
-@@ -0,0 +1,38 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl nix-prefetch-github jq gnused
-+
-+set -e
-+
-+owner=Floorp-Projects
-+repo=Floorp
-+dirname="$(dirname "$0")"
-+
-+updateVersion() {
-+    sed -i "s/packageVersion = \"[0-9.]*\";/packageVersion = \"$1\";/g" "$dirname/default.nix"
-+}
-+
-+updateBaseVersion() {
-+    local base
-+    base=$(curl -s "https://raw.githubusercontent.com/$owner/$repo/v$1/browser/config/version.txt")
-+    sed -i "s/version = \"[0-9.]*\";/version = \"$base\";/g" "$dirname/default.nix"
-+}
-+
-+updateHash() {
-+    local hash
-+    hash=$(nix-prefetch-github --fetch-submodules --rev "v$1" $owner $repo | jq .hash)
-+    sed -i "s|hash = \"[a-zA-Z0-9\/+-=]*\";|hash = \"$hash\";|g" "$dirname/default.nix"
-+}
-+
-+currentVersion=$(cd "$dirname" && nix eval --raw -f ../../../../.. floorp.version)
-+
-+latestTag=$(curl -s https://api.github.com/repos/Floorp-Projects/Floorp/releases/latest | jq -r ".tag_name")
-+latestVersion="$(expr "$latestTag" : 'v\(.*\)')"
-+
-+if [[ "$currentVersion" == "$latestVersion" ]]; then
-+    echo "Floorp is up-to-date: ${currentVersion}"
-+    exit 0
-+fi
-+
-+updateVersion "$latestVersion"
-+updateBaseVersion "$latestVersion"
-+updateHash "$latestVersion"
+## Description of changes
+
+Fixes https://github.com/NixOS/nixpkgs/issues/298929
+cc: @Airradda
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299184
+base-commit: e5920b7b3cfd227a861ca9cea0e8483ea61c8a74

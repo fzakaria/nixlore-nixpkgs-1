@@ -1,32 +1,40 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/25] Avoid top-level `with ...;` in the Python packages in `pkgs/tools/`
-Date: Tue, 26 Mar 2024 19:01:06 +0000
-Message-ID: <299278@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/25] Avoid top-level `with ...;` in pkgs/tools/typesetting/rfc-bibtex/default.nix
+Date: Tue, 26 Mar 2024 19:01:07 +0000
+Message-ID: <299278.patch.600f91809462@nixpkgs.nixlore.dev>
+In-Reply-To: <299278@nixpkgs.nixlore.dev>
+References: <299278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299278/commits/600f9180946233cf68f1fb1054415a134df9582a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Using `with` at a top-level scope is [an anti-pattern](https://nix.dev/guides/best-practices#with-scopes). The tracking issue is #208242. This is a pure refactor: there is no functional change contained in this PR.
-
-I really wish to use `callPackage` style dependency injection for these Python packages, rather than the style I've used in this PR. I don't know how to do that refactor, however. 
-
-I used the refactor strategy that looks for the uses of names [coming from `lib`, `pkgs`, `python3Packages`, and more](https://gist.github.com/philiptaron/04326000d5ff20cb72c2805efd09701c). 
-
-Following advice, I also preferred to inherit names from `lib` instead of `builtins` where there was a choice. I also preferred to inherit from `lib` in one place, rather than to have a mixture of `lib.thing` and `inherit (lib) thing`. I can drop those changes if package owners desire.
-
-There are no rebuilds when I run `nixpkgs-review rev HEAD`, so I've targeted master with this PR.
-
-## Things done
-
-- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review rev HEAD`.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/299278
-base-commit: 33389fcdc54ddef464d3458f645e006237f7cba0
+ pkgs/tools/typesetting/rfc-bibtex/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/typesetting/rfc-bibtex/default.nix b/pkgs/tools/typesetting/rfc-bibtex/default.nix
+index d9bed6946697..fdec4afd1114 100644
+--- a/pkgs/tools/typesetting/rfc-bibtex/default.nix
++++ b/pkgs/tools/typesetting/rfc-bibtex/default.nix
+@@ -3,7 +3,16 @@
+ , python3
+ }:
+ 
+-with python3.pkgs; buildPythonApplication rec {
++let
++  inherit (python3.pkgs)
++    buildPythonApplication
++    pytestCheckHook
++    setuptools
++    vcrpy
++    ;
++in
++
++buildPythonApplication rec {
+   pname = "rfc-bibtex";
+   version = "0.3.2";
+   format = "setuptools";

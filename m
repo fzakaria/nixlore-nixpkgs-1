@@ -1,44 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spire: 1.9.1 -> 1.9.2
-Date: Tue, 26 Mar 2024 11:34:49 +0000
-Message-ID: <299162.patch.df88b8de7d4e@nixpkgs.nixlore.dev>
-In-Reply-To: <299162@nixpkgs.nixlore.dev>
-References: <299162@nixpkgs.nixlore.dev>
+Subject: Merkuro Calender has no option to add accounts
+Date: Tue, 26 Mar 2024 11:42:53 +0000
+Message-ID: <299163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299162/commits/df88b8de7d4e5f0f1efc5c61ffde9f3019d19ea0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299163
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/spire/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/security/spire/default.nix b/pkgs/tools/security/spire/default.nix
-index 19e2704516da..49d0b296fd52 100644
---- a/pkgs/tools/security/spire/default.nix
-+++ b/pkgs/tools/security/spire/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "spire";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   outputs = [ "out" "agent" "server" ];
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "spiffe";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-+IIT2y4TJDhxxEFiaefgiHVSzO4sVQ3oPO1aMEoBQTU=";
-+    sha256 = "sha256-Gbi6nM9tjH/bYOFwpBrjH/rFEtSs9ihxM3jDAt+5HTU=";
-   };
- 
--  vendorHash = "sha256-X8/R2u7mAJuwfltIZV5NrgbzR0U6Ty092Wlbs3u9oIw=";
-+  vendorHash = "sha256-XYM6r/+31apm9Ygq3eMX5DRf8p7/jwkBNaE2OvooRwM=";
- 
-   subPackages = [ "cmd/spire-agent" "cmd/spire-server" ];
- 
+Thats on a fully decked out Mercurio Calender app:
+
+![Screenshot_20240326_123322](https://github.com/NixOS/nixpkgs/assets/6344099/3269e926-63ae-418f-b731-ab3bb9cd73f1)
+
+### Configuration
+
+https://paste.ee/p/CtSma
+
+### Expected behavior
+Mercurio lets me add a Nextcloud DAV instance. 
+
+### Notify maintainers
+
+@ilya-fedin
+@K900
+@LunNova
+@mjm
+@NickCao
+@SuperSandro2000
+@ttuegel
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.22, NixOS, 24.05 (Uakari), 24.05pre601756.44d0940ea560`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299163

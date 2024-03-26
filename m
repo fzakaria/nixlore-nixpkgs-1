@@ -1,55 +1,45 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csvlens: 0.7.0 -> 0.8.1
-Date: Tue, 26 Mar 2024 06:08:15 +0000
-Message-ID: <299100.patch.3508f57de737@nixpkgs.nixlore.dev>
-In-Reply-To: <299100@nixpkgs.nixlore.dev>
-References: <299100@nixpkgs.nixlore.dev>
+Subject: kcmutils: add option to remove dependency on `qtspeech` and other accessiblity packages
+Date: Tue, 26 Mar 2024 06:12:26 +0000
+Message-ID: <299101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299100/commits/3508f57de7377d81563536bf4223f6d9214259de
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299101
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/YS-L/csvlens/compare/refs/tags/v0.7.0...v0.8.1
+### Describe the bug
+`kcmutils` now has a dependency on `qtspeech`. Is it possible to make this dependency (and other accessibility dependencies) optional in the package?
 
-Changelog: https://github.com/YS-L/csvlens/blob/refs/tags/v0.8.1/CHANGELOG.md
+### Additional context
+These accessibility dependencies are creeping in to more and more packages and i'd like to not have them installed as default because they are huge and, for most users, useless. 
+
+A general option in NixOS that all packages respect would be nice, something like `environment.accessibility.enable = false;`. This way, one wouldn't have to turn it off in each package on the system (if that's even possible without a lot of hassle).
+
+### Notify maintainers
+
+@ilya-fedin @K900 @LunNova @mjm @NickCao @SuperSandro2000 @thomas-huegel 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05pre601756.44d0940ea560`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/by-name/cs/csvlens/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cs/csvlens/package.nix b/pkgs/by-name/cs/csvlens/package.nix
-index 7781896d8d76..7995881c2eaf 100644
---- a/pkgs/by-name/cs/csvlens/package.nix
-+++ b/pkgs/by-name/cs/csvlens/package.nix
-@@ -1,20 +1,26 @@
- { lib
-+, stdenv
-+, darwin
- , rustPlatform
- , fetchFromGitHub
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "csvlens";
--  version = "0.7.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "YS-L";
-     repo = "csvlens";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-b8SuXx1uN9lBrCoEDLeudZwylHu+f2i/PQkfHA56YlE=";
-+    hash = "sha256-4lKiqojBF8mqAp56eTDfJcK276IzEDLA3pORKIZpC94=";
-   };
- 
--  cargoHash = "sha256-SPUEK+8rLXBR8cdxN3qUajvN6PxbAZX2i7vYcyMzqyw=";
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.apple_sdk.frameworks.AppKit
-+  ];
-+
-+  cargoHash = "sha256-EzM7qGor/B17N4KDTsQzgiV4pgXE2D47RZcrmKVkPu8=";
- 
-   meta = with lib; {
-     description = "Command line csv viewer";
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299101

@@ -1,48 +1,49 @@
-From: "SebastianWendel" <SebastianWendel@users.noreply.github.com>
+From: "Sebastian Wendel" <swendel@srx.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Initial Prometheus DNSSEC Exporter package, module and test
-Date: Tue, 26 Mar 2024 15:43:36 +0000
-Message-ID: <299230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] added prometheus exporter package for checking dnssec
+Date: Tue, 26 Mar 2024 15:43:37 +0000
+Message-ID: <299230.patch.2dcf1869ef39@nixpkgs.nixlore.dev>
+In-Reply-To: <299230@nixpkgs.nixlore.dev>
+References: <299230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299230/commits/2dcf1869ef39754ede9a0b5ea72ea25bb6352ebd
 X-GitHub-Login: SebastianWendel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prometheus DNSSEC Exporter package, module and test
-
-## Description of changes
-
-This PR introduces the `prometheus-dnssec-exporter` package and its accompanying NixOS module `services.prometheus.exporters.dnssec` to the Nixpkgs collection. The [prometheus-dnssec-exporter](https://github.com/chrj/prometheus-dnssec-exporter) is a tool designed to check the validity and expiration of DNSSEC signatures and expose these metrics for Prometheus, making it a valuable asset for monitoring the health and security of DNS infrastructure.
-
-## Things done
-
-- Added `prometheus-dnssec-exporter` package, allowing users to easily deploy this tool in a Nix environment.
-- Created a NixOS module `services.prometheus.exporters.dnssec`, facilitating simple configuration and deployment of the service within NixOS systems.
-- Implemented a NixOS test for the `services.prometheus.exporters.dnssec` module to ensure its correct operation and integration within the NixOS ecosystem.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/299230
-base-commit: d3b17d0b54427fe55359313e451877cca790d537
+ .../pr/prometheus-dnssec-exporter/package.nix | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prometheus-dnssec-exporter/package.nix
+
+diff --git a/pkgs/by-name/pr/prometheus-dnssec-exporter/package.nix b/pkgs/by-name/pr/prometheus-dnssec-exporter/package.nix
+new file mode 100644
+index 000000000000..1f73e04b092c
+--- /dev/null
++++ b/pkgs/by-name/pr/prometheus-dnssec-exporter/package.nix
+@@ -0,0 +1,24 @@
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
++
++buildGoModule rec {
++  pname = "prometheus-dnssec-exporter";
++  version = "b638685ed8d5919a88b45e85b3aec702f0fcc393";
++
++  src = fetchFromGitHub {
++    owner = "chrj";
++    repo = "prometheus-dnssec-exporter";
++    rev = version;
++    hash = "sha256-SGoQKSgTRfSyA65xEZ9P7Z956sLMhB88h3HaXmFywiQ=";
++  };
++
++  vendorHash = "sha256-u7X8v7h1aL8B1el4jFzGRKHvnaK+Rz0OCitaC6xgyjw=";
++
++  doCheck = false;
++
++  meta = with lib; {
++    inherit (src.meta) homepage;
++    description = "DNSSEC Exporter for Prometheus";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SebastianWendel ];
++  };
++}

@@ -1,25 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.ddterm: fix gjs path and dependencies
-Date: Tue, 26 Mar 2024 23:18:19 +0000
-Message-ID: <298973.rc1540226512@nixpkgs.nixlore.dev>
-In-Reply-To: <298973.rc1538205754@nixpkgs.nixlore.dev>
-References: <298973@nixpkgs.nixlore.dev> <298973.rc1538205754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: fix cross compilation
+Date: Tue, 26 Mar 2024 23:23:14 +0000
+Message-ID: <299031.c2021631165@nixpkgs.nixlore.dev>
+In-Reply-To: <299031@nixpkgs.nixlore.dev>
+References: <299031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298973#discussion_r1540226512
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299031#issuecomment-2021631165
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-> @@ -47,9 +48,11 @@ super: lib.trivial.pipe super [
->  
->    (patchExtension "ddterm@amezin.github.com" (old: {
->      nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
-> -    buildInputs = [ vte ];
-> +    buildInputs = [ vte libhandy ];
-> +    postPatch = ''
-> +      sed -i '1s|^.*$|#!${gjs}/bin/gjs|' bin/com.github.amezin.ddterm
+Can you please share details about this?
 
-It should always be `#!/usr/bin/env gjs` on eg.o according to the [commit message](https://github.com/ddterm/gnome-shell-extension-ddterm/commit/3191166b71a98deb061b08861284eda2a3a66941).
+Your PR description is empty, and your commit message only reads `chromium: fix cross-compilation`.
+
+Cross-compilation puts lots of additional strain on chromium, a derivation that is already in a rough shape and heavily struggling to keep up at all.
+
+How did you test your change?
+Which architectures did you test?
+Did you test electron, which depends on this chromium derivation, at all?

@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] psmisc: 23.6 -> 23.7
-Date: Tue, 26 Mar 2024 11:03:21 +0000
-Message-ID: <299154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psmisc: 23.6 -> 23.7
+Date: Tue, 26 Mar 2024 11:03:22 +0000
+Message-ID: <299154.patch.a944e3ec9331@nixpkgs.nixlore.dev>
+In-Reply-To: <299154@nixpkgs.nixlore.dev>
+References: <299154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299154/commits/a944e3ec9331885cfea02bee9c37b66c5f04d245
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #293130.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 29b9c32b4cdb91b48d23b00fc9777ffd2ff0a3b8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/299154
-base-commit: 2280ed68b57697a35ca1f32698c55fb99e643cd8
+ pkgs/os-specific/linux/psmisc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/psmisc/default.nix b/pkgs/os-specific/linux/psmisc/default.nix
+index f269c9146df4..0f920eeafb5d 100644
+--- a/pkgs/os-specific/linux/psmisc/default.nix
++++ b/pkgs/os-specific/linux/psmisc/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "psmisc";
+-  version = "23.6";
++  version = "23.7";
+ 
+   src = fetchFromGitLab {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-TjnOn8a7HAgt11zcM0i5DM5ERmsvLJHvo1e5FOsl6IA=";
++    hash = "sha256-49YpdIh0DxLHfxos4sw1HUkV0XQBqmm4M9b0T4eN2xI=";
+   };
+ 
+   nativeBuildInputs = [ autoconf automake gettext ];

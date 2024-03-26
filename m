@@ -1,30 +1,47 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python311Packages.pyscf: skip newly failing test_libxc_gga_deriv4
-Date: Tue, 26 Mar 2024 18:46:15 +0000
-Message-ID: <299273.patch.af01b1e01e9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python312Packages.tblite: fix build
+Date: Tue, 26 Mar 2024 18:46:16 +0000
+Message-ID: <299273.patch.ab2cbefcf9a7@nixpkgs.nixlore.dev>
 In-Reply-To: <299273@nixpkgs.nixlore.dev>
 References: <299273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299273/commits/af01b1e01e9e5743c4ab9208f60db75677f464e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299273/commits/ab2cbefcf9a7f825352f3b269a4c861fa0886d77
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyscf/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../libraries/science/chemistry/tblite/python.nix          | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-index 7b60a47c44c3..a8c0911276b4 100644
---- a/pkgs/development/python-modules/pyscf/default.nix
-+++ b/pkgs/development/python-modules/pyscf/default.nix
-@@ -84,6 +84,7 @@ buildPythonPackage rec {
-     "test_n3_cis_ewald"
-     "test_veff"
-     "test_collinear_kgks_gga"
-+    "test_libxc_gga_deriv4"
+diff --git a/pkgs/development/libraries/science/chemistry/tblite/python.nix b/pkgs/development/libraries/science/chemistry/tblite/python.nix
+index 3a72cfaaa6a3..cfe8668204e2 100644
+--- a/pkgs/development/libraries/science/chemistry/tblite/python.nix
++++ b/pkgs/development/libraries/science/chemistry/tblite/python.nix
+@@ -1,4 +1,6 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
++, pythonAtLeast
+ , fetchpatch
+ , meson
+ , ninja
+@@ -15,6 +17,7 @@
+ , toml-f
+ , multicharge
+ , dftd4
++, setuptools
+ }:
+ 
+ buildPythonPackage {
+@@ -27,6 +30,8 @@ buildPythonPackage {
+     pkg-config
+     gfortran
+     mctc-lib
++  ] ++ lib.optionals (pythonAtLeast "3.12") [
++    setuptools
    ];
  
-   pytestFlagsArray = [
+   buildInputs = [

@@ -1,59 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python311Packages.pymeeus: refactor
-Date: Tue, 26 Mar 2024 15:32:17 +0000
-Message-ID: <299223.patch.8919ff737bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python311Packages.pylint: test with pytest 7
+Date: Tue, 26 Mar 2024 15:32:18 +0000
+Message-ID: <299223.patch.bc08c0d477b7@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/8919ff737bba11de4c49d1b6ba96fb3cbf972765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/bc08c0d477b733e630633280c8a13d256cc51f31
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- normalize pname
-- use PEP517 builder and lingo
-- use pytest7CheckHook
 ---
- .../python-modules/pymeeus/default.nix         | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pylint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymeeus/default.nix b/pkgs/development/python-modules/pymeeus/default.nix
-index 821ad49e8206..8799de923245 100644
---- a/pkgs/development/python-modules/pymeeus/default.nix
-+++ b/pkgs/development/python-modules/pymeeus/default.nix
-@@ -1,8 +1,14 @@
--{ lib, buildPythonPackage, fetchPypi, pytest }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 2d46d041df47..046277a5fa58 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -17,7 +17,7 @@
+ , py
+ , pytest-timeout
+ , pytest-xdist
+-, pytestCheckHook
 +, pytest7CheckHook
-+}:
+ }:
  
  buildPythonPackage rec {
-   pname = "pymeeus";
-   version = "0.5.12";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "PyMeeus";
-@@ -10,11 +16,13 @@ buildPythonPackage rec {
-     hash = "sha256-VI9xhr2LlsvAac9kmo6ON33OSax0SGcJhJ/mOpnK1oQ=";
-   };
- 
--  nativeCheckInputs = [ pytest ];
-+  build-system = [
-+    setuptools
-+  ];
- 
--  checkPhase = ''
--    pytest .
--  '';
-+  nativeCheckInputs = [
+@@ -57,7 +57,7 @@ buildPythonPackage rec {
+     py
+     pytest-timeout
+     pytest-xdist
+-    pytestCheckHook
 +    pytest7CheckHook
-+  ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/architest/pymeeus";
+     requests
+     typing-extensions
+   ];

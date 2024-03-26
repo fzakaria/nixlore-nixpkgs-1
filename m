@@ -1,50 +1,88 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs28-macport: incorporate security patches
-Date: Tue, 26 Mar 2024 22:02:13 +0000
-Message-ID: <299316.patch.d3635821355b@nixpkgs.nixlore.dev>
-In-Reply-To: <299316@nixpkgs.nixlore.dev>
-References: <299316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] itsycal: init at 0.15.3
+Date: Tue, 26 Mar 2024 22:05:21 +0000
+Message-ID: <299294.rc1540165022@nixpkgs.nixlore.dev>
+In-Reply-To: <299294.rc1540153347@nixpkgs.nixlore.dev>
+References: <299294@nixpkgs.nixlore.dev> <299294.rc1540153347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299316/commits/d3635821355bd04098e8139145eecdcaa30c1d4e
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299294#discussion_r1540165022
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/emacs/sources.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+> diff --git a/pkgs/os-specific/darwin/itsycal/default.nix b/pkgs/os-specific/darwin/itsycal/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +, unzip
+> +}:
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "itsycal";
+> +  version = "0.15.3";
+> +
+> +  src = fetchurl {
 
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 02b3aec7e9c8..a5797ae6f305 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -110,6 +110,27 @@ in
-     variant = "macport";
-     rev = "emacs-28.2-mac-9.1";
-     hash = "sha256-Ne2jQ2nVLNiQmnkkOXVc5AkLVkTpm8pFC7VNY2gQjPE=";
-+    patches = fetchpatch: [
-+      # CVE-2022-45939
-+      (fetchpatch {
-+        url = "https://git.savannah.gnu.org/cgit/emacs.git/patch/?id=d48bb4874bc6cd3e69c7a15fc3c91cc141025c51";
-+        hash = "sha256-TiBQkexn/eb6+IqJNDqR/Rn7S7LVdHmL/21A5tGsyJs=";
-+      })
-+
-+      # https://lists.gnu.org/archive/html/emacs-devel/2024-03/msg00611.html
-+      (fetchpatch {
-+        url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/28.2/10_all_org-macro-eval.patch?id=af40e12cb742510e5d40a06ffc6dfca97e340dd6";
-+        hash = "sha256-OdGt4e9JGjWJPkfJhbYsmQQc6jart4BH5aIKPIbWKFs=";
-+      })
-+      (fetchpatch {
-+        url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/28.2/11_all_untrusted-content.patch?id=af40e12cb742510e5d40a06ffc6dfca97e340dd6";
-+        hash = "sha256-wa2bsnCt5yFx0+RAFZGBPI+OoKkbrfkkMer/KBEc/wA=";
-+      })
-+      (fetchpatch {
-+        url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/28.2/12_all_org-remote-unsafe.patch?id=af40e12cb742510e5d40a06ffc6dfca97e340dd6";
-+        hash = "sha256-b6WU1o3PfDV/6BTPfPNUFny6oERJCNsDrvflxX3Yvek=";
-+      })
-+    ];
-   });
+On a second note maybe not... `fetchzip` is getting different hash and it seems like it's not downloading stuff properly either?
+
+```console
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/ryja8i37q8kci47blxdcmjr6sm51lr9k-source
+source root is .
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+no configure script, doing nothing
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+no Makefile or custom buildPhase, doing nothing
+@nix { "action": "setPhase", "phase": "installPhase" }
+installing
+total 12
+-rw-r--r-- 1 _nixbld1 nixbld  158 Mar 26 21:58 .sandbox.sb
+-rw-r--r-- 1 _nixbld1 nixbld 5104 Mar 26 21:58 env-vars
+drwxr-xr-x 3 _nixbld1 nixbld   96 Jan  1  1970 source
+mv: cannot stat 'Itsycal.app': No such file or directory
+```
+
+I suggest it stays `fetchurl` unless `fetchzip` requires extra stuff I'm not aware of that would fix this? 🤔
+
+The diff for the output above:
+
+```diff
+diff --git a/pkgs/os-specific/darwin/itsycal/default.nix b/pkgs/os-specific/darwin/itsycal/default.nix
+index 4ce7d3ae084f..85c07d6eeb9d 100644
+--- a/pkgs/os-specific/darwin/itsycal/default.nix
++++ b/pkgs/os-specific/darwin/itsycal/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, fetchurl
++, fetchzip
+ , stdenvNoCC
+ , unzip
+ }:
+@@ -8,9 +8,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "itsycal";
+   version = "0.15.3";
  
-   emacs29-macport = import ./make-emacs.nix (mkArgs {
+-  src = fetchurl {
++  src = fetchzip {
+     url = "https://itsycal.s3.amazonaws.com/Itsycal-${finalAttrs.version}.zip";
+-    hash = "sha256-5aJzSuqq31B33jW4lV8vuU3eurpZBoyIW/AOC9/pxng=";
++    hash = "sha256-jpTlJY7yAARrkHzreQKbFaKj0sYp950R0qPPcDeY6AE=";
+   };
+ 
+   sourceRoot = ".";
+@@ -20,6 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
++    ls -lA
+     mkdir -p $out/Applications
+     mv Itsycal.app $out/Applications
+```

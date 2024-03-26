@@ -1,15 +1,15 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: fix cross-compilation
-Date: Tue, 26 Mar 2024 23:02:04 +0000
-Message-ID: <299023.c2021610202@nixpkgs.nixlore.dev>
-In-Reply-To: <299023@nixpkgs.nixlore.dev>
-References: <299023@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_termusic_0.7.11_=E2=86=92_0.9.0?=
+Date: Tue, 26 Mar 2024 23:07:55 +0000
+Message-ID: <298929.closed.1711494475@nixpkgs.nixlore.dev>
+In-Reply-To: <298929@nixpkgs.nixlore.dev>
+References: <298929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299023#issuecomment-2021610202
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298929
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing #292393
+Closed.

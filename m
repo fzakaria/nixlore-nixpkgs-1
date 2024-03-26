@@ -1,15 +1,29 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mousecape: init at 1813
-Date: Tue, 26 Mar 2024 08:39:35 +0000
-Message-ID: <299032.r1959666591@nixpkgs.nixlore.dev>
-In-Reply-To: <299032@nixpkgs.nixlore.dev>
-References: <299032@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 08:40:05 +0000
+Message-ID: <299032.rc1538794034@nixpkgs.nixlore.dev>
+In-Reply-To: <299032.rc1538793280@nixpkgs.nixlore.dev>
+References: <299032@nixpkgs.nixlore.dev> <299032.rc1538793280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299032#pullrequestreview-1959666591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299032#discussion_r1538794034
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/darwin/mousecape/default.nix b/pkgs/os-specific/darwin/mousecape/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +    mkdir -p $out/Applications
+> +    mv Mousecape.app $out/Applications
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+
+Nice to have:
+1. Remove `with lib;`
+2. Sort meta attributes alphabetically

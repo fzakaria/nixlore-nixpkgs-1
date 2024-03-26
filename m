@@ -1,28 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {wayfire, wayfire-plugins-extra}: 0.8.0 -> 0.8.1; wayfirePlugins.{focus-request,wayfire-shadows,wwp-switcher}: init
-Date: Tue, 26 Mar 2024 10:46:04 +0000
-Message-ID: <296824.rc1538992244@nixpkgs.nixlore.dev>
-In-Reply-To: <296824.rc1537783306@nixpkgs.nixlore.dev>
-References: <296824@nixpkgs.nixlore.dev> <296824.rc1537783306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] microsocks: init at 1.0.4
+Date: Tue, 26 Mar 2024 11:34:36 +0000
+Message-ID: <296852.r1960094659@nixpkgs.nixlore.dev>
+In-Reply-To: <296852@nixpkgs.nixlore.dev>
+References: <296852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296824#discussion_r1538992244
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296852#pullrequestreview-1960094659
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix b/pkgs/applications/window-managers/wayfire/wayfire-plugins-extra.nix
-> @@ -52,12 +38,23 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      xcbutilwm
->      gtkmm3
->      gtk-layer-shell
->    ];
->  
-> -  mesonFlags = [ "--sysconfdir /etc" ];
-> +  mesonFlags = [
-> +    # plugins in submodule, packaged individually
+Approved.
 
-Actually they have never been compiled before，so `buildInputs` should not need to be cleaned up
-https://github.com/WayfireWM/wayfire-plugins-extra/blob/master/meson_options.txt
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

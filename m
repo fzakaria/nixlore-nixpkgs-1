@@ -1,15 +1,19 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `python3Packages.jaxlibWithCuda`
-Date: Mon, 25 Mar 2024 21:45:23 +0000
-Message-ID: <296737.c2018973345@nixpkgs.nixlore.dev>
-In-Reply-To: <296737@nixpkgs.nixlore.dev>
-References: <296737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc-bittorrent: init at 2.15.0
+Date: Tue, 26 Mar 2024 01:47:29 +0000
+Message-ID: <296950.r1959140641@nixpkgs.nixlore.dev>
+In-Reply-To: <296950@nixpkgs.nixlore.dev>
+References: <296950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296737#issuecomment-2018973345
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296950#pullrequestreview-1959140641
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That commit does not build either.
+Approved.
+
+Many thanks and welcome to Nixpkgs!
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

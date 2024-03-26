@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "python3Packages.rpyc4: 4.1.5 -> 6.0.0"
-Date: Tue, 26 Mar 2024 21:43:15 +0000
-Message-ID: <299305.merged.1711489395@nixpkgs.nixlore.dev>
-In-Reply-To: <299305@nixpkgs.nixlore.dev>
-References: <299305@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_nextcloud-client_3.10.1=E2=86=92_3.12.2?=
+Date: Tue, 26 Mar 2024 21:45:20 +0000
+Message-ID: <299281.c2021527331@nixpkgs.nixlore.dev>
+In-Reply-To: <299281@nixpkgs.nixlore.dev>
+References: <299281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299305
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299281#issuecomment-2021527331
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ab9a91a1a26752572d2147933caf8ab6faa5f3f.
+If the change isn't a breaking one or it has security fixes it can be backported to stable, and that should also take a couple of hours to a day or two. I've not been following the development of nextcloud-client to know if there are any breaking changes, could you let me know and I'll get it backported?

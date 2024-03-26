@@ -1,27 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "kescherCode" <kescherCode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] itsycal: init at 0.15.3
-Date: Tue, 26 Mar 2024 23:46:25 +0000
-Message-ID: <299294.rc1540242201@nixpkgs.nixlore.dev>
-In-Reply-To: <299294.rc1540233728@nixpkgs.nixlore.dev>
-References: <299294@nixpkgs.nixlore.dev> <299294.rc1540233728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd: Make kbrequest.target configurable
+Date: Tue, 26 Mar 2024 23:52:31 +0000
+Message-ID: <299310.c2021668527@nixpkgs.nixlore.dev>
+In-Reply-To: <299310@nixpkgs.nixlore.dev>
+References: <299310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299294#discussion_r1540242201
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299310#issuecomment-2021668527
+X-GitHub-Login: kescherCode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/itsycal/default.nix b/pkgs/os-specific/darwin/itsycal/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Itsycal is a tiny menu bar calendar";
-> +    homepage = "https://www.mowglii.com/itsycal/";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ DontEatOreo ];
+While I disagree with the current default (see also https://github.com/systemd/systemd/issues/6451, and how any other systemd distribution has handled this so far), I will adjust the default back.
 
-Will do tomorrow
+I think there's discussion to be had around this default, but it shall happen at a later time.

@@ -1,136 +1,77 @@
 From: "Sebastian Wendel" <swendel@srx.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] added nixos module for the prometheus dnssec exporter
-Date: Tue, 26 Mar 2024 15:43:38 +0000
-Message-ID: <299230.patch.04a838d62e48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] added nixos module test for the prometheus dnssec exporter
+Date: Tue, 26 Mar 2024 15:43:39 +0000
+Message-ID: <299230.patch.0dc89200c07b@nixpkgs.nixlore.dev>
 In-Reply-To: <299230@nixpkgs.nixlore.dev>
 References: <299230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299230/commits/04a838d62e48c5f17e1a2de81f2a0dc5b082daff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299230/commits/0dc89200c07ba9c39efd1dcd35a2c8d15421c261
 X-GitHub-Login: SebastianWendel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../prometheus/exporters/dnssec.nix           | 98 +++++++++++++++++++
- 2 files changed, 99 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/dnssec.nix
+ nixos/tests/prometheus-exporters.nix | 48 ++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 8c5ec2992eda..ad9ec26d38f6 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -31,6 +31,7 @@ let
-     "collectd"
-     "dmarc"
-     "dnsmasq"
-+    "dnssec"
-     "domain"
-     "dovecot"
-     "fastly"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/dnssec.nix b/nixos/modules/services/monitoring/prometheus/exporters/dnssec.nix
-new file mode 100644
-index 000000000000..1bfd3cda0e5d
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/dnssec.nix
-@@ -0,0 +1,98 @@
-+{ config, lib, pkgs, options }:
-+with lib;
-+let
-+  cfg = config.services.prometheus.exporters.dnssec;
-+  settingsFormat = pkgs.formats.toml { };
-+  configFile = settingsFormat.generate "dnssec-checks.toml" cfg.configuration;
-+in
-+{
-+  port = 9204;
-+  extraOpts = {
-+    configuration = mkOption {
-+      type = types.nullOr types.attrs;
-+      default = null;
-+      description = lib.mdDoc ''
-+        dnssec exporter configuration as nix attribute set.
-+
-+        See <https://github.com/chrj/prometheus-dnssec-exporter/blob/master/README.md>
-+        for the description of the configuration file format.
-+      '';
-+      example = literalExpression ''
-+        {
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 3dc368e320ff..576253450814 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -227,6 +227,54 @@ let
+       '';
+     };
+ 
++    dnssec = {
++      exporterConfig = {
++        enable = true;
++        configuration = {
 +          records = [
 +            {
-+              zone = "ietf.org";
-+              record = "@";
-+              type = "SOA";
-+            }
-+            {
-+              zone = "verisigninc.com";
++              zone = "example.com";
 +              record = "@";
 +              type = "SOA";
 +            }
 +          ];
-+        }
-+      '';
-+    };
-+
-+    listenAddress = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = lib.mdDoc ''
-+        Listen address as host IP and port definition.
-+      '';
-+      example = ":${cfg.port}";
-+    };
-+
-+    resolvers = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      description = lib.mdDoc ''
-+        DNSSEC capable resolver to be used for the check.
-+      '';
-+      example = [ "0.0.0.0:53" ];
-+    };
-+
-+    timeout = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = lib.mdDoc ''
-+        DNS request timeout duration.
-+      '';
-+      example = "10s";
-+    };
-+
-+    extraFlags = mkOption {
-+      type = types.listOf types.str;
-+      default = [ ];
-+      description = lib.mdDoc ''
-+        Extra commandline options when launching Prometheus.
-+      '';
-+    };
-+  };
-+
-+  serviceOpts = {
-+    serviceConfig =
-+      let
-+        startScript = pkgs.writeShellScriptBin "prometheus-dnssec-exporter-start" "${concatStringsSep " " ([
-+      "${pkgs.prometheus-dnssec-exporter}/bin/prometheus-dnssec-exporter"
-+    ]
-+      ++ optionals (cfg.configuration != null) [
-+      "-config ${configFile}"
-+    ]
-+      ++ optionals (cfg.listenAddress != null) [
-+      "-listen-address ${escapeShellArg cfg.listenAddress}"
-+    ]
-+      ++ optionals (cfg.resolvers != null) [
-+      "-resolvers ${escapeShellArg (concatStringsSep "," cfg.resolvers)}"
-+    ]
-+      ++ optionals (cfg.timeout != null) [
-+      "-timeout ${escapeShellArg cfg.timeout}"
-+    ]
-+      ++ cfg.extraFlags)}";
-+      in
-+      {
-+        ExecStart = "${startScript}/bin/prometheus-dnssec-exporter-start";
++        };
++        resolvers = [ "127.0.0.1:53" ];
 +      };
-+  };
-+}
++      metricProvider = {
++        services.knot = {
++          enable = true;
++          settingsFile = pkgs.writeText "knot.conf" ''
++            server:
++              listen: 127.0.0.1@53
++            template:
++              - id: default
++                storage: ${pkgs.buildEnv {
++                  name = "zones";
++                  paths = [(pkgs.writeTextDir "example.com.zone" ''
++                    @ SOA ns1.example.com. noc.example.com. 2024032401 86400 7200 3600000 172800
++                    @       NS      ns1
++                    ns1     A       192.168.0.1
++                  '')];
++                }}
++                zonefile-load: difference
++                zonefile-sync: -1
++            zone:
++              - domain: example.com
++                file: example.com.zone
++                dnssec-signing: on
++          '';
++        };
++      };
++      exporterTest = ''
++        wait_for_unit("knot.service")
++        wait_for_open_port(53)
++        wait_for_unit("prometheus-dnssec-exporter.service")
++        wait_for_open_port(9204)
++        succeed("curl -sSf http://localhost:9204/metrics | grep 'example.com'")
++      '';
++    };
++
+     # Access to WHOIS server is required to properly test this exporter, so
+     # just perform basic sanity check that the exporter is running and returns
+     # a failure.

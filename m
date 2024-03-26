@@ -1,19 +1,25 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] juce: 7.0.9 -> 7.0.10
-Date: Tue, 26 Mar 2024 00:00:50 +0000
-Message-ID: <298878.r1959006878@nixpkgs.nixlore.dev>
-In-Reply-To: <298878@nixpkgs.nixlore.dev>
-References: <298878@nixpkgs.nixlore.dev>
+Subject: Re: programs.steam.extraCompatPackages not propagating STEAM_EXTRA_COMPAT_TOOLS_PATHS
+Date: Tue, 26 Mar 2024 00:00:52 +0000
+Message-ID: <298919.c2019129366@nixpkgs.nixlore.dev>
+In-Reply-To: <298919@nixpkgs.nixlore.dev>
+References: <298919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298878#pullrequestreview-1959006878
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298919#issuecomment-2019129366
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Confirmed this solves the issue:
 
-LGTM, Thanks!
+```shell
+steam-run printenv | grep STEAM
+ERROR: ld.so: object '/nix/store/brl34phbkm5j29lfnq5vagalx5pc89ns-extest-1.0.2/lib/libextest.so' from LD_PRELOAD cannot be preloaded (wrong ELF class: ELFCLASS32): ignored.
+STEAM_LD_LIBRARY_PATH=/lib64:/lib32:/steamrt/amd64/lib/x86_64-linux-gnu:/steamrt/amd64/lib:/steamrt/amd64/usr/lib/x86_64-linux-gnu:/steamrt/amd64/usr/lib:/steamrt/i386/lib/i386-linux-gnu:/steamrt/i386/lib:/steamrt/i386/usr/lib/i386-linux-gnu:/steamrt/i386/usr/lib:/run/opengl-driver/lib:/run/opengl-driver-32/lib
+STEAM_FORCE_DESKTOPUI_SCALING=1.5
+STEAM_EXTRA_COMPAT_TOOLS_PATHS=/nix/store/ra686qnhxflajwcy5a143rkn652kwa9m-proton-ge-bin-GE-Proton9-1-steamcompattool/
+```
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Thanks for the help!

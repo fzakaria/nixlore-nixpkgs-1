@@ -1,51 +1,61 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] buildGraalvm: fix build in x86_64-darwin
-Date: Tue, 26 Mar 2024 14:14:09 +0000
-Message-ID: <299203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] buildGraalvm: fix native-image warnings in installCheckPhase
+Date: Tue, 26 Mar 2024 14:14:10 +0000
+Message-ID: <299203.patch.a98e9f489266@nixpkgs.nixlore.dev>
+In-Reply-To: <299203@nixpkgs.nixlore.dev>
+References: <299203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299203/commits/a98e9f4892660c164b910461dad1abd734382736
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix: https://github.com/NixOS/nixpkgs/issues/299170.
-
-Also introduces a scope for `graalvm-ce` packages, so it is easier to override individual packages.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graalvm/community-edition/buildGraalvm.nix   | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299203
-base-commit: d3b17d0b54427fe55359313e451877cca790d537
+diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+index 858d7443ff62..99e1a053769d 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+@@ -165,33 +165,27 @@ let
+       echo "Testing GraalVM"
+       $out/bin/java -XX:+UnlockExperimentalVMOptions -XX:+EnableJVMCI -XX:+UseJVMCICompiler HelloWorld | fgrep 'Hello World'
+ 
+-      # Workaround GraalVM issue where the builder does not have access to the
+-      # environment variables since 21.0.0
+-      # Only needed for native-image tests
+-      # https://github.com/oracle/graal/pull/6095
+-      # https://github.com/oracle/graal/pull/6095
+-      # https://github.com/oracle/graal/issues/7502
+-      export NATIVE_IMAGE_DEPRECATED_BUILDER_SANITATION="true";
++      extraNativeImageArgs="$(export -p | sed -n 's/^declare -x \([^=]\+\)=.*$/ -E\1/p' | tr -d \\n)"
+ 
+       echo "Ahead-Of-Time compilation"
+-      $out/bin/native-image -H:+UnlockExperimentalVMOptions -H:-CheckToolchain -H:+ReportExceptionStackTraces HelloWorld
++      $out/bin/native-image -H:+UnlockExperimentalVMOptions -H:-CheckToolchain -H:+ReportExceptionStackTraces -march=compatibility $extraNativeImageArgs HelloWorld
+       ./helloworld | fgrep 'Hello World'
+ 
+       ${# --static is only available in Linux
+       lib.optionalString (stdenv.isLinux && !useMusl) ''
+         echo "Ahead-Of-Time compilation with -H:+StaticExecutableWithDynamicLibC"
+-        $out/bin/native-image -H:+UnlockExperimentalVMOptions -H:+StaticExecutableWithDynamicLibC HelloWorld
++        $out/bin/native-image -H:+UnlockExperimentalVMOptions -H:+StaticExecutableWithDynamicLibC -march=compatibility $extraNativeImageArgs HelloWorld
+         ./helloworld | fgrep 'Hello World'
+ 
+         echo "Ahead-Of-Time compilation with --static"
+-        $out/bin/native-image --static HelloWorld
++        $out/bin/native-image $extraNativeImageArgs -march=compatibility --static HelloWorld
+         ./helloworld | fgrep 'Hello World'
+       ''}
+ 
+       ${# --static is only available in Linux
+       lib.optionalString (stdenv.isLinux && useMusl) ''
+         echo "Ahead-Of-Time compilation with --static and --libc=musl"
+-        $out/bin/native-image --static HelloWorld --libc=musl
++        $out/bin/native-image $extraNativeImageArgs -march=compatibility --libc=musl --static HelloWorld
+         ./helloworld | fgrep 'Hello World'
+       ''}
+ 

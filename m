@@ -1,19 +1,22 @@
-From: "nmattia" <nmattia@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niv: wrap binary supplying runtime `nix` dependency in `PATH`
-Date: Tue, 26 Mar 2024 09:26:35 +0000
-Message-ID: <298492.r1959797317@nixpkgs.nixlore.dev>
-In-Reply-To: <298492@nixpkgs.nixlore.dev>
-References: <298492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.maestral: 1.8.0 -> 1.9.2, maestral-qt: 1.8.0 -> 1.9.2
+Date: Tue, 26 Mar 2024 09:33:58 +0000
+Message-ID: <298161.c2019936583@nixpkgs.nixlore.dev>
+In-Reply-To: <298161@nixpkgs.nixlore.dev>
+References: <298161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298492#pullrequestreview-1959797317
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298161#issuecomment-2019936583
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 298161` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, it's always had that dependency! Thanks for the fix
+  4 packages built:
 
-Reviewed-by: nmattia <nmattia@users.noreply.github.com>
+- maestral (python311Packages.maestral)
+- maestral-gui
+- maestral-gui.dist
+- maestral.dist (python311Packages.maestral.dist)

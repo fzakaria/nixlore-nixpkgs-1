@@ -1,23 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.jupytext-nvim: init at 2024-01-24
-Date: Tue, 26 Mar 2024 22:05:19 +0000
-Message-ID: <298369.rc1540164984@nixpkgs.nixlore.dev>
-In-Reply-To: <298369.rc1540164763@nixpkgs.nixlore.dev>
-References: <298369@nixpkgs.nixlore.dev> <298369.rc1540164763@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ffmpeg-full-5.1.2 and handbrake-1.6.1
+Date: Tue, 26 Mar 2024 22:09:31 +0000
+Message-ID: <298079.c2021556042@nixpkgs.nixlore.dev>
+In-Reply-To: <298079@nixpkgs.nixlore.dev>
+References: <298079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298369#discussion_r1540164984
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298079#issuecomment-2021556042
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -744,6 +744,10 @@
->      dependencies = with self; [ lush-nvim ];
->    };
->  
-> +  jupytext-nvim = super.jupytext-nvim.overrideAttrs {
-> +    passthru.python3Dependencies = ps: with ps; [ jupytext ];
-
-is python3Dependencies used anywhere ?
+closing since it was merged to fix it. track progress https://nixpk.gs/pr-tracker.html?pr=297984

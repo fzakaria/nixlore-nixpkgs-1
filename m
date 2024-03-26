@@ -1,29 +1,29 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] python311Packages.llama-index-readers-twitter: init at 0.1.3
-Date: Tue, 26 Mar 2024 07:47:48 +0000
-Message-ID: <299110.patch.30ad336f7b03@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] python311Packages.llama-index-readers-database: init at 0.1.2
+Date: Tue, 26 Mar 2024 07:47:49 +0000
+Message-ID: <299110.patch.4b2838b4b9fb@nixpkgs.nixlore.dev>
 In-Reply-To: <299110@nixpkgs.nixlore.dev>
 References: <299110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110/commits/30ad336f7b03e7482dd7b0325faf8b34facf39b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299110/commits/4b2838b4b9fb9c8c240022bd21b00338ded911c6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-readers-twitter/default.nix   | 46 +++++++++++++++++++
+ .../llama-index-readers-database/default.nix  | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/llama-index-readers-twitter/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llama-index-readers-database/default.nix
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-twitter/default.nix b/pkgs/development/python-modules/llama-index-readers-twitter/default.nix
+diff --git a/pkgs/development/python-modules/llama-index-readers-database/default.nix b/pkgs/development/python-modules/llama-index-readers-database/default.nix
 new file mode 100644
-index 000000000000..88ffcd410bf9
+index 000000000000..b2e6c41f7265
 --- /dev/null
-+++ b/pkgs/development/python-modules/llama-index-readers-twitter/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/llama-index-readers-database/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
@@ -31,20 +31,19 @@ index 000000000000..88ffcd410bf9
 +, llama-index-core
 +, poetry-core
 +, pythonOlder
-+, tweepy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "llama-index-readers-twitter";
-+  version = "0.1.3";
++  pname = "llama-index-readers-database";
++  version = "0.1.2";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchPypi {
-+    pname = "llama_index_readers_twitter";
++    pname = "llama_index_readers_database";
 +    inherit version;
-+    hash = "sha256-ZPwluiPdSkwMZ3JQy/HHhR7erYhUE9BWtplkfHk+TK8=";
++    hash = "sha256-9hbaUioGe8KVWX1O+Bwx0aOvJtVGb4lX/SZwYNJ/Xp0=";
 +  };
 +
 +  build-system = [
@@ -53,33 +52,33 @@ index 000000000000..88ffcd410bf9
 +
 +  dependencies = [
 +    llama-index-core
-+    tweepy
 +  ];
 +
 +  # Tests are only available in the mono repo
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "llama_index.readers.twitter"
++    "llama_index.readers.database"
 +  ];
 +
 +  meta = with lib; {
-+    description = "LlamaIndex Readers Integration for Twitter";
-+    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-integrations/readers/llama-index-readers-twitter";
++    description = "LlamaIndex Readers Integration for Databases";
++    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-integrations/readers/llama-index-readers-database";
++    changelog = "https://github.com/run-llama/llama_index/blob/main/llama-index-integrations/readers/llama-index-readers-database/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b521922fe68b..85506df6eaa4 100644
+index 85506df6eaa4..a3e553fbc61f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6790,6 +6790,8 @@ self: super: with self; {
+@@ -6782,6 +6782,8 @@ self: super: with self; {
  
-   llama-index-readers-s3 = callPackage ../development/python-modules/llama-index-readers-s3 { };
+   llama-index-question-gen-openai = callPackage ../development/python-modules/llama-index-question-gen-openai { };
  
-+  llama-index-readers-twitter = callPackage ../development/python-modules/llama-index-readers-twitter { };
++  llama-index-readers-database = callPackage ../development/python-modules/llama-index-readers-database { };
 +
-   llama-index-readers-txtai = callPackage ../development/python-modules/llama-index-readers-txtai { };
+   llama-index-readers-file = callPackage ../development/python-modules/llama-index-readers-file { };
  
-   llama-index-readers-weather = callPackage ../development/python-modules/llama-index-readers-weather { };
+   llama-index-readers-json = callPackage ../development/python-modules/llama-index-readers-json { };

@@ -1,48 +1,36 @@
-From: "Arjan Schrijver" <github@anymore.nl>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntfy-sh: 2.9.0 -> 2.10.0
-Date: Tue, 26 Mar 2024 09:09:05 +0000
-Message-ID: <299131.patch.463f97920228@nixpkgs.nixlore.dev>
-In-Reply-To: <299131@nixpkgs.nixlore.dev>
-References: <299131@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rtl88xxau-aircrack_6.8.1-unstable-02-05-2023_?= =?utf-8?q?=E2=86=92_4f645e?=
+Date: Tue, 26 Mar 2024 09:09:36 +0000
+Message-ID: <299132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299131/commits/463f979202281b341826093a1f9042fd88db9ebb
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299132
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ntfy-sh/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+- Package name: [linuxKernel.packages.linux_6_8.rtl88xxau-aircrack](https://search.nixos.org/packages?channel=23.11&show=linuxKernel.packages.linux_6_8.rtl88xxau-aircrack&from=0&size=50&sort=relevance&type=packages&query=rtl88xxau)
+- Latest released version: 6.8.1-unstable-02-05-2023
+- Current version on the unstable channel: 6.8.1-unstable-02-05-2023
+- Current version on the stable/release channel: 6.8.1-unstable-02-05-2023
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
-index 114038dd01f7..44a82b4253cc 100644
---- a/pkgs/tools/misc/ntfy-sh/default.nix
-+++ b/pkgs/tools/misc/ntfy-sh/default.nix
-@@ -5,21 +5,21 @@
- 
- buildGoModule rec {
-   pname = "ntfy-sh";
--  version = "2.9.0";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "binwiederhier";
-     repo = "ntfy";
-     rev = "v${version}";
--    hash = "sha256-nCW7D2iQEv9NeIvVn1+REacspchzJ7SJgl0glEWkAoE=";
-+    hash = "sha256-Ns73kZ7XJKj93fhTDQ3L5hk4NZVEcKysJVEZk6jX7KE=";
-   };
- 
--  vendorHash = "sha256-nnAw3BIiPMNa/7WSH8vurt8GUFM7Bf80CmtH4WjfC6Q=";
-+  vendorHash = "sha256-c7fOSI+BPF3lwAJEftZHk9o/97T9kntgSsXoko3AYtQ=";
- 
-   ui = buildNpmPackage {
-     inherit src version;
-     pname = "ntfy-sh-ui";
--    npmDepsHash = "sha256-+4VL+bY3Nz5LT5ZyW9aJlrl3NsfOGv6CaiwLqpC5ywo=";
-+    npmDepsHash = "sha256-nU5atvqyt5U7z8XB0+25uF+7tWPW2yYnkV/124fKoPE=";
- 
-     prePatch = ''
-       cd web/
+**Notify maintainers**
+@jethrokuan @erdnaxe
+
+-----
+
+rtl88xxau-aircrack does not build on Linux 6.8. 
+
+A recent fix, 2 weeks ago, may solve this: [ Update for kernel 6.8 #1145](https://github.com/aircrack-ng/rtl8812au/pull/1145)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299132

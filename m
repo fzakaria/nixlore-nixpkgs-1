@@ -1,22 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] elisp bulk update
-Date: Tue, 26 Mar 2024 01:42:52 +0000
-Message-ID: <298699.rc1538482994@nixpkgs.nixlore.dev>
-In-Reply-To: <298699.rc1538146334@nixpkgs.nixlore.dev>
-References: <298699@nixpkgs.nixlore.dev> <298699.rc1538146334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mupdf: 1.23.6 -> 1.24.0
+Date: Tue, 26 Mar 2024 01:45:32 +0000
+Message-ID: <298783.rc1538484437@nixpkgs.nixlore.dev>
+In-Reply-To: <298783.rc1538332487@nixpkgs.nixlore.dev>
+References: <298783@nixpkgs.nixlore.dev> <298783.rc1538332487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298699#discussion_r1538482994
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298783#discussion_r1538484437
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
-> @@ -1,26 +1,27 @@
-> -#!/usr/bin/env nix-shell
-> -#! nix-shell -i bash -p curl nix coreutils
-> +#!/usr/bin/env nix
-> +#! nix shell nixpkgs#bash nixpkgs#curl nixpkgs#nix nixpkgs#coreutils --command bash
+> diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+> @@ -83,15 +84,16 @@ stdenv.mkDerivation rec {
+> [...]
+> +        --replace-fail 'struct (unnamed' '(unnamed struct'
+>      done
+>    '';
+>  
+>    makeFlags = [
+>      "prefix=$(out)"
+>      "shared=yes"
+> +    "USE_SONAME=no"
 
-OK, removed.
+I'm talking about `libmupdf.so`, not `libmupdfcpp.so`.

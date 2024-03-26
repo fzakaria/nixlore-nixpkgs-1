@@ -1,49 +1,50 @@
-From: "dz0ny" <dz0ny@users.noreply.github.com>
+From: "Janez Troha" <239513+dz0ny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add Ogen package
-Date: Tue, 26 Mar 2024 11:54:11 +0000
-Message-ID: <299164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add Ogen package
+Date: Tue, 26 Mar 2024 11:54:12 +0000
+Message-ID: <299164.patch.d3c5f75e5a56@nixpkgs.nixlore.dev>
+In-Reply-To: <299164@nixpkgs.nixlore.dev>
+References: <299164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299164/commits/d3c5f75e5a569eab497edcbd9fe50ac1ba85641a
 X-GitHub-Login: dz0ny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-OpenAPI v3 code generator for go. https://github.com/ogen-go/ogen
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/ogen/default.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/networking/ogen/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299164
-base-commit: 29b03c9fc153729a1a74fe2406ca4b2240c4a47b
+diff --git a/pkgs/tools/networking/ogen/default.nix b/pkgs/tools/networking/ogen/default.nix
+new file mode 100644
+index 000000000000..8d203a5ca881
+--- /dev/null
++++ b/pkgs/tools/networking/ogen/default.nix
+@@ -0,0 +1,25 @@
++{
++  pkgs,
++  lib,
++}:
++pkgs.buildGoModule rec {
++  pname = "ogen";
++  version = "1.0.0";
++
++  src = pkgs.fetchFromGitHub {
++    owner = "ogen-go";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-wIcxICfBY5YHVqKHtHd2wzcaDmkzgp7eD6zEvnsRaIU=";
++  };
++
++  vendorHash = "sha256-EL8FcAnDMekHBIDRdGqQO4JNESjGC7MQ5aUcDkRqrbg=";
++  doCheck = false;
++
++  subPackages = ["cmd/ogen"];
++
++  meta = with lib; {
++    description = "OpenAPI v3 code generator for go";
++    homepage = "https://github.com/ogen-go/ogen";
++  };
++}

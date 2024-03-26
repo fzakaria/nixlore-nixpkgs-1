@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buttermanager: init at 2.5.1
-Date: Tue, 26 Mar 2024 13:22:03 +0000
-Message-ID: <276937.rc1539218692@nixpkgs.nixlore.dev>
-In-Reply-To: <276937.patch.dfb3450e0286@nixpkgs.nixlore.dev>
-References: <276937@nixpkgs.nixlore.dev> <276937.patch.dfb3450e0286@nixpkgs.nixlore.dev>
+Date: Tue, 26 Mar 2024 14:32:33 +0000
+Message-ID: <276937.rc1539373614@nixpkgs.nixlore.dev>
+In-Reply-To: <276937.rc1539218692@nixpkgs.nixlore.dev>
+References: <276937@nixpkgs.nixlore.dev> <276937.rc1539218692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#discussion_r1539218692
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#discussion_r1539373614
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "--set QT_QPA_PLATFORM_PLUGIN_PATH ${qt5.qtbase.bin}/lib/qt-${qt5.qtbase.version}/plugins/platforms"
 > +  ];
 
-I tested on Arch and didn't seem to need this. Can you double-check if you still need this on your end?
+Yeah works for me on NixOS + xmonad without it as well now, maybe version bump in the middle of this PR fixed it

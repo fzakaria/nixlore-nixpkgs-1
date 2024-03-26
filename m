@@ -1,15 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGraalvm: fix build in x86_64-darwin
-Date: Tue, 26 Mar 2024 15:32:40 +0000
-Message-ID: <299203.c2020758126@nixpkgs.nixlore.dev>
-In-Reply-To: <299203@nixpkgs.nixlore.dev>
-References: <299203@nixpkgs.nixlore.dev>
+Subject: Package request: kneaddata
+Date: Tue, 26 Mar 2024 15:38:52 +0000
+Message-ID: <299224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299203#issuecomment-2020758126
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299224
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build babashka clojure-lsp
+**Project description**
+
+**Metadata**
+
+* homepage URL: https://github.com/biobakery/kneaddata
+* source URL: https://github.com/biobakery/kneaddata
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299224

@@ -1,91 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python311Packages.mido: fix build, set up optional dependencies
-Date: Tue, 26 Mar 2024 15:32:35 +0000
-Message-ID: <299223.patch.97011cdd1c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python312Packages.pytest-factoryboy: 2.5.1 -> 2.6.1
+Date: Tue, 26 Mar 2024 15:32:36 +0000
+Message-ID: <299223.patch.4389e321d127@nixpkgs.nixlore.dev>
 In-Reply-To: <299223@nixpkgs.nixlore.dev>
 References: <299223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/97011cdd1c9f3c8ac713e82653447a46830eb769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299223/commits/4389e321d1279cdca7fdc01428cdf78fd58fcc90
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pytest-dev/pytest-factoryboy/compare/2.5.1...2.6.1
 ---
- .../python-modules/mido/default.nix           | 38 ++++++++++++++++---
- 1 file changed, 32 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pytest-factoryboy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mido/default.nix b/pkgs/development/python-modules/mido/default.nix
-index 90b5128e4747..b5375b4f1dff 100644
---- a/pkgs/development/python-modules/mido/default.nix
-+++ b/pkgs/development/python-modules/mido/default.nix
-@@ -3,12 +3,27 @@
- , buildPythonPackage
- , fetchPypi
- , substituteAll
-+
-+# build-system
-+, setuptools
-+, setuptools-scm
-+, pythonRelaxDepsHook
-+
-+# dependencies
-+, packaging
-+
-+# native dependencies
- , portmidi
-+
-+# optional-dependencies
-+, pygame
- , python-rtmidi
-+, rtmidi-python
-+
-+# tests
- , pytestCheckHook
- , pythonOlder
--, setuptools
--, setuptools-scm
-+
- }:
+diff --git a/pkgs/development/python-modules/pytest-factoryboy/default.nix b/pkgs/development/python-modules/pytest-factoryboy/default.nix
+index 349ccf311dde..c1a89dbe012e 100644
+--- a/pkgs/development/python-modules/pytest-factoryboy/default.nix
++++ b/pkgs/development/python-modules/pytest-factoryboy/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-@@ -20,7 +35,7 @@ buildPythonPackage rec {
+   pname = "pytest-factoryboy";
+-  version = "2.5.1";
++  version = "2.6.1";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Ouootu1zD3N9WxLaNXjevp3FAFj6Nw/pzt7ZGJtnw0g=";
-+    hash = "sha256-Ouootu1zD3N9WxLaNXjevp3FAFj6Nw/pzt7ZGJtnw0g=";
+   src = fetchFromGitHub {
+     owner = "pytest-dev";
+     repo = "pytest-factoryboy";
+     rev = version;
+-    sha256 = "sha256-zxgezo2PRBKs0mps0qdKWtBygunzlaxg8s9BoBaU1Ig=";
++    sha256 = "sha256-GYqYwtbmMWVqImVPPBbZNRJJGcbksUPsIbi6QuPRMco=";
    };
  
-   patches = [
-@@ -30,15 +45,26 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-+    pythonRelaxDepsHook
-   ];
- 
--  propagatedBuildInputs = [
--    python-rtmidi
-+  pythonRelaxDeps = [
-+    "packaging"
-   ];
- 
-+  dependencies = [
-+    packaging
-+  ];
-+
-+  optional-dependencies = {
-+    ports-pygame = [ pygame ];
-+    ports-rtmidi = [ python-rtmidi ];
-+    ports-rtmidi-python = [ rtmidi-python ];
-+  };
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+   nativeBuildInputs = [

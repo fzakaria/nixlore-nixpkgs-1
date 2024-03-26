@@ -1,115 +1,47 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] meshlab: 2022.02 -> 2023.12
+Subject: [PATCH 0/1] dust: 0.9.0 -> 1.0.0
 Date: Tue, 26 Mar 2024 00:11:04 +0000
-Message-ID: <299049.patch.74900367e85e@nixpkgs.nixlore.dev>
-In-Reply-To: <299049@nixpkgs.nixlore.dev>
-References: <299049@nixpkgs.nixlore.dev>
+Message-ID: <299050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299049/commits/74900367e85e4d7560db2aaf12d5282afc0f12b0
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299050
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/graphics/meshlab/default.nix | 58 ++++++++++---------
- 1 file changed, 32 insertions(+), 26 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/graphics/meshlab/default.nix b/pkgs/applications/graphics/meshlab/default.nix
-index 32d528831539..a77a39445c04 100644
---- a/pkgs/applications/graphics/meshlab/default.nix
-+++ b/pkgs/applications/graphics/meshlab/default.nix
-@@ -15,21 +15,27 @@
- , qhull
- , cmake
- , cgal
--, boost179
-+, boost
- , mpfr
- , xercesc
-+, tbb
-+, embree
-+, vcg
-+, libigl
-+, corto
-+, openctm
-+, structuresynth
- }:
- 
- mkDerivation rec {
-   pname = "meshlab";
--  version = "2022.02";
-+  version = "2023.12";
- 
-   src = fetchFromGitHub {
-     owner = "cnr-isti-vclab";
-     repo = "meshlab";
-     rev = "MeshLab-${version}";
--    sha256 = "sha256-jcc3PfsiIeYyipteZgzd0NwZgFFgR/mMBiaInzhOcDY=";
--    fetchSubmodules = true; # for vcglib
-+    sha256 = "sha256-AdUAWS741RQclYaSE3Tz1/I0YSinNAnfSaqef+Tib8Y=";
-   };
- 
-   buildInputs = [
-@@ -46,38 +52,38 @@ mkDerivation rec {
-     levmar
-     qhull
-     cgal
--    boost179
-+    boost
-     mpfr
-     xercesc
-+    tbb
-+    embree
-+    vcg
-+    libigl
-+    corto
-+    openctm
-+    structuresynth
-   ];
- 
-   nativeBuildInputs = [ cmake ];
- 
-   preConfigure = ''
--    substituteAll ${./meshlab.desktop} scripts/Linux/resources/meshlab.desktop
--    cmakeDir=$PWD/src
--    mkdir ../build
--    cd ../build
-+    substituteAll ${./meshlab.desktop} resources/linux/meshlab.desktop
-+    substituteInPlace src/external/libigl.cmake \
-+      --replace-fail '$'{MESHLAB_EXTERNAL_DOWNLOAD_DIR}/libigl-2.4.0 ${libigl}
-+    substituteInPlace src/external/nexus.cmake \
-+      --replace-fail '$'{NEXUS_DIR}/src/corto ${corto.src}
-+    substituteInPlace src/external/levmar.cmake \
-+      --replace-fail '$'{LEVMAR_LINK} ${levmar.src} \
-+      --replace-warn "MD5 ''${LEVMAR_MD5}" ""
-+    substituteInPlace src/external/ssynth.cmake \
-+      --replace-fail '$'{SSYNTH_LINK} ${structuresynth.src} \
-+      --replace-warn "MD5 ''${SSYNTH_MD5}" ""
-+    substituteInPlace src/common_gui/CMakeLists.txt \
-+      --replace-warn "MESHLAB_LIB_INSTALL_DIR" "CMAKE_INSTALL_LIBDIR"
-   '';
- 
-   cmakeFlags = [
--    "-DALLOW_BUNDLED_EIGEN=OFF"
--    "-DALLOW_BUNDLED_GLEW=OFF"
--    "-DALLOW_BUNDLED_LIB3DS=OFF"
--    "-DALLOW_BUNDLED_MUPARSER=OFF"
--    "-DALLOW_BUNDLED_QHULL=OFF"
--    # disable when available in nixpkgs
--    "-DALLOW_BUNDLED_OPENCTM=ON"
--    "-DALLOW_BUNDLED_SSYNTH=ON"
--    "-DALLOW_BUNDLED_BOOST=OFF"
--    # some plugins are disabled unless these are on
--    "-DALLOW_BUNDLED_NEWUOA=ON"
--    "-DALLOW_BUNDLED_LEVMAR=ON"
--  ];
--
--  CXXFLAGS = [
--    # GCC 13: error: 'int16_t' has not been declared in 'std'
--    "-include cstdint"
-+    "-DVCGDIR=${vcg.src}"
-   ];
- 
-   postFixup = ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299050
+base-commit: 2d96747851e5c635234001bbe482d445204fc57b

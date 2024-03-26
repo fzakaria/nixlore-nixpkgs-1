@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raylib: 4.5.0 -> 5.0
-Date: Mon, 25 Mar 2024 21:53:47 +0000
-Message-ID: <284378.merged.1711403627@nixpkgs.nixlore.dev>
-In-Reply-To: <284378@nixpkgs.nixlore.dev>
-References: <284378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Add `types.attrTag`
+Date: Tue, 26 Mar 2024 15:59:55 +0000
+Message-ID: <284551.c2020830055@nixpkgs.nixlore.dev>
+In-Reply-To: <284551@nixpkgs.nixlore.dev>
+References: <284551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284378
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284551#issuecomment-2020830055
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49dd5837a3a4cce604245fc982b0484013a7a591.
+> > like lib.types.sumTypes.attrTag?
+> 
+> I'd be ok with either. @infinisil wdyt?
+
+bump @infinisil

@@ -1,23 +1,19 @@
-From: "axman6" <axman6@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: oatpp derivation appears to be incorrectly patched
-Date: Wed, 27 Mar 2024 03:17:53 +0000
-Message-ID: <299097.c2021849498@nixpkgs.nixlore.dev>
-In-Reply-To: <299097@nixpkgs.nixlore.dev>
-References: <299097@nixpkgs.nixlore.dev>
+Subject: Re: No video output on VLC for AV1 encoded videos
+Date: Wed, 27 Mar 2024 03:20:45 +0000
+Message-ID: <299174.c2021851405@nixpkgs.nixlore.dev>
+In-Reply-To: <299174@nixpkgs.nixlore.dev>
+References: <299174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299097#issuecomment-2021849498
-X-GitHub-Login: axman6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299174#issuecomment-2021851405
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that all that may be needed to fix this is to add
+> macOS with the same VLC version
 
-```nix
-cmakeFlags = [ "-DOATPP_MODULE_LIBDIR=lib" ];
-```
+The VLC we provide for MacOS is a precompiled binary.  Strange...
 
-(or whatever the appropriate way is to append this to the default flags)
-
-which appears to be working locally. I (and @endgame]) am not convinced that this is the appropriate fix, that the upstream package is doing something strange with the `DOATPP_MODULE_LIBDIR` variable, but this appears to be sufficient to get a working build.
+When I reproduced it locally and set `VDPAU_TRACE=1 vlc file`, the video appeared!

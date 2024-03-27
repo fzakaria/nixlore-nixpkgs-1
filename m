@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir-ls: fix building with elixir_1_16
-Date: Wed, 27 Mar 2024 21:29:08 +0000
-Message-ID: <299515.merged.1711574948@nixpkgs.nixlore.dev>
-In-Reply-To: <299515@nixpkgs.nixlore.dev>
-References: <299515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [23.11] Backport #298535: graphicsmagick: 1.3.39 -> 1.3.43
+Date: Wed, 27 Mar 2024 21:34:47 +0000
+Message-ID: <299388.merged.1711575287@nixpkgs.nixlore.dev>
+In-Reply-To: <299388@nixpkgs.nixlore.dev>
+References: <299388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299515
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299388
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cabdd9cee83606f8fb38dc40aa255f6afc968617.
+Merged into release-23.11 as cbda9ba24018ecac3252f6a20ac9a19b774bc104.

@@ -1,15 +1,19 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resholve: 0.9.1 -> 0.10.2, ongoing cross fixes
-Date: Wed, 27 Mar 2024 05:03:05 +0000
-Message-ID: <298515.c2021940270@nixpkgs.nixlore.dev>
-In-Reply-To: <298515@nixpkgs.nixlore.dev>
-References: <298515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eapmd5pass: init at 1.5
+Date: Wed, 27 Mar 2024 05:24:52 +0000
+Message-ID: <298424.c2021966571@nixpkgs.nixlore.dev>
+In-Reply-To: <298424@nixpkgs.nixlore.dev>
+References: <298424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298515#issuecomment-2021940270
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298424#issuecomment-2021966571
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going back to draft to evaluate the error reported in https://github.com/NixOS/nixpkgs/issues/292393#issuecomment-2021877222.
+Result of `nixpkgs-review pr 298424` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- eapmd5pass

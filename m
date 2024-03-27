@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 5.13.1 -> 5.14.0
-Date: Wed, 27 Mar 2024 10:55:29 +0000
-Message-ID: <299436.merged.1711536929@nixpkgs.nixlore.dev>
-In-Reply-To: <299436@nixpkgs.nixlore.dev>
-References: <299436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.15.0+20240320git97be875a3 -> 1.15.0+20240323git3bd8e280d
+Date: Wed, 27 Mar 2024 11:02:12 +0000
+Message-ID: <299320.r1962984146@nixpkgs.nixlore.dev>
+In-Reply-To: <299320@nixpkgs.nixlore.dev>
+References: <299320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299436
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299320#pullrequestreview-1962984146
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6bd4c34a946da061cfd6c0ed2121fbf30d81045.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>

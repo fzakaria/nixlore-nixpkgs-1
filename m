@@ -1,19 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres-lsp: unstable-2024-01-11 -> 0-unstable-2024-03-24
-Date: Wed, 27 Mar 2024 19:10:03 +0000
-Message-ID: <299432.r1964521689@nixpkgs.nixlore.dev>
-In-Reply-To: <299432@nixpkgs.nixlore.dev>
-References: <299432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawriter: 5.0.9 -> 5.1.1
+Date: Wed, 27 Mar 2024 19:12:51 +0000
+Message-ID: <299551.c2023776518@nixpkgs.nixlore.dev>
+In-Reply-To: <299551@nixpkgs.nixlore.dev>
+References: <299551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299432#pullrequestreview-1964521689
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299551#issuecomment-2023776518
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 299551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-please update commit message and PR title
+  1 package built:
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+- mediawriter

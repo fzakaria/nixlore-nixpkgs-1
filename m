@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
-Date: Wed, 27 Mar 2024 15:19:31 +0000
-Message-ID: <289587.c2023039672@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 16:04:35 +0000
+Message-ID: <289587.c2023148878@nixpkgs.nixlore.dev>
 In-Reply-To: <289587@nixpkgs.nixlore.dev>
 References: <289587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-2023039672
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-2023148878
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Curious as to what the status of this is
-
-The status is, from my PoV, that we haven't had a response to our question about upstreaming the patch.
+@alyssais I think @Ericson2314 will upstream the patch?

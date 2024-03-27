@@ -1,17 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: Mark ppc64 w/ ELFv2 as unsupported
-Date: Wed, 27 Mar 2024 11:00:37 +0000
-Message-ID: <295906.c2022484955@nixpkgs.nixlore.dev>
-In-Reply-To: <295906@nixpkgs.nixlore.dev>
-References: <295906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rockcraft: init at 1.2.2
+Date: Wed, 27 Mar 2024 11:15:01 +0000
+Message-ID: <295646.rc1540913155@nixpkgs.nixlore.dev>
+In-Reply-To: <295646.patch.609376b08479@nixpkgs.nixlore.dev>
+References: <295646@nixpkgs.nixlore.dev> <295646.patch.609376b08479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295906#issuecomment-2022484955
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646#discussion_r1540913155
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay… Adélie's valgrind works with binaries produced by Adélie's GCC+musl toolchain. As does our valgrind with binaries from Adélie's toolchain. But Adélie's valgrind dies in the same manner as reported above with binaries from our GCC toolchain (glibc & musl, doesn't matter). So I guess something about our toolchain is breaking this?
+> diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    export HOME="$(pwd)/check-phase"
+> +  '';
+> +
+> +  disabledTests = [ "test_expand_extensions" ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
 
-I'll rework this to instead just mark the tests as unsupported, since they're definitely broken in this config - the ELFv2 patch comes from Adélie, and they don't run the tests there. Maybe we can also fetch [another ppc64 patch from them](https://git.adelielinux.org/adelie/packages/-/blob/be3b7892d5b03acf89043051d5a571067224f25d/user/valgrind/ppc64-support-tkill.patch), though I haven't tested if it works on glibc yet.
+Missing `meta.mainProgram`.

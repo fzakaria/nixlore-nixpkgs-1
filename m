@@ -1,58 +1,34 @@
 From: "Felix Uhl" <github@mail.felix-uhl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ycmd: autoformat with nixpkgs-fmt
-Date: Wed, 27 Mar 2024 21:58:54 +0000
-Message-ID: <299596.patch.c59f26f32983@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ycmd: Fix build on darwin
+Date: Wed, 27 Mar 2024 21:58:55 +0000
+Message-ID: <299596.patch.fb037b6dacb3@nixpkgs.nixlore.dev>
 In-Reply-To: <299596@nixpkgs.nixlore.dev>
 References: <299596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299596/commits/c59f26f329839830b96696b3554fa599db84c045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299596/commits/fb037b6dacb31c1cf8737a8e9be634e6b0ca5e33
 X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #299594, which was caused by a .so file in
+ycmd/third_party/jedi_deps/jedi/test/examples/init_extension_module
+
+Also reduces output size; we don't need to ship tests of dependencies.
 ---
- pkgs/development/tools/misc/ycmd/default.nix | 25 ++++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/development/tools/misc/ycmd/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/tools/misc/ycmd/default.nix b/pkgs/development/tools/misc/ycmd/default.nix
-index 4d5230f3159b..b675334c343a 100644
+index b675334c343a..986390a19dae 100644
 --- a/pkgs/development/tools/misc/ycmd/default.nix
 +++ b/pkgs/development/tools/misc/ycmd/default.nix
-@@ -1,9 +1,20 @@
--{ stdenv, lib, fetchFromGitHub, cmake, ninja, python
--, withGodef ? true, godef
--, withGotools? true, gotools
--, withTypescript ? true, typescript
--, abseil-cpp, boost, llvmPackages
--, fixDarwinDylibNames, Cocoa
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cmake
-+, ninja
-+, python
-+, withGodef ? true
-+, godef
-+, withGotools ? true
-+, gotools
-+, withTypescript ? true
-+, typescript
-+, abseil-cpp
-+, boost
-+, llvmPackages
-+, fixDarwinDylibNames
-+, Cocoa
- }:
+@@ -56,6 +56,7 @@ stdenv.mkDerivation {
+   # symlink completion backends where ycmd expects them
+   installPhase = ''
+     rm -rf ycmd/tests
++    find third_party -type d -name "test" -exec rm -rf {} +
  
- stdenv.mkDerivation {
-@@ -23,7 +34,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ cmake ninja ]
-     ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-   buildInputs = with python.pkgs; with llvmPackages; [ abseil-cpp boost libllvm.all libclang.all ]
--    ++  [ jedi jedi-language-server pybind11 ]
-+    ++ [ jedi jedi-language-server pybind11 ]
-     ++ lib.optional stdenv.isDarwin Cocoa;
- 
-   buildPhase = ''
+     chmod +x ycmd/__main__.py
+     sed -i "1i #!${python.interpreter}\

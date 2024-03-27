@@ -1,24 +1,15 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slstatus: add updateScript
-Date: Wed, 27 Mar 2024 15:27:21 +0000
-Message-ID: <298801.rc1541342291@nixpkgs.nixlore.dev>
-In-Reply-To: <298801.rc1540613395@nixpkgs.nixlore.dev>
-References: <298801@nixpkgs.nixlore.dev> <298801.rc1540613395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.19.4 -> 0.20.0
+Date: Wed, 27 Mar 2024 15:29:40 +0000
+Message-ID: <298637.merged.1711553380@nixpkgs.nixlore.dev>
+In-Reply-To: <298637@nixpkgs.nixlore.dev>
+References: <298637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298801#discussion_r1541342291
-X-GitHub-Login: Qusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298637
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/slstatus/default.nix b/pkgs/applications/misc/slstatus/default.nix
-> @@ -36,6 +38,10 @@ stdenv.mkDerivation rec {
->  
->    installFlags = [ "PREFIX=$(out)" ];
->  
-> +  passthru.updateScript = gitUpdater {
-> +    url = "git://git.suckless.org/slstatus";
-
-updated! just tested and this attr is not necessary. the script can pick up `src.url` as fallback
-https://github.com/NixOS/nixpkgs/blob/657a5742c931f5fe5870d7e890e1a0b84581f377/pkgs/common-updater/scripts/list-git-tags#L41-L46
+Merged into master as e280a0f1ae1b311472da8998a08b4f1e3959094e.

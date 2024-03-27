@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Fix_failing_Skopeo_dockerTools.pullImage_when_/?= =?utf-8?q?run/containers_is_not_=E2=80=A6?=
-Date: Wed, 27 Mar 2024 17:28:21 +0000
-Message-ID: <294849.c2023372839@nixpkgs.nixlore.dev>
-In-Reply-To: <294849@nixpkgs.nixlore.dev>
-References: <294849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.arrow: workaround to reduce future`arrow-cpp` mismatches and fix build for `darwin`
+Date: Wed, 27 Mar 2024 17:39:02 +0000
+Message-ID: <294933.c2023397126@nixpkgs.nixlore.dev>
+In-Reply-To: <294933@nixpkgs.nixlore.dev>
+References: <294933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294849#issuecomment-2023372839
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#issuecomment-2023397126
+X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> The rPackages tree has been bumped (#298837) so I guess this PR should get updated to reflect arrow’s update as well. I guess {arrow} should build, since version 15 has been released and is now in sync with arrow-cpp, but probably we should adopt your approach here as it would avoid a desync sometime in the future. What do you think?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3706
+i agree with that, i think we should keep pushing this change to avoid any version conflicts.

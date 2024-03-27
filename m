@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Kernel updates for 2024-03-27
-Date: Wed, 27 Mar 2024 12:58:10 +0000
-Message-ID: <299418.merged.1711544290@nixpkgs.nixlore.dev>
-In-Reply-To: <299418@nixpkgs.nixlore.dev>
-References: <299418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newsflash: 3.1.6 -> 3.2.0
+Date: Wed, 27 Mar 2024 12:58:11 +0000
+Message-ID: <299291.c2022705888@nixpkgs.nixlore.dev>
+In-Reply-To: <299291@nixpkgs.nixlore.dev>
+References: <299291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299418
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299291#issuecomment-2022705888
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fea9c8f0fb69506f244d046117220c560a31c1ff.
+We'll also need to wait for gtk 4.14 & libadwaita 1.5
+
+#291339

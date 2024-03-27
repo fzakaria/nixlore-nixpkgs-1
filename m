@@ -1,17 +1,17 @@
-From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.arrow: workaround to reduce future`arrow-cpp` mismatches and fix build for `darwin`
-Date: Wed, 27 Mar 2024 17:39:02 +0000
-Message-ID: <294933.c2023397126@nixpkgs.nixlore.dev>
-In-Reply-To: <294933@nixpkgs.nixlore.dev>
-References: <294933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] texlive.withPackages: replace postBuild with install-tl like script
+Date: Wed, 27 Mar 2024 21:27:40 +0000
+Message-ID: <294826.c2024021243@nixpkgs.nixlore.dev>
+In-Reply-To: <294826@nixpkgs.nixlore.dev>
+References: <294826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#issuecomment-2023397126
-X-GitHub-Login: philipp-baumann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294826#issuecomment-2024021243
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The rPackages tree has been bumped (#298837) so I guess this PR should get updated to reflect arrow’s update as well. I guess {arrow} should build, since version 15 has been released and is now in sync with arrow-cpp, but probably we should adopt your approach here as it would avoid a desync sometime in the future. What do you think?
+Right, local variable snafu fixed. I have added an improvement to the ConTeXt test and renamed some variables to make the code (marginally) clearer (which made me notice another bug!). Tests succeed on my machine, I checked this time.
 
-i agree with that, i think we should keep pushing this change to avoid any version conflicts.
+@GrahamcOfBorg build tests.texlive

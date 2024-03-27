@@ -1,15 +1,15 @@
-From: "ithinuel" <ithinuel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_`TCLLIBPATH`_does_not_get_passed_to_git=E2=80=99s_gui_tools?= =?utf-8?q?_(gitk_&_git-gui).?=
-Date: Wed, 27 Mar 2024 23:50:14 +0000
-Message-ID: <296232.c2024165910@nixpkgs.nixlore.dev>
-In-Reply-To: <296232@nixpkgs.nixlore.dev>
-References: <296232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iferr: 2018-06-15 -> 0-unstable-2024-01-22
+Date: Wed, 27 Mar 2024 23:56:27 +0000
+Message-ID: <296170.merged.1711583787@nixpkgs.nixlore.dev>
+In-Reply-To: <296170@nixpkgs.nixlore.dev>
+References: <296170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296232#issuecomment-2024165910
-X-GitHub-Login: ithinuel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I gave it a try but this might be too much for my limited understanding of nix at this time.
+Merged into master as 77d86b06fc986f54e8d14df207ae32069e9609eb.

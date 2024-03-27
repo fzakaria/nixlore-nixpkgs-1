@@ -1,27 +1,27 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.spylls: init at 0.1.5
-Date: Wed, 27 Mar 2024 15:08:34 +0000
-Message-ID: <295371.rc1541308342@nixpkgs.nixlore.dev>
-In-Reply-To: <295371.rc1538623006@nixpkgs.nixlore.dev>
-References: <295371@nixpkgs.nixlore.dev> <295371.rc1538623006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] looking-glass-client: B6 -> B7-rc1
+Date: Wed, 27 Mar 2024 18:02:05 +0000
+Message-ID: <295287.rc1541604638@nixpkgs.nixlore.dev>
+In-Reply-To: <295287.rc1538071121@nixpkgs.nixlore.dev>
+References: <295287@nixpkgs.nixlore.dev> <295287.rc1538071121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295371#discussion_r1541308342
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295287#discussion_r1541604638
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/spylls/default.nix b/pkgs/development/python-modules/spylls/default.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+> @@ -43,35 +45,39 @@ let
 > [...]
-> +    inherit pname version;
-> +    hash = "sha256-cEWJLcvTJNNoX2nFp2AGPnj7g5kTckzhgHfPCgyT8iA=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +    --replace poetry.masonry.api poetry.core.masonry.api \
-> +    --replace "poetry>=" "poetry-core>="
+> +    sha256 = "sha256-ne1Q+67+P8RHcTsqdiSSwkFf0g3pSNT91WN/lsSzssU=";
+>      fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
+> +    # Fix failing cmake assertion when disabling X11 whithout explicitly enabling Wayland.
+> +    ./0001-client-cmake-move-X11-config-directives-to-displayse.patch
+> +  ];
 
-@natsukium
+In my local package I do `cd client` in `postPatch` and that allows me to use normal patches

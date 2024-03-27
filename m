@@ -1,47 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] jankyborders: add passthru.updateScript
-Date: Wed, 27 Mar 2024 02:48:58 +0000
-Message-ID: <299377.patch.57784e8bd6f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] waybar-mpris: add passthru.updateScript
+Date: Wed, 27 Mar 2024 02:48:59 +0000
+Message-ID: <299377.patch.da65da96961b@nixpkgs.nixlore.dev>
 In-Reply-To: <299377@nixpkgs.nixlore.dev>
 References: <299377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299377/commits/57784e8bd6f500bd4d127f6409be919fc7a8e383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299377/commits/da65da96961b8d03c9be24e212d5d8848551e3f8
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ja/jankyborders/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/wa/waybar-mpris/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ja/jankyborders/package.nix b/pkgs/by-name/ja/jankyborders/package.nix
-index 51ce3ded630e..1f1e06697aa6 100644
---- a/pkgs/by-name/ja/jankyborders/package.nix
-+++ b/pkgs/by-name/ja/jankyborders/package.nix
-@@ -5,6 +5,7 @@
- , overrideSDK
- , darwin
- , testers
-+, nix-update-script
+diff --git a/pkgs/by-name/wa/waybar-mpris/package.nix b/pkgs/by-name/wa/waybar-mpris/package.nix
+index e6eeb27ea008..56cee2127160 100644
+--- a/pkgs/by-name/wa/waybar-mpris/package.nix
++++ b/pkgs/by-name/wa/waybar-mpris/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , fetchgit
+ , buildGoModule
++, unstableGitUpdater
  }:
- let
-   stdenv = overrideSDK pkgs.stdenv "11.0";
-@@ -41,9 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
  
--  passthru.tests.version = testers.testVersion {
--    package = finalAttrs.finalPackage;
--    version = "borders-v${finalAttrs.version}";
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      version = "borders-v${finalAttrs.version}";
-+    };
+ buildGoModule {
+@@ -20,6 +21,8 @@ buildGoModule {
+     "-w"
+   ];
+ 
++  passthru.updateScript = unstableGitUpdater { };
 +
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = {
+   meta = with lib; {
+     description = "A waybar component/utility for displaying and controlling MPRIS2 compliant media players individually";
+     homepage = "https://git.hrfee.pw/hrfee/waybar-mpris";

@@ -1,15 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastnetmon-advanced: 2.0.362 -> 2.0.363
-Date: Wed, 27 Mar 2024 13:47:11 +0000
-Message-ID: <299486.merged.1711547231@nixpkgs.nixlore.dev>
-In-Reply-To: <299486@nixpkgs.nixlore.dev>
-References: <299486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] fastnetmon-advanced: 2.0.362 -> 2.0.363
+Date: Wed, 27 Mar 2024 13:47:46 +0000
+Message-ID: <299502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299486
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299502
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c219d1ff77956027a9bac4e502b5d2c27e39d38.
+Bot-based backport to `release-23.11`, triggered by a label in #299486.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299502
+base-commit: b83ccc0d5704653ae15bb7eaa6c2c31c59187c44

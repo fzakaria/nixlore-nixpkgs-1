@@ -1,19 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] slstatus: add updateScript
-Date: Wed, 27 Mar 2024 15:53:44 +0000
-Message-ID: <298801.r1963765527@nixpkgs.nixlore.dev>
-In-Reply-To: <298801@nixpkgs.nixlore.dev>
-References: <298801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: 29.2 -> 29.3
+Date: Wed, 27 Mar 2024 16:12:23 +0000
+Message-ID: <298664.c2023165518@nixpkgs.nixlore.dev>
+In-Reply-To: <298664@nixpkgs.nixlore.dev>
+References: <298664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298801#pullrequestreview-1963765527
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298664#issuecomment-2023165518
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks. Looks good to me!
-
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+The timing of this upgrade was a bit unfortunate given #298548. I think this should be cherry-picked into staging-next, will submit a PR.

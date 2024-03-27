@@ -1,17 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] duplicity: 0.8.23 -> 2.2.3
-Date: Wed, 27 Mar 2024 16:29:44 +0000
-Message-ID: <299405.r1963868610@nixpkgs.nixlore.dev>
-In-Reply-To: <299405@nixpkgs.nixlore.dev>
-References: <299405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enum4linux-ng: refactor
+Date: Wed, 27 Mar 2024 16:30:51 +0000
+Message-ID: <299534.c2023221124@nixpkgs.nixlore.dev>
+In-Reply-To: <299534@nixpkgs.nixlore.dev>
+References: <299534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299405#pullrequestreview-1963868610
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299534#issuecomment-2023221124
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 299534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+  2 packages built:
+
+- enum4linux-ng
+- enum4linux-ng.dist

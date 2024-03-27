@@ -1,17 +1,17 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
-Date: Wed, 27 Mar 2024 15:18:50 +0000
-Message-ID: <289587.c2023037837@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 15:19:31 +0000
+Message-ID: <289587.c2023039672@nixpkgs.nixlore.dev>
 In-Reply-To: <289587@nixpkgs.nixlore.dev>
 References: <289587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-2023037837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-2023039672
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why did we add a broken bolt for `llvmPackages_16`?
+> Curious as to what the status of this is
 
-https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-1974788983
+The status is, from my PoV, that we haven't had a response to our question about upstreaming the patch.

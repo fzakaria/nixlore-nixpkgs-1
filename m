@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rockcraft: init at 1.2.2
-Date: Wed, 27 Mar 2024 18:08:39 +0000
-Message-ID: <295646.rc1541622984@nixpkgs.nixlore.dev>
-In-Reply-To: <295646.patch.3582633bbbdc@nixpkgs.nixlore.dev>
-References: <295646@nixpkgs.nixlore.dev> <295646.patch.3582633bbbdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] devtoolbox: init at 1.1.1 (and dependencies)
+Date: Wed, 27 Mar 2024 18:11:01 +0000
+Message-ID: <295583.rc1541632994@nixpkgs.nixlore.dev>
+In-Reply-To: <295583.rc1532342477@nixpkgs.nixlore.dev>
+References: <295583@nixpkgs.nixlore.dev> <295583.rc1532342477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646#discussion_r1541622984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295583#discussion_r1541632994
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
-> @@ -0,0 +1,122 @@
+> diff --git a/pkgs/by-name/de/devtoolbox/package.nix b/pkgs/by-name/de/devtoolbox/package.nix
+> @@ -0,0 +1,118 @@
 > [...]
-> +  patches = [
-> +    ./bash-path.patch
-> +  ];
-> +
-> +  postPatch = ''
-> +    # substituteInPlace craft_parts/__init__.py \
-> +    #   --replace-fail "dev" "${version}"
-> +
+> +      cc0
+> +      lgpl3Only
+> +      mit
+> +      unlicense
+> +    ];
+> +    mainProgram = "devtoolbox";
+> +    maintainers = with maintainers; [ aleksana ];
+> +    platforms = platforms.linux; # webkitgtk_6_0 is broken on darwin
 
-Do we still need that?
+If a package is broken on a particular platform that is not a reason to mark all packages that depend on it broken for that platform.

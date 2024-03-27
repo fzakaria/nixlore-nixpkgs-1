@@ -1,24 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Linux kernels 2024-03-05
-Date: Wed, 27 Mar 2024 05:58:47 +0000
-Message-ID: <298948.c2022016388@nixpkgs.nixlore.dev>
-In-Reply-To: <298948@nixpkgs.nixlore.dev>
-References: <298948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: fix cross compilation
+Date: Wed, 27 Mar 2024 06:11:14 +0000
+Message-ID: <299031.c2022036140@nixpkgs.nixlore.dev>
+In-Reply-To: <299031@nixpkgs.nixlore.dev>
+References: <299031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298948#issuecomment-2022016388
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299031#issuecomment-2022036140
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+> Can you please share details about this?
+> 
+> Your PR description is empty, and your commit message only reads `chromium: fix cross-compilation`.
+> 
+> Cross-compilation puts lots of additional strain on chromium, a derivation that is already in a rough shape and heavily struggling to keep up at all.
+> 
+> How did you test your change? Which architectures did you test? Did you test electron, which depends on this chromium derivation, at all?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-298948-to-release-23.11 origin/release-23.11
-cd .worktree/backport-298948-to-release-23.11
-git switch --create backport-298948-to-release-23.11
-git cherry-pick -x c7a64c7213bdd765b90641549f5365b78b779776 51390627059ad7d288e04b85b3fc75ca95d2ca0e fb2f48c42b2dc62cec14feff8c687368246c3f67 c9729a3d77cfa2722ae9c0ad4c23cc3027359cca
-```
+Updated. Let me know if you need more information. I currently didn't test any other derivations because it seems unlikely to me that adding depsDepsBuild inputs will change anything about them. Let me know if you want to test something in particular, I have enough build resources for that.

@@ -1,53 +1,55 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] handbrake: fix version.txt
-Date: Wed, 27 Mar 2024 22:43:27 +0000
-Message-ID: <299602.patch.df35fe0e1545@nixpkgs.nixlore.dev>
-In-Reply-To: <299602@nixpkgs.nixlore.dev>
-References: <299602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb: add avxSupport override
+Date: Wed, 27 Mar 2024 22:43:38 +0000
+Message-ID: <299603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299602/commits/df35fe0e15450d0fd7293d0c37c6419ff3d01d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299603
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/handbrake/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+https://www.mongodb.com/docs/v5.0/administration/production-notes/#platform-support-notes
 
-diff --git a/pkgs/applications/video/handbrake/default.nix b/pkgs/applications/video/handbrake/default.nix
-index 9e12a97c0b3d..9de594042c42 100644
---- a/pkgs/applications/video/handbrake/default.nix
-+++ b/pkgs/applications/video/handbrake/default.nix
-@@ -95,7 +95,8 @@ let
-   src = fetchFromGitHub {
-     owner = "HandBrake";
-     repo = "HandBrake";
--    rev = version;
-+    # uses version commit for logic in version.txt
-+    rev = "86156a66c0d5ccc306487c1ff961a7b2328961b3";
-     hash = "sha256-4Q//UU/CPgWvhtpROfNPLzBvZlB02hbFe9Z9FA7mX04=";
-   };
- 
-@@ -155,13 +156,15 @@ let
-   });
- 
-   versionFile = writeText "version.txt" ''
--    BRANCH=${versions.majorMinor version}.x
--    DATE=1970-01-01 00:00:01 +0000
-+    URL=${src.meta.homepage}.git
-     HASH=${src.rev}
--    REV=${src.rev}
--    SHORTHASH=${src.rev}
-+    SHORTHASH=${lib.substring 0 9 src.rev}
-     TAG=${version}
--    URL=${src.meta.homepage}
-+    TAG_HASH=${src.rev}
-+    REV=0
-+    BRANCH=
-+    REMOTE=${src.meta.homepage}.git
-+    DATE=1970-01-01 00:00:01 +0000
-   '';
- 
-   inherit (lib) optional optionals optionalString versions;
+"MongoDB 5.0 requires use of the AVX instruction set, available on select Intel and AMD processors."
+
+While most recent CPUs support this, some lower end CPUs do not which produces an invalid opcode when run. mongodb compiled without the default "sandbridge" experimental-optimization flag runs on such machines. Allow the user to override this at his own risk.
+
+Currently testing with unifi 8.1.113 with mongodb 6 on a Intel N5105.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299603
+base-commit: 1f3cfae3d51c84c7dc7a56b644b162f22568665a

@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [Backport release-23.11]: firefox-{beta,devedition}{-bin}-unwrapped: 124.0b8 -> 125.0b3
-Date: Wed, 27 Mar 2024 23:38:26 +0000
-Message-ID: <298293.c2024157538@nixpkgs.nixlore.dev>
-In-Reply-To: <298293@nixpkgs.nixlore.dev>
-References: <298293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkhash: init at 1.5
+Date: Wed, 27 Mar 2024 23:45:32 +0000
+Message-ID: <298192.merged.1711583132@nixpkgs.nixlore.dev>
+In-Reply-To: <298192@nixpkgs.nixlore.dev>
+References: <298192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298293#issuecomment-2024157538
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298192
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finished building and testing.
+Merged into master as fa03b033497b4a47c165612b69ebd879a923b44b.

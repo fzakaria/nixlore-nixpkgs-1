@@ -1,28 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] duplicity: 0.8.23 -> 2.2.3
-Date: Wed, 27 Mar 2024 22:37:11 +0000
-Message-ID: <299405.c2024102753@nixpkgs.nixlore.dev>
-In-Reply-To: <299405@nixpkgs.nixlore.dev>
-References: <299405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf4qt: init at 1.3.7
+Date: Wed, 27 Mar 2024 22:37:40 +0000
+Message-ID: <299514.r1964880701@nixpkgs.nixlore.dev>
+In-Reply-To: <299514@nixpkgs.nixlore.dev>
+References: <299514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299405#issuecomment-2024102753
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299514#pullrequestreview-1964880701
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages built:
-
-- backblaze-b2
-- backblaze-b2.dist
-- deja-dup
-- duplicity
-- duplicity.dist
-- duply
-- python311Packages.b2sdk
-- python311Packages.b2sdk.dist
-- python312Packages.b2sdk
-- python312Packages.b2sdk.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

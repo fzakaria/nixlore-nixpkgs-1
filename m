@@ -1,10 +1,12 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yubikey-manager: 5.3.0 -> 5.4.0
-Date: Wed, 27 Mar 2024 08:28:03 +0000
-Message-ID: <299441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yubikey-manager: 5.3.0 -> 5.4.0
+Date: Wed, 27 Mar 2024 08:28:04 +0000
+Message-ID: <299441.patch.cb5c74cee6b3@nixpkgs.nixlore.dev>
+In-Reply-To: <299441@nixpkgs.nixlore.dev>
+References: <299441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299441/commits/cb5c74cee6b376eb3b602dfbf3d9356e0834dcbd
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,47 @@ Content-Transfer-Encoding: 8bit
 Changelog: https://github.com/Yubico/yubikey-manager/releases/tag/5.4.0
 
 Diff: https://github.com/Yubico/yubikey-manager/compare/5.3.0...5.4.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/yubikey-manager/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299441
-base-commit: ec03ececbe6314720f38cbe56f7cc40e930afbd2
+diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
+index eb25d052e908..0bad719e3362 100644
+--- a/pkgs/tools/misc/yubikey-manager/default.nix
++++ b/pkgs/tools/misc/yubikey-manager/default.nix
+@@ -8,14 +8,14 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "yubikey-manager";
+-  version = "5.3.0";
++  version = "5.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Yubico";
+     repo = "yubikey-manager";
+     rev = version;
+-    hash = "sha256-c5edonnvvGIZ6SJ6+gd2xcAy0/HiAEUEPMGQzOKK2Sw=";
++    hash = "sha256-Rn3iGiiR48EFVAn9BRQ043L8x7WwH7XnazZlVw50IGU=";
+   };
+ 
+   postPatch = ''
+@@ -55,14 +55,14 @@ python3Packages.buildPythonPackage rec {
+     makefun
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://developers.yubico.com/yubikey-manager";
+     changelog = "https://github.com/Yubico/yubikey-manager/releases/tag/${version}";
+     description = "Command line tool for configuring any YubiKey over all USB transports";
+ 
+-    license = licenses.bsd2;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ benley lassulus pinpox nickcao ];
++    license = lib.licenses.bsd2;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ benley lassulus pinpox nickcao ];
+     mainProgram = "ykman";
+   };
+ }

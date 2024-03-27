@@ -1,54 +1,103 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] graphicsmagick-imagemagick-compat: hide it inside graphicsmagick.passthru
-Date: Wed, 27 Mar 2024 03:07:38 +0000
-Message-ID: <299388.patch.6503efacb405@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] graphicsmagick-imagemagick-compat: refactor
+Date: Wed, 27 Mar 2024 03:07:39 +0000
+Message-ID: <299388.patch.817f57da1368@nixpkgs.nixlore.dev>
 In-Reply-To: <299388@nixpkgs.nixlore.dev>
 References: <299388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299388/commits/6503efacb40598161f0db021fdf63c332d1c8a76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299388/commits/817f57da1368e2966d982f44b143d180fffd6d18
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 94723d06510339297c84acc39abe4b4e4704522a)
----
- pkgs/applications/graphics/graphicsmagick/default.nix | 4 ++++
- pkgs/top-level/all-packages.nix                       | 2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+- use stdenvNoCC (since no compiler is called)
+- split man output
+- do not expose attributes
+- set `dontBuild = true` instead of using a fake `buildPhase`
+- install the artifacts via an elegant but questionable, Lispy dark magic
 
-diff --git a/pkgs/applications/graphics/graphicsmagick/default.nix b/pkgs/applications/graphics/graphicsmagick/default.nix
-index 28a63357bb84..d19701d4f31a 100644
---- a/pkgs/applications/graphics/graphicsmagick/default.nix
-+++ b/pkgs/applications/graphics/graphicsmagick/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , bzip2
-+, callPackage
- , coreutils
- , fetchurl
- , fixDarwinDylibNames
-@@ -81,6 +82,9 @@ stdenv.mkDerivation (finalAttrs: {
+(cherry picked from commit 7bfecb71e37a0ca6a722ed9117ca0b09517c0cdd)
+---
+ .../graphicsmagick/imagemagick-compat.nix     | 61 +++++++++++--------
+ 1 file changed, 36 insertions(+), 25 deletions(-)
+
+diff --git a/pkgs/applications/graphics/graphicsmagick/imagemagick-compat.nix b/pkgs/applications/graphics/graphicsmagick/imagemagick-compat.nix
+index b715093308fa..9e278da037bc 100644
+--- a/pkgs/applications/graphics/graphicsmagick/imagemagick-compat.nix
++++ b/pkgs/applications/graphics/graphicsmagick/imagemagick-compat.nix
+@@ -1,37 +1,48 @@
+-{ lib, stdenv, graphicsmagick }:
++{ lib
++, graphicsmagick
++, stdenvNoCC
++}:
+ 
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   pname = "graphicsmagick-imagemagick-compat";
+   inherit (graphicsmagick) version;
+ 
+-  dontUnpack = true;
+-  buildPhase = "true";
++  outputs = [ "out" "man" ];
+ 
+-  utils = [
+-    "composite"
+-    "conjure"
+-    "convert"
+-    "identify"
+-    "mogrify"
+-    "montage"
+-    "animate"
+-    "display"
+-    "import"
+-  ];
++  dontUnpack = true;
++  dontBuild = true;
+ 
+   # TODO: symlink libraries?
+-  installPhase = ''
++  installPhase = let
++    utilities = [
++      "animate"
++      "composite"
++      "conjure"
++      "convert"
++      "display"
++      "identify"
++      "import"
++      "mogrify"
++      "montage"
++    ];
++    linkUtilityBin = utility: ''
++      ln -s ${lib.getExe graphicsmagick} "$out/bin/${utility}"
++    '';
++    linkUtilityMan = utility: ''
++      ln -s ${lib.getMan graphicsmagick}/share/man/man1/gm.1.gz "$man/share/man/man1/${utility}.1.gz"
++    '';
++  in ''
++    runHook preInstall
++
+     mkdir -p "$out"/bin
+-    mkdir -p "$out"/share/man/man1
+-    for util in ''${utils[@]}; do
+-      ln -s ${graphicsmagick}/bin/gm "$out/bin/$util"
+-      ln -s ${graphicsmagick}/share/man/man1/gm.1.gz "$out/share/man/man1/$util.1.gz"
+-    done
++    ${lib.concatStringsSep "\n" (map linkUtilityBin utilities)}
++    mkdir -p "$man"/share/man/man1
++    ${lib.concatStringsSep "\n" (map linkUtilityMan utilities)}
++
++    runHook postInstall
    '';
  
-   passthru = {
-+    imagemagick-compat = callPackage ./imagemagick-compat.nix {
-+      graphicsmagick = finalAttrs.finalPackage;
-+    };
-     tests = {
-       issue-157920 = runCommand "issue-157920-regression-test" {
-         buildInputs = [ finalAttrs.finalPackage ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed0adf25aead..e4d9de49206c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32303,7 +32303,7 @@ with pkgs;
- 
-   graphicsmagick = callPackage ../applications/graphics/graphicsmagick { };
-   graphicsmagick_q16 = graphicsmagick.override { quantumdepth = 16; };
--  graphicsmagick-imagemagick-compat = callPackage ../applications/graphics/graphicsmagick/imagemagick-compat.nix { };
-+  graphicsmagick-imagemagick-compat = graphicsmagick.imagemagick-compat;
- 
-   grisbi = callPackage ../applications/office/grisbi { gtk = gtk3; };
- 
+-  meta = {
+-    description = "ImageMagick interface for GraphicsMagick";
+-    license = lib.licenses.free;
+-    platforms = lib.platforms.all;
++  meta = graphicsmagick.meta // {
++    description = "A repack of GraphicsMagick that provides compatibility with ImageMagick interfaces";
+   };
+ }

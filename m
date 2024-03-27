@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Battery drains quickly in s2idle sleep mode
-Date: Wed, 27 Mar 2024 10:36:15 +0000
-Message-ID: <299464.c2022432628@nixpkgs.nixlore.dev>
-In-Reply-To: <299464@nixpkgs.nixlore.dev>
-References: <299464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-03-26
+Date: Wed, 27 Mar 2024 10:40:15 +0000
+Message-ID: <299453.c2022440192@nixpkgs.nixlore.dev>
+In-Reply-To: <299453@nixpkgs.nixlore.dev>
+References: <299453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299464#issuecomment-2022432628
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299453#issuecomment-2022440192
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> `CPU_FREQ_DEFAULT_GOV_SCHEDUTIL` enabled in the common kernel now while `CPU_FREQ_DEFAULT_GOV_PERFORMANCE` is used by xanmod upstream
 
-https://discourse.nixos.org/t/since-upgrade-my-laptop-does-not-go-to-sleep-when-closing-the-lid/42243/5
+If xanmod explicitly changes it to that, we should set it for the xanmod kernel too.

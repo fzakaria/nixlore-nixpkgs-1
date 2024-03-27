@@ -1,43 +1,69 @@
-From: "emilylange" <git@emilylange.de>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chromium: 123.0.6312.58 -> 123.0.6312.86
-Date: Wed, 27 Mar 2024 02:59:56 +0000
-Message-ID: <299384.patch.82a3de7bbeba@nixpkgs.nixlore.dev>
-In-Reply-To: <299384@nixpkgs.nixlore.dev>
-References: <299384@nixpkgs.nixlore.dev>
+Subject: Python environment with `matplotlib` and `jupyter` causes run-time Qt version conflicts in LXQt desktop environment
+Date: Wed, 27 Mar 2024 03:01:34 +0000
+Message-ID: <299385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299384/commits/82a3de7bbeba69802c4f26df7050412b19fa53a5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299385
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/03/stable-channel-update-for-desktop_26.html
+### Describe the bug
+When constructing a python environment wrapper, picking up `matplotlib` and `jupyter`, executing `python3` inside a terminal emulator on LXQt desktop environment, and plotting with `plot()` provided by `matplotlib.pyplot`, MatPlotLib complains
+```
+Cannot mix incompatible Qt library (5.15.11) with this library (5.15.12)
+Aborted (core dumped)
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Boot into a NixOS on commit cf28ee2 `nixos-23.11` branch, where the version of Qt 5 is 5.15.11.
+2. Start a graphical session with LXQt desktop environment.
+3. Open a terminal emulator (I use Alacritty).
+4. Type `lxqt-about --version` and see the Qt version. Mine is
+5. `cd` to the Nixpkgs project directory.
+6. Check out `nixos-unstable` or `nixos-23.11` (56528ee or later) where the Qt 5 version is 5.15.12 or later.
+7. See the Qt 5 version with `nix eval .#qt5.full.name`. The output on my machine is `"qt-full-5.15.12"`.
+8. Enter the Python interactive environment by running `nix run --impure --expr "(import ./. { }).python3.withPackages (ps: with ps; [ matplotlib jupyter ])"`.
+9. Type `import matplotlib.pyplot as plt` and press enter
+10. Type `plt.plot([1, 2, 3], [1, 1, 1])` and press enter
 
-This update includes 7 security fixes.
+One-liner of the Python execution part:
+`nix shell --impure --expr "(import ./. { }).python3.withPackages (ps: with ps; [ matplotlib jupyter ])" -c python3 -c "__import__('matplotlib.pyplot').pyplot.plot([1, 2, 3], [1, 1, 1])"`
+(It cannot be replaced with `nix run` due to a Nix bug NixOS/nix#8900.)
 
-CVEs:
-CVE-2024-2883 CVE-2024-2885 CVE-2024-2886 CVE-2024-2887
+### Expected behavior
+There should be no error and no abortion. The interactive environment should print something like `[<matplotlib.lines.Line2D object at 0x7fb179f10d50>]` after `plot()`, and show the plot after `plt.show()`. The one-liner should print nothing.
 
-(cherry picked from commit a7a57b640a8df418e41b183138b5dadae5ede919)
+### Screenshots
+![Screenshot of the python-interactive-environment-based reproducer](https://github.com/NixOS/nixpkgs/assets/44064051/e5580ab8-9f55-40b3-9ddf-c344ea8cff56)
+
+### Additional context
+```console
+$ lxqt-about -v
+lxqt-about 1.4.0
+liblxqt   1.4.0
+Qt        5.15.11
+```
+### Notify maintainers
+@lovek323 @veprbl (MatPlotLib maintainers)
+@costrouc (author of a Jupyter refactoring commit 6102dd1991e0cd5d3fa0e04ac6934bb90c0ea438)
+@FRidh (Python package committer)
+@romildo (LXQt maintainer)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index a08b36e00301..56cdd2e0f3a6 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,9 +15,9 @@
-         version = "2024-02-19";
-       };
-     };
--    hash = "sha256-GrCYCUjxV16tinqrIqW4DQD51dKIgKNu2fLLz9Yqq7k=";
--    hash_deb_amd64 = "sha256-z+UC7wUsWAX7kPIgk8S9ujW2n6HlUp0m3zHTvsAiTps=";
--    version = "123.0.6312.58";
-+    hash = "sha256-b72MiRv4uxolKE92tK224FvyA56NM3FcCjijkc9m3ro=";
-+    hash_deb_amd64 = "sha256-JsEJw8aEptesRiCtIrfHRQu1xq27TzHSmUr+dsvnV7o=";
-+    version = "123.0.6312.86";
-   };
-   ungoogled-chromium = {
-     deps = {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299385

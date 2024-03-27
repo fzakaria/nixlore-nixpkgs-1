@@ -1,45 +1,55 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] ghostunnel: Use finalAttrs
-Date: Wed, 27 Mar 2024 17:04:27 +0000
-Message-ID: <299542.patch.32e8b84f0cda@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] ghostunnel.tests.nixos: Support overrideAttrs
+Date: Wed, 27 Mar 2024 17:04:28 +0000
+Message-ID: <299542.patch.21de28fca0c5@nixpkgs.nixlore.dev>
 In-Reply-To: <299542@nixpkgs.nixlore.dev>
 References: <299542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299542/commits/32e8b84f0cda84694677faf2d5d7087a407f070d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299542/commits/21de28fca0c572ffc51d7127f308821f01aa21e2
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tested with
+
+    (ghostunnel.overrideAttrs { name = "yolotunnel"; }).tests.nixos
+
+and
+
+     nix-store -q --tree
+
+Also it builds just fine, fwiw.
 ---
- pkgs/by-name/gh/ghostunnel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gh/ghostunnel/package.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/gh/ghostunnel/package.nix b/pkgs/by-name/gh/ghostunnel/package.nix
-index f99f296c8bbc..1791d2f54450 100644
+index 1791d2f54450..95e1d7955b52 100644
 --- a/pkgs/by-name/gh/ghostunnel/package.nix
 +++ b/pkgs/by-name/gh/ghostunnel/package.nix
-@@ -8,14 +8,14 @@
-   darwinMinVersionHook,
- }:
+@@ -34,10 +34,19 @@ buildGoModule (finalAttrs: {
+   # general wherever they are available.
+   checkFlags = [ "-skip=^Test(ImportDelete|Signer|Certificate)(RSA|ECDSA|EC)$" ];
  
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "ghostunnel";
-   version = "1.8.4";
+-  passthru.tests = {
+-    nixos = nixosTests.ghostunnel;
+-    podman = nixosTests.podman-tls-ghostunnel;
+-  };
++  passthru.tests =
++    let
++      module = {
++        services.ghostunnel.package = finalAttrs.finalPackage;
++      };
++    in
++    {
++      nixos = nixosTests.ghostunnel.extendNixOS { inherit module; };
++      /**
++        does not support overriding yet!
++      */
++      podman = nixosTests.podman-tls-ghostunnel;
++    };
  
-   src = fetchFromGitHub {
-     owner = "ghostunnel";
-     repo = "ghostunnel";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-NnRm1HEdfK6WI5ntilLSwdR2B5czG5CIcMFzl2TzEds=";
-   };
- 
-@@ -50,4 +50,4 @@ buildGoModule rec {
-     ];
-     mainProgram = "ghostunnel";
-   };
--}
-+})
+   meta = {
+     description = "TLS proxy with mutual authentication support for securing non-TLS backend applications";

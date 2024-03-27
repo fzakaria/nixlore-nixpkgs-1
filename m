@@ -1,57 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.kernel-rust.linux_testing: init for aarch64
-Date: Wed, 27 Mar 2024 16:25:49 +0000
-Message-ID: <299533.patch.242809a66d78@nixpkgs.nixlore.dev>
-In-Reply-To: <299533@nixpkgs.nixlore.dev>
-References: <299533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enum4linux-ng: refactor
+Date: Wed, 27 Mar 2024 16:26:10 +0000
+Message-ID: <299534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299533/commits/242809a66d78215cb5d3ed1e1882defae0730bb5
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Older kernels do not support Rust on aarch64, so we have to move the
-platform check from all-tests.nix into the test itself.
----
- nixos/tests/all-tests.nix   | 2 +-
- nixos/tests/kernel-rust.nix | 6 ++++--
- 2 files changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9cff268ae1d1..da0ccb0e3a11 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -457,7 +457,7 @@ in {
-   kerberos = handleTest ./kerberos/default.nix {};
-   kernel-generic = handleTest ./kernel-generic.nix {};
-   kernel-latest-ath-user-regd = handleTest ./kernel-latest-ath-user-regd.nix {};
--  kernel-rust = handleTestOn ["x86_64-linux"] ./kernel-rust.nix {};
-+  kernel-rust = handleTest ./kernel-rust.nix {};
-   keter = handleTest ./keter.nix {};
-   kexec = handleTest ./kexec.nix {};
-   keycloak = discoverTests (import ./keycloak.nix);
-diff --git a/nixos/tests/kernel-rust.nix b/nixos/tests/kernel-rust.nix
-index 1f269173ec2e..f32d43326061 100644
---- a/nixos/tests/kernel-rust.nix
-+++ b/nixos/tests/kernel-rust.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  inherit (pkgs.lib) const filterAttrs mapAttrs;
-+  inherit (pkgs.lib) const filterAttrs mapAttrs meta;
- 
-   kernelRustTest = kernelPackages: import ./make-test-python.nix ({ lib, ... }: {
-     name = "kernel-rust";
-@@ -38,6 +38,8 @@ let
-       inherit (builtins.tryEval (
-         x.rust-out-of-tree-module or null != null
-       )) success value;
--    in success && value))
-+      available =
-+        meta.availableOn pkgs.stdenv.hostPlatform x.rust-out-of-tree-module;
-+    in success && value && available))
-     pkgs.linuxKernel.vanillaPackages;
- in mapAttrs (const kernelRustTest) kernels
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299534
+base-commit: 9b1984ce3648bf9479a67820876d72700c3faa4f

@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.irmin:_3.5.1_=E2=86=92_3.7.2?=
-Date: Wed, 27 Mar 2024 05:04:58 +0000
-Message-ID: <297386.merged.1711515898@nixpkgs.nixlore.dev>
-In-Reply-To: <297386@nixpkgs.nixlore.dev>
-References: <297386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spark: 3.5.0->3.5.1
+Date: Wed, 27 Mar 2024 05:05:27 +0000
+Message-ID: <297234.c2021942362@nixpkgs.nixlore.dev>
+In-Reply-To: <297234@nixpkgs.nixlore.dev>
+References: <297234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297386
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297234#issuecomment-2021942362
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6593c00cee7145f1b190c64b074d34840da33756.
+@LeSuisse please revert bd4ade1943fee0116c4f427bed0f923649582383 and see the comment about spark versions in this PR

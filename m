@@ -1,15 +1,42 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 5.3.0 -> 5.4.0
-Date: Wed, 27 Mar 2024 11:03:02 +0000
-Message-ID: <299441.c2022489362@nixpkgs.nixlore.dev>
-In-Reply-To: <299441@nixpkgs.nixlore.dev>
-References: <299441@nixpkgs.nixlore.dev>
+Subject: nixos/wpa_supplicant: missing /etc/wpa_supplicant.conf
+Date: Wed, 27 Mar 2024 11:05:38 +0000
+Message-ID: <299466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299441#issuecomment-2022489362
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299466
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging this so quickly, @kirillrdy, much appreciated 😃
+### Describe the bug
+
+After installing a fresh system with the following configuration:
+
+```nix
+networking.wireless = {
+  enable = true;
+  userControlled.enable = true;
+  allowAuxiliaryImperativeNetworks = true;
+  networks = ...;
+};
+```
+
+the file `/etc/wpa_supplicant.conf` is not created, hence wpa_supplicant fails to start with the following error:
+
+```
+Failed to open config file '/etc/wpa_supplicant.conf', error: No such file or directory
+Failed to read or parse configuration '/etc/wpa_supplicant.conf'.
+```
+
+### Notify maintainers
+
+@rnhmjoj
+
+### Metadata
+
+nixpkgs 97b17f3236
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299466

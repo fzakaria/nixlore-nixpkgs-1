@@ -1,15 +1,19 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flexget fails to build on nixos unstable
-Date: Wed, 27 Mar 2024 23:37:20 +0000
-Message-ID: <299443.c2024156683@nixpkgs.nixlore.dev>
-In-Reply-To: <299443@nixpkgs.nixlore.dev>
-References: <299443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] backblaze-b2: skip broken tests causing build failure
+Date: Wed, 27 Mar 2024 23:40:58 +0000
+Message-ID: <299394.r1964931567@nixpkgs.nixlore.dev>
+In-Reply-To: <299394@nixpkgs.nixlore.dev>
+References: <299394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299443#issuecomment-2024156683
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299394#pullrequestreview-1964931567
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-replicated via `nix build 'github:nixos/nixpkgs/nixpkgs-unstable#flexget'`
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

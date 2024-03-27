@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nix-ld-rs: init at 2024-03-23
-Date: Wed, 27 Mar 2024 20:25:27 +0000
-Message-ID: <298607.c2023909748@nixpkgs.nixlore.dev>
-In-Reply-To: <298607@nixpkgs.nixlore.dev>
-References: <298607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-utils: 4.21 -> 24.02
+Date: Wed, 27 Mar 2024 20:38:28 +0000
+Message-ID: <298775.merged.1711571908@nixpkgs.nixlore.dev>
+In-Reply-To: <298775@nixpkgs.nixlore.dev>
+References: <298775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298607#issuecomment-2023909748
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298775
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please see #299576
+Merged into master as 2483c2d61a53cc55fd9a3285c03cf472bf64e003.

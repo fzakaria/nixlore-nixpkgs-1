@@ -1,23 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add `networking.machineId`
-Date: Wed, 27 Mar 2024 14:32:55 +0000
-Message-ID: <286140.rc1541235151@nixpkgs.nixlore.dev>
-In-Reply-To: <286140.rc1541218322@nixpkgs.nixlore.dev>
-References: <286140@nixpkgs.nixlore.dev> <286140.rc1541218322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Mesa: reword expression
+Date: Wed, 27 Mar 2024 20:13:29 +0000
+Message-ID: <286071.c2023881876@nixpkgs.nixlore.dev>
+In-Reply-To: <286071@nixpkgs.nixlore.dev>
+References: <286071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286140#discussion_r1541235151
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286071#issuecomment-2023881876
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
-> @@ -31,7 +31,7 @@ let
->          boot.loader.systemd-boot.enable = true;
->          boot.loader.timeout = 0;
->          boot.loader.efi.canTouchEfiVariables = true;
-> -        networking.hostId = "deadbeef";
-> +        networking.machineId = "deadbeefdeadbeefdeadbeefdeadbeef";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Because ZFS really has nothing to do with the machine ID.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3708

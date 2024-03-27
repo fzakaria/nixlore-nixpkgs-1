@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cglm: 0.9.2 -> 0.9.4
-Date: Wed, 27 Mar 2024 02:52:36 +0000
-Message-ID: <299382.patch.ef9b62c6e0ef@nixpkgs.nixlore.dev>
-In-Reply-To: <299382@nixpkgs.nixlore.dev>
-References: <299382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromedriver,chromium: 123.0.6312.58 -> 123.0.6312.86
+Date: Wed, 27 Mar 2024 02:53:48 +0000
+Message-ID: <299319.c2021823826@nixpkgs.nixlore.dev>
+In-Reply-To: <299319@nixpkgs.nixlore.dev>
+References: <299319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299382/commits/ef9b62c6e0efba1cab9624ed773d9012b9c5a83d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299319#issuecomment-2021823826
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cglm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 299319` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/cglm/default.nix b/pkgs/development/libraries/cglm/default.nix
-index a4fab015db90..f27778d2abd6 100644
---- a/pkgs/development/libraries/cglm/default.nix
-+++ b/pkgs/development/libraries/cglm/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cglm";
--  version = "0.9.2";
-+  version = "0.9.4";
- 
-   src = fetchFromGitHub {
-     owner = "recp";
-     repo = "cglm";
-     rev = "v${version}";
--    sha256 = "sha256-jaG+XGbSx5SaNhGFWLh+1WTB+ya3c5tBZYs9xKIRafI=";
-+    sha256 = "sha256-VQgnc3DSZoY1ounc9fj3Mju52noI0JZ7ck8FqWpEgY8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  22 packages built:
+
+- aws-azure-login
+- chromedriver
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- selendroid
+- selenium-server-standalone
+- sharedown
+- sitespeed-io
+- vhs
+- wayback
+
+~~~bash
+# git describe --abbrev=40
+24.05-pre-52139-gc77e28a0137b288ed46550d8940301b2f79903c0
+# nix-build -A stable nixos/tests/chromium.nix
+/nix/store/57vw4a0s41wh3vwaga327s8kq5xakymw-vm-test-run-chromium-stable
+~~~

@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.teslajsonpy: 3.10.1 -> 3.10.2
-Date: Wed, 27 Mar 2024 17:26:35 +0000
-Message-ID: <299544.patch.b845694ab6da@nixpkgs.nixlore.dev>
-In-Reply-To: <299544@nixpkgs.nixlore.dev>
-References: <299544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] itsycal: init at 0.15.3
+Date: Wed, 27 Mar 2024 17:26:42 +0000
+Message-ID: <299545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299544/commits/b845694ab6da8c7f7a955fc45faad0ffd362f149
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299545
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/teslajsonpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #299294.
 
-diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
-index 0dbcd6bddc49..97f9a024371e 100644
---- a/pkgs/development/python-modules/teslajsonpy/default.nix
-+++ b/pkgs/development/python-modules/teslajsonpy/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "teslajsonpy";
--  version = "3.10.1";
-+  version = "3.10.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "zabuldon";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Eez8ktPhbWauFNsIuwoxMkGpI7hnYsBwStmU80IDFw4=";
-+    hash = "sha256-M3/1J73C3gUqyZYsu10O6FnACKYVbGuMH+8Ns0s2Rwc=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299545
+base-commit: 454034682fe4869d24a831bbb84b4bb3391b6856

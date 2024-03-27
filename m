@@ -1,49 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.teslajsonpy: refactor
-Date: Wed, 27 Mar 2024 23:42:45 +0000
-Message-ID: <299610.patch.9308536fca70@nixpkgs.nixlore.dev>
-In-Reply-To: <299610@nixpkgs.nixlore.dev>
-References: <299610@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
+Date: Wed, 27 Mar 2024 23:44:46 +0000
+Message-ID: <299606.c2024162085@nixpkgs.nixlore.dev>
+In-Reply-To: <299606@nixpkgs.nixlore.dev>
+References: <299606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299610/commits/9308536fca7091b26ea8803f3e752ebfe537cf88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2024162085
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/teslajsonpy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+To clarify, is it only `strip` from GNU binutils or also the one from darwin.cctools-port and llvmPackages.bintools? Those are all different implementations with different quirks and issues. Darwin currently uses `llvm-strip` by default.
 
-diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
-index 97f9a024371e..ab2315c1d9c8 100644
---- a/pkgs/development/python-modules/teslajsonpy/default.nix
-+++ b/pkgs/development/python-modules/teslajsonpy/default.nix
-@@ -18,22 +18,22 @@
- buildPythonPackage rec {
-   pname = "teslajsonpy";
-   version = "3.10.2";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "zabuldon";
--    repo = pname;
-+    repo = "teslajsonpy";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-M3/1J73C3gUqyZYsu10O6FnACKYVbGuMH+8Ns0s2Rwc=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     authcaptureproxy
-     aiohttp
-     backoff
+> [nixpkgs does try to work around this already](https://github.com/NixOS/nixpkgs/blob/b07adff97cbe1f994715b987385ea94b20edbf22/pkgs/os-specific/darwin/binutils/default.nix#L16-L38), and things work fine when the "right" strip is the path.
+
+I wonder if darwin.binutils should symlink everything from LLVM and not bother with GNU binutils or cctools (except for ld64 for now). Darwin will go `useLLVM` at some point. (I’d like to try it with the LLVM 18 update, but I’m skeptical about it.)

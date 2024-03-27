@@ -1,15 +1,17 @@
-From: "david9991" <david9991@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `virt-manager` cannot save preference since nixpkgs-23.11-darwin on macOS
-Date: Wed, 27 Mar 2024 03:09:20 +0000
-Message-ID: <294640.c2021843151@nixpkgs.nixlore.dev>
-In-Reply-To: <294640@nixpkgs.nixlore.dev>
-References: <294640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sunshine: init
+Date: Wed, 27 Mar 2024 04:47:09 +0000
+Message-ID: <294641.c2021925166@nixpkgs.nixlore.dev>
+In-Reply-To: <294641@nixpkgs.nixlore.dev>
+References: <294641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294640#issuecomment-2021843151
-X-GitHub-Login: david9991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-2021925166
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here. And `GSETTINGS_BACKEND=keyfile` saved my day.
+> I would like to divide it into two module: `programs.sunshine` and `services.sunshine`. Some people(like me) may only want to start it manually form terminal unusually, instaed of a systemd service.
+
+or `programs.sunshine` and `programs.sunshine.autoStart` like https://github.com/NixOS/nixpkgs/blob/0a5801395a69ae214be3faf5fc67e2a866ea4117/nixos/modules/programs/clash-verge.nix#L7

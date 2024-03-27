@@ -1,55 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dvc: refactor
-Date: Wed, 27 Mar 2024 11:56:39 +0000
-Message-ID: <299472.patch.e141994dbb1a@nixpkgs.nixlore.dev>
-In-Reply-To: <299472@nixpkgs.nixlore.dev>
-References: <299472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] emacs28-macport: incorporate security patches
+Date: Wed, 27 Mar 2024 11:58:51 +0000
+Message-ID: <299470.c2022595880@nixpkgs.nixlore.dev>
+In-Reply-To: <299470@nixpkgs.nixlore.dev>
+References: <299470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299472/commits/e141994dbb1a50027f41255adf6a7d9e2f16d9e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299470#issuecomment-2022595880
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dvc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Oops! I'm sorry.  This PR targets `release-23.11` and needs that commit[1], however that commit is backported to `staging-23.11`.
 
-diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
-index 7df7da780d4f..72cb75d784c0 100644
---- a/pkgs/development/python-modules/dvc/default.nix
-+++ b/pkgs/development/python-modules/dvc/default.nix
-@@ -76,17 +76,17 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace dvc/analytics.py \
--      --replace 'enabled = not os.getenv(DVC_NO_ANALYTICS)' 'enabled = False'
-+      --replace-fail 'enabled = not os.getenv(DVC_NO_ANALYTICS)' 'enabled = False'
-     substituteInPlace dvc/daemon.py \
-       --subst-var-by dvc "$out/bin/dcv"
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     pythonRelaxDepsHook
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     appdirs
-     colorama
-     configobj
-@@ -166,10 +166,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Version Control System for Machine Learning Projects";
--    mainProgram = "dvc";
-     homepage = "https://dvc.org";
-     changelog = "https://github.com/iterative/dvc/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ cmcdragonkai fab ];
-+    mainProgram = "dvc";
-   };
- }
+Any ideas how to deal with this?  Since this PR fixes some CVEs, it would be good to deliver it ASAP.
+
+[1]: https://github.com/NixOS/nixpkgs/commit/a22eb1a5f88039c04584f5cbd3ec10584a524ec0

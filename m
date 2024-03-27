@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeInitrdNGTool: 0.1.0 -> 0.1.0
-Date: Wed, 27 Mar 2024 04:43:04 +0000
-Message-ID: <288212.merged.1711514584@nixpkgs.nixlore.dev>
-In-Reply-To: <288212@nixpkgs.nixlore.dev>
-References: <288212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] _86Box: bring roms together
+Date: Wed, 27 Mar 2024 10:56:53 +0000
+Message-ID: <288072.r1962972318@nixpkgs.nixlore.dev>
+In-Reply-To: <288072@nixpkgs.nixlore.dev>
+References: <288072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288212
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288072#pullrequestreview-1962972318
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6504cbb171517dc371c40b502a55fe4a32aad6d1.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

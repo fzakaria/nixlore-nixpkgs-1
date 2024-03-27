@@ -1,15 +1,17 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libguestfs with appliance by default
-Date: Wed, 27 Mar 2024 10:41:22 +0000
-Message-ID: <278954.c2022442584@nixpkgs.nixlore.dev>
-In-Reply-To: <278954@nixpkgs.nixlore.dev>
-References: <278954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mollysocket: init at 1.3.0, nixos/mollysocket: init
+Date: Wed, 27 Mar 2024 13:59:56 +0000
+Message-ID: <278981.c2022846545@nixpkgs.nixlore.dev>
+In-Reply-To: <278981@nixpkgs.nixlore.dev>
+References: <278981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278954#issuecomment-2022442584
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278981#issuecomment-2022846545
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@minijackson I am also interested in supermin support. Have you a branch/something I could look at and try to fix ?
+> Are you worried about your Signal UUID landing in the Nix store?
+
+it's more that, since my config is in a public git repo, I don't want to have it on the web, and things like `sops` are a convenient way to have both.

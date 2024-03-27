@@ -1,37 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.hishel: refactor
-Date: Wed, 27 Mar 2024 02:21:04 +0000
-Message-ID: <299372.patch.c067e500c2d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.githubkit: fix typo
+Date: Wed, 27 Mar 2024 02:21:05 +0000
+Message-ID: <299372.patch.7289c271eb21@nixpkgs.nixlore.dev>
 In-Reply-To: <299372@nixpkgs.nixlore.dev>
 References: <299372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299372/commits/c067e500c2d5f4833902e2fddc9fefc8afa84f19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299372/commits/7289c271eb219257b8d35a3a7009472f8c905c86
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hishel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/githubkit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/hishel/default.nix b/pkgs/development/python-modules/hishel/default.nix
-index aecfee09d194..112d8759c62c 100644
---- a/pkgs/development/python-modules/hishel/default.nix
-+++ b/pkgs/development/python-modules/hishel/default.nix
-@@ -29,12 +29,12 @@ buildPythonPackage rec {
-     hash = "sha256-vDzXrAGJUqG9+wOUWXeKLYraUrILJFAQXf60iCAHRPo=";
-   };
+diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
+index ad737eb7b3bc..ac9ed0be67d5 100644
+--- a/pkgs/development/python-modules/githubkit/default.nix
++++ b/pkgs/development/python-modules/githubkit/default.nix
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+       --replace-fail "--cov=githubkit --cov-append --cov-report=term-missing" ""
+   '';
  
--  nativeBuildInputs = [
+-  build-systems = [
 +  build-system = [
-     hatch-fancy-pypi-readme
-     hatchling
+     poetry-core
+     pythonRelaxDepsHook
    ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     httpx
-   ];
- 

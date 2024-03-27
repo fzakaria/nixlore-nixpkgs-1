@@ -1,93 +1,86 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lowercasename" <lowercasename@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sipvicious: refactor
-Date: Wed, 27 Mar 2024 11:05:42 +0000
-Message-ID: <299467.patch.b4efe534c95d@nixpkgs.nixlore.dev>
-In-Reply-To: <299467@nixpkgs.nixlore.dev>
-References: <299467@nixpkgs.nixlore.dev>
+Subject: hardware.trackpoint.sensitivity setting being ignored (but hardware.trackpoint.speed set correctly!)
+Date: Wed, 27 Mar 2024 11:10:19 +0000
+Message-ID: <299468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299467/commits/b4efe534c95d8d35aec842c103c54cbb5256c58d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299468
+X-GitHub-Login: lowercasename
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add dependencies
-- add manpages
-- use python3.pkgs
----
- pkgs/tools/security/sipvicious/default.nix | 34 +++++++++++++++++-----
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 28 insertions(+), 8 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/security/sipvicious/default.nix b/pkgs/tools/security/sipvicious/default.nix
-index 1167d40e4327..8b0fa05cf0b5 100644
---- a/pkgs/tools/security/sipvicious/default.nix
-+++ b/pkgs/tools/security/sipvicious/default.nix
-@@ -1,26 +1,46 @@
- { lib
--, buildPythonApplication
- , fetchFromGitHub
-+, installShellFiles
-+, python3
- }:
- 
--buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "sipvicious";
-   version = "0.3.4";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EnableSecurity";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-O8/9Vz/u8BoF1dfGceOJdzPPYLfkdBp2DkwA5WQ3dgo=";
-+    repo = "sipvicious";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-O8/9Vz/u8BoF1dfGceOJdzPPYLfkdBp2DkwA5WQ3dgo=";
-   };
- 
-+  build-system = [
-+    installShellFiles
-+  ] ++ (with python3.pkgs; [
-+    setuptools
-+  ]);
-+
-+  dependencies = with python3.pkgs; [
-+    scapy
-+  ];
-+
-+  postInstall = ''
-+    installManPage man1/*.1
-+  '';
-+
-   # Project has no tests
-   doCheck = false;
--  pythonImportsCheck = [ "sipvicious" ];
-+
-+  pythonImportsCheck = [
-+    "sipvicious"
-+  ];
- 
-   meta = with lib; {
--    description = " Set of tools to audit SIP based VoIP systems";
-+    description = "Set of tools to audit SIP based VoIP systems";
-     homepage = "https://github.com/EnableSecurity/sipvicious";
-+    changelog = "https://github.com/EnableSecurity/sipvicious/releases/tag/v${version}";
-     license = with licenses; [ gpl3Plus ];
-     maintainers = with maintainers; [ fab ];
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5d065c8cb599..b3dcff3b18a2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13125,7 +13125,7 @@ with pkgs;
- 
-   sipsak = callPackage ../tools/networking/sipsak { };
- 
--  sipvicious = python3Packages.callPackage ../tools/security/sipvicious { };
-+  sipvicious = callPackage ../tools/security/sipvicious { };
- 
-   siril = callPackage ../applications/science/astronomy/siril { };
- 
+I've got the following rules in `configuration.nix`:
+
+```
+  hardware.trackpoint = {
+    enable = true;
+    speed = 60;
+    sensitivity = 128;
+  };
+```
+
+After running `nixos-rebuild switch`, I see the following rule added in `/run/current-system/etc/udev/rules.d/99-local.rules`:
+
+```
+ACTION=="add|change", SUBSYSTEM=="input", ATTR{name}=="TPPS/2 IBM TrackPoint", ATTR{device/speed}="60", ATTR{device/sensitivity}="128"
+```
+
+On reboot, I can see the following values:
+
+```
+$ cat /sys/devices/platform/i8042/serio1/serio2/sensitivity 
+200
+$ cat /sys/devices/platform/i8042/serio1/serio2/speed
+60
+```
+
+If I remove the rules from `configuration.nix` and restart, I've got the following values:
+
+```
+$cat /sys/devices/platform/i8042/serio1/serio2/sensitivity 
+200
+$ cat /sys/devices/platform/i8042/serio1/serio2/speed 
+97
+```
+
+It looks like `speed` is being set as expected and returns to defaults otherwise, but `sensitivity` stays locked at `200`.
+
+### Expected behavior
+
+With the above rules, I expect `speed` to be set to 60 and `sensitivity` to be set to 128.
+
+### Additional context
+
+I'm using a ThinkPad X220 running NixOS unstable, and Wayland. There's a previous bug report here but I'm not sure how relevant it is now: https://github.com/NixOS/nixos-hardware/issues/56
+
+### Notify maintainers
+
+@thillux 
+@nikstur 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.22, NixOS, 24.05 (Uakari), 24.05pre601756.44d0940ea560`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299468

@@ -1,27 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davis: init at 4.4.1
-Date: Wed, 27 Mar 2024 07:18:04 +0000
-Message-ID: <298938.rc1540583880@nixpkgs.nixlore.dev>
-In-Reply-To: <298938.rc1539970302@nixpkgs.nixlore.dev>
-References: <298938@nixpkgs.nixlore.dev> <298938.rc1539970302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ffmpeg: some clean up of nvidia stuff and some general improvements
+Date: Wed, 27 Mar 2024 08:20:11 +0000
+Message-ID: <299009.merged.1711527611@nixpkgs.nixlore.dev>
+In-Reply-To: <299009@nixpkgs.nixlore.dev>
+References: <299009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298938#discussion_r1540583880
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299009
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/davis/package.nix b/pkgs/by-name/da/davis/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  };
-> +
-> +  patches = [
-> +    # Symfony loads .env files from the same directory as composer.json
-> +    # The .env files contain runtime configuration that shouldn't be baked into deriviation for the package
-> +    # This patch adds a few extension points exposing three environment variables:
-> +    #    RUNTIME_DIRECTORY (where to load .env from), CACHE_DIRECTORY and LOG_DIRECTORY (symfony cache and log rw directories)
-> +    ./davis-data.patch
-
-.. added a link to the upstream PR
+Merged into staging as cf80157eed9bd37516498232cd9573d79478ab0e.

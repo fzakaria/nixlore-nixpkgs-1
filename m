@@ -1,68 +1,30 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] programs/kde-pim: init
-Date: Wed, 27 Mar 2024 22:28:21 +0000
-Message-ID: <299599.patch.aa5ebae159f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/plasma6: enable programs.kde-pim by default
+Date: Wed, 27 Mar 2024 22:28:22 +0000
+Message-ID: <299599.patch.4169ba8920a9@nixpkgs.nixlore.dev>
 In-Reply-To: <299599@nixpkgs.nixlore.dev>
 References: <299599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299599/commits/aa5ebae159f732012dc6164b08c14a97637c9a62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299599/commits/4169ba8920a9c1110783811274ee777ccf838dfb
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix      |  1 +
- nixos/modules/programs/kde-pim.nix | 30 ++++++++++++++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 nixos/modules/programs/kde-pim.nix
+ nixos/modules/services/desktop-managers/plasma6.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index b4c9faeef29e..7e63780b21bc 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -214,6 +214,7 @@
-   ./programs/java.nix
-   ./programs/joycond-cemuhook.nix
-   ./programs/k3b.nix
-+  ./programs/kde-pim.nix
-   ./programs/k40-whisperer.nix
-   ./programs/kbdlight.nix
-   ./programs/kclock.nix
-diff --git a/nixos/modules/programs/kde-pim.nix b/nixos/modules/programs/kde-pim.nix
-new file mode 100644
-index 000000000000..af3c45b690c2
---- /dev/null
-+++ b/nixos/modules/programs/kde-pim.nix
-@@ -0,0 +1,30 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.programs.kde-pim;
-+in
-+{
-+  options.programs.kde-pim = {
-+    enable = lib.mkEnableOption "KDE PIM base packages";
-+    kmail = lib.mkEnableOption "KMail";
-+    kontact = lib.mkEnableOption "Kontact";
-+    merkuro = lib.mkEnableOption "Merkuro";
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = with pkgs.kdePackages; [
-+      # core packages
-+      akonadi
-+      kdepim-runtime
-+    ] ++ lib.optionals cfg.kmail [
-+      akonadiconsole
-+      akonadi-search
-+      kmail
-+      kmail-account-wizard
-+    ] ++ lib.optionals cfg.kontact [
-+      kontact
-+    ] ++ lib.optionals cfg.merkuro [
-+      merkuro
-+    ];
-+  };
-+}
+diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+index 01a5bfa1dee2..8563723c7425 100644
+--- a/nixos/modules/services/desktop-managers/plasma6.nix
++++ b/nixos/modules/services/desktop-managers/plasma6.nix
+@@ -213,6 +213,7 @@ in {
+     };
+ 
+     programs.gnupg.agent.pinentryPackage = mkDefault pkgs.pinentry-qt;
++    programs.kde-pim.enable = mkDefault true;
+     programs.ssh.askPassword = mkDefault "${kdePackages.ksshaskpass.out}/bin/ksshaskpass";
+ 
+     # Enable helpful DBus services.

@@ -1,32 +1,20 @@
-From: "NurzumSpassda" <NurzumSpassda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: mp3splt-gtk
-Date: Wed, 27 Mar 2024 18:55:21 +0000
-Message-ID: <299558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] mousecape: move to by-name/mo
+Date: Wed, 27 Mar 2024 18:55:27 +0000
+Message-ID: <299559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299558
-X-GitHub-Login: NurzumSpassda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299559
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-23.11`, triggered by a label in #299537.
 
-Utility to split mp3, ogg vorbis and FLAC files without decoding. It's the gtk-version; the console-version already exists on NixOS.
-
-**Metadata**
-
-* homepage URL: https://sourceforge.net/projects/mp3splt/
-* source URL: https://github.com/mp3splt/mp3splt
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, windows.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299558
+GitHub: https://github.com/NixOS/nixpkgs/pull/299559
+base-commit: f73705791270a66f245691b1770ac338012865c5

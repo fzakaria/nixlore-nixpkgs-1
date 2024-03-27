@@ -1,13 +1,13 @@
-From: "babbaj" <babbaj@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] looking-glass-client: B6 -> B7-rc1
-Date: Wed, 27 Mar 2024 18:02:05 +0000
-Message-ID: <295287.rc1541604638@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 19:02:41 +0000
+Message-ID: <295287.rc1541860428@nixpkgs.nixlore.dev>
 In-Reply-To: <295287.rc1538071121@nixpkgs.nixlore.dev>
 References: <295287@nixpkgs.nixlore.dev> <295287.rc1538071121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295287#discussion_r1541604638
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295287#discussion_r1541860428
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ./0001-client-cmake-move-X11-config-directives-to-displayse.patch
 > +  ];
 
-In my local package I do `cd client` in `postPatch` and that allows me to use normal patches
+[fetchpatch](https://nixos.org/manual/nixpkgs/stable/#fetchpatch) has a few options to do things like that, I believe you can achieve the cd with `relative`.

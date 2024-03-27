@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.42.5_=E2=86=92_2.44.0?=
-Date: Wed, 27 Mar 2024 07:59:51 +0000
-Message-ID: <299417.c2022157293@nixpkgs.nixlore.dev>
-In-Reply-To: <299417@nixpkgs.nixlore.dev>
-References: <299417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swaymux: init at 1.0
+Date: Wed, 27 Mar 2024 08:03:43 +0000
+Message-ID: <299286.rc1540628763@nixpkgs.nixlore.dev>
+In-Reply-To: <299286.patch.2814577954ad@nixpkgs.nixlore.dev>
+References: <299286@nixpkgs.nixlore.dev> <299286.patch.2814577954ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299417#issuecomment-2022157293
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299286#discussion_r1540628763
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently building on build-box.nix-community.org but the configure phase output looks okay. **Edit:** Success.
+> diff --git a/pkgs/by-name/sw/swaymux/package.nix b/pkgs/by-name/sw/swaymux/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    domain = "git.grimmauld.de";
+> +    owner = "Grimmauld";
+> +    repo = "swaymux";
+> +    hash = "sha256-M85pqfYnYeVPTZXKtjg/ks5LUl3u2onG9Nfn8Xs+BSA=";
+> +  };
+> +
+> +  buildInputs = [ qt6.qtwayland cmake nlohmann_json qtbase];
+> +  nativeBuildInputs = [ cmake qt6.wrapQtAppsHook ];
+
+Is `cmake` required in both ?

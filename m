@@ -1,47 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] sketchybar: add passthru.updateScript
-Date: Wed, 27 Mar 2024 02:48:54 +0000
-Message-ID: <299377.patch.a5217645138d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] catppuccin-sddm-corners: add passthru.updateScript
+Date: Wed, 27 Mar 2024 02:48:55 +0000
+Message-ID: <299377.patch.00c52fb20489@nixpkgs.nixlore.dev>
 In-Reply-To: <299377@nixpkgs.nixlore.dev>
 References: <299377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299377/commits/a5217645138d91745690095f9ea73f788f4a6a7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299377/commits/00c52fb204890e249282351ca964c0c5203cc34c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/sketchybar/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/data/themes/catppuccin-sddm-corners/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
-index 3081e40622c5..0cc820986c08 100644
---- a/pkgs/os-specific/darwin/sketchybar/default.nix
-+++ b/pkgs/os-specific/darwin/sketchybar/default.nix
-@@ -11,6 +11,7 @@
- , MediaRemote
- , SkyLight
- , testers
-+, nix-update-script
+diff --git a/pkgs/data/themes/catppuccin-sddm-corners/default.nix b/pkgs/data/themes/catppuccin-sddm-corners/default.nix
+index eca8bac5e498..fe2fa9b9fb77 100644
+--- a/pkgs/data/themes/catppuccin-sddm-corners/default.nix
++++ b/pkgs/data/themes/catppuccin-sddm-corners/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenvNoCC
+ , fetchFromGitHub
++, unstableGitUpdater
  }:
  
- let
-@@ -56,9 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenvNoCC.mkDerivation {
+@@ -26,6 +27,8 @@ stdenvNoCC.mkDerivation {
      runHook postInstall
    '';
  
--  passthru.tests.version = testers.testVersion {
--    package = finalAttrs.finalPackage;
--    version = "sketchybar-v${finalAttrs.version}";
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      version = "sketchybar-v${finalAttrs.version}";
-+    };
++  passthru.updateScript = unstableGitUpdater { };
 +
-+    updateScript = nix-update-script { };
-   };
- 
    meta = {
+     description = "Soothing pastel theme for SDDM based on corners theme.";
+     homepage = "https://github.com/khaneliman/sddm-catppuccin-corners";

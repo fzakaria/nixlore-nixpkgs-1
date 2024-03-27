@@ -1,38 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "majiru" <majiru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.jupyter-server: don't strip favicon on darwin
-Date: Wed, 27 Mar 2024 13:40:42 +0000
-Message-ID: <299500.patch.b8e8903f02da@nixpkgs.nixlore.dev>
-In-Reply-To: <299500@nixpkgs.nixlore.dev>
-References: <299500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert breaking change to make-python-test.nix
+Date: Wed, 27 Mar 2024 13:42:01 +0000
+Message-ID: <299501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299500/commits/b8e8903f02dab584af55f3394f45a3abd138e56e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299501
+X-GitHub-Login: majiru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using LLVM strip on the favicon.ico files in this package, their
-size gets inflated from 31K to 772M, which results in an unreasonable
-package size.
+As reported in #276816, there are some unseen scenarios where that change broke people's expected invocation of tests.
+Revert for now.
 
-Related: #299427
-(cherry picked from commit d48d1e7d09614be1d3d384f8e9da3e343cb242e4)
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/jupyter-server/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
-index 240d2064168c..391b1f35f0f0 100644
---- a/pkgs/development/python-modules/jupyter-server/default.nix
-+++ b/pkgs/development/python-modules/jupyter-server/default.nix
-@@ -70,6 +70,9 @@ buildPythonPackage rec {
-     overrides
-   ];
- 
-+  # https://github.com/NixOS/nixpkgs/issues/299427
-+  stripExclude = lib.optionals stdenv.isDarwin [ "favicon.ico" ];
-+
-   nativeCheckInputs = [
-     ipykernel
-     pytestCheckHook
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299501
+base-commit: e21a8a42932d10970574002882041bbf6c14ca59

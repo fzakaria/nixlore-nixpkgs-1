@@ -1,43 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.llama-index-core: 0.10.23 -> 0.10.24
-Date: Wed, 27 Mar 2024 08:08:29 +0000
-Message-ID: <299438.patch.b212b74accc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.llama-index-program-openai: relax llama-index-agent-openai
+Date: Wed, 27 Mar 2024 08:08:30 +0000
+Message-ID: <299438.patch.76c6e1555fc8@nixpkgs.nixlore.dev>
 In-Reply-To: <299438@nixpkgs.nixlore.dev>
 References: <299438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299438/commits/b212b74accc3d14c232b7dd3869bcef48d815d64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299438/commits/76c6e1555fc85fcee3d925ba88b1fbe38894a29a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/run-llama/llama_index/compare/refs/tags/v0.10.23...v0.10.24
-
-Changelog: https://github.com/run-llama/llama_index/blob/0.10.24/CHANGELOG.md
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/llama-index-program-openai/default.nix   | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 45b92fdae27b..259b672fab3e 100644
---- a/pkgs/development/python-modules/llama-index-core/default.nix
-+++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-program-openai/default.nix b/pkgs/development/python-modules/llama-index-program-openai/default.nix
+index 12b2f6a7ac9e..6e851fcf9f88 100644
+--- a/pkgs/development/python-modules/llama-index-program-openai/default.nix
++++ b/pkgs/development/python-modules/llama-index-program-openai/default.nix
+@@ -6,6 +6,7 @@
+ , llama-index-llms-openai
+ , poetry-core
+ , pythonOlder
++, pythonRelaxDepsHook
+ }:
  
  buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.23";
-+  version = "0.10.24";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-koFdHpcMX4Qg+LLDcjHx4wYxHnrJaAqebpba0ejINzo=";
-+    hash = "sha256-iag9alEnyOt+Hs8qTdRt3nn5fGHqztoOxilJXHWWnVw=";
+@@ -21,8 +22,13 @@ buildPythonPackage rec {
+     hash = "sha256-Vz6Zot0WrTyvOCyKso0awQ6yVxvJSB2EptiYBq1qpdQ=";
    };
  
-   sourceRoot = "${src.name}/${pname}";
++  pythonRelaxDeps = [
++    "llama-index-agent-openai"
++  ];
++
+   build-system = [
+     poetry-core
++    pythonRelaxDepsHook
+   ];
+ 
+   dependencies = [

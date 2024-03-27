@@ -1,87 +1,25 @@
-From: "PerchunPak" <git@perchun.it>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cruft: init at 2.15.0
-Date: Wed, 27 Mar 2024 00:42:49 +0000
-Message-ID: <299346.patch.7e027363e226@nixpkgs.nixlore.dev>
-In-Reply-To: <299346@nixpkgs.nixlore.dev>
-References: <299346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relive: init at 1.0.4687
+Date: Wed, 27 Mar 2024 00:49:10 +0000
+Message-ID: <299343.c2021723547@nixpkgs.nixlore.dev>
+In-Reply-To: <299343@nixpkgs.nixlore.dev>
+References: <299343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299346/commits/7e027363e226deda93b3165162747b6954891861
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299343#issuecomment-2021723547
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/cruft/package.nix | 62 +++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/cr/cruft/package.nix
+You're a hero! Thank you for packaging this so quickly. It builds perfectly.
 
-diff --git a/pkgs/by-name/cr/cruft/package.nix b/pkgs/by-name/cr/cruft/package.nix
-new file mode 100644
-index 000000000000..496afcc4939d
---- /dev/null
-+++ b/pkgs/by-name/cr/cruft/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  python3Packages,
-+  fetchFromGitHub,
-+  lib,
-+}:
-+python3Packages.buildPythonApplication rec {
-+  pname = "cruft";
-+  version = "2.15.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cruft";
-+    repo = "cruft";
-+    rev = version;
-+    hash = "sha256-qIVyNMoI3LsoOV/6XPa60Y1vTRvkezesF7wF9WVSLGk=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    poetry-core
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytest7CheckHook
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    click
-+    cookiecutter
-+    gitpython
-+    typer
-+  ];
-+
-+  pythonImportsCheck = "cruft";
-+
-+  # Unfortunately, some tests require internet access to fully clone
-+  # https://github.com/cruft/cookiecutter-test (including all branches)
-+  # which is possible to package, but is annoying and may be not always pure
-+  #
-+  # See https://discourse.nixos.org/t/keep-git-folder-in-when-fetching-a-git-repo/8590/6
-+  #
-+  # There are only 13 tests which do not require internet access on moment of the writing.
-+  # But some tests are better than none, right?
-+  disabledTests = [
-+    "test_get_diff_with_add"
-+    "test_get_diff_with_delete"
-+    "test_get_diff_with_unicode"
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/test_api.py" # only 2 tests pass, and 24 fail. I am going to ignore entire file
-+    "tests/test_cli.py"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/cruft/cruft/blob/${version}/CHANGELOG.md";
-+    description = "Allows you to maintain all the necessary boilerplate for building projects";
-+    homepage = "https://github.com/cruft/cruft";
-+    license = lib.licenses.mit;
-+    mainProgram = "cruft";
-+    maintainers = with lib.maintainers; [ perchun ];
-+  };
-+}
+Unfortunately, though, it looks like I'll need to open a ticket with upstream as it apparently expects the game files in the working directory of the binary. It doesn't look in XDG dirs for the game files. 
+
+![image](https://github.com/NixOS/nixpkgs/assets/37268985/39f4ad60-7011-4891-8eea-316a6690193f)
+
+Symlinking the binary from the store to the game folder works, though.
+
+![image](https://github.com/NixOS/nixpkgs/assets/37268985/4b56c59f-3598-433c-8db0-a5096b9407d5)
+
+Edit: You can also just cd to the game files location in the terminal and run `relive`, but it should probably be different. Gonna approve anyway as the package is fine and works.

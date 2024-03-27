@@ -1,15 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cocotb: fix build
-Date: Wed, 27 Mar 2024 18:39:54 +0000
-Message-ID: <299536.merged.1711564794@nixpkgs.nixlore.dev>
-In-Reply-To: <299536@nixpkgs.nixlore.dev>
-References: <299536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Fix AST of Nix in all markdown files
+Date: Wed, 27 Mar 2024 18:42:12 +0000
+Message-ID: <299554.rc1541826425@nixpkgs.nixlore.dev>
+In-Reply-To: <299554.rc1541797970@nixpkgs.nixlore.dev>
+References: <299554@nixpkgs.nixlore.dev> <299554.rc1541797970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299536
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299554#discussion_r1541826425
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c364b7c8c6028e166960ef8bbbaa5ee000faa6a.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -557,7 +557,7 @@ Names of files and directories should be in lowercase, with dashes between words
+>  
+>    ```nix
+>    foo {
+> -    arg = ...;
+> +    arg = "...";
+
+Addressed it with some more manual labor ;)

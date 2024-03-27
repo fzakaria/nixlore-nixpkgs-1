@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pythonImportsCheckHook: doesn't work with .pth files
-Date: Wed, 27 Mar 2024 14:38:19 +0000
-Message-ID: <289340.c2022940481@nixpkgs.nixlore.dev>
-In-Reply-To: <289340@nixpkgs.nixlore.dev>
-References: <289340@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: workDir doesn't work
+Date: Wed, 27 Mar 2024 22:35:33 +0000
+Message-ID: <289422.c2024101362@nixpkgs.nixlore.dev>
+In-Reply-To: <289422@nixpkgs.nixlore.dev>
+References: <289422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289340#issuecomment-2022940481
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289422#issuecomment-2024101362
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might be related to https://github.com/NixOS/nixpkgs/issues/247555?
+I have spent an insane amount of time on this and absolutely nothing has worked.
 
-The hook uses `PYTHONPATH`, sounds plausible.
+I'm not convinced this actually works.

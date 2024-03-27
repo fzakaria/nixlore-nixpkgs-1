@@ -1,32 +1,19 @@
-From: "LennyLizowzskiy" <LennyLizowzskiy@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nucleo
-Date: Wed, 27 Mar 2024 06:11:32 +0000
-Message-ID: <299420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blender: 4.0.2 -> 4.1.0
+Date: Wed, 27 Mar 2024 06:29:55 +0000
+Message-ID: <299259.r1962421252@nixpkgs.nixlore.dev>
+In-Reply-To: <299259@nixpkgs.nixlore.dev>
+References: <299259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299420
-X-GitHub-Login: LennyLizowzskiy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299259#pullrequestreview-1962421252
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A fast and convenient fuzzy matcher library for rust
+Approved.
 
-Fuzzy matcher that is used in helix editor
+Looks good
 
-**Metadata**
-
-* homepage URL: https://github.com/helix-editor/nucleo
-* source URL: https://github.com/helix-editor/nucleo
-* license: MPL 2.0
-* platforms: all
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299420
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>

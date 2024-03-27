@@ -1,83 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Pyxels" <Pyxels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python312Packages.querystring-parser: refactor
-Date: Wed, 27 Mar 2024 07:28:48 +0000
-Message-ID: <299213.c2022118073@nixpkgs.nixlore.dev>
-In-Reply-To: <299213@nixpkgs.nixlore.dev>
-References: <299213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bartib: 1.0.1 -> 1.1.0
+Date: Wed, 27 Mar 2024 08:20:45 +0000
+Message-ID: <299200.rc1540647281@nixpkgs.nixlore.dev>
+In-Reply-To: <299200.rc1540231363@nixpkgs.nixlore.dev>
+References: <299200@nixpkgs.nixlore.dev> <299200.rc1540231363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299213#issuecomment-2022118073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299200#discussion_r1540647281
+X-GitHub-Login: Pyxels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299213` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/bartib/default.nix b/pkgs/tools/misc/bartib/default.nix
+> @@ -2,16 +2,19 @@
+> [...]
+> +    sha256 = "sha256-eVLacxKD8seD8mxVN1D3HhKZkIDXsEsSisZnFbmhpSk=";
+>    };
+>  
+> -  cargoSha256 = "sha256-1ZFwX7NKIainer7o9dIMxwyycdGW8K9euLHad/tF95w=";
+> +  cargoSha256 = "sha256-MVQk055u1Ezs3h7rBe6qSia+K+5+TPiYPHdzZ+53fdM=";
+> +  cargoPatches = [
+> +    ./update_lock-version.patch
+> +  ];
 
-  46 packages failed to build:
-
-- dbx
-- dbx.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python311Packages.spacy
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.mlflow
-- python312Packages.mlflow.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.spacy
-- python312Packages.spacy-loggers
-- python312Packages.spacy-loggers.dist
-- python312Packages.spacy-lookups-data
-- python312Packages.spacy-lookups-data.dist
-- python312Packages.spacy-transformers
-- python312Packages.spacy-transformers.dist
-- python312Packages.spacy.dist
-- python312Packages.textacy
-- python312Packages.textacy.dist
-- python312Packages.textnets
-- python312Packages.textnets.dist
-- python312Packages.wandb
-- python312Packages.wandb.dist
-- tts
-- tts.dist
-
-  16 packages built:
-
-- mlflow-server
-- mlflow-server.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.mlflow
-- python311Packages.mlflow.dist
-- python311Packages.querystring-parser
-- python311Packages.querystring-parser.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python312Packages.querystring-parser
-- python312Packages.querystring-parser.dist
+huh that is cool, did not know that
+thanks!

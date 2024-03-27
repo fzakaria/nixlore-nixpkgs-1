@@ -1,122 +1,49 @@
-From: "Henri Rosten" <henri.rosten@unikie.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] sbomnix: 1.4.5 -> 1.6.1
-Date: Wed, 27 Mar 2024 07:17:27 +0000
-Message-ID: <299429.patch.70cabcb4d5f8@nixpkgs.nixlore.dev>
-In-Reply-To: <299429@nixpkgs.nixlore.dev>
-References: <299429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eza: 0.18.8 -> 0.18.9
+Date: Wed, 27 Mar 2024 07:18:27 +0000
+Message-ID: <299430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429/commits/70cabcb4d5f80a85c122412a3fc7f9335b56c2ff
-X-GitHub-Login: henrirosten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299430
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
----
- pkgs/tools/security/sbomnix/default.nix | 58 +++++++++++++++++++------
- 1 file changed, 45 insertions(+), 13 deletions(-)
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 
-diff --git a/pkgs/tools/security/sbomnix/default.nix b/pkgs/tools/security/sbomnix/default.nix
-index 2449573c080a..d4ce0c4feaec 100644
---- a/pkgs/tools/security/sbomnix/default.nix
-+++ b/pkgs/tools/security/sbomnix/default.nix
-@@ -1,53 +1,85 @@
- { lib
- , fetchFromGitHub
--, coreutils
--, curl
--, gnugrep
--, gnused
--, gzip
-+, grype
- , nix
-+, nix-visualize
- , python
--  # python libs
-+, vulnix
-+, # python libs
-+  beautifulsoup4
- , colorlog
-+, dfdiskcache
- , graphviz
- , numpy
- , packageurl-python
-+, packaging
- , pandas
-+, pyrate-limiter
- , requests
-+, requests-cache
-+, requests-ratelimiter
- , reuse
-+, setuptools
- , tabulate
-+,
- }:
- 
- python.pkgs.buildPythonApplication rec {
-   pname = "sbomnix";
--  version = "1.4.5";
-+  version = "1.6.1";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tiiuae";
--    repo = pname;
-+    repo = "sbomnix";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RxDFxVGivVBw2uhtzf231Q2HHTBFKSqGrknr2Es/ygM=";
-+    hash = "sha256-kPjCK9NEs3D0qFsSSVX6MYGKbwqeij0svTfzz5JC4qM=";
-+
-+    # Remove documentation as it contains references to nix store
-+    postFetch = ''
-+      rm -fr "$out"/doc
-+      find "$out" -name '*.md' ! -name "README.md" -exec rm -f '{}' \;
-+    '';
-   };
- 
--  makeWrapperArgs = [
--    "--prefix PATH : ${lib.makeBinPath [ coreutils curl gnugrep gnused gzip graphviz nix ]}"
--  ];
-+  postInstall = ''
-+    wrapProgram $out/bin/sbomnix \
-+      --prefix PATH : ${lib.makeBinPath [nix graphviz]}
-+    wrapProgram $out/bin/nixgraph \
-+      --prefix PATH : ${lib.makeBinPath [nix graphviz]}
-+    wrapProgram $out/bin/vulnxscan \
-+      --prefix PATH : ${lib.makeBinPath [grype nix vulnix]}
-+    wrapProgram $out/bin/nix_outdated \
-+      --prefix PATH : ${lib.makeBinPath [nix-visualize]}
-+    wrapProgram $out/bin/provenance \
-+      --prefix PATH : ${lib.makeBinPath [nix]}
-+  '';
-+
-+  nativeBuildInputs = [ setuptools ];
- 
-   propagatedBuildInputs = [
-+    beautifulsoup4
-     colorlog
-+    dfdiskcache
-     graphviz
-     numpy
-     packageurl-python
-+    packaging
-     pandas
-+    pyrate-limiter
-     requests
-+    requests-cache
-+    requests-ratelimiter
-     reuse
-     tabulate
-   ];
- 
-   pythonImportsCheck = [ "sbomnix" ];
-+  # Tests require network access
-+  doCheck = false;
- 
-   meta = with lib; {
--    description = "Generate SBOMs for nix targets";
-+    description = "Utilities to help with software supply chain challenges on nix targets";
-     homepage = "https://github.com/tiiuae/sbomnix";
-     license = with licenses; [ asl20 bsd3 cc-by-30 ];
-     maintainers = with maintainers; [ henrirosten jk ];
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299430
+base-commit: 2726f127c15a4cc9810843b96cad73c7eb39e443

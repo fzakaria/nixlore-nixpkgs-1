@@ -1,68 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] badchars: refactor
-Date: Wed, 27 Mar 2024 13:25:11 +0000
-Message-ID: <299494.patch.f97761e47b21@nixpkgs.nixlore.dev>
-In-Reply-To: <299494@nixpkgs.nixlore.dev>
-References: <299494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] duplicity: 0.8.23 -> 2.2.3
+Date: Wed, 27 Mar 2024 13:25:37 +0000
+Message-ID: <299405.rc1541104007@nixpkgs.nixlore.dev>
+In-Reply-To: <299405.rc1540570421@nixpkgs.nixlore.dev>
+References: <299405@nixpkgs.nixlore.dev> <299405.rc1540570421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299494/commits/f97761e47b21761b4cce6a14183a385b19c4168d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299405#discussion_r1541104007
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/badchars/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
+> @@ -80,51 +82,50 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+> -  #
+> -  # > OSError: out of pty devices
+> -  doCheck = !stdenv.isDarwin;
+> +  doCheck = true;
+> +
+> +  passthru = {
+> +    tests.version = testers.testVersion {
+> +      package = self;
 
-diff --git a/pkgs/tools/security/badchars/default.nix b/pkgs/tools/security/badchars/default.nix
-index a6e5666c189f..4c4d566c9074 100644
---- a/pkgs/tools/security/badchars/default.nix
-+++ b/pkgs/tools/security/badchars/default.nix
-@@ -1,33 +1,41 @@
- { lib
- , buildPythonApplication
- , fetchPypi
-+, python3
- }:
- 
--buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "badchars";
-   version = "0.4.0";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1xqki8qnfwl97d60xj69alyzwa1mnfbwki25j0vhvhb05varaxz2";
-+    hash = "sha256-4neV1S5gwQ03kEXEyZezNSj+PVXJyA5MO4lyZzGKE/c=";
-   };
- 
-   postPatch = ''
--    substituteInPlace setup.py --replace "argparse" ""
-+    substituteInPlace setup.py \
-+      --replace-fail "argparse" ""
-   '';
- 
-+  build-system = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-   # no tests are available and it can't be imported (it's only a script, not a module)
-   doCheck = false;
- 
-   meta = with lib; {
-     description = "HEX badchar generator for different programming languages";
--    mainProgram = "badchars";
-     longDescription = ''
-       A HEX bad char generator to instruct encoders such as shikata-ga-nai to
-       transform those to other chars.
-     '';
-     homepage = "https://github.com/cytopia/badchars";
-+    changelog = "https://github.com/cytopia/badchars/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "badchars";
-   };
- }
+Actually, on further investigation, there are some places that do something similar to this.  One recent one:
+
+https://github.com/ck3d/nixpkgs/blob/fe7b1a0628d4c20fdf54c6f0f1fd97488dd2f63f/pkgs/by-name/lo/local-ai/package.nix#L276
+
+That would presumably because `buildGoModule` has the same limitation.
+
+It should actually work for `override`, but not `overrideAttrs`.

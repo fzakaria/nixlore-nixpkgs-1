@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ithinuel" <ithinuel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] llvmPackages_18: init
-Date: Wed, 27 Mar 2024 19:55:52 +0000
-Message-ID: <296284.r1964606246@nixpkgs.nixlore.dev>
-In-Reply-To: <296284@nixpkgs.nixlore.dev>
-References: <296284@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_`TCLLIBPATH`_does_not_get_passed_to_git=E2=80=99s_gui_tools?= =?utf-8?q?_(gitk_&_git-gui).?=
+Date: Wed, 27 Mar 2024 23:50:14 +0000
+Message-ID: <296232.c2024165910@nixpkgs.nixlore.dev>
+In-Reply-To: <296232@nixpkgs.nixlore.dev>
+References: <296232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296284#pullrequestreview-1964606246
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296232#issuecomment-2024165910
+X-GitHub-Login: ithinuel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok. diffed 18 against git. looks good except for libcxx/default.nix.
-
-git/libcxx/default.nix is not correct and should be refreshed from the one from 18/libcxx/default.nix
-
-also noticed that 18/libcxx/default.nix is missing a flag (comment inline) so that should be added as well.
+I gave it a try but this might be too much for my limited understanding of nix at this time.

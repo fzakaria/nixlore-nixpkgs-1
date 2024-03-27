@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] httpy-cli: init at 1.1.0
-Date: Wed, 27 Mar 2024 10:13:26 +0000
-Message-ID: <291422.rc1540809784@nixpkgs.nixlore.dev>
-In-Reply-To: <291422.patch.2ef96f0ba025@nixpkgs.nixlore.dev>
-References: <291422@nixpkgs.nixlore.dev> <291422.patch.2ef96f0ba025@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 10:15:19 +0000
+Message-ID: <291422.rc1540812242@nixpkgs.nixlore.dev>
+In-Reply-To: <291422.rc1540809784@nixpkgs.nixlore.dev>
+References: <291422@nixpkgs.nixlore.dev> <291422.rc1540809784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291422#discussion_r1540809784
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291422#discussion_r1540812242
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    pname = "httpy-cli";
 > +    version = "1.1.0";
 
-You can reuse the `version` here.
+okay, but why not inheriting it?

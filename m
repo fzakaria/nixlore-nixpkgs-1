@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/systemd/initrd:_disable_emergency_mode_if?= =?utf-8?q?_there_are_no_actions_=E2=80=A6?=
-Date: Wed, 27 Mar 2024 10:20:25 +0000
-Message-ID: <297222.closed.1711534825@nixpkgs.nixlore.dev>
-In-Reply-To: <297222@nixpkgs.nixlore.dev>
-References: <297222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mkdocs-autolinks-plugin: init at 0.7.1
+Date: Wed, 27 Mar 2024 14:40:21 +0000
+Message-ID: <297453.r1963552677@nixpkgs.nixlore.dev>
+In-Reply-To: <297453@nixpkgs.nixlore.dev>
+References: <297453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297453#pullrequestreview-1963552677
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM, thanks.
+Welcome to nixpkgs!🎉
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

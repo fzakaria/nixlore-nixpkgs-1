@@ -1,26 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tomhoule" <tomhoule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.axis: format with nixfmt
-Date: Wed, 27 Mar 2024 07:22:20 +0000
-Message-ID: <299324.c2022110412@nixpkgs.nixlore.dev>
-In-Reply-To: <299324@nixpkgs.nixlore.dev>
-References: <299324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] backblaze-b2: skip broken tests causing build failure
+Date: Wed, 27 Mar 2024 07:22:31 +0000
+Message-ID: <299394.r1962495573@nixpkgs.nixlore.dev>
+In-Reply-To: <299394@nixpkgs.nixlore.dev>
+References: <299394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299324#issuecomment-2022110412
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299394#pullrequestreview-1962495573
+X-GitHub-Login: tomhoule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Looks good, it builds and seems to work fine. Thanks!
 
-- home-assistant-component-tests.axis
-
-  4 packages built:
-
-- python311Packages.axis
-- python311Packages.axis.dist
-- python312Packages.axis
-- python312Packages.axis.dist
+Reviewed-by: tomhoule <tomhoule@users.noreply.github.com>

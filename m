@@ -1,21 +1,18 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "melvyn2" <melvyn2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nsd: add multi-master-check and zonefiles-write options
-Date: Wed, 27 Mar 2024 12:01:13 +0000
-Message-ID: <290510.c2022599953@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 18:46:38 +0000
+Message-ID: <290510.c2023703912@nixpkgs.nixlore.dev>
 In-Reply-To: <290510@nixpkgs.nixlore.dev>
 References: <290510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290510#issuecomment-2022599953
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290510#issuecomment-2023703912
+X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this addition. I just randomly came across your PR, please feel free to ping me the next time so this does not sit around so long.
-
-Regarding `zonefiles-write`, from the documentation:
-
-> Write changed secondary zones to their zonefile every N seconds. If the zone (pattern) configuration has "" zonefile, it is not written. Zones that have received zone transfer updates are written to their zonefile. **Default is 0 (disabled) when there is a database, and 3600 (1 hour) when database is ""**. The database also commits zone transfer contents. You can configure it away from the default by putting the config statement for zone-files-write: after the database: statement in the config file.
-
-The database is always set to `database: "${stateDir}/var/nsd.db"` so 0 should be the default.
+NSD 4.8.0 removed the database option: https://github.com/NLnetLabs/nsd/releases/tag/NSD_4_8_0_REL
+Not sure why it's still in their documentation, but it doesn't serve any purpose anymore. I hadn't seen the database nixos option originally, but I might as well update this PR to remove it.
+I also assumed that ofBorg would ping maintainers, but it seems it didn't pick you up: https://gist.github.com/GrahamcOfBorg/9ed65edb3d030d04f2498cf8238dc64b
+Looks like I'll have to double check next time.

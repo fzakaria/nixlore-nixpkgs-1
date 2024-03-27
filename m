@@ -1,22 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_26: 1.26.14+k3s1 -> 1.26.15+k3s1
-Date: Wed, 27 Mar 2024 12:18:31 +0000
-Message-ID: <299422.c2022630040@nixpkgs.nixlore.dev>
-In-Reply-To: <299422@nixpkgs.nixlore.dev>
-References: <299422@nixpkgs.nixlore.dev>
+Subject: Use dbus broker per default
+Date: Wed, 27 Mar 2024 12:19:45 +0000
+Message-ID: <299476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299422#issuecomment-2022630040
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299476
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@euank This is market as pre-release:
+**Is your feature request related to a problem? Please describe.**
+Use dbus broker as default dbus implementation. Dbus broker is considered as a faster and more efficient dbus implementation that is fully compatible to normal dbus. Fedora did switch to dbus broker per default and afaik Arch too.
 
-![image](https://github.com/NixOS/nixpkgs/assets/5861043/042073ca-fcc3-4f60-bde9-71cd696989dc)
+**Describe the solution you'd like**
+Using dbus broker as default implementation.
 
-https://github.com/k3s-io/k3s/releases/tag/v1.26.15%2Bk3s1
+**Priorities**
 
-What do you think should be done about this?
-In case nothing. The update script needs to filter out what is `pre-release`.
+Add :+1: to [issues you find important](https://github.com/NixOS/nix/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299476

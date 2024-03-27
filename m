@@ -1,19 +1,28 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xgcc
-Date: Wed, 27 Mar 2024 21:35:38 +0000
-Message-ID: <299240.c2024032466@nixpkgs.nixlore.dev>
-In-Reply-To: <299240@nixpkgs.nixlore.dev>
-References: <299240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] duplicity: 0.8.23 -> 2.2.3
+Date: Wed, 27 Mar 2024 22:37:11 +0000
+Message-ID: <299405.c2024102753@nixpkgs.nixlore.dev>
+In-Reply-To: <299405@nixpkgs.nixlore.dev>
+References: <299405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299240#issuecomment-2024032466
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299405#issuecomment-2024102753
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you have enough RAM available when building it? It looks like the process might have been OOM killed.
+Result of `nixpkgs-review pr 299405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It's almost certainly an OOM. The login nodes have very limited RAM; I'll try again in an interactive session later.
+  10 packages built:
 
-Nix should definitely handle OOM errors as a special case though, as they are one of the few cases that will always break reproducability!
+- backblaze-b2
+- backblaze-b2.dist
+- deja-dup
+- duplicity
+- duplicity.dist
+- duply
+- python311Packages.b2sdk
+- python311Packages.b2sdk.dist
+- python312Packages.b2sdk
+- python312Packages.b2sdk.dist

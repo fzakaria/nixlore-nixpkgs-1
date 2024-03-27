@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.63.0 -> 1.66.2
-Date: Wed, 27 Mar 2024 18:52:06 +0000
-Message-ID: <299511.merged.1711565526@nixpkgs.nixlore.dev>
-In-Reply-To: <299511@nixpkgs.nixlore.dev>
-References: <299511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mousecape: move to by-name/mo
+Date: Wed, 27 Mar 2024 18:54:56 +0000
+Message-ID: <299537.merged.1711565696@nixpkgs.nixlore.dev>
+In-Reply-To: <299537@nixpkgs.nixlore.dev>
+References: <299537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299511
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299537
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0d999872bb314c56c34954dc1d0a2a62d1ed532.
+Merged into master as 893bfe0bec67fb3304209124ba1474bf74b41ae6.

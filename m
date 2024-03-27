@@ -1,8 +1,8 @@
 From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Enable irqbalance per default
-Date: Wed, 27 Mar 2024 17:36:41 +0000
-Message-ID: <299477.reopened.1711561001@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 17:36:43 +0000
+Message-ID: <299477.closed.1711561003@nixpkgs.nixlore.dev>
 In-Reply-To: <299477@nixpkgs.nixlore.dev>
 References: <299477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed as not planned.

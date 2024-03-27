@@ -1,17 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.11] expat: 2.5.0 -> 2.6.2
-Date: Tue, 26 Mar 2024 21:25:14 +0000
-Message-ID: <295859.c2021500588@nixpkgs.nixlore.dev>
-In-Reply-To: <295859@nixpkgs.nixlore.dev>
-References: <295859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bio-gappa: init at 0.8.4
+Date: Wed, 27 Mar 2024 06:14:23 +0000
+Message-ID: <295944.c2022039234@nixpkgs.nixlore.dev>
+In-Reply-To: <295944@nixpkgs.nixlore.dev>
+References: <295944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295859#issuecomment-2021500588
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295944#issuecomment-2022039234
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created #299306 to backport the patch for CVE-2024-28757.
+Result of `nixpkgs-review pr 295944` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The Ubuntu team has backport the fix for CVE-2023-52425 (see https://git.launchpad.net/ubuntu/+source/expat/commit/?id=2ec8b79e7283ce97b32bd722ef9799e9444b4ff5), I tried to apply the patch but it breaks the tests (test_return_ns_triplet, test_column_number_after_parse and test_default_current).
+  1 package built:
+
+- bio-gappa

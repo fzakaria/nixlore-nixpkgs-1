@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add moraxyc
-Date: Wed, 27 Mar 2024 05:47:17 +0000
-Message-ID: <299069.c2022001338@nixpkgs.nixlore.dev>
-In-Reply-To: <299069@nixpkgs.nixlore.dev>
-References: <299069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kaniko: 1.21.1 -> 1.22.0
+Date: Wed, 27 Mar 2024 06:44:15 +0000
+Message-ID: <299182.r1962437970@nixpkgs.nixlore.dev>
+In-Reply-To: <299182@nixpkgs.nixlore.dev>
+References: <299182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299069#issuecomment-2022001338
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299182#pullrequestreview-1962437970
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3703
+Diff and ofborg LGTM
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

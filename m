@@ -1,55 +1,46 @@
 From: "Daniel Baker" <daniel.n.baker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/28] Added documentation for the function that makes IPv4Address attrsets from an address and prefix length.
-Date: Wed, 27 Mar 2024 04:33:08 +0000
-Message-ID: <299409.patch.f5ab94e30215@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/28] Added more to the readme.
+Date: Wed, 27 Mar 2024 04:33:09 +0000
+Message-ID: <299409.patch.52eef004c81f@nixpkgs.nixlore.dev>
 In-Reply-To: <299409@nixpkgs.nixlore.dev>
 References: <299409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409/commits/f5ab94e3021569e35324b27cdb0995bf7dc8c088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409/commits/52eef004c81f283b796c4372819a46dc4bc7e468
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/network/internal.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+ lib/network/README.md | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/lib/network/internal.nix b/lib/network/internal.nix
-index ae54a7899a6e..4a811d776135 100644
---- a/lib/network/internal.nix
-+++ b/lib/network/internal.nix
-@@ -165,6 +165,32 @@ rec {
-         else
-           afterSlash;
+diff --git a/lib/network/README.md b/lib/network/README.md
+index 6f239caf07a0..ca6c93cf3f16 100644
+--- a/lib/network/README.md
++++ b/lib/network/README.md
+@@ -11,11 +11,20 @@ It should have the following properties.
+ - Safe: Throw early and helpful errors when mistakes are detected.
+ - Lazy: Only compute values when necessary.
  
-+    /**
-+      Given an IP address and prefix length, creates an attribute set of network parameters.
+-## Design descisions
+-
+ ## Tests
+ 
+-Tests are declared in the `tests` directory.
++Tests are declared in `tests.sh`.
 +
-+      # Example
++## Internal Representation
 +
-+      ```nix
-+      _makeIPv4 "192.168.0.1/24"
-+      => {
-+        address = "192.168.0.1";
-+        cidr = "192.168.0.1/24";
-+        prefixLength = "24";
-+        subnetMask = "255.255.255.0";
-+      }
-+      ```
++`IPv4Address`
 +
-+      # Type
++An attribute set with these values:
 +
-+      ```
-+      _makeIPv4 :: String -> IPv4Address
-+      ```
-+
-+      # Arguments
-+
-+      - [address] An IPv4 address.
-+      - [prefixLength] A prefix length.
-+    */
-     _makeIPv4 = address: prefixLength: {
-       cidr = concatStringsSep "/" [
-         address
++- `cidr`: A CIDR.
++- `address`: An IP address.
++- `prefixLength`: A prefix length.
++- `subnetMask`: A subnet mask.
+ 
+ ## Other implementations and references
+ 

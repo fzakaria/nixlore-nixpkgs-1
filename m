@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [23.11] Backport #298535: graphicsmagick: 1.3.39 -> 1.3.43
-Date: Wed, 27 Mar 2024 20:20:54 +0000
-Message-ID: <299388.c2023898822@nixpkgs.nixlore.dev>
-In-Reply-To: <299388@nixpkgs.nixlore.dev>
-References: <299388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reshape: fix compilation on Darwin
+Date: Wed, 27 Mar 2024 20:27:57 +0000
+Message-ID: <299323.r1964689625@nixpkgs.nixlore.dev>
+In-Reply-To: <299323@nixpkgs.nixlore.dev>
+References: <299323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299388#issuecomment-2023898822
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299323#pullrequestreview-1964689625
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1558
+Reviewed-by: iko-soy <iko-soy@users.noreply.github.com>

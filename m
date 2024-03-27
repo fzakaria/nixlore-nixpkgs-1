@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fantomas: 6.2.3 -> 6.3.0
-Date: Wed, 27 Mar 2024 14:09:23 +0000
-Message-ID: <299423.merged.1711548563@nixpkgs.nixlore.dev>
-In-Reply-To: <299423@nixpkgs.nixlore.dev>
-References: <299423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] FreeBSD: Use separate files for packages
+Date: Wed, 27 Mar 2024 14:09:44 +0000
+Message-ID: <299347.c2022868830@nixpkgs.nixlore.dev>
+In-Reply-To: <299347@nixpkgs.nixlore.dev>
+References: <299347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299423
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299347#issuecomment-2022868830
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e8d4e7ea03e694be98150248f974b11b40b7e60.
+Converted the rest of the packages now too (not just the ones @rhelmot did).

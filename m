@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.stdenv: drop curl from the bootstrap
-Date: Wed, 27 Mar 2024 02:04:07 +0000
-Message-ID: <296750.c2021786375@nixpkgs.nixlore.dev>
-In-Reply-To: <296750@nixpkgs.nixlore.dev>
-References: <296750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crunchy-cli: 3.2.5 -> 3.3.1
+Date: Wed, 27 Mar 2024 03:29:02 +0000
+Message-ID: <296699.merged.1711510142@nixpkgs.nixlore.dev>
+In-Reply-To: <296699@nixpkgs.nixlore.dev>
+References: <296699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296750#issuecomment-2021786375
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296699
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/darwin-updates-news/42249/3
+Merged into master as b07adff97cbe1f994715b987385ea94b20edbf22.

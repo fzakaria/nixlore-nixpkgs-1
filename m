@@ -1,162 +1,104 @@
 From: "Daniel Baker" <daniel.n.baker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/28] Added network tests into the library tests.
-Date: Wed, 27 Mar 2024 04:33:00 +0000
-Message-ID: <299409.patch.33747ae3851d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/28] Swapped the subnet mask function. Added tests for the new encode function.
+Date: Wed, 27 Mar 2024 04:33:01 +0000
+Message-ID: <299409.patch.5730535f52f7@nixpkgs.nixlore.dev>
 In-Reply-To: <299409@nixpkgs.nixlore.dev>
 References: <299409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409/commits/33747ae3851db53a69570e10476d92bb6716ba6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409/commits/5730535f52f72cd65264fc5b7a8582b9cb5c6c9a
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/tests/test-with-nix.nix | 123 ++++++++++++++++++------------------
- 1 file changed, 63 insertions(+), 60 deletions(-)
+ lib/network/internal.nix | 62 +++++++++++++++++++++++-----------------
+ 1 file changed, 36 insertions(+), 26 deletions(-)
 
-diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
-index 9d66b91cab42..df427181e7a2 100644
---- a/lib/tests/test-with-nix.nix
-+++ b/lib/tests/test-with-nix.nix
-@@ -1,12 +1,12 @@
- /**
-- * Instantiate the library tests for a given Nix version.
-- *
-- * IMPORTANT:
-- * This is used by the github.com/NixOS/nix CI.
-- *
-- * Try not to change the interface of this file, or if you need to, ping the
-- * Nix maintainers for help. Thank you!
-- */
-+  Instantiate the library tests for a given Nix version.
+diff --git a/lib/network/internal.nix b/lib/network/internal.nix
+index d6848d85b4b2..3631fbe1f04b 100644
+--- a/lib/network/internal.nix
++++ b/lib/network/internal.nix
+@@ -1,45 +1,55 @@
+ { lib }:
++let
++  inherit (lib)
++    concatStringsSep
++    elemAt
++    fold
++    foldl
++    genList
++    mod
++    range
++    reverseList
++    toInt
++    ;
 +
-+  IMPORTANT:
-+  This is used by the github.com/NixOS/nix CI.
-+
-+  Try not to change the interface of this file, or if you need to, ping the
-+  Nix maintainers for help. Thank you!
-+*/
++  pow =
++    base: exponent:
++    if exponent < 0 then
++      throw "lib.network.pow: Exponent cannot be negative."
++    else if exponent == 0 then
++      1
++    else
++      fold (x: y: y * base) base (range 2 exponent);
++in
  {
-   pkgs,
-   lib,
-@@ -14,63 +14,66 @@
-   nix,
- }:
+   ipv4 = rec {
+     _prefixToSubnetMask =
+-      prefix:
++      prefixLength:
+       let
+-        prefix' = lib.toInt prefix;
+-        numOctets = 4;
+-        octetBits = 8;
+-        octetMin = 0;
+-        octetMax = 255;
+-        # How many initial parts of the mask are full (=255)
+-        fullParts = prefix' / octetBits;
++        prefixLength' = toInt prefixLength;
+       in
+-      lib.concatMapStringsSep "." builtins.toString (
+-        lib.genList (
+-          idx:
+-          # Fill up initial full parts
+-          if idx < fullParts then
+-            octetMax
+-          # If we're above the first non-full part, fill with 0
+-          else if fullParts < idx then
+-            octetMin
+-          # First non-full part generation
+-          else
+-            _genPartialMask (lib.mod prefix' octetBits)
+-        ) numOctets
+-      );
++      _encode ((foldl (x: y: 2 * x + 1) 0 (range 1 prefixLength')) * (pow 2 (32 - prefixLength')));
  
--pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}" {
--  buildInputs = [
--    (import ./check-eval.nix)
--    (import ./maintainers.nix {
--      inherit pkgs;
--      lib = import ../.;
--    })
--    (import ./teams.nix {
--      inherit pkgs;
--      lib = import ../.;
--    })
--    (import ../path/tests {
--      inherit pkgs;
--    })
--  ];
--  nativeBuildInputs = [
--    nix
--    pkgs.gitMinimal
--  ] ++ lib.optional pkgs.stdenv.isLinux pkgs.inotify-tools;
--  strictDeps = true;
--} ''
--  datadir="${nix}/share"
--  export TEST_ROOT=$(pwd)/test-tmp
--  export HOME=$(mktemp -d)
--  export NIX_BUILD_HOOK=
--  export NIX_CONF_DIR=$TEST_ROOT/etc
--  export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
--  export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
--  export NIX_STATE_DIR=$TEST_ROOT/var/nix
--  export NIX_STORE_DIR=$TEST_ROOT/store
--  export PAGER=cat
--  cacheDir=$TEST_ROOT/binary-cache
-+pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
-+  {
-+    buildInputs = [
-+      (import ./check-eval.nix)
-+      (import ./maintainers.nix {
-+        inherit pkgs;
-+        lib = import ../.;
-+      })
-+      (import ./teams.nix {
-+        inherit pkgs;
-+        lib = import ../.;
-+      })
-+      (import ../path/tests { inherit pkgs; })
-+    ];
-+    nativeBuildInputs = [
-+      nix
-+      pkgs.gitMinimal
-+    ] ++ lib.optional pkgs.stdenv.isLinux pkgs.inotify-tools;
-+    strictDeps = true;
-+  }
-+  ''
-+    datadir="${nix}/share"
-+    export TEST_ROOT=$(pwd)/test-tmp
-+    export HOME=$(mktemp -d)
-+    export NIX_BUILD_HOOK=
-+    export NIX_CONF_DIR=$TEST_ROOT/etc
-+    export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
-+    export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
-+    export NIX_STATE_DIR=$TEST_ROOT/var/nix
-+    export NIX_STORE_DIR=$TEST_ROOT/store
-+    export PAGER=cat
-+    cacheDir=$TEST_ROOT/binary-cache
+-    _genPartialMask = n: if n == 0 then 0 else _genPartialMask (n - 1) / 2 + 128;
++    _encode =
++      num:
++      concatStringsSep "." (
++        map (x: toString (mod (num / x) 256)) (reverseList (genList (x: pow 2 (x * 8)) 4))
++      );
  
--  nix-store --init
-+    nix-store --init
+     _verifyPrefixLength =
+       splitCidr:
+       if (builtins.length splitCidr) == 1 then
+         "32"
+       else if (builtins.length splitCidr) == 2 then
+-        if lib.elemAt splitCidr 1 == "" then throw "no empty prefix" else lib.elemAt splitCidr 1
++        if elemAt splitCidr 1 == "" then
++          throw "lib.network: Got a CIDR with no prefix length."
++        else
++          elemAt splitCidr 1
+       else
+-        throw "bad stuff happened";
++        throw "lib.network: Could not verify prefix length.";
  
--  cp -r ${../.} lib
--  echo "Running lib/tests/modules.sh"
--  bash lib/tests/modules.sh
-+    cp -r ${../.} lib
-+    echo "Running lib/tests/modules.sh"
-+    bash lib/tests/modules.sh
- 
--  echo "Checking lib.version"
--  nix-instantiate lib -A version --eval || {
--    echo "lib.version does not evaluate when lib is isolated from the rest of the nixpkgs tree"
--    exit 1
--  }
-+    echo "Checking lib.version"
-+    nix-instantiate lib -A version --eval || {
-+      echo "lib.version does not evaluate when lib is isolated from the rest of the nixpkgs tree"
-+      exit 1
-+    }
-+
-+    echo "Running lib/tests/filesystem.sh"
-+    TEST_LIB=$PWD/lib bash lib/tests/filesystem.sh
- 
--  echo "Running lib/tests/filesystem.sh"
--  TEST_LIB=$PWD/lib bash lib/tests/filesystem.sh
-+    echo "Running lib/tests/sources.sh"
-+    TEST_LIB=$PWD/lib bash lib/tests/sources.sh
- 
--  echo "Running lib/tests/sources.sh"
--  TEST_LIB=$PWD/lib bash lib/tests/sources.sh
-+    echo "Running lib/fileset/tests.sh"
-+    TEST_LIB=$PWD/lib bash lib/fileset/tests.sh
- 
--  echo "Running lib/fileset/tests.sh"
--  TEST_LIB=$PWD/lib bash lib/fileset/tests.sh
-+    echo "Running lib/network/tests.sh"
-+    TEST_LIB=$PWD/lib bash lib/network/tests.sh
- 
--  echo "Running lib/tests/systems.nix"
--  [[ $(nix-instantiate --eval --strict lib/tests/systems.nix | tee /dev/stderr) == '[ ]' ]];
-+    echo "Running lib/tests/systems.nix"
-+    [[ $(nix-instantiate --eval --strict lib/tests/systems.nix | tee /dev/stderr) == '[ ]' ]];
- 
--  mkdir $out
--  echo success > $out/${nix.version}
--''
-+    mkdir $out
-+    echo success > $out/${nix.version}
-+  ''
+     _makeIPv4 = address: prefixLength: {
+-      cidr = lib.concatStringsSep "/" [
++      cidr = concatStringsSep "/" [
+         address
+         prefixLength
+       ];

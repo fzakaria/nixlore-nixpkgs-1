@@ -1,12 +1,12 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] discord-ptb: 0.0.102 -> 0.0.105
-Date: Wed, 27 Mar 2024 18:12:59 +0000
-Message-ID: <299552.patch.4f6f827c98a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] discord-development: 0.0.31 -> 0.0.39
+Date: Wed, 27 Mar 2024 18:13:00 +0000
+Message-ID: <299552.patch.810348fab3a6@nixpkgs.nixlore.dev>
 In-Reply-To: <299552@nixpkgs.nixlore.dev>
 References: <299552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299552/commits/4f6f827c98a6808ed9d55b76ef35902189ceaaa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299552/commits/810348fab3a624a36ea9c1f46751cc4ca41cad7e
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index d794156aa86c..c72acd3882b2 100644
+index c72acd3882b2..58bab558db74 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -7,9 +7,9 @@ let
+@@ -7,10 +7,10 @@ let
        canary = "0.0.326";
        development = "0.0.16";
      } else {
--      ptb = "0.0.102";
-       development = "0.0.31";
+-      development = "0.0.31";
        stable = "0.0.298";
-+      ptb = "0.0.105";
+       ptb = "0.0.105";
        canary = "0.0.451";
++      development = "0.0.39";
      };
    version = versions.${branch};
-@@ -39,7 +39,7 @@ let
+   srcs = rec {
+@@ -47,7 +47,7 @@ let
        };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
--        hash = "sha256-33x6M++EsRJXTbsC4BCa21Yz7cbAhsosPO1WqYq/lCY=";
-+        hash = "sha256-X5bYO1D5eWTYh22v4R274OhjTsVv70XCyrMqeRlt0Bo=";
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+-        hash = "sha256-He/9KH1oMyj9ofYSwHhdqm7jKDsvrGpPPjLED9fSq30=";
++        hash = "sha256-nZV9LK3eGpXK/2wQKJBn3K2Ud6uBk8aammkeE00rWx0=";
        };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
+     };
+     aarch64-darwin = x86_64-darwin;

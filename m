@@ -1,51 +1,162 @@
 From: "Daniel Baker" <daniel.n.baker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/28] Changed function name that ingests a cidr and converts it to an IPv4Address attrset. Specifying that it takes a string allows for other ingestion methods in the future.
-Date: Wed, 27 Mar 2024 04:33:10 +0000
-Message-ID: <299409.patch.0e3651b1ca29@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/28] Revert test-with-nix.nix back to original state.
+Date: Wed, 27 Mar 2024 04:33:11 +0000
+Message-ID: <299409.patch.ab3707a7ff56@nixpkgs.nixlore.dev>
 In-Reply-To: <299409@nixpkgs.nixlore.dev>
 References: <299409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409/commits/0e3651b1ca290004facb2e8dbd466a96d09f0dfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409/commits/ab3707a7ff56e968b4dcb98ab5297714235d0efd
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/network/default.nix | 2 +-
- lib/network/tests.sh    | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ lib/tests/test-with-nix.nix | 123 ++++++++++++++++++------------------
+ 1 file changed, 60 insertions(+), 63 deletions(-)
 
-diff --git a/lib/network/default.nix b/lib/network/default.nix
-index 4e9d5815bce4..28715b9029b4 100644
---- a/lib/network/default.nix
-+++ b/lib/network/default.nix
-@@ -4,7 +4,7 @@ let
- in
+diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
+index df427181e7a2..9d66b91cab42 100644
+--- a/lib/tests/test-with-nix.nix
++++ b/lib/tests/test-with-nix.nix
+@@ -1,12 +1,12 @@
+ /**
+-  Instantiate the library tests for a given Nix version.
+-
+-  IMPORTANT:
+-  This is used by the github.com/NixOS/nix CI.
+-
+-  Try not to change the interface of this file, or if you need to, ping the
+-  Nix maintainers for help. Thank you!
+-*/
++ * Instantiate the library tests for a given Nix version.
++ *
++ * IMPORTANT:
++ * This is used by the github.com/NixOS/nix CI.
++ *
++ * Try not to change the interface of this file, or if you need to, ping the
++ * Nix maintainers for help. Thank you!
++ */
  {
-   ipv4 = {
--    fromCidr =
-+    fromCidrString =
-       cidr:
-       let
-         splitCidr = lib.splitString "/" cidr;
-diff --git a/lib/network/tests.sh b/lib/network/tests.sh
-index 2da3ffbfea29..3382d8edabfa 100755
---- a/lib/network/tests.sh
-+++ b/lib/network/tests.sh
-@@ -100,10 +100,10 @@ expectFailure() {
+   pkgs,
+   lib,
+@@ -14,66 +14,63 @@
+   nix,
+ }:
  
+-pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}"
+-  {
+-    buildInputs = [
+-      (import ./check-eval.nix)
+-      (import ./maintainers.nix {
+-        inherit pkgs;
+-        lib = import ../.;
+-      })
+-      (import ./teams.nix {
+-        inherit pkgs;
+-        lib = import ../.;
+-      })
+-      (import ../path/tests { inherit pkgs; })
+-    ];
+-    nativeBuildInputs = [
+-      nix
+-      pkgs.gitMinimal
+-    ] ++ lib.optional pkgs.stdenv.isLinux pkgs.inotify-tools;
+-    strictDeps = true;
+-  }
+-  ''
+-    datadir="${nix}/share"
+-    export TEST_ROOT=$(pwd)/test-tmp
+-    export HOME=$(mktemp -d)
+-    export NIX_BUILD_HOOK=
+-    export NIX_CONF_DIR=$TEST_ROOT/etc
+-    export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
+-    export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
+-    export NIX_STATE_DIR=$TEST_ROOT/var/nix
+-    export NIX_STORE_DIR=$TEST_ROOT/store
+-    export PAGER=cat
+-    cacheDir=$TEST_ROOT/binary-cache
++pkgs.runCommand "nixpkgs-lib-tests-nix-${nix.version}" {
++  buildInputs = [
++    (import ./check-eval.nix)
++    (import ./maintainers.nix {
++      inherit pkgs;
++      lib = import ../.;
++    })
++    (import ./teams.nix {
++      inherit pkgs;
++      lib = import ../.;
++    })
++    (import ../path/tests {
++      inherit pkgs;
++    })
++  ];
++  nativeBuildInputs = [
++    nix
++    pkgs.gitMinimal
++  ] ++ lib.optional pkgs.stdenv.isLinux pkgs.inotify-tools;
++  strictDeps = true;
++} ''
++  datadir="${nix}/share"
++  export TEST_ROOT=$(pwd)/test-tmp
++  export HOME=$(mktemp -d)
++  export NIX_BUILD_HOOK=
++  export NIX_CONF_DIR=$TEST_ROOT/etc
++  export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
++  export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
++  export NIX_STATE_DIR=$TEST_ROOT/var/nix
++  export NIX_STORE_DIR=$TEST_ROOT/store
++  export PAGER=cat
++  cacheDir=$TEST_ROOT/binary-cache
  
- # Test basic cases for ingesting a CIDR string.
--expectEqual '(ipv4.fromCidr "192.168.0.1/24").cidr' '"192.168.0.1/24"'
--expectEqual '(ipv4.fromCidr "192.168.0.1/24").address' '"192.168.0.1"'
--expectEqual '(ipv4.fromCidr "192.168.0.1/24").prefixLength' '"24"'
--expectEqual '(ipv4.fromCidr "192.168.0.1/24").subnetMask' '"255.255.255.0"'
-+expectEqual '(ipv4.fromCidrString "192.168.0.1/24").cidr' '"192.168.0.1/24"'
-+expectEqual '(ipv4.fromCidrString "192.168.0.1/24").address' '"192.168.0.1"'
-+expectEqual '(ipv4.fromCidrString "192.168.0.1/24").prefixLength' '"24"'
-+expectEqual '(ipv4.fromCidrString "192.168.0.1/24").subnetMask' '"255.255.255.0"'
+-    nix-store --init
++  nix-store --init
  
- # Test pow function
- expectEqual 'internal.common.pow 2 0' '1'
+-    cp -r ${../.} lib
+-    echo "Running lib/tests/modules.sh"
+-    bash lib/tests/modules.sh
++  cp -r ${../.} lib
++  echo "Running lib/tests/modules.sh"
++  bash lib/tests/modules.sh
+ 
+-    echo "Checking lib.version"
+-    nix-instantiate lib -A version --eval || {
+-      echo "lib.version does not evaluate when lib is isolated from the rest of the nixpkgs tree"
+-      exit 1
+-    }
+-
+-    echo "Running lib/tests/filesystem.sh"
+-    TEST_LIB=$PWD/lib bash lib/tests/filesystem.sh
++  echo "Checking lib.version"
++  nix-instantiate lib -A version --eval || {
++    echo "lib.version does not evaluate when lib is isolated from the rest of the nixpkgs tree"
++    exit 1
++  }
+ 
+-    echo "Running lib/tests/sources.sh"
+-    TEST_LIB=$PWD/lib bash lib/tests/sources.sh
++  echo "Running lib/tests/filesystem.sh"
++  TEST_LIB=$PWD/lib bash lib/tests/filesystem.sh
+ 
+-    echo "Running lib/fileset/tests.sh"
+-    TEST_LIB=$PWD/lib bash lib/fileset/tests.sh
++  echo "Running lib/tests/sources.sh"
++  TEST_LIB=$PWD/lib bash lib/tests/sources.sh
+ 
+-    echo "Running lib/network/tests.sh"
+-    TEST_LIB=$PWD/lib bash lib/network/tests.sh
++  echo "Running lib/fileset/tests.sh"
++  TEST_LIB=$PWD/lib bash lib/fileset/tests.sh
+ 
+-    echo "Running lib/tests/systems.nix"
+-    [[ $(nix-instantiate --eval --strict lib/tests/systems.nix | tee /dev/stderr) == '[ ]' ]];
++  echo "Running lib/tests/systems.nix"
++  [[ $(nix-instantiate --eval --strict lib/tests/systems.nix | tee /dev/stderr) == '[ ]' ]];
+ 
+-    mkdir $out
+-    echo success > $out/${nix.version}
+-  ''
++  mkdir $out
++  echo success > $out/${nix.version}
++''

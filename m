@@ -1,17 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: CUDA reformat with `nixfmt-rfc-style`
-Date: Wed, 27 Mar 2024 21:50:20 +0000
-Message-ID: <299578.c2024051615@nixpkgs.nixlore.dev>
-In-Reply-To: <299578@nixpkgs.nixlore.dev>
-References: <299578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wio: unstable-2023-11-23 -> unstable-2024-03-23
+Date: Wed, 27 Mar 2024 21:52:29 +0000
+Message-ID: <299587.c2024054191@nixpkgs.nixlore.dev>
+In-Reply-To: <299587@nixpkgs.nixlore.dev>
+References: <299587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578#issuecomment-2024051615
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299587#issuecomment-2024054191
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing this @ConnorBaker ! I'm a fan of all things automated formatting. 
-
-How will we enforce this formatting standard in future PRs? Once things are all pretty and pristine after this PR, what's to stop someone from unknowingly breaking formatting in a subsequent PR?
+@NixOS/nixpkgs-merge-bot merge

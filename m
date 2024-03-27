@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [23.11] Backport #298535: graphicsmagick: 1.3.39 -> 1.3.43
-Date: Wed, 27 Mar 2024 21:34:47 +0000
-Message-ID: <299388.merged.1711575287@nixpkgs.nixlore.dev>
-In-Reply-To: <299388@nixpkgs.nixlore.dev>
-References: <299388@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xgcc
+Date: Wed, 27 Mar 2024 21:35:38 +0000
+Message-ID: <299240.c2024032466@nixpkgs.nixlore.dev>
+In-Reply-To: <299240@nixpkgs.nixlore.dev>
+References: <299240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299388
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299240#issuecomment-2024032466
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as cbda9ba24018ecac3252f6a20ac9a19b774bc104.
+> Did you have enough RAM available when building it? It looks like the process might have been OOM killed.
+
+It's almost certainly an OOM. The login nodes have very limited RAM; I'll try again in an interactive session later.
+
+Nix should definitely handle OOM errors as a special case though, as they are one of the few cases that will always break reproducability!

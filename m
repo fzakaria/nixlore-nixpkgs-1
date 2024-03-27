@@ -1,75 +1,52 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] workflows/check-nix-format.yml: init
-Date: Wed, 27 Mar 2024 20:27:41 +0000
-Message-ID: <299578.patch.d94495d5bccd@nixpkgs.nixlore.dev>
-In-Reply-To: <299578@nixpkgs.nixlore.dev>
-References: <299578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
+Date: Wed, 27 Mar 2024 20:27:58 +0000
+Message-ID: <299579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578/commits/d94495d5bccd3d7ae510ea51ff178d929921e731
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/check-nix-format.yml | 50 ++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 .github/workflows/check-nix-format.yml
+## Description of changes
 
-diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-new file mode 100644
-index 000000000000..368d9568c80a
---- /dev/null
-+++ b/.github/workflows/check-nix-format.yml
-@@ -0,0 +1,50 @@
-+# This file was copied mostly from check-maintainers-sorted.yaml.
-+# NOTE: Formatting with the RFC-style nixfmt command is not yet stable. See
-+# https://github.com/NixOS/rfcs/pull/166.
-+# Because of this, this action is not yet enabled for all files -- only for
-+# those who have opted in.
-+name: Check that Nix files are formatted
-+
-+on:
-+  pull_request_target:
-+permissions:
-+  contents: read
-+
-+jobs:
-+  nixos:
-+    runs-on: ubuntu-latest
-+    if: github.repository_owner == 'NixOS'
-+    steps:
-+      - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633 # v4.1.2
-+        with:
-+          # pull_request_target checks out the base branch by default
-+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
-+      - uses: cachix/install-nix-action@8887e596b4ee1134dae06b98d573bd674693f47c # v26
-+        with:
-+          # explicitly enable sandbox
-+          extra_nix_config: sandbox = true
-+      - name: Install nixfmt
-+        run: nix-env -f default.nix -iAP nixfmt-rfc-style
-+      - name: Check that Nix files are formatted according to the RFC style
-+        # Each environment variable beginning with NIX_FMT_PATHS_ is a list of
-+        # paths to check with nixfmt.
-+        env:
-+          # Format paths related to the Nixpkgs CUDA ecosystem.
-+          NIX_FMT_PATHS_CUDA: |
-+            pkgs/development/cuda-modules
-+            pkgs/test/cuda
-+            pkgs/top-level/cuda-packages.nix
-+        # Iterate over all environment variables beginning with NIX_FMT_PATHS_.
-+        run: |
-+          for env_var in "${!NIX_FMT_PATHS_@}"; do
-+            readarray -t paths <<< "${!env_var}"
-+            if [[ "${paths[*]}" == "" ]]; then
-+              echo "Error: $env_var is empty."
-+              exit 1
-+            fi
-+            echo "Checking paths: ${paths[@]}"
-+            if ! nixfmt --check "${paths[@]}"; then
-+              echo "Error: nixfmt failed."
-+              exit 1
-+            fi
-+          done
+Initial package for Papers : https://gitlab.gnome.org/GNOME/Incubator/papers
+This is a replacement of the evince pdf viewer with a new GTK4/Libadwaita UI written in rust.
+
+This was proposed as "good to have" in the next gnome-46 release, see #291339 
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299579
+base-commit: 20d23bf9b180bbedd067d685f8f5493a0d3ee3f5

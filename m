@@ -1,49 +1,112 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "Radik Islamov" <vizid1337@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.bases: init at 0.3.0
-Date: Wed, 27 Mar 2024 15:30:28 +0000
-Message-ID: <299522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.bases: init at 0.3.0
+Date: Wed, 27 Mar 2024 15:30:29 +0000
+Message-ID: <299522.patch.7ca999bdb1f8@nixpkgs.nixlore.dev>
+In-Reply-To: <299522@nixpkgs.nixlore.dev>
+References: <299522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299522/commits/7ca999bdb1f89181647079d499db889021d31549
 X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-A Python library for general Base-N encodings.
-https://github.com/hashberg-io/bases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/bases/default.nix          | 73 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bases/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299522
-base-commit: e280a0f1ae1b311472da8998a08b4f1e3959094e
+diff --git a/pkgs/development/python-modules/bases/default.nix b/pkgs/development/python-modules/bases/default.nix
+new file mode 100644
+index 000000000000..9c25ffaa63f8
+--- /dev/null
++++ b/pkgs/development/python-modules/bases/default.nix
+@@ -0,0 +1,73 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++, pytestCheckHook
++
++, pythonOlder
++
++, setuptools
++, wheel
++, setuptools-scm
++
++  # for tests
++, base58
++
++, typing-extensions
++, typing-validation
++}:
++
++buildPythonPackage rec {
++  pname = "bases";
++  version = "0.3.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "hashberg-io";
++    repo = "bases";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-CRXVxT9uYud1CKRcdRAD0OX5sTAttrUO9E4BaavTe6A=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++    setuptools-scm
++  ];
++
++  dependencies = [
++    typing-extensions
++    typing-validation
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    base58
++  ];
++
++  pythonImportsCheck = [
++    "bases"
++    "bases.alphabet"
++    "bases.alphabet.abstract"
++    "bases.alphabet.range_alphabet"
++    "bases.alphabet.string_alphabet"
++    "bases.encoding"
++    "bases.encoding.base"
++    "bases.encoding.block"
++    "bases.encoding.errors"
++    "bases.encoding.fixchar"
++    "bases.encoding.simple"
++    "bases.encoding.zeropad"
++    "bases.random"
++  ];
++
++  meta = {
++    description = "Python library for general Base-N encodings";
++    homepage = "https://github.com/hashberg-io/bases";
++    changelog = "https://github.com/hashberg-io/bases/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vizid ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 920fa8ce3eb3..19e1ea5b318c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1390,6 +1390,8 @@ self: super: with self; {
+ 
+   basemap-data = callPackage ../development/python-modules/basemap-data { };
+ 
++  bases = callPackage ../development/python-modules/bases { };
++
+   bash-kernel = callPackage ../development/python-modules/bash-kernel { };
+ 
+   bashlex = callPackage ../development/python-modules/bashlex { };

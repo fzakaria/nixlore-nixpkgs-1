@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] advantagescope: init at 3.2.0
-Date: Wed, 27 Mar 2024 06:03:55 +0000
-Message-ID: <294440.c2022023243@nixpkgs.nixlore.dev>
-In-Reply-To: <294440@nixpkgs.nixlore.dev>
-References: <294440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: 7.0.0 -> 7.2.1, -beta: 6.44.0-beta.1 -> 7.3.0-beta.1
+Date: Wed, 27 Mar 2024 18:45:52 +0000
+Message-ID: <294148.c2023702669@nixpkgs.nixlore.dev>
+In-Reply-To: <294148@nixpkgs.nixlore.dev>
+References: <294148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294440#issuecomment-2022023243
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294148#issuecomment-2023702669
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- advantagescope
+`nixosTests.signal-desktop` hangs at `waiting for File Edit View Window Help to appear on screen`, but this is also the case on release-23.11: https://hydra.nixos.org/build/254321770. I tested it manually and it seems to open successfully.

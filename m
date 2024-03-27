@@ -1,17 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: auto-detect native version and patch file-events
-Date: Wed, 27 Mar 2024 19:34:16 +0000
-Message-ID: <277721.r1964579322@nixpkgs.nixlore.dev>
-In-Reply-To: <277721@nixpkgs.nixlore.dev>
-References: <277721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: put tests into passthru
+Date: Wed, 27 Mar 2024 21:28:09 +0000
+Message-ID: <277579.c2024021864@nixpkgs.nixlore.dev>
+In-Reply-To: <277579@nixpkgs.nixlore.dev>
+References: <277579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277721#pullrequestreview-1964579322
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277579#issuecomment-2024021864
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1559

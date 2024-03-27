@@ -1,10 +1,10 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: stardustxr-server
-Date: Wed, 27 Mar 2024 21:24:49 +0000
-Message-ID: <299584@nixpkgs.nixlore.dev>
+Subject: Package request: libstardustxr
+Date: Wed, 27 Mar 2024 21:25:28 +0000
+Message-ID: <299585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299585
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Stardust XR (informally known as Stardust) is an XR display server for Linux-bas
 **Metadata**
 
 * homepage URL: https://stardustxr.org/
-* source URL: https://github.com/StardustXR/server
+* source URL: https://github.com/StardustXR/core
 * license: gpl2+
 * platforms: linux
 
@@ -29,4 +29,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/299584
+GitHub: https://github.com/NixOS/nixpkgs/issues/299585

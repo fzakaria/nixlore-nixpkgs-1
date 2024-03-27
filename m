@@ -1,21 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep{,-core}: 1.63.0 -> 1.66.2
-Date: Wed, 27 Mar 2024 15:14:13 +0000
-Message-ID: <299511.c2023027877@nixpkgs.nixlore.dev>
-In-Reply-To: <299511@nixpkgs.nixlore.dev>
-References: <299511@nixpkgs.nixlore.dev>
+Subject: Re: Use dbus broker per default
+Date: Wed, 27 Mar 2024 15:18:45 +0000
+Message-ID: <299476.c2023037680@nixpkgs.nixlore.dev>
+In-Reply-To: <299476@nixpkgs.nixlore.dev>
+References: <299476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299511#issuecomment-2023027877
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299476#issuecomment-2023037680
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299511` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Fedora did switch to fbus broker per default
 
-  3 packages built:
+https://fedoraproject.org/wiki/Changes/DbusBrokerAsTheDefaultDbusImplementation
 
-- semgrep
-- semgrep-core
-- semgrep.dist
+> and afaik Arch too.
+
+https://archlinux.org/news/making-dbus-broker-our-default-d-bus-daemon/
+
+And I've also been using it for a while.

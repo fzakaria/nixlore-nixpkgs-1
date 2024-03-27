@@ -1,15 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] graphviz: 9.0.0 -> 10.0.1
-Date: Wed, 27 Mar 2024 15:09:55 +0000
-Message-ID: <299520.c2023018660@nixpkgs.nixlore.dev>
-In-Reply-To: <299520@nixpkgs.nixlore.dev>
-References: <299520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.plotnine: 0.13.2 -> 0.13.3
+Date: Wed, 27 Mar 2024 15:10:12 +0000
+Message-ID: <299519.c2023019285@nixpkgs.nixlore.dev>
+In-Reply-To: <299519@nixpkgs.nixlore.dev>
+References: <299519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299520#issuecomment-2023018660
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299519#issuecomment-2023019285
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor @7c6f434c I requested this backport because of https://github.com/NixOS/nixpkgs/pull/299388 - it requires a PDF file that does not exist yet.
+Result of `nixpkgs-review pr 299519` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+
+  6 packages built:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist

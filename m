@@ -1,15 +1,17 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dxvk broken: missing libmcfgthread-1.dll, stack overflow while initializing
-Date: Wed, 27 Mar 2024 14:44:50 +0000
-Message-ID: <283642.c2022955421@nixpkgs.nixlore.dev>
-In-Reply-To: <283642@nixpkgs.nixlore.dev>
-References: <283642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
+Date: Wed, 27 Mar 2024 22:12:48 +0000
+Message-ID: <284010.c2024078959@nixpkgs.nixlore.dev>
+In-Reply-To: <284010@nixpkgs.nixlore.dev>
+References: <284010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283642#issuecomment-2022955421
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-2024078959
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should avoid using mcfgthread altogether for i686.
+> There we go.
+
+Would you advise me to go ahead and dump this snippet in the derivation ?

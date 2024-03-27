@@ -1,46 +1,51 @@
 From: "Daniel Baker" <daniel.n.baker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] Added more to the readme.
-Date: Wed, 27 Mar 2024 04:33:09 +0000
-Message-ID: <299409.patch.52eef004c81f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] Changed function name that ingests a cidr and converts it to an IPv4Address attrset. Specifying that it takes a string allows for other ingestion methods in the future.
+Date: Wed, 27 Mar 2024 04:33:10 +0000
+Message-ID: <299409.patch.0e3651b1ca29@nixpkgs.nixlore.dev>
 In-Reply-To: <299409@nixpkgs.nixlore.dev>
 References: <299409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409/commits/52eef004c81f283b796c4372819a46dc4bc7e468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409/commits/0e3651b1ca290004facb2e8dbd466a96d09f0dfd
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/network/README.md | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ lib/network/default.nix | 2 +-
+ lib/network/tests.sh    | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/lib/network/README.md b/lib/network/README.md
-index 6f239caf07a0..ca6c93cf3f16 100644
---- a/lib/network/README.md
-+++ b/lib/network/README.md
-@@ -11,11 +11,20 @@ It should have the following properties.
- - Safe: Throw early and helpful errors when mistakes are detected.
- - Lazy: Only compute values when necessary.
+diff --git a/lib/network/default.nix b/lib/network/default.nix
+index 4e9d5815bce4..28715b9029b4 100644
+--- a/lib/network/default.nix
++++ b/lib/network/default.nix
+@@ -4,7 +4,7 @@ let
+ in
+ {
+   ipv4 = {
+-    fromCidr =
++    fromCidrString =
+       cidr:
+       let
+         splitCidr = lib.splitString "/" cidr;
+diff --git a/lib/network/tests.sh b/lib/network/tests.sh
+index 2da3ffbfea29..3382d8edabfa 100755
+--- a/lib/network/tests.sh
++++ b/lib/network/tests.sh
+@@ -100,10 +100,10 @@ expectFailure() {
  
--## Design descisions
--
- ## Tests
  
--Tests are declared in the `tests` directory.
-+Tests are declared in `tests.sh`.
-+
-+## Internal Representation
-+
-+`IPv4Address`
-+
-+An attribute set with these values:
-+
-+- `cidr`: A CIDR.
-+- `address`: An IP address.
-+- `prefixLength`: A prefix length.
-+- `subnetMask`: A subnet mask.
+ # Test basic cases for ingesting a CIDR string.
+-expectEqual '(ipv4.fromCidr "192.168.0.1/24").cidr' '"192.168.0.1/24"'
+-expectEqual '(ipv4.fromCidr "192.168.0.1/24").address' '"192.168.0.1"'
+-expectEqual '(ipv4.fromCidr "192.168.0.1/24").prefixLength' '"24"'
+-expectEqual '(ipv4.fromCidr "192.168.0.1/24").subnetMask' '"255.255.255.0"'
++expectEqual '(ipv4.fromCidrString "192.168.0.1/24").cidr' '"192.168.0.1/24"'
++expectEqual '(ipv4.fromCidrString "192.168.0.1/24").address' '"192.168.0.1"'
++expectEqual '(ipv4.fromCidrString "192.168.0.1/24").prefixLength' '"24"'
++expectEqual '(ipv4.fromCidrString "192.168.0.1/24").subnetMask' '"255.255.255.0"'
  
- ## Other implementations and references
- 
+ # Test pow function
+ expectEqual 'internal.common.pow 2 0' '1'

@@ -1,27 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 5.3.0 -> 5.4.0
-Date: Wed, 27 Mar 2024 09:53:11 +0000
-Message-ID: <299441.rc1540777731@nixpkgs.nixlore.dev>
-In-Reply-To: <299441.rc1540753851@nixpkgs.nixlore.dev>
-References: <299441@nixpkgs.nixlore.dev> <299441.rc1540753851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luadbi-mysql: mark as broken
+Date: Wed, 27 Mar 2024 09:53:39 +0000
+Message-ID: <299449.c2022346751@nixpkgs.nixlore.dev>
+In-Reply-To: <299449@nixpkgs.nixlore.dev>
+References: <299449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299441#discussion_r1540777731
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299449#issuecomment-2022346751
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
-> @@ -55,14 +55,14 @@ python3Packages.buildPythonPackage rec {
-> [...]
->      description = "Command line tool for configuring any YubiKey over all USB transports";
->  
-> -    license = licenses.bsd2;
-> -    platforms = platforms.unix;
-> -    maintainers = with maintainers; [ benley lassulus pinpox nickcao ];
-> +    license = lib.licenses.bsd2;
-> +    platforms = lib.platforms.unix;
-> +    maintainers = with lib.maintainers; [ benley lassulus pinpox nickcao ];
-
-Sure thing, @pinpox, thanks for asking; always helpful to re-validate best-practices that were picked up somewhere in the fast paced development of nixpkgs 🙂
+I tried to build it and it fails saying it can't find luadbi
+```
+ > ++ luarocks make --deps-mode=all --tree=/nix/store/fx0g1vw1hqgrx73ah8w2i64sn072zhpm-lua5.1-luadbi-mysql-0.7.2-1 /build/luadbi-mysql-0.7.2-1.rockspec
+       > Missing dependencies for luadbi-mysql 0.7.2-1:
+       >    luadbi 0.7.2 (not installed)
+       >
+       > luadbi-mysql 0.7.2-1 depends on lua >= 5.1, < 5.4 (5.1-1 provided by VM: success)
+       > luadbi-mysql 0.7.2-1 depends on luadbi 0.7.2 (not installed)
+       > mkdir: cannot create directory '/homeless-shelter': Permission denied
+       > Warning: Failed searching manifest: Failed downloading https://luarocks.org/manifest-5.1 - failed downloading https://luarocks.org/manifest-5.1
+       > Warning: Failed searching manifest: Failed downloading https://raw.githubusercontent.com/rocks-moonscript-org/moonrocks-mirror/master/manifest-5.1 - failed downloading https://raw.githubusercontent.com/rocks-moonscript-org/moonrocks-mirror/master/manifest-5.1
+```
+which is listed among the dependencies so sthg fishy is at play here. I will try to have a look to fix it rather than marking it as broken

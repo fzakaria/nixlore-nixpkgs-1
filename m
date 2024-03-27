@@ -1,29 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.plotnine: 0.13.2 -> 0.13.3
-Date: Wed, 27 Mar 2024 15:24:38 +0000
-Message-ID: <299519.c2023051408@nixpkgs.nixlore.dev>
-In-Reply-To: <299519@nixpkgs.nixlore.dev>
-References: <299519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.wakatime-fish: 0.0.3 -> 0.0.5
+Date: Wed, 27 Mar 2024 15:25:39 +0000
+Message-ID: <299493.r1963691486@nixpkgs.nixlore.dev>
+In-Reply-To: <299493@nixpkgs.nixlore.dev>
+References: <299493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299519#issuecomment-2023051408
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299493#pullrequestreview-1963691486
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299519` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages marked as broken and skipped:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-
-  4 packages built:
-
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+Reviewed-by: ocfox <ocfox@users.noreply.github.com>

@@ -1,51 +1,32 @@
-From: "podocarp" <podocarp@users.noreply.github.com>
+From: "jxd" <xdjiaxd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitea-actions-runner: add config to register task
-Date: Wed, 27 Mar 2024 04:27:52 +0000
-Message-ID: <299408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] init
+Date: Wed, 27 Mar 2024 04:27:53 +0000
+Message-ID: <299408.patch.88d183af8555@nixpkgs.nixlore.dev>
+In-Reply-To: <299408@nixpkgs.nixlore.dev>
+References: <299408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299408/commits/88d183af8555f34169d8214350b234dc45606e78
 X-GitHub-Login: podocarp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Just adds the config file to the runner when calling `register`. Their [documentation](https://gitea.com/gitea/act_runner) states that you can do this, and I thought it was natural for the config to be used across both tasks. One scenario I encountered is `insecure = true` to skip TLS verification: if the config was not passed to register, it would fail.
-
-## Things done
-
-I don't think this changes much, I've just rebuilt and checked that it works.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/continuous-integration/gitea-actions-runner.nix   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299408
-base-commit: a1c35e4d43c38342583c393ad647da6851fdf6d7
+diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
+index 06f0da3451a6..fa26ab3ecd22 100644
+--- a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
+@@ -236,7 +236,8 @@ in
+                   --instance ${escapeShellArg instance.url} \
+                   --token "$TOKEN" \
+                   --name ${escapeShellArg instance.name} \
+-                  --labels ${escapeShellArg (concatStringsSep "," instance.labels)}
++                  --labels ${escapeShellArg (concatStringsSep "," instance.labels)} \
++                  --config ${configFile}
+ 
+                 # and write back the configured labels
+                 echo "$LABELS_WANTED" > "$LABELS_FILE"

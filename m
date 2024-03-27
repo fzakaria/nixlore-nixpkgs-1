@@ -1,45 +1,53 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgres-lsp: unstable-2024-01-11 -> 0-unstable-2024-03-24
-Date: Wed, 27 Mar 2024 07:34:13 +0000
-Message-ID: <299432.patch.2b7d08ce8934@nixpkgs.nixlore.dev>
-In-Reply-To: <299432@nixpkgs.nixlore.dev>
-References: <299432@nixpkgs.nixlore.dev>
+Subject: hyprland: `xwayland` is still a dependency with `programs.hyprland.xwayland.enable = false;`
+Date: Wed, 27 Mar 2024 07:34:52 +0000
+Message-ID: <299433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299432/commits/2b7d08ce89348d24977a4e0d8fd4fdeb99117b72
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299433
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/supabase/postgres_lsp/compare/bbc24cc541cd1619997193ed81ad887252c7e467...43ca9b675cb152ca7f38cfa6aff6dd2131dfa9a2
----
- .../tools/language-servers/postgres-lsp/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Describe the bug
+`xwayland` is still a dependency when setting the following:
+```
+  programs.hyprland = {
+    enable = true;
+    xwayland.enable = false;
+  };
+```
+The dependency is:
 
-diff --git a/pkgs/development/tools/language-servers/postgres-lsp/default.nix b/pkgs/development/tools/language-servers/postgres-lsp/default.nix
-index 6f9e41cb3c86..33855391ea5a 100644
---- a/pkgs/development/tools/language-servers/postgres-lsp/default.nix
-+++ b/pkgs/development/tools/language-servers/postgres-lsp/default.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "postgres-lsp";
--  version = "unstable-2024-01-11";
-+  version = "0-unstable-2024-03-24";
- 
-   src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "postgres_lsp";
--    rev = "bbc24cc541cd1619997193ed81ad887252c7e467";
--    hash = "sha256-llVsHSEUDRsqjSTGr3hGUK6jYlKPX60rpjngBk1TG2Y=";
-+    rev = "43ca9b675cb152ca7f38cfa6aff6dd2131dfa9a2";
-+    hash = "sha256-n7Qbt9fGzC0CcleAtTWDInPz4oaPjI+pvIPrR5EYJ9U=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-Npx/sSbMr4PKnNPslvjpOyKH0bpQLzW6cLNW+7H/TQ0=";
-+  cargoHash = "sha256-UEcHlkbYMA6xETMryWXsDHyAZYtLncRJn2jA6tvw7gQ=";
- 
-   nativeBuildInputs = [
-     protobuf
+hyprland-0.37.1 -> wlroots-hyprland-0.18.0-dev -> xwayland-23.2.4
+
+### Expected behavior
+`xwayland` is not installed.
+
+### Additional context
+I know that you added `inherit enableXWayland;` in https://github.com/NixOS/nixpkgs/pull/296446 but it doesn't appear to work.
+
+### Notify maintainers
+@fufexan
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05pre602673.57e6b3a9e4eb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299433

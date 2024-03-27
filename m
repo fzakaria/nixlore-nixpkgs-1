@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawriter: 5.0.9 -> 5.1.1
-Date: Wed, 27 Mar 2024 19:12:51 +0000
-Message-ID: <299551.c2023776518@nixpkgs.nixlore.dev>
-In-Reply-To: <299551@nixpkgs.nixlore.dev>
-References: <299551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdiff3: mark as supported on darwin
+Date: Wed, 27 Mar 2024 19:28:36 +0000
+Message-ID: <299553.rc1541911369@nixpkgs.nixlore.dev>
+In-Reply-To: <299553.rc1541858281@nixpkgs.nixlore.dev>
+References: <299553@nixpkgs.nixlore.dev> <299553.rc1541858281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299551#issuecomment-2023776518
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299553#discussion_r1541911369
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/text/kdiff3/default.nix b/pkgs/tools/text/kdiff3/default.nix
+> @@ -23,6 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    nativeBuildInputs = [ extra-cmake-modules kdoctools wrapQtAppsHook ];
+>  
+> +  postInstall = lib.optionalString stdenv.isDarwin ''
+> +    cd $out
+> +    ln -s Applications/KDE/kdiff3.app/Contents/MacOS bin
 
-  1 package built:
-
-- mediawriter
+oops thanks

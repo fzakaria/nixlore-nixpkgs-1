@@ -1,35 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.markdownify: add changelog to meta
-Date: Wed, 27 Mar 2024 02:18:51 +0000
-Message-ID: <299371.patch.a00bc0510d70@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.markdownify: refactor
+Date: Wed, 27 Mar 2024 02:18:52 +0000
+Message-ID: <299371.patch.32dbb6258789@nixpkgs.nixlore.dev>
 In-Reply-To: <299371@nixpkgs.nixlore.dev>
 References: <299371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299371/commits/a00bc0510d7059ae820580eb6e0ead6196f84b18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299371/commits/32dbb625878907a4f1a7f40fc1107520ef8b1b0c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/markdownify/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/markdownify/default.nix    | 26 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/markdownify/default.nix b/pkgs/development/python-modules/markdownify/default.nix
-index 03fff0de01bb..886d078a690e 100644
+index 886d078a690e..e6b09592073a 100644
 --- a/pkgs/development/python-modules/markdownify/default.nix
 +++ b/pkgs/development/python-modules/markdownify/default.nix
-@@ -21,9 +21,10 @@ buildPythonPackage rec {
+@@ -1,23 +1,41 @@
+ { lib
++, beautifulsoup4
+ , buildPythonPackage
+ , fetchPypi
+ , pytestCheckHook
+-, beautifulsoup4
++, pythonOlder
++, setuptools
+ , six
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "markdownify";
+   version = "0.12.1";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-H7CMYYsw4O56MaObmY9EoY+yirJU9V9K8GttNaIXnic=";
+   };
+ 
+-  propagatedBuildInputs = [ beautifulsoup4 six ];
+-  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    beautifulsoup4
++    six
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "markdownify"
++  ];
  
    meta = with lib; {
      description = "HTML to Markdown converter";
--    mainProgram = "markdownify";
-     homepage = "https://github.com/matthewwithanm/python-markdownify";
-+    changelog = "https://github.com/matthewwithanm/python-markdownify/releases/tag/${version}";
-     license = licenses.mit;
--    maintainers = [ maintainers.McSinyx ];
-+    maintainers = with maintainers; [ McSinyx ];
-+    mainProgram = "markdownify";
-   };
- }

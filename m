@@ -1,27 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpy-cli: init at 1.1.0
-Date: Wed, 27 Mar 2024 09:51:05 +0000
-Message-ID: <291422.rc1540774772@nixpkgs.nixlore.dev>
-In-Reply-To: <291422.rc1540653347@nixpkgs.nixlore.dev>
-References: <291422@nixpkgs.nixlore.dev> <291422.rc1540653347@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_45_=E2=86=92_46?=
+Date: Wed, 27 Mar 2024 09:55:46 +0000
+Message-ID: <291339.c2022352091@nixpkgs.nixlore.dev>
+In-Reply-To: <291339@nixpkgs.nixlore.dev>
+References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291422#discussion_r1540774772
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-2022352091
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/httpy-cli/package.nix b/pkgs/by-name/ht/httpy-cli/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    requests
-> +    pygments
-> +    colorama
-> +    urllib3
-> +  ];
-> +
-> +  meta = with lib; {
+> @Jo-Blade https://thisweek.gnome.org/posts/2024/02/twig-136/#gnome-incubating-apps
 
-its done
+Thanks you ! I just manage to build papers today, I will do a request in a few hour (just to clean a bit my derivation)

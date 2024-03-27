@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ooniprobe-cli: 3.20.1 -> 3.21.0
-Date: Wed, 27 Mar 2024 13:36:13 +0000
-Message-ID: <299498.patch.5eacd9525df5@nixpkgs.nixlore.dev>
-In-Reply-To: <299498@nixpkgs.nixlore.dev>
-References: <299498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jupyter-server: don't strip favicon on darwin
+Date: Wed, 27 Mar 2024 13:39:36 +0000
+Message-ID: <299480.r1963365058@nixpkgs.nixlore.dev>
+In-Reply-To: <299480@nixpkgs.nixlore.dev>
+References: <299480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299498/commits/5eacd9525df561b50fb78c7b103c256e10deb6a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299480#pullrequestreview-1963365058
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ooniprobe-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/ooniprobe-cli/default.nix b/pkgs/tools/networking/ooniprobe-cli/default.nix
-index c7f00061382d..0bddb69220df 100644
---- a/pkgs/tools/networking/ooniprobe-cli/default.nix
-+++ b/pkgs/tools/networking/ooniprobe-cli/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "ooniprobe-cli";
--  version = "3.20.1";
-+  version = "3.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "ooni";
-     repo = "probe-cli";
-     rev = "v${version}";
--    hash = "sha256-XjIrae4HPFB1Rv8yIAUh6Xj9UVU55Wx7SuyKJ0BvmXY=";
-+    hash = "sha256-bV1eEuHYaqDKRImEMX9LP/3R3/lVpKpBfweRjucKtTc=";
-   };
- 
--  vendorHash = "sha256-HYU+oS+iqdl2jQJc3h9T+MSc/Hq2W6UqP+oPSEyfcOU=";
-+  vendorHash = "sha256-I88cALmc8iTaVJ36ntQLw+wRMM2GLWMWLhv8EDJDRgg=";
- 
-   subPackages = [ "cmd/ooniprobe" ];
- 
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

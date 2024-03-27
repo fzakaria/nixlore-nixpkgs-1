@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] github-runner: 2.314.1 -> 2.315.0
-Date: Wed, 27 Mar 2024 20:03:23 +0000
-Message-ID: <299452.merged.1711569803@nixpkgs.nixlore.dev>
-In-Reply-To: <299452@nixpkgs.nixlore.dev>
-References: <299452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Fix AST of Nix in all markdown files
+Date: Wed, 27 Mar 2024 20:10:40 +0000
+Message-ID: <299554.c2023877402@nixpkgs.nixlore.dev>
+In-Reply-To: <299554@nixpkgs.nixlore.dev>
+References: <299554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299452
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299554#issuecomment-2023877402
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as fd9c477aaa7a4e033f3d966f658ddfb7d15e040c.
+Since I mentioned this multiple times in the description: This is what the manual would look like if we nixfmt'ed it: https://github.com/helsinki-systems/nixpkgs/commit/8c506ddd8436

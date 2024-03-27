@@ -1,67 +1,69 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixosTests.ghostunnel: Support Darwin virtualization
-Date: Wed, 27 Mar 2024 17:04:30 +0000
-Message-ID: <299542.patch.65e15b7068b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] ghostunnel: Fix tests.nixos on Darwin virtualization
+Date: Wed, 27 Mar 2024 17:04:31 +0000
+Message-ID: <299542.patch.ef1589dc8350@nixpkgs.nixlore.dev>
 In-Reply-To: <299542@nixpkgs.nixlore.dev>
 References: <299542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299542/commits/65e15b7068b6ee2e82a49bfcae0b07bd75e08ac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299542/commits/ef1589dc835081306e9e736213713f893fc3240f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/ghostunnel.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ nixos/tests/ghostunnel.nix             |  8 ++++++++
+ pkgs/by-name/gh/ghostunnel/package.nix | 20 +++++++-------------
+ 2 files changed, 15 insertions(+), 13 deletions(-)
 
 diff --git a/nixos/tests/ghostunnel.nix b/nixos/tests/ghostunnel.nix
-index 417f1a64765b..4521d97f141c 100644
+index 4521d97f141c..0022a3eef78d 100644
 --- a/nixos/tests/ghostunnel.nix
 +++ b/nixos/tests/ghostunnel.nix
-@@ -1,4 +1,4 @@
--{ pkgs, ... }:
-+{ hostPkgs, lib, ... }:
+@@ -1,6 +1,14 @@
+ { hostPkgs, lib, ... }:
  {
++  imports = [
++    ./common/set-package.nix
++  ];
++
    name = "ghostunnel";
++
++  setPackage = pkg: { services.ghostunnel.package = pkg; };
++  defaultPackage = pkgs: pkgs.ghostunnel;
++
    nodes = {
-@@ -58,21 +58,21 @@
-         raise Exception(f"Command {command} failed with exit code {r}")
+     backend =
+       { pkgs, ... }:
+diff --git a/pkgs/by-name/gh/ghostunnel/package.nix b/pkgs/by-name/gh/ghostunnel/package.nix
+index 95e1d7955b52..38df203506c0 100644
+--- a/pkgs/by-name/gh/ghostunnel/package.nix
++++ b/pkgs/by-name/gh/ghostunnel/package.nix
+@@ -34,19 +34,13 @@ buildGoModule (finalAttrs: {
+   # general wherever they are available.
+   checkFlags = [ "-skip=^Test(ImportDelete|Signer|Certificate)(RSA|ECDSA|EC)$" ];
  
-     # Create CA
--    cmd("${pkgs.openssl}/bin/openssl genrsa -out ca-key.pem 4096")
--    cmd("${pkgs.openssl}/bin/openssl req -new -x509 -days 365 -key ca-key.pem -sha256 -subj '/C=NL/ST=Zuid-Holland/L=The Hague/O=Stevige Balken en Planken B.V./OU=OpSec/CN=Certificate Authority' -out ca.pem")
-+    cmd("${hostPkgs.openssl}/bin/openssl genrsa -out ca-key.pem 4096")
-+    cmd("${hostPkgs.openssl}/bin/openssl req -new -x509 -days 365 -key ca-key.pem -sha256 -subj '/C=NL/ST=Zuid-Holland/L=The Hague/O=Stevige Balken en Planken B.V./OU=OpSec/CN=Certificate Authority' -out ca.pem")
+-  passthru.tests =
+-    let
+-      module = {
+-        services.ghostunnel.package = finalAttrs.finalPackage;
+-      };
+-    in
+-    {
+-      nixos = nixosTests.ghostunnel.extendNixOS { inherit module; };
+-      /**
+-        does not support overriding yet!
+-      */
+-      podman = nixosTests.podman-tls-ghostunnel;
+-    };
++  passthru.tests = {
++    nixos = nixosTests.ghostunnel.setPackage finalAttrs.finalPackage;
++    /**
++      does not support overriding yet!
++    */
++    podman = nixosTests.podman-tls-ghostunnel;
++  };
  
-     # Create service
--    cmd("${pkgs.openssl}/bin/openssl genrsa -out service-key.pem 4096")
--    cmd("${pkgs.openssl}/bin/openssl req -subj '/CN=service' -sha256 -new -key service-key.pem -out service.csr")
-+    cmd("${hostPkgs.openssl}/bin/openssl genrsa -out service-key.pem 4096")
-+    cmd("${hostPkgs.openssl}/bin/openssl req -subj '/CN=service' -sha256 -new -key service-key.pem -out service.csr")
-     cmd("echo subjectAltName = DNS:service,IP:127.0.0.1 >> extfile.cnf")
-     cmd("echo extendedKeyUsage = serverAuth >> extfile.cnf")
--    cmd("${pkgs.openssl}/bin/openssl x509 -req -days 365 -sha256 -in service.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial -out service-cert.pem -extfile extfile.cnf")
-+    cmd("${hostPkgs.openssl}/bin/openssl x509 -req -days 365 -sha256 -in service.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial -out service-cert.pem -extfile extfile.cnf")
- 
-     # Create client
--    cmd("${pkgs.openssl}/bin/openssl genrsa -out client-key.pem 4096")
--    cmd("${pkgs.openssl}/bin/openssl req -subj '/CN=client' -new -key client-key.pem -out client.csr")
-+    cmd("${hostPkgs.openssl}/bin/openssl genrsa -out client-key.pem 4096")
-+    cmd("${hostPkgs.openssl}/bin/openssl req -subj '/CN=client' -new -key client-key.pem -out client.csr")
-     cmd("echo extendedKeyUsage = clientAuth > extfile-client.cnf")
--    cmd("${pkgs.openssl}/bin/openssl x509 -req -days 365 -sha256 -in client.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial -out client-cert.pem -extfile extfile-client.cnf")
-+    cmd("${hostPkgs.openssl}/bin/openssl x509 -req -days 365 -sha256 -in client.csr -CA ca.pem -CAkey ca-key.pem -CAcreateserial -out client-cert.pem -extfile extfile-client.cnf")
- 
-     cmd("ls -al")
- 
-@@ -108,7 +108,7 @@
-     client.fail("bash -c 'diff <(curl -v --no-progress-meter --cacert /root/ca.pem https://service:1443/hi.txt) <(echo hi)'")
-   '';
- 
--  meta.maintainers = with pkgs.lib.maintainers; [
-+  meta.maintainers = with lib.maintainers; [
-     roberth
-   ];
- }
+   meta = {
+     description = "TLS proxy with mutual authentication support for securing non-TLS backend applications";

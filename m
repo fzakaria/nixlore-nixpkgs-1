@@ -1,19 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chess-tui: init at 1.2.0
-Date: Wed, 27 Mar 2024 05:32:18 +0000
-Message-ID: <299048.c2021977438@nixpkgs.nixlore.dev>
-In-Reply-To: <299048@nixpkgs.nixlore.dev>
-References: <299048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Linux kernels 2024-03-05
+Date: Wed, 27 Mar 2024 05:58:18 +0000
+Message-ID: <298948.merged.1711519098@nixpkgs.nixlore.dev>
+In-Reply-To: <298948@nixpkgs.nixlore.dev>
+References: <298948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299048#issuecomment-2021977438
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298948
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299048` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- chess-tui
+Merged into master as fd2ac5b6f33ef73d6019587eb1e7982db46eab15.

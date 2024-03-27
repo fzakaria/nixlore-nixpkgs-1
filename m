@@ -1,50 +1,54 @@
-From: "workingjubilee" <workingjubilee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
-Date: Wed, 27 Mar 2024 22:59:15 +0000
-Message-ID: <299606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.2.1 -> 2.2.2
+Date: Wed, 27 Mar 2024 23:03:31 +0000
+Message-ID: <299607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606
-X-GitHub-Login: workingjubilee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299607
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-cargo 1.77 started stripping debuginfo by default for `cargo build --release` in order to [make Rust binaries smaller by default](https://kobzol.github.io/rust/cargo/2024/01/23/making-rust-binaries-smaller-by-default.html), but on macOS, if somehow the "wrong" (GNU binutils ~2.41, I believe?) `strip` gets into the PATH, the `strip` call will result in a segfaulting binary when executed. [nixpkgs does try to work around this already](https://github.com/NixOS/nixpkgs/blob/b07adff97cbe1f994715b987385ea94b20edbf22/pkgs/os-specific/darwin/binutils/default.nix#L16-L38), and things work fine when the "right" `strip` is the path.
+Update the torch ecosystem:
+- `torch[-bin]`: 2.2.1 -> 2.2.2 https://github.com/pytorch/pytorch/releases/tag/v2.2.2
+- `torchaudio[-bin]`: 2.2.1 -> 2.2.2 https://github.com/pytorch/audio/releases/tag/v2.2.2
+- `torchvision[-bin]`: 0.17.1 -> 0.17.2 https://github.com/pytorch/vision/releases/tag/v0.17.2
 
-based on bug reports from macOS users, this is often not enough for many actually-extant user configurations. macOS users that use Nix are running into this anyways, due to their PATH rearranging (possibly after entering a nix shell? flake? no idea...). it is possible some specific Nix-based tooling is causing the problem, as a result, and not nixpkgs per se, but we have not gotten enough information from reports to narrow this down... it's simultaneously pervasive and elusive, despite the known reasons.
+cc @teh @thoughtpolice @tscholak
 
-I decided to file this bug, even though it is incredibly vague, because you may wish to figure out a position on this issue before you land [an upgrade to the Rust 1.77 toolchain for nixpkgs](https://github.com/NixOS/nixpkgs/pull/298340), and because people seem to prefer opening the issue against rust-lang as it regresses on the latest version of the toolchain, despite being a preexisting issue (i.e. the "wrong strip" could already be a problem if someone enabled it in their Cargo.toml's build settings, or used it "by hand"). please feel free to close it whenever.
+## Things done
 
-### Steps To Reproduce
-steps to reproduce the behavior:
-1. put the GNU strip first in the PATH while on macOS
-2. set up the rust 1.77 toolchain
-3. `cargo run --release`
-
-technically this also happens with compiling a C program and stripping it "manually", etc.
-
-### Expected behavior
-printing "Hello world!", probably.
-
-### Screenshots
-nah.
-
-### Additional context
-apparently homebrew also sometimes causes this problem.
-
-### Notify maintainers
-idk who should be bothered over this.
-
-### Metadata
-not applicable.
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/299606
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299607
+base-commit: 4b455dc2048f73a79eb3713f342369ff58f93e0b

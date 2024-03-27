@@ -1,39 +1,47 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] waybar: add passthru.updateScript
-Date: Wed, 27 Mar 2024 02:48:57 +0000
-Message-ID: <299377.patch.803d061696b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] jankyborders: add passthru.updateScript
+Date: Wed, 27 Mar 2024 02:48:58 +0000
+Message-ID: <299377.patch.57784e8bd6f5@nixpkgs.nixlore.dev>
 In-Reply-To: <299377@nixpkgs.nixlore.dev>
 References: <299377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299377/commits/803d061696b6646a6c22610590f110eb27bf4e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299377/commits/57784e8bd6f500bd4d127f6409be919fc7a8e383
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/waybar/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ja/jankyborders/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index fd24f6605e4e..d4122e6571d9 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -63,6 +63,7 @@
- , upowerSupport ? true
- , wireplumberSupport ? true
- , withMediaPlayer ? mprisSupport && false
+diff --git a/pkgs/by-name/ja/jankyborders/package.nix b/pkgs/by-name/ja/jankyborders/package.nix
+index 51ce3ded630e..1f1e06697aa6 100644
+--- a/pkgs/by-name/ja/jankyborders/package.nix
++++ b/pkgs/by-name/ja/jankyborders/package.nix
+@@ -5,6 +5,7 @@
+ , overrideSDK
+ , darwin
+ , testers
 +, nix-update-script
  }:
- 
  let
-@@ -189,6 +190,8 @@ stdenv.mkDerivation (finalAttrs: {
-       --prefix PYTHONPATH : "$PYTHONPATH:$out/${python3.sitePackages}"
+   stdenv = overrideSDK pkgs.stdenv "11.0";
+@@ -41,9 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
    '';
  
-+  passthru.updateScript = nix-update-script { };
+-  passthru.tests.version = testers.testVersion {
+-    package = finalAttrs.finalPackage;
+-    version = "borders-v${finalAttrs.version}";
++  passthru = {
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      version = "borders-v${finalAttrs.version}";
++    };
 +
++    updateScript = nix-update-script { };
+   };
+ 
    meta = {
-     homepage = "https://github.com/alexays/waybar";
-     description = "Highly customizable Wayland bar for Sway and Wlroots based compositors";

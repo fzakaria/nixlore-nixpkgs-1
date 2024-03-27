@@ -1,34 +1,17 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot run `immersed-vr`: `ps: error while loading shared libraries: libgpg-error.so.0: cannot open shared object file: No such file or directory`
-Date: Wed, 27 Mar 2024 23:09:48 +0000
-Message-ID: <299591.c2024131144@nixpkgs.nixlore.dev>
-In-Reply-To: <299591@nixpkgs.nixlore.dev>
-References: <299591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: CUDA reformat with `nixfmt-rfc-style`
+Date: Wed, 27 Mar 2024 23:14:20 +0000
+Message-ID: <299578.c2024135021@nixpkgs.nixlore.dev>
+In-Reply-To: <299578@nixpkgs.nixlore.dev>
+References: <299578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299591#issuecomment-2024131144
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578#issuecomment-2024135021
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce this error under the `shell.nix`!!
-```nix
-with import (fetchTarball https://github.com/NixOS/nixpkgs/archive/1b27ca3fa7cfa0c50b0103eda76454efd343322e.tar.gz) {};
-mkShell {
-  packages = [
-    immersed-vr
-  ];
-}
-```
+> @samuela see https://github.com/NixOS/nixpkgs/commit/b6024fa48c4240837f276ca603f8176052c7de75 -- I use the --check argument so the command should fail with an error if a file isn't formatted.
 
-My result of `nix-info -m` is here...
-```txt
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.20240322.56528ee`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+Woohoo! Looks great!

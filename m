@@ -1,28 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.uproot: 5.3.1 -> 5.3.2
-Date: Wed, 27 Mar 2024 00:14:39 +0000
-Message-ID: <299315.c2021694102@nixpkgs.nixlore.dev>
-In-Reply-To: <299315@nixpkgs.nixlore.dev>
-References: <299315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvimpager: unbreak on darwin
+Date: Wed, 27 Mar 2024 00:15:36 +0000
+Message-ID: <299252.c2021694871@nixpkgs.nixlore.dev>
+In-Reply-To: <299252@nixpkgs.nixlore.dev>
+References: <299252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299315#issuecomment-2021694102
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299252#issuecomment-2021694871
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299315` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 299252` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages built:
+  1 package built:
 
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
-- python312Packages.uproot
-- python312Packages.uproot.dist
+- nvimpager

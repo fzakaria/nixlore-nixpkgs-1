@@ -1,41 +1,21 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] lib/strings: Add makeIncludePath
-Date: Wed, 27 Mar 2024 01:37:24 +0000
-Message-ID: <296237.rc1540346047@nixpkgs.nixlore.dev>
-In-Reply-To: <296237.patch.e87050dc70fd@nixpkgs.nixlore.dev>
-References: <296237@nixpkgs.nixlore.dev> <296237.patch.e87050dc70fd@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 01:44:18 +0000
+Message-ID: <296237.r1962097113@nixpkgs.nixlore.dev>
+In-Reply-To: <296237@nixpkgs.nixlore.dev>
+References: <296237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237#discussion_r1540346047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296237#pullrequestreview-1962097113
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -296,6 +297,30 @@ runTests {
-> [...]
->  
-> +  testMakeIncludePathWithPkgs = {
-> +    expr = (makeIncludePath [
-> +      { dev = { outPath = "/nix/store/bash"; }; }
-> +      # lib.getOutput "dev" return out if "dev" is not found
-> +      { out = { outPath = "/nix/store/openssl"; }; }
-> +    ]);
-> +    expected = "/nix/store/bash/include:/nix/store/openssl/include";
+Changes requested.
 
-```suggestion
-    expr = (makeIncludePath [
-      # makeIncludePath preferably selects the "dev" output
-      { dev.outPath = "/dev"; out.outPath = "/out"; outPath = "/default"; }
-      # "out" is used if "dev" is not found
-      { out.outPath = "/out"; outPath = "/default"; }
-      # And it returns the derivation directly if there's no "out" either
-      { outPath = "/default"; }
-      # Same if the output is specified explicitly, even if there's a "dev"
-      { dev.outPath = "/dev"; outPath = "/default"; outputSpecified = true; }
-    ]);
-    expected = "/dev/include:/out/include:/default/include:/default/include";
-```
+> hmm, the CI failure is strange, maybe it would be best to go back to using fake derivations instead of real ones.
 
-Ideally this would be made into a `getOutput` test, there's no need to test each of the `makeBinPath`, etc. like this individually. It's okay for now though, I take any testing over no testing :)
+The CI failure was caused by master being broken, it was not related, see https://github.com/NixOS/nixpkgs/pull/274481#issuecomment-2021307324. But yeah using fake derivations here sounds fine.
+
+It would be great to test it a bit more thoroughly though, `getOutput` is non-trivial: https://github.com/NixOS/nixpkgs/blob/2d96747851e5c635234001bbe482d445204fc57b/lib/attrsets.nix#L1762-L1765

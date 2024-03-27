@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dust: 0.9.0 -> 1.0.0
-Date: Wed, 27 Mar 2024 02:06:54 +0000
-Message-ID: <299050.merged.1711505214@nixpkgs.nixlore.dev>
-In-Reply-To: <299050@nixpkgs.nixlore.dev>
-References: <299050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-lib: fix restart/reloadTriggers when passing paths
+Date: Wed, 27 Mar 2024 04:17:34 +0000
+Message-ID: <298983.c2021894825@nixpkgs.nixlore.dev>
+In-Reply-To: <298983@nixpkgs.nixlore.dev>
+References: <298983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299050
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298983#issuecomment-2021894825
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 320b59ed0ccc471fefc5cfda41e09a0a1bdc4b54.
+The behavior of `toString` and `"${}"` are sufficiently different that changing it in systemd-lib.nix will be a little more complicated.
+
+```nix
+{ X-Restart-Triggers = "${pkgs.writeText "X-Restart-Triggers-${name}" (lib.pipe config.restartTriggers [
+  lib.flatten
+  (map (x: if lib.isPath x then "${x}" else x))
+  toString
+])}"; } 
+```
+
+This is because toString can [directly stringify many more types](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-toString) compared to [string interpolation](https://nixos.org/manual/nix/stable/language/string-interpolation#interpolated-expression).
+
+If you don't see any issues with this, I'll update the PR to do this for both `X-Restart-Triggers` and `X-Reload-Triggers`.

@@ -1,24 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdiff3: mark as supported on darwin
-Date: Wed, 27 Mar 2024 19:28:36 +0000
-Message-ID: <299553.rc1541911369@nixpkgs.nixlore.dev>
-In-Reply-To: <299553.rc1541858281@nixpkgs.nixlore.dev>
-References: <299553@nixpkgs.nixlore.dev> <299553.rc1541858281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: add passthru.updatescript
+Date: Wed, 27 Mar 2024 19:32:17 +0000
+Message-ID: <299377.c2023810304@nixpkgs.nixlore.dev>
+In-Reply-To: <299377@nixpkgs.nixlore.dev>
+References: <299377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299553#discussion_r1541911369
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299377#issuecomment-2023810304
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/kdiff3/default.nix b/pkgs/tools/text/kdiff3/default.nix
-> @@ -23,6 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    nativeBuildInputs = [ extra-cmake-modules kdoctools wrapQtAppsHook ];
->  
-> +  postInstall = lib.optionalString stdenv.isDarwin ''
-> +    cd $out
-> +    ln -s Applications/KDE/kdiff3.app/Contents/MacOS bin
-
-oops thanks
+Force push to remove sketchybar-app-font, handling that in https://github.com/NixOS/nixpkgs/pull/297722

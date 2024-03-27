@@ -1,48 +1,69 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tokio-console: 0.1.9 -> 0.1.10
-Date: Wed, 27 Mar 2024 00:15:45 +0000
-Message-ID: <299341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tokio-console: 0.1.9 -> 0.1.10
+Date: Wed, 27 Mar 2024 00:15:46 +0000
+Message-ID: <299341.patch.794042006392@nixpkgs.nixlore.dev>
+In-Reply-To: <299341@nixpkgs.nixlore.dev>
+References: <299341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299341/commits/7940420063924296a0061a69994c572fc8d147a5
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/tokio-rs/console/compare/tokio-console-v0.1.9...tokio-console-v0.1.10
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/tokio-console/cargo-lock.patch            | 13 -------------
+ pkgs/development/tools/tokio-console/default.nix    |  8 +++-----
+ 2 files changed, 3 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/development/tools/tokio-console/cargo-lock.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299341
-base-commit: e80d1b630036fe33badbc168dfcd071d463b92cf
+diff --git a/pkgs/development/tools/tokio-console/cargo-lock.patch b/pkgs/development/tools/tokio-console/cargo-lock.patch
+deleted file mode 100644
+index 224a4acc082b..000000000000
+--- a/pkgs/development/tools/tokio-console/cargo-lock.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index fcbe50c..27d4c30 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -1390,7 +1390,7 @@ dependencies = [
+- 
+- [[package]]
+- name = "tokio-console"
+--version = "0.1.8"
+-+version = "0.1.9"
+- dependencies = [
+-  "atty",
+-  "clap",
+diff --git a/pkgs/development/tools/tokio-console/default.nix b/pkgs/development/tools/tokio-console/default.nix
+index 558934fd15ff..7d65f382f957 100644
+--- a/pkgs/development/tools/tokio-console/default.nix
++++ b/pkgs/development/tools/tokio-console/default.nix
+@@ -6,21 +6,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tokio-console";
+-  version = "0.1.9";
++  version = "0.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "tokio-rs";
+     repo = "console";
+     rev = "tokio-console-v${version}";
+-    hash = "sha256-zISgEhUmAfHErq4AelbnSwtKjtxYH//pbLUAlPKxQYk=";
++    hash = "sha256-sjfdxOeaNANYJuJMjZ/tCGc2mWM+98d8yPHAVSl4cF4=";
+   };
+ 
+-  cargoHash = "sha256-qK8U6BZN7sdBP8CbzsDeewsGulNA/KFVS9vscBxysRg=";
++  cargoHash = "sha256-86KQpRpYSCQs6SUeG0HV26b58x/QUyovoL+5fg8JCOI=";
+ 
+   nativeBuildInputs = [ protobuf ];
+ 
+-  cargoPatches = [ ./cargo-lock.patch ];
+-
+   # uses currently unstable tokio features
+   RUSTFLAGS = "--cfg tokio_unstable";
+ 

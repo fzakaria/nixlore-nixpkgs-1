@@ -1,17 +1,27 @@
-From: "bltavares" <bltavares@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pkgsStatic.perl` (Perl interpreter statically linked to Musl libc)
-Date: Wed, 27 Mar 2024 18:05:27 +0000
-Message-ID: <295608.c2023454147@nixpkgs.nixlore.dev>
-In-Reply-To: <295608@nixpkgs.nixlore.dev>
-References: <295608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rockcraft: init at 1.2.2
+Date: Wed, 27 Mar 2024 18:07:08 +0000
+Message-ID: <295646.rc1541618442@nixpkgs.nixlore.dev>
+In-Reply-To: <295646.rc1538128099@nixpkgs.nixlore.dev>
+References: <295646@nixpkgs.nixlore.dev> <295646.rc1538128099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295608#issuecomment-2023454147
-X-GitHub-Login: bltavares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295646#discussion_r1541618442
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not very familiar with nix nor nixpkgs contribution process, but I'm trying it locally at this moment (and the world is being recompiled, so it's some sign of success, I guess).
+> diff --git a/pkgs/development/python-modules/craft-providers/default.nix b/pkgs/development/python-modules/craft-providers/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +    substituteInPlace craft_providers/__init__.py \
+> +      --replace-fail "dev" "${version}"
+> +
+> +    # The urllib3 incompat: https://github.com/msabramo/requests-unixsocket/pull/69
+> +    # This is already patched in nixpkgs.
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "setuptools==67.8.0" "setuptools" \
+> +      --replace-fail "urllib3<2" "urllib3"
 
-If I'm able to have a successful build I'll submit a PR soon.
+That's fine, we don't need to use it.

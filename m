@@ -1,51 +1,79 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "Adam Chance" <6444703+drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xivlauncher: Add GameMode support if GameMode is enabled
-Date: Wed, 27 Mar 2024 15:48:43 +0000
-Message-ID: <299524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xivlauncher: Add GameMode support if GameMode is enabled
+Date: Wed, 27 Mar 2024 15:48:44 +0000
+Message-ID: <299524.patch.922e436f5bef@nixpkgs.nixlore.dev>
+In-Reply-To: <299524@nixpkgs.nixlore.dev>
+References: <299524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299524/commits/922e436f5befffd423d539d6eda2d190e9a5423c
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add GameMode support to XIVLauncher if GameMode is enabled system-wide.
-
-This requires creating a module for XIVLauncher. Installing XIVLauncher as a normal package will still work but GameMode support will not.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix           |  1 +
+ nixos/modules/programs/xivlauncher.nix  | 18 ++++++++++++++++++
+ pkgs/by-name/xi/xivlauncher/package.nix |  5 +++--
+ 3 files changed, 22 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/modules/programs/xivlauncher.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299524
-base-commit: 024c3269d24c70920a96ba91b6249deed16fe41a
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d45675d2a392..72a4b43afae0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -291,6 +291,7 @@
+   ./programs/wshowkeys.nix
+   ./programs/xfconf.nix
+   ./programs/xfs_quota.nix
++  ./programs/xivlauncher.nix
+   ./programs/xonsh.nix
+   ./programs/xss-lock.nix
+   ./programs/xwayland.nix
+diff --git a/nixos/modules/programs/xivlauncher.nix b/nixos/modules/programs/xivlauncher.nix
+new file mode 100644
+index 000000000000..8a6b081497ef
+--- /dev/null
++++ b/nixos/modules/programs/xivlauncher.nix
+@@ -0,0 +1,18 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++
++let
++  cfg = config.programs.xivlauncher;
++  gamemodeCfg = config.programs.gamemode;
++in {
++  options.programs.xivlauncher = {
++    enable = mkEnableOption (lib.mdDoc "Custom launcher for FFXIV");
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.xivlauncher ];
++
++    nixpkgs.config.xivlauncher.useGamemode = (if gamemodeCfg.enable then true else false);
++  };
++}
+diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
+index cea9a6e32ecc..c0ad9421b03e 100644
+--- a/pkgs/by-name/xi/xivlauncher/package.nix
++++ b/pkgs/by-name/xi/xivlauncher/package.nix
+@@ -1,6 +1,7 @@
+ { lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages, SDL2, libsecret, glib, gnutls, aria2, steam, gst_all_1
+ , copyDesktopItems, makeDesktopItem, makeWrapper
+-, useSteamRun ? true }:
++, useSteamRun ? true
++, useGamemode ? false}:
+ 
+ let
+   rev = "1.0.8";
+@@ -41,7 +42,7 @@ in
+ 
+     postFixup = lib.optionalString useSteamRun (let
+       steam-run = (steam.override {
+-        extraPkgs = pkgs: [ pkgs.libunwind ];
++        extraPkgs = pkgs: [ pkgs.libunwind ] ++ (if useGamemode then [ pkgs.gamemode ] else []);
+         extraProfile = ''
+           unset TZ
+         '';

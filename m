@@ -1,15 +1,17 @@
-From: "lucas-deangelis" <lucas-deangelis@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mkdocs-autolinks-plugin: init at 0.7.1
-Date: Wed, 27 Mar 2024 16:54:55 +0000
-Message-ID: <297453.c2023307301@nixpkgs.nixlore.dev>
-In-Reply-To: <297453@nixpkgs.nixlore.dev>
-References: <297453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] st: 0.9 -> 0.9.1
+Date: Wed, 27 Mar 2024 17:05:45 +0000
+Message-ID: <297472.c2023328869@nixpkgs.nixlore.dev>
+In-Reply-To: <297472@nixpkgs.nixlore.dev>
+References: <297472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297453#issuecomment-2023307301
-X-GitHub-Login: lucas-deangelis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297472#issuecomment-2023328869
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the help, reviews and the welcome!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3705

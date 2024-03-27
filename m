@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glide-media-player: 0.6.2 -> 0.6.3
-Date: Wed, 27 Mar 2024 09:16:27 +0000
-Message-ID: <298949.merged.1711530987@nixpkgs.nixlore.dev>
-In-Reply-To: <298949@nixpkgs.nixlore.dev>
-References: <298949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: fix cross-compilation
+Date: Wed, 27 Mar 2024 09:29:02 +0000
+Message-ID: <299023.c2022302496@nixpkgs.nixlore.dev>
+In-Reply-To: <299023@nixpkgs.nixlore.dev>
+References: <299023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298949
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299023#issuecomment-2022302496
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d290cbaca5fd26bf8a67c9e9d11c6d2e404af5d5.
+> Should this target `staging` due to the number of rebuilds?
+
+Probably. I am going to close this one. It's also part of my chromium fix: https://github.com/NixOS/nixpkgs/pull/299031

@@ -1,15 +1,26 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antares: init at 0.7.22
-Date: Wed, 27 Mar 2024 18:31:42 +0000
-Message-ID: <299465.c2023606806@nixpkgs.nixlore.dev>
-In-Reply-To: <299465@nixpkgs.nixlore.dev>
-References: <299465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: Fix AST of Nix in all markdown files
+Date: Wed, 27 Mar 2024 18:34:53 +0000
+Message-ID: <299554.rc1541797970@nixpkgs.nixlore.dev>
+In-Reply-To: <299554.patch.96075d94a977@nixpkgs.nixlore.dev>
+References: <299554@nixpkgs.nixlore.dev> <299554.patch.96075d94a977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299465#issuecomment-2023606806
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299554#discussion_r1541797970
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres overriding the InstallPhase breaks the app. So I reverted it.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -557,7 +557,7 @@ Names of files and directories should be in lowercase, with dashes between words
+>  
+>    ```nix
+>    foo {
+> -    arg = ...;
+> +    arg = "...";
+
+```suggestion
+    arg = <...>;
+```
+This looks more like meta-syntax, even though it also happens to be valid regular syntax.

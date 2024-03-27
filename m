@@ -1,52 +1,51 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] catppuccin-sddm-corners: add qt dependencies
-Date: Wed, 27 Mar 2024 02:51:46 +0000
-Message-ID: <299380.patch.ed0c2371a111@nixpkgs.nixlore.dev>
-In-Reply-To: <299380@nixpkgs.nixlore.dev>
-References: <299380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/vouch-proxy: init
+Date: Wed, 27 Mar 2024 02:51:58 +0000
+Message-ID: <299381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299380/commits/ed0c2371a111791f347bb962be8a6760d6a3dda9
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299381
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continuation of https://github.com/NixOS/nixpkgs/pull/273514
----
- .../themes/catppuccin-sddm-corners/default.nix    | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/data/themes/catppuccin-sddm-corners/default.nix b/pkgs/data/themes/catppuccin-sddm-corners/default.nix
-index ab58309eb260..952399f7bf86 100644
---- a/pkgs/data/themes/catppuccin-sddm-corners/default.nix
-+++ b/pkgs/data/themes/catppuccin-sddm-corners/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenvNoCC
- , fetchFromGitHub
-+, libsForQt5
- , unstableGitUpdater
- }:
- 
-@@ -17,6 +18,20 @@ stdenvNoCC.mkDerivation {
- 
-   dontConfigure = true;
-   dontBuild = true;
-+  dontWrapQtApps = true;
-+
-+  propagatedBuildInputs = with libsForQt5.qt5; [
-+    qtgraphicaleffects
-+    qtquickcontrols2
-+    qtsvg
-+  ];
-+
-+  postFixup = ''
-+    mkdir -p $out/nix-support
-+    echo ${libsForQt5.qt5.qtgraphicaleffects}  >> $out/nix-support/propagated-user-env-packages
-+    echo ${libsForQt5.qt5.qtquickcontrols2}  >> $out/nix-support/propagated-user-env-packages
-+    echo ${libsForQt5.qt5.qtsvg}  >> $out/nix-support/propagated-user-env-packages
-+  '';
- 
-   installPhase = ''
-     runHook preInstall
+This adds a module for the existing vouch-proxy package, an SSO and OAuth / OIDC login solution for NGINX using the auth_request module.
+
+CC package maintainers: @leona @erictapen
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299381
+base-commit: 647a569075b8618c5bc53a2a434072e08613b3a4

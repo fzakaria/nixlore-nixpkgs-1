@@ -1,23 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use dbus broker per default
-Date: Wed, 27 Mar 2024 15:18:45 +0000
-Message-ID: <299476.c2023037680@nixpkgs.nixlore.dev>
-In-Reply-To: <299476@nixpkgs.nixlore.dev>
-References: <299476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.plotnine: 0.13.2 -> 0.13.3
+Date: Wed, 27 Mar 2024 15:18:48 +0000
+Message-ID: <299519.c2023037787@nixpkgs.nixlore.dev>
+In-Reply-To: <299519@nixpkgs.nixlore.dev>
+References: <299519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299476#issuecomment-2023037680
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299519#issuecomment-2023037787
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fedora did switch to fbus broker per default
-
-https://fedoraproject.org/wiki/Changes/DbusBrokerAsTheDefaultDbusImplementation
-
-> and afaik Arch too.
-
-https://archlinux.org/news/making-dbus-broker-our-default-d-bus-daemon/
-
-And I've also been using it for a while.
+`python312Packages.bsuite` also fails to build on `master` so this is not a regression.

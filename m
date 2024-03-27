@@ -1,12 +1,12 @@
 From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.simplesqlite: init at 1.5.2
-Date: Wed, 27 Mar 2024 07:17:24 +0000
-Message-ID: <299429.patch.a115f235ad87@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.dfdiskcache: init at 0.0.2
+Date: Wed, 27 Mar 2024 07:17:25 +0000
+Message-ID: <299429.patch.f823ca3236d0@nixpkgs.nixlore.dev>
 In-Reply-To: <299429@nixpkgs.nixlore.dev>
 References: <299429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429/commits/a115f235ad87cd6bfde297d3122d5804fd11ee01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429/commits/f823ca3236d0ebcbc2d019fa6da62306f2982448
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,73 +14,72 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
- .../python-modules/simplesqlite/default.nix   | 46 +++++++++++++++++++
+ .../python-modules/dfdiskcache/default.nix    | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/simplesqlite/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dfdiskcache/default.nix
 
-diff --git a/pkgs/development/python-modules/simplesqlite/default.nix b/pkgs/development/python-modules/simplesqlite/default.nix
+diff --git a/pkgs/development/python-modules/dfdiskcache/default.nix b/pkgs/development/python-modules/dfdiskcache/default.nix
 new file mode 100644
-index 000000000000..c61684181365
+index 000000000000..d7a7de367a28
 --- /dev/null
-+++ b/pkgs/development/python-modules/simplesqlite/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/dfdiskcache/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, dataproperty
-+, mbstrdecoder
-+, pathvalidate
-+, sqliteschema
++, pandas
 +, setuptools
-+, tabledata
-+, typepy
++, simplesqlite
++, typing-extensions
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "SimpleSQLite";
-+  version = "1.5.2";
++  pname = "df-diskcache";
++  version = "0.0.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "thombashi";
-+    repo = "SimpleSQLite";
++    repo = "df-diskcache";
 +    rev = "v${version}";
-+    hash = "sha256-Yr17T0/EwVaOjG+mzdxopivj0fuvQdZdX1bFj8vq0MM=";
++    hash = "sha256-s+sqEPXw6tbEz9mnG+qeUSF6BmDssYhaDYOmraFaRbw=";
 +  };
 +
 +  nativeBuildInputs = [ setuptools ];
 +
 +  propagatedBuildInputs = [
-+    dataproperty
-+    mbstrdecoder
-+    pathvalidate
-+    sqliteschema
-+    tabledata
-+    typepy
++    pandas
++    simplesqlite
++    typing-extensions
 +  ];
 +
++  preCheck = ''
++    # Needed for Permission denied: '/homeless-shelter'
++    export HOME=$(mktemp -d)
++  '';
++
 +  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "simplesqlite" ];
++  pythonImportsCheck = [ "dfdiskcache" ];
 +
 +  meta = with lib; {
-+    description = "Python library to simplify SQLite database operations";
-+    homepage = "https://github.com/thombashi/simplesqlite";
++    description = "Python library for caching pandas.DataFrame objects to local disk";
++    homepage = "https://github.com/thombashi/df-diskcache";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ henrirosten ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f752bf2b26d0..4aaee541503e 100644
+index 4aaee541503e..249c3a2c8b7e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13762,6 +13762,8 @@ self: super: with self; {
+@@ -2939,6 +2939,8 @@ self: super: with self; {
  
-   simplesat = callPackage ../development/python-modules/simplesat { };
+   devtools = callPackage ../development/python-modules/devtools { };
  
-+  simplesqlite = callPackage ../development/python-modules/simplesqlite { };
++  dfdiskcache = callPackage ../development/python-modules/dfdiskcache { };
 +
-   simple-dftd3 = callPackage ../development/libraries/science/chemistry/simple-dftd3/python.nix {
-     inherit (pkgs) simple-dftd3;
-   };
+   diagrams = callPackage ../development/python-modules/diagrams { };
+ 
+   diceware = callPackage ../development/python-modules/diceware { };

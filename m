@@ -1,15 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
-Date: Wed, 27 Mar 2024 14:41:56 +0000
-Message-ID: <289587.c2022948629@nixpkgs.nixlore.dev>
+Date: Wed, 27 Mar 2024 15:18:50 +0000
+Message-ID: <289587.c2023037837@nixpkgs.nixlore.dev>
 In-Reply-To: <289587@nixpkgs.nixlore.dev>
 References: <289587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-2022948629
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-2023037837
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did we add a broken bolt for `llvmPackages_16`?
+> Why did we add a broken bolt for `llvmPackages_16`?
+
+https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-1974788983

@@ -1,31 +1,23 @@
-From: "gvolpe" <gvolpe@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/attrsets: add mapCartesianProduct function
-Date: Wed, 27 Mar 2024 09:55:20 +0000
-Message-ID: <298680.rc1540781611@nixpkgs.nixlore.dev>
-In-Reply-To: <298680.rc1538250524@nixpkgs.nixlore.dev>
-References: <298680@nixpkgs.nixlore.dev> <298680.rc1538250524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nbdime: fix build for jupyter-server 2.13
+Date: Wed, 27 Mar 2024 10:33:00 +0000
+Message-ID: <298668.rc1540844243@nixpkgs.nixlore.dev>
+In-Reply-To: <298668.rc1538611891@nixpkgs.nixlore.dev>
+References: <298668@nixpkgs.nixlore.dev> <298668.rc1538611891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298680#discussion_r1540781611
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298668#discussion_r1540844243
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -1688,17 +1688,22 @@ rec {
-> [...]
-> +    mapCartesianProduct (x: "${toString x.a}${toString x.b}") { a = [1 2]; b = [3 4]; }
-> +    => [ "13" "14" "23" "24" ]
-> +    ```
->      :::
->    */
->    crossLists = warn
-> -    "lib.crossLists is deprecated, use lib.cartesianProductOfSets instead."
-> +    "lib.crossLists is deprecated, use lib.mapCartesianProduct instead."
+> diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
+> @@ -31,6 +31,11 @@ buildPythonPackage rec {
+>      hash = "sha256-8adgwLAMG6m0lFwWzpJXfzk/tR0YTzUbdoW6boUCCY4=";
+>    };
+>  
+> +  patches = [
+> +    # see https://github.com/jupyter/nbdime/issues/749
 
-Added an example in both places. Here's how it looks in the REPL:
-
-![crossLists-deprecation](https://github.com/NixOS/nixpkgs/assets/443978/5bd6305a-eda8-44b9-afca-020b311bb465)
-
-Let me know if you're happy with it, I'll proceed with getting the commits right as suggested.
+I've added a comment now

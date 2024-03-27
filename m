@@ -1,45 +1,43 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.concatMapAttrs: Use zipAttrsWith
-Date: Wed, 27 Mar 2024 00:41:22 +0000
-Message-ID: <299345.patch.9ecd1702c20c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.filterAttrs: Use zipAttrsWith
+Date: Wed, 27 Mar 2024 00:41:23 +0000
+Message-ID: <299345.patch.40b6d868580a@nixpkgs.nixlore.dev>
 In-Reply-To: <299345@nixpkgs.nixlore.dev>
 References: <299345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299345/commits/9ecd1702c20c63186bbff00a153dd9c225b2ea71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299345/commits/40b6d868580a28a2f7d8e02354b174f517c7d9fa
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No more n² intermediate attrsets
+Probably more efficient, although *NOTHING* beats avoiding
+`filterAttrs`. Unlike `mapAttrs`, `filterAttrs` is almost always
+*strict* all attribute values.
+
+The "spine" or `attrNames` part of the attrset can *not* be returned
+before calling the predicate on all attributes!
+
+Avoid `filterAttrs` whenever possible.
 ---
- lib/attrsets.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ lib/attrsets.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index de5968b95348..8c4abaf2a2a9 100644
+index 8c4abaf2a2a9..4bd1e4b96c09 100644
 --- a/lib/attrsets.nix
 +++ b/lib/attrsets.nix
-@@ -7,7 +7,7 @@ let
-   inherit (builtins) head length;
-   inherit (lib.trivial) mergeAttrs warn;
-   inherit (lib.strings) concatStringsSep concatMapStringsSep escapeNixIdentifier sanitizeDerivationName;
--  inherit (lib.lists) foldr foldl' concatMap elemAt all partition groupBy take foldl;
-+  inherit (lib.lists) foldr foldl' concatMap elemAt all last partition groupBy take foldl zipAttrsWith;
- in
+@@ -640,7 +640,11 @@ rec {
+   filterAttrs =
+     pred:
+     set:
+-    listToAttrs (concatMap (name: let v = set.${name}; in if pred name v then [(nameValuePair name v)] else []) (attrNames set));
++    zipAttrsWith
++      (name: values: head values)
++      (mapAttrsToList
++        (k: v: if pred k v then { ${k} = v; } else { })
++        set);
  
- rec {
-@@ -358,11 +358,7 @@ rec {
-     :::
-   */
-   concatMapAttrs = f: v:
--    foldl' mergeAttrs { }
--      (attrValues
--        (mapAttrs f v)
--      );
--
-+    zipAttrsWith (name: values: last values) (mapAttrsToList f v);
  
    /**
-     Update or set specific paths of an attribute set.

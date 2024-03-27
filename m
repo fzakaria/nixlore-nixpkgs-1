@@ -1,27 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: 5.3.0 -> 5.4.0
-Date: Wed, 27 Mar 2024 09:45:26 +0000
-Message-ID: <299441.rc1540766348@nixpkgs.nixlore.dev>
-In-Reply-To: <299441.rc1540753851@nixpkgs.nixlore.dev>
-References: <299441@nixpkgs.nixlore.dev> <299441.rc1540753851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: enable darwin
+Date: Wed, 27 Mar 2024 09:46:10 +0000
+Message-ID: <299326.c2022333325@nixpkgs.nixlore.dev>
+In-Reply-To: <299326@nixpkgs.nixlore.dev>
+References: <299326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299441#discussion_r1540766348
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299326#issuecomment-2022333325
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
-> @@ -55,14 +55,14 @@ python3Packages.buildPythonPackage rec {
-> [...]
->      description = "Command line tool for configuring any YubiKey over all USB transports";
->  
-> -    license = licenses.bsd2;
-> -    platforms = platforms.unix;
-> -    maintainers = with maintainers; [ benley lassulus pinpox nickcao ];
-> +    license = lib.licenses.bsd2;
-> +    platforms = lib.platforms.unix;
-> +    maintainers = with lib.maintainers; [ benley lassulus pinpox nickcao ];
-
-Okay! Seems I missed that one, thanks for clarifying :)
+Experiment complete, closing as #293576 now works on both Linux and macOS.

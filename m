@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: grafana on aarch64-darwin
-Date: Tue, 26 Mar 2024 16:56:35 +0000
-Message-ID: <273998.closed.1711472195@nixpkgs.nixlore.dev>
-In-Reply-To: <273998@nixpkgs.nixlore.dev>
-References: <273998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
+Date: Wed, 27 Mar 2024 23:03:53 +0000
+Message-ID: <274052.rc1542135558@nixpkgs.nixlore.dev>
+In-Reply-To: <274052@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273998
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1542135558
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
+> @@ -0,0 +1,272 @@
+> [...]
+> +
+> +          #region Base settings
+> +          homeserverUrl = lib.mkOption {
+> +            type = lib.types.str;
+> +            default = if cfg.pantalaimon.enable
+> +              then "http://${config.services.pantalaimon-headless.instances."draupnir".listenAddress}:${toString config.services.pantalaimon-headless.instances."draupnir".listenPort}/"
+> +              else "https://matrix.org";
+> +            readOnly = cfg.pantalaimon.enable;
+
+There is no obvious option to configure a homeserver with pantalaimon enabled.

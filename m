@@ -1,15 +1,19 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texpresso: 0-unstable-2024-03-24 -> 0-unstable-2024-03-26
-Date: Wed, 27 Mar 2024 09:11:32 +0000
-Message-ID: <299362.merged.1711530692@nixpkgs.nixlore.dev>
-In-Reply-To: <299362@nixpkgs.nixlore.dev>
-References: <299362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubpm: 1.7.3 -> 1.10.0
+Date: Wed, 27 Mar 2024 09:12:30 +0000
+Message-ID: <299440.rc1540719679@nixpkgs.nixlore.dev>
+In-Reply-To: <299440.rc1540699241@nixpkgs.nixlore.dev>
+References: <299440@nixpkgs.nixlore.dev> <299440.rc1540699241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299362
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299440#discussion_r1540719679
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b303293b5c42b1a2619422daca4ad7175791e30.
+> diff --git a/pkgs/applications/misc/ubpm/install.patch b/pkgs/applications/misc/ubpm/install.patch
+> @@ -0,0 +1,34 @@
+> +diff --git a/sources/mainapp/mainapp.pro b/sources/mainapp/mainapp.pro
+
+Its not mandatory. Just  checking

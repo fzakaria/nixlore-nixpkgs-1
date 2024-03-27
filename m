@@ -1,25 +1,22 @@
-From: "alyraffauf" <alyraffauf@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] backblaze-b2: skip broken tests causing build failure
-Date: Wed, 27 Mar 2024 17:39:30 +0000
-Message-ID: <299394.rc1541566111@nixpkgs.nixlore.dev>
-In-Reply-To: <299394.rc1541244146@nixpkgs.nixlore.dev>
-References: <299394@nixpkgs.nixlore.dev> <299394.rc1541244146@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cctv-viewer
+Date: Wed, 27 Mar 2024 17:43:36 +0000
+Message-ID: <299402.c2023406286@nixpkgs.nixlore.dev>
+In-Reply-To: <299402@nixpkgs.nixlore.dev>
+References: <299402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299394#discussion_r1541566111
-X-GitHub-Login: alyraffauf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299402#issuecomment-2023406286
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
-> @@ -60,6 +60,10 @@ python3Packages.buildPythonApplication rec {
->  
->      # fixed by https://github.com/Backblaze/B2_Command_Line_Tool/pull/915
->      "TestRmConsoleTool"
-> +
-> +    "TestConsoleTool"
-> +    "TestNonUTF8TerminalSupport"
-> +    "TestVersionConsoleTool"
+I've tried to package this and got a Qt module loading error, the same as in https://github.com/NixOS/nixpkgs/pull/235013
+I'm not sure how to solve this exactly
 
-This worked! I pushed a new commit to the PR with these changes (and removing the unnecessarily disabled tests). Let me know if I need to make a new PR or change anything else.
+The error:
+```
+QQmlApplicationEngine failed to load component
+qrc:/src/RootWindow.qml:5:1: plugin cannot be loaded for module "QtQuick.Controls": Cannot protect module QtQuick.Controls 2 as it was never registered
+```

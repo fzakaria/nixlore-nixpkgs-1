@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 2481 -> 2543
-Date: Wed, 27 Mar 2024 07:52:18 +0000
-Message-ID: <299437.patch.4e719b28669b@nixpkgs.nixlore.dev>
-In-Reply-To: <299437@nixpkgs.nixlore.dev>
-References: <299437@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.42.5_=E2=86=92_2.44.0?=
+Date: Wed, 27 Mar 2024 07:59:51 +0000
+Message-ID: <299417.c2022157293@nixpkgs.nixlore.dev>
+In-Reply-To: <299417@nixpkgs.nixlore.dev>
+References: <299417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299437/commits/4e719b28669b0e1fef4aeed2c99ebe5f5ca6bc0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299417#issuecomment-2022157293
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index ca2f4d5149d6..4d67ccccaa5f 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -71,13 +71,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "2481";
-+  version = "2543";
- 
-   src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-40GSZZEnjM9L9KVVKdSKtBoSRy996l98ORM4NeltsSM=";
-+    hash = "sha256-7UGZxFr7p6ooVdfQSyGOJShIFQzE1p8M2habscN25Rg=";
-   };
- 
-   postPatch = ''
+Currently building on build-box.nix-community.org but the configure phase output looks okay. **Edit:** Success.

@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.42.5_=E2=86=92_2.44.0?=
-Date: Wed, 27 Mar 2024 15:11:00 +0000
-Message-ID: <299417.merged.1711552260@nixpkgs.nixlore.dev>
-In-Reply-To: <299417@nixpkgs.nixlore.dev>
-References: <299417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcdr: 2.2.0 -> 2.2.1
+Date: Wed, 27 Mar 2024 15:11:25 +0000
+Message-ID: <299484.r1963650850@nixpkgs.nixlore.dev>
+In-Reply-To: <299484@nixpkgs.nixlore.dev>
+References: <299484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299417
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299484#pullrequestreview-1963650850
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79e32e6f298c966fd2437c70c52f801123833c17.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,19 +1,15 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Task manager applications do not support the context menu in Wayland
-Date: Wed, 27 Mar 2024 13:05:43 +0000
-Message-ID: <299190.c2022720455@nixpkgs.nixlore.dev>
-In-Reply-To: <299190@nixpkgs.nixlore.dev>
-References: <299190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl: backport fix for linking static libtls
+Date: Wed, 27 Mar 2024 13:10:00 +0000
+Message-ID: <299139.merged.1711545000@nixpkgs.nixlore.dev>
+In-Reply-To: <299139@nixpkgs.nixlore.dev>
+References: <299139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299190#issuecomment-2022720455
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299139
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Could it be hardware related?
-> 
-> You probably have old config files laying around that cause issues.
-
-Considering that is the task manager (or rather all of them) and nothing else is effected, which config file would that be?
+Merged into master as 6589674e6ff65a8cfe0b3bd728422675ab2c89ed.

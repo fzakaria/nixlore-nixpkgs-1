@@ -1,49 +1,76 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Evgeny Kurnevsky" <kurnevsky@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubpm: 1.7.3 -> 1.10.0
-Date: Wed, 27 Mar 2024 08:25:31 +0000
-Message-ID: <299440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubpm: 1.7.3 -> 1.10.0
+Date: Wed, 27 Mar 2024 08:25:32 +0000
+Message-ID: <299440.patch.faa720d38070@nixpkgs.nixlore.dev>
+In-Reply-To: <299440@nixpkgs.nixlore.dev>
+References: <299440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299440/commits/faa720d3807047f63fb199bb835bd0a6e7133731
 X-GitHub-Login: kurnevsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://codeberg.org/LazyT/ubpm/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/ubpm/default.nix | 27 +++++++++++--------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299440
-base-commit: 559cda20def9c71765e4557a87d38c9ecc908937
+diff --git a/pkgs/applications/misc/ubpm/default.nix b/pkgs/applications/misc/ubpm/default.nix
+index 02e8411999fe..f2c0a9aa02e8 100644
+--- a/pkgs/applications/misc/ubpm/default.nix
++++ b/pkgs/applications/misc/ubpm/default.nix
+@@ -1,35 +1,31 @@
+ { stdenv, lib, fetchFromGitea, qmake, qttools, qtbase, qtserialport
+-, qtconnectivity, qtcharts, wrapQtAppsHook }:
++, qtconnectivity, qtcharts, wrapQtAppsHook, fetchpatch }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ubpm";
+-  version = "1.7.3";
++  version = "1.10.0";
+ 
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "LazyT";
+     repo = "ubpm";
+     rev = finalAttrs.version;
+-    hash = "sha256-6lvDSU0ssfs71xrac6R6qlmE0QyVcAMTUf0xmJPVzhY=";
++    hash = "sha256-BUUn1WyLT7nm4I+2SpO1ZtIf8isGDy8Za15SiO7sXL8=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace sources/mainapp/mainapp.pro \
+-      --replace 'INSTALLDIR = /tmp/ubpm.AppDir' "INSTALLDIR = $out" \
+-      --replace '/usr/bin' '/bin' \
+-      --replace 'INSTALLS += target translations themes devices help lin' 'INSTALLS += target translations themes devices help'
+-  '';
++  patches = [
++    # fixes qmake for nix
++    (fetchpatch {
++      url =
++        "https://codeberg.org/LazyT/ubpm/commit/f18841d6473cab9aa2a9d4c02392b8e103245ef6.diff";
++      hash = "sha256-lgXWu8PUUCt66btj6hVgOFXz3U1BJM3ataSo1MpHkfU=";
++    })
++  ];
+ 
+   preConfigure = ''
+     cd ./sources/
+   '';
+ 
+-  postInstall = ''
+-    install -Dm644 ../package/lin/ubpm.desktop -t $out/share/applications/
+-    install -Dm644 ../package/lin/de.lazyt.ubpm.appdata.xml -t $out/share/metainfo/
+-    install -Dm644 ../sources/mainapp/res/ico/app.png $out/share/icons/hicolor/256x256/apps/ubpm.png
+-  '';
+-
+   postFixup = ''
+     wrapQtApp $out/bin/ubpm
+   '';
+@@ -47,5 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "ubpm";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ kurnevsky ];
++    broken = stdenv.isDarwin;
+   };
+ })

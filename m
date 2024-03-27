@@ -1,15 +1,15 @@
-From: "deifactor" <deifactor@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireplumber: 0.4.17 -> 0.5.0
-Date: Wed, 27 Mar 2024 03:04:48 +0000
-Message-ID: <278760.c2021836925@nixpkgs.nixlore.dev>
-In-Reply-To: <278760@nixpkgs.nixlore.dev>
-References: <278760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libguestfs with appliance by default
+Date: Wed, 27 Mar 2024 10:41:22 +0000
+Message-ID: <278954.c2022442584@nixpkgs.nixlore.dev>
+In-Reply-To: <278954@nixpkgs.nixlore.dev>
+References: <278954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278760#issuecomment-2021836925
-X-GitHub-Login: deifactor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278954#issuecomment-2022442584
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that this also [changes how configuration works](https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/conf_file.html), moving away from lua and towards SPA-JSON.
+@minijackson I am also interested in supermin support. Have you a branch/something I could look at and try to fix ?

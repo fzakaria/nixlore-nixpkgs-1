@@ -1,71 +1,51 @@
-From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: QtGain
-Date: Thu, 28 Mar 2024 02:13:21 +0000
-Message-ID: <299560.c2024276441@nixpkgs.nixlore.dev>
-In-Reply-To: <299560@nixpkgs.nixlore.dev>
-References: <299560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dioxus-cli: 0.4.3 -> 0.5.0
+Date: Thu, 28 Mar 2024 02:15:35 +0000
+Message-ID: <299629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299560#issuecomment-2024276441
-X-GitHub-Login: ByteSudoer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299629
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NurzumSpassda I created this derivation to package `qtgain`:
-```nix
-{ lib
-, fetchgit
-, stdenv
-, qt5
-, makeDesktopItem
-# These followwing dependencies are optional but are needed for more support
-, mp3gain
-, vorbisgain
-, flac
-, aacgain
-}:
-stdenv.mkDerivation(finalAttrs: {
-  pname = "qtgain";
-  version = "1.0.0";
+## Description of changes
 
-  src = fetchgit {
-    url = "https://git.code.sf.net/p/qtgain/code";
-    hash = "sha256-8k197qqJMlnrv01bpTF8iRawbj/2LWeSrxsPOdXCnT4=";
-  };
+Changelog: https://github.com/DioxusLabs/dioxus/releases/tag/v0.5.0
 
-  nativeBuildInputs = [
-    qt5.qmake
-    qt5.wrapQtAppsHook
-  ];
+`rustfmt` is now required for a test
 
-  buildInputs = [
-    qt5.qtbase
-    mp3gain
-    vorbisgain
-    flac
-    aacgain
-  ];
+## Things done
 
-  desktopItem = makeDesktopItem {
-    name = "QtGain";
-    exec = "qtgain";
-    icon = finalAttrs.meta.mainProgram;
-    desktopName = finalAttrs.meta.mainProgram;
-    categories = [ "Audio" ];
-  };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  installPhase = ''
-    mkdir -p $out/{bin,share}
-    install -Dm0744 bin/qtgain $out/bin
-    install -Dm0644 qtgain.png $out/share/pixmmaps/qtgain.png
-  '';
+---
 
-  meta = with lib; {
-    homePage = "http://www.qt-apps.org/content/show.php/QtGain?content=56842";
-    mainProgram = "qtgain";
-    license = licenses.gpl2;
-  };
-})
-``` 
-I saw no point in creating a PR and waiting for it to be merged as the last update on upstream was 4 years ago. you can test this derivation and get back to me.Thx
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299629
+base-commit: 07cc22323343362b965bc5a6397375ea3ec47943

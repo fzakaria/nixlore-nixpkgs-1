@@ -1,19 +1,23 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
-Date: Thu, 28 Mar 2024 15:56:24 +0000
-Message-ID: <299606.c2025560218@nixpkgs.nixlore.dev>
-In-Reply-To: <299606@nixpkgs.nixlore.dev>
-References: <299606@nixpkgs.nixlore.dev>
+Subject: Re: Man pages losing their colors starting from 23.11
+Date: Thu, 28 Mar 2024 15:56:52 +0000
+Message-ID: <299779.c2025561093@nixpkgs.nixlore.dev>
+In-Reply-To: <299779@nixpkgs.nixlore.dev>
+References: <299779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2025560218
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299779#issuecomment-2025561093
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just to clarify -- do you mean "require" for purity? Or for functionality? The specific function I'm referring to is _only_ for calling `strip` (not any other external tool), which is based on a runtime `PATH` lookup already.
+https://lists.gnu.org/archive/html/info-gnu/2023-07/msg00001.html
 
-A hardcoded reference to `/usr/bin` would introduce an impurity. Instead of picking up the `strip` from the stdenv or `nix-shell`, it would always try to use the system one first. It would also result in different behavior depending on whether a build is done with sandboxing enabled.
+> The "sgr" device control command, which dynamically configured support
+> for ISO 6429/ECMA-48 SGR escape sequences (and restored traditional
+> overstriking behavior if disabled), has been removed.  It took effect
+> only at page boundaries.  grotty's "-c" command-line option and the
+> GROFF_NO_SGR environment variable remain supported.
 
-Typically, those kinds of references are patched out in when the derivation builds the package. That’s easy for source builds, but it’s not really possible for binary overlays. It would be better for nixpkgs if both could use a wrapper than ensured a compatible `strip` was always available first in the `PATH`.
+So not a bug here. `export GROFF_NO_SGR=1` restores the behaviour prior to 23.11.

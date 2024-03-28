@@ -1,34 +1,33 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] authelia: drop myself from maintenance
-Date: Thu, 28 Mar 2024 20:01:03 +0000
-Message-ID: <299821.patch.548d6e584645@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] team-list: drop from LLVM team
+Date: Thu, 28 Mar 2024 20:01:04 +0000
+Message-ID: <299821.patch.e15b353811f6@nixpkgs.nixlore.dev>
 In-Reply-To: <299821@nixpkgs.nixlore.dev>
 References: <299821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299821/commits/548d6e584645251b72bfd1a28c94255d41729af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299821/commits/e15b353811f67e1e26cdf99a8df7ae7d666802eb
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not using this package anymore and I cannot maintain it.
+Fresh developers have appeared, it's time to pass on the baton.
 
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- pkgs/servers/authelia/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/team-list.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/servers/authelia/default.nix b/pkgs/servers/authelia/default.nix
-index 2eb1b4f6ac78..fcde2aea451e 100644
---- a/pkgs/servers/authelia/default.nix
-+++ b/pkgs/servers/authelia/default.nix
-@@ -72,7 +72,7 @@ buildGoModule rec {
-       authentication.
-     '';
-     license = licenses.asl20;
--    maintainers = with maintainers; [ jk raitobezarius dit7ya ];
-+    maintainers = with maintainers; [ jk dit7ya ];
-     mainProgram = "authelia";
-   };
- }
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 7a695f4fbc27..60c5c7dadf55 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -559,7 +559,6 @@ with lib.maintainers; {
+       ericson2314
+       lovek323
+       qyliss
+-      raitobezarius
+       RossComputerGuy
+       rrbutani
+       sternenseemann

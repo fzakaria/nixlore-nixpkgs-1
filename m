@@ -1,30 +1,45 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] python312Packages.notus-scanner: relax packaging constraint
-Date: Thu, 28 Mar 2024 15:52:31 +0000
-Message-ID: <299786.patch.91aab1d01556@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] python311Packages.diffsync: relax packaging constraint
+Date: Thu, 28 Mar 2024 15:52:32 +0000
+Message-ID: <299786.patch.b49e22fdc8ec@nixpkgs.nixlore.dev>
 In-Reply-To: <299786@nixpkgs.nixlore.dev>
 References: <299786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299786/commits/91aab1d01556c8b8be32a70df4116a48550b0a5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299786/commits/b49e22fdc8eca387632d2ec689611094a05dc2c6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/notus-scanner/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/diffsync/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/notus-scanner/default.nix b/pkgs/development/python-modules/notus-scanner/default.nix
-index 263aebada6a5..51a41bedc920 100644
---- a/pkgs/development/python-modules/notus-scanner/default.nix
-+++ b/pkgs/development/python-modules/notus-scanner/default.nix
-@@ -27,6 +27,7 @@ buildPythonPackage rec {
-   };
- 
-   pythonRelaxDeps = [
-+    "packaging"
-     "python-gnupg"
+diff --git a/pkgs/development/python-modules/diffsync/default.nix b/pkgs/development/python-modules/diffsync/default.nix
+index 877322259c42..ff96650b920f 100644
+--- a/pkgs/development/python-modules/diffsync/default.nix
++++ b/pkgs/development/python-modules/diffsync/default.nix
+@@ -27,6 +27,11 @@ buildPythonPackage rec {
+     pythonRelaxDepsHook
    ];
  
++  pythonRelaxDeps = [
++    "packaging"
++    "structlog"
++  ];
++
+   propagatedBuildInputs = [
+     colorama
+     packaging
+@@ -35,10 +40,6 @@ buildPythonPackage rec {
+     structlog
+   ];
+ 
+-  pythonRelaxDeps = [
+-    "structlog"
+-  ];
+-
+   pythonImportsCheck = [
+     "diffsync"
+   ];

@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable dpdgraph & HoTT for Coq 8.19
-Date: Thu, 28 Mar 2024 05:24:51 +0000
-Message-ID: <299461.merged.1711603491@nixpkgs.nixlore.dev>
-In-Reply-To: <299461@nixpkgs.nixlore.dev>
-References: <299461@nixpkgs.nixlore.dev>
+Subject: Re: hyprland: `xwayland` is still a dependency with `programs.hyprland.xwayland.enable = false;`
+Date: Thu, 28 Mar 2024 06:06:28 +0000
+Message-ID: <299433.c2024468168@nixpkgs.nixlore.dev>
+In-Reply-To: <299433@nixpkgs.nixlore.dev>
+References: <299433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299461
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299433#issuecomment-2024468168
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0188a425eb0b221701e56a5e7b028713ffc7b62.
+The overlay is working, thank you for your help!

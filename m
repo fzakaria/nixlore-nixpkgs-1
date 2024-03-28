@@ -1,21 +1,25 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: MediaWiki
-Date: Thu, 28 Mar 2024 09:56:40 +0000
-Message-ID: <298902.c2024809854@nixpkgs.nixlore.dev>
-In-Reply-To: <298902@nixpkgs.nixlore.dev>
-References: <298902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hyprland: Add systemd.setPath.enable option to include system and user bin directory in PATH
+Date: Thu, 28 Mar 2024 10:04:25 +0000
+Message-ID: <298896.rc1542635797@nixpkgs.nixlore.dev>
+In-Reply-To: <298896.rc1540903427@nixpkgs.nixlore.dev>
+References: <298896@nixpkgs.nixlore.dev> <298896.rc1540903427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298902#issuecomment-2024809854
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298896#discussion_r1542635797
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. Also, please edit the documentation to make it *Explicit* that the default administrator username is "admin"
+> diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+> @@ -63,6 +72,12 @@ in
+>        extraPortals = [ finalPortalPackage ];
+>        configPackages = mkDefault [ cfg.finalPackage ];
+>      };
+> +
+> +    systemd = mkIf cfg.systemd.setPath.enable {
+> +      user.extraConfig = ''
+> +        DefaultEnvironment="PATH=$PATH:/run/current-system/sw/bin:/run/wrappers/bin:/nix/profile/bin:/etc/profiles/per-user/$USER/bin:/nix/var/nix/profiles/default/bin"
 
-https://github.com/NixOS/nixpkgs/blob/526d051b128b82ae045a70e5ff1adf8e6dafa560/nixos/modules/services/web-apps/mediawiki.nix#L251
-
-From "for the admin user"
-
-To "for the initial user \\"admin\\""
+Oh, you're right about `/etc/profiles`. You can leave that in then.

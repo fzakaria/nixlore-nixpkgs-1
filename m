@@ -1,19 +1,15 @@
-From: "dani0854" <dani0854@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gns3-server: ubridge doesn't work
-Date: Thu, 28 Mar 2024 14:15:10 +0000
-Message-ID: <292258.c2025289766@nixpkgs.nixlore.dev>
-In-Reply-To: <292258@nixpkgs.nixlore.dev>
-References: <292258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireplumber: add `extraConfig` / `extraScripts` options for WirePlumber 0.5
+Date: Thu, 28 Mar 2024 17:24:22 +0000
+Message-ID: <292115.c2025742790@nixpkgs.nixlore.dev>
+In-Reply-To: <292115@nixpkgs.nixlore.dev>
+References: <292115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292258#issuecomment-2025289766
-X-GitHub-Login: dani0854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292115#issuecomment-2025742790
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any update on this?
-
-I haven't done anything further on this issue. I was hopping a maintainer or someone else with more knowledge in this area would step in.
-
-If I have spare time, I might look into it deeper.
+Sorry for the lack of activity last week. I've rebased to the current `master` and have also adopted the style of `inherit`ing functions from `lib` in the `let ... in` at the top according to #299299. I think I'll just remove the examples I can't get to work / verify (Celluloid default volume and virtual-items). They can be added again later if/when somebody gets them to work. I'll add a short note about the dotted attribute names and how to write them in nix expressions to the description and then this should be good to go.

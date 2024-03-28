@@ -1,19 +1,17 @@
-From: "DaniD3v" <DaniD3v@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sddm-sugar-dark: init at 1.2
-Date: Wed, 27 Mar 2024 22:30:05 +0000
-Message-ID: <298921.c2024096189@nixpkgs.nixlore.dev>
-In-Reply-To: <298921@nixpkgs.nixlore.dev>
-References: <298921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/systemd-lib: fix restart/reloadTriggers when passing paths
+Date: Thu, 28 Mar 2024 00:26:36 +0000
+Message-ID: <298983.c2024194559@nixpkgs.nixlore.dev>
+In-Reply-To: <298983@nixpkgs.nixlore.dev>
+References: <298983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298921#issuecomment-2024096189
-X-GitHub-Login: DaniD3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298983#issuecomment-2024194559
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leon-erd 
+So, on the one hand, I think the expected use of `restartTriggers` is to have a changed store path trigger a unit restart, so I think `concatStringsSep " " config.restartTriggers` is sufficient for the expected use case.
 
-I think I'd need some help implementing that properly. The issue is that theme.conf is always used. Basically there's no default values. So if I try the usual iniFormat.generate bla bla it won't work because the defaults are overriden. Now I could either read the ini format from the src into a set and then // them (but there's no fromIni so that won't work) or alternatively I could copy the whole default config into a attribute set... which honestly, The ability to overwrite a background wallpaper is not worth that much maintenance effort. Copy pasting the values every time the theme gets an update is not feasable (or at least I'm not willing to do that).
-
-Note that I've only spent around 2 weeks in the nix ecosystem, so maybe my limited knowledge prevents me from coming up with a better solution.
+However, this code handles *more* cases, and isn't problematically complicated. So I don't see a reason not to do it this way. I think the PR is good as is.

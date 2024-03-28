@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftop: 0.3.0 -> 0.4.0
-Date: Thu, 28 Mar 2024 08:20:52 +0000
-Message-ID: <299573.merged.1711614052@nixpkgs.nixlore.dev>
-In-Reply-To: <299573@nixpkgs.nixlore.dev>
-References: <299573@nixpkgs.nixlore.dev>
+Subject: Re: grimblast: respect `programs.hyprland.xwayland.enable = false;`
+Date: Thu, 28 Mar 2024 08:21:07 +0000
+Message-ID: <299658.c2024649095@nixpkgs.nixlore.dev>
+In-Reply-To: <299658@nixpkgs.nixlore.dev>
+References: <299658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299573
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299658#issuecomment-2024649095
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a1b8df5dcf930de90b45694dd3ee5d142344123.
+I see, thank you for the explaination.

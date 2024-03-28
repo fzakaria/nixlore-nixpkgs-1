@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgres-lsp: unstable-2024-01-11 -> 0-unstable-2024-03-24
-Date: Thu, 28 Mar 2024 03:36:25 +0000
-Message-ID: <299432.merged.1711596985@nixpkgs.nixlore.dev>
-In-Reply-To: <299432@nixpkgs.nixlore.dev>
-References: <299432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Avoid top-level `with ...;` in several packages in `pkgs/tools/`
+Date: Thu, 28 Mar 2024 03:40:23 +0000
+Message-ID: <299284.rc1542271809@nixpkgs.nixlore.dev>
+In-Reply-To: <299284.rc1542216648@nixpkgs.nixlore.dev>
+References: <299284@nixpkgs.nixlore.dev> <299284.rc1542216648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299432
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299284#discussion_r1542271809
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d952462c8bfede7e6e8e184151fdffb1938f0552.
+> diff --git a/pkgs/tools/graphics/astc-encoder/default.nix b/pkgs/tools/graphics/astc-encoder/default.nix
+> @@ -5,11 +5,20 @@
+>  , simdExtensions ? null
+>  }:
+>  
+> -with rec {
+
+It's a thing! It's a way to do it!

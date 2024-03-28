@@ -1,51 +1,55 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] update-python-libraries: filter yanked PyPi releases
-Date: Thu, 28 Mar 2024 02:26:32 +0000
-Message-ID: <299632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update-python-libraries: filter yanked PyPi releases
+Date: Thu, 28 Mar 2024 02:26:33 +0000
+Message-ID: <299632.patch.2ebed9455c63@nixpkgs.nixlore.dev>
+In-Reply-To: <299632@nixpkgs.nixlore.dev>
+References: <299632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299632/commits/2ebed9455c633b53d487641fb9fc8ca6456f63cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-If all files are yanked, consider the release version yanked.
-
-Motivation: #284758
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../update-python-libraries.py                     | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299632
-base-commit: 7121e9de9700756a1d5e5e785e18d973c57bd0c7
+diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+index 9e46a11141a6..1cf12b198f59 100755
+--- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
++++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+@@ -19,7 +19,7 @@ import os
+ import re
+ import subprocess
+ from concurrent.futures import ThreadPoolExecutor as Pool
+-from typing import Any, Optional
++from typing import Any, Dict, List, Optional
+ 
+ import requests
+ from packaging.specifiers import SpecifierSet
+@@ -210,12 +210,22 @@ def _determine_latest_version(current_version, target, versions):
+     return (max(sorted(versions))).raw_version
+ 
+ 
++def _filter_yanked_versions(releases: Dict[str, List]) -> List[str]:
++    versions = []
++    for version, files in releases.items():
++        valid_files = [file for file in files if not file["yanked"]]
++        if not valid_files:
++            continue
++        versions.append(version)
++    return versions
++
++
+ def _get_latest_version_pypi(attr_path, package, extension, current_version, target):
+     """Get latest version and hash from PyPI."""
+     url = "{}/{}/json".format(INDEX, package)
+     json = _fetch_page(url)
+ 
+-    versions = json["releases"].keys()
++    versions = _filter_yanked_versions(json["releases"])
+     version = _determine_latest_version(current_version, target, versions)
+ 
+     try:

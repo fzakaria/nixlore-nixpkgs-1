@@ -1,15 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdal: 2.7.0 -> 2.7.1
-Date: Thu, 28 Mar 2024 08:51:09 +0000
-Message-ID: <299454.merged.1711615869@nixpkgs.nixlore.dev>
-In-Reply-To: <299454@nixpkgs.nixlore.dev>
-References: <299454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdiff3: mark as supported on darwin
+Date: Thu, 28 Mar 2024 08:52:22 +0000
+Message-ID: <299553.c2024695285@nixpkgs.nixlore.dev>
+In-Reply-To: <299553@nixpkgs.nixlore.dev>
+References: <299553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299454
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299553#issuecomment-2024695285
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e62e66afd33b8accea29d07931dc42a74d8f7a3.
+Result of `nixpkgs-review pr 299553` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kdiff3

@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ferrine" <ferrine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: turn `settings` into a submodule
-Date: Wed, 27 Mar 2024 11:56:03 +0000
-Message-ID: <296616.c2022590470@nixpkgs.nixlore.dev>
-In-Reply-To: <296616@nixpkgs.nixlore.dev>
-References: <296616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pymc: 5.10.4 -> 5.13.0
+Date: Thu, 28 Mar 2024 14:05:12 +0000
+Message-ID: <296665.c2025267071@nixpkgs.nixlore.dev>
+In-Reply-To: <296665@nixpkgs.nixlore.dev>
+References: <296665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296616#issuecomment-2022590470
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296665#issuecomment-2025267071
+X-GitHub-Login: ferrine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it makes that much of a difference (and is also not related to the diff), but I won't die on this hill. Updated accordingly.
+Hi, @nidabdella, anything else to change in the PR?

@@ -1,109 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python312Packages.pytest-testinfra: refactor
-Date: Thu, 28 Mar 2024 21:00:38 +0000
-Message-ID: <299840.patch.b3b595ae93f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python312Packages.elementpath: format with nixfmt
+Date: Thu, 28 Mar 2024 21:00:39 +0000
+Message-ID: <299840.patch.9cba104ad4bb@nixpkgs.nixlore.dev>
 In-Reply-To: <299840@nixpkgs.nixlore.dev>
 References: <299840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299840/commits/b3b595ae93f2727d9af1dd9a55b0bb529347a6f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299840/commits/9cba104ad4bba223ee6666faa86797393180f966
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-testinfra/default.nix              | 44 +++++++++----------
- 1 file changed, 22 insertions(+), 22 deletions(-)
+ .../python-modules/elementpath/default.nix    | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-testinfra/default.nix b/pkgs/development/python-modules/pytest-testinfra/default.nix
-index 537dd1bbdae1..d9743ad803e6 100644
---- a/pkgs/development/python-modules/pytest-testinfra/default.nix
-+++ b/pkgs/development/python-modules/pytest-testinfra/default.nix
-@@ -1,28 +1,30 @@
- {
-   lib,
-+  ansible-core,
-   buildPythonPackage,
-   fetchPypi,
--  pythonOlder,
--  setuptools-scm,
--  ansible-core,
-   paramiko,
--  pytestCheckHook,
-   pytest-xdist,
-+  pytestCheckHook,
+diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
+index eafe1a8f423e..e9144961c6d7 100644
+--- a/pkgs/development/python-modules/elementpath/default.nix
++++ b/pkgs/development/python-modules/elementpath/default.nix
+@@ -1,8 +1,9 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, setuptools
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
 +  pythonOlder,
-   pywinrm,
-   salt,
-+  setuptools-scm,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "pytest-testinfra";
-   version = "10.1.0";
--  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-93Qzm5R3Ws3zqMSjeTqOrS6N/HD/NLd4vhWquhQPoZ4=";
+@@ -19,16 +20,12 @@ buildPythonPackage rec {
+     hash = "sha256-n1Ps0CybeLeDR5E4UnqmSkbFe0SXyplomEGDchAweSY=";
    };
  
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [ setuptools-scm ];
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
  
-   nativeCheckInputs = [
-     ansible-core
-@@ -33,7 +35,7 @@ buildPythonPackage rec {
-     salt
-   ];
+   # avoid circular dependency with xmlschema which directly depends on this
+   doCheck = false;
  
--  # markers don't get added when docker is not available (leads to warnings):
-+  # Markers don't get added when docker is not available (leads to warnings):
-   # https://github.com/pytest-dev/pytest-testinfra/blob/9.0.0/test/conftest.py#L223
-   preCheck = ''
-     export HOME=$(mktemp -d)
-@@ -43,27 +45,25 @@ buildPythonPackage rec {
-     \tskip_wsl: skip test on WSL, no systemd support' setup.cfg
-   '';
- 
--  # docker is required for all disabled tests
--  disabledTests =
--    [
--      # test/test_backends.py
--      "test_command"
--      "test_encoding"
--      "test_ansible_any_error_fatal"
--      "test_user_connection"
--      "test_sudo"
--      "test_docker_encoding"
--    ]
--    ++ lib.optionals (pythonOlder "3.11") [
--      # broken because salt package only built for python 3.11
--      "test_backend_importables"
--    ];
-+  disabledTests = [
-+    # docker is required for all disabled tests
-+    # test/test_backends.py
-+    "test_command"
-+    "test_encoding"
-+    "test_ansible_any_error_fatal"
-+    "test_user_connection"
-+    "test_sudo"
-+    "test_docker_encoding"
-+    # Broken because salt package only built for Python
-+    "test_backend_importables"
-+  ];
- 
-   disabledTestPaths = [ "test/test_modules.py" ];
+-  pythonImportsCheck = [
+-    "elementpath"
+-  ];
++  pythonImportsCheck = [ "elementpath" ];
  
    meta = with lib; {
-     description = "Pytest plugin for testing your infrastructure";
-     homepage = "https://github.com/pytest-dev/pytest-testinfra";
-+    changelog = "https://github.com/pytest-dev/pytest-testinfra/releases/tag/${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ hulr ];
-   };
+     description = "XPath 1.0/2.0 parsers and selectors for ElementTree and lxml";

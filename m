@@ -1,38 +1,73 @@
-From: "link2xt" <link2xt@users.noreply.github.com>
+From: "link2xt" <link2xt@testrun.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltachat-rpc-server: init at 1.136.3
-Date: Thu, 28 Mar 2024 21:27:06 +0000
-Message-ID: <299844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-rpc-server: init at 1.136.3
+Date: Thu, 28 Mar 2024 21:27:07 +0000
+Message-ID: <299844.patch.e9a83b6e25e8@nixpkgs.nixlore.dev>
+In-Reply-To: <299844@nixpkgs.nixlore.dev>
+References: <299844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299844/commits/e9a83b6e25e874b5a497d94401f91b0b7820c890
 X-GitHub-Login: link2xt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds deltachat-rpc-server package similar to deltachat-repl.
-It is another binary provided by deltachat useful for bots that are built on top of RPC client.
-Delta Chat Desktop also plans to use deltachat-rpc-server in the future
-instead of building Delta Chat core as a nodejs module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-
 ---
+ .../de/deltachat-rpc-server/package.nix       | 26 +++++++++++++++++++
+ .../libraries/libdeltachat/default.nix        |  3 ++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/de/deltachat-rpc-server/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299844
-base-commit: a231a7da7d1a20763d19d9bd6137d9b62bcca0cd
+diff --git a/pkgs/by-name/de/deltachat-rpc-server/package.nix b/pkgs/by-name/de/deltachat-rpc-server/package.nix
+new file mode 100644
+index 000000000000..6c57548cf9e8
+--- /dev/null
++++ b/pkgs/by-name/de/deltachat-rpc-server/package.nix
+@@ -0,0 +1,26 @@
++{ lib
++, rustPlatform
++, libdeltachat
++, perl
++, pkg-config
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "deltachat-rpc-server";
++
++  inherit (libdeltachat) version src cargoLock buildInputs;
++
++  nativeBuildInputs = [
++    perl
++    pkg-config
++  ];
++
++  cargoBuildFlags = [ "--package" "deltachat-rpc-server" ];
++
++  doCheck = false;
++
++  meta = libdeltachat.meta // {
++    description = "Delta Chat RPC server exposing JSON-RPC core API over standard I/O";
++    mainProgram = "deltachat-rpc-server";
++  };
++}
+diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
+index 75ba9ab621b2..e11f18907055 100644
+--- a/pkgs/development/libraries/libdeltachat/default.nix
++++ b/pkgs/development/libraries/libdeltachat/default.nix
+@@ -5,6 +5,7 @@
+ , cmake
+ , deltachat-desktop
+ , deltachat-repl
++, deltachat-rpc-server
+ , openssl
+ , perl
+ , pkg-config
+@@ -81,7 +82,7 @@ in stdenv.mkDerivation rec {
+   passthru = {
+     inherit cargoLock;
+     tests = {
+-      inherit deltachat-desktop deltachat-repl;
++      inherit deltachat-desktop deltachat-repl deltachat-rpc-server;
+       python = python3.pkgs.deltachat;
+     };
+   };

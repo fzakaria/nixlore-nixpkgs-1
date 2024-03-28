@@ -1,87 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] python312Packages.llama-index-vector-stores-google: init at 0.1.4
-Date: Thu, 28 Mar 2024 14:36:02 +0000
-Message-ID: <299768.patch.7f1aead8b38d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] python312Packages.llama-index-graph-stores-neo4j: init at 0.1.3
+Date: Thu, 28 Mar 2024 14:36:03 +0000
+Message-ID: <299768.patch.445c570f5e98@nixpkgs.nixlore.dev>
 In-Reply-To: <299768@nixpkgs.nixlore.dev>
 References: <299768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299768/commits/7f1aead8b38d0e9e6120d299597a4343c22faf29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299768/commits/445c570f5e9826d180f965038b09899373e814ab
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 48 +++++++++++++++++++
+ .../default.nix                               | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/llama-index-vector-stores-google/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix
+diff --git a/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix b/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
 new file mode 100644
-index 000000000000..9d5a33ebc7d9
+index 000000000000..8561c2299ebe
 --- /dev/null
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, google-generativeai
++, neo4j
 +, llama-index-core
 +, poetry-core
 +, pythonOlder
-+, pythonRelaxDepsHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "llama-index-vector-stores-google";
-+  version = "0.1.4";
++  pname = "llama-index-graph-stores-neo4j";
++  version = "0.1.3";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchPypi {
-+    pname = "llama_index_vector_stores_google";
++    pname = "llama_index_graph_stores_neo4j";
 +    inherit version;
-+    hash = "sha256-5HjbymV7wdcu/C+ndWCxj3j10QIgVqUaSaZ4cRMJ46U=";
++    hash = "sha256-AUWezvdONxz5H42VpTjh7NrBkTdWjtBJyMvA8kSh5w4=";
 +  };
-+
-+  pythonRelaxDeps = [
-+    "google-generativeai"
-+  ];
 +
 +  build-system = [
 +    poetry-core
-+    pythonRelaxDepsHook
 +  ];
 +
 +  dependencies = [
-+    google-generativeai
++    neo4j
 +    llama-index-core
 +  ];
 +
 +  pythonImportsCheck = [
-+    "llama_index.vector_stores.google"
++    "llama_index.graph_stores.neo4j"
 +  ];
 +
 +  meta = with lib; {
-+    description = "LlamaIndex Vector Store Integration for Google";
-+    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-integrations/vector_stores/llama-index-vector-stores-google";
++    description = "LlamaIndex Graph Store Integration for Neo4j";
++    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-integrations/graph_stores/llama-index-graph-stores-neo4j";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45fda4a6216e..148d4cf4ba45 100644
+index 148d4cf4ba45..ff2435864fe3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6812,6 +6812,8 @@ self: super: with self; {
+@@ -6778,6 +6778,8 @@ self: super: with self; {
  
-   llama-index-vector-stores-chroma = callPackage ../development/python-modules/llama-index-vector-stores-chroma { };
+   llama-index-embeddings-openai = callPackage ../development/python-modules/llama-index-embeddings-openai { };
  
-+  llama-index-vector-stores-google = callPackage ../development/python-modules/llama-index-vector-stores-google { };
++  llama-index-graph-stores-neo4j = callPackage ../development/python-modules/llama-index-graph-stores-neo4j { };
 +
-   llama-index-vector-stores-postgres = callPackage ../development/python-modules/llama-index-vector-stores-postgres { };
+   llama-index-indices-managed-llama-cloud = callPackage ../development/python-modules/llama-index-indices-managed-llama-cloud { };
  
-   llama-index-vector-stores-qdrant = callPackage ../development/python-modules/llama-index-vector-stores-qdrant { };
+   llama-index-legacy = callPackage ../development/python-modules/llama-index-legacy { };

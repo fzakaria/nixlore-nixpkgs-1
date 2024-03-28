@@ -1,51 +1,213 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] treewide: Reformat all nix blocks in markdown files
-Date: Thu, 28 Mar 2024 08:59:07 +0000
-Message-ID: <299694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add a script for md reformatting
+Date: Thu, 28 Mar 2024 08:59:08 +0000
+Message-ID: <299694.patch.d27d2241822d@nixpkgs.nixlore.dev>
+In-Reply-To: <299694@nixpkgs.nixlore.dev>
+References: <299694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299694/commits/d27d2241822d712e11b49f03edf52cdbc8b281aa
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow-up from #299554. Currently a draft since we need to rework CONTRIBUTING.md first (and also add a GH workflow).
-
-cc @drupol @DanielSidhion @fricklerhandwerk since you may be interested in the attached script
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Sorry for the code quality :/ I know
 ---
+ maintainers/scripts/format_nix_in_markdown.py | 187 ++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+ create mode 100755 maintainers/scripts/format_nix_in_markdown.py
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299694
-base-commit: b653ee887196f9dd53f3f8ba893e06dead2989dc
+diff --git a/maintainers/scripts/format_nix_in_markdown.py b/maintainers/scripts/format_nix_in_markdown.py
+new file mode 100755
+index 000000000000..76fecc6f88b8
+--- /dev/null
++++ b/maintainers/scripts/format_nix_in_markdown.py
+@@ -0,0 +1,187 @@
++#!/usr/bin/env python3
++
++'''
++Utility to automatically detect indentation issues in code blocks in markdown files
++and to fix them. Shows its usage when called without any arguments.
++
++I am very sorry for anyone who reads this and understands Python well :( I know the
++code quality is not the best but the script does the job as far as I can tell.
++'''
++
++import difflib
++import fnmatch
++import os
++import subprocess
++import sys
++
++
++def usage() -> None:
++    '''Prints the usage and quits afterwards...'''
++    print(f'Usage: {sys.argv[0]} <check|fix> <file_or_dir..>', file=sys.stderr)
++    print(file=sys.stderr)
++    print('When a directory is given, it is recursively searched for *.md files')
++    sys.exit(1)
++
++
++def locate_formatter_binary(nixpkgs_root, attr, binary) -> str:
++    '''Returns the path to a formatter that is evaluated from the current nixpkgs.'''
++    path = subprocess.run(['nix-build', '-A', attr], stdout=subprocess.PIPE, cwd=nixpkgs_root).stdout.decode('utf-8').strip()
++    path += f'/bin/{binary}'
++    return path
++
++
++def call_formatter(formatter_path, block_start, block) -> (int, str, str):
++    '''Calls a formatter for a block, returning a tuple of (return_code, stdout, stderr)'''
++    # We pad with newlines so the offets of the formatter errors
++    # are correct in the error messages we print when the code is not
++    # valid.
++    dummy_file = (('\n' * block_start) + block).encode('utf-8')
++    proc = subprocess.run([formatter_path], input=dummy_file, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
++    # The strip() leaves us without the leading newlines we inserted in the dummy file. We do however need to
++    # re-add the last newline :/
++    return (proc.returncode, proc.stdout.decode('utf-8').strip() + '\n', proc.stderr.decode('utf-8').strip())
++
++
++def replace_block(filepath, block_start, block_length, block_indentation, formatted) -> str:
++    '''Returns the contents of the file with a single block replaced.'''
++    # Read the start
++    with open(filepath) as input_file:
++        new_file_contents = [next(input_file) for _ in range(block_start)]
++    # Insert the block
++    new_file_contents += [(block_indentation if x.strip() != '' else '') + x for x in formatted.splitlines(keepends=True)]
++    # Read the rest
++    with open(filepath) as input_file:
++        for _ in range(block_start + block_length):
++            next(input_file)
++        new_file_contents += input_file
++
++    return new_file_contents
++
++
++def render_diff(filepath, block_start, block_length, block_indentation, formatted) -> None:
++    '''Renders a diff between the formatted and non-formatted files'''
++    with open(filepath) as f:
++        old_file_contents = f.read().splitlines(keepends=True)
++    new_file_contents = replace_block(filepath, block_start, len(block.splitlines()), block_indentation, formatted)
++    sys.stdout.writelines(difflib.unified_diff(old_file_contents, new_file_contents, fromfile=filepath, tofile=filepath))
++
++
++# Parameter parsing
++if len(sys.argv) < 3:
++    usage()
++
++if sys.argv[1] != 'check' and sys.argv[1] != 'fix':
++    usage()
++
++# Find files
++files = []
++fail = False
++for arg in sys.argv[2:]:
++    if os.path.isfile(arg):
++        files += [arg]
++    elif os.path.isdir(arg):
++        for root, _, filenames in os.walk(arg):
++            for filename in fnmatch.filter(filenames, '*.md'):
++                files += [os.path.join(root, filename)]
++    else:
++        print(f'{arg} not found', file=sys.stderr)
++        fail = True
++if fail:
++    sys.exit(1)
++
++# Find formatters
++nixpkgs_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++nixfmt_path = locate_formatter_binary(nixpkgs_root, 'nixfmt-rfc-style', 'nixfmt')
++
++
++# Configure formatters
++class Formatter(object):
++    def error_handler(stderr, block_indentation) -> None:
++        '''Function that is called when the formatter returns a non-success exit code.'''
++        print(stderr, file=sys.stderr)
++
++
++class NixfmtFormatter(Formatter):
++    def binary() -> str:
++        '''Returns the path to the nixfmt binary.'''
++        return nixfmt_path
++
++    def error_handler(stderr, block_indentation) -> None:
++        '''Function that is called when the formatter returns a non-success exit code.'''
++        out = stderr.replace('<stdin>:', f'{filepath}:')
++        for line in out.splitlines():
++            if '|' in line:
++                # Fix the indentation we stripped out and print the lines
++                print(line.replace('|', f'|{block_indentation}', 1), file=sys.stderr)
++            else:
++                print(line, file=sys.stderr)
++
++
++# Register formatters
++formatters = {
++    'nix': NixfmtFormatter,
++}
++
++block_start = 0
++block_indentation = None
++block = ''
++language = ''
++fail = False
++while files:
++    filepath = files.pop()
++    with open(filepath, 'r+') as file:
++        for lineno, line in enumerate(file):
++            if '```' in line:
++                if block_indentation is None:
++                    # Start of a block
++                    parts = line.split('`')
++                    block_indentation = parts[0]
++                    language = parts[-1].strip()
++                    block_start = lineno + 1
++                else:
++                    # End of a block
++                    if language in formatters:
++                        formatter = formatters[language]
++
++                        (rc, stdout, stderr) = call_formatter(formatter.binary(), block_start, block)
++                        if rc != 0:
++                            if fail:
++                                print(file=sys.stderr)
++                            formatter.error_handler(stderr, block_indentation)
++                            fail = True
++                        elif stdout != block:
++                            # We have the valid code, let's see if we need to replace anything or just error out.
++                            if sys.argv[1] == 'check':
++                                if fail:
++                                    print(file=sys.stderr)
++                                fail = True  # :(
++                                print(f'Wrong format of {language} code in {filepath}, block starting from line {block_start}', file=sys.stderr)
++                                render_diff(filepath, block_start, block.count('\n'), block_indentation, stdout)
++                            elif sys.argv[1] == 'fix':
++                                print(f'Autofixing wrong format of {language} code in {filepath}, block starting from line {block_start}', file=sys.stderr)
++                                new_contents = replace_block(filepath, block_start, block.count('\n'), block_indentation, stdout)
++                                file.seek(0)
++                                file.write(''.join(new_contents))
++                                file.truncate()
++                                files += [filepath]
++                                # Reset state
++                                block_start = 0
++                                block_indentation = None
++                                block = ''
++                                language = ''
++                                break
++                    # Reset state
++                    block_start = 0
++                    block_indentation = None
++                    block = ''
++                    language = ''
++            elif block_indentation is not None:
++                block += line.removeprefix(block_indentation)
++
++if fail:
++    if os.getenv('CI'):
++        print(file=sys.stderr)
++        print('-----', file=sys.stderr)
++        print(f'If the formatting is wrong, run `{os.path.relpath(__file__, nixpkgs_root)} fix .` from your nixpkgs root.', file=sys.stderr)
++        print('-----', file=sys.stderr)
++    sys.exit(1)

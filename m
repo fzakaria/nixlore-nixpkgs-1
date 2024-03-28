@@ -1,633 +1,385 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] llvmPackages_git: move compiler-rt to common
-Date: Thu, 28 Mar 2024 17:50:55 +0000
-Message-ID: <299807.patch.129557c7d694@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] llvmPackages_git: move libcxx to common
+Date: Thu, 28 Mar 2024 17:50:56 +0000
+Message-ID: <299807.patch.005d865c1e58@nixpkgs.nixlore.dev>
 In-Reply-To: <299807@nixpkgs.nixlore.dev>
 References: <299807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299807/commits/129557c7d694605e75dd8f4f8265ae074b39e392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299807/commits/005d865c1e58979c24ad05cdafa89937373f989a
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compiler-rt/X86-support-extension.patch   |  21 +++
- .../darwin-targetconditionals.patch           |  71 ++++++++
- .../llvm/common/compiler-rt/default.nix       | 157 ++++++++++++++++++
- .../common/compiler-rt/normalize-var.patch    |  16 ++
- .../compiler-rt/X86-support-extension.patch   |  21 ---
- .../darwin-targetconditionals.patch           |  71 --------
- .../llvm/git/compiler-rt/default.nix          | 157 ------------------
- .../llvm/git/compiler-rt/normalize-var.patch  |  16 --
- .../compilers/llvm/git/default.nix            |   4 +-
- 9 files changed, 267 insertions(+), 267 deletions(-)
- create mode 100644 pkgs/development/compilers/llvm/common/compiler-rt/X86-support-extension.patch
- create mode 100644 pkgs/development/compilers/llvm/common/compiler-rt/darwin-targetconditionals.patch
- create mode 100644 pkgs/development/compilers/llvm/common/compiler-rt/default.nix
- create mode 100644 pkgs/development/compilers/llvm/common/compiler-rt/normalize-var.patch
- delete mode 100644 pkgs/development/compilers/llvm/git/compiler-rt/X86-support-extension.patch
- delete mode 100644 pkgs/development/compilers/llvm/git/compiler-rt/darwin-targetconditionals.patch
- delete mode 100644 pkgs/development/compilers/llvm/git/compiler-rt/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/git/compiler-rt/normalize-var.patch
+ .../0001-darwin-10.12-mbstate_t-fix.patch     |  31 +++++
+ .../compilers/llvm/common/libcxx/default.nix  | 130 ++++++++++++++++++
+ .../compilers/llvm/git/default.nix            |   2 +-
+ .../0001-darwin-10.12-mbstate_t-fix.patch     |  31 -----
+ .../compilers/llvm/git/libcxx/default.nix     | 130 ------------------
+ 5 files changed, 162 insertions(+), 162 deletions(-)
+ create mode 100644 pkgs/development/compilers/llvm/common/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
+ create mode 100644 pkgs/development/compilers/llvm/common/libcxx/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/git/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
+ delete mode 100644 pkgs/development/compilers/llvm/git/libcxx/default.nix
 
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/X86-support-extension.patch b/pkgs/development/compilers/llvm/common/compiler-rt/X86-support-extension.patch
+diff --git a/pkgs/development/compilers/llvm/common/libcxx/0001-darwin-10.12-mbstate_t-fix.patch b/pkgs/development/compilers/llvm/common/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
 new file mode 100644
-index 000000000000..07013e5a6825
+index 000000000000..29942f8ed03d
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/X86-support-extension.patch
-@@ -0,0 +1,21 @@
-+diff --git a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
-+index 3a66dd9c3fb..7efc85d9f9f 100644
-+--- a/lib/builtins/CMakeLists.txt
-++++ b/lib/builtins/CMakeLists.txt
-+@@ -348,4 +348,8 @@ if (NOT MSVC)
-+ 
-++  set(i486_SOURCES ${i386_SOURCES})
-++  set(i586_SOURCES ${i386_SOURCES})
-++  set(i686_SOURCES ${i386_SOURCES})
-++
-+   if (WIN32)
-+     set(i386_SOURCES
-+       ${i386_SOURCES}
-+@@ -723,6 +723,7 @@ else ()
-+   endif()
-+ 
-+   foreach (arch ${BUILTIN_SUPPORTED_ARCH})
-++      message("arch: ${arch}")
-+     if (CAN_TARGET_${arch})
-+       # For ARM archs, exclude any VFP builtins if VFP is not supported
-+       if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7m|armv7em)$")
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/darwin-targetconditionals.patch b/pkgs/development/compilers/llvm/common/compiler-rt/darwin-targetconditionals.patch
++++ b/pkgs/development/compilers/llvm/common/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
+@@ -0,0 +1,31 @@
++From 9c1cb26c1dd3f92d1c1177e548107d2cd3c5e616 Mon Sep 17 00:00:00 2001
++From: annalee <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
++Date: Fri, 23 Feb 2024 22:58:58 +0000
++Subject: [PATCH] darwin 10.12 mbstate_t fix
++
++https://github.com/llvm/llvm-project/issues/64226
++
++removes space from
++https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch
++so it applies cleanly
++---
++ libcxx/include/__mbstate_t.h | 3 +++
++ 1 file changed, 3 insertions(+)
++
++diff --git a/libcxx/include/__mbstate_t.h b/libcxx/include/__mbstate_t.h
++index bfa6d61..5f51112 100644
++--- a/libcxx/include/__mbstate_t.h
+++++ b/libcxx/include/__mbstate_t.h
++@@ -42,6 +42,9 @@
++ #elif __has_include(<bits/types/mbstate_t.h>)
++ #  include <bits/types/mbstate_t.h> // works on most Unixes
++ #elif __has_include(<sys/_types/_mbstate_t.h>)
+++#  if __has_include(<machine/_types.h>)
+++#    include <machine/_types.h>
+++#  endif
++ #  include <sys/_types/_mbstate_t.h> // works on Darwin
++ #elif !defined(_LIBCPP_HAS_NO_WIDE_CHARACTERS) && __has_include_next(<wchar.h>)
++ #  include_next <wchar.h> // fall back to the C standard provider of mbstate_t
++-- 
++2.43.0
++
+diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
 new file mode 100644
-index 000000000000..425dc2af01e7
+index 000000000000..d6c304c0b476
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/darwin-targetconditionals.patch
-@@ -0,0 +1,71 @@
-+diff --git a/lib/sanitizer_common/sanitizer_mac.cpp b/lib/sanitizer_common/sanitizer_mac.cpp
-+--- a/lib/sanitizer_common/sanitizer_mac.cpp
-++++ b/lib/sanitizer_common/sanitizer_mac.cpp
-+@@ -613,9 +613,15 @@ HandleSignalMode GetHandleSignalMode(int signum) {
-+ // Offset example:
-+ // XNU 17 -- macOS 10.13 -- iOS 11 -- tvOS 11 -- watchOS 4
-+ constexpr u16 GetOSMajorKernelOffset() {
-+-  if (TARGET_OS_OSX) return 4;
-+-  if (TARGET_OS_IOS || TARGET_OS_TV) return 6;
-+-  if (TARGET_OS_WATCH) return 13;
-++#if TARGET_OS_OSX
-++  return 4;
-++#endif
-++#if TARGET_OS_IOS || TARGET_OS_TV
-++  return 6;
-++#endif
-++#if TARGET_OS_WATCH
-++  return 13;
-++#endif
-+ }
-+ 
-+ using VersStr = char[64];
-+@@ -627,13 +633,13 @@ static uptr ApproximateOSVersionViaKernelVersion(VersStr vers) {
-+   u16 os_major = kernel_major - offset;
-+ 
-+   const char *format = "%d.0";
-+-  if (TARGET_OS_OSX) {
-+-    if (os_major >= 16) {  // macOS 11+
-+-      os_major -= 5;
-+-    } else {  // macOS 10.15 and below
-+-      format = "10.%d";
-+-    }
-++#if TARGET_OS_OSX
-++  if (os_major >= 16) {  // macOS 11+
-++    os_major -= 5;
-++  } else {  // macOS 10.15 and below
-++    format = "10.%d";
-+   }
-++#endif
-+   return internal_snprintf(vers, sizeof(VersStr), format, os_major);
-+ }
-+ 
-+@@ -681,15 +687,14 @@ void ParseVersion(const char *vers, u16 *major, u16 *minor) {
-+ // Aligned versions example:
-+ // macOS 10.15 -- iOS 13 -- tvOS 13 -- watchOS 6
-+ static void MapToMacos(u16 *major, u16 *minor) {
-+-  if (TARGET_OS_OSX)
-+-    return;
-+-
-+-  if (TARGET_OS_IOS || TARGET_OS_TV)
-++#if !TARGET_OS_OSX
-++#if TARGET_OS_IOS || TARGET_OS_TV
-+     *major += 2;
-+-  else if (TARGET_OS_WATCH)
-++#elif TARGET_OS_WATCH
-+     *major += 9;
-+-  else
-++#else
-+     UNREACHABLE("unsupported platform");
-++#endif
-+ 
-+   if (*major >= 16) {  // macOS 11+
-+     *major -= 5;
-+@@ -697,6 +702,7 @@ static void MapToMacos(u16 *major, u16 *minor) {
-+     *minor = *major;
-+     *major = 10;
-+   }
-++#endif
-+ }
-+ 
-+ static MacosVersion GetMacosAlignedVersionInternal() {
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-new file mode 100644
-index 000000000000..417a701c95e7
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -0,0 +1,157 @@
-+{ lib, stdenv, llvm_meta, version
++++ b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+@@ -0,0 +1,130 @@
++{ lib, stdenv, llvm_meta
 +, monorepoSrc, runCommand
-+, cmake, ninja, python3, xcbuild, libllvm, linuxHeaders, libxcrypt
-+, doFakeLibgcc ? stdenv.hostPlatform.isFreeBSD
++, cmake, lndir, ninja, python3, fixDarwinDylibNames, version
++, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else null
++, libcxxrt, libunwind
++, enableShared ? !stdenv.hostPlatform.isStatic
 +}:
 +
++# external cxxabi is not supported on Darwin as the build will not link libcxx
++# properly and not re-export the cxxabi symbols into libcxx
++# https://github.com/NixOS/nixpkgs/issues/166205
++# https://github.com/NixOS/nixpkgs/issues/269548
++assert cxxabi == null || !stdenv.hostPlatform.isDarwin;
 +let
++  basename = "libcxx";
++  cxxabiName = "lib${if cxxabi == null then "cxxabi" else cxxabi.libName}";
++  runtimes = [ "libcxx" ] ++ lib.optional (cxxabi == null) "libcxxabi";
 +
++  # Note: useLLVM is likely false for Darwin but true under pkgsLLVM
 +  useLLVM = stdenv.hostPlatform.useLLVM or false;
-+  bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
-+  haveLibc = stdenv.cc.libc != null;
-+  isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
-+  inherit (stdenv.hostPlatform) isMusl;
 +
-+  baseName = "compiler-rt";
++  cxxabiCMakeFlags = [
++    "-DLIBCXXABI_USE_LLVM_UNWINDER=OFF"
++  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
++    "-DLIBCXXABI_ADDITIONAL_LIBRARIES=unwind"
++    "-DLIBCXXABI_USE_COMPILER_RT=ON"
++  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
++    "-DLIBCXXABI_ENABLE_THREADS=OFF"
++    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
++  ] ++ lib.optionals (!enableShared) [
++    "-DLIBCXXABI_ENABLE_SHARED=OFF"
++  ];
 +
-+  src = runCommand "${baseName}-src-${version}" {} ''
-+    mkdir -p "$out"
-+    cp -r ${monorepoSrc}/cmake "$out"
-+    cp -r ${monorepoSrc}/${baseName} "$out"
-+  '';
-+in
-+
-+stdenv.mkDerivation {
-+  pname = baseName + lib.optionalString (haveLibc) "-libc";
-+  inherit version;
-+
-+  inherit src;
-+  sourceRoot = "${src.name}/${baseName}";
-+
-+  nativeBuildInputs = [ cmake ninja python3 libllvm.dev ]
-+    ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
-+  buildInputs =
-+    lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders;
-+
-+  env.NIX_CFLAGS_COMPILE = toString ([
-+    "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
-+  ] ++ lib.optionals (!haveLibc) [
-+    # The compiler got stricter about this, and there is a usellvm patch below
-+    # which patches out the assert include causing an implicit definition of
-+    # assert. It would be nicer to understand why compiler-rt thinks it should
-+    # be able to #include <assert.h> in the first place; perhaps it's in the
-+    # wrong, or perhaps there is a way to provide an assert.h.
-+    "-Wno-error=implicit-function-declaration"
-+  ]);
++  cxxCMakeFlags = [
++    "-DLIBCXX_CXX_ABI=${cxxabiName}"
++  ] ++ lib.optionals (cxxabi != null) [
++    "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${lib.getDev cxxabi}/include"
++  ] ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) [
++    "-DLIBCXX_HAS_MUSL_LIBC=1"
++  ] ++ lib.optionals (lib.versionAtLeast version "18" && !useLLVM && stdenv.hostPlatform.libc == "glibc" && !stdenv.hostPlatform.isStatic) [
++    "-DLIBCXX_ADDITIONAL_LIBRARIES=gcc_s"
++  ] ++ lib.optionals useLLVM [
++    "-DLIBCXX_USE_COMPILER_RT=ON"
++    # There's precedent for this in llvm-project/libcxx/cmake/caches.
++    # In a monorepo build you might do the following in the libcxxabi build:
++    #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwinder
++    #   -DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=On
++    # libcxx appears to require unwind and doesn't pull it in via other means.
++    "-DLIBCXX_ADDITIONAL_LIBRARIES=unwind"
++  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
++    "-DLIBCXX_ENABLE_THREADS=OFF"
++    "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
++    "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
++  ] ++ lib.optionals (!enableShared) [
++    "-DLIBCXX_ENABLE_SHARED=OFF"
++  ];
 +
 +  cmakeFlags = [
-+    "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
-+    "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
-+    "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
-+  ] ++ lib.optionals (haveLibc && stdenv.hostPlatform.libc == "glibc") [
-+    "-DSANITIZER_COMMON_CFLAGS=-I${libxcrypt}/include"
-+  ] ++ lib.optionals (useLLVM || bareMetal || isMusl || isDarwinStatic) [
-+    "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
-+    "-DCOMPILER_RT_BUILD_XRAY=OFF"
-+    "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
-+    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
-+    "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
-+  ] ++ lib.optionals (useLLVM || bareMetal) [
-+     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
-+  ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal || isDarwinStatic ) [
-+    "-DCMAKE_CXX_COMPILER_WORKS=ON"
-+  ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
++    "-DLLVM_ENABLE_RUNTIMES=${lib.concatStringsSep ";" runtimes}"
++  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
 +    "-DCMAKE_C_COMPILER_WORKS=ON"
-+    "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
-+    "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
-+  ] ++ lib.optionals (useLLVM && !haveLibc) [
-+    "-DCMAKE_C_FLAGS=-nodefaultlibs"
-+  ] ++ lib.optionals (useLLVM) [
-+    "-DCOMPILER_RT_BUILD_BUILTINS=ON"
-+    #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
-+    "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
-+  ] ++ lib.optionals (bareMetal) [
-+    "-DCOMPILER_RT_OS_DIR=baremetal"
-+  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
-+    "-DCMAKE_LIPO=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}lipo"
-+    "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=ON"
-+    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
-+    "-DDARWIN_osx_BUILTIN_ARCHS=${stdenv.hostPlatform.darwinArch}"
++    "-DCMAKE_CXX_COMPILER_WORKS=ON"
++    "-DUNIX=ON" # Required otherwise libc++ fails to detect the correct linker
++  ] ++ cxxCMakeFlags
++    ++ lib.optionals (cxxabi == null) cxxabiCMakeFlags;
 +
-+    # `COMPILER_RT_DEFAULT_TARGET_ONLY` does not apply to Darwin:
-+    # https://github.com/llvm/llvm-project/blob/27ef42bec80b6c010b7b3729ed0528619521a690/compiler-rt/cmake/base-config-ix.cmake#L153
-+    "-DCOMPILER_RT_ENABLE_IOS=OFF"
-+  ];
++in
++
++stdenv.mkDerivation rec {
++  pname = basename;
++  inherit version cmakeFlags;
++
++  src = runCommand "${pname}-src-${version}" {} (''
++    mkdir -p "$out/llvm"
++    cp -r ${monorepoSrc}/cmake "$out"
++    cp -r ${monorepoSrc}/libcxx "$out"
++    cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
++    cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
++    cp -r ${monorepoSrc}/third-party "$out"
++    cp -r ${monorepoSrc}/runtimes "$out"
++  '' + lib.optionalString (cxxabi == null) ''
++    cp -r ${monorepoSrc}/libcxxabi "$out"
++  '');
 +
 +  outputs = [ "out" "dev" ];
 +
-+  patches = [
-+    ./X86-support-extension.patch # Add support for i486 i586 i686 by reusing i386 config
-+    # ld-wrapper dislikes `-rpath-link //nix/store`, so we normalize away the
-+    # extra `/`.
-+    ./normalize-var.patch
-+    # See: https://github.com/NixOS/nixpkgs/pull/186575
-+    ./darwin-plistbuddy-workaround.patch
-+    # See: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r999829893
-+    # ./armv7l-15.patch
++  patches = lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
++    # https://github.com/llvm/llvm-project/issues/64226
++    ./0001-darwin-10.12-mbstate_t-fix.patch
 +  ];
 +
-+  # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
-+  # to get it, but they're unfree. Since LLVM is rather central to the stdenv, we patch out TSAN support so that Hydra
-+  # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
-+  # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
-+  # a flag and turn the flag off during the stdenv build.
-+  postPatch = lib.optionalString (!stdenv.isDarwin) ''
-+    substituteInPlace cmake/builtin-config-ix.cmake \
-+      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace cmake/config-ix.cmake \
-+      --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
-+  '' + lib.optionalString (useLLVM && !haveLibc) ''
-+    substituteInPlace lib/builtins/aarch64/sme-libc-routines.c \
-+      --replace "<stdlib.h>" "<stddef.h>"
-+    substituteInPlace lib/builtins/int_util.c \
-+      --replace "#include <stdlib.h>" ""
-+    substituteInPlace lib/builtins/clear_cache.c \
-+      --replace "#include <assert.h>" ""
-+    substituteInPlace lib/builtins/cpu_model${lib.optionalString (lib.versionAtLeast version "18") "/x86"}.c \
-+      --replace "#include <assert.h>" ""
++  postPatch = ''
++    cd runtimes
 +  '';
 +
-+  # Hack around weird upsream RPATH bug
-+  postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-+    ln -s "$out/lib"/*/* "$out/lib"
-+  '' + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
-+    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
-+    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
-+    # Note the history of crt{begin,end}S in previous versions of llvm in nixpkg:
-+    # The presence of crtbegin_shared has been added and removed; it's possible
-+    # people have added/removed it to get it working on their platforms.
-+    # Try each in turn for now.
-+    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbeginS.o
-+    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtendS.o
-+    ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
-+    ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
-+  '' + lib.optionalString doFakeLibgcc ''
-+     ln -s $out/lib/freebsd/libclang_rt.builtins-*.a $out/lib/libgcc.a
++  preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
++    patchShebangs utils/cat_files.py
 +  '';
++
++  nativeBuildInputs = [ cmake ninja python3 ]
++    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames
++    ++ lib.optional (cxxabi != null) lndir;
++
++  buildInputs = [ cxxabi ]
++    ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [ libunwind ];
++
++  # libc++.so is a linker script which expands to multiple libraries,
++  # libc++.so.1 and libc++abi.so or the external cxxabi. ld-wrapper doesn't
++  # support linker scripts so the external cxxabi needs to be symlinked in
++  postInstall = lib.optionalString (cxxabi != null) ''
++    lndir ${lib.getDev cxxabi}/include ''${!outputDev}/include/c++/v1
++    lndir ${lib.getLib cxxabi}/lib ''${!outputLib}/lib
++  '';
++
++  passthru = {
++    isLLVM = true;
++  };
 +
 +  meta = llvm_meta // {
-+    homepage = "https://compiler-rt.llvm.org/";
-+    description = "Compiler runtime libraries";
++    homepage = "https://libcxx.llvm.org/";
++    description = "C++ standard library";
 +    longDescription = ''
-+      The compiler-rt project provides highly tuned implementations of the
-+      low-level code generator support routines like "__fixunsdfdi" and other
-+      calls generated when a target doesn't have a short sequence of native
-+      instructions to implement a core IR operation. It also provides
-+      implementations of run-time libraries for dynamic testing tools such as
-+      AddressSanitizer, ThreadSanitizer, MemorySanitizer, and DataFlowSanitizer.
++      libc++ is an implementation of the C++ standard library, targeting C++11,
++      C++14 and above.
 +    '';
-+    # "All of the code in the compiler-rt project is dual licensed under the MIT
-+    # license and the UIUC License (a BSD-like license)":
++    # "All of the code in libc++ is dual licensed under the MIT license and the
++    # UIUC License (a BSD-like license)":
 +    license = with lib.licenses; [ mit ncsa ];
-+    # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
-+    # https://reviews.llvm.org/D43106#1019077
-+    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
 +  };
 +}
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/normalize-var.patch b/pkgs/development/compilers/llvm/common/compiler-rt/normalize-var.patch
-new file mode 100644
-index 000000000000..2b25fd4a0744
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/normalize-var.patch
-@@ -0,0 +1,16 @@
-+diff --git a/cmake/Modules/CompilerRTUtils.cmake b/cmake/Modules/CompilerRTUtils.cmake
-+index 4c85551d7766..297d7a47c54b 100644
-+--- a/cmake/Modules/CompilerRTUtils.cmake
-++++ b/cmake/Modules/CompilerRTUtils.cmake
-+@@ -328,8 +328,9 @@ macro(load_llvm_config)
-+     endif()
-+   endif()
-+ 
-+-  set(LLVM_LIBRARY_OUTPUT_INTDIR
-+-    ${LLVM_BINARY_DIR}/${CMAKE_CFG_INTDIR}/lib${LLVM_LIBDIR_SUFFIX})
-++  get_filename_component(LLVM_LIBRARY_OUTPUT_INTDIR
-++    ${LLVM_BINARY_DIR}/${CMAKE_CFG_INTDIR}/lib${LLVM_LIBDIR_SUFFIX}
-++    REALPATH)
-+ 
-+   set(LLVM_MAIN_SRC_DIR "${LLVM_MAIN_SRC_DIR_DEFAULT}" CACHE PATH "Path to LLVM source tree")
-+   message(STATUS "LLVM_MAIN_SRC_DIR: \"${LLVM_MAIN_SRC_DIR}\"")
-diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/X86-support-extension.patch b/pkgs/development/compilers/llvm/git/compiler-rt/X86-support-extension.patch
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+index f41be058d06f..6ded03de31be 100644
+--- a/pkgs/development/compilers/llvm/git/default.nix
++++ b/pkgs/development/compilers/llvm/git/default.nix
+@@ -315,7 +315,7 @@ in let
+     # `libcxx` requires a fairly modern C++ compiler,
+     # so: we use the clang from this LLVM package set instead of the regular
+     # stdenv's compiler.
+-    libcxx = callPackage ./libcxx {
++    libcxx = callPackage ../common/libcxx {
+       inherit llvm_meta;
+       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
+     };
+diff --git a/pkgs/development/compilers/llvm/git/libcxx/0001-darwin-10.12-mbstate_t-fix.patch b/pkgs/development/compilers/llvm/git/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
 deleted file mode 100644
-index 07013e5a6825..000000000000
---- a/pkgs/development/compilers/llvm/git/compiler-rt/X86-support-extension.patch
+index 29942f8ed03d..000000000000
+--- a/pkgs/development/compilers/llvm/git/libcxx/0001-darwin-10.12-mbstate_t-fix.patch
 +++ /dev/null
-@@ -1,21 +0,0 @@
--diff --git a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
--index 3a66dd9c3fb..7efc85d9f9f 100644
----- a/lib/builtins/CMakeLists.txt
--+++ b/lib/builtins/CMakeLists.txt
--@@ -348,4 +348,8 @@ if (NOT MSVC)
-- 
--+  set(i486_SOURCES ${i386_SOURCES})
--+  set(i586_SOURCES ${i386_SOURCES})
--+  set(i686_SOURCES ${i386_SOURCES})
--+
--   if (WIN32)
--     set(i386_SOURCES
--       ${i386_SOURCES}
--@@ -723,6 +723,7 @@ else ()
--   endif()
-- 
--   foreach (arch ${BUILTIN_SUPPORTED_ARCH})
--+      message("arch: ${arch}")
--     if (CAN_TARGET_${arch})
--       # For ARM archs, exclude any VFP builtins if VFP is not supported
--       if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7m|armv7em)$")
-diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/darwin-targetconditionals.patch b/pkgs/development/compilers/llvm/git/compiler-rt/darwin-targetconditionals.patch
+@@ -1,31 +0,0 @@
+-From 9c1cb26c1dd3f92d1c1177e548107d2cd3c5e616 Mon Sep 17 00:00:00 2001
+-From: annalee <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+-Date: Fri, 23 Feb 2024 22:58:58 +0000
+-Subject: [PATCH] darwin 10.12 mbstate_t fix
+-
+-https://github.com/llvm/llvm-project/issues/64226
+-
+-removes space from
+-https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch
+-so it applies cleanly
+----
+- libcxx/include/__mbstate_t.h | 3 +++
+- 1 file changed, 3 insertions(+)
+-
+-diff --git a/libcxx/include/__mbstate_t.h b/libcxx/include/__mbstate_t.h
+-index bfa6d61..5f51112 100644
+---- a/libcxx/include/__mbstate_t.h
+-+++ b/libcxx/include/__mbstate_t.h
+-@@ -42,6 +42,9 @@
+- #elif __has_include(<bits/types/mbstate_t.h>)
+- #  include <bits/types/mbstate_t.h> // works on most Unixes
+- #elif __has_include(<sys/_types/_mbstate_t.h>)
+-+#  if __has_include(<machine/_types.h>)
+-+#    include <machine/_types.h>
+-+#  endif
+- #  include <sys/_types/_mbstate_t.h> // works on Darwin
+- #elif !defined(_LIBCPP_HAS_NO_WIDE_CHARACTERS) && __has_include_next(<wchar.h>)
+- #  include_next <wchar.h> // fall back to the C standard provider of mbstate_t
+--- 
+-2.43.0
+-
+diff --git a/pkgs/development/compilers/llvm/git/libcxx/default.nix b/pkgs/development/compilers/llvm/git/libcxx/default.nix
 deleted file mode 100644
-index 425dc2af01e7..000000000000
---- a/pkgs/development/compilers/llvm/git/compiler-rt/darwin-targetconditionals.patch
+index d6c304c0b476..000000000000
+--- a/pkgs/development/compilers/llvm/git/libcxx/default.nix
 +++ /dev/null
-@@ -1,71 +0,0 @@
--diff --git a/lib/sanitizer_common/sanitizer_mac.cpp b/lib/sanitizer_common/sanitizer_mac.cpp
----- a/lib/sanitizer_common/sanitizer_mac.cpp
--+++ b/lib/sanitizer_common/sanitizer_mac.cpp
--@@ -613,9 +613,15 @@ HandleSignalMode GetHandleSignalMode(int signum) {
-- // Offset example:
-- // XNU 17 -- macOS 10.13 -- iOS 11 -- tvOS 11 -- watchOS 4
-- constexpr u16 GetOSMajorKernelOffset() {
---  if (TARGET_OS_OSX) return 4;
---  if (TARGET_OS_IOS || TARGET_OS_TV) return 6;
---  if (TARGET_OS_WATCH) return 13;
--+#if TARGET_OS_OSX
--+  return 4;
--+#endif
--+#if TARGET_OS_IOS || TARGET_OS_TV
--+  return 6;
--+#endif
--+#if TARGET_OS_WATCH
--+  return 13;
--+#endif
-- }
-- 
-- using VersStr = char[64];
--@@ -627,13 +633,13 @@ static uptr ApproximateOSVersionViaKernelVersion(VersStr vers) {
--   u16 os_major = kernel_major - offset;
-- 
--   const char *format = "%d.0";
---  if (TARGET_OS_OSX) {
---    if (os_major >= 16) {  // macOS 11+
---      os_major -= 5;
---    } else {  // macOS 10.15 and below
---      format = "10.%d";
---    }
--+#if TARGET_OS_OSX
--+  if (os_major >= 16) {  // macOS 11+
--+    os_major -= 5;
--+  } else {  // macOS 10.15 and below
--+    format = "10.%d";
--   }
--+#endif
--   return internal_snprintf(vers, sizeof(VersStr), format, os_major);
-- }
-- 
--@@ -681,15 +687,14 @@ void ParseVersion(const char *vers, u16 *major, u16 *minor) {
-- // Aligned versions example:
-- // macOS 10.15 -- iOS 13 -- tvOS 13 -- watchOS 6
-- static void MapToMacos(u16 *major, u16 *minor) {
---  if (TARGET_OS_OSX)
---    return;
---
---  if (TARGET_OS_IOS || TARGET_OS_TV)
--+#if !TARGET_OS_OSX
--+#if TARGET_OS_IOS || TARGET_OS_TV
--     *major += 2;
---  else if (TARGET_OS_WATCH)
--+#elif TARGET_OS_WATCH
--     *major += 9;
---  else
--+#else
--     UNREACHABLE("unsupported platform");
--+#endif
-- 
--   if (*major >= 16) {  // macOS 11+
--     *major -= 5;
--@@ -697,6 +702,7 @@ static void MapToMacos(u16 *major, u16 *minor) {
--     *minor = *major;
--     *major = 10;
--   }
--+#endif
-- }
-- 
-- static MacosVersion GetMacosAlignedVersionInternal() {
-diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
-deleted file mode 100644
-index f51316beb570..000000000000
---- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
-+++ /dev/null
-@@ -1,157 +0,0 @@
--{ lib, stdenv, llvm_meta, version
+@@ -1,130 +0,0 @@
+-{ lib, stdenv, llvm_meta
 -, monorepoSrc, runCommand
--, cmake, ninja, python3, xcbuild, libllvm, linuxHeaders, libxcrypt
--, doFakeLibgcc ? stdenv.hostPlatform.isFreeBSD
+-, cmake, lndir, ninja, python3, fixDarwinDylibNames, version
+-, cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else null
+-, libcxxrt, libunwind
+-, enableShared ? !stdenv.hostPlatform.isStatic
 -}:
 -
+-# external cxxabi is not supported on Darwin as the build will not link libcxx
+-# properly and not re-export the cxxabi symbols into libcxx
+-# https://github.com/NixOS/nixpkgs/issues/166205
+-# https://github.com/NixOS/nixpkgs/issues/269548
+-assert cxxabi == null || !stdenv.hostPlatform.isDarwin;
 -let
+-  basename = "libcxx";
+-  cxxabiName = "lib${if cxxabi == null then "cxxabi" else cxxabi.libName}";
+-  runtimes = [ "libcxx" ] ++ lib.optional (cxxabi == null) "libcxxabi";
 -
+-  # Note: useLLVM is likely false for Darwin but true under pkgsLLVM
 -  useLLVM = stdenv.hostPlatform.useLLVM or false;
--  bareMetal = stdenv.hostPlatform.parsed.kernel.name == "none";
--  haveLibc = stdenv.cc.libc != null;
--  isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
--  inherit (stdenv.hostPlatform) isMusl;
 -
--  baseName = "compiler-rt";
+-  cxxabiCMakeFlags = [
+-    "-DLIBCXXABI_USE_LLVM_UNWINDER=OFF"
+-  ] ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [
+-    "-DLIBCXXABI_ADDITIONAL_LIBRARIES=unwind"
+-    "-DLIBCXXABI_USE_COMPILER_RT=ON"
+-  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+-    "-DLIBCXXABI_ENABLE_THREADS=OFF"
+-    "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
+-  ] ++ lib.optionals (!enableShared) [
+-    "-DLIBCXXABI_ENABLE_SHARED=OFF"
+-  ];
 -
--  src = runCommand "${baseName}-src-${version}" {} ''
--    mkdir -p "$out"
--    cp -r ${monorepoSrc}/cmake "$out"
--    cp -r ${monorepoSrc}/${baseName} "$out"
--  '';
--in
--
--stdenv.mkDerivation {
--  pname = baseName + lib.optionalString (haveLibc) "-libc";
--  inherit version;
--
--  inherit src;
--  sourceRoot = "${src.name}/${baseName}";
--
--  nativeBuildInputs = [ cmake ninja python3 libllvm.dev ]
--    ++ lib.optional stdenv.isDarwin xcbuild.xcrun;
--  buildInputs =
--    lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isRiscV) linuxHeaders;
--
--  env.NIX_CFLAGS_COMPILE = toString ([
--    "-DSCUDO_DEFAULT_OPTIONS=DeleteSizeMismatch=0:DeallocationTypeMismatch=0"
--  ] ++ lib.optionals (!haveLibc) [
--    # The compiler got stricter about this, and there is a usellvm patch below
--    # which patches out the assert include causing an implicit definition of
--    # assert. It would be nicer to understand why compiler-rt thinks it should
--    # be able to #include <assert.h> in the first place; perhaps it's in the
--    # wrong, or perhaps there is a way to provide an assert.h.
--    "-Wno-error=implicit-function-declaration"
--  ]);
+-  cxxCMakeFlags = [
+-    "-DLIBCXX_CXX_ABI=${cxxabiName}"
+-  ] ++ lib.optionals (cxxabi != null) [
+-    "-DLIBCXX_CXX_ABI_INCLUDE_PATHS=${lib.getDev cxxabi}/include"
+-  ] ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isWasi) [
+-    "-DLIBCXX_HAS_MUSL_LIBC=1"
+-  ] ++ lib.optionals (lib.versionAtLeast version "18" && !useLLVM && stdenv.hostPlatform.libc == "glibc" && !stdenv.hostPlatform.isStatic) [
+-    "-DLIBCXX_ADDITIONAL_LIBRARIES=gcc_s"
+-  ] ++ lib.optionals useLLVM [
+-    "-DLIBCXX_USE_COMPILER_RT=ON"
+-    # There's precedent for this in llvm-project/libcxx/cmake/caches.
+-    # In a monorepo build you might do the following in the libcxxabi build:
+-    #   -DLLVM_ENABLE_PROJECTS=libcxxabi;libunwinder
+-    #   -DLIBCXXABI_STATICALLY_LINK_UNWINDER_IN_STATIC_LIBRARY=On
+-    # libcxx appears to require unwind and doesn't pull it in via other means.
+-    "-DLIBCXX_ADDITIONAL_LIBRARIES=unwind"
+-  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
+-    "-DLIBCXX_ENABLE_THREADS=OFF"
+-    "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
+-    "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
+-  ] ++ lib.optionals (!enableShared) [
+-    "-DLIBCXX_ENABLE_SHARED=OFF"
+-  ];
 -
 -  cmakeFlags = [
--    "-DCOMPILER_RT_DEFAULT_TARGET_ONLY=ON"
--    "-DCMAKE_C_COMPILER_TARGET=${stdenv.hostPlatform.config}"
--    "-DCMAKE_ASM_COMPILER_TARGET=${stdenv.hostPlatform.config}"
--  ] ++ lib.optionals (haveLibc && stdenv.hostPlatform.libc == "glibc") [
--    "-DSANITIZER_COMMON_CFLAGS=-I${libxcrypt}/include"
--  ] ++ lib.optionals (useLLVM || bareMetal || isMusl || isDarwinStatic) [
--    "-DCOMPILER_RT_BUILD_SANITIZERS=OFF"
--    "-DCOMPILER_RT_BUILD_XRAY=OFF"
--    "-DCOMPILER_RT_BUILD_LIBFUZZER=OFF"
--    "-DCOMPILER_RT_BUILD_MEMPROF=OFF"
--    "-DCOMPILER_RT_BUILD_ORC=OFF" # may be possible to build with musl if necessary
--  ] ++ lib.optionals (useLLVM || bareMetal) [
--     "-DCOMPILER_RT_BUILD_PROFILE=OFF"
--  ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal || isDarwinStatic ) [
--    "-DCMAKE_CXX_COMPILER_WORKS=ON"
--  ] ++ lib.optionals ((useLLVM && !haveLibc) || bareMetal) [
+-    "-DLLVM_ENABLE_RUNTIMES=${lib.concatStringsSep ";" runtimes}"
+-  ] ++ lib.optionals stdenv.hostPlatform.isWasm [
 -    "-DCMAKE_C_COMPILER_WORKS=ON"
--    "-DCOMPILER_RT_BAREMETAL_BUILD=ON"
--    "-DCMAKE_SIZEOF_VOID_P=${toString (stdenv.hostPlatform.parsed.cpu.bits / 8)}"
--  ] ++ lib.optionals (useLLVM && !haveLibc) [
--    "-DCMAKE_C_FLAGS=-nodefaultlibs"
--  ] ++ lib.optionals (useLLVM) [
--    "-DCOMPILER_RT_BUILD_BUILTINS=ON"
--    #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
--    "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
--  ] ++ lib.optionals (bareMetal) [
--    "-DCOMPILER_RT_OS_DIR=baremetal"
--  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
--    "-DCMAKE_LIPO=${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}lipo"
--    "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=ON"
--    "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
--    "-DDARWIN_osx_BUILTIN_ARCHS=${stdenv.hostPlatform.darwinArch}"
+-    "-DCMAKE_CXX_COMPILER_WORKS=ON"
+-    "-DUNIX=ON" # Required otherwise libc++ fails to detect the correct linker
+-  ] ++ cxxCMakeFlags
+-    ++ lib.optionals (cxxabi == null) cxxabiCMakeFlags;
 -
--    # `COMPILER_RT_DEFAULT_TARGET_ONLY` does not apply to Darwin:
--    # https://github.com/llvm/llvm-project/blob/27ef42bec80b6c010b7b3729ed0528619521a690/compiler-rt/cmake/base-config-ix.cmake#L153
--    "-DCOMPILER_RT_ENABLE_IOS=OFF"
--  ];
+-in
+-
+-stdenv.mkDerivation rec {
+-  pname = basename;
+-  inherit version cmakeFlags;
+-
+-  src = runCommand "${pname}-src-${version}" {} (''
+-    mkdir -p "$out/llvm"
+-    cp -r ${monorepoSrc}/cmake "$out"
+-    cp -r ${monorepoSrc}/libcxx "$out"
+-    cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
+-    cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
+-    cp -r ${monorepoSrc}/third-party "$out"
+-    cp -r ${monorepoSrc}/runtimes "$out"
+-  '' + lib.optionalString (cxxabi == null) ''
+-    cp -r ${monorepoSrc}/libcxxabi "$out"
+-  '');
 -
 -  outputs = [ "out" "dev" ];
 -
--  patches = [
--    ./X86-support-extension.patch # Add support for i486 i586 i686 by reusing i386 config
--    # ld-wrapper dislikes `-rpath-link //nix/store`, so we normalize away the
--    # extra `/`.
--    ./normalize-var.patch
--    # See: https://github.com/NixOS/nixpkgs/pull/186575
--    ../../common/compiler-rt/darwin-plistbuddy-workaround.patch
--    # See: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r999829893
--    # ../../common/compiler-rt/armv7l-15.patch
+-  patches = lib.optionals (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
+-    # https://github.com/llvm/llvm-project/issues/64226
+-    ./0001-darwin-10.12-mbstate_t-fix.patch
 -  ];
 -
--  # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
--  # to get it, but they're unfree. Since LLVM is rather central to the stdenv, we patch out TSAN support so that Hydra
--  # can build this. If we didn't do it, basically the entire nixpkgs on Darwin would have an unfree dependency and we'd
--  # get no binary cache for the entire platform. If you really find yourself wanting the TSAN, make this controllable by
--  # a flag and turn the flag off during the stdenv build.
--  postPatch = lib.optionalString (!stdenv.isDarwin) ''
--    substituteInPlace cmake/builtin-config-ix.cmake \
--      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
--  '' + lib.optionalString stdenv.isDarwin ''
--    substituteInPlace cmake/config-ix.cmake \
--      --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
--  '' + lib.optionalString (useLLVM && !haveLibc) ''
--    substituteInPlace lib/builtins/aarch64/sme-libc-routines.c \
--      --replace "<stdlib.h>" "<stddef.h>"
--    substituteInPlace lib/builtins/int_util.c \
--      --replace "#include <stdlib.h>" ""
--    substituteInPlace lib/builtins/clear_cache.c \
--      --replace "#include <assert.h>" ""
--    substituteInPlace lib/builtins/cpu_model${lib.optionalString (lib.versionAtLeast version "18") "/x86"}.c \
--      --replace "#include <assert.h>" ""
+-  postPatch = ''
+-    cd runtimes
 -  '';
 -
--  # Hack around weird upsream RPATH bug
--  postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
--    ln -s "$out/lib"/*/* "$out/lib"
--  '' + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
--    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
--    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
--    # Note the history of crt{begin,end}S in previous versions of llvm in nixpkg:
--    # The presence of crtbegin_shared has been added and removed; it's possible
--    # people have added/removed it to get it working on their platforms.
--    # Try each in turn for now.
--    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbeginS.o
--    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtendS.o
--    ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
--    ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
--  '' + lib.optionalString doFakeLibgcc ''
--     ln -s $out/lib/freebsd/libclang_rt.builtins-*.a $out/lib/libgcc.a
+-  preConfigure = lib.optionalString stdenv.hostPlatform.isMusl ''
+-    patchShebangs utils/cat_files.py
 -  '';
+-
+-  nativeBuildInputs = [ cmake ninja python3 ]
+-    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames
+-    ++ lib.optional (cxxabi != null) lndir;
+-
+-  buildInputs = [ cxxabi ]
+-    ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm) [ libunwind ];
+-
+-  # libc++.so is a linker script which expands to multiple libraries,
+-  # libc++.so.1 and libc++abi.so or the external cxxabi. ld-wrapper doesn't
+-  # support linker scripts so the external cxxabi needs to be symlinked in
+-  postInstall = lib.optionalString (cxxabi != null) ''
+-    lndir ${lib.getDev cxxabi}/include ''${!outputDev}/include/c++/v1
+-    lndir ${lib.getLib cxxabi}/lib ''${!outputLib}/lib
+-  '';
+-
+-  passthru = {
+-    isLLVM = true;
+-  };
 -
 -  meta = llvm_meta // {
--    homepage = "https://compiler-rt.llvm.org/";
--    description = "Compiler runtime libraries";
+-    homepage = "https://libcxx.llvm.org/";
+-    description = "C++ standard library";
 -    longDescription = ''
--      The compiler-rt project provides highly tuned implementations of the
--      low-level code generator support routines like "__fixunsdfdi" and other
--      calls generated when a target doesn't have a short sequence of native
--      instructions to implement a core IR operation. It also provides
--      implementations of run-time libraries for dynamic testing tools such as
--      AddressSanitizer, ThreadSanitizer, MemorySanitizer, and DataFlowSanitizer.
+-      libc++ is an implementation of the C++ standard library, targeting C++11,
+-      C++14 and above.
 -    '';
--    # "All of the code in the compiler-rt project is dual licensed under the MIT
--    # license and the UIUC License (a BSD-like license)":
+-    # "All of the code in libc++ is dual licensed under the MIT license and the
+-    # UIUC License (a BSD-like license)":
 -    license = with lib.licenses; [ mit ncsa ];
--    # compiler-rt requires a Clang stdenv on 32-bit RISC-V:
--    # https://reviews.llvm.org/D43106#1019077
--    broken = stdenv.hostPlatform.isRiscV32 && !stdenv.cc.isClang;
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/normalize-var.patch b/pkgs/development/compilers/llvm/git/compiler-rt/normalize-var.patch
-deleted file mode 100644
-index 2b25fd4a0744..000000000000
---- a/pkgs/development/compilers/llvm/git/compiler-rt/normalize-var.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff --git a/cmake/Modules/CompilerRTUtils.cmake b/cmake/Modules/CompilerRTUtils.cmake
--index 4c85551d7766..297d7a47c54b 100644
----- a/cmake/Modules/CompilerRTUtils.cmake
--+++ b/cmake/Modules/CompilerRTUtils.cmake
--@@ -328,8 +328,9 @@ macro(load_llvm_config)
--     endif()
--   endif()
-- 
---  set(LLVM_LIBRARY_OUTPUT_INTDIR
---    ${LLVM_BINARY_DIR}/${CMAKE_CFG_INTDIR}/lib${LLVM_LIBDIR_SUFFIX})
--+  get_filename_component(LLVM_LIBRARY_OUTPUT_INTDIR
--+    ${LLVM_BINARY_DIR}/${CMAKE_CFG_INTDIR}/lib${LLVM_LIBDIR_SUFFIX}
--+    REALPATH)
-- 
--   set(LLVM_MAIN_SRC_DIR "${LLVM_MAIN_SRC_DIR_DEFAULT}" CACHE PATH "Path to LLVM source tree")
--   message(STATUS "LLVM_MAIN_SRC_DIR: \"${LLVM_MAIN_SRC_DIR}\"")
-diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
-index 62ad12666d12..f41be058d06f 100644
---- a/pkgs/development/compilers/llvm/git/default.nix
-+++ b/pkgs/development/compilers/llvm/git/default.nix
-@@ -289,14 +289,14 @@ in let
-     callPackage = newScope (libraries // buildLlvmTools // { inherit stdenv cmake ninja libxml2 python3 release_version version monorepoSrc; });
-   in {
- 
--    compiler-rt-libc = callPackage ./compiler-rt {
-+    compiler-rt-libc = callPackage ../common/compiler-rt {
-       inherit llvm_meta;
-       stdenv = if stdenv.hostPlatform.useLLVM or false || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic)
-                then overrideCC stdenv buildLlvmTools.clangNoCompilerRtWithLibc
-                else stdenv;
-     };
- 
--    compiler-rt-no-libc = callPackage ./compiler-rt {
-+    compiler-rt-no-libc = callPackage ../common/compiler-rt {
-       inherit llvm_meta;
-       stdenv = if stdenv.hostPlatform.useLLVM or false
-                then overrideCC stdenv buildLlvmTools.clangNoCompilerRt

@@ -1,17 +1,17 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gitlab: Add CI database connection for >=15.9
-Date: Thu, 28 Mar 2024 03:23:33 +0000
-Message-ID: <282935.c2024328657@nixpkgs.nixlore.dev>
-In-Reply-To: <282935@nixpkgs.nixlore.dev>
-References: <282935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] healthchecks: 2.10 -> 3.3
+Date: Thu, 28 Mar 2024 19:47:19 +0000
+Message-ID: <282912.c2025987376@nixpkgs.nixlore.dev>
+In-Reply-To: <282912@nixpkgs.nixlore.dev>
+References: <282912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282935#issuecomment-2024328657
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#issuecomment-2025987376
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be rather urgent as it seems that GitLab backups currently fail with a warning in installations configured with only one connection.
+I'd love to understand what happened here (EDIT: and I'd like to, so I can be a better reviewer going forward).
 
-Having cherry-picked https://github.com/NixOS/nixpkgs/pull/274518 onto the current state of `nixos-23.11` I see no indication that the change regresses cloning via SSH.
+I'm using this PR in an actual (`aarch64-linux`) system that is building and working fine, have also tested it on `aarch64-darwin`, and just build it on `x86_64-linux` as well. Why is it failing to build for `nixpkgs-review` (which I've also replicated)?

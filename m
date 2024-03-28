@@ -1,27 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dlang dstep: init at 1.0.4
-Date: Thu, 28 Mar 2024 19:29:44 +0000
-Message-ID: <299797.c2025953549@nixpkgs.nixlore.dev>
-In-Reply-To: <299797@nixpkgs.nixlore.dev>
-References: <299797@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
+Date: Thu, 28 Mar 2024 19:41:17 +0000
+Message-ID: <299606.c2025978009@nixpkgs.nixlore.dev>
+In-Reply-To: <299606@nixpkgs.nixlore.dev>
+References: <299606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299797#issuecomment-2025953549
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2025978009
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I packaged the binary from releases since they are statically linked, and the configuration flow does not allow for easily updating to nix-style due to linker flags have to being set. If possible I think we could generate the linker_flags.txt manually and use this. Let me know if it is okay to package the binaries directly :-).
-
-yes building from source would be more preferable. What is this linker_flags.txt you are referring to? I found no mention of this file in the github repo of dstep. I only see in the readme that you need to run configure to the path where libclang lives:
-```
-$ ./configure --llvm-path /usr/lib/llvm-4.0
-```
-so
-```
-configurePhase = ''
-./configure --llvm-path ${clang.cc.lib}/lib
-'';
-```
-probably works.
+@vcunat what do you think about the binutils all targets size?  I _think_ from looking at the commit logs it was you that set it up not to build all of them.  Is the current size saving worth it?

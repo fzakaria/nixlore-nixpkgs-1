@@ -1,27 +1,27 @@
 From: "Mintsuki" <Mintsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] limine: init at 7.3.0
-Date: Thu, 28 Mar 2024 08:31:30 +0000
-Message-ID: <298048.rc1542509223@nixpkgs.nixlore.dev>
-In-Reply-To: <298048.rc1539845448@nixpkgs.nixlore.dev>
-References: <298048@nixpkgs.nixlore.dev> <298048.rc1539845448@nixpkgs.nixlore.dev>
+Date: Thu, 28 Mar 2024 08:35:53 +0000
+Message-ID: <298048.rc1542513821@nixpkgs.nixlore.dev>
+In-Reply-To: <298048.patch.9dcf51fae3ea@nixpkgs.nixlore.dev>
+References: <298048@nixpkgs.nixlore.dev> <298048.patch.9dcf51fae3ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#discussion_r1542509223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#discussion_r1542513821
 X-GitHub-Login: Mintsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-> @@ -0,0 +1,60 @@
+> @@ -0,0 +1,62 @@
 > [...]
-> +  configureFlags = [
-> +    "TOOLCHAIN_FOR_TARGET=llvm"
-> +    "--enable-all"
+> +    nasm
 > +  ];
 > +
-> +  installFlags = [ "destdir=$out" "manprefix=/share" ];
+> +  configureFlags = [ "--enable-all" ];
 > +
-> +  outputs = [ "out" "doc" "dev" "man" ];
+> +  enableParallelBuilding = true;
+> +  # the bootloader build takes care of the relevant flags by itself
+> +  NIX_HARDENING_ENABLE = "";
 
-Alright, okay about the `outputs` line, but what about `installFlags`? Limine's build system never uses `destdir` nor `manprefix` variables... are you sure this is doing anything? The only precedent I can find for this is in the `pkgs/os-specific/linux/mceinject/default.nix` package, but in that case the plain makefile mce-inject uses does use `destdir` and `manprefix`.
+Is this necessary? You know, you probably don't want to touch hardening flags that affect the normal `limine` executable that runs on the host... The bootloader itself uses `CFLAGS_FOR_TARGET` and `LDFLAGS_FOR_TARGET` and, as you said, it takes care of most flags necessities by itself.

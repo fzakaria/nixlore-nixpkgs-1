@@ -1,273 +1,184 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] btdu: use buildDubPackage
-Date: Thu, 28 Mar 2024 00:38:08 +0000
-Message-ID: <299618.patch.f0eba88cc5ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] serve-d: init at 0.7.6
+Date: Thu, 28 Mar 2024 00:38:09 +0000
+Message-ID: <299618.patch.b7efb314fd6a@nixpkgs.nixlore.dev>
 In-Reply-To: <299618@nixpkgs.nixlore.dev>
 References: <299618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618/commits/f0eba88cc5eef21f3b795d0e20a97344786313c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618/commits/b7efb314fd6ad91f013d5d6da618065b4b11403f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/btdu/default.nix   | 129 +++++++++--------------------
- pkgs/tools/misc/btdu/dub-lock.json |  20 +++++
- pkgs/tools/misc/btdu/update.py     |  82 ------------------
- 3 files changed, 59 insertions(+), 172 deletions(-)
- create mode 100644 pkgs/tools/misc/btdu/dub-lock.json
- delete mode 100755 pkgs/tools/misc/btdu/update.py
+ pkgs/by-name/se/serve-d/dub-lock.json | 112 ++++++++++++++++++++++++++
+ pkgs/by-name/se/serve-d/package.nix   |  39 +++++++++
+ 2 files changed, 151 insertions(+)
+ create mode 100644 pkgs/by-name/se/serve-d/dub-lock.json
+ create mode 100644 pkgs/by-name/se/serve-d/package.nix
 
-diff --git a/pkgs/tools/misc/btdu/default.nix b/pkgs/tools/misc/btdu/default.nix
-index 631c542a9f8a..4debdae0df0b 100644
---- a/pkgs/tools/misc/btdu/default.nix
-+++ b/pkgs/tools/misc/btdu/default.nix
-@@ -1,93 +1,42 @@
--{ lib
--, stdenv
--, fetchurl
--, dub
--, ncurses
--, ldc
--, zlib
--, removeReferencesTo
+diff --git a/pkgs/by-name/se/serve-d/dub-lock.json b/pkgs/by-name/se/serve-d/dub-lock.json
+new file mode 100644
+index 000000000000..0a23ff638040
+--- /dev/null
++++ b/pkgs/by-name/se/serve-d/dub-lock.json
+@@ -0,0 +1,112 @@
++{
++  "dependencies": {
++    "automem": {
++      "version": "0.6.9",
++      "sha256": "05zk8h81ih5jc4n8d7kgr6hv5f923ybf2pdyf2ld3imkx0zb0plr"
++    },
++    "cachetools": {
++      "version": "0.4.1",
++      "sha256": "1407cb3mm8pqlcljdi60lpz2vhsj6rwzax0j24xggmyhr7ij6gx7"
++    },
++    "dcd": {
++      "version": "0.13.6",
++      "sha256": "19fnp5hdk2n7z5s57a445a92xd4iadh7lbw14sq1pr4zyks32114"
++    },
++    "dfmt": {
++      "version": "0.14.1",
++      "sha256": "1czk48dylq05iwi9137hy694c43whiqnmvgc5k7c32bjzzpi5pyq"
++    },
++    "diet-complete": {
++      "version": "0.0.3",
++      "sha256": "1klzivhzb185m38jvmm957s38mllpa2rkkv8az8ipmwdjj8z6mpv"
++    },
++    "dscanner": {
++      "version": "0.12.2",
++      "sha256": "12zhby1vj28fsryv7j6xhdiiw8d7dk1d00sarpimfpl77ajmpia8"
++    },
++    "dsymbol": {
++      "version": "0.11.3",
++      "sha256": "0flnh8b1hc97hlm86ilb0kc194vib5cpqf8abxfbv24czxp6gfv7"
++    },
++    "dub": {
++      "version": "1.26.1",
++      "sha256": "0sbixp7dpixlp1hwjlmnlh4dwci9f2fadxg42j8ha86rx7ggprqi"
++    },
++    "dunit": {
++      "version": "1.0.16",
++      "sha256": "0p9g4h5qanbg6281x1068mdl5p7zvqig4zmmi72a2cay6dxnbvxb"
++    },
++    "emsi_containers": {
++      "version": "0.8.0",
++      "sha256": "032j0rrlnhx0z2xrg9pfhb1darzj4h8qvxhixiw8gwz5izaxq1ny"
++    },
++    "eventsystem": {
++      "version": "1.2.0",
++      "sha256": "0spg6p8rxihdn473pmwxghbkkzzccamkqxdcqaqf6k06zvjl7qfs"
++    },
++    "inifiled": {
++      "version": "1.3.3",
++      "sha256": "01hw0lb9n6vwmx6vj5nq2awg54l5pvngqhzxfj2kmg99az84dg6d"
++    },
++    "isfreedesktop": {
++      "version": "0.1.1",
++      "sha256": "0bnjr9avvhl7s09dnbcdr5437yb18jj26fzvm7j292kvd2i8kzqz"
++    },
++    "libddoc": {
++      "version": "0.7.4",
++      "sha256": "1cs4nycn0pl30354dccb2akmbcdmz22yq28sn3imvfndmh059szi"
++    },
++    "libdparse": {
++      "version": "0.19.4",
++      "sha256": "1nyhga4qxkkf1qs3sd07mnyifw81dbz3nwm1vj106kair0d25q0b"
++    },
++    "msgpack-d": {
++      "version": "1.0.1",
++      "sha256": "1b6v667ymns90n0ssg7bd8fny1ashv5axpa8xf461ghzqnkkh05d"
++    },
++    "painlessjson": {
++      "version": "1.4.0",
++      "sha256": "0gy71wbssgn7z50gy8fg3mmwk82qp3y17ypl3x10jbc9nczipryi"
++    },
++    "painlesstraits": {
++      "version": "0.3.0",
++      "sha256": "0li4n0v70x5sgnqv60v5481jqlv22mk338cww4d3z5l0nhng3bvh"
++    },
++    "requests": {
++      "version": "2.1.2",
++      "sha256": "10332kdsjv30zkayx3vg6lxa701wmdncf0xjxwxkcjpsw7smzs2z"
++    },
++    "rm-rf": {
++      "version": "0.1.0",
++      "sha256": "0yr2jan7m49y0c6vm8nblvmgqqzw1c19g5m3cb412wwa37k12v5d"
++    },
++    "silly": {
++      "version": "1.1.1",
++      "sha256": "1l0mpnbz8h3ihjxvk5qwn6p6lwb75g259k7fjqasw0zp0c27bkjb"
++    },
++    "standardpaths": {
++      "version": "0.8.1",
++      "sha256": "026sy2ywi708s3kx6ca55nkbq1hn3bcj9804bf01dvxnlschmlvc"
++    },
++    "stdx-allocator": {
++      "version": "2.77.5",
++      "sha256": "1g8382wr49sjyar0jay8j7y2if7h1i87dhapkgxphnizp24d7kaj"
++    },
++    "test_allocator": {
++      "version": "0.3.4",
++      "sha256": "1xpjz6smxwgm4walrv3xbzi46cddc80q5n4gs7j9gm2yx11sf7gj"
++    },
++    "unit-threaded": {
++      "version": "0.10.8",
++      "sha256": "1jvmxka6s2zzrxns62jb50p01bgybhbkrkgi9qzq93xldc6jn2i9"
++    },
++    "workspace-d": {
++      "version": "3.7.0",
++      "sha256": "0alhmb64v7sbm1g9pdsng3fqy941s67lsqxjcf8awg1z7kn3l1hv"
++    },
++    "xdgpaths": {
++      "version": "0.2.5",
++      "sha256": "09l3bkcldv7ckh3d2cmivvj3cbql96a24g3khlz7zp9f1aabfykl"
++    }
++  }
++}
+diff --git a/pkgs/by-name/se/serve-d/package.nix b/pkgs/by-name/se/serve-d/package.nix
+new file mode 100644
+index 000000000000..b8ef204152b2
+--- /dev/null
++++ b/pkgs/by-name/se/serve-d/package.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  buildDubPackage,
 +  fetchFromGitHub,
-+  ncurses,
-+  zlib,
- }:
- 
--let
--    _d_ae_ver              = "0.0.3236";
--    _d_btrfs_ver           = "0.0.18";
--    _d_ncurses_ver         = "1.0.0";
--    _d_emsi_containers_ver = "0.9.0";
--in
--stdenv.mkDerivation rec {
--    pname = "btdu";
--    version = "0.5.1";
--
--    srcs = [
--      (fetchurl {
--        url = "https://github.com/CyberShadow/${pname}/archive/v${version}.tar.gz";
--        sha256 = "566269f365811f6db53280fc5476a7fcf34791396ee4e090c150af4280b35ba5";
--      })
--      (fetchurl {
--        url = "https://github.com/CyberShadow/ae/archive/v${_d_ae_ver}.tar.gz";
--        sha256 = "5ea3f0d9d2d13012ce6a1ee1b52d9fdff9dfb1d5cc7ee5d1b04cab1947ed4d36";
--      })
--      (fetchurl {
--        url = "https://github.com/CyberShadow/d-btrfs/archive/v${_d_btrfs_ver}.tar.gz";
--        sha256 = "32af4891d93c7898b0596eefb8297b88d3ed5c14c84a5951943b7b54c7599dbd";
--      })
--      (fetchurl {
--        url = "https://github.com/D-Programming-Deimos/ncurses/archive/v${_d_ncurses_ver}.tar.gz";
--        sha256 = "b5db677b75ebef7a1365ca4ef768f7344a2bc8d07ec223a2ada162f185d0d9c6";
--      })
--      (fetchurl {
--        url = "https://github.com/dlang-community/containers/archive/v${_d_emsi_containers_ver}.tar.gz";
--        sha256 = "5e256b84bbdbd2bd625cba0472ea27a1fde6d673d37a85fe971a20d52874acaa";
--      })
--    ];
--
--    sourceRoot = ".";
--
--    postUnpack = ''
--      mv ae-${_d_ae_ver} "ae"
--    '';
--
--
--    nativeBuildInputs = [ dub ldc ];
--    buildInputs = [ ncurses zlib ];
--
--    configurePhase = ''
--      runHook preConfigure
--      mkdir home
--      HOME="home" dub add-local ae ${_d_ae_ver}
--      HOME="home" dub add-local d-btrfs-${_d_btrfs_ver} ${_d_btrfs_ver}
--      HOME="home" dub add-local ncurses-${_d_ncurses_ver} ${_d_ncurses_ver}
--      HOME="home" dub add-local containers-${_d_emsi_containers_ver} ${_d_emsi_containers_ver}
--      runHook postConfigure
--    '';
--
--    buildPhase = ''
--      runHook preBuild
--      cd ${pname}-${version}
--      HOME="../home" dub --skip-registry=all build -b release
--      runHook postBuild
--    '';
--
--    installPhase = ''
--      runHook preInstall
--      mkdir -p $out/bin
--      cp btdu $out/bin/
--      runHook postInstall
--    '';
--
--    postInstall = ''
--      ${removeReferencesTo}/bin/remove-references-to -t ${ldc} $out/bin/btdu
--    '';
--
--    passthru.updateScript = ./update.py;
--
--    meta = with lib; {
--      description = "Sampling disk usage profiler for btrfs";
--      homepage = "https://github.com/CyberShadow/btdu";
--      changelog = "https://github.com/CyberShadow/btdu/releases/tag/v${version}";
--      license = licenses.gpl2Only;
--      platforms = platforms.linux;
--      maintainers = with maintainers; [ atila ];
--      mainProgram = "btdu";
--    };
++  dtools,
++}:
++
 +buildDubPackage rec {
-+  pname = "btdu";
-+  version = "0.5.1";
++  pname = "serve-d";
++  version = "0.7.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "CyberShadow";
-+    repo = "btdu";
++    owner = "Pure-D";
++    repo = "serve-d";
 +    rev = "v${version}";
-+    hash = "sha256-3sSZq+5UJH02IO0Y1yL3BLHDb4lk8k6awb5ZysBQciE=";
++    hash = "sha256-h4zsW8phGcI4z0uMCIovM9cJ6hKdk8rLb/Jp4X4dkpk=";
 +  };
++
++  nativeBuildInputs = [ dtools ];
 +
 +  dubLock = ./dub-lock.json;
 +
-+  buildInputs = [
-+    ncurses
-+    zlib
-+  ];
++  doCheck = true;
 +
 +  installPhase = ''
 +    runHook preInstall
-+    install -Dm755 btdu -t $out/bin
++    install -Dm755 serve-d -t $out/bin
 +    runHook postInstall
 +  '';
 +
-+  meta = with lib; {
-+    description = "Sampling disk usage profiler for btrfs";
-+    homepage = "https://github.com/CyberShadow/btdu";
-+    changelog = "https://github.com/CyberShadow/btdu/releases/tag/${src.rev}";
-+    license = licenses.gpl2Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ atila ];
-+    mainProgram = "btdu";
++  meta = {
++    changelog = "https://github.com/Pure-D/serve-d/releases/tag/${src.rev}";
++    description = "D LSP server (dlang language server protocol server)";
++    homepage = "https://github.com/Pure-D/serve-d";
++    license = lib.licenses.mit;
++    mainProgram = "serve-d";
++    maintainers = with lib.maintainers; [ tomasajt ];
 +  };
- }
-diff --git a/pkgs/tools/misc/btdu/dub-lock.json b/pkgs/tools/misc/btdu/dub-lock.json
-new file mode 100644
-index 000000000000..9a7ab79a5e04
---- /dev/null
-+++ b/pkgs/tools/misc/btdu/dub-lock.json
-@@ -0,0 +1,20 @@
-+{
-+  "dependencies": {
-+    "ae": {
-+      "version": "0.0.3236",
-+      "sha256": "0by9yclvk795nw7ilwhv7wh17j2dd7xk54phs8s5jxrwpqx10x52"
-+    },
-+    "btrfs": {
-+      "version": "0.0.18",
-+      "sha256": "0m8r4skfiryn2nk4wyb61lpvlga1330crr4y1h0q39g9xl3g6myf"
-+    },
-+    "ncurses": {
-+      "version": "1.0.0",
-+      "sha256": "0ivl88vp2dy9rpv6x3f9jlyqa7aps2x1kkyx80w2d4vcs31pzmb2"
-+    },
-+    "emsi_containers": {
-+      "version": "0.9.0",
-+      "sha256": "1viz1fjh6jhfvl0d25bb1q7aclm1hrs0d7hhcx1d9c0gg5k6lcpm"
-+    }
-+  }
 +}
-diff --git a/pkgs/tools/misc/btdu/update.py b/pkgs/tools/misc/btdu/update.py
-deleted file mode 100755
-index aa3b149d733e..000000000000
---- a/pkgs/tools/misc/btdu/update.py
-+++ /dev/null
-@@ -1,82 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -i python -p python39Packages.requests
--
--import requests
--import subprocess
--
--pkgbuild = requests.get('https://aur.archlinux.org/cgit/aur.git/plain/PKGBUILD?h=btdu').text
--
--def grabDepVersions(depDict, pkgbuild=pkgbuild):
--    for line in pkgbuild.split('\n'):
--        if depDict["string"] in line:
--            start = len(depDict["string"]) + 1
--            depDict["version"] = line[start:]
--            break
--
--def grabDepHashes(key,pkgbuild=pkgbuild):
--    start = pkgbuild.find(key) + len(key)
--    end = start+64
--    hashes = []
--    for i in range(5):
--        hashes.append(pkgbuild[start:end])
--        start     = pkgbuild.find("'",end+1) + 1
--        end       = start+64
--    return hashes
--
--def findLine(key,derivation):
--    count = 0
--    lines = []
--    for line in derivation:
--        if key in line:
--            lines.append(count)
--        count += 1
--    return lines
--
--def updateVersions(btdu,ae,btrfs,ncurses,containers,derivation):
--    key = "let"
--    line = findLine(key,derivation)[0] + 1
--    derivation[line+0] = f'    _d_ae_ver              = "{ae["version"]}";\n'
--    derivation[line+1] = f'    _d_btrfs_ver           = "{btrfs["version"]}";\n'
--    derivation[line+2] = f'    _d_ncurses_ver         = "{ncurses["version"]}";\n'
--    derivation[line+3] = f'    _d_emsi_containers_ver = "{containers["version"]}";\n'
--
--    key = "version = "
--    line = findLine(key,derivation)[0]
--    derivation[line] = f'    version = "{btdu["version"]}";\n'
--
--    return derivation
--
--def updateHashes(btdu,ae,btrfs,ncurses,containers,derivation):
--    key = "sha256 = "
--    hashLines = findLine(key,derivation)
--    for i in range(len(hashes)):
--        derivation[hashLines[i]] = f'        sha256 = "{hashes[i]}";\n'
--
--    return derivation
--
--if __name__ == "__main__":
--
--    btdu       = {"string": "pkgver"}
--    ae         = {"string": "_d_ae_ver"}
--    btrfs      = {"string": "_d_btrfs_ver"}
--    ncurses    = {"string": "_d_ncurses_ver"}
--    containers = {"string": "_d_emsi_containers_ver"}
--
--    grabDepVersions(btdu)
--    grabDepVersions(ae)
--    grabDepVersions(btrfs)
--    grabDepVersions(ncurses)
--    grabDepVersions(containers)
--
--    hashes = grabDepHashes("sha256sums=('")
--
--    nixpkgs = subprocess.check_output(["git", "rev-parse", "--show-toplevel"]).decode("utf-8").strip('\n')
--    btduFolder = "/pkgs/tools/misc/btdu/"
--    with open(nixpkgs + btduFolder + "default.nix", 'r') as arq:
--        derivation = arq.readlines()
--
--    derivation = updateVersions(btdu,ae,btrfs,ncurses,containers,derivation)
--    derivation = updateHashes(btdu,ae,btrfs,ncurses,containers,derivation)
--
--    with open(nixpkgs + btduFolder + "default.nix", 'w') as arq:
--        arq.writelines(derivation)

@@ -1,25 +1,54 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.libiconv: switch to libiconvReal and add to darwin-aliases
-Date: Thu, 28 Mar 2024 18:44:58 +0000
-Message-ID: <299613.c2025884099@nixpkgs.nixlore.dev>
-In-Reply-To: <299613@nixpkgs.nixlore.dev>
-References: <299613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Revert "nodejs_18: 18.19.1 -> 18.20.0"
+Date: Thu, 28 Mar 2024 18:48:51 +0000
+Message-ID: <299809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299613#issuecomment-2025884099
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299809
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like this is the first use of the darwin compatibility abi in libiconv.
+This reverts commit b5e930a583294d194f3ba807283552b25f8a2888.
 
-I’m not surprised. I added it in anticipation of doing this PR. I originally had it build the compatible ABI unconditionally on Darwin, but it was desired to keep the upstream one the default so that `libiconvReal` would still correspond to it, so the feature flag was added.
+## Description of changes
 
-> I think that the substituteInPlace should be changed to replace-fail .
+## Things done
+The update from nodejs_18.19.1 to nodejs_18.20.0 broke the compilation of some libraries, mainly ffi-napi https://github.com/nodejs/node/issues/52240
 
-I can add it as clean up when I get home.
+As we discussed in this already merged PR: https://github.com/NixOS/nixpkgs/pull/298305 this nodejs_18 update can break not only the compilation of openvscode-server, but other nixpkgs that rely on node 18.
 
-> looking over the headers it seems that defining LIBICONV_PLUG almost has the same effect except that the extensions are not defined.
+Until this is fixed, the most safe way to handle this should be revert the changes from PR: https://github.com/NixOS/nixpkgs/pull/299328 until a new minor version solves the issue, or the affected packages are upgraded or patched.
 
-I think I looked at that, but it didn’t do what we need. Darwin needs a stand alone build with system symbol names (for compatibility with what Apple ships). It also needs to reexport `libcharset.dylib`, which is a platform peculiarity due to a historical accident.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299809
+base-commit: b40caf8c8a7e30fa0befedd3e0139c59c3141af1

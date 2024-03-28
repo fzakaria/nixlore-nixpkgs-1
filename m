@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: fix applying of our `STATIC_ROOT_PATH` patch
-Date: Thu, 28 Mar 2024 20:33:36 +0000
-Message-ID: <299811.r1967227626@nixpkgs.nixlore.dev>
-In-Reply-To: <299811@nixpkgs.nixlore.dev>
-References: <299811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
+Date: Thu, 28 Mar 2024 20:36:17 +0000
+Message-ID: <299812.c2026070493@nixpkgs.nixlore.dev>
+In-Reply-To: <299812@nixpkgs.nixlore.dev>
+References: <299812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299811#pullrequestreview-1967227626
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#issuecomment-2026070493
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Release notes?
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Whoops, will add them soon.

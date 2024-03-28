@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coq-modules: avoid top-level `with ...;` expressions
-Date: Thu, 28 Mar 2024 05:30:20 +0000
-Message-ID: <299010.c2024438457@nixpkgs.nixlore.dev>
-In-Reply-To: <299010@nixpkgs.nixlore.dev>
-References: <299010@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_qtpass_1.3.2_=E2=86=92_1.4.0?=
+Date: Thu, 28 Mar 2024 08:03:29 +0000
+Message-ID: <298915.closed.1711613009@nixpkgs.nixlore.dev>
+In-Reply-To: <298915@nixpkgs.nixlore.dev>
+References: <298915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299010#issuecomment-2024438457
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298915
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please change the manual first.
+Closed.

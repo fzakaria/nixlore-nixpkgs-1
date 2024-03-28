@@ -1,24 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "credmp" <credmp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cuelang: refactor
-Date: Thu, 28 Mar 2024 15:43:37 +0000
-Message-ID: <299764.rc1543196028@nixpkgs.nixlore.dev>
-In-Reply-To: <299764@nixpkgs.nixlore.dev>
-References: <299764@nixpkgs.nixlore.dev>
+Subject: Re: Hardware acceleration for Chromium fails while Vulkan and VA-API are available
+Date: Thu, 28 Mar 2024 15:43:43 +0000
+Message-ID: <299773.c2025533872@nixpkgs.nixlore.dev>
+In-Reply-To: <299773@nixpkgs.nixlore.dev>
+References: <299773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299764#discussion_r1543196028
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299773#issuecomment-2025533872
+X-GitHub-Login: credmp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cuelang/tests/001-all-good.nix b/pkgs/by-name/cu/cuelang/tests/001-all-good.nix
-> @@ -0,0 +1,17 @@
-> +{ lib
-> +, stdenvNoCC
-> +, cue
-> +}:
-> +
-> +stdenvNoCC.mkDerivation {
-
-I think `runCommand` would be preferable to `stdenvNoCC` with `buildCommand`?
+I noted above that the new MS Teams seems to require webgpu to function correctly, it seems a lie. After a final hail-mary changing the user agent to a known entry, it will gladly load the new web ui... Still would like to solve the driver issue though.

@@ -1,54 +1,113 @@
 From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libtoxcore: 0.2.18 -> 0.2.19
-Date: Thu, 28 Mar 2024 02:30:55 +0000
-Message-ID: <299633.patch.d9b42d514356@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] toxic: move to pkgs/by-name
+Date: Thu, 28 Mar 2024 02:30:56 +0000
+Message-ID: <299633.patch.8736da4cc6e3@nixpkgs.nixlore.dev>
 In-Reply-To: <299633@nixpkgs.nixlore.dev>
 References: <299633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299633/commits/d9b42d5143563e0c8d3dd10d108a8aa8c43be3f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299633/commits/8736da4cc6e35748c6e6d06059971fb1063e75ff
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libtoxcore/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ .../instant-messengers/toxic/default.nix      | 33 -------------------
+ pkgs/by-name/to/toxic/package.nix             | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 33 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/toxic/default.nix
+ create mode 100644 pkgs/by-name/to/toxic/package.nix
 
-diff --git a/pkgs/by-name/li/libtoxcore/package.nix b/pkgs/by-name/li/libtoxcore/package.nix
-index 87d6633f124e..2c56dec2aea8 100644
---- a/pkgs/by-name/li/libtoxcore/package.nix
-+++ b/pkgs/by-name/li/libtoxcore/package.nix
-@@ -14,14 +14,14 @@
- let buildToxAV = !stdenv.isAarch32;
- in stdenv.mkDerivation rec {
-   pname = "libtoxcore";
--  version = "0.2.18";
-+  version = "0.2.19";
- 
-   src =
-     # We need the prepared sources tarball.
-     fetchurl {
-       url =
-         "https://github.com/TokTok/c-toxcore/releases/download/v${version}/c-toxcore-${version}.tar.gz";
--      sha256 = "sha256-8pQFN5mIY1k+KLxqa19W8JZ19s2KKDJre8MbSDbAiUI=";
-+      sha256 = "sha256-i0GPZHDbCFz1mpkVaFYTVWVW3yv0JxSPGBS3sRhihZQ=";
-     };
- 
-   cmakeFlags = [
-@@ -51,11 +51,10 @@ in stdenv.mkDerivation rec {
-   # We might be getting the wrong pkg-config file anyway:
-   # https://github.com/TokTok/c-toxcore/issues/2334
- 
--  meta = with lib; {
-+  meta = {
-     description = "P2P FOSS instant messaging application aimed to replace Skype";
-     homepage = "https://tox.chat";
+diff --git a/pkgs/applications/networking/instant-messengers/toxic/default.nix b/pkgs/applications/networking/instant-messengers/toxic/default.nix
+deleted file mode 100644
+index bd3f30adc688..000000000000
+--- a/pkgs/applications/networking/instant-messengers/toxic/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, libsodium, ncurses, curl
+-, libtoxcore, openal, libvpx, freealut, libconfig, pkg-config, libopus
+-, qrencode, gdk-pixbuf, libnotify }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "toxic";
+-  version = "0.11.3";
+-
+-  src = fetchFromGitHub {
+-    owner  = "Tox";
+-    repo   = "toxic";
+-    rev    = "v${version}";
+-    sha256 = "sha256-BabRY9iu5ccEXo5POrWkWaIWAeQU4MVlMK8I+Iju6aQ=";
+-  };
+-
+-  makeFlags = [ "PREFIX=$(out)"];
+-  installFlags = [ "PREFIX=$(out)"];
+-
+-  buildInputs = [
+-    libtoxcore libsodium ncurses curl gdk-pixbuf libnotify
+-  ] ++ lib.optionals (!stdenv.isAarch32) [
+-    openal libopus libvpx freealut qrencode
+-  ];
+-  nativeBuildInputs = [ pkg-config libconfig ];
+-
+-  meta = with lib; src.meta // {
+-    description = "Reference CLI for Tox";
+-    mainProgram = "toxic";
 -    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ peterhoeg ehmry ];
--    platforms = platforms.all;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ peterhoeg ehmry ];
-   };
- }
+-    maintainers = with maintainers; [ ehmry ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/to/toxic/package.nix b/pkgs/by-name/to/toxic/package.nix
+new file mode 100644
+index 000000000000..bd3f30adc688
+--- /dev/null
++++ b/pkgs/by-name/to/toxic/package.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchFromGitHub, libsodium, ncurses, curl
++, libtoxcore, openal, libvpx, freealut, libconfig, pkg-config, libopus
++, qrencode, gdk-pixbuf, libnotify }:
++
++stdenv.mkDerivation rec {
++  pname = "toxic";
++  version = "0.11.3";
++
++  src = fetchFromGitHub {
++    owner  = "Tox";
++    repo   = "toxic";
++    rev    = "v${version}";
++    sha256 = "sha256-BabRY9iu5ccEXo5POrWkWaIWAeQU4MVlMK8I+Iju6aQ=";
++  };
++
++  makeFlags = [ "PREFIX=$(out)"];
++  installFlags = [ "PREFIX=$(out)"];
++
++  buildInputs = [
++    libtoxcore libsodium ncurses curl gdk-pixbuf libnotify
++  ] ++ lib.optionals (!stdenv.isAarch32) [
++    openal libopus libvpx freealut qrencode
++  ];
++  nativeBuildInputs = [ pkg-config libconfig ];
++
++  meta = with lib; src.meta // {
++    description = "Reference CLI for Tox";
++    mainProgram = "toxic";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ ehmry ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8ae75e89f77f..80406a0920e9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35250,8 +35250,6 @@ with pkgs;
+ 
+   toipe = callPackage ../applications/misc/toipe { };
+ 
+-  toxic = callPackage ../applications/networking/instant-messengers/toxic { };
+-
+   toxiproxy = callPackage ../development/tools/toxiproxy { };
+ 
+   tqsl = callPackage ../applications/radio/tqsl { };

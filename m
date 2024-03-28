@@ -1,744 +1,868 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] llvmPackages_{12,13,14,15,16,17,18}: use common lld
-Date: Thu, 28 Mar 2024 17:51:00 +0000
-Message-ID: <299807.patch.55d5b4408804@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] llvmPackages_{12,13,14,15,16,17,18,git}: use common openmp
+Date: Thu, 28 Mar 2024 17:51:01 +0000
+Message-ID: <299807.patch.ec372cb0ad47@nixpkgs.nixlore.dev>
 In-Reply-To: <299807@nixpkgs.nixlore.dev>
 References: <299807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299807/commits/55d5b4408804f2d5f45a670fc07817330b096fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299807/commits/ec372cb0ad471d5d2178eceb518d58b898b6297f
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/llvm/12/default.nix |  6 +-
- .../compilers/llvm/12/lld/default.nix         | 54 ----------------
- .../development/compilers/llvm/13/default.nix |  5 +-
- .../compilers/llvm/13/lld/default.nix         | 55 ----------------
+ .../development/compilers/llvm/12/default.nix | 11 ++-
+ .../compilers/llvm/12/openmp/default.nix      | 48 ------------
+ .../development/compilers/llvm/13/default.nix | 10 ++-
+ .../compilers/llvm/13/openmp/default.nix      | 53 -------------
  .../development/compilers/llvm/14/default.nix |  6 +-
- .../compilers/llvm/14/lld/default.nix         | 58 -----------------
- .../development/compilers/llvm/15/default.nix |  5 +-
- .../compilers/llvm/15/lld/default.nix         | 57 -----------------
- .../development/compilers/llvm/16/default.nix |  6 +-
- .../compilers/llvm/16/lld/default.nix         | 58 -----------------
- .../development/compilers/llvm/17/default.nix |  6 +-
- .../compilers/llvm/17/lld/default.nix         | 58 -----------------
- .../development/compilers/llvm/18/default.nix |  5 +-
- .../compilers/llvm/18/lld/default.nix         | 57 -----------------
- .../compilers/llvm/common/lld/default.nix     | 64 ++++++++++++-------
- .../llvm/common/lld/gnu-install-dirs.patch    | 15 -----
- .../compilers/llvm/git/default.nix            |  3 +
- .../llvm/git/lld/gnu-install-dirs.patch       | 15 +++++
- 18 files changed, 92 insertions(+), 441 deletions(-)
- delete mode 100644 pkgs/development/compilers/llvm/12/lld/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/13/lld/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/14/lld/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/15/lld/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/16/lld/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/17/lld/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/18/lld/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/common/lld/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/llvm/git/lld/gnu-install-dirs.patch
+ .../compilers/llvm/14/openmp/default.nix      | 69 -----------------
+ .../development/compilers/llvm/15/default.nix |  7 +-
+ .../compilers/llvm/15/openmp/default.nix      | 74 -------------------
+ .../development/compilers/llvm/16/default.nix |  7 +-
+ .../compilers/llvm/16/openmp/default.nix      | 74 -------------------
+ .../development/compilers/llvm/17/default.nix |  7 +-
+ .../compilers/llvm/17/openmp/default.nix      | 74 -------------------
+ .../development/compilers/llvm/18/default.nix |  6 +-
+ .../compilers/llvm/18/openmp/default.nix      | 73 ------------------
+ .../compilers/llvm/common/openmp/default.nix  | 71 ++++++++++--------
+ .../llvm/common/openmp/fix-find-tool.patch    | 17 -----
+ .../llvm/common/openmp/run-lit-directly.patch |  0
+ .../compilers/llvm/git/default.nix            |  4 +
+ .../llvm/git/openmp/fix-find-tool.patch       | 17 +++++
+ .../llvm/git/openmp/run-lit-directly.patch    |  0
+ 20 files changed, 110 insertions(+), 518 deletions(-)
+ delete mode 100644 pkgs/development/compilers/llvm/12/openmp/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/13/openmp/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/14/openmp/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/15/openmp/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/16/openmp/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/17/openmp/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/18/openmp/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/common/openmp/fix-find-tool.patch
+ delete mode 100644 pkgs/development/compilers/llvm/common/openmp/run-lit-directly.patch
+ create mode 100644 pkgs/development/compilers/llvm/git/openmp/fix-find-tool.patch
+ create mode 100644 pkgs/development/compilers/llvm/git/openmp/run-lit-directly.patch
 
 diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
-index bd87dc5f34f0..36d4d638fe58 100644
+index 36d4d638fe58..4351eeef6719 100644
 --- a/pkgs/development/compilers/llvm/12/default.nix
 +++ b/pkgs/development/compilers/llvm/12/default.nix
-@@ -114,7 +114,11 @@ let
-       extraBuildCommands = mkExtraBuildCommands cc;
+@@ -1,5 +1,6 @@
+ { lowPrio, newScope, pkgs, lib, stdenv, cmake
+ , preLibcCrossHeaders
++, fetchpatch
+ , libxml2, python3, isl, fetchurl, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+ , targetLlvmLibraries # libraries, but from the next stage, for cross
+@@ -268,7 +269,15 @@ let
+       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
      };
  
--    lld = callPackage ./lld {
-+    lld = callPackage ../common/lld {
-+      src = fetch "lld" "0qg3fgc7wj34hdkqn21y03zcmsdd01szhhm1hfki63iifrm3y2v9";
+-    openmp = callPackage ./openmp {
++    openmp = callPackage ../common/openmp {
++      src = fetch "openmp" "14dh0r6h2xh747ffgnsl4z08h0ri04azi9vf79cbz7ma1r27kzk0";
 +      patches = [
-+        ./lld/gnu-install-dirs.patch
++        # Fix cross.
++        (fetchpatch {
++          url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
++          hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
++        })
 +      ];
-       inherit llvm_meta;
-       inherit (libraries) libunwind;
+       inherit llvm_meta targetLlvm;
      };
-diff --git a/pkgs/development/compilers/llvm/12/lld/default.nix b/pkgs/development/compilers/llvm/12/lld/default.nix
+   });
+diff --git a/pkgs/development/compilers/llvm/12/openmp/default.nix b/pkgs/development/compilers/llvm/12/openmp/default.nix
 deleted file mode 100644
-index 01b7e410aa07..000000000000
---- a/pkgs/development/compilers/llvm/12/lld/default.nix
+index 6040f3d1621a..000000000000
+--- a/pkgs/development/compilers/llvm/12/openmp/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib, stdenv, llvm_meta
--, buildLlvmTools
+@@ -1,48 +0,0 @@
+-{ lib
+-, stdenv
+-, llvm_meta
 -, fetch
--, libunwind
+-, fetchpatch
 -, cmake
--, libxml2
--, libllvm
+-, llvm
+-, targetLlvm
+-, perl
 -, version
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "lld";
+-  pname = "openmp";
 -  inherit version;
 -
--  src = fetch pname "0qg3fgc7wj34hdkqn21y03zcmsdd01szhhm1hfki63iifrm3y2v9";
+-  src = fetch pname "14dh0r6h2xh747ffgnsl4z08h0ri04azi9vf79cbz7ma1r27kzk0";
 -
 -  patches = [
--    ./gnu-install-dirs.patch
+-    # Fix cross.
+-    (fetchpatch {
+-      url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
+-      hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
+-    })
 -  ];
 -
--  postPatch = ''
--    substituteInPlace MachO/CMakeLists.txt --replace \
--      '(''${LLVM_MAIN_SRC_DIR}/' '('
--    mkdir -p libunwind/include
--    tar -xf "${libunwind.src}" --wildcards -C libunwind/include --strip-components=2 "libunwind-*/include/"
--  '';
+-  patchFlags = [ "-p2" ];
 -
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ libllvm libxml2 ];
--
--  cmakeFlags = [
--    "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
--  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+-  nativeBuildInputs = [ cmake perl ];
+-  buildInputs = [
+-    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
 -  ];
--
--  # Musl's default stack size is too small for lld to be able to link Firefox.
--  LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-Wl,-z,stack-size=2097152";
--
--  outputs = [ "out" "lib" "dev" ];
 -
 -  meta = llvm_meta // {
--    homepage = "https://lld.llvm.org/";
--    description = "The LLVM linker (unwrapped)";
+-    homepage = "https://openmp.llvm.org/";
+-    description = "Support for the OpenMP language";
 -    longDescription = ''
--      LLD is a linker from the LLVM project that is a drop-in replacement for
--      system linkers and runs much faster than them. It also provides features
--      that are useful for toolchain developers.
--      The linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS), and
--      WebAssembly in descending order of completeness. Internally, LLD consists
--      of several different linkers.
+-      The OpenMP subproject of LLVM contains the components required to build an
+-      executable OpenMP program that are outside the compiler itself.
+-      Contains the code for the runtime library against which code compiled by
+-      "clang -fopenmp" must be linked before it can run and the library that
+-      supports offload to target devices.
 -    '';
+-    # "All of the code is dual licensed under the MIT license and the UIUC
+-    # License (a BSD-like license)":
+-    license = with lib.licenses; [ mit ncsa ];
 -  };
 -}
 diff --git a/pkgs/development/compilers/llvm/13/default.nix b/pkgs/development/compilers/llvm/13/default.nix
-index cd96231e62c3..0f4785c32d0a 100644
+index 0f4785c32d0a..d89a624b4152 100644
 --- a/pkgs/development/compilers/llvm/13/default.nix
 +++ b/pkgs/development/compilers/llvm/13/default.nix
-@@ -142,7 +142,10 @@ in let
-       extraBuildCommands = mkExtraBuildCommands cc;
+@@ -1,5 +1,6 @@
+ { lowPrio, newScope, pkgs, lib, stdenv, cmake
+ , preLibcCrossHeaders
++, fetchpatch
+ , libxml2, python3, isl, fetchFromGitHub, overrideCC, wrapCCWith, wrapBintoolsWith
+ , buildLlvmTools # tools, but from the previous stage, for cross
+ , targetLlvmLibraries # libraries, but from the next stage, for cross
+@@ -307,7 +308,14 @@ in let
+       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
      };
  
--    lld = callPackage ./lld {
-+    lld = callPackage ../common/lld {
+-    openmp = callPackage ./openmp {
++    openmp = callPackage ../common/openmp {
 +      patches = [
-+        ./lld/gnu-install-dirs.patch
++        # Fix cross.
++        (fetchpatch {
++          url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
++          hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
++        })
 +      ];
-       inherit llvm_meta;
+       inherit llvm_meta targetLlvm;
      };
- 
-diff --git a/pkgs/development/compilers/llvm/13/lld/default.nix b/pkgs/development/compilers/llvm/13/lld/default.nix
+   });
+diff --git a/pkgs/development/compilers/llvm/13/openmp/default.nix b/pkgs/development/compilers/llvm/13/openmp/default.nix
 deleted file mode 100644
-index d506f396f65c..000000000000
---- a/pkgs/development/compilers/llvm/13/lld/default.nix
+index 7b461df438f9..000000000000
+--- a/pkgs/development/compilers/llvm/13/openmp/default.nix
 +++ /dev/null
-@@ -1,55 +0,0 @@
--{ lib, stdenv, llvm_meta
--, buildLlvmTools
+@@ -1,53 +0,0 @@
+-{ lib
+-, stdenv
+-, llvm_meta
 -, src
+-, fetchpatch
 -, cmake
--, libxml2
--, libllvm
+-, llvm
+-, targetLlvm
+-, perl
 -, version
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "lld";
+-  pname = "openmp";
 -  inherit version;
 -
 -  inherit src;
 -  sourceRoot = "${src.name}/${pname}";
 -
 -  patches = [
--    ./gnu-install-dirs.patch
+-    # Fix cross.
+-    (fetchpatch {
+-      url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
+-      hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
+-    })
 -  ];
 -
--  # On Darwin the llvm-config is perhaps not working fine as the
--  # LLVM_MAIN_SRC_DIR is not getting set correctly, and the build fails as the
--  # include path is not correct.
--  postPatch = lib.optionalString stdenv.isDarwin ''
--    substituteInPlace MachO/CMakeLists.txt --replace \
--      '(''${LLVM_MAIN_SRC_DIR}/' '(../'
--  '';
+-  patchFlags = [ "-p2" ];
 -
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ libllvm libxml2 ];
+-  nativeBuildInputs = [ cmake perl ];
+-  buildInputs = [
+-    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
+-  ];
 -
 -  cmakeFlags = [
--    "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
--  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+-    "-DLIBOMPTARGET_BUILD_AMDGCN_BCLIB=OFF" # Building the AMDGCN device RTL currently fails
 -  ];
 -
--  # Musl's default stack size is too small for lld to be able to link Firefox.
--  LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-Wl,-z,stack-size=2097152";
--
--  outputs = [ "out" "lib" "dev" ];
--
 -  meta = llvm_meta // {
--    homepage = "https://lld.llvm.org/";
--    description = "The LLVM linker (unwrapped)";
+-    homepage = "https://openmp.llvm.org/";
+-    description = "Support for the OpenMP language";
 -    longDescription = ''
--      LLD is a linker from the LLVM project that is a drop-in replacement for
--      system linkers and runs much faster than them. It also provides features
--      that are useful for toolchain developers.
--      The linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS), and
--      WebAssembly in descending order of completeness. Internally, LLD consists
--      of several different linkers.
+-      The OpenMP subproject of LLVM contains the components required to build an
+-      executable OpenMP program that are outside the compiler itself.
+-      Contains the code for the runtime library against which code compiled by
+-      "clang -fopenmp" must be linked before it can run and the library that
+-      supports offload to target devices.
 -    '';
+-    # "All of the code is dual licensed under the MIT license and the UIUC
+-    # License (a BSD-like license)":
+-    license = with lib.licenses; [ mit ncsa ];
 -  };
 -}
 diff --git a/pkgs/development/compilers/llvm/14/default.nix b/pkgs/development/compilers/llvm/14/default.nix
-index 66f5c7385a15..93b00d273384 100644
+index 93b00d273384..d4ff09d0e00c 100644
 --- a/pkgs/development/compilers/llvm/14/default.nix
 +++ b/pkgs/development/compilers/llvm/14/default.nix
-@@ -139,7 +139,11 @@ in let
-       extraBuildCommands = mkExtraBuildCommands cc;
+@@ -306,7 +306,11 @@ in let
+       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
      };
  
--    lld = callPackage ./lld {
-+    lld = callPackage ../common/lld {
+-    openmp = callPackage ./openmp {
++    openmp = callPackage ../common/openmp {
 +      patches = [
-+        ./lld/gnu-install-dirs.patch
-+        ./lld/fix-root-src-dir.patch
++        ./openmp/gnu-install-dirs.patch
++        ./openmp/run-lit-directly.patch
 +      ];
-       inherit llvm_meta;
+       inherit llvm_meta targetLlvm;
      };
- 
-diff --git a/pkgs/development/compilers/llvm/14/lld/default.nix b/pkgs/development/compilers/llvm/14/lld/default.nix
+   });
+diff --git a/pkgs/development/compilers/llvm/14/openmp/default.nix b/pkgs/development/compilers/llvm/14/openmp/default.nix
 deleted file mode 100644
-index 02ca4c802487..000000000000
---- a/pkgs/development/compilers/llvm/14/lld/default.nix
+index d1c6a46b4d69..000000000000
+--- a/pkgs/development/compilers/llvm/14/openmp/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
--{ lib, stdenv, llvm_meta
--, buildLlvmTools
--, monorepoSrc, runCommand
+@@ -1,69 +0,0 @@
+-{ lib
+-, stdenv
+-, llvm_meta
+-, monorepoSrc
+-, runCommand
 -, cmake
--, libxml2
--, libllvm
+-, llvm
+-, targetLlvm
+-, lit
+-, clang-unwrapped
+-, perl
+-, pkg-config
 -, version
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "lld";
+-  pname = "openmp";
 -  inherit version;
 -
--  # Blank llvm dir just so relative path works
 -  src = runCommand "${pname}-src-${version}" {} ''
 -    mkdir -p "$out"
 -    cp -r ${monorepoSrc}/cmake "$out"
 -    cp -r ${monorepoSrc}/${pname} "$out"
--    mkdir -p "$out/libunwind"
--    cp -r ${monorepoSrc}/libunwind/include "$out/libunwind"
--    mkdir -p "$out/llvm"
 -  '';
 -
 -  sourceRoot = "${src.name}/${pname}";
 -
 -  patches = [
 -    ./gnu-install-dirs.patch
--    # On Darwin the llvm-config is perhaps not working fine as the
--    # LLVM_MAIN_SRC_DIR is not getting set correctly, and the build fails as
--    # the include path is not correct.
--    ./fix-root-src-dir.patch
+-    ./run-lit-directly.patch
 -  ];
 -
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ libllvm libxml2 ];
+-  outputs = [ "out" "dev" ];
 -
--  cmakeFlags = lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+-  nativeBuildInputs = [ cmake perl pkg-config lit ];
+-  buildInputs = [
+-    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
 -  ];
 -
--  # Musl's default stack size is too small for lld to be able to link Firefox.
--  LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-Wl,-z,stack-size=2097152";
+-  # Unsup:Pass:XFail:Fail
+-  # 26:267:16:8
+-  doCheck = false;
+-  checkTarget = "check-openmp";
 -
--  outputs = [ "out" "lib" "dev" ];
+-  preCheck = ''
+-    patchShebangs ../tools/archer/tests/deflake.bash
+-  '';
+-
+-  cmakeFlags = [
+-    "-DCLANG_TOOL=${clang-unwrapped}/bin/clang"
+-    "-DOPT_TOOL=${llvm}/bin/opt"
+-    "-DLINK_TOOL=${llvm}/bin/llvm-link"
+-  ];
 -
 -  meta = llvm_meta // {
--    homepage = "https://lld.llvm.org/";
--    description = "The LLVM linker (unwrapped)";
+-    homepage = "https://openmp.llvm.org/";
+-    description = "Support for the OpenMP language";
 -    longDescription = ''
--      LLD is a linker from the LLVM project that is a drop-in replacement for
--      system linkers and runs much faster than them. It also provides features
--      that are useful for toolchain developers.
--      The linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS), and
--      WebAssembly in descending order of completeness. Internally, LLD consists
--      of several different linkers.
+-      The OpenMP subproject of LLVM contains the components required to build an
+-      executable OpenMP program that are outside the compiler itself.
+-      Contains the code for the runtime library against which code compiled by
+-      "clang -fopenmp" must be linked before it can run and the library that
+-      supports offload to target devices.
 -    '';
+-    # "All of the code is dual licensed under the MIT license and the UIUC
+-    # License (a BSD-like license)":
+-    license = with lib.licenses; [ mit ncsa ];
 -  };
 -}
 diff --git a/pkgs/development/compilers/llvm/15/default.nix b/pkgs/development/compilers/llvm/15/default.nix
-index 0ccb9c449a8d..3d16cb5ab554 100644
+index 3d16cb5ab554..411397671361 100644
 --- a/pkgs/development/compilers/llvm/15/default.nix
 +++ b/pkgs/development/compilers/llvm/15/default.nix
-@@ -144,7 +144,10 @@ in let
-       extraBuildCommands = mkExtraBuildCommands cc;
+@@ -323,7 +323,12 @@ in let
+       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
      };
  
--    lld = callPackage ./lld {
-+    lld = callPackage ../common/lld {
+-    openmp = callPackage ./openmp {
++    openmp = callPackage ../common/openmp {
 +      patches = [
-+        ./lld/gnu-install-dirs.patch
++        ./openmp/fix-find-tool.patch
++        ./openmp/gnu-install-dirs.patch
++        ./openmp/run-lit-directly.patch
 +      ];
-       inherit llvm_meta;
+       inherit llvm_meta targetLlvm;
      };
- 
-diff --git a/pkgs/development/compilers/llvm/15/lld/default.nix b/pkgs/development/compilers/llvm/15/lld/default.nix
+   });
+diff --git a/pkgs/development/compilers/llvm/15/openmp/default.nix b/pkgs/development/compilers/llvm/15/openmp/default.nix
 deleted file mode 100644
-index cc18aee76a44..000000000000
---- a/pkgs/development/compilers/llvm/15/lld/default.nix
+index d51335436ad2..000000000000
+--- a/pkgs/development/compilers/llvm/15/openmp/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
--{ lib, stdenv, llvm_meta
--, buildLlvmTools
--, monorepoSrc, runCommand
+@@ -1,74 +0,0 @@
+-{ lib
+-, stdenv
+-, llvm_meta
+-, monorepoSrc
+-, runCommand
 -, cmake
 -, ninja
--, libxml2
--, libllvm
+-, llvm
+-, targetLlvm
+-, lit
+-, clang-unwrapped
+-, perl
+-, pkg-config
+-, xcbuild
 -, version
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "lld";
+-  pname = "openmp";
 -  inherit version;
 -
--  # Blank llvm dir just so relative path works
 -  src = runCommand "${pname}-src-${version}" {} ''
 -    mkdir -p "$out"
 -    cp -r ${monorepoSrc}/cmake "$out"
 -    cp -r ${monorepoSrc}/${pname} "$out"
--    mkdir -p "$out/libunwind"
--    cp -r ${monorepoSrc}/libunwind/include "$out/libunwind"
--    mkdir -p "$out/llvm"
 -  '';
 -
 -  sourceRoot = "${src.name}/${pname}";
 -
 -  patches = [
+-    ./fix-find-tool.patch
 -    ./gnu-install-dirs.patch
+-    ./run-lit-directly.patch
 -  ];
 -
--  nativeBuildInputs = [ cmake ninja ];
--  buildInputs = [ libllvm libxml2 ];
+-  outputs = [ "out" "dev" ];
+-
+-  nativeBuildInputs = [ cmake ninja perl pkg-config lit ];
+-  buildInputs = [
+-    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
+-  ];
+-
+-  nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin xcbuild.xcrun;
+-
+-  # Unsup:Pass:XFail:Fail
+-  # 26:267:16:8
+-  doCheck = false;
+-  checkTarget = "check-openmp";
+-
+-  preCheck = ''
+-    patchShebangs ../tools/archer/tests/deflake.bash
+-  '';
 -
 -  cmakeFlags = [
--    "-DLLD_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/lld"
--  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+-    "-DCLANG_TOOL=${clang-unwrapped}/bin/clang"
+-    "-DOPT_TOOL=${llvm}/bin/opt"
+-    "-DLINK_TOOL=${llvm}/bin/llvm-link"
 -  ];
 -
--  # Musl's default stack size is too small for lld to be able to link Firefox.
--  LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-Wl,-z,stack-size=2097152";
--
--  outputs = [ "out" "lib" "dev" ];
--
 -  meta = llvm_meta // {
--    homepage = "https://lld.llvm.org/";
--    description = "The LLVM linker (unwrapped)";
+-    homepage = "https://openmp.llvm.org/";
+-    description = "Support for the OpenMP language";
 -    longDescription = ''
--      LLD is a linker from the LLVM project that is a drop-in replacement for
--      system linkers and runs much faster than them. It also provides features
--      that are useful for toolchain developers.
--      The linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS), and
--      WebAssembly in descending order of completeness. Internally, LLD consists
--      of several different linkers.
+-      The OpenMP subproject of LLVM contains the components required to build an
+-      executable OpenMP program that are outside the compiler itself.
+-      Contains the code for the runtime library against which code compiled by
+-      "clang -fopenmp" must be linked before it can run and the library that
+-      supports offload to target devices.
 -    '';
+-    # "All of the code is dual licensed under the MIT license and the UIUC
+-    # License (a BSD-like license)":
+-    license = with lib.licenses; [ mit ncsa ];
 -  };
 -}
 diff --git a/pkgs/development/compilers/llvm/16/default.nix b/pkgs/development/compilers/llvm/16/default.nix
-index 66185071f22b..859caff31169 100644
+index 859caff31169..a5e126f12778 100644
 --- a/pkgs/development/compilers/llvm/16/default.nix
 +++ b/pkgs/development/compilers/llvm/16/default.nix
-@@ -144,7 +144,11 @@ in let
-       extraBuildCommands = mkExtraBuildCommands cc;
+@@ -339,7 +339,12 @@ in let
+       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
      };
  
--    lld = callPackage ./lld {
-+    lld = callPackage ../common/lld {
+-    openmp = callPackage ./openmp {
++    openmp = callPackage ../common/openmp {
 +      patches = [
-+        ./lld/gnu-install-dirs.patch
-+        ./lld/add-table-base.patch
++        ./openmp/fix-find-tool.patch
++        ./openmp/gnu-install-dirs.patch
++        ./openmp/run-lit-directly.patch
 +      ];
-       inherit llvm_meta;
+       inherit llvm_meta targetLlvm;
      };
- 
-diff --git a/pkgs/development/compilers/llvm/16/lld/default.nix b/pkgs/development/compilers/llvm/16/lld/default.nix
+   });
+diff --git a/pkgs/development/compilers/llvm/16/openmp/default.nix b/pkgs/development/compilers/llvm/16/openmp/default.nix
 deleted file mode 100644
-index 84943e8effce..000000000000
---- a/pkgs/development/compilers/llvm/16/lld/default.nix
+index d51335436ad2..000000000000
+--- a/pkgs/development/compilers/llvm/16/openmp/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
--{ lib, stdenv, llvm_meta
--, buildLlvmTools
--, monorepoSrc, runCommand
+@@ -1,74 +0,0 @@
+-{ lib
+-, stdenv
+-, llvm_meta
+-, monorepoSrc
+-, runCommand
 -, cmake
 -, ninja
--, libxml2
--, libllvm
+-, llvm
+-, targetLlvm
+-, lit
+-, clang-unwrapped
+-, perl
+-, pkg-config
+-, xcbuild
 -, version
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "lld";
+-  pname = "openmp";
 -  inherit version;
 -
--  # Blank llvm dir just so relative path works
 -  src = runCommand "${pname}-src-${version}" {} ''
 -    mkdir -p "$out"
 -    cp -r ${monorepoSrc}/cmake "$out"
 -    cp -r ${monorepoSrc}/${pname} "$out"
--    mkdir -p "$out/libunwind"
--    cp -r ${monorepoSrc}/libunwind/include "$out/libunwind"
--    mkdir -p "$out/llvm"
 -  '';
 -
 -  sourceRoot = "${src.name}/${pname}";
 -
 -  patches = [
+-    ./fix-find-tool.patch
 -    ./gnu-install-dirs.patch
--    ./add-table-base.patch
+-    ./run-lit-directly.patch
 -  ];
 -
--  nativeBuildInputs = [ cmake ninja ];
--  buildInputs = [ libllvm libxml2 ];
+-  outputs = [ "out" "dev" ];
+-
+-  nativeBuildInputs = [ cmake ninja perl pkg-config lit ];
+-  buildInputs = [
+-    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
+-  ];
+-
+-  nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin xcbuild.xcrun;
+-
+-  # Unsup:Pass:XFail:Fail
+-  # 26:267:16:8
+-  doCheck = false;
+-  checkTarget = "check-openmp";
+-
+-  preCheck = ''
+-    patchShebangs ../tools/archer/tests/deflake.bash
+-  '';
 -
 -  cmakeFlags = [
--    "-DLLD_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/lld"
--  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+-    "-DCLANG_TOOL=${clang-unwrapped}/bin/clang"
+-    "-DOPT_TOOL=${llvm}/bin/opt"
+-    "-DLINK_TOOL=${llvm}/bin/llvm-link"
 -  ];
 -
--  # Musl's default stack size is too small for lld to be able to link Firefox.
--  LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-Wl,-z,stack-size=2097152";
--
--  outputs = [ "out" "lib" "dev" ];
--
 -  meta = llvm_meta // {
--    homepage = "https://lld.llvm.org/";
--    description = "The LLVM linker (unwrapped)";
+-    homepage = "https://openmp.llvm.org/";
+-    description = "Support for the OpenMP language";
 -    longDescription = ''
--      LLD is a linker from the LLVM project that is a drop-in replacement for
--      system linkers and runs much faster than them. It also provides features
--      that are useful for toolchain developers.
--      The linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS), and
--      WebAssembly in descending order of completeness. Internally, LLD consists
--      of several different linkers.
+-      The OpenMP subproject of LLVM contains the components required to build an
+-      executable OpenMP program that are outside the compiler itself.
+-      Contains the code for the runtime library against which code compiled by
+-      "clang -fopenmp" must be linked before it can run and the library that
+-      supports offload to target devices.
 -    '';
+-    # "All of the code is dual licensed under the MIT license and the UIUC
+-    # License (a BSD-like license)":
+-    license = with lib.licenses; [ mit ncsa ];
 -  };
 -}
 diff --git a/pkgs/development/compilers/llvm/17/default.nix b/pkgs/development/compilers/llvm/17/default.nix
-index c8d956925345..10f977365783 100644
+index 10f977365783..1ee9dd17ab12 100644
 --- a/pkgs/development/compilers/llvm/17/default.nix
 +++ b/pkgs/development/compilers/llvm/17/default.nix
-@@ -139,7 +139,11 @@ in let
-       extraBuildCommands = mkExtraBuildCommands cc;
+@@ -324,7 +324,12 @@ in let
+       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
      };
  
--    lld = callPackage ./lld {
-+    lld = callPackage ../common/lld {
+-    openmp = callPackage ./openmp {
++    openmp = callPackage ../common/openmp {
 +      patches = [
-+        ./lld/gnu-install-dirs.patch
-+        ./lld/add-table-base.patch
++        ./openmp/fix-find-tool.patch
++        ./openmp/gnu-install-dirs.patch
++        ./openmp/run-lit-directly.patch
 +      ];
-       inherit llvm_meta;
+       inherit llvm_meta targetLlvm;
      };
- 
-diff --git a/pkgs/development/compilers/llvm/17/lld/default.nix b/pkgs/development/compilers/llvm/17/lld/default.nix
+   });
+diff --git a/pkgs/development/compilers/llvm/17/openmp/default.nix b/pkgs/development/compilers/llvm/17/openmp/default.nix
 deleted file mode 100644
-index 84943e8effce..000000000000
---- a/pkgs/development/compilers/llvm/17/lld/default.nix
+index d51335436ad2..000000000000
+--- a/pkgs/development/compilers/llvm/17/openmp/default.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
--{ lib, stdenv, llvm_meta
--, buildLlvmTools
--, monorepoSrc, runCommand
+@@ -1,74 +0,0 @@
+-{ lib
+-, stdenv
+-, llvm_meta
+-, monorepoSrc
+-, runCommand
 -, cmake
 -, ninja
--, libxml2
--, libllvm
+-, llvm
+-, targetLlvm
+-, lit
+-, clang-unwrapped
+-, perl
+-, pkg-config
+-, xcbuild
 -, version
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "lld";
+-  pname = "openmp";
 -  inherit version;
 -
--  # Blank llvm dir just so relative path works
 -  src = runCommand "${pname}-src-${version}" {} ''
 -    mkdir -p "$out"
 -    cp -r ${monorepoSrc}/cmake "$out"
 -    cp -r ${monorepoSrc}/${pname} "$out"
--    mkdir -p "$out/libunwind"
--    cp -r ${monorepoSrc}/libunwind/include "$out/libunwind"
--    mkdir -p "$out/llvm"
 -  '';
 -
 -  sourceRoot = "${src.name}/${pname}";
 -
 -  patches = [
+-    ./fix-find-tool.patch
 -    ./gnu-install-dirs.patch
--    ./add-table-base.patch
+-    ./run-lit-directly.patch
 -  ];
 -
--  nativeBuildInputs = [ cmake ninja ];
--  buildInputs = [ libllvm libxml2 ];
+-  outputs = [ "out" "dev" ];
+-
+-  nativeBuildInputs = [ cmake ninja perl pkg-config lit ];
+-  buildInputs = [
+-    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
+-  ];
+-
+-  nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin xcbuild.xcrun;
+-
+-  # Unsup:Pass:XFail:Fail
+-  # 26:267:16:8
+-  doCheck = false;
+-  checkTarget = "check-openmp";
+-
+-  preCheck = ''
+-    patchShebangs ../tools/archer/tests/deflake.bash
+-  '';
 -
 -  cmakeFlags = [
--    "-DLLD_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/lld"
--  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+-    "-DCLANG_TOOL=${clang-unwrapped}/bin/clang"
+-    "-DOPT_TOOL=${llvm}/bin/opt"
+-    "-DLINK_TOOL=${llvm}/bin/llvm-link"
 -  ];
 -
--  # Musl's default stack size is too small for lld to be able to link Firefox.
--  LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-Wl,-z,stack-size=2097152";
--
--  outputs = [ "out" "lib" "dev" ];
--
 -  meta = llvm_meta // {
--    homepage = "https://lld.llvm.org/";
--    description = "The LLVM linker (unwrapped)";
+-    homepage = "https://openmp.llvm.org/";
+-    description = "Support for the OpenMP language";
 -    longDescription = ''
--      LLD is a linker from the LLVM project that is a drop-in replacement for
--      system linkers and runs much faster than them. It also provides features
--      that are useful for toolchain developers.
--      The linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS), and
--      WebAssembly in descending order of completeness. Internally, LLD consists
--      of several different linkers.
+-      The OpenMP subproject of LLVM contains the components required to build an
+-      executable OpenMP program that are outside the compiler itself.
+-      Contains the code for the runtime library against which code compiled by
+-      "clang -fopenmp" must be linked before it can run and the library that
+-      supports offload to target devices.
 -    '';
+-    # "All of the code is dual licensed under the MIT license and the UIUC
+-    # License (a BSD-like license)":
+-    license = with lib.licenses; [ mit ncsa ];
 -  };
 -}
 diff --git a/pkgs/development/compilers/llvm/18/default.nix b/pkgs/development/compilers/llvm/18/default.nix
-index dd3000c04259..d58a98f06239 100644
+index d58a98f06239..ffb2a8075342 100644
 --- a/pkgs/development/compilers/llvm/18/default.nix
 +++ b/pkgs/development/compilers/llvm/18/default.nix
-@@ -139,7 +139,10 @@ in let
-       extraBuildCommands = mkExtraBuildCommands cc;
+@@ -323,7 +323,11 @@ in let
+       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
      };
  
--    lld = callPackage ./lld {
-+    lld = callPackage ../common/lld {
+-    openmp = callPackage ./openmp {
++    openmp = callPackage ../common/openmp {
 +      patches = [
-+        ./lld/gnu-install-dirs.patch
++        ./openmp/fix-find-tool.patch
++        ./openmp/run-lit-directly.patch
 +      ];
-       inherit llvm_meta;
+       inherit llvm_meta targetLlvm;
      };
- 
-diff --git a/pkgs/development/compilers/llvm/18/lld/default.nix b/pkgs/development/compilers/llvm/18/lld/default.nix
+   });
+diff --git a/pkgs/development/compilers/llvm/18/openmp/default.nix b/pkgs/development/compilers/llvm/18/openmp/default.nix
 deleted file mode 100644
-index 24ff0933dd1d..000000000000
---- a/pkgs/development/compilers/llvm/18/lld/default.nix
+index e1c3c2379af2..000000000000
+--- a/pkgs/development/compilers/llvm/18/openmp/default.nix
 +++ /dev/null
-@@ -1,57 +0,0 @@
--{ lib, stdenv, llvm_meta
--, buildLlvmTools
--, monorepoSrc, runCommand
+@@ -1,73 +0,0 @@
+-{ lib
+-, stdenv
+-, llvm_meta
+-, monorepoSrc
+-, runCommand
 -, cmake
 -, ninja
--, libxml2
--, libllvm
+-, llvm
+-, targetLlvm
+-, lit
+-, clang-unwrapped
+-, perl
+-, pkg-config
+-, xcbuild
 -, version
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "lld";
+-  pname = "openmp";
 -  inherit version;
 -
--  # Blank llvm dir just so relative path works
 -  src = runCommand "${pname}-src-${version}" {} ''
 -    mkdir -p "$out"
 -    cp -r ${monorepoSrc}/cmake "$out"
 -    cp -r ${monorepoSrc}/${pname} "$out"
--    mkdir -p "$out/libunwind"
--    cp -r ${monorepoSrc}/libunwind/include "$out/libunwind"
--    mkdir -p "$out/llvm"
 -  '';
 -
 -  sourceRoot = "${src.name}/${pname}";
 -
--  nativeBuildInputs = [ cmake ninja ];
--  buildInputs = [ libllvm libxml2 ];
--
 -  patches = [
--    ./gnu-install-dirs.patch
+-    ./fix-find-tool.patch
+-    ./run-lit-directly.patch
 -  ];
+-
+-  outputs = [ "out" "dev" ];
+-
+-  nativeBuildInputs = [ cmake ninja perl pkg-config lit ];
+-  buildInputs = [
+-    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
+-  ];
+-
+-  nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin xcbuild.xcrun;
+-
+-  # Unsup:Pass:XFail:Fail
+-  # 26:267:16:8
+-  doCheck = false;
+-  checkTarget = "check-openmp";
+-
+-  preCheck = ''
+-    patchShebangs ../tools/archer/tests/deflake.bash
+-  '';
 -
 -  cmakeFlags = [
--    "-DLLD_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/lld"
--  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+-    "-DCLANG_TOOL=${clang-unwrapped}/bin/clang"
+-    "-DOPT_TOOL=${llvm}/bin/opt"
+-    "-DLINK_TOOL=${llvm}/bin/llvm-link"
 -  ];
 -
--  # Musl's default stack size is too small for lld to be able to link Firefox.
--  LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-Wl,-z,stack-size=2097152";
--
--  outputs = [ "out" "lib" "dev" ];
--
 -  meta = llvm_meta // {
--    homepage = "https://lld.llvm.org/";
--    description = "The LLVM linker (unwrapped)";
+-    homepage = "https://openmp.llvm.org/";
+-    description = "Support for the OpenMP language";
 -    longDescription = ''
--      LLD is a linker from the LLVM project that is a drop-in replacement for
--      system linkers and runs much faster than them. It also provides features
--      that are useful for toolchain developers.
--      The linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS), and
--      WebAssembly in descending order of completeness. Internally, LLD consists
--      of several different linkers.
+-      The OpenMP subproject of LLVM contains the components required to build an
+-      executable OpenMP program that are outside the compiler itself.
+-      Contains the code for the runtime library against which code compiled by
+-      "clang -fopenmp" must be linked before it can run and the library that
+-      supports offload to target devices.
 -    '';
+-    # "All of the code is dual licensed under the MIT license and the UIUC
+-    # License (a BSD-like license)":
+-    license = with lib.licenses; [ mit ncsa ];
 -  };
 -}
-diff --git a/pkgs/development/compilers/llvm/common/lld/default.nix b/pkgs/development/compilers/llvm/common/lld/default.nix
-index 24ff0933dd1d..be296be91e77 100644
---- a/pkgs/development/compilers/llvm/common/lld/default.nix
-+++ b/pkgs/development/compilers/llvm/common/lld/default.nix
-@@ -1,37 +1,57 @@
--{ lib, stdenv, llvm_meta
-+{ lib
-+, stdenv
-+, llvm_meta
+diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
+index e1c3c2379af2..f6664d2bee51 100644
+--- a/pkgs/development/compilers/llvm/common/openmp/default.nix
++++ b/pkgs/development/compilers/llvm/common/openmp/default.nix
+@@ -1,7 +1,10 @@
+ { lib
+ , stdenv
+ , llvm_meta
+-, monorepoSrc
 +, release_version
 +, patches ? []
- , buildLlvmTools
--, monorepoSrc, runCommand
 +, monorepoSrc ? null
 +, src ? null
-+, libunwind ? null
-+, runCommand
+ , runCommand
  , cmake
  , ninja
- , libxml2
- , libllvm
+@@ -14,43 +17,47 @@
+ , xcbuild
  , version
  }:
 -
 -stdenv.mkDerivation rec {
 +let
-   pname = "lld";
+   pname = "openmp";
 -  inherit version;
--
--  # Blank llvm dir just so relative path works
--  src = runCommand "${pname}-src-${version}" {} ''
--    mkdir -p "$out"
--    cp -r ${monorepoSrc}/cmake "$out"
--    cp -r ${monorepoSrc}/${pname} "$out"
--    mkdir -p "$out/libunwind"
--    cp -r ${monorepoSrc}/libunwind/include "$out/libunwind"
--    mkdir -p "$out/llvm"
 +  src' =
 +    if monorepoSrc != null then
-+      runCommand "lld-src-${version}" {} ''
++      runCommand "${pname}-src-${version}" {} ''
 +        mkdir -p "$out"
 +        cp -r ${monorepoSrc}/cmake "$out"
 +        cp -r ${monorepoSrc}/${pname} "$out"
-+        mkdir -p "$out/libunwind"
-+        cp -r ${monorepoSrc}/libunwind/include "$out/libunwind"
-+        mkdir -p "$out/llvm"
 +      '' else src;
-+
-+  postPatch = lib.optionalString (lib.versions.major release_version == "12") ''
-+    substituteInPlace MachO/CMakeLists.txt --replace \
-+      '(''${LLVM_MAIN_SRC_DIR}/' '('
-+    mkdir -p libunwind/include
-+    tar -xf "${libunwind.src}" --wildcards -C libunwind/include --strip-components=2 "libunwind-*/include/"
-+  '' + lib.optionalString (lib.versions.major release_version == "13" && stdenv.isDarwin) ''
-+    substituteInPlace MachO/CMakeLists.txt --replace \
-+      '(''${LLVM_MAIN_SRC_DIR}/' '(../'
-   '';
 +in
 +stdenv.mkDerivation (rec {
 +  inherit pname version patches;
  
--  sourceRoot = "${src.name}/${pname}";
+-  src = runCommand "${pname}-src-${version}" {} ''
+-    mkdir -p "$out"
+-    cp -r ${monorepoSrc}/cmake "$out"
+-    cp -r ${monorepoSrc}/${pname} "$out"
+-  '';
 +  src = src';
  
--  nativeBuildInputs = [ cmake ninja ];
--  buildInputs = [ libllvm libxml2 ];
+-  sourceRoot = "${src.name}/${pname}";
 +  sourceRoot =
 +    if lib.versionOlder release_version "13" then null
 +    else "${src.name}/${pname}";
  
 -  patches = [
--    ./gnu-install-dirs.patch
+-    ./fix-find-tool.patch
+-    ./run-lit-directly.patch
 -  ];
-+  nativeBuildInputs = [ cmake ] ++ lib.optional (lib.versionAtLeast release_version "15") ninja;
-+  buildInputs = [ libllvm libxml2 ];
++  outputs = [ "out" ]
++    ++ lib.optionals (lib.versionAtLeast release_version "14") [ "dev" ];
  
--  cmakeFlags = [
-+  cmakeFlags = lib.optionals (lib.versionOlder release_version "14") [
-+    "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
+-  outputs = [ "out" "dev" ];
++  patchFlags =
++    if lib.versionOlder release_version "14" then [ "-p2" ]
++    else null;
++
++  nativeBuildInputs = [
++    cmake
 +  ] ++ lib.optionals (lib.versionAtLeast release_version "15") [
-     "-DLLD_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/lld"
-   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-     "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
-@@ -54,4 +74,4 @@ stdenv.mkDerivation rec {
-       of several different linkers.
-     '';
++    ninja
++  ] ++ [ perl ] ++ lib.optionals (lib.versionAtLeast release_version "14") [
++    pkg-config lit
++  ];
+ 
+-  nativeBuildInputs = [ cmake ninja perl pkg-config lit ];
+   buildInputs = [
+     (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
+   ];
+ 
+-  nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin xcbuild.xcrun;
+-
+-  # Unsup:Pass:XFail:Fail
+-  # 26:267:16:8
+-  doCheck = false;
+-  checkTarget = "check-openmp";
+-
+-  preCheck = ''
+-    patchShebangs ../tools/archer/tests/deflake.bash
+-  '';
+-
+-  cmakeFlags = [
++  cmakeFlags = lib.optionals (lib.versions.major release_version == "13") [
++    "-DLIBOMPTARGET_BUILD_AMDGCN_BCLIB=OFF" # Building the AMDGCN device RTL fails
++  ] ++ lib.optionals (lib.versionAtLeast release_version "14") [
+     "-DCLANG_TOOL=${clang-unwrapped}/bin/clang"
+     "-DOPT_TOOL=${llvm}/bin/opt"
+     "-DLINK_TOOL=${llvm}/bin/llvm-link"
+@@ -70,4 +77,10 @@ stdenv.mkDerivation rec {
+     # License (a BSD-like license)":
+     license = with lib.licenses; [ mit ncsa ];
    };
 -}
-+} // (if (postPatch == "" && lib.versions.major release_version != "13") then {} else { inherit postPatch; }))
-diff --git a/pkgs/development/compilers/llvm/common/lld/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/common/lld/gnu-install-dirs.patch
++} // (if lib.versionAtLeast release_version "14" then {
++  doCheck = false;
++  checkTarget = "check-openmp";
++  preCheck = ''
++    patchShebangs ../tools/archer/tests/deflake.bash
++  '';
++} else {}))
+diff --git a/pkgs/development/compilers/llvm/common/openmp/fix-find-tool.patch b/pkgs/development/compilers/llvm/common/openmp/fix-find-tool.patch
 deleted file mode 100644
-index 6c73a240ab6d..000000000000
---- a/pkgs/development/compilers/llvm/common/lld/gnu-install-dirs.patch
+index b7f51196f7ba..000000000000
+--- a/pkgs/development/compilers/llvm/common/openmp/fix-find-tool.patch
 +++ /dev/null
-@@ -1,15 +0,0 @@
--diff --git a/cmake/modules/AddLLD.cmake b/cmake/modules/AddLLD.cmake
--index d3924f7243d4..42a7cd62281c 100644
----- a/cmake/modules/AddLLD.cmake
--+++ b/cmake/modules/AddLLD.cmake
--@@ -18,8 +18,8 @@ macro(add_lld_library name)
--     install(TARGETS ${name}
--       COMPONENT ${name}
--       ${export_to_lldtargets}
---      LIBRARY DESTINATION lib${LLVM_LIBDIR_SUFFIX}
---      ARCHIVE DESTINATION lib${LLVM_LIBDIR_SUFFIX}
--+      LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
--+      ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
--       RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
-- 
--     if (${ARG_SHARED} AND NOT CMAKE_CONFIGURATION_TYPES)
+@@ -1,17 +0,0 @@
+-diff --git a/libomptarget/DeviceRTL/CMakeLists.txt b/libomptarget/DeviceRTL/CMakeLists.txt
+-index 630947abec7e..9f032dc7bd3f 100644
+---- a/libomptarget/DeviceRTL/CMakeLists.txt
+-+++ b/libomptarget/DeviceRTL/CMakeLists.txt
+-@@ -27,10 +27,10 @@ endif()
+- if (LLVM_DIR)
+-   # Builds that use pre-installed LLVM have LLVM_DIR set.
+-   # A standalone or LLVM_ENABLE_RUNTIMES=openmp build takes this route
+--  find_program(CLANG_TOOL clang PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+-+  find_program(CLANG_TOOL clang PATHS ${LLVM_TOOLS_BINARY_DIR})
+-   find_program(PACKAGER_TOOL clang-offload-packager PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+-   find_program(LINK_TOOL llvm-link PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+--  find_program(OPT_TOOL opt PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+-+  find_program(OPT_TOOL opt PATHS ${LLVM_TOOLS_BINARY_DIR})
+-   if ((NOT CLANG_TOOL) OR (NOT LINK_TOOL) OR (NOT OPT_TOOL) OR (NOT PACKAGER_TOOL))
+-     libomptarget_say("Not building DeviceRTL. Missing clang: ${CLANG_TOOL}, llvm-link: ${LINK_TOOL}, opt: ${OPT_TOOL}, or clang-offload-packager: ${PACKAGER_TOOL}")
+-     return()
+diff --git a/pkgs/development/compilers/llvm/common/openmp/run-lit-directly.patch b/pkgs/development/compilers/llvm/common/openmp/run-lit-directly.patch
+deleted file mode 100644
+index e69de29bb2d1..000000000000
 diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
-index bbc018978cb5..94214365cc61 100644
+index 94214365cc61..7e4bcf60fe57 100644
 --- a/pkgs/development/compilers/llvm/git/default.nix
 +++ b/pkgs/development/compilers/llvm/git/default.nix
-@@ -145,6 +145,9 @@ in let
+@@ -329,6 +329,10 @@ in let
      };
  
-     lld = callPackage ../common/lld {
+     openmp = callPackage ../common/openmp {
 +      patches = [
-+        ./lld/gnu-install-dirs.patch
++        ./openmp/fix-find-tool.patch
++        ./openmp/run-lit-directly.patch
 +      ];
-       inherit llvm_meta;
+       inherit llvm_meta targetLlvm;
      };
- 
-diff --git a/pkgs/development/compilers/llvm/git/lld/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/git/lld/gnu-install-dirs.patch
+   });
+diff --git a/pkgs/development/compilers/llvm/git/openmp/fix-find-tool.patch b/pkgs/development/compilers/llvm/git/openmp/fix-find-tool.patch
 new file mode 100644
-index 000000000000..6c73a240ab6d
+index 000000000000..b7f51196f7ba
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/git/lld/gnu-install-dirs.patch
-@@ -0,0 +1,15 @@
-+diff --git a/cmake/modules/AddLLD.cmake b/cmake/modules/AddLLD.cmake
-+index d3924f7243d4..42a7cd62281c 100644
-+--- a/cmake/modules/AddLLD.cmake
-++++ b/cmake/modules/AddLLD.cmake
-+@@ -18,8 +18,8 @@ macro(add_lld_library name)
-+     install(TARGETS ${name}
-+       COMPONENT ${name}
-+       ${export_to_lldtargets}
-+-      LIBRARY DESTINATION lib${LLVM_LIBDIR_SUFFIX}
-+-      ARCHIVE DESTINATION lib${LLVM_LIBDIR_SUFFIX}
-++      LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
-++      ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
-+       RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
-+ 
-+     if (${ARG_SHARED} AND NOT CMAKE_CONFIGURATION_TYPES)
++++ b/pkgs/development/compilers/llvm/git/openmp/fix-find-tool.patch
+@@ -0,0 +1,17 @@
++diff --git a/libomptarget/DeviceRTL/CMakeLists.txt b/libomptarget/DeviceRTL/CMakeLists.txt
++index 630947abec7e..9f032dc7bd3f 100644
++--- a/libomptarget/DeviceRTL/CMakeLists.txt
+++++ b/libomptarget/DeviceRTL/CMakeLists.txt
++@@ -27,10 +27,10 @@ endif()
++ if (LLVM_DIR)
++   # Builds that use pre-installed LLVM have LLVM_DIR set.
++   # A standalone or LLVM_ENABLE_RUNTIMES=openmp build takes this route
++-  find_program(CLANG_TOOL clang PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+++  find_program(CLANG_TOOL clang PATHS ${LLVM_TOOLS_BINARY_DIR})
++   find_program(PACKAGER_TOOL clang-offload-packager PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
++   find_program(LINK_TOOL llvm-link PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
++-  find_program(OPT_TOOL opt PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+++  find_program(OPT_TOOL opt PATHS ${LLVM_TOOLS_BINARY_DIR})
++   if ((NOT CLANG_TOOL) OR (NOT LINK_TOOL) OR (NOT OPT_TOOL) OR (NOT PACKAGER_TOOL))
++     libomptarget_say("Not building DeviceRTL. Missing clang: ${CLANG_TOOL}, llvm-link: ${LINK_TOOL}, opt: ${OPT_TOOL}, or clang-offload-packager: ${PACKAGER_TOOL}")
++     return()
+diff --git a/pkgs/development/compilers/llvm/git/openmp/run-lit-directly.patch b/pkgs/development/compilers/llvm/git/openmp/run-lit-directly.patch
+new file mode 100644
+index 000000000000..e69de29bb2d1

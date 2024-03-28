@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 5.14.0 -> 5.14.1
-Date: Thu, 28 Mar 2024 14:25:09 +0000
-Message-ID: <299619.merged.1711635909@nixpkgs.nixlore.dev>
-In-Reply-To: <299619@nixpkgs.nixlore.dev>
-References: <299619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subfinder: 2.6.5 -> 2.6.6
+Date: Thu, 28 Mar 2024 14:27:48 +0000
+Message-ID: <299682.r1966387493@nixpkgs.nixlore.dev>
+In-Reply-To: <299682@nixpkgs.nixlore.dev>
+References: <299682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299682#pullrequestreview-1966387493
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aebb7eff18eca5fb32f3ce444e440def1cb56ce.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

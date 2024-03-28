@@ -1,58 +1,207 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] llvmPackages_git: move everything to common
-Date: Thu, 28 Mar 2024 17:50:52 +0000
-Message-ID: <299807@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] llvmPackages_git: move lld to common
+Date: Thu, 28 Mar 2024 17:50:53 +0000
+Message-ID: <299807.patch.0daf89b8d275@nixpkgs.nixlore.dev>
+In-Reply-To: <299807@nixpkgs.nixlore.dev>
+References: <299807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299807/commits/0daf89b8d275a6f54ab4ce2c69dcafa7bfbe1e76
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR moves all packages from `pkgs/development/compilers/llvm/git` into `pkgs/development/compilers/llvm/common`. This makes the upgrade process simpler for git and packaging a new LLVM version will be more straight forward. We'll also have less redundant files.
-
-## Things done
-
-Progress:
-- [x] lld
-- [x] clang
-- [x] compiler-rt
-- [x] libcxx
-- [x] libunwind
-- [x] llvm
-- [x] openmp
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/llvm/common/lld/default.nix     | 57 +++++++++++++++++++
+ .../llvm/common/lld/gnu-install-dirs.patch    | 15 +++++
+ .../compilers/llvm/git/default.nix            |  2 +-
+ .../compilers/llvm/git/lld/default.nix        | 57 -------------------
+ .../llvm/git/lld/gnu-install-dirs.patch       | 15 -----
+ 5 files changed, 73 insertions(+), 73 deletions(-)
+ create mode 100644 pkgs/development/compilers/llvm/common/lld/default.nix
+ create mode 100644 pkgs/development/compilers/llvm/common/lld/gnu-install-dirs.patch
+ delete mode 100644 pkgs/development/compilers/llvm/git/lld/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/git/lld/gnu-install-dirs.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299807
-base-commit: 3ef25cb316a3ed9c165f1855a6bc58e72e217ef2
+diff --git a/pkgs/development/compilers/llvm/common/lld/default.nix b/pkgs/development/compilers/llvm/common/lld/default.nix
+new file mode 100644
+index 000000000000..24ff0933dd1d
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/common/lld/default.nix
+@@ -0,0 +1,57 @@
++{ lib, stdenv, llvm_meta
++, buildLlvmTools
++, monorepoSrc, runCommand
++, cmake
++, ninja
++, libxml2
++, libllvm
++, version
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lld";
++  inherit version;
++
++  # Blank llvm dir just so relative path works
++  src = runCommand "${pname}-src-${version}" {} ''
++    mkdir -p "$out"
++    cp -r ${monorepoSrc}/cmake "$out"
++    cp -r ${monorepoSrc}/${pname} "$out"
++    mkdir -p "$out/libunwind"
++    cp -r ${monorepoSrc}/libunwind/include "$out/libunwind"
++    mkdir -p "$out/llvm"
++  '';
++
++  sourceRoot = "${src.name}/${pname}";
++
++  nativeBuildInputs = [ cmake ninja ];
++  buildInputs = [ libllvm libxml2 ];
++
++  patches = [
++    ./gnu-install-dirs.patch
++  ];
++
++  cmakeFlags = [
++    "-DLLD_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/lld"
++  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
++  ];
++
++  # Musl's default stack size is too small for lld to be able to link Firefox.
++  LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-Wl,-z,stack-size=2097152";
++
++  outputs = [ "out" "lib" "dev" ];
++
++  meta = llvm_meta // {
++    homepage = "https://lld.llvm.org/";
++    description = "The LLVM linker (unwrapped)";
++    longDescription = ''
++      LLD is a linker from the LLVM project that is a drop-in replacement for
++      system linkers and runs much faster than them. It also provides features
++      that are useful for toolchain developers.
++      The linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS), and
++      WebAssembly in descending order of completeness. Internally, LLD consists
++      of several different linkers.
++    '';
++  };
++}
+diff --git a/pkgs/development/compilers/llvm/common/lld/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/common/lld/gnu-install-dirs.patch
+new file mode 100644
+index 000000000000..6c73a240ab6d
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/common/lld/gnu-install-dirs.patch
+@@ -0,0 +1,15 @@
++diff --git a/cmake/modules/AddLLD.cmake b/cmake/modules/AddLLD.cmake
++index d3924f7243d4..42a7cd62281c 100644
++--- a/cmake/modules/AddLLD.cmake
+++++ b/cmake/modules/AddLLD.cmake
++@@ -18,8 +18,8 @@ macro(add_lld_library name)
++     install(TARGETS ${name}
++       COMPONENT ${name}
++       ${export_to_lldtargets}
++-      LIBRARY DESTINATION lib${LLVM_LIBDIR_SUFFIX}
++-      ARCHIVE DESTINATION lib${LLVM_LIBDIR_SUFFIX}
+++      LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
+++      ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
++       RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
++ 
++     if (${ARG_SHARED} AND NOT CMAKE_CONFIGURATION_TYPES)
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+index 80cff85372d0..b920f6c0d562 100644
+--- a/pkgs/development/compilers/llvm/git/default.nix
++++ b/pkgs/development/compilers/llvm/git/default.nix
+@@ -144,7 +144,7 @@ in let
+       extraBuildCommands = mkExtraBuildCommands cc;
+     };
+ 
+-    lld = callPackage ./lld {
++    lld = callPackage ../common/lld {
+       inherit llvm_meta;
+     };
+ 
+diff --git a/pkgs/development/compilers/llvm/git/lld/default.nix b/pkgs/development/compilers/llvm/git/lld/default.nix
+deleted file mode 100644
+index 24ff0933dd1d..000000000000
+--- a/pkgs/development/compilers/llvm/git/lld/default.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{ lib, stdenv, llvm_meta
+-, buildLlvmTools
+-, monorepoSrc, runCommand
+-, cmake
+-, ninja
+-, libxml2
+-, libllvm
+-, version
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "lld";
+-  inherit version;
+-
+-  # Blank llvm dir just so relative path works
+-  src = runCommand "${pname}-src-${version}" {} ''
+-    mkdir -p "$out"
+-    cp -r ${monorepoSrc}/cmake "$out"
+-    cp -r ${monorepoSrc}/${pname} "$out"
+-    mkdir -p "$out/libunwind"
+-    cp -r ${monorepoSrc}/libunwind/include "$out/libunwind"
+-    mkdir -p "$out/llvm"
+-  '';
+-
+-  sourceRoot = "${src.name}/${pname}";
+-
+-  nativeBuildInputs = [ cmake ninja ];
+-  buildInputs = [ libllvm libxml2 ];
+-
+-  patches = [
+-    ./gnu-install-dirs.patch
+-  ];
+-
+-  cmakeFlags = [
+-    "-DLLD_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/lld"
+-  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+-    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
+-  ];
+-
+-  # Musl's default stack size is too small for lld to be able to link Firefox.
+-  LDFLAGS = lib.optionalString stdenv.hostPlatform.isMusl "-Wl,-z,stack-size=2097152";
+-
+-  outputs = [ "out" "lib" "dev" ];
+-
+-  meta = llvm_meta // {
+-    homepage = "https://lld.llvm.org/";
+-    description = "The LLVM linker (unwrapped)";
+-    longDescription = ''
+-      LLD is a linker from the LLVM project that is a drop-in replacement for
+-      system linkers and runs much faster than them. It also provides features
+-      that are useful for toolchain developers.
+-      The linker supports ELF (Unix), PE/COFF (Windows), Mach-O (macOS), and
+-      WebAssembly in descending order of completeness. Internally, LLD consists
+-      of several different linkers.
+-    '';
+-  };
+-}
+diff --git a/pkgs/development/compilers/llvm/git/lld/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/git/lld/gnu-install-dirs.patch
+deleted file mode 100644
+index 6c73a240ab6d..000000000000
+--- a/pkgs/development/compilers/llvm/git/lld/gnu-install-dirs.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/cmake/modules/AddLLD.cmake b/cmake/modules/AddLLD.cmake
+-index d3924f7243d4..42a7cd62281c 100644
+---- a/cmake/modules/AddLLD.cmake
+-+++ b/cmake/modules/AddLLD.cmake
+-@@ -18,8 +18,8 @@ macro(add_lld_library name)
+-     install(TARGETS ${name}
+-       COMPONENT ${name}
+-       ${export_to_lldtargets}
+--      LIBRARY DESTINATION lib${LLVM_LIBDIR_SUFFIX}
+--      ARCHIVE DESTINATION lib${LLVM_LIBDIR_SUFFIX}
+-+      LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
+-+      ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}${LLVM_LIBDIR_SUFFIX}"
+-       RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+- 
+-     if (${ARG_SHARED} AND NOT CMAKE_CONFIGURATION_TYPES)

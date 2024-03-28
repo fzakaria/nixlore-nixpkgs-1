@@ -1,103 +1,71 @@
-From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haruna: 0.12.3 -> 1.0.2
-Date: Thu, 28 Mar 2024 02:08:50 +0000
-Message-ID: <299628.patch.c7924db7c283@nixpkgs.nixlore.dev>
-In-Reply-To: <299628@nixpkgs.nixlore.dev>
-References: <299628@nixpkgs.nixlore.dev>
+Subject: Re: Package request: QtGain
+Date: Thu, 28 Mar 2024 02:13:21 +0000
+Message-ID: <299560.c2024276441@nixpkgs.nixlore.dev>
+In-Reply-To: <299560@nixpkgs.nixlore.dev>
+References: <299560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299628/commits/c7924db7c2835d4dbeb5946f1636d5147c00ca67
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299560#issuecomment-2024276441
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
----
- pkgs/applications/video/haruna/default.nix | 18 ++++++++----------
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 9 insertions(+), 11 deletions(-)
+@NurzumSpassda I created this derivation to package `qtgain`:
+```nix
+{ lib
+, fetchgit
+, stdenv
+, qt5
+, makeDesktopItem
+# These followwing dependencies are optional but are needed for more support
+, mp3gain
+, vorbisgain
+, flac
+, aacgain
+}:
+stdenv.mkDerivation(finalAttrs: {
+  pname = "qtgain";
+  version = "1.0.0";
 
-diff --git a/pkgs/applications/video/haruna/default.nix b/pkgs/applications/video/haruna/default.nix
-index 7e6cef757cd8..14b0ca9497bc 100644
---- a/pkgs/applications/video/haruna/default.nix
-+++ b/pkgs/applications/video/haruna/default.nix
-@@ -1,8 +1,8 @@
- { lib
- , fetchFromGitLab
--, mkDerivation
-+, mkKdeDerivation
- , breeze-icons
--, breeze-qt5
-+, breeze
- , cmake
- , extra-cmake-modules
- , ffmpeg-headless
-@@ -12,7 +12,7 @@
- , ki18n
- , kiconthemes
- , kio
--, kirigami2
-+, kirigami
- , kxmlgui
- , kdoctools
- , mpv
-@@ -20,19 +20,18 @@
- , wrapQtAppsHook
- , qqc2-desktop-style
- , qtbase
--, qtquickcontrols2
- , yt-dlp
- }:
- 
--mkDerivation rec {
-+mkKdeDerivation rec {
-   pname = "haruna";
--  version = "0.12.3";
-+  version = "1.0.2";
- 
-   src = fetchFromGitLab {
-     owner = "multimedia";
-     repo = "haruna";
-     rev = "v${version}";
--    hash = "sha256-iYf8oTMQ65+6E1dlOj0GU6EezPul6p1GG2CcrcjDUik=";
-+    hash = "sha256-L/mTFPJPHl8A6FqkWUwICh+Yl4uIE5KnTkZVnC4kCZ8=";
-     domain = "invent.kde.org";
-   };
- 
-@@ -43,7 +42,7 @@ mkDerivation rec {
- 
-   buildInputs = [
-     breeze-icons
--    breeze-qt5
-+    breeze
-     qqc2-desktop-style
-     yt-dlp
- 
-@@ -54,12 +53,11 @@ mkDerivation rec {
-     ki18n
-     kiconthemes
-     kio
--    kirigami2
-+    kirigami
-     kxmlgui
-     kdoctools
-     mpv
-     qtbase
--    qtquickcontrols2
-   ];
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 737b6146488b..b9da7bde373d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30897,7 +30897,7 @@ with pkgs;
- 
-   gspeech = callPackage ../applications/audio/gspeech { };
- 
--  haruna = libsForQt5.callPackage ../applications/video/haruna { };
-+  haruna = kdePackages.callPackage ../applications/video/haruna { };
- 
-   hdrmerge = libsForQt5.callPackage ../applications/graphics/hdrmerge { };
- 
+  src = fetchgit {
+    url = "https://git.code.sf.net/p/qtgain/code";
+    hash = "sha256-8k197qqJMlnrv01bpTF8iRawbj/2LWeSrxsPOdXCnT4=";
+  };
+
+  nativeBuildInputs = [
+    qt5.qmake
+    qt5.wrapQtAppsHook
+  ];
+
+  buildInputs = [
+    qt5.qtbase
+    mp3gain
+    vorbisgain
+    flac
+    aacgain
+  ];
+
+  desktopItem = makeDesktopItem {
+    name = "QtGain";
+    exec = "qtgain";
+    icon = finalAttrs.meta.mainProgram;
+    desktopName = finalAttrs.meta.mainProgram;
+    categories = [ "Audio" ];
+  };
+
+  installPhase = ''
+    mkdir -p $out/{bin,share}
+    install -Dm0744 bin/qtgain $out/bin
+    install -Dm0644 qtgain.png $out/share/pixmmaps/qtgain.png
+  '';
+
+  meta = with lib; {
+    homePage = "http://www.qt-apps.org/content/show.php/QtGain?content=56842";
+    mainProgram = "qtgain";
+    license = licenses.gpl2;
+  };
+})
+``` 
+I saw no point in creating a PR and waiting for it to be merged as the last update on upstream was 4 years ago. you can test this derivation and get back to me.Thx

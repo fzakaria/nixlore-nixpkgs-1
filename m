@@ -1,15 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flexget fails to build on nixos unstable
-Date: Thu, 28 Mar 2024 00:55:10 +0000
-Message-ID: <299443.c2024215847@nixpkgs.nixlore.dev>
-In-Reply-To: <299443@nixpkgs.nixlore.dev>
-References: <299443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ooniprobe-cli: 3.20.1 -> 3.21.0
+Date: Thu, 28 Mar 2024 01:10:27 +0000
+Message-ID: <299498.merged.1711588227@nixpkgs.nixlore.dev>
+In-Reply-To: <299498@nixpkgs.nixlore.dev>
+References: <299498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299443#issuecomment-2024215847
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299498
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On `version Generation 143 NixOS Uakari 24.05pre596105.0ad13a683344 (Linux 6.6.21), built on 2024-03-14` it still worked.
+Merged into master as 7232f19f7fb710e3554cafaa9d8e93cff8273b59.

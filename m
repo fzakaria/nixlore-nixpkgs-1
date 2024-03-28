@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyrevolve: 2.2.3 -> 2.2.4
-Date: Thu, 28 Mar 2024 15:49:08 +0000
-Message-ID: <299785.patch.807c7ab3b2db@nixpkgs.nixlore.dev>
-In-Reply-To: <299785@nixpkgs.nixlore.dev>
-References: <299785@nixpkgs.nixlore.dev>
+Subject: Re: Man pages losing their colors starting from 23.11
+Date: Thu, 28 Mar 2024 15:51:26 +0000
+Message-ID: <299779.c2025549949@nixpkgs.nixlore.dev>
+In-Reply-To: <299779@nixpkgs.nixlore.dev>
+References: <299779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299785/commits/807c7ab3b2db96f7f88aefe88e48c5148be0539a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299779#issuecomment-2025549949
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyrevolve/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+![image](https://github.com/NixOS/nixpkgs/assets/42209822/590434ac-dcd3-423c-b18b-c58b892f8951)
 
-diff --git a/pkgs/development/python-modules/pyrevolve/default.nix b/pkgs/development/python-modules/pyrevolve/default.nix
-index d60b2164051c..a097532e8c97 100644
---- a/pkgs/development/python-modules/pyrevolve/default.nix
-+++ b/pkgs/development/python-modules/pyrevolve/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyrevolve";
--  version = "2.2.3";
-+  version = "2.2.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "devitocodes";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-z1G8DXG06Capd87x02zqrtYyBrX4xmJP94t4bgaR2PE=";
-+    hash = "sha256-fcIq/zuKO3W7K9N2E4f2Q6ZVcssZwN/n8o9cCOYmr3E=";
-   };
- 
-   postPatch = ''
+Maybe there's something wrong with your terminal?
+
+(Thanks for telling me about this hack anyway)
+
+```
+=> nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0-zen1, NixOS, 24.05 (Uakari), 24.05.20240314.d691274`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.21.0`
+ - nixpkgs: `/nix/store/9mf8fkjw3vw1gm4s6j5fqlwrv5wf2knf-source`
+```

@@ -1,15 +1,23 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jibri: 8.0-160-g5af7dd7 -> 8.0-169-g1258814
-Date: Thu, 28 Mar 2024 20:52:36 +0000
-Message-ID: <298387.merged.1711659156@nixpkgs.nixlore.dev>
-In-Reply-To: <298387@nixpkgs.nixlore.dev>
-References: <298387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
+Date: Thu, 28 Mar 2024 21:04:09 +0000
+Message-ID: <298149.rc1543691288@nixpkgs.nixlore.dev>
+In-Reply-To: <298149.rc1536848464@nixpkgs.nixlore.dev>
+References: <298149@nixpkgs.nixlore.dev> <298149.rc1536848464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298387
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149#discussion_r1543691288
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6d803b6cde63b782903b87810fb2ac7bfd9e58d.
+> diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
+> @@ -0,0 +1,46 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, makeWrapper
+> +, jre
+
+I see your point. I have update the MR.

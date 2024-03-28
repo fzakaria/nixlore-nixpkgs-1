@@ -1,38 +1,31 @@
 From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/4]_zulip:_5.10.3_=E2=86=92_5.10.4?=
-Date: Thu, 28 Mar 2024 21:40:27 +0000
-Message-ID: <299848.patch.b665732dc49c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zulip: Set meta.mainProgram
+Date: Thu, 28 Mar 2024 21:40:28 +0000
+Message-ID: <299848.patch.52bb020d6ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <299848@nixpkgs.nixlore.dev>
 References: <299848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299848/commits/b665732dc49cc1f3afa6a75a6676128eb30f2d5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299848/commits/52bb020d6ae79a71498b77a610e7ff7f1a9031b2
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 6e8eced61a6df6823b6a8c08f16e16f72bfd844a)
+(cherry picked from commit 4f8fe556e2cefc289dd863aafa6674a5d63c39cb)
 ---
- .../networking/instant-messengers/zulip/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/networking/instant-messengers/zulip/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/networking/instant-messengers/zulip/default.nix b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-index e519b817e142..0e7a481eb09b 100644
+index 0e7a481eb09b..d2509990ff60 100644
 --- a/pkgs/applications/networking/instant-messengers/zulip/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/zulip/default.nix
-@@ -5,11 +5,11 @@
- 
- let
-   pname = "zulip";
--  version = "5.10.3";
-+  version = "5.10.4";
- 
-   src = fetchurl {
-     url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-x86_64.AppImage";
--    hash = "sha256-AnaW/zH2Vng8lpzv6LHlzCUnNWJoLpsSpmD0iZfteFg=";
-+    hash = "sha256-M4h+kV4JjZ91K6OpxKc10XVohzKJEVxw8cYcVALibXA=";
-     name="${pname}-${version}.AppImage";
+@@ -37,5 +37,6 @@ in appimageTools.wrapType2 {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ andersk jonafato ];
+     platforms = [ "x86_64-linux" ];
++    mainProgram = "zulip";
    };
- 
+ }

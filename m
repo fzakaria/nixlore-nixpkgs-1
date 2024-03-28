@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.oci: 2.124.2 -> 2.125.0
-Date: Thu, 28 Mar 2024 14:07:03 +0000
-Message-ID: <299434.merged.1711634823@nixpkgs.nixlore.dev>
-In-Reply-To: <299434@nixpkgs.nixlore.dev>
-References: <299434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightburn: 1.5.04 -> 1.5.05
+Date: Thu, 28 Mar 2024 14:07:59 +0000
+Message-ID: <299428.merged.1711634879@nixpkgs.nixlore.dev>
+In-Reply-To: <299428@nixpkgs.nixlore.dev>
+References: <299428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299428
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a505aaadacbc809df0c881007d9e5c5e868bd8e1.
+Merged into master as 2d9c53b9511c52c5760de4dba8f9ccd851d56ea7.

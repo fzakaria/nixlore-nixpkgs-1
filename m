@@ -1,46 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zanculmarktum" <zanculmarktum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redpanda-client: 23.3.9 -> 23.3.10
-Date: Thu, 28 Mar 2024 15:04:40 +0000
-Message-ID: <299778.patch.74839cc49be1@nixpkgs.nixlore.dev>
-In-Reply-To: <299778@nixpkgs.nixlore.dev>
-References: <299778@nixpkgs.nixlore.dev>
+Subject: Man pages losing their colors starting from 23.11
+Date: Thu, 28 Mar 2024 15:06:47 +0000
+Message-ID: <299779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299778/commits/74839cc49be16d43249fa788179865832d64c1ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299779
+X-GitHub-Login: zanculmarktum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/redpanda/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/redpanda/default.nix b/pkgs/servers/redpanda/default.nix
-index e99593bd8883..603b8332776a 100644
---- a/pkgs/servers/redpanda/default.nix
-+++ b/pkgs/servers/redpanda/default.nix
-@@ -7,12 +7,12 @@
- , stdenv
- }:
- let
--  version = "23.3.9";
-+  version = "23.3.10";
-   src = fetchFromGitHub {
-     owner = "redpanda-data";
-     repo = "redpanda";
-     rev = "v${version}";
--    sha256 = "sha256-CvHAjUwW1pkagebZQRXY51DazFCWRCD1seB46AwDVX8=";
-+    sha256 = "sha256-PW1L+JwKnfeGFqXo+PTuzJS2FfkcoCU+xFjIt6zhn/M=";
-   };
-   server = callPackage ./server.nix { inherit src version; };
- in
-@@ -21,7 +21,7 @@ buildGoModule rec {
-   inherit doCheck src version;
-   modRoot = "./src/go/rpk";
-   runVend = false;
--  vendorHash = "sha256-qjX0DVAZqr7Ec1dFs4zBlDpu69IkhgLkvy4FA7br7bk=";
-+  vendorHash = "sha256-sN21Y1e08gG8z/RfYIPGEeWW58YH66uB+16b2Bzb/3I=";
- 
-   ldflags = [
-     ''-X "github.com/redpanda-data/redpanda/src/go/rpk/pkg/cli/cmd/version.version=${version}"''
+```shell-script
+man() {
+    LESS_TERMCAP_md=$'\e[01;31m' \
+    LESS_TERMCAP_me=$'\e[0m' \
+    LESS_TERMCAP_us=$'\e[01;32m' \
+    LESS_TERMCAP_ue=$'\e[0m' \
+    LESS_TERMCAP_so=$'\e[45;93m' \
+    LESS_TERMCAP_se=$'\e[0m' \
+    PAGER=less command man "$@"
+}
+man chmod
+```
+
+In `23.05` and below it will look like this when you run the above code:
+
+![](https://static1.howtogeekimages.com/wordpress/wp-content/uploads/2020/07/11-4.png)
+
+I've tried downgrading the `less` and `man-db` packages to the one from `23.05`, but the issue persists.
+
+Not sure what's the cause.
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.81, NixOS, 23.11 (Tapir), 23.11.20240314.878ef7d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11.5353.878ef7d9721b"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299779

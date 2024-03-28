@@ -1,24 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Utility suggestion: fetchPatchFromGitHub
-Date: Thu, 28 Mar 2024 23:07:50 +0000
-Message-ID: <299393.c2026292139@nixpkgs.nixlore.dev>
-In-Reply-To: <299393@nixpkgs.nixlore.dev>
-References: <299393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enum4linux-ng: refactor
+Date: Thu, 28 Mar 2024 23:14:19 +0000
+Message-ID: <299534.rc1543830496@nixpkgs.nixlore.dev>
+In-Reply-To: <299534.rc1541974752@nixpkgs.nixlore.dev>
+References: <299534@nixpkgs.nixlore.dev> <299534.rc1541974752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299393#issuecomment-2026292139
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299534#discussion_r1543830496
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe we should give names to those functions in the following fashion:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -816,7 +816,7 @@ with pkgs;
+>  
+>    enum4linux = callPackage ../tools/security/enum4linux { };
+>  
+> -  enum4linux-ng = python3Packages.callPackage ../tools/security/enum4linux-ng { };
+> +  enum4linux-ng = callPackage ../tools/security/enum4linux-ng { };
 
-- low level: `fetch<object>`
-  - `fetchurl  fetchzip  fetchbzr  fetchpatch`
-- high level: `fetch<object>From<place>`
-  - `fetchFromSavannah fetchFromGitLab`
-
-In this case `fetchDebianPatch` should be called `fetchPatchFromDebian`
-
-But it's a little too late to retcon this.  The best we can possiblly do is to create `fetchPatchFromDebian` later.
+Migration to `by-name` (as RFC 140) is already underway.

@@ -1,278 +1,47 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: 6.7.1 -> 6.8
-Date: Thu, 28 Mar 2024 06:28:02 +0000
-Message-ID: <299593.c2024491762@nixpkgs.nixlore.dev>
-In-Reply-To: <299593@nixpkgs.nixlore.dev>
-References: <299593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] evdi: 1.14.1-unstable-2024-01-30 -> 1.14.4
+Date: Thu, 28 Mar 2024 06:28:30 +0000
+Message-ID: <299660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299593#issuecomment-2024491762
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299660
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299593` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  7 packages marked as broken and skipped:
+## Things done
 
-- gnomeExtensions.easyScreenCast
-- mailnagWithPlugins
-- mailnagWithPlugins.dist
-- rabbitvcs
-- rabbitvcs.cli
-- rabbitvcs.dist
-- xmonad_log_applet
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  1 package blacklisted:
+---
 
-- nixos-install-tools
+Add a :+1: [reaction] to [pull requests you find important].
 
-  2 packages failed to build:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-- python312Packages.jupyter-repo2docker
-- python312Packages.jupyter-repo2docker.dist
-
-  241 packages built:
-
-- CuboCore.coreaction
-- CuboCore.corearchiver
-- CuboCore.corefm
-- CuboCore.coregarage
-- CuboCore.corehunt
-- CuboCore.coreimage
-- CuboCore.coreinfo
-- CuboCore.corekeyboard
-- CuboCore.corepad
-- CuboCore.corepaint
-- CuboCore.corepdf
-- CuboCore.corepins
-- CuboCore.corerenamer
-- CuboCore.coreshot
-- CuboCore.corestats
-- CuboCore.corestuff
-- CuboCore.coreterminal
-- CuboCore.coretime
-- CuboCore.coretoppings
-- CuboCore.coreuniverse
-- CuboCore.libcsys
-- adapta-gtk-theme
-- airlift
-- airlift.dist
-- almanah
-- apptainer
-- apptainer-overriden-nixos
-- ayatana-indicator-datetime
-- bees
-- btrbk
-- btrfs-assistant
-- btrfs-progs
-- btrfs-snap
-- bubblemail
-- bubblemail.dist
-- budgie.budgie-control-center
-- budgie.budgie-control-center.debug
-- buildah
-- buildah-unwrapped
-- buildah-unwrapped.man
-- buildah.man
-- calls
-- calls.devdoc
-- cantata
-- charliecloud
-- chatty
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.nemo
-- cinnamon.nemo-fileroller
-- cinnamon.nemo-python
-- cinnamon.nemo-with-extensions
-- cinnamon.nemo.dev
-- clementine
-- compsize
-- containerd
-- cri-o
-- cri-o-unwrapped
-- cri-o-unwrapped.man
-- cri-o.man
-- dduper
-- deepin.dde-device-formatter
-- deepin.dde-file-manager
-- deepin.dde-gsettings-schemas
-- deepin.deepin-compressor
-- deepin.deepin-music
-- deepin.udisks2-qt5
-- deepin.util-dfm
-- dive
-- docker
-- docker-gc
-- docker-sbom
-- docker_25
-- dockle
-- endeavour
-- enlightenment.enlightenment
-- eos-installer
-- evolution
-- evolution-data-server
-- evolution-data-server-gtk4
-- evolution-data-server-gtk4.dev
-- evolution-data-server.dev
-- evolution-ews
-- evolutionWithPlugins
-- exaile
-- flintlock
-- fn-cli
-- folks
-- folks.dev
-- folks.devdoc
-- gfbgraph
-- gfbgraph.dev
-- gfbgraph.devdoc
-- glusterfs
-- gnome-browser-connector
-- gnome-multi-writer
-- gnome-online-accounts
-- gnome-online-accounts.debug
-- gnome-online-accounts.dev
-- gnome-online-accounts.devdoc
-- gnome-online-accounts.man
-- gnome-photos
-- gnome-photos.installedTests
-- gnome-recipes
-- gnome.cheese
-- gnome.cheese.devdoc
-- gnome.cheese.man
-- gnome.geary
-- gnome.gnome-applets
-- gnome.gnome-calendar
-- gnome.gnome-contacts
-- gnome.gnome-control-center
-- gnome.gnome-control-center.debug
-- gnome.gnome-disk-utility
-- gnome.gnome-flashback
-- gnome.gnome-initial-setup
-- gnome.gnome-music
-- gnome.gnome-notes
-- gnome.gnome-online-miners
-- gnome.gnome-panel
-- gnome.gnome-panel-with-modules
-- gnome.gnome-panel.dev
-- gnome.gnome-panel.man
-- gnome.gnome-session
-- gnome.gnome-session.debug
-- gnome.gnome-session.sessions
-- gnome.gnome-shell
-- gnome.gnome-shell.debug
-- gnome.gnome-shell.devdoc
-- gnome.gnome-terminal
-- gnome.gnome-tweaks
-- gnome.gvfs
-- gnome.gvfs.debug
-- gnome.nixos-gsettings-overrides
-- gnome.totem
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- grilo-plugins
-- gvfs
-- gvfs.debug
-- k3s
-- k3s_1_26
-- k3s_1_27
-- k3s_1_28
-- kdePackages.kpmcore
-- kdePackages.kpmcore.debug
-- kdePackages.kpmcore.dev
-- kdePackages.partitionmanager
-- kdePackages.partitionmanager.debug
-- kdePackages.partitionmanager.dev
-- krunvm
-- kubeclarity
-- libgdata
-- libgdata.dev
-- libgdata.installedTests
-- libsForQt5.partitionmanager
-- libzapojit
-- libzapojit.dev
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-security-privacy
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.lomiri-system-settings-unwrapped.dev
-- lomiri.mediascanner2
-- lomiri.mediascanner2.dev
-- lxd
-- mate.mate-control-center
-- mate.mate-panel-with-applets
-- mate.mate-settings-daemon-wrapped
-- mate.mate-utils
-- mediawriter
-- mkosi
-- mkosi-full
-- mkosi-full.dist
-- mkosi-full.man
-- mkosi.dist
-- mkosi.man
-- mojave-gtk-theme
-- monitor
-- nix-prefetch-docker
-- ns-usbloader
-- nvfetcher
-- nvidia-docker
-- ostree-rs-ext
-- out-of-tree
-- pantheon.elementary-calendar
-- pantheon.elementary-greeter
-- pantheon.elementary-mail
-- pantheon.elementary-session-settings
-- pantheon.elementary-tasks
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-with-indicators
-- phosh
-- phosh-mobile-settings
-- pipework
-- planify
-- plasticity
-- podman
-- podman.man
-- psensor
-- python311Packages.btrfsutil
-- python311Packages.btrfsutil.dist
-- python311Packages.jupyter-repo2docker
-- python311Packages.jupyter-repo2docker.dist
-- python312Packages.btrfsutil
-- python312Packages.btrfsutil.dist
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- rapid-photo-downloader
-- rapid-photo-downloader.dist
-- singularity
-- singularity-overriden-nixos
-- skopeo
-- skopeo.man
-- snapper
-- snapper-gui
-- snapper-gui.dist
-- spaceFM
-- timeshift
-- udiskie
-- udiskie.dist
-- udisks
-- udisks.dev
-- udisks.devdoc
-- udisks.man
-- udocker
-- udocker.dist
-- usbimager
-- usermount
-- valent
-- veracrypt
-- vifm-full
-- vimix-gtk-themes
-- werf
-- whitesur-gtk-theme
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299660
+base-commit: 8ecbd87641eaa181d1988ba84dc4a93b6203554f

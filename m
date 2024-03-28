@@ -1,17 +1,17 @@
-From: "Mintsuki" <Mintsuki@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] limine: init at 7.3.0
-Date: Thu, 28 Mar 2024 20:33:04 +0000
-Message-ID: <298048.r1967226589@nixpkgs.nixlore.dev>
-In-Reply-To: <298048@nixpkgs.nixlore.dev>
-References: <298048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] doc: improve fetchers overview, deduplicate readme content, follow doc conventions
+Date: Thu, 28 Mar 2024 21:35:16 +0000
+Message-ID: <297654.c2026171199@nixpkgs.nixlore.dev>
+In-Reply-To: <297654@nixpkgs.nixlore.dev>
+References: <297654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#pullrequestreview-1967226589
-X-GitHub-Login: Mintsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#issuecomment-2026171199
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Mintsuki <Mintsuki@users.noreply.github.com>
+https://discourse.nixos.org/t/2024-03-28-documentation-team-meeting-notes-115/42329/1

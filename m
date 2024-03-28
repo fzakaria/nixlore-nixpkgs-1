@@ -1,15 +1,17 @@
-From: "mihaimaruseac" <mihaimaruseac@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gordonflashtool: init at 10
-Date: Thu, 28 Mar 2024 14:08:07 +0000
-Message-ID: <299295.c2025273759@nixpkgs.nixlore.dev>
-In-Reply-To: <299295@nixpkgs.nixlore.dev>
-References: <299295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaec: 1.1.2 -> 1.1.3
+Date: Thu, 28 Mar 2024 14:09:06 +0000
+Message-ID: <299426.r1966336428@nixpkgs.nixlore.dev>
+In-Reply-To: <299426@nixpkgs.nixlore.dev>
+References: <299426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299295#issuecomment-2025273759
-X-GitHub-Login: mihaimaruseac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299426#pullrequestreview-1966336428
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also change PR title to "gordonflashtool: init at 10"?
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,30 +1,36 @@
-From: "networkException" <git@nwex.de>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: add `meta.mainProgram`
-Date: Thu, 28 Mar 2024 16:31:25 +0000
-Message-ID: <299795.patch.301173e7d203@nixpkgs.nixlore.dev>
-In-Reply-To: <299795@nixpkgs.nixlore.dev>
-References: <299795@nixpkgs.nixlore.dev>
+Subject: Package request: valkey
+Date: Thu, 28 Mar 2024 16:31:55 +0000
+Message-ID: <299796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299795/commits/301173e7d2035d5affbbbb00dde5784d07f0dc6e
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299796
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8bcba5b863ed00cca4bd3b5f98d3da576f47eb15)
----
- pkgs/applications/virtualization/podman/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index 8841abcd3671..0a35d6bf5e7f 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -155,5 +155,6 @@ buildGoModule rec {
-     changelog = "https://github.com/containers/podman/blob/v${version}/RELEASE_NOTES.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ marsam ] ++ teams.podman.members;
-+    mainProgram = "podman";
-   };
- }
+A little while ago Redis went closed source, so a community fork of Redis was launched: valkey. A release is expected soon.
+
+Although the name in the README says "PlaceholderKV" it is called "valkey":
+
+https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community
+
+**Metadata**
+
+* homepage URL: https://github.com/valkey-io/valkey
+* source URL: https://github.com/valkey-io/valkey
+* license: bsd
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299796

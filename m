@@ -1,35 +1,49 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: add __structuredAttrs support to setup hooks
-Date: Thu, 28 Mar 2024 15:51:48 +0000
-Message-ID: <299622.c2025550643@nixpkgs.nixlore.dev>
-In-Reply-To: <299622@nixpkgs.nixlore.dev>
-References: <299622@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] [staging-next] Various python fixes
+Date: Thu, 28 Mar 2024 15:52:25 +0000
+Message-ID: <299786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622#issuecomment-2025550643
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299786
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll fix `__structuredAttrs = true` with minimal interface changes in this PR, and place the new interface in a new PR. The ShellCheck linting will still be done here to provide a clean ground for subsequent development.
+## Description of changes
 
-> * With indexed arrays/strings, it is quite easy to add a flag to the start to make it overridable.
+Forward port fixes from the latest python-updates (#299223) into staging-next (#298548).
 
-Oops! I mistook the relation between flag order and precedence. I'll fix it.
+## Things done
 
-> * How does the dFlags interact with regular flags – which should take precedence when there are collisions.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Regarding the precedence, I'll try to keep the original precedence in this PR. However, I personally think we should allow custom-specified `cmakeFlags` and `cmakeFlagsArray` to take precedence over the default values given by CMake setup hooks, contrast to the current implementation.
+---
 
-If we decide to add the attr-based interface, I hope that the attrs-based approach becomes the typical approach, and `cmakeFlags` and `cmakeFlagsArray` becomes the fall-back approach that takes precedence over attrs-based flag specification, both of which take precedence over the default values provided by `cmake.setupHooks`.
+Add a :+1: [reaction] to [pull requests you find important].
 
-> With indexed arrays/strings, it is quite easy to add a flag to the start to make it overridable. Do we want this feature with the associative arrays? I guess the writer can always check if the key is in the array and not override it then – the prepending would already have to be done in shell.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-It's easier to override an Nix Language attribute set or a Bash associative array. The latter looks like
-```
-cmakeDFlagAttrs[FLAG_NAME]=NEW_VALUE
-```
-developers don't even have to remember the order of the flags.
-
-On the other hand, it's *much* easier to check the existence of a flag and its current value in an attribute set / an associative array, than in a list / an array / a string. Attribute sets are also friendlier when it comes to package overriding.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299786
+base-commit: 69de1e1beb4fa322688a2bac5761e59a2b17e15e

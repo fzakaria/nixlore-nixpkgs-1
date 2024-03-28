@@ -1,61 +1,34 @@
-From: "hunner" <hunner@users.noreply.github.com>
+From: "Hunter Haugen" <hunter@haugens.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtwebkit: Upstream patch for python 3.9 json
-Date: Thu, 28 Mar 2024 05:09:11 +0000
-Message-ID: <299651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtwebkit: Upstream patch for python 3.9 json
+Date: Thu, 28 Mar 2024 05:09:12 +0000
+Message-ID: <299651.patch.acd985cdae29@nixpkgs.nixlore.dev>
+In-Reply-To: <299651@nixpkgs.nixlore.dev>
+References: <299651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299651/commits/acd985cdae29841752486465856b887653779517
 X-GitHub-Login: hunner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When building qtwebkit on the current nixos-unstable I get this compilation error:
-```
-Unexpected error parsing /build/source/Source/JavaScriptCore/bytecode/BytecodeList.json: (<class 'TypeError'>, TypeError("JSONDecoder.__init__() got an unexpected keyword argument 'encoding'"), <trace
-back object at 0x7ffff72c7f80>)
-Traceback (most recent call last):
-  File "/build/source/Source/JavaScriptCore/generate-bytecode-files", line 181, in <module>
-    for section in bytecodeSections:
-                   ^^^^^^^^^^^^^^^^
-NameError: name 'bytecodeSections' is not defined
-```
-The issue https://github.com/qtwebkit/qtwebkit/issues/993 has a link to the commit that fixes this, so I pulled that in as well and qtwebkit compiles now.
-
-I know qtwebkit has issues, but it is required by my VPN software.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/5.15/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299651
-base-commit: 4c731c3c34b5e79c68c6210c827097cb284b80ab
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 6334217f7458..80d75b8cf880 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -196,6 +196,11 @@ let
+       ./qtwebengine-darwin-checks.patch
+     ];
+     qtwebkit = [
++      (fetchpatch {
++        name = "qtwebkit-python39-json.patch";
++        url = "https://github.com/qtwebkit/qtwebkit/commit/78360c01c796b6260bf828bc9c8a0ef73c5132fd.patch";
++        sha256 = "yCX/UL666BPxjnxT6rIsUrJsPcSWHhZwMFJfuHhbkhk=";
++      })
+       (fetchpatch {
+         name = "qtwebkit-bison-3.7-build.patch";
+         url = "https://github.com/qtwebkit/qtwebkit/commit/d92b11fea65364fefa700249bd3340e0cd4c5b31.patch";

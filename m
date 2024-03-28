@@ -1,32 +1,28 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elm: refactor file structure
-Date: Thu, 28 Mar 2024 17:03:12 +0000
-Message-ID: <299780.c2025702020@nixpkgs.nixlore.dev>
-In-Reply-To: <299780@nixpkgs.nixlore.dev>
-References: <299780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cuelang: refactor
+Date: Thu, 28 Mar 2024 17:05:44 +0000
+Message-ID: <299764.rc1543326477@nixpkgs.nixlore.dev>
+In-Reply-To: <299764.rc1543199688@nixpkgs.nixlore.dev>
+References: <299764@nixpkgs.nixlore.dev> <299764.rc1543199688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299780#issuecomment-2025702020
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299764#discussion_r1543326477
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3678,9 +3678,8 @@ with pkgs;
+>  
+>    cudd = callPackage ../development/libraries/cudd { };
+>  
+> -  cue = callPackage ../development/tools/cue { };
+> -
+> -  writeCueValidator = callPackage ../development/tools/cue/validator.nix { };
+> +  cue = cuelang;
 
-  3 packages marked as broken and skipped:
+I was trying to package Cue, a music player: https://github.com/ravachol/cue
+Here is it: https://github.com/NixOS/nixpkgs/pull/249095
 
-- elmPackages.elm-coverage
-- elmPackages.elm-verify-examples
-- elmPackages.elmi-to-json
-
-  8 packages built:
-
-- elmPackages.create-elm-app
-- elmPackages.elm
-- elmPackages.elm-format
-- elmPackages.elm-instrument
-- elmPackages.elm-json
-- elmPackages.elm-land
-- elmPackages.elm-pages
-- elmPackages.elm.doc
+That being said, I think it can be useful to differentiate them even being rarely used.

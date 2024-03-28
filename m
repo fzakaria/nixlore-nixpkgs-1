@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutls: 3.8.3 -> 3.8.4 (medium security)
-Date: Thu, 28 Mar 2024 08:52:55 +0000
-Message-ID: <297657.c2024696148@nixpkgs.nixlore.dev>
-In-Reply-To: <297657@nixpkgs.nixlore.dev>
-References: <297657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] limine: init at 7.3.0
+Date: Thu, 28 Mar 2024 09:17:20 +0000
+Message-ID: <298048.rc1542567325@nixpkgs.nixlore.dev>
+In-Reply-To: <298048.rc1539845448@nixpkgs.nixlore.dev>
+References: <298048@nixpkgs.nixlore.dev> <298048.rc1539845448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297657#issuecomment-2024696148
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#discussion_r1542567325
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/299693
+> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  configureFlags = [
+> +    "TOOLCHAIN_FOR_TARGET=llvm"
+> +    "--enable-all"
+> +  ];
+> +
+> +  installFlags = [ "destdir=$out" "manprefix=/share" ];
+> +
+> +  outputs = [ "out" "doc" "dev" "man" ];
+
+I have that from @blitz - Can you help out?

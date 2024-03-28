@@ -1,54 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.fjaraskupan: refactor
-Date: Thu, 28 Mar 2024 11:29:51 +0000
-Message-ID: <299737.patch.12935503a741@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.fjaraskupan: add changelog to meta
+Date: Thu, 28 Mar 2024 11:29:52 +0000
+Message-ID: <299737.patch.d9ef35f1928f@nixpkgs.nixlore.dev>
 In-Reply-To: <299737@nixpkgs.nixlore.dev>
 References: <299737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299737/commits/12935503a74166d1ab0d7bbc4b2002c2044ea5fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299737/commits/d9ef35f1928f0b36369e6f94804fd4e9726c4442
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fjaraskupan/default.nix            | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/fjaraskupan/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/fjaraskupan/default.nix b/pkgs/development/python-modules/fjaraskupan/default.nix
-index b6be6f3134f8..b0520d841e9a 100644
+index b0520d841e9a..533847786c89 100644
 --- a/pkgs/development/python-modules/fjaraskupan/default.nix
 +++ b/pkgs/development/python-modules/fjaraskupan/default.nix
-@@ -5,23 +5,28 @@
- , pytest-mock
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "fjaraskupan";
-   version = "2.3.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "elupus";
--    repo = pname;
-+    repo = "fjaraskupan";
-     rev = "refs/tags/${version}";
-     hash = "sha256-3jw42lsCwNkFptMNpnhtbrPIkZP/8lUCcMigzq8Hbc4=";
+@@ -42,6 +42,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Module for controlling Fjäråskupan kitchen fans";
+     homepage = "https://github.com/elupus/fjaraskupan";
++    changelog = "https://github.com/elupus/fjaraskupan/releases/tag/${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
    };
- 
--  propagatedBuildInputs = [
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     bleak
-   ];
- 

@@ -1,51 +1,49 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] darwin.libiconv: switch to libiconvReal and add to darwin-aliases
-Date: Thu, 28 Mar 2024 00:11:15 +0000
-Message-ID: <299613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libiconv: use libiconvReal on Darwin with compat ABI
+Date: Thu, 28 Mar 2024 00:11:16 +0000
+Message-ID: <299613.patch.33dc78e7e013@nixpkgs.nixlore.dev>
+In-Reply-To: <299613@nixpkgs.nixlore.dev>
+References: <299613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299613/commits/33dc78e7e0138114177f637727e19a89b9e916e6
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-With https://github.com/NixOS/nixpkgs/pull/238993 and https://github.com/NixOS/nixpkgs/pull/299360, it is now possible to deprecate darwin.libiconv and switch Darwin to using upstream libiconv with a compatible ABI. This PR does that and updates packages that were using `darwin.libiconv` to use just `libiconv`.
-
-Since this affects the stdenv, I’m targeting staging. I tested by building the stdenv on both platforms and GHC on aarch64-darwin. GHC uses `install_name_tool` to swap libiconv from the system one to the one in nixpkgs, so that it built successfully is a good test of the ABI compatibility implemented. I also confirmed eval locally using ofborg’s `outpaths.nix`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299613
-base-commit: 373201cddfe8e834ad04a3cf57b6170b7b57c94b
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b92751cf6120..7aa063a7d7f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22711,7 +22711,7 @@ with pkgs;
+ 
+   # GNU libc provides libiconv so systems with glibc don't need to
+   # build libiconv separately. Additionally, Apple forked/repackaged
+-  # libiconv so we use that instead of the vanilla version on that OS,
++  # libiconv, so build and use the upstream one with a compatible ABI,
+   # and BSDs include libiconv in libc.
+   #
+   # We also provide `libiconvReal`, which will always be a standalone libiconv,
+@@ -22722,7 +22722,7 @@ with pkgs;
+         then libcCross
+         else stdenv.cc.libc)
+     else if stdenv.hostPlatform.isDarwin
+-      then darwin.libiconv
++      then libiconvReal.override { enableDarwinABICompat = true; }
+     else libiconvReal;
+ 
+   libcIconv = libc: let
+@@ -22739,7 +22739,7 @@ with pkgs;
+     if lib.elem stdenv.hostPlatform.libc [ "glibc" "musl" ] then
+       lib.getBin stdenv.cc.libc
+     else if stdenv.hostPlatform.isDarwin then
+-      lib.getBin darwin.libiconv
++      lib.getBin libiconv
+     else
+       lib.getBin libiconvReal;
+ 

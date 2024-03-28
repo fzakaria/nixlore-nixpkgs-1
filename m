@@ -1,28 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] duplicity: 0.8.23 -> 2.2.3
-Date: Thu, 28 Mar 2024 14:26:32 +0000
-Message-ID: <299405.c2025334032@nixpkgs.nixlore.dev>
-In-Reply-To: <299405@nixpkgs.nixlore.dev>
-References: <299405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-generate: 0.19.0 -> 0.20.0
+Date: Thu, 28 Mar 2024 14:38:03 +0000
+Message-ID: <299513.c2025377872@nixpkgs.nixlore.dev>
+In-Reply-To: <299513@nixpkgs.nixlore.dev>
+References: <299513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299405#issuecomment-2025334032
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299513#issuecomment-2025377872
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Applied this patch to https://github.com/NixOS/nixpkgs/pull/298312
 
-  10 packages built:
-
-- backblaze-b2
-- backblaze-b2.dist
-- deja-dup
-- duplicity
-- duplicity.dist
-- duply
-- python311Packages.b2sdk
-- python311Packages.b2sdk.dist
-- python312Packages.b2sdk
-- python312Packages.b2sdk.dist
+Closing this in favor of the above PR.

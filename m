@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.rpyc: disable failing tests
-Date: Thu, 28 Mar 2024 11:17:37 +0000
-Message-ID: <299691.merged.1711624657@nixpkgs.nixlore.dev>
-In-Reply-To: <299691@nixpkgs.nixlore.dev>
-References: <299691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] home-manager: unstable-2023-12-31 -> unstable-2024-03-19
+Date: Thu, 28 Mar 2024 11:18:53 +0000
+Message-ID: <299703.r1965830961@nixpkgs.nixlore.dev>
+In-Reply-To: <299703@nixpkgs.nixlore.dev>
+References: <299703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299691
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299703#pullrequestreview-1965830961
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72c6ed328aa4e5d9151b1a512f6ad83aca7529fa.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

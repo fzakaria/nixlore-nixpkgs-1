@@ -1,109 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] python312Packages.sse-starlette: init at 2.0.0
-Date: Thu, 28 Mar 2024 14:35:58 +0000
-Message-ID: <299768.patch.e21763ec29c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] python312Packages.starlette-context: init at 0.3.6
+Date: Thu, 28 Mar 2024 14:35:59 +0000
+Message-ID: <299768.patch.84193256b53f@nixpkgs.nixlore.dev>
 In-Reply-To: <299768@nixpkgs.nixlore.dev>
 References: <299768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299768/commits/e21763ec29c66c974f343047b4102689c3a67063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299768/commits/84193256b53f6ebae225edc4086effeae1c3929c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Server Sent Events for Starlette and FastAPI
+Middleware for Starlette that allows you to store and access the
+context data of a request
 
-https://github.com/sysid/sse-starlette
+https://github.com/tomwojcik/starlette-context
 ---
- .../python-modules/sse-starlette/default.nix  | 67 +++++++++++++++++++
+ .../starlette-context/default.nix             | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/sse-starlette/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/starlette-context/default.nix
 
-diff --git a/pkgs/development/python-modules/sse-starlette/default.nix b/pkgs/development/python-modules/sse-starlette/default.nix
+diff --git a/pkgs/development/python-modules/starlette-context/default.nix b/pkgs/development/python-modules/starlette-context/default.nix
 new file mode 100644
-index 000000000000..149a37886ca0
+index 000000000000..2657e9740a60
 --- /dev/null
-+++ b/pkgs/development/python-modules/sse-starlette/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/starlette-context/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
-+, anyio
-+, asgi-lifespan
 +, buildPythonPackage
-+, fastapi
 +, fetchFromGitHub
 +, httpx
-+, pdm-backend
-+, psutil
++, poetry-core
 +, pytest-asyncio
 +, pytestCheckHook
 +, pythonOlder
 +, starlette
-+, uvicorn
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sse-starlette";
-+  version = "2.0.0";
++  pname = "starlette-context";
++  version = "0.3.6";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "sysid";
-+    repo = "sse-starlette";
++    owner = "tomwojcik";
++    repo = "starlette-context";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-kDcSG/3foP7fMZKYrkKx6FHvT9c9rSzxyv2EHjQ2WSA=";
++    hash = "sha256-ZKwE2M86clYKdptd0o/j8VYUOj/Y/72uUnpxFbJ65vw=";
 +  };
 +
 +  build-system = [
-+    pdm-backend
++    poetry-core
 +  ];
 +
 +  dependencies = [
-+    anyio
 +    starlette
-+    uvicorn
 +  ];
 +
 +  nativeCheckInputs = [
-+    asgi-lifespan
-+    fastapi
 +    httpx
-+    psutil
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "sse_starlette"
-+  ];
-+
-+  disabledTests = [
-+    # AssertionError
-+    "test_stop_server_with_many_consumers"
-+    "test_stop_server_conditional"
++    "starlette_context"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Server Sent Events for Starlette and FastAPI";
-+    homepage = "https://github.com/sysid/sse-starlette";
-+    changelog = "https://github.com/sysid/sse-starlette/blob/${version}/CHANGELOG.md";
-+    license = licenses.bsd3;
++    description = "Middleware for Starlette that allows you to store and access the context data of a request";
++    homepage = "https://github.com/tomwojcik/starlette-context";
++    changelog = "https://github.com/tomwojcik/starlette-context/releases/tag/v${version}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 646526c40549..2209f7386643 100644
+index 2209f7386643..450e1105b8b5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14216,6 +14216,8 @@ self: super: with self; {
+@@ -14234,6 +14234,8 @@ self: super: with self; {
  
-   sseclient-py = callPackage ../development/python-modules/sseclient-py { };
+   starlette = callPackage ../development/python-modules/starlette { };
  
-+  sse-starlette = callPackage ../development/python-modules/sse-starlette { };
++  starlette-context = callPackage ../development/python-modules/starlette-context { };
 +
-   sshfs = callPackage ../development/python-modules/sshfs { };
+   starlette-wtf = callPackage ../development/python-modules/starlette-wtf { };
  
-   sshpubkeys = callPackage ../development/python-modules/sshpubkeys { };
+   starkbank-ecdsa = callPackage ../development/python-modules/starkbank-ecdsa { };

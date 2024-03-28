@@ -1,35 +1,21 @@
-From: "seghers" <seghers@users.noreply.github.com>
+From: "MarkRijckenberg" <MarkRijckenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: steamwebhelper crashloops due to reading /run/current-system/sw/lib/libbeidpkcs11.so from ~/.pki/nssdb/pkcs11.txt on NixOS 24.05.20240323.44d0940 (Uakari) x86_64
-Date: Thu, 28 Mar 2024 09:33:04 +0000
-Message-ID: <298662.c2024767262@nixpkgs.nixlore.dev>
+Date: Thu, 28 Mar 2024 09:41:10 +0000
+Message-ID: <298662.c2024781564@nixpkgs.nixlore.dev>
 In-Reply-To: <298662@nixpkgs.nixlore.dev>
 References: <298662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298662#issuecomment-2024767262
-X-GitHub-Login: seghers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298662#issuecomment-2024781564
+X-GitHub-Login: MarkRijckenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added steam to my system and switched. It seems to be working.
-After an update dialog, I get a login dialog.
-``` sh
-  \\  \\ //     myname@mysystem
- ==\\__\\/ //   --------- 
-   //   \\//    OS: NixOS x86_64 
-==//     //==   Host: LENOVO 21FAS0PU00 
- //\\___//      Kernel: 6.7.10 
-// /\\  \\==    Uptime: 1 day, 29 mins 
-  // \\  \\     Packages: 1124 (nix-system), 2231 (nix-user) 
-                Shell: zsh 5.9 
-                Resolution: 3840x2400 
-                WM: sway 
-                Theme: Breeze [GTK2/3] 
-                Icons: Papirus [GTK2/3] 
-                Terminal: foot 
-                CPU: 13th Gen Intel i9-13950HX (32) @ 5.300GHz 
-                GPU: Intel Raptor Lake-S UHD Graphics 
-                Memory: 50.38GiB / 125.45GiB (40%) 
-```
-I'm currently not using the Nvidia, it's on a specialisation for offload
+I tested on both my laptop and desktop PC.
+
+Running "eid-nssdb remove"   solved the issue on both PCs, but that means support for chromium and brave browsers is removed.
+
+I would prefer option 1 (fixing the eid-nssdb code), so we don't depend on using just one webbrowser (firefox)
+
+@chvp : can you run "eid-nssdb add" and then launch steam to confirm that this bug is reproducible?

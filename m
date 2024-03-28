@@ -1,15 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: forgejo: Static File Root Path: "@data@" Is REQUIRED but not accessible.
-Date: Thu, 28 Mar 2024 19:08:51 +0000
-Message-ID: <299802.c2025921249@nixpkgs.nixlore.dev>
-In-Reply-To: <299802@nixpkgs.nixlore.dev>
-References: <299802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: 9.6.0 -> 9.7.1
+Date: Thu, 28 Mar 2024 19:09:23 +0000
+Message-ID: <299800.rc1543504493@nixpkgs.nixlore.dev>
+In-Reply-To: <299800.patch.e7a78e95d400@nixpkgs.nixlore.dev>
+References: <299800@nixpkgs.nixlore.dev> <299800.patch.e7a78e95d400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299802#issuecomment-2025921249
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299800#discussion_r1543504493
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I heard substituteInPlace has a new --replace-fail option(?). Using that should prevent silent failures like this.
+> diff --git a/pkgs/tools/archivers/peazip/default.nix b/pkgs/tools/archivers/peazip/default.nix
+> @@ -41,15 +40,25 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +    cd ../..
+>    '';
+>  
+>    installPhase = ''
+>      runHook preInstall
+>  
+> +    cd peazip-sources
+
+Use pushd/popd
+
+```suggestion
+    pushd peazip-sources
+```

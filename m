@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
-Date: Thu, 28 Mar 2024 22:30:17 +0000
-Message-ID: <299606.c2026242744@nixpkgs.nixlore.dev>
-In-Reply-To: <299606@nixpkgs.nixlore.dev>
-References: <299606@nixpkgs.nixlore.dev>
+Subject: Package request: gg
+Date: Thu, 28 Mar 2024 22:31:46 +0000
+Message-ID: <299856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2026242744
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299856
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't recall anything around that.  binutils probably shouldn't be in normal closures, but it will be wherever building happens, which is most NixOS machines I expect.  Probably don't mind me in this 🤷🏽
+**Project description**
+
+`gg` is a GUI for jj users. It is a Tauri app.
+
+I believe that @Khionu is working on some stuff to assist packaging Tauri apps in nixpkgs. I wanted to open a 'tracking' issue, maybe to coordinate efforts and keep an eye on things, rather than constantly bugging them in the JJ Discord.
+
+(jj is awesome, if you're reading this, you might find it neat to checkout!)
+
+**Metadata**
+
+* homepage URL: https://github.com/gulbanana/gg
+* source URL: https://github.com/gulbanana/gg
+* license: apl2
+* platforms: unix, linux, darwin, ... ??
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299856

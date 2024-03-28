@@ -1,59 +1,40 @@
 From: "budimanjojo" <budimanjojo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.milc: 1.4.2 -> 1.8.0
-Date: Thu, 28 Mar 2024 08:43:20 +0000
-Message-ID: <299692.patch.29cbb246c066@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qmk: 1.1.2 -> 1.1.5
+Date: Thu, 28 Mar 2024 08:43:21 +0000
+Message-ID: <299692.patch.ed23e726ef32@nixpkgs.nixlore.dev>
 In-Reply-To: <299692@nixpkgs.nixlore.dev>
 References: <299692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299692/commits/29cbb246c066fa7060eb323e53d86788150eaec3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299692/commits/ed23e726ef322a5fef32cbe6cb71528d10a92d50
 X-GitHub-Login: budimanjojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs: https://github.com/clueboard/milc/compare/1.4.2...1.8.0
+Changelogs: https://github.com/qmk/qmk_cli/compare/1.1.2...1.1.5
 
 Signed-off-by: budimanjojo <budimanjojo@gmail.com>
 ---
- pkgs/development/python-modules/milc/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/qmk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/milc/default.nix b/pkgs/development/python-modules/milc/default.nix
-index 59c8eb6f68eb..2cb630afbe48 100644
---- a/pkgs/development/python-modules/milc/default.nix
-+++ b/pkgs/development/python-modules/milc/default.nix
-@@ -5,20 +5,22 @@
- , argcomplete
- , colorama
- , halo
-+, spinners
-+, types-colorama
- , nose2
- , semver
- }:
+diff --git a/pkgs/tools/misc/qmk/default.nix b/pkgs/tools/misc/qmk/default.nix
+index 42361d5e63cc..5493463e3c32 100644
+--- a/pkgs/tools/misc/qmk/default.nix
++++ b/pkgs/tools/misc/qmk/default.nix
+@@ -13,12 +13,12 @@
  
- buildPythonPackage rec {
-   pname = "milc";
--  version = "1.4.2";
-+  version = "1.8.0";
-   format = "setuptools";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "qmk";
+-  version = "1.1.2";
++  version = "1.1.5";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "clueboard";
-     repo = "milc";
-     rev = version;
--    hash = "sha256-aX6cTpIN9+9xuEGYHVlM5SjTPLcudJFEuOI4CiN3byE=";
-+    hash = "sha256-DUA79R/pf/arG4diJKaJTSLNdB4E0XnS4NULlqP4h/M=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-+HH4jxoMoxujGgCdcWQX5GvFOKT4347eaoAckHbCKZg=";
++    hash = "sha256-Lv48dSIwxrokuHGcO26FpWRL+PfQ3SN3V+2pt7fmCxE=";
    };
  
-   propagatedBuildInputs = [
-@@ -26,6 +28,8 @@ buildPythonPackage rec {
-     argcomplete
-     colorama
-     halo
-+    spinners
-+    types-colorama
-   ];
- 
-   nativeCheckInputs = [
+   nativeBuildInputs = with python3.pkgs; [

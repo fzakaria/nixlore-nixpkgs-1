@@ -1,29 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] vyper: relax packaging constraint
-Date: Thu, 28 Mar 2024 15:52:27 +0000
-Message-ID: <299786.patch.faf432ed57aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] streamlit: relax packaging constraint
+Date: Thu, 28 Mar 2024 15:52:28 +0000
+Message-ID: <299786.patch.d80c3e8652df@nixpkgs.nixlore.dev>
 In-Reply-To: <299786@nixpkgs.nixlore.dev>
 References: <299786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299786/commits/faf432ed57aa194327ad32ccba4e170a73030292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299786/commits/d80c3e8652dff649e0cec2bb0f6f40f34077d102
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/vyper/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/streamlit/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
-index fb83f299bd8c..078cb7dac925 100644
---- a/pkgs/development/compilers/vyper/default.nix
-+++ b/pkgs/development/compilers/vyper/default.nix
-@@ -57,6 +57,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
+index 94144c92ab08..4ce529ef5c06 100644
+--- a/pkgs/development/python-modules/streamlit/default.nix
++++ b/pkgs/development/python-modules/streamlit/default.nix
+@@ -18,6 +18,7 @@
+ , pympler
+ , python-dateutil
+ , pythonOlder
++, pythonRelaxDepsHook
+ , setuptools
+ , requests
+ , rich
+@@ -44,6 +45,11 @@ buildPythonPackage rec {
  
-   pythonRelaxDeps = [
-     "asttokens"
+   nativeBuildInputs = [
+     setuptools
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
 +    "packaging"
    ];
  

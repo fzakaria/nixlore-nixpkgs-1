@@ -1,27 +1,22 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Avoid top-level `with ...;` in `pkgs/development/lisp*`
-Date: Thu, 28 Mar 2024 01:48:26 +0000
-Message-ID: <299241.rc1542215522@nixpkgs.nixlore.dev>
-In-Reply-To: <299241.patch.60ebb1a450f8@nixpkgs.nixlore.dev>
-References: <299241@nixpkgs.nixlore.dev> <299241.patch.60ebb1a450f8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Avoid top-level `with ...;` in several packages in `pkgs/tools/`
+Date: Thu, 28 Mar 2024 01:49:50 +0000
+Message-ID: <299284.rc1542216648@nixpkgs.nixlore.dev>
+In-Reply-To: <299284.patch.e4ce9752e8a5@nixpkgs.nixlore.dev>
+References: <299284@nixpkgs.nixlore.dev> <299284.patch.e4ce9752e8a5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299241#discussion_r1542215522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299284#discussion_r1542216648
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules-new-obsolete/ql.nix b/pkgs/development/lisp-modules-new-obsolete/ql.nix
-> @@ -1,99 +1,95 @@
-> [...]
->    # FIXME: automatically add nativeLibs based on conditions signalled
+> diff --git a/pkgs/tools/graphics/astc-encoder/default.nix b/pkgs/tools/graphics/astc-encoder/default.nix
+> @@ -5,11 +5,20 @@
+>  , simdExtensions ? null
+>  }:
 >  
->    # Try to keep this list sorted
->    extras = {
->      cffi-libffi = pkg: {
-> -      nativeBuildInputs = [ libffi ];
-> -      nativeLibs = [ libffi ];
-> +      nativeBuildInputs = [ pkgs.libffi ];
+> -with rec {
 
-Hm, I'd have done `extras = with pkgs; {` instead. Not sure this is worth the diff, as it's also adding noise now.
+You don't cease to find new atrocities

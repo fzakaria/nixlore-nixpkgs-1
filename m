@@ -1,37 +1,59 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] python312Packages.ed25519: disable
-Date: Thu, 28 Mar 2024 15:52:38 +0000
-Message-ID: <299786.patch.1a8fea04dcba@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] python311Packages.chex: 0.1.85 -> 0.1.86
+Date: Thu, 28 Mar 2024 15:52:39 +0000
+Message-ID: <299786.patch.d55fb2ae4d43@nixpkgs.nixlore.dev>
 In-Reply-To: <299786@nixpkgs.nixlore.dev>
 References: <299786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299786/commits/1a8fea04dcba8cc81e8cf432c222ca8e1ed53311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299786/commits/d55fb2ae4d43bef7c709352788889027f257cc78
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/google-deepmind/chex/releases/tag/v0.1.86
 ---
- pkgs/development/python-modules/ed25519/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/chex/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ed25519/default.nix b/pkgs/development/python-modules/ed25519/default.nix
-index 7b2c20c39a04..745c2c38cd0d 100644
---- a/pkgs/development/python-modules/ed25519/default.nix
-+++ b/pkgs/development/python-modules/ed25519/default.nix
-@@ -1,10 +1,13 @@
--{ lib, fetchPypi, buildPythonPackage }:
-+{ lib, fetchPypi, buildPythonPackage, pythonAtLeast }:
+diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
+index 559d047032c6..08ce0916c25e 100644
+--- a/pkgs/development/python-modules/chex/default.nix
++++ b/pkgs/development/python-modules/chex/default.nix
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
++, setuptools
+ , absl-py
+ , cloudpickle
+ , dm-tree
+@@ -15,8 +16,8 @@
  
  buildPythonPackage rec {
-   pname = "ed25519";
-   version = "1.5";
-   format = "setuptools";
+   pname = "chex";
+-  version = "0.1.85";
+-  format = "setuptools";
++  version = "0.1.86";
++  pyproject = true;
  
-+  # last commit in 2019, various compat issues with 3.12
-+  disabled = pythonAtLeast "3.12";
+   disabled = pythonOlder "3.9";
+ 
+@@ -24,10 +25,14 @@ buildPythonPackage rec {
+     owner = "deepmind";
+     repo = "chex";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7k/+2dNNbPBXtbabuOEVpAI7T1SuM4JDf074dmTg/vs=";
++    hash = "sha256-Z5Ns4fG5pC99I4xdGjDMKX6YZpTtd1y0TWcIOtr7dug=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    setuptools
++  ];
 +
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "0n1k83ww0pr4q6z0h7p8hvy21hcgb96jvgllfbwhvvyf37h3w182";
++  dependencies = [
+     absl-py
+     jaxlib
+     jax

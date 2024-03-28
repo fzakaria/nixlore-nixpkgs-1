@@ -1,24 +1,33 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "reinux" <reinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Avoid top-level `with ...;` in `nixos/doc/`
-Date: Thu, 28 Mar 2024 08:03:08 +0000
-Message-ID: <299650.rc1542477449@nixpkgs.nixlore.dev>
-In-Reply-To: <299650.patch.58f791c7652b@nixpkgs.nixlore.dev>
-References: <299650@nixpkgs.nixlore.dev> <299650.patch.58f791c7652b@nixpkgs.nixlore.dev>
+Subject: Package request: libmsquic
+Date: Thu, 28 Mar 2024 08:03:58 +0000
+Message-ID: <299681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1542477449
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299681
+X-GitHub-Login: reinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -176,7 +200,7 @@ in
->        enable = mkOption {
->          type = types.bool;
->          default = true;
-> -        description = lib.mdDoc ''
-> +        description = mdDoc ''
+**MsQuic**
 
-@pennae @infinisil; I guess these `mdDoc` markers are not needed anymore?
-Since @philiptaron is cleaning the `with` statements we could also remove this unneded filewide "global"
+Microsoft's implementation of QUIC protocol, needed for ASP.NET HTTP3.
+
+From GitHub: MsQuic is a Microsoft implementation of the [IETF QUIC](https://datatracker.ietf.org/wg/quic/about/) protocol. It is cross-platform, written in C and designed to be a general purpose QUIC library. MsQuic also has C++ API wrapper classes and exposes interop layers for both Rust and C#.
+
+**Metadata**
+
+* source URL: https://github.com/microsoft/msquic
+* license: MIT
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299681

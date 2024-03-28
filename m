@@ -1,27 +1,15 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] limine: init at 7.3.0
-Date: Thu, 28 Mar 2024 09:33:23 +0000
-Message-ID: <298048.rc1542592651@nixpkgs.nixlore.dev>
-In-Reply-To: <298048.rc1542513821@nixpkgs.nixlore.dev>
-References: <298048@nixpkgs.nixlore.dev> <298048.rc1542513821@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_stog:_0.20.0_=E2=86=92_1.0.0?=
+Date: Thu, 28 Mar 2024 10:13:00 +0000
+Message-ID: <297663.merged.1711620780@nixpkgs.nixlore.dev>
+In-Reply-To: <297663@nixpkgs.nixlore.dev>
+References: <297663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#discussion_r1542592651
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297663
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    nasm
-> +  ];
-> +
-> +  configureFlags = [ "--enable-all" ];
-> +
-> +  enableParallelBuilding = true;
-> +  # the bootloader build takes care of the relevant flags by itself
-> +  NIX_HARDENING_ENABLE = "";
-
-This was more a preliminary measurement. Probably unneeded. Removed it.
+Merged into master as ce39273a07499c89d3fcb42989583098cea295f8.

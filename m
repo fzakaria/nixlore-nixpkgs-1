@@ -1,56 +1,26 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: gst-plugins-rs on aarch64-linux
-Date: Thu, 28 Mar 2024 00:02:59 +0000
-Message-ID: <299612@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
+Date: Thu, 28 Mar 2024 00:03:56 +0000
+Message-ID: <299606.c2024175707@nixpkgs.nixlore.dev>
+In-Reply-To: <299606@nixpkgs.nixlore.dev>
+References: <299606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299612
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2024175707
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> @reckenrode does this answer your question?
+> 
+> ```
+> $ readlink -f $(type -p strip)
+> /nix/store/j0w1bxkg0lyw39dwsh3zpqzac2l05dkp-binutils-wrapper-2.40/bin/strip
+> ```
 
-Steps to reproduce the behavior:
-1. build `gst-plugins-rs` (I have not tested this myself, only looked at the Hydra logs)
+How did that get in the path? The `strip` in the Darwin stdenv is `llvm-strip`. The only way to get `strip` from GNU binutils is by adding the top-level binutils as a native build input, to `environment.systemPackages` in nix-darwin, `nix-env -i`, etc.
 
-### Build log
+I agree this is an issue that should be solved because users could have some particular `strip` on their path, and it would be bad if that resulted in a broken binary. However, I’d also like to understand how GNU binutils is being used in nixpkgs on Darwin. There’s not really a good reason to use it, especially if `strip` still causes problems with Mach-O binaries.
 
-All recent builds: https://hydra.nixos.org/job/nixpkgs/trunk/gst_all_1.gst-plugins-rs.aarch64-linux
-
-Latest log: https://hydra.nixos.org/build/253868458/nixlog/2
-
-1 of 3 similar test execution failures:
-
-```
-     Running tests/audioloudnorm.rs (build/target/aarch64-unknown-linux-gnu/debug/deps/audioloudnorm-18ddeafdcb7958b0)
-
-running 12 tests
-Fontconfig error: Cannot load default config file: No such file: (null)
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-Fontconfig error: No writable cache directories
-error: test failed, to rerun pass `-p gst-plugin-audiofx --test audioloudnorm`
-
-Caused by:
-  process didn't exit successfully: `/build/source/build/target/aarch64-unknown-linux-gnu/debug/deps/audioloudnorm-18ddeafdcb7958b0` (signal: 4, SIGILL: illegal instruction)
-     Running tests/audiornnoise.rs (build/target/aarch64-unknown-linux-gnu/debug/deps/audiornnoise-a421c4a31f1380c7)
-```
-
-### Additional context
-
-### Notify maintainers
-
-@lilyinstarlight
-
-### Metadata
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299612
+(If Rust can’t be made to invoke an absolute-pathed `strip`, can `rustc` or `cargo` in nixpkgs be wrapped with a known-working `strip` first on its path?)

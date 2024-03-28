@@ -1,58 +1,29 @@
-From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maa-cli: 0.4.4 -> 0.4.5
-Date: Thu, 28 Mar 2024 11:42:06 +0000
-Message-ID: <299739.patch.d061e281bf1a@nixpkgs.nixlore.dev>
-In-Reply-To: <299739@nixpkgs.nixlore.dev>
-References: <299739@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
+Date: Thu, 28 Mar 2024 11:43:11 +0000
+Message-ID: <299606.c2024984361@nixpkgs.nixlore.dev>
+In-Reply-To: <299606@nixpkgs.nixlore.dev>
+References: <299606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299739/commits/d061e281bf1ad590e65b2e1330d0b2494c961c5e
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2024984361
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maa-cli/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+@reckenrode 
 
-diff --git a/pkgs/by-name/ma/maa-cli/package.nix b/pkgs/by-name/ma/maa-cli/package.nix
-index 263fd085e146..187798382520 100644
---- a/pkgs/by-name/ma/maa-cli/package.nix
-+++ b/pkgs/by-name/ma/maa-cli/package.nix
-@@ -13,13 +13,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "maa-cli";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "MaaAssistantArknights";
-     repo = "maa-cli";
-     rev = "v${version}";
--    hash = "sha256-pAtv6gCLFKRwUQEF6kD2bCPGpQGzahsfq/tAnQjrZrw=";
-+    hash = "sha256-LeEIbfDQ+GO3gNmdpWGTNkpbhSqLz4fYQ+MdcrcbDk0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage rec {
-   buildNoDefaultFeatures = true;
-   buildFeatures = [ "git2" "core_installer" ];
- 
--  cargoHash = "sha256-KjI/5vl7oKVtXYehGLgi9jcaO4Y/TceL498rCPGHMD0=";
-+  cargoHash = "sha256-tkUJH7oFY5eZ5A7J+qzeyHlqOUnTipf6o+leZz7KOiQ=";
- 
-   # maa-cli would only seach libMaaCore.so and resources in itself's path
-   # https://github.com/MaaAssistantArknights/maa-cli/issues/67
-@@ -55,6 +55,10 @@ rustPlatform.buildRustPackage rec {
-       --bash <($out/bin/maa complete bash) \
-       --fish <($out/bin/maa complete fish) \
-       --zsh <($out/bin/maa complete zsh)
-+
-+    mkdir -p manpage
-+    $out/bin/maa mangen --path manpage
-+    installManPage manpage/*
-   '';
- 
-   meta = with lib; {
+> How did that get in the path? ... The only way to get strip from GNU binutils is by adding the top-level binutils as a native build input
+
+Correct, because I have `binutils` in my `environment.systemPackages`. I'm a relatively recent (1-2 years?) convert from homebrew\*, and one of my first steps to ease the transition was just putting into `systemPackages` most anything I had installed system-wide with homebrew. I use tools like `nm`, `objdump`, and `strings` from time to time, and it's inconvenient to have to enter a nix shell for a quick one-off command (startup time, etc.), so I included binutils in the list of "things I always want installed." I assumed that using the nix copy would help me keep behavior consistent between MacOS and Linux, as it's a right pain to have to remember the flags that MacOS does / doesn't have.
+
+\* Of note, I previously ran into the same issue with rust / strip / SIGKILL on homebrew
+
+> I’d also like to understand how GNU binutils is being used in nixpkgs on Darwin. There’s not really a good reason to use it, especially if strip still causes problems with Mach-O binaries.
+
+As noted, I'm using other tools in the package, not `strip` specifically.
+
+> If Rust can’t be made to invoke an absolute-pathed strip
+
+My suggestion at https://github.com/rust-lang/rust/issues/123114 was simply to prefix `PATH` with `/usr/bin:` (on MacOS specifically) (likely [here](https://github.com/rust-lang/rust/blob/47ecded3525392b77843534bed69b4302f9af8d2/compiler/rustc_codegen_ssa/src/back/link.rs#L1102)). As `strip` is the only binary that has given me a problem multiple times over multiple years across multiple system setups (and AFAIK the only tool that's being shelled out like this), it seems like this would be a simple (if inelegant) solution.

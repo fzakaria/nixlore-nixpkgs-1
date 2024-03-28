@@ -1,15 +1,15 @@
-From: "Mintsuki" <Mintsuki@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] limine: init at 7.3.0
-Date: Wed, 27 Mar 2024 23:57:27 +0000
-Message-ID: <298048.c2024170711@nixpkgs.nixlore.dev>
-In-Reply-To: <298048@nixpkgs.nixlore.dev>
-References: <298048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-identity-broker: 1.7.0 -> 2.0.0
+Date: Thu, 28 Mar 2024 00:57:23 +0000
+Message-ID: <297897.c2024217295@nixpkgs.nixlore.dev>
+In-Reply-To: <297897@nixpkgs.nixlore.dev>
+References: <297897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#issuecomment-2024170711
-X-GitHub-Login: Mintsuki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297897#issuecomment-2024217295
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw that other packages have an `enableParallelBuilding = true;` assignment; perhaps it makes sense to add that here as well?
+@NixOS/nixpkgs-merge-bot merge

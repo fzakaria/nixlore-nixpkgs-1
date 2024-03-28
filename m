@@ -1,155 +1,253 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] llvmPackages_git: move libunwind to common
-Date: Thu, 28 Mar 2024 17:50:57 +0000
-Message-ID: <299807.patch.edebaa9e49d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] llvmPackages_git: move openmp to common
+Date: Thu, 28 Mar 2024 17:50:58 +0000
+Message-ID: <299807.patch.5c66a6cf8127@nixpkgs.nixlore.dev>
 In-Reply-To: <299807@nixpkgs.nixlore.dev>
 References: <299807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299807/commits/edebaa9e49d04d1df655ef491ce334176ccc787b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299807/commits/5c66a6cf8127f389d99de80e874e84788e744887
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llvm/common/libunwind/default.nix         | 54 +++++++++++++++++++
+ .../compilers/llvm/common/openmp/default.nix  | 73 +++++++++++++++++++
+ .../llvm/common/openmp/fix-find-tool.patch    | 17 +++++
+ .../llvm/common/openmp/run-lit-directly.patch |  0
  .../compilers/llvm/git/default.nix            |  2 +-
- .../compilers/llvm/git/libunwind/default.nix  | 54 -------------------
- 3 files changed, 55 insertions(+), 55 deletions(-)
- create mode 100644 pkgs/development/compilers/llvm/common/libunwind/default.nix
- delete mode 100644 pkgs/development/compilers/llvm/git/libunwind/default.nix
+ .../compilers/llvm/git/openmp/default.nix     | 73 -------------------
+ .../llvm/git/openmp/fix-find-tool.patch       | 17 -----
+ .../llvm/git/openmp/run-lit-directly.patch    |  0
+ 7 files changed, 91 insertions(+), 91 deletions(-)
+ create mode 100644 pkgs/development/compilers/llvm/common/openmp/default.nix
+ create mode 100644 pkgs/development/compilers/llvm/common/openmp/fix-find-tool.patch
+ create mode 100644 pkgs/development/compilers/llvm/common/openmp/run-lit-directly.patch
+ delete mode 100644 pkgs/development/compilers/llvm/git/openmp/default.nix
+ delete mode 100644 pkgs/development/compilers/llvm/git/openmp/fix-find-tool.patch
+ delete mode 100644 pkgs/development/compilers/llvm/git/openmp/run-lit-directly.patch
 
-diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
+diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
 new file mode 100644
-index 000000000000..e67823ffb85c
+index 000000000000..e1c3c2379af2
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-@@ -0,0 +1,54 @@
-+{ lib, stdenv, llvm_meta, version
-+, monorepoSrc, runCommand
++++ b/pkgs/development/compilers/llvm/common/openmp/default.nix
+@@ -0,0 +1,73 @@
++{ lib
++, stdenv
++, llvm_meta
++, monorepoSrc
++, runCommand
 +, cmake
 +, ninja
-+, python3
-+, enableShared ? !stdenv.hostPlatform.isStatic
++, llvm
++, targetLlvm
++, lit
++, clang-unwrapped
++, perl
++, pkg-config
++, xcbuild
++, version
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libunwind";
++  pname = "openmp";
 +  inherit version;
 +
-+  # I am not so comfortable giving libc++ and friends the whole monorepo as
-+  # requested, so I filter it to what is needed.
 +  src = runCommand "${pname}-src-${version}" {} ''
 +    mkdir -p "$out"
 +    cp -r ${monorepoSrc}/cmake "$out"
 +    cp -r ${monorepoSrc}/${pname} "$out"
-+    mkdir -p "$out/libcxx"
-+    cp -r ${monorepoSrc}/libcxx/cmake "$out/libcxx"
-+    cp -r ${monorepoSrc}/libcxx/utils "$out/libcxx"
-+    mkdir -p "$out/llvm"
-+    cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
-+    cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
-+    cp -r ${monorepoSrc}/runtimes "$out"
 +  '';
 +
-+  sourceRoot = "${src.name}/runtimes";
++  sourceRoot = "${src.name}/${pname}";
 +
-+  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
-+    # libcxxabi wants to link to libunwind_shared.so (?).
-+    ln -s $out/lib/libunwind.so $out/lib/libunwind_shared.so
-+  '';
++  patches = [
++    ./fix-find-tool.patch
++    ./run-lit-directly.patch
++  ];
 +
 +  outputs = [ "out" "dev" ];
 +
-+  nativeBuildInputs = [ cmake ninja python3 ];
++  nativeBuildInputs = [ cmake ninja perl pkg-config lit ];
++  buildInputs = [
++    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
++  ];
++
++  nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin xcbuild.xcrun;
++
++  # Unsup:Pass:XFail:Fail
++  # 26:267:16:8
++  doCheck = false;
++  checkTarget = "check-openmp";
++
++  preCheck = ''
++    patchShebangs ../tools/archer/tests/deflake.bash
++  '';
 +
 +  cmakeFlags = [
-+    "-DLLVM_ENABLE_RUNTIMES=libunwind"
-+  ] ++ lib.optional (!enableShared) "-DLIBUNWIND_ENABLE_SHARED=OFF";
++    "-DCLANG_TOOL=${clang-unwrapped}/bin/clang"
++    "-DOPT_TOOL=${llvm}/bin/opt"
++    "-DLINK_TOOL=${llvm}/bin/llvm-link"
++  ];
 +
 +  meta = llvm_meta // {
-+    # Details: https://github.com/llvm/llvm-project/blob/main/libunwind/docs/index.rst
-+    homepage = "https://clang.llvm.org/docs/Toolchain.html#unwind-library";
-+    description = "LLVM's unwinder library";
++    homepage = "https://openmp.llvm.org/";
++    description = "Support for the OpenMP language";
 +    longDescription = ''
-+      The unwind library provides a family of _Unwind_* functions implementing
-+      the language-neutral stack unwinding portion of the Itanium C++ ABI (Level
-+      I). It is a dependency of the C++ ABI library, and sometimes is a
-+      dependency of other runtimes.
++      The OpenMP subproject of LLVM contains the components required to build an
++      executable OpenMP program that are outside the compiler itself.
++      Contains the code for the runtime library against which code compiled by
++      "clang -fopenmp" must be linked before it can run and the library that
++      supports offload to target devices.
 +    '';
++    # "All of the code is dual licensed under the MIT license and the UIUC
++    # License (a BSD-like license)":
++    license = with lib.licenses; [ mit ncsa ];
 +  };
 +}
+diff --git a/pkgs/development/compilers/llvm/common/openmp/fix-find-tool.patch b/pkgs/development/compilers/llvm/common/openmp/fix-find-tool.patch
+new file mode 100644
+index 000000000000..b7f51196f7ba
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/common/openmp/fix-find-tool.patch
+@@ -0,0 +1,17 @@
++diff --git a/libomptarget/DeviceRTL/CMakeLists.txt b/libomptarget/DeviceRTL/CMakeLists.txt
++index 630947abec7e..9f032dc7bd3f 100644
++--- a/libomptarget/DeviceRTL/CMakeLists.txt
+++++ b/libomptarget/DeviceRTL/CMakeLists.txt
++@@ -27,10 +27,10 @@ endif()
++ if (LLVM_DIR)
++   # Builds that use pre-installed LLVM have LLVM_DIR set.
++   # A standalone or LLVM_ENABLE_RUNTIMES=openmp build takes this route
++-  find_program(CLANG_TOOL clang PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+++  find_program(CLANG_TOOL clang PATHS ${LLVM_TOOLS_BINARY_DIR})
++   find_program(PACKAGER_TOOL clang-offload-packager PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
++   find_program(LINK_TOOL llvm-link PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
++-  find_program(OPT_TOOL opt PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+++  find_program(OPT_TOOL opt PATHS ${LLVM_TOOLS_BINARY_DIR})
++   if ((NOT CLANG_TOOL) OR (NOT LINK_TOOL) OR (NOT OPT_TOOL) OR (NOT PACKAGER_TOOL))
++     libomptarget_say("Not building DeviceRTL. Missing clang: ${CLANG_TOOL}, llvm-link: ${LINK_TOOL}, opt: ${OPT_TOOL}, or clang-offload-packager: ${PACKAGER_TOOL}")
++     return()
+diff --git a/pkgs/development/compilers/llvm/common/openmp/run-lit-directly.patch b/pkgs/development/compilers/llvm/common/openmp/run-lit-directly.patch
+new file mode 100644
+index 000000000000..e69de29bb2d1
 diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
-index 6ded03de31be..7b7d7345dc52 100644
+index 7b7d7345dc52..d73b9c3d68f5 100644
 --- a/pkgs/development/compilers/llvm/git/default.nix
 +++ b/pkgs/development/compilers/llvm/git/default.nix
-@@ -320,7 +320,7 @@ in let
+@@ -325,7 +325,7 @@ in let
        stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
      };
  
--    libunwind = callPackage ./libunwind {
-+    libunwind = callPackage ../common/libunwind {
-       inherit llvm_meta;
-       stdenv = overrideCC stdenv buildLlvmTools.clangNoLibcxx;
+-    openmp = callPackage ./openmp {
++    openmp = callPackage ../common/openmp {
+       inherit llvm_meta targetLlvm;
      };
-diff --git a/pkgs/development/compilers/llvm/git/libunwind/default.nix b/pkgs/development/compilers/llvm/git/libunwind/default.nix
+   });
+diff --git a/pkgs/development/compilers/llvm/git/openmp/default.nix b/pkgs/development/compilers/llvm/git/openmp/default.nix
 deleted file mode 100644
-index e67823ffb85c..000000000000
---- a/pkgs/development/compilers/llvm/git/libunwind/default.nix
+index e1c3c2379af2..000000000000
+--- a/pkgs/development/compilers/llvm/git/openmp/default.nix
 +++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib, stdenv, llvm_meta, version
--, monorepoSrc, runCommand
+@@ -1,73 +0,0 @@
+-{ lib
+-, stdenv
+-, llvm_meta
+-, monorepoSrc
+-, runCommand
 -, cmake
 -, ninja
--, python3
--, enableShared ? !stdenv.hostPlatform.isStatic
+-, llvm
+-, targetLlvm
+-, lit
+-, clang-unwrapped
+-, perl
+-, pkg-config
+-, xcbuild
+-, version
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "libunwind";
+-  pname = "openmp";
 -  inherit version;
 -
--  # I am not so comfortable giving libc++ and friends the whole monorepo as
--  # requested, so I filter it to what is needed.
 -  src = runCommand "${pname}-src-${version}" {} ''
 -    mkdir -p "$out"
 -    cp -r ${monorepoSrc}/cmake "$out"
 -    cp -r ${monorepoSrc}/${pname} "$out"
--    mkdir -p "$out/libcxx"
--    cp -r ${monorepoSrc}/libcxx/cmake "$out/libcxx"
--    cp -r ${monorepoSrc}/libcxx/utils "$out/libcxx"
--    mkdir -p "$out/llvm"
--    cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
--    cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
--    cp -r ${monorepoSrc}/runtimes "$out"
 -  '';
 -
--  sourceRoot = "${src.name}/runtimes";
+-  sourceRoot = "${src.name}/${pname}";
 -
--  postInstall = lib.optionalString (enableShared && !stdenv.hostPlatform.isDarwin) ''
--    # libcxxabi wants to link to libunwind_shared.so (?).
--    ln -s $out/lib/libunwind.so $out/lib/libunwind_shared.so
--  '';
+-  patches = [
+-    ./fix-find-tool.patch
+-    ./run-lit-directly.patch
+-  ];
 -
 -  outputs = [ "out" "dev" ];
 -
--  nativeBuildInputs = [ cmake ninja python3 ];
+-  nativeBuildInputs = [ cmake ninja perl pkg-config lit ];
+-  buildInputs = [
+-    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
+-  ];
+-
+-  nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin xcbuild.xcrun;
+-
+-  # Unsup:Pass:XFail:Fail
+-  # 26:267:16:8
+-  doCheck = false;
+-  checkTarget = "check-openmp";
+-
+-  preCheck = ''
+-    patchShebangs ../tools/archer/tests/deflake.bash
+-  '';
 -
 -  cmakeFlags = [
--    "-DLLVM_ENABLE_RUNTIMES=libunwind"
--  ] ++ lib.optional (!enableShared) "-DLIBUNWIND_ENABLE_SHARED=OFF";
+-    "-DCLANG_TOOL=${clang-unwrapped}/bin/clang"
+-    "-DOPT_TOOL=${llvm}/bin/opt"
+-    "-DLINK_TOOL=${llvm}/bin/llvm-link"
+-  ];
 -
 -  meta = llvm_meta // {
--    # Details: https://github.com/llvm/llvm-project/blob/main/libunwind/docs/index.rst
--    homepage = "https://clang.llvm.org/docs/Toolchain.html#unwind-library";
--    description = "LLVM's unwinder library";
+-    homepage = "https://openmp.llvm.org/";
+-    description = "Support for the OpenMP language";
 -    longDescription = ''
--      The unwind library provides a family of _Unwind_* functions implementing
--      the language-neutral stack unwinding portion of the Itanium C++ ABI (Level
--      I). It is a dependency of the C++ ABI library, and sometimes is a
--      dependency of other runtimes.
+-      The OpenMP subproject of LLVM contains the components required to build an
+-      executable OpenMP program that are outside the compiler itself.
+-      Contains the code for the runtime library against which code compiled by
+-      "clang -fopenmp" must be linked before it can run and the library that
+-      supports offload to target devices.
 -    '';
+-    # "All of the code is dual licensed under the MIT license and the UIUC
+-    # License (a BSD-like license)":
+-    license = with lib.licenses; [ mit ncsa ];
 -  };
 -}
+diff --git a/pkgs/development/compilers/llvm/git/openmp/fix-find-tool.patch b/pkgs/development/compilers/llvm/git/openmp/fix-find-tool.patch
+deleted file mode 100644
+index b7f51196f7ba..000000000000
+--- a/pkgs/development/compilers/llvm/git/openmp/fix-find-tool.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+-diff --git a/libomptarget/DeviceRTL/CMakeLists.txt b/libomptarget/DeviceRTL/CMakeLists.txt
+-index 630947abec7e..9f032dc7bd3f 100644
+---- a/libomptarget/DeviceRTL/CMakeLists.txt
+-+++ b/libomptarget/DeviceRTL/CMakeLists.txt
+-@@ -27,10 +27,10 @@ endif()
+- if (LLVM_DIR)
+-   # Builds that use pre-installed LLVM have LLVM_DIR set.
+-   # A standalone or LLVM_ENABLE_RUNTIMES=openmp build takes this route
+--  find_program(CLANG_TOOL clang PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+-+  find_program(CLANG_TOOL clang PATHS ${LLVM_TOOLS_BINARY_DIR})
+-   find_program(PACKAGER_TOOL clang-offload-packager PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+-   find_program(LINK_TOOL llvm-link PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+--  find_program(OPT_TOOL opt PATHS ${LLVM_TOOLS_BINARY_DIR} NO_DEFAULT_PATH)
+-+  find_program(OPT_TOOL opt PATHS ${LLVM_TOOLS_BINARY_DIR})
+-   if ((NOT CLANG_TOOL) OR (NOT LINK_TOOL) OR (NOT OPT_TOOL) OR (NOT PACKAGER_TOOL))
+-     libomptarget_say("Not building DeviceRTL. Missing clang: ${CLANG_TOOL}, llvm-link: ${LINK_TOOL}, opt: ${OPT_TOOL}, or clang-offload-packager: ${PACKAGER_TOOL}")
+-     return()
+diff --git a/pkgs/development/compilers/llvm/git/openmp/run-lit-directly.patch b/pkgs/development/compilers/llvm/git/openmp/run-lit-directly.patch
+deleted file mode 100644
+index e69de29bb2d1..000000000000

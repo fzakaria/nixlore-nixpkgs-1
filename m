@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gambatte: unstable-2024-03-15 -> unstable-2024-03-22
-Date: Thu, 28 Mar 2024 12:11:54 +0000
-Message-ID: <299745.patch.df334cc96409@nixpkgs.nixlore.dev>
-In-Reply-To: <299745@nixpkgs.nixlore.dev>
-References: <299745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tilequant: refactor
+Date: Thu, 28 Mar 2024 12:12:18 +0000
+Message-ID: <299742.c2025037543@nixpkgs.nixlore.dev>
+In-Reply-To: <299742@nixpkgs.nixlore.dev>
+References: <299742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299745/commits/df334cc96409b7d1313e8707153d950ee5065507
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299742#issuecomment-2025037543
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 299742` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 459109e9247b..b59fefe2fa2e 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -348,10 +348,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "gambatte-libretro",
--            "rev": "b2dadf0c4ebcc70f04245d8bc1eefc2b8d56cbe3",
--            "hash": "sha256-GvZO2TJM8L65/aWp3KRsA7VpAmS6Gz3e64LDcOt97qc="
-+            "rev": "cbda5ea9fd81d1be0220dfc690d05240655602e4",
-+            "hash": "sha256-uLUIFDiPJ5ZSJPezZ24bDfd10AKDCHz4ATm2BBBGs9I="
-         },
--        "version": "unstable-2024-03-15"
-+        "version": "unstable-2024-03-22"
-     },
-     "genesis-plus-gx": {
-         "fetcher": "fetchFromGitHub",
+  18 packages built:
+
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- python311Packages.tilequant
+- python311Packages.tilequant.dist
+- python312Packages.skytemple-dtef
+- python312Packages.skytemple-dtef.dist
+- python312Packages.skytemple-files
+- python312Packages.skytemple-files.dist
+- python312Packages.skytemple-ssb-debugger
+- python312Packages.skytemple-ssb-debugger.dist
+- python312Packages.tilequant
+- python312Packages.tilequant.dist
+- skytemple
+- skytemple.dist

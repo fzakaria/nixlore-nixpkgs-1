@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawriter: 5.0.9 -> 5.1.1
-Date: Thu, 28 Mar 2024 07:24:14 +0000
-Message-ID: <299551.c2024567187@nixpkgs.nixlore.dev>
-In-Reply-To: <299551@nixpkgs.nixlore.dev>
-References: <299551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gevent: avoid use of vendored libraries
+Date: Thu, 28 Mar 2024 07:30:09 +0000
+Message-ID: <299503.closed.1711611009@nixpkgs.nixlore.dev>
+In-Reply-To: <299503@nixpkgs.nixlore.dev>
+References: <299503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299551#issuecomment-2024567187
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299503
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mediawriter
+Closed without merging.

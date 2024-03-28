@@ -1,15 +1,15 @@
-From: "aadcg" <aadcg@users.noreply.github.com>
+From: "Mintsuki" <Mintsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: Increase default heap size to 3GB.
-Date: Thu, 28 Mar 2024 19:52:11 +0000
-Message-ID: <298034.c2025996339@nixpkgs.nixlore.dev>
-In-Reply-To: <298034@nixpkgs.nixlore.dev>
-References: <298034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] limine: init at 7.3.0
+Date: Thu, 28 Mar 2024 20:32:41 +0000
+Message-ID: <298048.c2026064687@nixpkgs.nixlore.dev>
+In-Reply-To: <298048@nixpkgs.nixlore.dev>
+References: <298048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298034#issuecomment-2025996339
-X-GitHub-Login: aadcg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#issuecomment-2026064687
+X-GitHub-Login: Mintsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://sourceforge.net/p/sbcl/mailman/message/58754345/.
+LGTM now, thanks!

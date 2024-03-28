@@ -1,44 +1,40 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Wed, 27 Mar 2024 23:34:37 +0000
-Message-ID: <274052.rc1542152541@nixpkgs.nixlore.dev>
+Date: Thu, 28 Mar 2024 00:15:27 +0000
+Message-ID: <274052.rc1542172421@nixpkgs.nixlore.dev>
 In-Reply-To: <274052@nixpkgs.nixlore.dev>
 References: <274052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1542152541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1542172421
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
-> @@ -0,0 +1,272 @@
+> diff --git a/nixos/tests/matrix/draupnir.nix b/nixos/tests/matrix/draupnir.nix
+> @@ -0,0 +1,176 @@
 > [...]
-> +            readOnly = cfg.pantalaimon.enable;
-> +            description = ''
-> +              Base URL of the Matrix homeserver, that provides the Client-Server API.
-> +
-> +              If `services.draupnir.pantalaimon.enable` is `true`, this option will become read only. Configure `services.draupnir.pantalaimon.options.homeserver` instead in that case.
-> +              The listen address of `pantalaimon` will then become the `homeserverUrl` of `draupnir`.
-> +            '';
+> +          pantalaimon = {
+> +            enable = true;
+> +            username = "draupnir";
+> +            passwordFile = pkgs.writeText "password.txt" "draupnir-password";
+> +            # otherwise draupnir tries to connect to ::1, which is not listened by pantalaimon
+> +            options.listenAddress = "127.0.0.1";
 > +          };
-
-I wonder if we could do the following to leave the default unset, when pantalaimon is enabled. Also making it read only is too much.
+> +          managementRoom = "#moderators:homeserver";
 
 ```suggestion
-          homeserverUrl = lib.mkOption {
-            type = lib.types.str;
-            defaultText = ''
-              URI to the pantalaimon instance, if configured. Else unset.
-            '';
-            description = ''
-              Base URL of the Matrix homeserver, that provides the Client-Server API.
 
-              If `services.draupnir.pantalaimon.enable` is `true`, this option will become read only. Configure `services.draupnir.pantalaimon.options.homeserver` instead in that case.
-              The listen address of `pantalaimon` will then become the `homeserverUrl` of `draupnir`.
-            '';
-          } // lib.optionalAttrs cfg.pantalaimon.enable {
-            default = "http://${config.services.pantalaimon-headless.instances."draupnir".listenAddress}:${toString config.services.pantalaimon-headless.instances."draupnir".listenPort}/";
+          pantalaimon = {
+            enable = true;
+            username = "draupnir";
+            passwordFile = pkgs.writeText "password.txt" "draupnir-password";
+            options = {
+              # otherwise draupnir tries to connect to ::1, which is not listened by pantalaimon
+              listenAddress = "127.0.0.1";
+              homeserverUrl = "http://homeserver:8448";
+            };
           };
+          settings.managementRoom = "#moderators:homeserver";
 ```

@@ -1,120 +1,53 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] backblaze-b2: 3.15.0 -> 3.17.0
-Date: Thu, 28 Mar 2024 13:16:02 +0000
-Message-ID: <299757.patch.466042c346a4@nixpkgs.nixlore.dev>
-In-Reply-To: <299757@nixpkgs.nixlore.dev>
-References: <299757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: add python script to automate updates
+Date: Thu, 28 Mar 2024 13:18:34 +0000
+Message-ID: <299758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299757/commits/466042c346a4fbc618e3da2f8975b84c9ebff65a
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299758
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/backblaze-b2/default.nix            | 57 ++++++++-----------
- 1 file changed, 25 insertions(+), 32 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
-index 3ed49c05bec9..1fd6333a3d50 100644
---- a/pkgs/development/tools/backblaze-b2/default.nix
-+++ b/pkgs/development/tools/backblaze-b2/default.nix
-@@ -1,32 +1,30 @@
--{ lib, python3Packages, fetchPypi, installShellFiles, testers, backblaze-b2
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+, installShellFiles
-+, testers
-+, backblaze-b2
- # executable is renamed to backblaze-b2 by default, to avoid collision with boost's 'b2'
- , execName ? "backblaze-b2"
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "backblaze-b2";
--  version = "3.15.0";
--  format = "setuptools";
-+  version = "3.17.0";
-+  format = "pyproject";
- 
--  src = fetchPypi {
--    inherit version;
--    pname = "b2";
--    hash = "sha256-10c2zddALy7+CGxhjUC6tMLQcZ3WmLeRY1bNKWunAys=";
-+  src = fetchFromGitHub {
-+    owner = "Backblaze";
-+    repo = "B2_Command_Line_Tool";
-+    rev = "v${version}";
-+    hash = "sha256-Xj7RNe6XM2atijhVasILWRdTzu6xuKBzMllM1z1mFLY=";
-   };
- 
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace 'phx-class-registry==4.0.5' 'phx-class-registry'
--    substituteInPlace requirements.txt \
--      --replace 'tabulate==0.8.10' 'tabulate'
--    substituteInPlace setup.py \
--      --replace 'setuptools_scm<6.0' 'setuptools_scm'
--  '';
--
-   nativeBuildInputs = [
-     installShellFiles
--    python3Packages.setuptools-scm
--  ];
-+  ] ++ (with python3Packages; [
-+    pdm-backend
-+  ]);
- 
-   propagatedBuildInputs = with python3Packages; [
-     argcomplete
-@@ -46,31 +44,24 @@ python3Packages.buildPythonApplication rec {
-     backoff
-     more-itertools
-     pexpect
--
--    # backblaze-b2 requires pytest 7 to complete tests.
--    (pytestCheckHook.override { pytest = pytest_7; })
-+    pytestCheckHook
-+    pytest-xdist
-   ];
- 
-   preCheck = ''
-     export HOME=$(mktemp -d)
-   '';
- 
--  disabledTests = [
--    # require network
--    "test_files_headers"
--    "test_integration"
--
--    # fixed by https://github.com/Backblaze/B2_Command_Line_Tool/pull/915
--    "TestRmConsoleTool"
--  ];
--
-   disabledTestPaths = [
-     # requires network
-     "test/integration/test_b2_command_line.py"
-+    "test/integration/test_tqdm_closer.py"
- 
-     # it's hard to make it work on nix
-     "test/integration/test_autocomplete.py"
--    "test/unit/console_tool"
-+    "test/unit/test_console_tool.py"
-+    # this one causes successive tests to fail
-+    "test/unit/_cli/test_autocomplete_cache.py"
-   ];
- 
-   postInstall = lib.optionalString (execName != "b2") ''
-@@ -88,7 +79,9 @@ python3Packages.buildPythonApplication rec {
-   }).overrideAttrs (old: {
-     # workaround the error: Permission denied: '/homeless-shelter'
-     # backblaze-b2 fails to create a 'b2' directory under the XDG config path
--    HOME = "$(mktemp -d)";
-+    preHook = ''
-+      export HOME=$(mktemp -d)
-+    '';
-   });
- 
-   meta = with lib; {
+Since Discord has so many branches and platforms, and all of them use different versions, I think this will come in handy.
+
+Essentially, the way it works is that we follow a redirect from the static download links to get the latest version, then download them to hash them. After that, we get a print, which we can use to make the commit.
+
+Currently, the way I parse old versions isn't that great, so if there is a better way to do it, please let me know.
+
+# Usage
+```console
+$ python discord-updater.py
+
+## Checking updates for x86_64-linux ##
+
+discord: 0.0.46 -> 0.0.47 (sha256-4cELs7K7DAfzbA0/BwAkKraTD7z58jzOf1J3Our3CwM=)
+No new version for discord-ptb. Current version: 0.0.76
+discord-canary: 0.0.323 -> 0.0.326 (sha256-MxiFhd7tLvL1tBRc451qjCFZlmGM8IolckExp0sR3y8=)
+No new version for discord-development. Current version: 0.0.16
+
+## Checking updates for x86_64-darwin ##
+
+discord: 0.0.296 -> 0.0.298 (sha256-GlTebQ16sRgHdpB9+Jw7dn+KVZ6qIrAmWBSypTcoFmE=)
+discord-ptb: 0.0.102 -> 0.0.105 (sha256-X5bYO1D5eWTYh22v4R274OhjTsVv70XCyrMqeRlt0Bo=)
+discord-canary: 0.0.435 -> 0.0.451 (sha256-psVm0eXDHVBGNb/R0kHbvz/4ilyIg4xlOj/CwkwlvgM=)
+discord-development: 0.0.31 -> 0.0.39 (sha256-nZV9LK3eGpXK/2wQKJBn3K2Ud6uBk8aammkeE00rWx0=)
+```
+Afterwards you can easily change the version and hash and commit.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299758
+base-commit: c3e603e788171c64c4f1a0a7901c860fbcd13f0c

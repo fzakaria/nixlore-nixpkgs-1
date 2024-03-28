@@ -1,43 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.dbt-snowflake: 1.7.2 -> 1.7.3
-Date: Thu, 28 Mar 2024 21:37:43 +0000
-Message-ID: <299846.patch.7a9688b8c31c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python311Packages.dbt-semantic-interfaces: refactor
+Date: Thu, 28 Mar 2024 21:37:44 +0000
+Message-ID: <299846.patch.db2e5df9e6b7@nixpkgs.nixlore.dev>
 In-Reply-To: <299846@nixpkgs.nixlore.dev>
 References: <299846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299846/commits/7a9688b8c31c02d42b9eec7f42d52eb6aab937ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299846/commits/db2e5df9e6b7233ca8f18b789df9e4e0c3e22fd6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dbt-labs/dbt-snowflake/compare/refs/tags/v1.7.2...v1.7.3
-
-Changelog: https://github.com/dbt-labs/dbt-snowflake/blob/1.7.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/dbt-snowflake/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dbt-semantic-interfaces/default.nix    | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbt-snowflake/default.nix b/pkgs/development/python-modules/dbt-snowflake/default.nix
-index 75007883bc88..a25ffaba5581 100644
---- a/pkgs/development/python-modules/dbt-snowflake/default.nix
-+++ b/pkgs/development/python-modules/dbt-snowflake/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
+index 894dbed29f26..d63a0cee0447 100644
+--- a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
++++ b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
+@@ -36,12 +36,12 @@ buildPythonPackage rec {
+     "importlib-metadata"
+   ];
  
- buildPythonPackage rec {
-   pname = "dbt-snowflake";
--  version = "1.7.2";
-+  version = "1.7.3";
-   pyproject = true;
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+     pythonRelaxDepsHook
+   ];
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "dbt-labs";
-     repo = "dbt-snowflake";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OyUBqSNHMedCDsY280O8VAmxeyeF5J0snk5o6XhE2V4=";
-+    hash = "sha256-ksnLQdoXR8KVtYTFdlaWT8UYjAsLNyEVVap/QHtm+j8=";
+-  propagatedBuildInputs = [
++  dependencies = [
+     click
+     dateutils
+     importlib-metadata
+@@ -63,9 +63,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/dbt-labs/dbt-semantic-interfaces/releases/tag/v${version}";
+-    description = "shared interfaces used by dbt-core and MetricFlow projects";
++    description = "Shared interfaces used by dbt-core and MetricFlow projects";
+     homepage = "https://github.com/dbt-labs/dbt-semantic-interfaces";
++    changelog = "https://github.com/dbt-labs/dbt-semantic-interfaces/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ pbsds ];
    };
- 
-   build-system = [

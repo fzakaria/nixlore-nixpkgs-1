@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] home-manager: unstable-2023-12-31 -> unstable-2024-03-19
-Date: Thu, 28 Mar 2024 11:18:53 +0000
-Message-ID: <299703.r1965830961@nixpkgs.nixlore.dev>
-In-Reply-To: <299703@nixpkgs.nixlore.dev>
-References: <299703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add buildDubPackage and dub-to-nix for building dub based packages
+Date: Thu, 28 Mar 2024 11:19:09 +0000
+Message-ID: <299618.rc1542735639@nixpkgs.nixlore.dev>
+In-Reply-To: <299618.rc1542269690@nixpkgs.nixlore.dev>
+References: <299618@nixpkgs.nixlore.dev> <299618.rc1542269690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299703#pullrequestreview-1965830961
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618#discussion_r1542735639
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
+> @@ -1,28 +1,48 @@
+> [...]
+> +  doCheck = true;
+>  
+> -  meta = with lib; {
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    dub test
+> +    runHook postCheck
+> +  '';
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+I'll try to come up with a sane default once I get back home.

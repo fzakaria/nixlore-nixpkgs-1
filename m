@@ -1,15 +1,28 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badchars: refactor
-Date: Thu, 28 Mar 2024 07:51:43 +0000
-Message-ID: <299494.merged.1711612303@nixpkgs.nixlore.dev>
-In-Reply-To: <299494@nixpkgs.nixlore.dev>
-References: <299494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dvc-with-remotes: 3.48.4 -> 3.49.0
+Date: Thu, 28 Mar 2024 07:52:48 +0000
+Message-ID: <299472.c2024606452@nixpkgs.nixlore.dev>
+In-Reply-To: <299472@nixpkgs.nixlore.dev>
+References: <299472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299472#issuecomment-2024606452
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8689db5630483b725ac416a8118cad62d241c6dd.
+Result of `nixpkgs-review pr 299472` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist

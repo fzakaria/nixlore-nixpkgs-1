@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pathlib-abc: 0.1.1 -> 0.2.0
-Date: Thu, 28 Mar 2024 16:15:15 +0000
-Message-ID: <297844.c2025600817@nixpkgs.nixlore.dev>
-In-Reply-To: <297844@nixpkgs.nixlore.dev>
-References: <297844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] doc: improve fetchers overview, deduplicate readme content, follow doc conventions
+Date: Thu, 28 Mar 2024 18:13:02 +0000
+Message-ID: <297654.c2025827992@nixpkgs.nixlore.dev>
+In-Reply-To: <297654@nixpkgs.nixlore.dev>
+References: <297654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297844#issuecomment-2025600817
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#issuecomment-2025827992
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-c0aa438ed1d588a0c730eb92942cf94077fccf5b
+Started reviewing in docs team meeting today.
 
-https://github.com/NixOS/nixpkgs/pull/299290#pullrequestreview-1962613876
+This is a rabbit hole, because there is overlapping [documentation on updating FOD hashes](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#sources) that ended up in contributor documentation, where it arguably shouldn't be. There are also repetitions of the same mantra in [various other places](https://github.com/search?q=fakeHash+repo%3Anixos%2Fnixpkgs+path%3A*.md&type=Code&ref=advsearch&l=&l=). Ideally we'd merge all of that in the manual's fetcher section, and link to it from everywhere else.
+
+I'll push a few commits to improve the wording on the new stuff, but recommend splitting out the reference documentation in a different PR to get some of that work merged already.

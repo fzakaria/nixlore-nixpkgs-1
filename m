@@ -1,51 +1,131 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] min: init at 0.43.0
-Date: Thu, 28 Mar 2024 11:46:56 +0000
-Message-ID: <299740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] min: init at 0.43.0
+Date: Thu, 28 Mar 2024 11:46:57 +0000
+Message-ID: <299740.patch.79468d06a05f@nixpkgs.nixlore.dev>
+In-Reply-To: <299740@nixpkgs.nixlore.dev>
+References: <299740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299740/commits/79468d06a05f7c8092abca385d91d581f3216f1b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package the Min language interpreter.
-
 https://min-lang.org/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/min/lock.json   | 52 +++++++++++++++++++++++++++++++++
+ pkgs/by-name/mi/min/package.nix | 45 ++++++++++++++++++++++++++++
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/mi/min/lock.json
+ create mode 100644 pkgs/by-name/mi/min/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299740
-base-commit: 203f07f4070816be84c376d1ae0dc88f91ab1fef
+diff --git a/pkgs/by-name/mi/min/lock.json b/pkgs/by-name/mi/min/lock.json
+new file mode 100644
+index 000000000000..262bfee0d538
+--- /dev/null
++++ b/pkgs/by-name/mi/min/lock.json
+@@ -0,0 +1,52 @@
++{
++  "depends": [
++    {
++      "method": "fetchzip",
++      "packages": [
++        "checksums"
++      ],
++      "path": "/nix/store/z6799507gzbw46lzbi1i8mwm0nbvrvnx-source",
++      "ref": "v0.1.0",
++      "rev": "7ff0b762332d2591bbeb65df9bb86d52ea44ec01",
++      "sha256": "11612prr2wwbx414ip0zjh1fv638dgfvzxfd6v2f432n0wfwhjhj",
++      "srcDir": "src",
++      "url": "https://github.com/nim-lang/checksums/archive/7ff0b762332d2591bbeb65df9bb86d52ea44ec01.tar.gz"
++    },
++    {
++      "method": "fetchzip",
++      "packages": [
++        "minline"
++      ],
++      "path": "/nix/store/rirdlc80sn6pp5vmbw32xaaj56n1zxl8-source",
++      "ref": "v0.1.1",
++      "rev": "a1f11470316500dceb88d7d6c30979c35aab14ff",
++      "sha256": "0wy8svpw0cldh1j6g5af4pxh6d6lac79sngg0i24dplh9pli7wb3",
++      "srcDir": ".",
++      "url": "https://github.com/h3rald/minline/archive/a1f11470316500dceb88d7d6c30979c35aab14ff.tar.gz"
++    },
++    {
++      "method": "fetchzip",
++      "packages": [
++        "nimquery"
++      ],
++      "path": "/nix/store/mys0888vyyd12h0qhzg709jk9jb6rmxa-source",
++      "ref": "v2.0.1",
++      "rev": "83e2866422788a1db1906734de056b410a49d047",
++      "sha256": "0g1mcpfx42wnv2sg551gbgfralp7bf9fv83l2inbv2bhb063fx0z",
++      "srcDir": "",
++      "url": "https://github.com/GULPF/nimquery/archive/83e2866422788a1db1906734de056b410a49d047.tar.gz"
++    },
++    {
++      "method": "fetchzip",
++      "packages": [
++        "zippy"
++      ],
++      "path": "/nix/store/9iz31kiizzg76vpcc5jq53rf0wzjvbh8-source",
++      "ref": "0.5.14",
++      "rev": "21c8e279e257b0bc2a063b34e2304ea3aade21ec",
++      "sha256": "05g7w61ql9kgrmnpm64y94lkiwj36i551c387gc71lz3dpllcn6q",
++      "srcDir": "src",
++      "url": "https://github.com/guzba/zippy/archive/21c8e279e257b0bc2a063b34e2304ea3aade21ec.tar.gz"
++    }
++  ]
++}
+diff --git a/pkgs/by-name/mi/min/package.nix b/pkgs/by-name/mi/min/package.nix
+new file mode 100644
+index 000000000000..f334e27f457b
+--- /dev/null
++++ b/pkgs/by-name/mi/min/package.nix
+@@ -0,0 +1,45 @@
++{ lib, buildNimPackage, fetchFromGitHub, openssl, pcre }:
++
++buildNimPackage (finalAttrs: {
++  pname = "min";
++  version = "0.43.0";
++
++  src = fetchFromGitHub {
++    owner = "h3rald";
++    repo = "min";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-4coeasFZrbwYQ6FM0ENkh/pPcvN3rCuheUpmHr1f3wM=";
++  };
++
++  lockFile = ./lock.json;
++
++  buildInputs = [ openssl pcre ];
++
++  prePatch = ''
++    # substitude our code for their code for data
++    substituteInPlace min.nimble \
++      --replace-fail 'import' "" \
++      --replace-warn 'minpkg/core/meta' "" \
++      --replace-warn 'pkgVersion' '"${finalAttrs.version}"' \
++      --replace-warn 'pkgAuthor' '""' \
++      --replace-warn 'pkgDescription' '""' \
++      --replace-warn 'pkgName' '"${finalAttrs.pname}"' \
++
++    # remove vendorabilities
++    find . -name '*.a' -delete
++    find minpkg/lib -name '*.nim' \
++      -exec sed 's|{\.passL:.*\.}|discard|g' -i {} \;
++  '';
++
++  NIX_LDFLAGS = [ "-lpcre" ];
++
++  meta = {
++    description =
++      "A functional, concatenative programming language with a minimalist syntax";
++    homepage = "https://min-lang.org/";
++    license = lib.licenses.mit;
++    mainProgram = "min";
++    maintainers = with lib.maintainers; [ ehmry ];
++  };
++
++})

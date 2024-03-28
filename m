@@ -1,37 +1,56 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "fazo96" <fazo96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exiftool: 12.80 -> 12.82
-Date: Thu, 28 Mar 2024 10:54:10 +0000
-Message-ID: <299728.patch.9d42d7b64574@nixpkgs.nixlore.dev>
-In-Reply-To: <299728@nixpkgs.nixlore.dev>
-References: <299728@nixpkgs.nixlore.dev>
+Subject: gparted: doesn't work on plasma 6 wayland session
+Date: Thu, 28 Mar 2024 10:55:02 +0000
+Message-ID: <299729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299728/commits/9d42d7b64574bba8ca82ab511f050056f534106a
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299729
+X-GitHub-Login: fazo96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/exiftool/exiftool/compare/12.80...12.82
----
- pkgs/development/perl-modules/ImageExifTool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Launching gparted on Plasma 6 wayland doesn't work
 
-diff --git a/pkgs/development/perl-modules/ImageExifTool/default.nix b/pkgs/development/perl-modules/ImageExifTool/default.nix
-index b9426f57fe11..5ca983f32c05 100644
---- a/pkgs/development/perl-modules/ImageExifTool/default.nix
-+++ b/pkgs/development/perl-modules/ImageExifTool/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPerlPackage rec {
-   pname = "Image-ExifTool";
--  version = "12.80";
-+  version = "12.82";
- 
-   src = fetchurl {
-     url = "https://exiftool.org/Image-ExifTool-${version}.tar.gz";
--    hash = "sha256-k9UinWyy++gGSTK9H1Pht81FH4hDzG7uZSBSjLLVeQY=";
-+    hash = "sha256-1MfWz0AR+SaM2Ar7gAfLs38OJhOnP4cRekpe1uSjDD4=";
-   };
- 
-   nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. add `pkgs.gparted` to `environment.systemPackages` (in my case I have it in `users.users.myuser.packages`)
+2. launch GParted from Plasma 6 Wayland
+3. password is promped for elevated privileges. Enter it
+4. nothing happens, the window closes
+
+When launching `gparted` from the terminal, this is printed after entering the password:
+
+```
+(gpartedbin:7404): Gtk-WARNING **: 11:52:26.506: cannot open display:
+```
+
+### Expected behavior
+GParted opens (through XWayland I guess)
+
+### Additional context
+Other XWayland applications and Wayland applications are both working, through QT and GTK.
+
+### Notify maintainers
+
+The package has no maintainers :( last touched by @r-ryantm so I guess I should notify @ryantm
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05pre598085.c75037bbf909`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - channels(fazo): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299729

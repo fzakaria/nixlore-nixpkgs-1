@@ -1,15 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "CathalMullan" <CathalMullan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onthespot: remove unused `PyOgg` dependency
-Date: Thu, 28 Mar 2024 13:44:24 +0000
-Message-ID: <299731.c2025223969@nixpkgs.nixlore.dev>
-In-Reply-To: <299731@nixpkgs.nixlore.dev>
-References: <299731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: 0.4.3 -> 0.5.0
+Date: Thu, 28 Mar 2024 13:46:11 +0000
+Message-ID: <299629.c2025227171@nixpkgs.nixlore.dev>
+In-Reply-To: <299629@nixpkgs.nixlore.dev>
+References: <299629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299731#issuecomment-2025223969
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299629#issuecomment-2025227171
+X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's okay for you, I opened an other PR with some small additional improvements https://github.com/NixOS/nixpkgs/pull/299760
+Result of `nixpkgs-review pr 299629` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dioxus-cli

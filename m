@@ -1,15 +1,20 @@
-From: "workingjubilee" <workingjubilee@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
-Date: Thu, 28 Mar 2024 19:12:08 +0000
-Message-ID: <299606.c2025926009@nixpkgs.nixlore.dev>
-In-Reply-To: <299606@nixpkgs.nixlore.dev>
-References: <299606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dlang dstep: init at 1.0.4
+Date: Thu, 28 Mar 2024 19:12:53 +0000
+Message-ID: <299797.rc1543508064@nixpkgs.nixlore.dev>
+In-Reply-To: <299797.patch.4f6dbf269650@nixpkgs.nixlore.dev>
+References: <299797@nixpkgs.nixlore.dev> <299797.patch.4f6dbf269650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2025926009
-X-GitHub-Login: workingjubilee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299797#discussion_r1543508064
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais Hmm. By default, binutils supports some *very* esoteric targets. What about if you enable binutils support for "just" all architectures that Nix and rustc support, by default? Or optimize for size?
+> diff --git a/pkgs/by-name/ds/dstep/package.nix b/pkgs/by-name/ds/dstep/package.nix
+> @@ -0,0 +1,38 @@
+> +{ lib, stdenv, fetchzip }:
+> +stdenv.mkDerivation rec {
+
+Suggestion: use finalAttrs design pattern.

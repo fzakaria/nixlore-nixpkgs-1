@@ -1,17 +1,29 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buttermanager: init at 2.5.1
-Date: Wed, 27 Mar 2024 20:36:33 +0000
-Message-ID: <276937.r1964709395@nixpkgs.nixlore.dev>
-In-Reply-To: <276937@nixpkgs.nixlore.dev>
-References: <276937@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.dlib segfault
+Date: Thu, 28 Mar 2024 07:04:35 +0000
+Message-ID: <277004.c2024538484@nixpkgs.nixlore.dev>
+In-Reply-To: <277004@nixpkgs.nixlore.dev>
+References: <277004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276937#pullrequestreview-1964709395
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277004#issuecomment-2024538484
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if we need to convert the SVG, unless there are some legacy DEs that don't support SVG, but I'd say this should be done, at a minimum:
+I can replicate the freezing bug, I think: Importing `cv2` breaks `face_encodings`.
+```console
+$ nix-shell -I nixpkgs=channel:nixos-unstable -p python3Packages.{face-recognition,opencv4} --run python
 
-(EDIT: the PR will also have to be rebased on `master`, as the `--replace-fail` flag was added pretty recently)
+Python 3.11.8 (main, Feb  6 2024, 21:21:21) [GCC 13.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import face_recognition
+>>> face_image = face_recognition.load_image_file("/path/to/face.jpg")
+>>> face_recognition.face_encodings(face_image)
+[array([ ... ])]
+>>> import cv2
+>>> face_recognition.face_encodings(face_image)
+
+<hang>
+```

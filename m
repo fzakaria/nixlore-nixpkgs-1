@@ -1,131 +1,51 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Avoid top-level `with ...;` in nixos/lib/utils.nix
-Date: Thu, 28 Mar 2024 05:12:34 +0000
-Message-ID: <299652.patch.546fc6724237@nixpkgs.nixlore.dev>
-In-Reply-To: <299652@nixpkgs.nixlore.dev>
-References: <299652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloud-init: update patch
+Date: Thu, 28 Mar 2024 05:12:47 +0000
+Message-ID: <299653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299652/commits/546fc6724237ba93fab6417d3564f7e90f3f77da
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299653
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/utils.nix | 61 +++++++++++++++++++++++++++++++++++----------
- 1 file changed, 48 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 22a2c79843c6..4992113bdbd2 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -1,9 +1,44 @@
--{ lib, config, pkgs }: with lib;
-+{ lib, config, pkgs }:
-+
-+let
-+  inherit (lib)
-+    any
-+    attrNames
-+    concatMapStringsSep
-+    concatStringsSep
-+    elem
-+    escapeShellArg
-+    filter
-+    flatten
-+    getName
-+    hasPrefix
-+    hasSuffix
-+    imap0
-+    imap1
-+    isAttrs
-+    isDerivation
-+    isFloat
-+    isInt
-+    isList
-+    isPath
-+    isString
-+    listToAttrs
-+    nameValuePair
-+    optionalString
-+    removePrefix
-+    removeSuffix
-+    replaceStrings
-+    stringToCharacters
-+    types
-+    ;
-+
-+  inherit (lib.strings) toJSON normalizePath escapeC;
-+in
- 
- rec {
- 
-   # Copy configuration files to avoid having the entire sources in the system closure
--  copyFile = filePath: pkgs.runCommand (builtins.unsafeDiscardStringContext (builtins.baseNameOf filePath)) {} ''
-+  copyFile = filePath: pkgs.runCommand (builtins.unsafeDiscardStringContext (baseNameOf filePath)) {} ''
-     cp ${filePath} $out
-   '';
- 
-@@ -46,11 +81,11 @@ rec {
-   escapeSystemdPath = s: let
-     replacePrefix = p: r: s: (if (hasPrefix p s) then r + (removePrefix p s) else s);
-     trim = s: removeSuffix "/" (removePrefix "/" s);
--    normalizedPath = strings.normalizePath s;
-+    normalizedPath = normalizePath s;
-   in
-     replaceStrings ["/"] ["-"]
--    (replacePrefix "." (strings.escapeC ["."] ".")
--    (strings.escapeC (stringToCharacters " !\"#$%&'()*+,;<=>=@[\\]^`{|}~-")
-+    (replacePrefix "." (escapeC ["."] ".")
-+    (escapeC (stringToCharacters " !\"#$%&'()*+,;<=>=@[\\]^`{|}~-")
-     (if normalizedPath == "/" then normalizedPath else trim normalizedPath)));
- 
-   # Quotes an argument for use in Exec* service lines.
-@@ -62,12 +97,12 @@ rec {
-   # substitution for the directive.
-   escapeSystemdExecArg = arg:
-     let
--      s = if builtins.isPath arg then "${arg}"
--        else if builtins.isString arg then arg
--        else if builtins.isInt arg || builtins.isFloat arg || lib.isDerivation arg then toString arg
-+      s = if isPath arg then "${arg}"
-+        else if isString arg then arg
-+        else if isInt arg || isFloat arg || isDerivation arg then toString arg
-         else throw "escapeSystemdExecArg only allows strings, paths, numbers and derivations";
-     in
--      replaceStrings [ "%" "$" ] [ "%%" "$$" ] (builtins.toJSON s);
-+      replaceStrings [ "%" "$" ] [ "%%" "$$" ] (toJSON s);
- 
-   # Quotes a list of arguments into a single string for use in a Exec*
-   # line.
-@@ -197,7 +232,7 @@ rec {
-                (attrNames secrets))
-     + "\n"
-     + "${pkgs.jq}/bin/jq >'${output}' "
--    + lib.escapeShellArg (stringOrDefault
-+    + escapeShellArg (stringOrDefault
-           (concatStringsSep
-             " | "
-             (imap1 (index: name: ''${name} = $ENV.secret${toString index}'')
-@@ -205,7 +240,7 @@ rec {
-           ".")
-     + ''
-        <<'EOF'
--      ${builtins.toJSON set}
-+      ${toJSON set}
-       EOF
-       (( ! $inherit_errexit_enabled )) && shopt -u inherit_errexit
-     '';
-@@ -222,9 +257,9 @@ rec {
-   */
-   removePackagesByName = packages: packagesToRemove:
-     let
--      namesToRemove = map lib.getName packagesToRemove;
-+      namesToRemove = map getName packagesToRemove;
-     in
--      lib.filter (x: !(builtins.elem (lib.getName x) namesToRemove)) packages;
-+      filter (x: !(elem (getName x) namesToRemove)) packages;
- 
-   systemdUtils = {
-     lib = import ./systemd-lib.nix { inherit lib config pkgs; };
+cloud-init has been broken since https://github.com/NixOS/nixpkgs/pull/294305
+
+this change updates the nixos patch for cloud-init to account for changes in upstream's `cloudinit.util` module
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299653
+base-commit: 4c731c3c34b5e79c68c6210c827097cb284b80ab

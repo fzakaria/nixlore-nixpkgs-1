@@ -1,179 +1,49 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "delta1" <delta1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] onthespot: fix build issue
-Date: Thu, 28 Mar 2024 13:38:41 +0000
-Message-ID: <299760.patch.5cf1df862d98@nixpkgs.nixlore.dev>
-In-Reply-To: <299760@nixpkgs.nixlore.dev>
-References: <299760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] blockstream-electrs: init at 0.4.1
+Date: Thu, 28 Mar 2024 13:39:50 +0000
+Message-ID: <299761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299760/commits/5cf1df862d98a0ae2863c23e90c37e6e5af02e89
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299761
+X-GitHub-Login: delta1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/onthespot/default.nix | 65 -------------------
- pkgs/by-name/on/onthespot/package.nix        | 67 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 67 insertions(+), 67 deletions(-)
- delete mode 100644 pkgs/applications/misc/onthespot/default.nix
- create mode 100644 pkgs/by-name/on/onthespot/package.nix
+## Description of changes
 
-diff --git a/pkgs/applications/misc/onthespot/default.nix b/pkgs/applications/misc/onthespot/default.nix
-deleted file mode 100644
-index 75ae769d33ff..000000000000
---- a/pkgs/applications/misc/onthespot/default.nix
-+++ /dev/null
-@@ -1,65 +0,0 @@
--{ lib
--, copyDesktopItems
--, fetchFromGitHub
--, makeDesktopItem
--, python3
--, wrapQtAppsHook
--}:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "onthespot";
--  version = "0.5";
--  format = "pyproject";
--
--  src = fetchFromGitHub {
--    owner = "casualsnek";
--    repo = "onthespot";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-VaJBNsT7uNOGY43GnzhUqDQNiPoFZcc2UaIfOKgkufg=";
--  };
--
--  nativeBuildInputs = with python3.pkgs; [
--    copyDesktopItems
--    pythonRelaxDepsHook
--    wrapQtAppsHook
--  ];
--
--  propagatedBuildInputs = with python3.pkgs; [
--    charset-normalizer
--    defusedxml
--    librespot
--    music-tag
--    packaging
--    pillow
--    protobuf
--    pyogg
--    pyqt5
--    pyqt5-sip
--    pyxdg
--    requests
--    setuptools
--    show-in-file-manager
--    urllib3
--    zeroconf
--  ];
--
--  pythonRemoveDeps = [
--    "PyQt5-Qt5"
--    "PyQt5-stubs"
--  ];
--
--  pythonRelaxDeps = true;
--
--  preFixup = ''
--    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
--  '';
--
--  meta = with lib; {
--    description = " QT based Spotify music downloader written in Python";
--    homepage = "https://github.com/casualsnek/onthespot";
--    changelog = "https://github.com/casualsnek/onthespot/releases/tag/v${version}";
--    license = licenses.gpl2Only;
--    maintainers = with maintainers; [ onny ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/by-name/on/onthespot/package.nix b/pkgs/by-name/on/onthespot/package.nix
-new file mode 100644
-index 000000000000..7e52d4892fa5
---- /dev/null
-+++ b/pkgs/by-name/on/onthespot/package.nix
-@@ -0,0 +1,67 @@
-+{ lib
-+, copyDesktopItems
-+, fetchFromGitHub
-+, makeDesktopItem
-+, python3
-+, libsForQt5
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "onthespot";
-+  version = "0.5";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "casualsnek";
-+    repo = "onthespot";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-VaJBNsT7uNOGY43GnzhUqDQNiPoFZcc2UaIfOKgkufg=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    copyDesktopItems
-+    pythonRelaxDepsHook
-+    libsForQt5.wrapQtAppsHook
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    charset-normalizer
-+    defusedxml
-+    librespot
-+    music-tag
-+    packaging
-+    pillow
-+    protobuf
-+    pyqt5
-+    pyqt5-sip
-+    pyxdg
-+    requests
-+    setuptools
-+    show-in-file-manager
-+    urllib3
-+    zeroconf
-+  ];
-+
-+  pythonRemoveDeps = [
-+    "PyQt5-Qt5"
-+    "PyQt5-stubs"
-+    # Doesn't seem to be used in the sources and causes
-+    # build issues
-+    "PyOgg"
-+  ];
-+
-+  pythonRelaxDeps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-+  meta = with lib; {
-+    description = " QT based Spotify music downloader written in Python";
-+    homepage = "https://github.com/casualsnek/onthespot";
-+    changelog = "https://github.com/casualsnek/onthespot/releases/tag/v${version}";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ onny ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4eb8ffd9795e..a4a98aa9642a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11378,8 +11378,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
--  onthespot = libsForQt5.callPackage ../applications/misc/onthespot { };
--
-   opencorsairlink = callPackage ../tools/misc/opencorsairlink { };
- 
-   openfpgaloader = callPackage ../development/embedded/fpga/openfpgaloader { };
+New package definition for the Blockstream fork of Electrs: https://github.com/Blockstream/electrs
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299761
+base-commit: c75551974d788cdc757cf8c58cbcad400cbdbed3

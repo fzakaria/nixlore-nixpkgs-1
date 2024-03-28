@@ -1,19 +1,32 @@
 From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xgcc
-Date: Thu, 28 Mar 2024 20:47:02 +0000
-Message-ID: <299240.c2026087171@nixpkgs.nixlore.dev>
-In-Reply-To: <299240@nixpkgs.nixlore.dev>
-References: <299240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flye: init at 2.9.3
+Date: Thu, 28 Mar 2024 20:56:43 +0000
+Message-ID: <299431.rc1543638986@nixpkgs.nixlore.dev>
+In-Reply-To: <299431.rc1540694432@nixpkgs.nixlore.dev>
+References: <299431@nixpkgs.nixlore.dev> <299431.rc1540694432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299240#issuecomment-2026087171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299431#discussion_r1543638986
 X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> OOM errors obviously break reproduciblity.
+> diff --git a/pkgs/by-name/fl/flye/package.nix b/pkgs/by-name/fl/flye/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    zlib
+> +    curl
+> +    libdeflate
+> +  ];
+> +
+> +  preConfigure = ''
+> +    substituteInPlace flye/polishing/alignment.py \
+> +      --replace "/bin/bash" "${bash}/bin/bash"
 
-i'm not sure if i agree.  there's lots of external factors that can cause a build to fail (hard drive corruption, running out of disk space, power outages, the user pressing ^C), i'm not sure that makes a build not reproducible (it's not like these are somehow causing a different output to be produced).
+1. `patchShebang` does not seem to exist.  i assume you mean `patchShebangs`?
+2. `patchShebangs` certainly does not do the same thing as `substitueInPlace`.  both modify files in place, but the nature of those modifications are completely different.
 
-it is a somewhat unclear error message, and you could try opening an issue in [nix](https://github.com/NixOS/nix) about that, although i'm not sure if there's an easy way to detect OOM errors, short of parsing the kernel logs.
+`patchShebangs` only patches lines that start with `#!`, whereas `substituteInPlace` only performs the replacements you tell it to.
+
+also, `patchShebangs` is run by default as part of fixupPhase.

@@ -1,50 +1,60 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] toml11: 3.7.1 -> 3.8.1
-Date: Thu, 28 Mar 2024 01:40:03 +0000
-Message-ID: <299625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] toml11: 3.7.1 -> 3.8.1
+Date: Thu, 28 Mar 2024 01:40:04 +0000
+Message-ID: <299625.patch.fcda9896c097@nixpkgs.nixlore.dev>
+In-Reply-To: <299625@nixpkgs.nixlore.dev>
+References: <299625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299625/commits/fcda9896c0973ab2b46bf0b437a8583491b1f0f9
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/ToruNiina/toml11/releases/tag/v3.8.0
 https://github.com/ToruNiina/toml11/releases/tag/v3.8.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/toml11/default.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299625
-base-commit: c6bad4895aa098ff7b97643d42939954e2f156e2
+diff --git a/pkgs/development/libraries/toml11/default.nix b/pkgs/development/libraries/toml11/default.nix
+index 641b72aa1e8c..e0190c2abf26 100644
+--- a/pkgs/development/libraries/toml11/default.nix
++++ b/pkgs/development/libraries/toml11/default.nix
+@@ -1,20 +1,33 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "toml11";
+-  version = "3.7.1";
++  version = "3.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ToruNiina";
+     repo = "toml11";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-HnhXBvIjo1JXhp+hUQvjs83t5IBVbNN6o3ZGhB4WESQ=";
++    hash = "sha256-XgpsCv38J9k8Tsq71UdZpuhaVHK3/60IQycs9CeLssA=";
+   };
+ 
++  patches = [
++    # remove the requirement of setting CXX_STANDARD -- see https://github.com/ToruNiina/toml11/issues/241
++    # (couldn't apply the commit that closed that issue because it came right after a cmake refactor,
++    # so revert the commit that introduced the problematic behavior instead)
++    (fetchpatch {
++      name = "remove-cxx-standard-requirement.patch";
++      url = "https://github.com/ToruNiina/toml11/commit/4c4e82866ecd042856b7123a83f80c0ad80a5e13.patch";
++      revert = true;
++      hash = "sha256-G+B4GibUvpSwosKxUa8UtQ6h3wNXAHnZySPkQoXGSTI=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];

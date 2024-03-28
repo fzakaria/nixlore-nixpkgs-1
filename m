@@ -1,66 +1,148 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cmake: add __structuredAttrs support to setup hooks
-Date: Thu, 28 Mar 2024 01:25:55 +0000
-Message-ID: <299622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cmake: setup-hook.sh: support __structuredAttrs
+Date: Thu, 28 Mar 2024 01:25:56 +0000
+Message-ID: <299622.patch.fb17a15f589c@nixpkgs.nixlore.dev>
+In-Reply-To: <299622@nixpkgs.nixlore.dev>
+References: <299622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622/commits/fb17a15f589c78c6c7766bd85938ba988b06b2f3
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Fix cmakeFlags when __structuredAttrs = true is specified.
 
-### Summary
+Support specifying CMake -D flags through attributes cmakeDFlagAttrs and
+cmakeDFlagAttrsEval.
 
-Provide structural attributes support to the setup hooks of CMake and lint them with ShelllCheck.
-
-Fix #289037.
-
-~### New interface~
-
-~Provide interface to structurally specify CMake `-D` flags, i.e. `cmakeDFlagAttrs` and `cmakeDFlagEvalAttrs`. Not only can it be specified by phases/hooks run before `cmakeConfigurePhase`, but also as Nix Language attributes when `__structuralAttrs = true`.~
-
-Update: The interface change is hold back here, and will be discussed in a subsequent PR.
-
-### ~Questions~
-
-- ~Naming.~
-    - ~Any suggestions to the new names `cmakeDFlagAttrs` and `cmakeDFlagEvalAttrs`?~
-- ~Boolean and non-string type management.~
-    - ~Should we allow boolean and other non-string type when `cmakeDFlagAttrs` is used inside the Nix Language expression? That would be quite convenient in Nix expression level, but require an extra layer of conversion. This PR currently doesn't provide such support.~
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Support specifying CMake backend through attribute cmakeBackend.
 ---
+ pkgs/by-name/cm/cmake/setup-hook.sh | 69 +++++++++++++++++------------
+ 1 file changed, 41 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299622
-base-commit: 110176fad4e8512ffe1d3de9afb14d872b4f8fcf
+diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
+index b28ed42b6896..da22a387a72b 100755
+--- a/pkgs/by-name/cm/cmake/setup-hook.sh
++++ b/pkgs/by-name/cm/cmake/setup-hook.sh
+@@ -35,8 +35,17 @@ cmakeConfigurePhase() {
+         : ${cmakeDir:=.}
+     fi
+ 
++    declare -ga cmakeFlagsArray
++
++    if [[ -n "${__structuredAttrs-}" ]]; then
++      cmakeFlagsArray=("${cmakeFlags[@]}" "${cmakeFlagsArray[@]}")
++    else
++      # shellcheck disable=SC2206
++      cmakeFlagsArray=($cmakeFlags "${cmakeFlagsArray[@]}")
++    fi
++
+     if [ -z "${dontAddPrefix-}" ]; then
+-        cmakeFlags="-DCMAKE_INSTALL_PREFIX=$prefix $cmakeFlags"
++        cmakeFlagsArray=("-DCMAKE_INSTALL_PREFIX=$prefix" "${cmakeFlagsArray[@]}")
+     fi
+ 
+     # We should set the proper `CMAKE_SYSTEM_NAME`.
+@@ -45,21 +54,21 @@ cmakeConfigurePhase() {
+     # Unfortunately cmake seems to expect absolute paths for ar, ranlib, and
+     # strip. Otherwise they are taken to be relative to the source root of the
+     # package being built.
+-    cmakeFlags="-DCMAKE_CXX_COMPILER=$CXX $cmakeFlags"
+-    cmakeFlags="-DCMAKE_C_COMPILER=$CC $cmakeFlags"
+-    cmakeFlags="-DCMAKE_AR=$(command -v $AR) $cmakeFlags"
+-    cmakeFlags="-DCMAKE_RANLIB=$(command -v $RANLIB) $cmakeFlags"
+-    cmakeFlags="-DCMAKE_STRIP=$(command -v $STRIP) $cmakeFlags"
++    cmakeFlagsArray=("-DCMAKE_CXX_COMPILER=$CXX" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_C_COMPILER=$CC" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_AR=$(command -v "$AR")" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_RANLIB=$(command -v "$RANLIB")" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_STRIP=$(command -v "$STRIP")" "${cmakeFlagsArray[@]}")
+ 
+     # on macOS we want to prefer Unix-style headers to Frameworks
+     # because we usually do not package the framework
+-    cmakeFlags="-DCMAKE_FIND_FRAMEWORK=LAST $cmakeFlags"
++    cmakeFlagsArray=("-DCMAKE_FIND_FRAMEWORK=LAST" "${cmakeFlagsArray[@]}")
+ 
+     # we never want to use the global macOS SDK
+-    cmakeFlags="-DCMAKE_OSX_SYSROOT= $cmakeFlags"
++    cmakeFlagsArray=("-DCMAKE_OSX_SYSROOT=" "${cmakeFlagsArray[@]}")
+ 
+     # correctly detect our clang compiler
+-    cmakeFlags="-DCMAKE_POLICY_DEFAULT_CMP0025=NEW $cmakeFlags"
++    cmakeFlagsArray=("-DCMAKE_POLICY_DEFAULT_CMP0025=NEW" "${cmakeFlagsArray[@]}")
+ 
+     # This installs shared libraries with a fully-specified install
+     # name. By default, cmake installs shared libraries with just the
+@@ -68,7 +77,7 @@ cmakeConfigurePhase() {
+     # libraries are in a system path or in the same directory as the
+     # executable. This flag makes the shared library accessible from its
+     # nix/store directory.
+-    cmakeFlags="-DCMAKE_INSTALL_NAME_DIR=${!outputLib}/lib $cmakeFlags"
++    cmakeFlagsArray=("-DCMAKE_INSTALL_NAME_DIR=${!outputLib}/lib" "${cmakeFlagsArray[@]}")
+ 
+     # The docdir flag needs to include PROJECT_NAME as per GNU guidelines,
+     # try to extract it from CMakeLists.txt.
+@@ -91,39 +100,43 @@ cmakeConfigurePhase() {
+     # This ensures correct paths with multiple output derivations
+     # It requires the project to use variables from GNUInstallDirs module
+     # https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html
+-    cmakeFlags="-DCMAKE_INSTALL_BINDIR=${!outputBin}/bin $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_SBINDIR=${!outputBin}/sbin $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_INCLUDEDIR=${!outputInclude}/include $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_OLDINCLUDEDIR=${!outputInclude}/include $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_MANDIR=${!outputMan}/share/man $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_INFODIR=${!outputInfo}/share/info $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_DOCDIR=${!outputDoc}/share/doc/${shareDocName} $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_LIBDIR=${!outputLib}/lib $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_LIBEXECDIR=${!outputLib}/libexec $cmakeFlags"
+-    cmakeFlags="-DCMAKE_INSTALL_LOCALEDIR=${!outputLib}/share/locale $cmakeFlags"
++    cmakeFlagsArray=("-DCMAKE_INSTALL_BINDIR=${!outputBin}/bin" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_INSTALL_SBINDIR=${!outputBin}/sbin" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_INSTALL_INCLUDEDIR=${!outputInclude}/include" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_INSTALL_OLDINCLUDEDIR=${!outputInclude}/include" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_INSTALL_MANDIR=${!outputMan}/share/man" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_INSTALL_INFODIR=${!outputInfo}/share/info" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_INSTALL_DOCDIR=${!outputDoc}/share/doc/${shareDocName}" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_INSTALL_LIBDIR=${!outputLib}/lib" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_INSTALL_LIBEXECDIR=${!outputLib}/libexec" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_INSTALL_LOCALEDIR=${!outputLib}/share/locale" "${cmakeFlagsArray[@]}")
+ 
+     # Don’t build tests when doCheck = false
+     if [ -z "${doCheck-}" ]; then
+-        cmakeFlags="-DBUILD_TESTING=OFF $cmakeFlags"
++        cmakeFlagsArray=("-DBUILD_TESTING=OFF" "${cmakeFlagsArray[@]}")
+     fi
+ 
+     # Always build Release, to ensure optimisation flags
+-    cmakeFlags="-DCMAKE_BUILD_TYPE=${cmakeBuildType:-Release} $cmakeFlags"
++    cmakeFlagsArray=("-DCMAKE_BUILD_TYPE=${cmakeBuildType:-Release}" "${cmakeFlagsArray[@]}")
+ 
+     # Disable user package registry to avoid potential side effects
+     # and unecessary attempts to access non-existent home folder
+     # https://cmake.org/cmake/help/latest/manual/cmake-packages.7.html#disabling-the-package-registry
+-    cmakeFlags="-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON $cmakeFlags"
+-    cmakeFlags="-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF $cmakeFlags"
+-    cmakeFlags="-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF $cmakeFlags"
++    cmakeFlagsArray=("-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF" "${cmakeFlagsArray[@]}")
++    cmakeFlagsArray=("-DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF" "${cmakeFlagsArray[@]}")
+ 
+     if [ "${buildPhase-}" = ninjaBuildPhase ]; then
+-        cmakeFlags="-GNinja $cmakeFlags"
++        : "${cmakeBackend:="Ninja"}"
++    fi
++
++    if [[ -n "${cmakeBackend-}" ]]; then
++        cmakeFlagsArray=("-G$cmakeBackend" "${cmakeFlagsArray[@]}")
+     fi
+ 
+-    echo "cmake flags: $cmakeFlags ${cmakeFlagsArray[@]}"
++    echoCmd "cmake flags" "${cmakeFlagsArray[@]}"
+ 
+-    cmake "$cmakeDir" $cmakeFlags "${cmakeFlagsArray[@]}"
++    cmake "$cmakeDir" "${cmakeFlagsArray[@]}"
+ 
+     if ! [[ -v enableParallelBuilding ]]; then
+         enableParallelBuilding=1

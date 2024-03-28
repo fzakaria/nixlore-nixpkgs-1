@@ -1,15 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Avoid top-level `with ...;` in `pkgs/development/node-packages`
-Date: Thu, 28 Mar 2024 08:41:46 +0000
-Message-ID: <299236.c2024678987@nixpkgs.nixlore.dev>
-In-Reply-To: <299236@nixpkgs.nixlore.dev>
-References: <299236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pyleri: 1.4.2 -> 1.4.3
+Date: Thu, 28 Mar 2024 08:41:58 +0000
+Message-ID: <299226.r1965492033@nixpkgs.nixlore.dev>
+In-Reply-To: <299226@nixpkgs.nixlore.dev>
+References: <299226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299236#issuecomment-2024678987
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299226#pullrequestreview-1965492033
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least it's explicit now. But that's again a case for pinging code owners!
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

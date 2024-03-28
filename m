@@ -1,17 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.85.1 -> 1.87.1
-Date: Thu, 28 Mar 2024 19:18:37 +0000
-Message-ID: <298305.c2025935742@nixpkgs.nixlore.dev>
-In-Reply-To: <298305@nixpkgs.nixlore.dev>
-References: <298305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jibri: 8.0-160-g5af7dd7 -> 8.0-169-g1258814
+Date: Thu, 28 Mar 2024 20:52:36 +0000
+Message-ID: <298387.merged.1711659156@nixpkgs.nixlore.dev>
+In-Reply-To: <298387@nixpkgs.nixlore.dev>
+References: <298387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298305#issuecomment-2025935742
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298387
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Are you OK reverting it ?
-
-Yes, it's fine to revert it. Sorry about that!
+Merged into master as c6d803b6cde63b782903b87810fb2ac7bfd9e58d.

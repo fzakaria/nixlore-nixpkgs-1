@@ -1,16 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vzic: init at 0-unstable-2024-06-04
-Date: Thu, 28 Mar 2024 11:29:15 +0000
-Message-ID: <299093.c2024961577@nixpkgs.nixlore.dev>
-In-Reply-To: <299093@nixpkgs.nixlore.dev>
-References: <299093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-23.11] python310: 3.10.13 -> 3.10.14
+Date: Thu, 28 Mar 2024 12:08:45 +0000
+Message-ID: <299125.merged.1711627725@nixpkgs.nixlore.dev>
+In-Reply-To: <299125@nixpkgs.nixlore.dev>
+References: <299125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299093#issuecomment-2024961577
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299125
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libical/vzic/blob/master/LICENSE.txt
-Solved license problem.
+Merged into staging-23.11 as ad23d2382188ad61b7882a2a99798501f782e189.

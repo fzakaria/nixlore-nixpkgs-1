@@ -1,27 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: CUDA reformat with `nixfmt-rfc-style`
-Date: Thu, 28 Mar 2024 08:41:05 +0000
-Message-ID: <299578.rc1542519353@nixpkgs.nixlore.dev>
-In-Reply-To: <299578.rc1542347789@nixpkgs.nixlore.dev>
-References: <299578@nixpkgs.nixlore.dev> <299578.rc1542347789@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
+Date: Thu, 28 Mar 2024 08:42:15 +0000
+Message-ID: <299606.c2024679660@nixpkgs.nixlore.dev>
+In-Reply-To: <299606@nixpkgs.nixlore.dev>
+References: <299606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578#discussion_r1542519353
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2024679660
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-cuda-formatted.yml b/.github/workflows/check-cuda-formatted.yml
-> @@ -0,0 +1,36 @@
-> [...]
-> +name: Check that CUDA files are formatted
-> +
-> +on:
-> +  pull_request_target:
-> +    paths:
-> +      - pkgs/development/cuda-modules/**.nix
-> +      - pkgs/test/cuda/**.nix
-> +      - pkgs/top-level/cuda-packages.nix
-
-I'd say maybe yes, but also this should probably be factored out into a separate PR then
+How does rustc determine which strip to use when cross compiling?

@@ -1,49 +1,53 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresql: add extensionCheck helper
-Date: Thu, 28 Mar 2024 13:15:48 +0000
-Message-ID: <299756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postgresql: add lightweight extensionCheck helper
+Date: Thu, 28 Mar 2024 13:15:49 +0000
+Message-ID: <299756.patch.b69d0b2decc5@nixpkgs.nixlore.dev>
+In-Reply-To: <299756@nixpkgs.nixlore.dev>
+References: <299756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299756/commits/b69d0b2decc5ec0c6843d2a64fe8d490262b2230
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-We could use this helper to validate whether a extension is usable, since a NixOS test might be overkill.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We could use this helper to validate whether a extension is usable.
 ---
+ pkgs/servers/sql/postgresql/generic.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299756
-base-commit: c3e603e788171c64c4f1a0a7901c860fbcd13f0c
+diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+index 7f9e561f877b..8382122667f1 100644
+--- a/pkgs/servers/sql/postgresql/generic.nix
++++ b/pkgs/servers/sql/postgresql/generic.nix
+@@ -5,6 +5,7 @@ let
+       { stdenv, lib, fetchurl, makeWrapper, fetchpatch
+       , glibc, zlib, readline, openssl, icu, lz4, zstd, systemd, libossp_uuid
+       , pkg-config, libxml2, tzdata, libkrb5, substituteAll, darwin
++      , stdenvNoCC, postgresqlTestHook
+       , linux-pam
+ 
+       # This is important to obtain a version of `libpq` that does not depend on systemd.
+@@ -242,6 +243,21 @@ let
+               inherit rustc cargo;
+             };
+           };
++          extensionCheck = { sql, postgresqlPackage, ... }@extraArgs: stdenvNoCC.mkDerivation ({
++            inherit sql;
++            name = "postgresql-extension-check";
++            dontUnpack = true;
++            doCheck = true;
++            nativeCheckInputs = [ postgresqlTestHook postgresqlPackage ];
++            failureHook = "postgresqlStop";
++            passAsFile = [ "sql" ];
++            checkPhase = ''
++              runHook preCheck
++              psql -a -v ON_ERROR_STOP=1 -f $sqlPath
++              runHook postCheck
++            '';
++            installPhase = "touch $out";
++          } // extraArgs);
+         };
+         newSelf = self // scope;
+         newSuper = { callPackage = newScope (scope // this.pkgs); };

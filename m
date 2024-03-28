@@ -1,15 +1,15 @@
 From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] Merge pull request #316613 from fabaff/metasploit-bump
-Date: Thu, 28 Mar 2024 20:41:13 +0000
-Message-ID: <299830.patch.177c9eddadc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] Merge pull request #316421 from markuskowa/upd-rdma-core
+Date: Thu, 28 Mar 2024 20:41:14 +0000
+Message-ID: <299830.patch.3b70d65c093b@nixpkgs.nixlore.dev>
 In-Reply-To: <299830@nixpkgs.nixlore.dev>
 References: <299830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830/commits/177c9eddadc6abbaf62a19c90cc27a9fcde08e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830/commits/3b70d65c093b9d4de6404593118a0c047d1a26f3
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 177c9eddadc6abbaf62a19c90cc27a9fcde08e2d is a merge and has no patch of its own.]
+[nixlore: commit 3b70d65c093b9d4de6404593118a0c047d1a26f3 is a merge and has no patch of its own.]

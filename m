@@ -1,62 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] python311Packages.pyvex: 9.2.93 -> 9.2.96
-Date: Thu, 28 Mar 2024 22:53:16 +0000
-Message-ID: <299858.patch.b3922bf9a89c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] python311Packages.cle: 9.2.84 -> 9.2.96
+Date: Thu, 28 Mar 2024 22:53:17 +0000
+Message-ID: <299858.patch.c2706010acdb@nixpkgs.nixlore.dev>
 In-Reply-To: <299858@nixpkgs.nixlore.dev>
 References: <299858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299858/commits/b3922bf9a89cdfd6811e3285cf292f8a7ce7acbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299858/commits/c2706010acdbb4962e8b48a3d18c817d8447aae7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.84...v9.2.96
 ---
- pkgs/development/python-modules/pyvex/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/cle/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index 1e51c7693830..9a3f6d00dc6e 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -1,11 +1,9 @@
+diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
+index 75209568d84e..df4594f76170 100644
+--- a/pkgs/development/python-modules/cle/default.nix
++++ b/pkgs/development/python-modules/cle/default.nix
+@@ -1,4 +1,5 @@
  { lib
- , stdenv
--, archinfo
- , bitstring
++, archinfo
  , buildPythonPackage
  , cffi
- , fetchPypi
--, future
- , pycparser
- , pythonOlder
- , setuptools
-@@ -13,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyvex";
--  version = "9.2.93";
-+  version = "9.2.96";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-44F1EE8TRsmYRnMNQakxIaFdAuZKpHIDsq+M1cK/pQk=";
-+    hash = "sha256-60aOAm7eUlYHTCqIILz4l0oF1jvttDZUs4jSrF5+IJI=";
-   };
- 
-   build-system = [
-@@ -28,10 +26,8 @@ buildPythonPackage rec {
+ , fetchFromGitHub
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
    ];
  
    dependencies = [
--    archinfo
-     bitstring
++    archinfo
      cffi
--    future
-     pycparser
-   ];
- 
+     minidump
+     pefile

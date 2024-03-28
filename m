@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.llamaindex-py-client: 0.1.13 -> 0.1.15
-Date: Thu, 28 Mar 2024 09:31:04 +0000
-Message-ID: <299705.patch.4db1e94d1912@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.llama-index-program-openai: 0.1.4 -> 0.1.5
+Date: Thu, 28 Mar 2024 09:31:05 +0000
+Message-ID: <299705.patch.dbd37ff84281@nixpkgs.nixlore.dev>
 In-Reply-To: <299705@nixpkgs.nixlore.dev>
 References: <299705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299705/commits/4db1e94d1912755a03df8bfd16c0bcfe02a6a2db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299705/commits/dbd37ff842819556b4cf4a4138a91df107ab0c66
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llamaindex-py-client/default.nix           | 4 ++--
+ .../python-modules/llama-index-program-openai/default.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llamaindex-py-client/default.nix b/pkgs/development/python-modules/llamaindex-py-client/default.nix
-index d46e070c9517..fb0cb4ad58ad 100644
---- a/pkgs/development/python-modules/llamaindex-py-client/default.nix
-+++ b/pkgs/development/python-modules/llamaindex-py-client/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-program-openai/default.nix b/pkgs/development/python-modules/llama-index-program-openai/default.nix
+index 6e851fcf9f88..70640d4a4bbe 100644
+--- a/pkgs/development/python-modules/llama-index-program-openai/default.nix
++++ b/pkgs/development/python-modules/llama-index-program-openai/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "llamaindex-py-client";
--  version = "0.1.13";
-+  version = "0.1.15";
+   pname = "llama-index-program-openai";
+-  version = "0.1.4";
++  version = "0.1.5";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llamaindex_py_client";
+     pname = "llama_index_program_openai";
      inherit version;
--    hash = "sha256-O9m0Ne4KeBceukEt6lZ02BPrW/NuV308fH6Q7cVJANk=";
-+    hash = "sha256-x84mhVupdhU7tAFXw8GUIjxrdReZNbmI3UvWo/6Dqss=";
+-    hash = "sha256-Vz6Zot0WrTyvOCyKso0awQ6yVxvJSB2EptiYBq1qpdQ=";
++    hash = "sha256-wzqi0odq0P8fmip1XU59SRckCEfQF057LQuEdEmbtwA=";
    };
  
-   nativeBuildInputs = [
+   pythonRelaxDeps = [

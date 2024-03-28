@@ -1,31 +1,25 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] rocmPackages: extend ISA compatibility
-Date: Thu, 28 Mar 2024 14:09:51 +0000
-Message-ID: <298388.c2025277448@nixpkgs.nixlore.dev>
-In-Reply-To: <298388@nixpkgs.nixlore.dev>
-References: <298388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
+Date: Thu, 28 Mar 2024 15:49:30 +0000
+Message-ID: <298149.rc1543204606@nixpkgs.nixlore.dev>
+In-Reply-To: <298149.rc1536848464@nixpkgs.nixlore.dev>
+References: <298149@nixpkgs.nixlore.dev> <298149.rc1536848464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298388#issuecomment-2025277448
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149#discussion_r1543204606
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Quick question: I want to test rocBLAS through llama.cpp. How do I build a `llama-cpp` that has `rocmSupport` set to `true`?
+> diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
+> @@ -0,0 +1,46 @@
+> +{ lib
+> +, stdenv
+> +, fetchurl
+> +, makeWrapper
+> +, jre
 
-Should be `llama-cpp.override { rocmSupport = true; }`.
+I still prefer `jdk`, since Java 9, Java no longer ships a separate JRE package, and `jre` is just an alias.
 
-That works as part of some shell or system config. I don't know by without looking it up myself how to do it directly on the command line.
-If you do not want touch some file to do this, you can also use the `nix repl`:
-
-```
-~/nixpkgs (fix-torch-with-rocm) [1]> nix repl
-Welcome to Nix 2.18.1. Type :? for help.
-
-nix-repl> :lf .
-nix-repl> legacyPackages.x86_64-linux.llama-cpp.override { rocmSupport = true; }
-«derivation /nix/store/p3743v86jviafpvgi53nwrs2bc3gzppn-llama-cpp-2481.drv»
-
-nix-repl> :b legacyPackages.x86_64-linux.llama-cpp.override { rocmSupport = true; }
-```
+About `jre_minimal`, my opinion is that it makes a lot of sense when you deploy your application, build a container, etc, but not as a dependency of a derivation on nixpkgs.

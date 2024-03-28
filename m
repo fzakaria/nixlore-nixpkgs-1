@@ -1,15 +1,27 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veilid: 0.2.5 -> 0.3.0
-Date: Thu, 28 Mar 2024 12:37:30 +0000
-Message-ID: <299644.c2025084993@nixpkgs.nixlore.dev>
-In-Reply-To: <299644@nixpkgs.nixlore.dev>
-References: <299644@nixpkgs.nixlore.dev>
+Subject: Package request: prettier-plugin-svelte
+Date: Thu, 28 Mar 2024 12:46:49 +0000
+Message-ID: <299747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299644#issuecomment-2025084993
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299747
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, it seems to respect `NO_COLOR` now \o/
+**Project description**
+
+Same as the other prettier plugins, but for svelte.
+
+https://github.com/sveltejs/prettier-plugin-svelte
+
+**Metadata**
+
+* homepage URL: https://github.com/sveltejs/prettier-plugin-svelte
+* source URL: https://github.com/sveltejs/prettier-plugin-svelte
+* license: mit
+* platforms: node
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299747

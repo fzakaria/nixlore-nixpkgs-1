@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python311Packages.mypy-boto3-*: updates
-Date: Thu, 28 Mar 2024 18:05:34 +0000
-Message-ID: <299741.merged.1711649134@nixpkgs.nixlore.dev>
-In-Reply-To: <299741@nixpkgs.nixlore.dev>
-References: <299741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elm: refactor file structure
+Date: Thu, 28 Mar 2024 18:06:44 +0000
+Message-ID: <299780.rc1543411045@nixpkgs.nixlore.dev>
+In-Reply-To: <299780.rc1543328370@nixpkgs.nixlore.dev>
+References: <299780@nixpkgs.nixlore.dev> <299780.rc1543328370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299741
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299780#discussion_r1543411045
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc061915ac2cf395e4d1f021cb565f495edfa24a.
+> diff --git a/pkgs/development/compilers/elm/packages/ghc8_10/elm-instrument/default.nix b/pkgs/development/compilers/elm/packages/ghc8_10/elm-instrument/default.nix
+> @@ -37,7 +27,7 @@ mkDerivation {
+>      quickcheck-io split tasty tasty-golden tasty-hunit tasty-quickcheck
+>      text
+>    ];
+> -  homepage = "https://elm-lang.org";
+> +  homepage = "http://elm-lang.org";
+
+Cabal2nix generated it like this. But don't worry, we're overriding this in a later stage, with the real project's url.

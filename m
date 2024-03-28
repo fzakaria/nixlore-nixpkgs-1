@@ -1,15 +1,29 @@
-From: "theotheroracle" <theotheroracle@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: stl-thumb-kde
-Date: Wed, 27 Mar 2024 20:42:19 +0000
-Message-ID: <295436.closed.1711572139@nixpkgs.nixlore.dev>
-In-Reply-To: <295436@nixpkgs.nixlore.dev>
-References: <295436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.spylls: init at 0.1.5
+Date: Thu, 28 Mar 2024 00:03:42 +0000
+Message-ID: <295371.rc1542166538@nixpkgs.nixlore.dev>
+In-Reply-To: <295371.patch.8ef04d05a005@nixpkgs.nixlore.dev>
+References: <295371@nixpkgs.nixlore.dev> <295371.patch.8ef04d05a005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295436
-X-GitHub-Login: theotheroracle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295371#discussion_r1542166538
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/spylls/default.nix b/pkgs/development/python-modules/spylls/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    pytest # hack for fix error: `pytest not installed`
+> +    pythonRelaxDepsHook
+> +  ];
+> +
+> +  pythonRelaxDeps = [
+> +    "pytest"
+> +  ];
+> +
+
+```suggestion
+```
+I can't reproduce such an error.

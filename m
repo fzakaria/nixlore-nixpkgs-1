@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openssh: put tests into passthru
-Date: Wed, 27 Mar 2024 21:28:09 +0000
-Message-ID: <277579.c2024021864@nixpkgs.nixlore.dev>
+Date: Thu, 28 Mar 2024 09:17:21 +0000
+Message-ID: <277579.c2024736532@nixpkgs.nixlore.dev>
 In-Reply-To: <277579@nixpkgs.nixlore.dev>
 References: <277579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277579#issuecomment-2024021864
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277579#issuecomment-2024736532
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> this feedback ^^ needs to be addressed.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1559
+I guess the solution is to explicitly add the openssh tests to a hydra jobset. I don't know much about hydra though. Any pointers would be appreciated.

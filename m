@@ -1,13 +1,13 @@
-From: "hcsch" <hcsch@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add breaking change in PipeWire/WirePlumber configuration
-Date: Thu, 28 Mar 2024 17:19:05 +0000
-Message-ID: <293248.closed.1711646345@nixpkgs.nixlore.dev>
-In-Reply-To: <293248@nixpkgs.nixlore.dev>
-References: <293248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.12
+Date: Thu, 28 Mar 2024 20:33:17 +0000
+Message-ID: <293058.closed.1711657997@nixpkgs.nixlore.dev>
+In-Reply-To: <293058@nixpkgs.nixlore.dev>
+References: <293058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293248
-X-GitHub-Login: hcsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293058
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

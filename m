@@ -1,48 +1,76 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "melvyn" <melvyn2@dnsense.pub>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{xdis,uncompyle6}: bump to latest to support python 3.12
-Date: Thu, 28 Mar 2024 05:15:39 +0000
-Message-ID: <299654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.xdis: 6.0.5 -> 6.1.0
+Date: Thu, 28 Mar 2024 05:15:40 +0000
+Message-ID: <299654.patch.299123370f45@nixpkgs.nixlore.dev>
+In-Reply-To: <299654@nixpkgs.nixlore.dev>
+References: <299654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299654/commits/299123370f45fb519171005d95ba75e3c83d9058
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- xdis: 6.1.0 provides support for python bytecode and runtime up to 3.12
-- uncompyle6: 3.9.1 provides support for python runtime up to 3.12, and bytecode up to 3.8
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/xdis/default.nix           | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299654
-base-commit: 3140b28fe3653ab20c1bd8f7186411b94484f066
+diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+index 9f5d40248c7c..5fa4cd18fcfa 100644
+--- a/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/xdis/default.nix
+@@ -11,25 +11,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "xdis";
+-  version = "6.0.5";
++  version = "6.1.0";
+   format = "setuptools";
+ 
+-  # No support for Python 3.11, https://github.com/rocky/python-xdis/issues/98
+-  disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "rocky";
+     repo = "python-xdis";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-3mL0EuPHF/dithovrYvMjweYGwGhrN75N9MRfLjNC34=";
++    hash = "sha256-KgKTO99T2/be1sBs5rY3Oy7/Yl9WGgdG3hqqkZ7D7ZY=";
+   };
+ 
+-  postPatch = ''
+-    # Our Python release is not in the test matrix
+-    substituteInPlace xdis/magics.py \
+-      --replace "3.10.4" "3.10.5 3.10.6 3.10.7 3.10.8 3.10.10 3.10.11 3.10.12 3.10.13 3.10.14"
+-  '';
+-
+   propagatedBuildInputs = [
+     click
+     six
+@@ -43,15 +36,19 @@ buildPythonPackage rec {
+     "xdis"
+   ];
+ 
+-  # import file mismatch:
+-  # imported module 'test_disasm' has this __file__ attribute:
+-  #   /build/source/pytest/test_disasm.py
+-  # which is not the same as the test file we want to collect:
+-  #   /build/source/test_unit/test_disasm.py
+   disabledTestPaths = [
++    # import file mismatch:
++    # imported module 'test_disasm' has this __file__ attribute:
++    #   /build/source/pytest/test_disasm.py
++    # which is not the same as the test file we want to collect:
++    #   /build/source/test_unit/test_disasm.py
+     "test_unit/test_disasm.py"
++
++    # Doesn't run on non-2.7 but has global-level mis-import
++    "test_unit/test_dis27.py"
+   ];
+ 
++
+   disabledTests = [
+     # AssertionError: events did not match expectation
+     "test_big_linenos"

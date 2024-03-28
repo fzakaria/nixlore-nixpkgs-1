@@ -1,109 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] python312Packages.nebula3-python: init at 3.5.0
-Date: Thu, 28 Mar 2024 14:36:05 +0000
-Message-ID: <299768.patch.49c1c82fd8ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] python312Packages.llama-index-graph-stores-nebula: init at 0.1.2
+Date: Thu, 28 Mar 2024 14:36:06 +0000
+Message-ID: <299768.patch.e1fd64f4e8a7@nixpkgs.nixlore.dev>
 In-Reply-To: <299768@nixpkgs.nixlore.dev>
 References: <299768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299768/commits/49c1c82fd8ca32975eb553acc8d7ca25608c6955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299768/commits/e1fd64f4e8a7d149972b31d09b20b0bad4de82ea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Client API of Nebula Graph in Python
-
-https://github.com/vesoft-inc/nebula-python
 ---
- .../python-modules/nebula3-python/default.nix | 67 +++++++++++++++++++
+ .../default.nix                               | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/development/python-modules/nebula3-python/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llama-index-graph-stores-nebula/default.nix
 
-diff --git a/pkgs/development/python-modules/nebula3-python/default.nix b/pkgs/development/python-modules/nebula3-python/default.nix
+diff --git a/pkgs/development/python-modules/llama-index-graph-stores-nebula/default.nix b/pkgs/development/python-modules/llama-index-graph-stores-nebula/default.nix
 new file mode 100644
-index 000000000000..c352f732ef20
+index 000000000000..783ace83f656
 --- /dev/null
-+++ b/pkgs/development/python-modules/nebula3-python/default.nix
-@@ -0,0 +1,67 @@
++++ b/pkgs/development/python-modules/llama-index-graph-stores-nebula/default.nix
+@@ -0,0 +1,42 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pdm-backend
-+, future
-+, httplib2
++, fetchPypi
++, llama-index-core
++, nebula3-python
++, poetry-core
 +, pythonOlder
-+, pytz
-+, pytestCheckHook
-+, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nebula3-python";
-+  version = "3.5.0";
++  pname = "llama-index-graph-stores-nebula";
++  version = "0.1.2";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "vesoft-inc";
-+    repo = "nebula-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-T9lZVYov6tQ8QRM2QtOGyolHk3O5FSb3xq70nS2Rr6c=";
++  src = fetchPypi {
++    pname = "llama_index_graph_stores_nebula";
++    inherit version;
++    hash = "sha256-Xb/0ogj2NlGV4MGC9Be54d/JfalT40jtAe6LOPO1u/8=";
 +  };
 +
 +  build-system = [
-+    pdm-backend
++    poetry-core
 +  ];
 +
 +  dependencies = [
-+    future
-+    httplib2
-+    pytz
-+    six
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++    llama-index-core
++    nebula3-python
 +  ];
 +
 +  pythonImportsCheck = [
-+    "nebula3"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Tests require a running thrift instance
-+    "tests/test_connection.py"
-+    "tests/test_data_from_server.py"
-+    "tests/test_graph_storage_client.py"
-+    "tests/test_meta_cache.py"
-+    "tests/test_parameter.py"
-+    "tests/test_pool.py"
-+    "tests/test_session.py"
-+    "tests/test_session_pool.py"
-+    "tests/test_ssl_connection.py"
-+    "tests/test_ssl_pool.py"
++    "llama_index.graph_stores.nebula"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Client API of Nebula Graph in Python";
-+    homepage = "https://github.com/vesoft-inc/nebula-python";
-+    changelog = "https://github.com/vesoft-inc/nebula-python/blob/${version}/CHANGELOG.md";
-+    license = licenses.asl20;
++    description = "LlamaIndex Graph Store Integration for Nebula";
++    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-integrations/graph_stores/llama-index-graph-stores-nebula";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e54ab6613cd4..3a4ee89b7a63 100644
+index 3a4ee89b7a63..b030a14a79b4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8530,6 +8530,8 @@ self: super: with self; {
+@@ -6778,6 +6778,8 @@ self: super: with self; {
  
-   ndtypes = callPackage ../development/python-modules/ndtypes { };
+   llama-index-embeddings-openai = callPackage ../development/python-modules/llama-index-embeddings-openai { };
  
-+  nebula3-python = callPackage ../development/python-modules/nebula3-python { };
++  llama-index-graph-stores-nebula = callPackage ../development/python-modules/llama-index-graph-stores-nebula { };
 +
-   nengo = callPackage ../development/python-modules/nengo { };
+   llama-index-graph-stores-neo4j = callPackage ../development/python-modules/llama-index-graph-stores-neo4j { };
  
-   neo = callPackage ../development/python-modules/neo { };
+   llama-index-graph-stores-neptune = callPackage ../development/python-modules/llama-index-graph-stores-neptune { };

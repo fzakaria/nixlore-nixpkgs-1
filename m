@@ -1,53 +1,49 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.pgjwt: add extension test
-Date: Thu, 28 Mar 2024 13:15:50 +0000
-Message-ID: <299756.patch.bfcb3bf6f942@nixpkgs.nixlore.dev>
-In-Reply-To: <299756@nixpkgs.nixlore.dev>
-References: <299756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] backblaze-b2: 3.15.0 -> 3.17.0
+Date: Thu, 28 Mar 2024 13:16:00 +0000
+Message-ID: <299757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299756/commits/bfcb3bf6f94221cb6c3d820b6754c868127580ed
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299757
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgjwt.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgjwt.nix b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
-index 2b6ee2edaf85..b637cefb9a3e 100644
---- a/pkgs/servers/sql/postgresql/ext/pgjwt.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchFromGitHub, postgresql, unstableGitUpdater }:
-+{ lib, stdenv, fetchFromGitHub, postgresql, unstableGitUpdater, extensionCheck }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "pgjwt";
-   version = "unstable-2023-03-02";
- 
-@@ -19,6 +19,15 @@ stdenv.mkDerivation {
- 
-   passthru.updateScript = unstableGitUpdater { };
- 
-+  passthru.tests.extension = extensionCheck {
-+    postgresqlPackage = postgresql.withPackages (_: [ finalAttrs.finalPackage ]);
-+    sql = ''
-+      CREATE EXTENSION pgjwt CASCADE;
-+
-+      SELECT sign('{"sub":"1234567890","name":"John Doe","admin":true}', 'secret');
-+    '';
-+  };
-+
-   meta = with lib; {
-     description = "PostgreSQL implementation of JSON Web Tokens";
-     longDescription = ''
-@@ -28,4 +37,4 @@ stdenv.mkDerivation {
-     platforms = postgresql.meta.platforms;
-     maintainers = with maintainers; [spinus];
-   };
--}
-+})
+Fixes: #276427
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299757
+base-commit: ae91a66e45d4adf0001b7df471a7bb28d5e34665

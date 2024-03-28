@@ -1,45 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.langchain: 0.1.11 -> 0.1.13, python312Packages.langsmith: 0.1.33 -> 0.1.36, python312Packages.langchain-community: 0.0.27 -> 0.0.29
-Date: Thu, 28 Mar 2024 16:34:58 +0000
-Message-ID: <299793.c2025645230@nixpkgs.nixlore.dev>
-In-Reply-To: <299793@nixpkgs.nixlore.dev>
-References: <299793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: add __structuredAttrs support to setup hooks
+Date: Thu, 28 Mar 2024 16:39:50 +0000
+Message-ID: <299622.c2025655141@nixpkgs.nixlore.dev>
+In-Reply-To: <299622@nixpkgs.nixlore.dev>
+References: <299622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299793#issuecomment-2025645230
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622#issuecomment-2025655141
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299793` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> * Is the `eval` variant something we want, or is it obscure enough that it can be done in shell when needed. I know it could be useful sometimes but is it worth it the increased API surface and reduced consistency (people might start to expect it in any other `flags`-type variable)?
 
-  2 packages failed to build:
+Tthis interface is inspired by [numtide/devshell](https://github.com/numtide/devshell)'s `env.<name>.eval` configuration option. (See the [TOML schema](https://numtide.github.io/devshell/modules_schema.html#enveval) and [flake-parts option](https://flake.parts/options/devshell#opt-perSystem.devshells._name_.env) documentation for detail.) The motivation is to reduce the need of `cmakeFlagsArray` by providing something structural and overridable way to specify a Bash expression that evaluates to the value of a CMake definition flag.
 
-- khoj
-- khoj.dist
-
-  22 packages built:
-
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python312Packages.langchain
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
+Considering that it makes the interface more complex, I don't have a strong opinion toward keeping it if that sounds too much. We could also add it in the future, as it is more like an add-on independent to the core functionality of this setup hook.

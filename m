@@ -1,24 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catppuccin-sddm: init at 1.0.0
-Date: Thu, 28 Mar 2024 09:54:49 +0000
-Message-ID: <296682.rc1542620943@nixpkgs.nixlore.dev>
-In-Reply-To: <296682.rc1539573241@nixpkgs.nixlore.dev>
-References: <296682@nixpkgs.nixlore.dev> <296682.rc1539573241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
+Date: Thu, 28 Mar 2024 10:08:14 +0000
+Message-ID: <296679.rc1542640329@nixpkgs.nixlore.dev>
+In-Reply-To: <296679.patch.427bf67bed80@nixpkgs.nixlore.dev>
+References: <296679@nixpkgs.nixlore.dev> <296679.patch.427bf67bed80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296682#discussion_r1542620943
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#discussion_r1542640329
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/catppuccin-sddm/default.nix b/pkgs/data/themes/catppuccin-sddm/default.nix
-> @@ -0,0 +1,78 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchFromGitHub,
-> +  just,
-> +  qtgraphicaleffects,
+> diff --git a/nixos/modules/services/web-apps/ocis.nix b/nixos/modules/services/web-apps/ocis.nix
+> @@ -0,0 +1,154 @@
+> [...]
+> +          PROXY_HTTP_ADDR = "${cfg.address}:${toString cfg.port}";
+> +          OCIS_URL = cfg.domain;
+> +          OCIS_CONFIG_DIR = "${cfg.stateDir}/config";
+> +          OCIS_BASE_DATA_PATH = cfg.stateDir;
+> +        } // cfg.settings;
+> +        serviceConfig = {
+> +          Type = "simple";
+> +          ExecStart = "${lib.getExe cfg.package} server web";
 
-Thank you ! I'm going to fix this today.
+To fully start ocis in single-process mode this should be just `server` and not `server web` (as per [the docs](https://owncloud.dev/ocis/getting-started/)). As it stands only the web component is started, so OCIS isn't actually fully running.
+
+This also means that we need to run `ocis init` somehow.. I have a suggestion for that see my main review comment.

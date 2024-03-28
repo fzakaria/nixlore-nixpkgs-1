@@ -1,47 +1,49 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqldef: 0.17.1 -> 0.17.5
-Date: Thu, 28 Mar 2024 05:45:26 +0000
-Message-ID: <299655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqldef: 0.17.1 -> 0.17.5
+Date: Thu, 28 Mar 2024 05:45:27 +0000
+Message-ID: <299655.patch.afe953b10545@nixpkgs.nixlore.dev>
+In-Reply-To: <299655@nixpkgs.nixlore.dev>
+References: <299655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299655/commits/afe953b10545f7754a7b6cc425694cc398f34109
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/sqldef/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299655
-base-commit: def9bae3ef88a3e29c0fdadb52b011d69d98e568
+diff --git a/pkgs/development/tools/sqldef/default.nix b/pkgs/development/tools/sqldef/default.nix
+index aa93085f7c0b..695a4c1227c8 100644
+--- a/pkgs/development/tools/sqldef/default.nix
++++ b/pkgs/development/tools/sqldef/default.nix
+@@ -1,14 +1,14 @@
+-{ lib, buildGoModule, fetchFromGitHub, libpg_query, xxHash, postgresql }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+ buildGoModule rec {
+   pname = "sqldef";
+-  version = "0.17.1";
++  version = "0.17.5";
+ 
+   src = fetchFromGitHub {
+     owner = "k0kubun";
+     repo = "sqldef";
+     rev = "v${version}";
+-    hash = "sha256-S2hXwIQU9iKSN9nYG6KacO+bZtgNtMnPQoQaS6DNH30=";
++    hash = "sha256-iEQHrGGXfN/id4aV96MN6WKUl5XGL17u8mlPJKc6cvg=";
+   };
+ 
+   proxyVendor = true;
+@@ -22,7 +22,7 @@ buildGoModule rec {
+ 
+   meta = with lib; {
+     description = "Idempotent SQL schema management tool";
+-    license = with licenses; [ mit /* for everything except parser */  asl20 /* for parser */ ];
++    license = with licenses; [ mit /* for everything except parser */ asl20 /* for parser */ ];
+     homepage = "https://github.com/k0kubun/sqldef";
+     changelog = "https://github.com/k0kubun/sqldef/blob/v${version}/CHANGELOG.md";
+     maintainers = with maintainers; [ kgtkr ];

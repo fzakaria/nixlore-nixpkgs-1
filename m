@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wpa_supplicant: missing /etc/wpa_supplicant.conf
-Date: Thu, 28 Mar 2024 10:53:39 +0000
-Message-ID: <299466.c2024906317@nixpkgs.nixlore.dev>
-In-Reply-To: <299466@nixpkgs.nixlore.dev>
-References: <299466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pyleri: 1.4.2 -> 1.4.3
+Date: Thu, 28 Mar 2024 11:14:47 +0000
+Message-ID: <299226.merged.1711624487@nixpkgs.nixlore.dev>
+In-Reply-To: <299226@nixpkgs.nixlore.dev>
+References: <299226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299466#issuecomment-2024906317
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299226
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know the logic of `allowAuxiliaryImperativeNetworks`, but I think you're supposed to provide the file yourself.
-I guess it could be `touch`ed if wpa_supplicant fails without one.
+Merged into master as e0f80a057f57168e79e806e3242575a92778e23e.

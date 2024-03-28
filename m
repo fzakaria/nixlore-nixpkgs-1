@@ -1,49 +1,27 @@
-From: "LunarLambda" <LunarLambda@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: forgejo: Static File Root Path: "@data@" Is REQUIRED but not accessible.
-Date: Thu, 28 Mar 2024 17:09:11 +0000
-Message-ID: <299802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elm: refactor file structure
+Date: Thu, 28 Mar 2024 17:09:15 +0000
+Message-ID: <299780.rc1543333005@nixpkgs.nixlore.dev>
+In-Reply-To: <299780.patch.13b12a92814b@nixpkgs.nixlore.dev>
+References: <299780@nixpkgs.nixlore.dev> <299780.patch.13b12a92814b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299802
-X-GitHub-Login: LunarLambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299780#discussion_r1543333005
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/compilers/elm/update.sh b/pkgs/development/compilers/elm/update.sh
+> @@ -1,13 +1,21 @@
+> [...]
+> +cabal2nix 'https://github.com/zwilias/elm-instrument' --revision '0.0.7' > packages/ghc8_10/elm-instrument/default.nix
+> +for subpath in 'avh4-lib' 'elm-format-lib' 'elm-format-markdown' 'elm-format-test-lib'; do
+> +  cabal2nix 'https://github.com/avh4/elm-format' --revision '0.8.7' \
+> +    --subpath $subpath > packages/ghc9_2/elm-format/${subpath}.nix
+> +done
+> +cabal2nix 'https://github.com/avh4/elm-format' --revision '0.8.7' > packages/ghc9_2/elm-format/elm-format.nix
+> +cabal2nix 'https://github.com/stoeffel/elmi-to-json' --revision '1.3.0' > packages/ghc8_10/elmi-to-json/default.nix
+> +cabal2nix 'https://github.com/ekmett/ansi-wl-pprint' --revision 'v0.6.8.1' > packages/ghc9_6/ansi-wl-pprint/default.nix
 
-forgejo fails to start up because the static file root path that is meant to point at the `data` output of the package was not correctly patched at build time
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install forgejo (I used nixpkgs-unstable)
-2. run `/nix/var/nix/profiles/default/bin/gitea doctor check -c /etc/forgejo/app.ini` (I was moving an existing install to the nix package to be up to date)
-3. Observe the following output:
-```
- - [I] Static File Root Path:      "@data@"
- - [E]     Is REQUIRED but is not accessible. ERROR: stat @data@: no such file or directory
- - [E] Please check your configuration files and try again.
-```
-### Expected behavior
-
-Forgejo should find the required frontend files provided by the `data` output and start properly.
-
-### Additional context
-I am aware that using nix and especially nixpkgs-unstable on a non-NixOS system comes with essentially no warranty whatsoever. However, given that the nix derivation is clearly intended to remove this `@data@` placeholder ([source](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/version-management/forgejo/default.nix#L61-L67)) and that it failing to do so seems to be the only thing wrong with my installation, I do not believe there is an error on my part.
-
-### Notify maintainers
-@emilylange @urandom @bendlas @adamcstephens
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.6-arch1-1, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.21.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299802
+good idea to add these :+1:

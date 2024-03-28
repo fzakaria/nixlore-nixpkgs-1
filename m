@@ -1,85 +1,63 @@
-From: "alyraffauf" <alyraffauf@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hyprshade: systemd user service fails to find hyprctl
-Date: Thu, 28 Mar 2024 02:54:26 +0000
-Message-ID: <299641@nixpkgs.nixlore.dev>
+Subject: Re: Package request: QtGain
+Date: Thu, 28 Mar 2024 03:02:13 +0000
+Message-ID: <299560.c2024312326@nixpkgs.nixlore.dev>
+In-Reply-To: <299560@nixpkgs.nixlore.dev>
+References: <299560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299641
-X-GitHub-Login: alyraffauf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299560#issuecomment-2024312326
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Hyprshade works as expected, but the systemd service provided by `hyprshade install` fails to run due to an inability to find `hyprctl`.
+you can create a file nmed `qtgain.nix` with the following content:
+```nix
+{
+  pkgs ? import <nixpkgs> {}
+}:
+pkgs.stdenv.mkDerivation(finalAttrs: {
+  pname = "qtgain";
+  version = "1.0.0";
 
-### Steps To Reproduce
-1. Install hyprland and hyprshade
-2. Configure shader (eg. blue light filtering) to run at certain times.
-3. Run `hyprshade install` to generate a user service to automatically run in the background with hyprshade.service and hyprshade.timer.
-4. Run `systemctl enable --now --user hyprshade` to enable the generated user service.
-5. Wait for failure at the time designated in your hyprshade configuration.
+  src = pkgs.fetchgit {
+    url = "https://git.code.sf.net/p/qtgain/code";
+    hash = "sha256-8k197qqJMlnrv01bpTF8iRawbj/2LWeSrxsPOdXCnT4=";
+  };
 
-### Expected behavior
-Hyprshade should have access to and call `hyprctl` appropriately.
+  nativeBuildInputs = with pkgs;[
+    qt5.qmake
+    qt5.wrapQtAppsHook
+  ];
 
-### Additional context
-```console
-[aly@lavaridge:~] $ systemctl status --user hyprshade
-× hyprshade.service - Apply screen filter
-     Loaded: loaded (/home/aly/.config/systemd/user/hyprshade.service; static)
-     Active: failed (Result: exit-code) since Wed 2024-03-27 22:36:17 EDT; 7s ago
-TriggeredBy: ● hyprshade.timer
-    Process: 121131 ExecStart=/nix/store/fvp8yqym166bg7s26r01pnf35gapq374-python3.11-hyprshade-3.2.1/bin/hyprshade auto (code>
-   Main PID: 121131 (code=exited, status=1/FAILURE)
-        CPU: 45ms
+  buildInputs = with pkgs;[
+    qt5.qtbase
+    mp3gain
+    vorbisgain
+    flac
+    aacgain
+  ];
 
-Mar 27 22:36:17 lavaridge systemd[2170]: Starting Apply screen filter...
-Mar 27 22:36:17 lavaridge hyprshade[121131]: Error: [Errno 2] No such file or directory: 'hyprctl'
-Mar 27 22:36:17 lavaridge systemd[2170]: hyprshade.service: Main process exited, code=exited, status=1/FAILURE1
+  desktopItem = pkgs.makeDesktopItem {
+    name = "QtGain";
+    exec = "qtgain";
+    icon = finalAttrs.meta.mainProgram;
+    desktopName = finalAttrs.meta.mainProgram;
+    categories = [ "Audio" ];
+  };
+
+  installPhase = ''
+    mkdir -p $out/{bin,share}
+    install -Dm0744 bin/qtgain $out/bin
+    install -Dm0644 qtgain.png $out/share/pixmmaps/qtgain.png
+  '';
+
+  meta = with pkgs.lib; {
+    homePage = "http://www.qt-apps.org/content/show.php/QtGain?content=56842";
+    mainProgram = "qtgain";
+    license = licenses.gpl2;
+  };
+})
 ```
-
-```console
-[aly@lavaridge:~] $ cat .config/systemd/user/hyprshade.service 
-[Unit]
-Description=Apply screen filter
-
-[Service]
-Type=oneshot
-ExecStart=/nix/store/fvp8yqym166bg7s26r01pnf35gapq374-python3.11-hyprshade-3.2.1/bin/hyprshade auto
-```
-
-```console
-[aly@lavaridge:~] $ cat .config/hypr/hyprshade.toml 
-[[shades]]
-name = "blue-light-filter"
-start_time = 19:00:00
-end_time = 06:00:00   # optional if you have more than one shade with start_time
-```
-
-### Notify maintainers
-
-@willswats 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[aly@lavaridge:~] $ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05.20240325.57e6b3a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/161i7cxz0w0raqmrj88z86cj66babp9z-source`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299641
+and then run this command `nix-build derivation.nix` and that will create a symlink to a a directory under `/nix/store` where you can find you executable binary under the bin directory.

@@ -1,44 +1,31 @@
 From: =?utf-8?q?Michal_Koutensk=C3=BD?= <michal@koutensky.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixosTests.gonic: set up all necessary paths using tmpfiles
-Date: Thu, 28 Mar 2024 13:46:48 +0000
-Message-ID: <299762.patch.f7c740853dcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] gonic: add release note warning about playlists-path
+Date: Thu, 28 Mar 2024 13:46:49 +0000
+Message-ID: <299762.patch.ef95bc2eaf38@nixpkgs.nixlore.dev>
 In-Reply-To: <299762@nixpkgs.nixlore.dev>
 References: <299762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299762/commits/f7c740853dccdc0ab120182503c8d2710a658f8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299762/commits/ef95bc2eaf38e020efb8961ef60a95be2469cc35
 X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/gonic.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/gonic.nix b/nixos/tests/gonic.nix
-index 726d7da0970f..adf0f511a9cf 100644
---- a/nixos/tests/gonic.nix
-+++ b/nixos/tests/gonic.nix
-@@ -2,11 +2,19 @@ import ./make-test-python.nix ({ pkgs, ... }: {
-   name = "gonic";
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index fea452375477..d89ac501dae5 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -215,6 +215,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+   release notes of [v19](https://github.com/systemd/mkosi/releases/tag/v19) and
+   [v20](https://github.com/systemd/mkosi/releases/tag/v20) for a list of changes.
  
-   nodes.machine = { ... }: {
-+    systemd.tmpfiles.settings = {
-+      "10-gonic" = {
-+        "/tmp/music"."d" = {};
-+        "/tmp/podcast"."d" = {};
-+        "/tmp/playlists"."d" = {};
-+      };
-+    };
-     services.gonic = {
-       enable = true;
-       settings = {
--        music-path = [ "/tmp" ];
--        podcast-path = "/tmp";
-+        music-path = [ "/tmp/music" ];
-+        podcast-path = "/tmp/podcast";
-+        playlists-path = "/tmp/playlists";
-       };
-     };
-   };
++- `gonic` has been updated to v0.16.4. Config now requires `playlists-path` to be set. See the rest of the [v0.16.0 release notes](https://github.com/sentriz/gonic/releases/tag/v0.16.0) for more details.
++
+ - The `services.vikunja` systemd service now uses `vikunja` as dynamic user instead of `vikunja-api`. Database users might need to be changed.
+ 
+ - The `services.vikunja.setupNginx` setting has been removed. Users now need to setup the webserver configuration on their own with a proxy pass to the vikunja service.

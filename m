@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "aadcg" <aadcg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] doc: improve fetchers overview, deduplicate readme content, follow doc conventions
-Date: Thu, 28 Mar 2024 19:25:07 +0000
-Message-ID: <297654.c2025947740@nixpkgs.nixlore.dev>
-In-Reply-To: <297654@nixpkgs.nixlore.dev>
-References: <297654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: Increase default heap size to 3GB.
+Date: Thu, 28 Mar 2024 19:52:11 +0000
+Message-ID: <298034.c2025996339@nixpkgs.nixlore.dev>
+In-Reply-To: <298034@nixpkgs.nixlore.dev>
+References: <298034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#issuecomment-2025947740
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298034#issuecomment-2025996339
+X-GitHub-Login: aadcg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DMills27 and me went all the way and closed the rabbit hole. But it still needs to be split to be reviewable.
+See https://sourceforge.net/p/sbcl/mailman/message/58754345/.

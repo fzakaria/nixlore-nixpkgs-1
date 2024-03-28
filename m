@@ -1,40 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.flask-paginate: 2023.10.24 -> 2024.3.28
-Date: Thu, 28 Mar 2024 14:38:09 +0000
-Message-ID: <299769.patch.e506b0a556d6@nixpkgs.nixlore.dev>
-In-Reply-To: <299769@nixpkgs.nixlore.dev>
-References: <299769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] python312Packages.llama-index-embeddings-ollama: init at 0.1.2
+Date: Thu, 28 Mar 2024 14:40:56 +0000
+Message-ID: <299768.c2025388476@nixpkgs.nixlore.dev>
+In-Reply-To: <299768@nixpkgs.nixlore.dev>
+References: <299768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299769/commits/e506b0a556d66e774c02bf263917904609f04531
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299768#issuecomment-2025388476
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-paginate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 299768` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/flask-paginate/default.nix b/pkgs/development/python-modules/flask-paginate/default.nix
-index f28579e04a46..ec2082b0ec18 100644
---- a/pkgs/development/python-modules/flask-paginate/default.nix
-+++ b/pkgs/development/python-modules/flask-paginate/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "flask-paginate";
--  version = "2023.10.24";
-+  version = "2024.3.28";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "lixxu";
-     repo = "flask-paginate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9633YLHMF9S1DLK7ZS4qmCOzslXdHLSgpKoJFNvkXlA=";
-+    hash = "sha256-HqjgmqRH83N+CbTnkkEJnuo+c+n5wLwdsPXyY2i5XRg=";
-   };
- 
-   propagatedBuildInputs = [
+  6 packages failed to build:
+
+- khoj
+- khoj.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+
+  44 packages built:
+
+- python311Packages.asgi-lifespan
+- python311Packages.asgi-lifespan.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.sse-starlette
+- python311Packages.sse-starlette.dist
+- python311Packages.starlette-context
+- python311Packages.starlette-context.dist
+- python312Packages.asgi-lifespan
+- python312Packages.asgi-lifespan.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.sse-starlette
+- python312Packages.sse-starlette.dist
+- python312Packages.starlette-context
+- python312Packages.starlette-context.dist

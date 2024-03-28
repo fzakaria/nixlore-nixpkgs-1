@@ -1,105 +1,58 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hikari: remove
-Date: Thu, 28 Mar 2024 10:43:11 +0000
-Message-ID: <299724.patch.5b405ca28c79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wlroots_0_15: remove
+Date: Thu, 28 Mar 2024 10:43:12 +0000
+Message-ID: <299724.patch.2d23affa03e8@nixpkgs.nixlore.dev>
 In-Reply-To: <299724@nixpkgs.nixlore.dev>
 References: <299724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299724/commits/5b405ca28c7996b3380ad6b75ae788028b7f5753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299724/commits/2d23affa03e83909dfbf6fff46a4889bb8af4fec
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../window-managers/hikari/default.nix        | 64 -------------------
- pkgs/top-level/all-packages.nix               |  4 --
- 2 files changed, 68 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/hikari/default.nix
+ pkgs/development/libraries/wlroots/default.nix | 9 ---------
+ pkgs/top-level/all-packages.nix                | 1 -
+ 2 files changed, 10 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/hikari/default.nix b/pkgs/applications/window-managers/hikari/default.nix
-deleted file mode 100644
-index 508f13f985b2..000000000000
---- a/pkgs/applications/window-managers/hikari/default.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
--{ lib, stdenv, fetchzip
--, pkg-config, bmake
--, cairo, glib, libevdev, libinput, libxkbcommon, linux-pam, pango, pixman
--, libucl, wayland, wayland-protocols, wlroots, mesa
--, features ? {
--    gammacontrol = true;
--    layershell   = true;
--    screencopy   = true;
--    xwayland     = true;
--  }
--}:
--
--stdenv.mkDerivation rec {
--  pname = "hikari";
--  version = "2.3.3";
--
--  src = fetchzip {
--    url = "https://hikari.acmelabs.space/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-5Ug0U3ESC5F/gj7bahnLYkeY/weSCj0QASwdFuWwdMI=";
+diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
+index 61027c374c11..4dd884b45859 100644
+--- a/pkgs/development/libraries/wlroots/default.nix
++++ b/pkgs/development/libraries/wlroots/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
+-, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -113,14 +112,6 @@ let
+ 
+ in
+ rec {
+-  wlroots_0_15 = generic {
+-    version = "0.15.1";
+-    hash = "sha256-MFR38UuB/wW7J9ODDUOfgTzKLse0SSMIRYTpEaEdRwM=";
+-    extraBuildInputs = [
+-      ffmpeg_4
+-    ];
 -  };
 -
--  nativeBuildInputs = [ pkg-config bmake ];
--
--  buildInputs = [
--    cairo
--    glib
--    libevdev
--    libinput
--    libxkbcommon
--    linux-pam
--    pango
--    pixman
--    libucl
--    mesa # for libEGL
--    wayland
--    wayland-protocols
--    wlroots
--  ];
--
--  enableParallelBuilding = true;
--
--  makeFlags = with lib; [ "PREFIX=$(out)" ]
--    ++ optional stdenv.isLinux "WITH_POSIX_C_SOURCE=YES"
--    ++ mapAttrsToList (feat: enabled:
--         optionalString enabled "WITH_${toUpper feat}=YES"
--       ) features;
--
--  postPatch = ''
--    # Can't suid in nix store
--    # Run hikari as root (it will drop privileges as early as possible), or create
--    # a systemd unit to give it the necessary permissions/capabilities.
--    substituteInPlace Makefile --replace '4555' '555'
--
--    sed -i 's@<drm_fourcc.h>@<libdrm/drm_fourcc.h>@' src/*.c
--  '';
--
--  meta = with lib; {
--    description = "Stacking Wayland compositor which is actively developed on FreeBSD but also supports Linux";
--    homepage    = "https://hikari.acmelabs.space";
--    license     = licenses.bsd2;
--    platforms   = platforms.linux ++ platforms.freebsd;
--    maintainers = with maintainers; [ jpotier ];
--  };
--}
+   wlroots_0_16 = generic {
+     version = "0.16.2";
+     hash = "sha256-JeDDYinio14BOl6CbzAPnJDOnrk4vgGNMN++rcy2ItQ=";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6cafe07f01ae..c9afa50f8772 100644
+index c9afa50f8772..92cb3ab5b489 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -32072,10 +32072,6 @@ with pkgs;
+@@ -32041,7 +32041,6 @@ with pkgs;
+   super-productivity = callPackage ../applications/office/super-productivity { };
  
-   wbg = callPackage ../applications/misc/wbg { };
- 
--  hikari = callPackage ../applications/window-managers/hikari {
--    wlroots = wlroots_0_15;
--  };
--
-   i3 = callPackage ../applications/window-managers/i3 {
-     xcb-util-cursor = if stdenv.isDarwin then xcb-util-cursor-HEAD else xcb-util-cursor;
-   };
+   inherit (callPackages ../development/libraries/wlroots {})
+-    wlroots_0_15
+     wlroots_0_16
+     wlroots_0_17
+     wlroots;

@@ -1,15 +1,30 @@
-From: "NurzumSpassda" <NurzumSpassda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: QtGain
-Date: Thu, 28 Mar 2024 05:11:47 +0000
-Message-ID: <299560.c2024406553@nixpkgs.nixlore.dev>
-In-Reply-To: <299560@nixpkgs.nixlore.dev>
-References: <299560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Avoid top-level `with ...;` in `nixos/lib/systemd*`
+Date: Thu, 28 Mar 2024 05:12:29 +0000
+Message-ID: <299652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299560#issuecomment-2024406553
-X-GitHub-Login: NurzumSpassda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299652
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks so much. I've the program carefully in my home folder installed. It works fine. I must find the gain programs like mp3gain because NixOS don't use usr/bin but that was easy. In the nix/store I could find the binary files. In the case that's not planned to integrate qtgain in the official packages I can live with this possibility.
+## Description of changes
+
+Using `with` at a top-level scope is [an anti-pattern](https://nix.dev/guides/best-practices#with-scopes). The tracking issue is #208242. This is a pure refactor: there is no functional change contained in this PR.
+
+I used the refactor strategy that looks for the uses of names [coming from `lib`](https://gist.github.com/philiptaron/04326000d5ff20cb72c2805efd09701c) and others to verify no regressions. 
+
+Following advice, I also preferred to inherit names from `lib` instead of `builtins` where there was a choice. I also preferred to inherit from `lib` in one place, rather than to have a mixture of `lib.thing` and `inherit (lib) thing`. 
+
+There are no rebuilds when I run `nixpkgs-review rev HEAD`, so I've targeted master with this PR.
+
+## Things done
+
+- [x] Tested compilation of all packages that depend on this change using `nixpkgs-review rev HEAD`.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299652
+base-commit: 4c731c3c34b5e79c68c6210c827097cb284b80ab

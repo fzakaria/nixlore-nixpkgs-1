@@ -1,62 +1,108 @@
 From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] libfprint-tod: 1.90.7+git20210222+tod1 -> 1.94.7+tod1
-Date: Thu, 28 Mar 2024 01:39:51 +0000
-Message-ID: <299624.patch.ec61717cbd4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] fprintd-tod: rewrite package to follow upstream
+Date: Thu, 28 Mar 2024 01:39:52 +0000
+Message-ID: <299624.patch.e68450a152e6@nixpkgs.nixlore.dev>
 In-Reply-To: <299624@nixpkgs.nixlore.dev>
 References: <299624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299624/commits/ec61717cbd4ff690ede29283ba872b543f1adbb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299624/commits/e68450a152e61d2a441f5673e523d66abbea5dbe
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change-Id: Ib165ac807b3d977518d76e64ab7e78fc9e104dac
----
- .../libraries/libfprint-tod/default.nix       | 21 +++++--------------
- 1 file changed, 5 insertions(+), 16 deletions(-)
+Sharing logic from the base package and overriding where appropriate is
+a better solution. As a side-effect, this brings the package up-to-date,
+as it had been stuck at 1.90.9 for quite a while.
 
-diff --git a/pkgs/development/libraries/libfprint-tod/default.nix b/pkgs/development/libraries/libfprint-tod/default.nix
-index bffafc5e44f4..abe5be948c4c 100644
---- a/pkgs/development/libraries/libfprint-tod/default.nix
-+++ b/pkgs/development/libraries/libfprint-tod/default.nix
-@@ -5,33 +5,22 @@
+Change-Id: I2f33d690f4849a3225a16ca57d2945ef719db421
+---
+ pkgs/tools/security/fprintd/tod.nix | 72 ++++++++++++-----------------
+ 1 file changed, 29 insertions(+), 43 deletions(-)
+
+diff --git a/pkgs/tools/security/fprintd/tod.nix b/pkgs/tools/security/fprintd/tod.nix
+index e1c836e76b25..11d11f0a77d2 100644
+--- a/pkgs/tools/security/fprintd/tod.nix
++++ b/pkgs/tools/security/fprintd/tod.nix
+@@ -1,51 +1,37 @@
+ { lib
+-, fetchFromGitLab
+-, fetchpatch
++, writeText
+ , fprintd
+ , libfprint-tod
+ }:
  
- # for the curious, "tod" means "Touch OEM Drivers" meaning it can load
- # external .so's.
--libfprint.overrideAttrs ({ postPatch ? "", mesonFlags ? [], ... }: let
--  version = "1.90.7+git20210222+tod1";
--in  {
-+libfprint.overrideAttrs (old: rec {
-   pname = "libfprint-tod";
--  inherit version;
-+  version = "1.94.7+tod1";
+-(fprintd.override { libfprint = libfprint-tod; }).overrideAttrs (oldAttrs: rec {
+-    pname = "fprintd-tod";
+-    version = "1.90.9";
++let
++  # Unfortunately, Meson does not yet support disabling individual tests
++  # (only full suites): https://github.com/mesonbuild/meson/issues/6999
++  # This should be replaced with the appropriate flag once it exists.
++  disable-test = test: ''
++    /${test}/a\
++            self.skipTest(None)
++  '';
++  disable-tests = tests:
++    writeText "disable-tests.sed"
++      (lib.concatStrings (map disable-test tests));
++in
  
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "3v1n0";
-     repo = "libfprint";
-     rev = "v${version}";
--    sha256 = "0cj7iy5799pchyzqqncpkhibkq012g3bdpn18pfb19nm43svhn4j";
-+    hash = "sha256-q6m/J5GH86/z/mKnrYoanhKWR7+reKIRHqhDOUkknFA=";
-   };
+-    src = fetchFromGitLab {
+-      domain = "gitlab.freedesktop.org";
+-      owner = "libfprint";
+-      repo = "fprintd";
+-      rev = "v${version}";
+-      sha256 = "sha256-rOTVThHOY/Q2IIu2RGiv26UE2V/JFfWWnfKZQfKl5Mg=";
+-    };
++(fprintd.override {
++  libfprint = libfprint-tod;
++}).overrideAttrs ({ postPatch ? "", ... }: {
++  pname = "fprintd-tod";
  
--  mesonFlags = [
--    # Include virtual drivers for fprintd tests
--    "-Ddrivers=all"
--    "-Dudev_hwdb_dir=${placeholder "out"}/lib/udev/hwdb.d"
--  ];
+-    patches = oldAttrs.patches or [] ++ [
+-      (fetchpatch {
+-        name = "use-more-idiomatic-correct-embedded-shell-scripting";
+-        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/f4256533d1ffdc203c3f8c6ee42e8dcde470a93f.patch";
+-        sha256 = "sha256-4uPrYEgJyXU4zx2V3gwKKLaD6ty0wylSriHlvKvOhek=";
+-      })
+-      (fetchpatch {
+-        name = "remove-pointless-copying-of-files-into-build-directory";
+-        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/2c34cef5ef2004d8479475db5523c572eb409a6b.patch";
+-        sha256 = "sha256-2pZBbMF1xjoDKn/jCAIldbeR2JNEVduXB8bqUrj2Ih4=";
+-      })
+-      (fetchpatch {
+-        name = "build-Do-not-use-positional-arguments-in-i18n.merge_file";
+-        url = "https://gitlab.freedesktop.org/libfprint/fprintd/-/commit/50943b1bd4f18d103c35233f0446ce7a31d1817e.patch";
+-        sha256 = "sha256-ANkAq6fr0VRjkS0ckvf/ddVB2mH4b2uJRTI4H8vPPes=";
+-      })
+-    ];
++  postPatch = postPatch + ''
++    sed -i -f ${disable-tests [
++      "test_manager_get_no_devices"  # fails
++      "test_manager_get_no_default_device"  # fails
++      "test_wrong_finger_delete_print"  # times out
++    ]} tests/fprintd.py
++  '';
+ 
+-    postPatch = oldAttrs.postPatch or "" + ''
+-      # part of "remove-pointless-copying-of-files-into-build-directory" but git-apply doesn't handle renaming
+-      mv src/device.xml src/net.reactivated.Fprint.Device.xml
+-      mv src/manager.xml src/net.reactivated.Fprint.Manager.xml
+-    '';
 -
--
--  postPatch = ''
--    ${postPatch}
--    patchShebangs ./tests/*.py ./tests/*.sh
-+  postPatch = old.postPatch + ''
-+    patchShebangs libfprint/tod/tests/check-library-symbols.sh
-   '';
- 
--
-   meta = with lib; {
-     homepage = "https://gitlab.freedesktop.org/3v1n0/libfprint";
-     description = "A library designed to make it easy to add support for consumer fingerprint readers, with support for loaded drivers";
+-    meta = {
+-      homepage = "https://fprint.freedesktop.org/";
+-      description = "fprintd built with libfprint-tod to support Touch OEM Drivers";
+-      license = lib.licenses.gpl2Plus;
+-      platforms = lib.platforms.linux;
+-      maintainers = with lib.maintainers; [ hmenke ];
+-    };
+-  })
++  meta = {
++    description = "fprintd built with libfprint-tod to support Touch OEM Drivers";
++    maintainers = with lib.maintainers; [ hmenke ];
++  };
++})

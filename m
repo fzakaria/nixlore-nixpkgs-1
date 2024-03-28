@@ -1,27 +1,15 @@
-From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinymist: init at 0.11.1
-Date: Thu, 28 Mar 2024 08:32:27 +0000
-Message-ID: <298972.rc1542510175@nixpkgs.nixlore.dev>
-In-Reply-To: <298972.rc1542205833@nixpkgs.nixlore.dev>
-References: <298972@nixpkgs.nixlore.dev> <298972.rc1542205833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flare-signal: 0.13.0 -> 0.14.1
+Date: Thu, 28 Mar 2024 09:30:57 +0000
+Message-ID: <298959.c2024762561@nixpkgs.nixlore.dev>
+In-Reply-To: <298959@nixpkgs.nixlore.dev>
+References: <298959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298972#discussion_r1542510175
-X-GitHub-Login: LamprosPitsillos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298959#issuecomment-2024762561
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tinymist/package.nix b/pkgs/by-name/ti/tinymist/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  buildInputs = [
-> +    libgit2
-> +    openssl
-> +    zlib
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk_11_0.frameworks.CoreFoundation
-> +    darwin.apple_sdk_11_0.frameworks.CoreServices
-> +    darwin.apple_sdk_11_0.frameworks.Security
-
-Thanks for all the suggestions! Hope all works now
+Based on a conversation in the flare matrix room, also needs #298028.

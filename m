@@ -1,40 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.botocore: 1.34.58 -> 1.34.73
-Date: Thu, 28 Mar 2024 21:15:30 +0000
-Message-ID: <299842.patch.fc1e015ef423@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.boto3: refac tor
+Date: Thu, 28 Mar 2024 21:15:31 +0000
+Message-ID: <299842.patch.ad541c5b0c35@nixpkgs.nixlore.dev>
 In-Reply-To: <299842@nixpkgs.nixlore.dev>
 References: <299842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299842/commits/fc1e015ef423c6dde9ab3e2631ca82abeff12c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299842/commits/ad541c5b0c355b64af1c7c9c987d6c07a4a2fc94
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/boto/botocore/blob/1.34.73/CHANGELOG.rst
 ---
- pkgs/development/python-modules/botocore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/boto3/default.nix          | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
-index d0dd60488322..20ca6977ae1c 100644
---- a/pkgs/development/python-modules/botocore/default.nix
-+++ b/pkgs/development/python-modules/botocore/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "botocore";
--  version = "1.34.58"; # N.B: if you change this, change boto3 and awscli to a matching version
-+  version = "1.34.73"; # N.B: if you change this, change boto3 and awscli to a matching version
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-11IWlSiG3FE+obXil5pq8I/u0vU34/wQLkoKLq1WOjU=";
-+    hash = "sha256-jfAgtmgrnx6e57BVTV0MFLeyPj3gcMhbzfB/sgv+Tis=";
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index e8ce2d73f11b..e4995ea24473 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -25,21 +25,27 @@ buildPythonPackage rec {
+     hash = "sha256-2L4pHjrDoy7dPZm0nx+NXZV/K3ZVx7FrNGYZTMrwAs4=";
    };
  
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-    setuptools
+-  ];
+-
    pythonRelaxDeps = [
+     "s3transfer"
+   ];
+ 
+-  propagatedBuildInputs = [
++  build-system = [
++    pythonRelaxDepsHook
++    setuptools
++  ];
++
++  dependencies = [
+     botocore
+     jmespath
+     s3transfer
+   ];
+ 
++  passthru.optional-dependencies = {
++    crt = [
++      botocore
++    ] ++ botocore.optional-dependencies.crt;
++  };
++
+   nativeCheckInputs = [
+     pytest-xdist
+     pytestCheckHook
+@@ -54,12 +60,6 @@ buildPythonPackage rec {
+     "tests/integration"
+   ];
+ 
+-  passthru.optional-dependencies = {
+-    crt = [
+-      botocore.optional-dependencies.crt
+-    ];
+-  };
+-
+   meta = with lib; {
+     description = "AWS SDK for Python";
+     homepage = "https://github.com/boto/boto3";

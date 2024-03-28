@@ -1,38 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.aioambient: add certifi
-Date: Thu, 28 Mar 2024 09:42:34 +0000
-Message-ID: <299710.patch.6cbbea826fbc@nixpkgs.nixlore.dev>
-In-Reply-To: <299710@nixpkgs.nixlore.dev>
-References: <299710@nixpkgs.nixlore.dev>
+Subject: Re: Xorg loads wrong GLX extension with Nvidia Legacy 390 driver
+Date: Thu, 28 Mar 2024 09:47:22 +0000
+Message-ID: <299684.c2024792326@nixpkgs.nixlore.dev>
+In-Reply-To: <299684@nixpkgs.nixlore.dev>
+References: <299684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299710/commits/6cbbea826fbcdc5d7a97185f4a37a93c79ed48d7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299684#issuecomment-2024792326
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioambient/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/python-modules/aioambient/default.nix b/pkgs/development/python-modules/aioambient/default.nix
-index d80b387069f5..5646bf02b8a2 100644
---- a/pkgs/development/python-modules/aioambient/default.nix
-+++ b/pkgs/development/python-modules/aioambient/default.nix
-@@ -2,6 +2,7 @@
- , aiohttp
- , aresponses
- , buildPythonPackage
-+, certifi
- , fetchFromGitHub
- , poetry-core
- , pytest-aiohttp
-@@ -33,6 +34,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     aiohttp
-+    certifi
-     python-engineio
-     python-socketio
-     websockets
+Updated the wiki.

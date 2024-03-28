@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NurzumSpassda" <NurzumSpassda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Avoid top-level `with ...;` in `nixos/lib/systemd*`
-Date: Thu, 28 Mar 2024 05:17:40 +0000
-Message-ID: <299652.c2024418812@nixpkgs.nixlore.dev>
-In-Reply-To: <299652@nixpkgs.nixlore.dev>
-References: <299652@nixpkgs.nixlore.dev>
+Subject: Re: Package request: QtGain
+Date: Thu, 28 Mar 2024 05:34:54 +0000
+Message-ID: <299560.c2024442073@nixpkgs.nixlore.dev>
+In-Reply-To: <299560@nixpkgs.nixlore.dev>
+References: <299560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299652#issuecomment-2024418812
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299560#issuecomment-2024442073
+X-GitHub-Login: NurzumSpassda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These files are by far the most involved under `nixos/`. I did pay them special attention -- as in, it's not all tool-directed --but I remain open to your feedback on the changes.
+Short question for last: In case I will deinstall this program which command must I do in the terminal? Just that the entry in nixos-store disappear? Thanks!

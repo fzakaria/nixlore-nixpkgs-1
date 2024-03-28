@@ -1,19 +1,17 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "workingjubilee" <workingjubilee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.4.3 -> 0.5.0
-Date: Thu, 28 Mar 2024 13:34:33 +0000
-Message-ID: <299629.rc1542993158@nixpkgs.nixlore.dev>
-In-Reply-To: <299629.patch.b06108483e72@nixpkgs.nixlore.dev>
-References: <299629@nixpkgs.nixlore.dev> <299629.patch.b06108483e72@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
+Date: Thu, 28 Mar 2024 13:34:57 +0000
+Message-ID: <299606.c2025205026@nixpkgs.nixlore.dev>
+In-Reply-To: <299606@nixpkgs.nixlore.dev>
+References: <299606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299629#discussion_r1542993158
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2025205026
+X-GitHub-Login: workingjubilee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/dioxus-cli/default.nix b/pkgs/development/tools/rust/dioxus-cli/default.nix
+> Just to clarify -- do you mean "require" for purity? Or for functionality? The specific function I'm referring to is only for calling strip (not any other external tool), which is based on a runtime PATH lookup already.
 
-Should be able to remove the following code now:
-
-https://github.com/NixOS/nixpkgs/blob/fd1ead327f7a0706c360a43ec8823d8d55d2c937/pkgs/development/tools/rust/dioxus-cli/default.nix#L40-L48
+Purity _is_ functionality if someone is trying to run rustc in a container. It is very common for rustc to be invoked in a situation where it does not have privileges sufficient to access `/usr/bin`, but rather is given a PATH that includes a directory that has the specific set of things it should have access to. This is a very sensible move because building Rust code, like most build systems, involves *arbitary code execution*, both in the forms of build.rs and proc-macros.

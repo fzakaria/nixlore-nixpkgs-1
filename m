@@ -1,33 +1,30 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopls: set correct version
-Date: Thu, 28 Mar 2024 08:32:22 +0000
-Message-ID: <299690.patch.e6079b312285@nixpkgs.nixlore.dev>
-In-Reply-To: <299690@nixpkgs.nixlore.dev>
-References: <299690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] libfprint*: update to 1.94.7
+Date: Thu, 28 Mar 2024 08:34:30 +0000
+Message-ID: <299624.rc1542512340@nixpkgs.nixlore.dev>
+In-Reply-To: <299624.patch.ec61717cbd4f@nixpkgs.nixlore.dev>
+References: <299624@nixpkgs.nixlore.dev> <299624.patch.ec61717cbd4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299690/commits/e6079b31228585cfd3653ca97bb5ac0efd5e0093
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299624#discussion_r1542512340
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/development/tools/language-servers/gopls/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/development/libraries/libfprint-tod/default.nix b/pkgs/development/libraries/libfprint-tod/default.nix
+> @@ -5,33 +5,22 @@
+> [...]
+>  # external .so's.
+> -libfprint.overrideAttrs ({ postPatch ? "", mesonFlags ? [], ... }: let
+> -  version = "1.90.7+git20210222+tod1";
+> -in  {
+> +libfprint.overrideAttrs (old: rec {
+>    pname = "libfprint-tod";
+> -  inherit version;
+> +  version = "1.94.7+tod1";
 
-diff --git a/pkgs/development/tools/language-servers/gopls/default.nix b/pkgs/development/tools/language-servers/gopls/default.nix
-index 63937dbfe865..509eb290c2e8 100644
---- a/pkgs/development/tools/language-servers/gopls/default.nix
-+++ b/pkgs/development/tools/language-servers/gopls/default.nix
-@@ -14,6 +14,9 @@ buildGoModule rec {
-   modRoot = "gopls";
-   vendorHash = "sha256-q7vWiXJAX4u8B4RyFc7kg1BvMCPaTBFOVkWXeE78Emo=";
- 
-+  # https://github.com/golang/tools/blob/9ed98faa/gopls/main.go#L27-L30
-+  ldflags = [ "-X main.version=v${version}" ];
-+
-   doCheck = false;
- 
-   # Only build gopls, and not the integration tests or documentation generator.
+Newer versions of libfprint+tod have problems with enrolling fingerprints and upstream refuses to fix this issue, so we can never update beyond `1.90.7+git20210222+tod1`.
+
+https://github.com/NixOS/nixpkgs/issues/175212#issuecomment-1175119104
+https://gitlab.freedesktop.org/libfprint/libfprint/-/issues/484

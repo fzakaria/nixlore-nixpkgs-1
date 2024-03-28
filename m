@@ -1,18 +1,49 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdi: 1.14.1-unstable-2024-01-30 -> 1.14.4
-Date: Thu, 28 Mar 2024 20:23:28 +0000
-Message-ID: <299660.c2026051117@nixpkgs.nixlore.dev>
-In-Reply-To: <299660@nixpkgs.nixlore.dev>
-References: <299660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.pexm: fixed build
+Date: Thu, 28 Mar 2024 20:24:19 +0000
+Message-ID: <299826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299660#issuecomment-2026051117
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299826
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-result of `nixpkgs-review` on x86_64-linux:
+## Description of changes
 
-18 packages built:
-linuxKernel.packages.linux_4_19.evdi linuxKernel.packages.linux_5_10.evdi linuxPackages_5_10_hardened.evdi linuxKernel.packages.linux_5_15.evdi linuxPackages_5_15_hardened.evdi linuxKernel.packages.linux_5_4.evdi linuxKernel.packages.linux_6_1.evdi linuxPackages_6_1_hardened.evdi linuxPackages.evdi linuxPackages_hardened.evdi linuxKernel.packages.linux_6_7.evdi linuxPackages_6_7_hardened.evdi linuxPackages_latest.evdi linuxPackages_latest-libre.evdi linuxPackages-libre.evdi linuxPackages_xanmod.evdi linuxPackages_xanmod_latest.evdi linuxPackages_zen.evdi
+Fixed build by adding jags. Follow up to: https://github.com/NixOS/nixpkgs/pull/294466
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299826
+base-commit: 678dcdfa80f78b03a5356d90d5819149b7034b4a

@@ -1,23 +1,22 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs/kde-pim: init
-Date: Thu, 28 Mar 2024 15:33:44 +0000
-Message-ID: <299599.rc1543181443@nixpkgs.nixlore.dev>
-In-Reply-To: <299599.rc1542128190@nixpkgs.nixlore.dev>
-References: <299599@nixpkgs.nixlore.dev> <299599.rc1542128190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ida-free: init at `8.4.240320`
+Date: Thu, 28 Mar 2024 15:34:06 +0000
+Message-ID: <299777.rc1543181948@nixpkgs.nixlore.dev>
+In-Reply-To: <299777.patch.559ba6bb59b4@nixpkgs.nixlore.dev>
+References: <299777@nixpkgs.nixlore.dev> <299777.patch.559ba6bb59b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299599#discussion_r1543181443
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299777#discussion_r1543181948
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-> @@ -206,6 +206,7 @@
->    ./programs/java.nix
->    ./programs/joycond-cemuhook.nix
->    ./programs/k3b.nix
-> +  ./programs/kde-pin.nix
+> diff --git a/pkgs/by-name/id/ida-free/srcs.json b/pkgs/by-name/id/ida-free/srcs.json
+> @@ -0,0 +1,14 @@
+> +{
+> +    "x86_64-linux": {
+> +        "url": "https://out7.hex-rays.com/files/idafree84_linux.run",
+> +        "sha256": "1wg60afkhjj7my2la4x4qf6gdxzl2aqdbvd6zfnwf8n3bl7ckn2a"
 
-And the module itself was also named so: 
-https://github.com/NixOS/nixpkgs/pull/299599/files#diff-7090d10b3fcebb7a872a0eba437055984b52678ba6af48a164dc1ec83f2f1ac4
+Looks like the package will be broken due to hash mismatch once upstream releases something like 8.4.240327?

@@ -1,8 +1,8 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: xgcc
-Date: Thu, 28 Mar 2024 21:01:31 +0000
-Message-ID: <299240.closed.1711659691@nixpkgs.nixlore.dev>
+Date: Thu, 28 Mar 2024 21:01:35 +0000
+Message-ID: <299240.closed.1711659695@nixpkgs.nixlore.dev>
 In-Reply-To: <299240@nixpkgs.nixlore.dev>
 References: <299240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

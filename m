@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] namespace-cli: 0.0.351 -> 0.0.352
-Date: Thu, 28 Mar 2024 02:44:18 +0000
-Message-ID: <299639.patch.a1001bcb3a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <299639@nixpkgs.nixlore.dev>
-References: <299639@nixpkgs.nixlore.dev>
+Subject: Build failure: onthespot
+Date: Thu, 28 Mar 2024 02:45:35 +0000
+Message-ID: <299640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299639/commits/a1001bcb3a6b37cf03708279a92f4b083cfa7365
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299640
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/namespace-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/na/namespace-cli/package.nix b/pkgs/by-name/na/namespace-cli/package.nix
-index 446cadd65a5c..c660bc768e2d 100644
---- a/pkgs/by-name/na/namespace-cli/package.nix
-+++ b/pkgs/by-name/na/namespace-cli/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "namespace-cli";
--  version = "0.0.351";
-+  version = "0.0.352";
- 
-   src = fetchFromGitHub {
-     owner = "namespacelabs";
-     repo = "foundation";
-     rev = "v${version}";
--    hash = "sha256-DN/YHPb2/bPzE/EgkuCN0hat8UnwV+6fpay7t4Utlv8=";
-+    hash = "sha256-+/XDYQELd9S3p13vSsrUhLlAGPpV9YBCIulmTpEXdbQ=";
-   };
- 
-   vendorHash = "sha256-a/e+xPOD9BDSlKknmfcX2tTMyIUrzKxqtUpFXcFIDSE=";
+Steps to reproduce the behavior:
+1. build *onthespot*
+
+### Build log
+
+[onthespotbuild.log](https://github.com/NixOS/nixpkgs/files/14783292/onthespotbuild.log)
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@onny
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.1-zen1, NixOS, 23.11 (Tapir), 23.11.20240316.8ac30a3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299640

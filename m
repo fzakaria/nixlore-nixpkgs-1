@@ -1,15 +1,21 @@
-From: "LunarLambda" <LunarLambda@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: fix applying of our `STATIC_ROOT_PATH` patch
-Date: Thu, 28 Mar 2024 22:04:08 +0000
-Message-ID: <299811.c2026211768@nixpkgs.nixlore.dev>
-In-Reply-To: <299811@nixpkgs.nixlore.dev>
-References: <299811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: 5.2.0 -> 5.2.1
+Date: Thu, 28 Mar 2024 22:04:17 +0000
+Message-ID: <299808.r1967445634@nixpkgs.nixlore.dev>
+In-Reply-To: <299808@nixpkgs.nixlore.dev>
+References: <299808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299811#issuecomment-2026211768
-X-GitHub-Login: LunarLambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299808#pullrequestreview-1967445634
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for the quick action! Out of curiosity, what's the rough turnover for this fix being available in nixpkgs-unstable?
+Approved.
+
+Thanks.
+
+Not ran but change looks good
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

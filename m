@@ -1,17 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gevent: avoid use of vendored libraries
-Date: Thu, 28 Mar 2024 07:32:24 +0000
-Message-ID: <299503.c2024578895@nixpkgs.nixlore.dev>
-In-Reply-To: <299503@nixpkgs.nixlore.dev>
-References: <299503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badchars: refactor
+Date: Thu, 28 Mar 2024 07:51:43 +0000
+Message-ID: <299494.merged.1711612303@nixpkgs.nixlore.dev>
+In-Reply-To: <299494@nixpkgs.nixlore.dev>
+References: <299494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299503#issuecomment-2024578895
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299494
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, that didn't go exactly as planned. At least I didn't trigger the CODEOWNERS bug :D
-
-Anyway, I was confused as to why this is a mass-rebuild, but sphinx depends on gevent indirectly and I guess that's used for building a _lot_ of docs ^^
+Merged into master as 8689db5630483b725ac416a8118cad62d241c6dd.

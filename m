@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expr: 1.16.2 -> 1.16.3
-Date: Thu, 28 Mar 2024 14:20:32 +0000
-Message-ID: <299577.merged.1711635632@nixpkgs.nixlore.dev>
-In-Reply-To: <299577@nixpkgs.nixlore.dev>
-References: <299577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] backblaze-b2: 3.15.0 -> 3.17.0
+Date: Thu, 28 Mar 2024 14:21:13 +0000
+Message-ID: <299757.c2025312715@nixpkgs.nixlore.dev>
+In-Reply-To: <299757@nixpkgs.nixlore.dev>
+References: <299757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299577
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299757#issuecomment-2025312715
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b7b41ed5604defa5f74096d0008c978737fc23d.
+Thanks!  I brought in the b2sdk dependency, ran nixpkgs-review on both linux and darwin, and removed 'draft'.

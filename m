@@ -1,42 +1,51 @@
-From: "HannahMR" <HannahMR@users.noreply.github.com>
+From: "Hannah Rosenberg" <hannah@velascommerce.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aperture: 0.2-beta -> 0.3-beta
-Date: Thu, 28 Mar 2024 20:45:50 +0000
-Message-ID: <299832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aperture: 0.2-beta -> 0.3-beta
+Date: Thu, 28 Mar 2024 20:45:51 +0000
+Message-ID: <299832.patch.b2fca9d78b64@nixpkgs.nixlore.dev>
+In-Reply-To: <299832@nixpkgs.nixlore.dev>
+References: <299832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299832/commits/b2fca9d78b64bd19f8fb7bf9ad0751eafbd740e1
 X-GitHub-Login: HannahMR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package updated from Aperture version 0.2-beta to Aperture version 0.3-beta. Hashes updated and HannahMR added as a maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/299832
-base-commit: 85bd601b67ca59f71ecd96a24ecf22f9bb68e070
+ pkgs/applications/blockchains/aperture/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/aperture/default.nix b/pkgs/applications/blockchains/aperture/default.nix
+index c453d48c567a..90591889df5d 100644
+--- a/pkgs/applications/blockchains/aperture/default.nix
++++ b/pkgs/applications/blockchains/aperture/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "aperture";
+-  version = "0.2-beta";
++  version = "0.3-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "lightninglabs";
+     repo = "aperture";
+     rev = "v${version}";
+-    hash = "sha256-l1fpjCAg+1PGNotKrjFLoYOMEzRNXC1mfdjRPfE0DsY=";
++    hash = "sha256-PsmaNJxWkXiFDA7IGhT+Kx1GUvv23c8L8Jz21/b48oo=";
+   };
+ 
+-  vendorHash = "sha256-tWFFmRSDUZXijAUTgR8k4EERHwIEBOyZZZ9BGXso/tU=";
++  vendorHash = "sha256-rrDLdE7c6ykhdqOfRpuxyRO4xqYp3LZvovAppzy1wVw=";
+ 
+   subPackages = [ "cmd/aperture" ];
+ 
+@@ -22,7 +22,7 @@ buildGoModule rec {
+     description = "L402 (Lightning HTTP 402) Reverse Proxy";
+     homepage = "https://github.com/lightninglabs/aperture";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ sputn1ck ];
++    maintainers = with maintainers; [ sputn1ck HannahMR ];
+     mainProgram = "aperture";
+   };
+ }

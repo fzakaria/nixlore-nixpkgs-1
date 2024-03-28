@@ -1,33 +1,51 @@
-From: "bltavares" <bltavares@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (pkgsStatic.perl): Patch Perl to avoid duplicate symbols with musl
-Date: Thu, 28 Mar 2024 01:32:58 +0000
-Message-ID: <299623.c2024242245@nixpkgs.nixlore.dev>
-In-Reply-To: <299623@nixpkgs.nixlore.dev>
-References: <299623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] libfprint*: update to 1.94.7
+Date: Thu, 28 Mar 2024 01:39:49 +0000
+Message-ID: <299624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299623#issuecomment-2024242245
-X-GitHub-Login: bltavares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299624
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Despite the patch applying cleanly, the error still persists:
+## Description of changes
 
-Error log
-```
-error: builder for '/nix/store/yc75djfdw129399igyshacynhk7zsfnf-perl-static-x86_64-unknown-linux-musl-5.38.2.drv' failed with exit code 2;
-       last 10 log lines:
-       > /nix/store/826v1ayjaayg7j61c8mndfqmh110dxa6-x86_64-unknown-linux-musl-binutils-2.41/bin/x86_64-unknown-linux-musl-ld: lib/auto/re/re.a(re_comp.o): in function `Perl_set_ANYOF_arg':
-       > re_comp.c:(.text+0xb020): multiple definition of `Perl_set_ANYOF_arg'; libperl.a(regcomp.o):regcomp.c:(.text+0x8160): first defined here
-       > /nix/store/826v1ayjaayg7j61c8mndfqmh110dxa6-x86_64-unknown-linux-musl-binutils-2.41/bin/x86_64-unknown-linux-musl-ld: lib/auto/re/re.a(re_comp.o): in function `Perl_get_ANYOFM_contents':
-       > re_comp.c:(.text+0xcf50): multiple definition of `Perl_get_ANYOFM_contents'; libperl.a(regcomp.o):regcomp.c:(.text+0x9d70): first defined here
-       > /nix/store/826v1ayjaayg7j61c8mndfqmh110dxa6-x86_64-unknown-linux-musl-binutils-2.41/bin/x86_64-unknown-linux-musl-ld: lib/auto/re/re.a(re_comp.o): in function `Perl_get_ANYOFHbbm_contents':
-       > re_comp.c:(.text+0xd020): multiple definition of `Perl_get_ANYOFHbbm_contents'; libperl.a(regcomp.o):regcomp.c:(.text+0x9e40): first defined here
-       > collect2: error: ld returned 1 exit status
-       > make[1]: *** [Makefile:154: perl] Error 1
-       > make[1]: Leaving directory '/build/perl-5.38.2'
-       > make: *** [Makefile:87: all] Error 2
-       For full logs, run 'nix log /nix/store/yc75djfdw129399igyshacynhk7zsfnf-perl-static-x86_64-unknown-linux-musl-5.38.2.drv'.
-```
-I'll need to further investigate upstream what else can be done
+Some of the libfprint-derived packages were getting quite out of date. I've updated everything but the non-free TOD drivers, and cleaned things up quite a bit.
+
+Supersedes #290242 and #144843. Presumably fixes #133912 if it's still causing issues.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299624
+base-commit: bdc19e9916cf48e5b5bf95dc5bb51e6a4ffe6b1e

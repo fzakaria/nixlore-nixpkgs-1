@@ -1,64 +1,48 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlab: 5.14.0 -> 5.14.1
-Date: Thu, 28 Mar 2024 00:38:44 +0000
-Message-ID: <299619.patch.7fed98ebd535@nixpkgs.nixlore.dev>
-In-Reply-To: <299619@nixpkgs.nixlore.dev>
-References: <299619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] passExtensions.pass-audit: fix tests
+Date: Thu, 28 Mar 2024 00:52:48 +0000
+Message-ID: <299620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299619/commits/7fed98ebd5355d9fe213c00c6a49bd520969f4dd
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299620
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/texlab/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
+fixes https://github.com/NixOS/nixpkgs/issues/299140
 
-diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
-index afd4a23688ec..6c3b1707a405 100644
---- a/pkgs/development/tools/misc/texlab/default.nix
-+++ b/pkgs/development/tools/misc/texlab/default.nix
-@@ -15,16 +15,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "texlab";
--  version = "5.14.0";
-+  version = "5.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "latex-lsp";
-     repo = "texlab";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/VXhL03wZz0B0qoQe7JqmtzN020LSmcWB5QOkZFboz0=";
-+    hash = "sha256-OqnV0ZpriiH69cTlmqPxorCgeO3x5h15e5Crn7DPwBM=";
-   };
- 
--  cargoHash = "sha256-hIQeo4FCEbgpa99ho5cwJgiXtAYbqgzyj6kW8fNtTWA=";
-+  cargoHash = "sha256-V5FP24Cz1umffFD1Am4/IG3c7zKpT7MdghLpKvDxZwA=";
- 
-   outputs = [ "out" ] ++ lib.optional (!isCross) "man";
- 
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-   # generate the man page
-   postInstall = lib.optionalString (!isCross) ''
-     # TexLab builds man page separately in CI:
--    # https://github.com/latex-lsp/texlab/blob/v5.13.1/.github/workflows/publish.yml#L117-L121
-+    # https://github.com/latex-lsp/texlab/blob/v5.14.1/.github/workflows/publish.yml#L117-L121
-     help2man --no-info "$out/bin/texlab" > texlab.1
-     installManPage texlab.1
-   '';
-@@ -50,11 +50,11 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = with lib; {
-     description = "An implementation of the Language Server Protocol for LaTeX";
--    mainProgram = "texlab";
-     homepage = "https://github.com/latex-lsp/texlab";
-     changelog = "https://github.com/latex-lsp/texlab/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ doronbehar kira-bruneau ];
-     platforms = platforms.all;
-+    mainProgram = "texlab";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299620
+base-commit: 68e06b5c7298cad3993b27cf60c67c80edbb3c2d

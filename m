@@ -1,23 +1,27 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.11.61 -> 1.11.63
-Date: Thu, 28 Mar 2024 22:40:56 +0000
-Message-ID: <299820.r1967482930@nixpkgs.nixlore.dev>
-In-Reply-To: <299820@nixpkgs.nixlore.dev>
-References: <299820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dlang dstep: init at 1.0.4
+Date: Thu, 28 Mar 2024 22:42:09 +0000
+Message-ID: <299797.rc1543804752@nixpkgs.nixlore.dev>
+In-Reply-To: <299797.patch.4f6dbf269650@nixpkgs.nixlore.dev>
+References: <299797@nixpkgs.nixlore.dev> <299797.patch.4f6dbf269650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299820#pullrequestreview-1967482930
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299797#discussion_r1543804752
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ds/dstep/package.nix b/pkgs/by-name/ds/dstep/package.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, stdenv, fetchzip }:
+> +let
+> +  version = "1.0.0";
+> +  sources = {
+> +    x86_64-linux = fetchzip {
+> +      url =
+> +        "https://github.com/jacob-carlborg/dstep/releases/download/v${version}/dstep-${version}-linux-x86_64.tar.xz";
 
-Tried to build with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 299820"` first, but that built `element-web` instead (though successfully).
-
-Instead, `nix build .#element-desktop && ./result/bin/element-desktop` worked as expected on aarch64-darwin. I tested the app and was able to sign in and send messages 👍 
-
-@yu-re-ka `element-desktop.nix` uses `electron`, which is already version 29.1.4. So I'd say there's nothing to be done regarding that, right?
-
-Reviewed-by: iFreilicht <iFreilicht@users.noreply.github.com>
+```suggestion
+      url = "https://github.com/jacob-carlborg/dstep/releases/download/v${version}/dstep-${version}-linux-x86_64.tar.xz";
+```

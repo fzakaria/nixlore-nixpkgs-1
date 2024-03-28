@@ -1,36 +1,27 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: valkey
-Date: Thu, 28 Mar 2024 16:31:55 +0000
-Message-ID: <299796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elm: refactor file structure
+Date: Thu, 28 Mar 2024 16:32:08 +0000
+Message-ID: <299780.rc1543276567@nixpkgs.nixlore.dev>
+In-Reply-To: <299780.rc1543266657@nixpkgs.nixlore.dev>
+References: <299780@nixpkgs.nixlore.dev> <299780.rc1543266657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299796
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299780#discussion_r1543276567
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/compilers/elm/packages/ghc9_2/elm-format/avh4-lib.nix b/pkgs/development/compilers/elm/packages/ghc9_2/elm-format/avh4-lib.nix
+> @@ -22,7 +21,10 @@ mkDerivation {
+> [...]
+>    testToolDepends = [ tasty-discover ];
+> -  doHaddock = false;
+>    description = "Common code for haskell projects";
+>    license = lib.licenses.bsd3;
+> +
+> +  # Added manually
+> +  configureFlags = [ "--ghc-option=-Wno-error=unused-packages" ];
+> +  doHaddock = false;
 
-A little while ago Redis went closed source, so a community fork of Redis was launched: valkey. A release is expected soon.
-
-Although the name in the README says "PlaceholderKV" it is called "valkey":
-
-https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community
-
-**Metadata**
-
-* homepage URL: https://github.com/valkey-io/valkey
-* source URL: https://github.com/valkey-io/valkey
-* license: bsd
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299796
+Sounds much better.

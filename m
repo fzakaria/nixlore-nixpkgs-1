@@ -1,53 +1,105 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] {hikari, wlroots_0_15}: remove
-Date: Thu, 28 Mar 2024 10:43:10 +0000
-Message-ID: <299724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hikari: remove
+Date: Thu, 28 Mar 2024 10:43:11 +0000
+Message-ID: <299724.patch.5b405ca28c79@nixpkgs.nixlore.dev>
+In-Reply-To: <299724@nixpkgs.nixlore.dev>
+References: <299724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299724/commits/5b405ca28c7996b3380ad6b75ae788028b7f5753
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-hikari is currently lacking maintenance and still cannot build with wlroots 0.16
-
-As wlroots 0.17 has been released for a few months. wlroots 0.15 is already outdated and should be considered for removal.
-
-https://hub.darcs.net/raichoo/hikari/changes
-close: https://github.com/NixOS/nixpkgs/issues/203222
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../window-managers/hikari/default.nix        | 64 -------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 2 files changed, 68 deletions(-)
+ delete mode 100644 pkgs/applications/window-managers/hikari/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299724
-base-commit: b2b4447e62d299739381c394e411236665502233
+diff --git a/pkgs/applications/window-managers/hikari/default.nix b/pkgs/applications/window-managers/hikari/default.nix
+deleted file mode 100644
+index 508f13f985b2..000000000000
+--- a/pkgs/applications/window-managers/hikari/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{ lib, stdenv, fetchzip
+-, pkg-config, bmake
+-, cairo, glib, libevdev, libinput, libxkbcommon, linux-pam, pango, pixman
+-, libucl, wayland, wayland-protocols, wlroots, mesa
+-, features ? {
+-    gammacontrol = true;
+-    layershell   = true;
+-    screencopy   = true;
+-    xwayland     = true;
+-  }
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "hikari";
+-  version = "2.3.3";
+-
+-  src = fetchzip {
+-    url = "https://hikari.acmelabs.space/releases/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-5Ug0U3ESC5F/gj7bahnLYkeY/weSCj0QASwdFuWwdMI=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config bmake ];
+-
+-  buildInputs = [
+-    cairo
+-    glib
+-    libevdev
+-    libinput
+-    libxkbcommon
+-    linux-pam
+-    pango
+-    pixman
+-    libucl
+-    mesa # for libEGL
+-    wayland
+-    wayland-protocols
+-    wlroots
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  makeFlags = with lib; [ "PREFIX=$(out)" ]
+-    ++ optional stdenv.isLinux "WITH_POSIX_C_SOURCE=YES"
+-    ++ mapAttrsToList (feat: enabled:
+-         optionalString enabled "WITH_${toUpper feat}=YES"
+-       ) features;
+-
+-  postPatch = ''
+-    # Can't suid in nix store
+-    # Run hikari as root (it will drop privileges as early as possible), or create
+-    # a systemd unit to give it the necessary permissions/capabilities.
+-    substituteInPlace Makefile --replace '4555' '555'
+-
+-    sed -i 's@<drm_fourcc.h>@<libdrm/drm_fourcc.h>@' src/*.c
+-  '';
+-
+-  meta = with lib; {
+-    description = "Stacking Wayland compositor which is actively developed on FreeBSD but also supports Linux";
+-    homepage    = "https://hikari.acmelabs.space";
+-    license     = licenses.bsd2;
+-    platforms   = platforms.linux ++ platforms.freebsd;
+-    maintainers = with maintainers; [ jpotier ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6cafe07f01ae..c9afa50f8772 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32072,10 +32072,6 @@ with pkgs;
+ 
+   wbg = callPackage ../applications/misc/wbg { };
+ 
+-  hikari = callPackage ../applications/window-managers/hikari {
+-    wlroots = wlroots_0_15;
+-  };
+-
+   i3 = callPackage ../applications/window-managers/i3 {
+     xcb-util-cursor = if stdenv.isDarwin then xcb-util-cursor-HEAD else xcb-util-cursor;
+   };

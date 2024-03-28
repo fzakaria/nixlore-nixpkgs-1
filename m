@@ -1,49 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] knockpy: refactor
-Date: Thu, 28 Mar 2024 09:39:30 +0000
-Message-ID: <299709.patch.5d056b548a8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] knockpy: relax pyopenssl
+Date: Thu, 28 Mar 2024 09:39:31 +0000
+Message-ID: <299709.patch.ea2c0f9e1319@nixpkgs.nixlore.dev>
 In-Reply-To: <299709@nixpkgs.nixlore.dev>
 References: <299709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299709/commits/5d056b548a8b42404ee634bc803dd697302449e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299709/commits/ea2c0f9e1319b6555de388c9a3f337758d0339fa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/knockpy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/knockpy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/security/knockpy/default.nix b/pkgs/tools/security/knockpy/default.nix
-index 6d4e80ec98c2..4a0bcde2b169 100644
+index 4a0bcde2b169..169165067c93 100644
 --- a/pkgs/tools/security/knockpy/default.nix
 +++ b/pkgs/tools/security/knockpy/default.nix
-@@ -21,12 +21,12 @@ python3.pkgs.buildPythonApplication rec {
+@@ -18,6 +18,7 @@ python3.pkgs.buildPythonApplication rec {
+   pythonRelaxDeps = [
+     "beautifulsoup4"
+     "dnspython"
++    "pyopenssl"
      "tqdm"
    ];
  
--  nativeBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-     pythonRelaxDepsHook
-     setuptools
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     beautifulsoup4
-     dnspython
-     pyopenssl
-@@ -43,10 +43,10 @@ python3.pkgs.buildPythonApplication rec {
- 
-   meta = with lib; {
-     description = "Tool to scan subdomains";
--    mainProgram = "knockpy";
-     homepage = "https://github.com/guelfoweb/knock";
-     changelog = "https://github.com/guelfoweb/knock/releases/tag/${version}";
-     license = with licenses; [ gpl3Only ];
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "knockpy";
-   };
- }

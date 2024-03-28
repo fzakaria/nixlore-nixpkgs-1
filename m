@@ -1,95 +1,50 @@
-From: "V" <v@anomalous.eu>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/fprintd: use libfprint-tod_1_90 for proprietary drivers
-Date: Thu, 28 Mar 2024 01:39:56 +0000
-Message-ID: <299624.patch.06e9a5ed55a4@nixpkgs.nixlore.dev>
-In-Reply-To: <299624@nixpkgs.nixlore.dev>
-References: <299624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] toml11: 3.7.1 -> 3.8.1
+Date: Thu, 28 Mar 2024 01:40:03 +0000
+Message-ID: <299625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299624/commits/06e9a5ed55a4551c69a4c821aa040eae85f8e430
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299625
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are either unknown to work or have been confirmed to not work
-with the latest version of libfprint+tod. Given that they are not
-particularly likely to be updated, and cannot be fixed due to their
-closed nature, it's safest to pin them to v1.90 until proven to work.
+## Description of changes
 
-Change-Id: I1c03985f67d0b5ceb005a5e6b4748ffc08199372
+https://github.com/ToruNiina/toml11/releases/tag/v3.8.0
+https://github.com/ToruNiina/toml11/releases/tag/v3.8.1
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/security/fprintd.nix        | 14 ++++++++++++--
- .../libraries/libfprint-2-tod1-elan/default.nix    |  1 +
- .../libfprint-2-tod1-goodix-550a/default.nix       |  1 +
- .../libraries/libfprint-2-tod1-goodix/default.nix  |  1 +
- 4 files changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/security/fprintd.nix b/nixos/modules/services/security/fprintd.nix
-index 87c3f1f6f9e4..cd8e84a97c40 100644
---- a/nixos/modules/services/security/fprintd.nix
-+++ b/nixos/modules/services/security/fprintd.nix
-@@ -5,7 +5,11 @@ with lib;
- let
- 
-   cfg = config.services.fprintd;
--  fprintdPkg = if cfg.tod.enable then pkgs.fprintd-tod else pkgs.fprintd;
-+  fprintdPkg = if cfg.tod.enable
-+    then if lib.hasAttr "needsLibfprint_1_90" cfg.tod.driver
-+      then pkgs.fprintd-tod.override { libfprint-tod = libfprint-tod_1_90; }
-+      else pkgs.fprintd-tod
-+    else pkgs.fprintd;
- 
- in
- 
-@@ -23,7 +27,13 @@ in
-       package = mkOption {
-         type = types.package;
-         default = fprintdPkg;
--        defaultText = literalExpression "if config.services.fprintd.tod.enable then pkgs.fprintd-tod else pkgs.fprintd";
-+        defaultText = literalExpression ''
-+          if config.services.fprintd.tod.enable
-+            then if lib.hasAttr "needsLibfprint_1_90" config.services.fprintd.tod.driver
-+              then pkgs.fprintd-tod.override { libfprint-tod = libfprint-tod_1_90; }
-+              else pkgs.fprintd-tod
-+            else pkgs.fprintd;
-+        '';
-         description = ''
-           fprintd package to use.
-         '';
-diff --git a/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix b/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix
-index 3e7253a40175..70355090269a 100644
---- a/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix
-+++ b/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix
-@@ -41,6 +41,7 @@ stdenvNoCC.mkDerivation {
-   '';
- 
-   passthru.driverPath = "/lib/libfprint-2/tod-1";
-+  passthru.needsLibfprint_1_90 = true;  # It is unknown whether this driver works with the latest version of libprintf.
- 
-   meta = with lib; {
-     description = "Elan(04f3:0c4b) driver module for libfprint-2-tod Touch OEM Driver";
-diff --git a/pkgs/development/libraries/libfprint-2-tod1-goodix-550a/default.nix b/pkgs/development/libraries/libfprint-2-tod1-goodix-550a/default.nix
-index 16626fe0e227..bd30fcfd51d2 100644
---- a/pkgs/development/libraries/libfprint-2-tod1-goodix-550a/default.nix
-+++ b/pkgs/development/libraries/libfprint-2-tod1-goodix-550a/default.nix
-@@ -33,6 +33,7 @@ stdenv.mkDerivation {
-   '';
- 
-   passthru.driverPath = "/lib/libfprint-2/tod-1";
-+  passthru.needsLibfprint_1_90 = true;  # It is unknown whether this driver works with the latest version of libprintf.
- 
-   meta = with lib; {
-     description = "Goodix 550a driver module for libfprint-2-tod Touch OEM Driver (from Lenovo)";
-diff --git a/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix b/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix
-index c7710ce1d199..5824ed8dcd28 100644
---- a/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix
-+++ b/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix
-@@ -25,6 +25,7 @@ stdenv.mkDerivation {
-   '';
- 
-   passthru.driverPath = "/lib/libfprint-2/tod-1";
-+  passthru.needsLibfprint_1_90 = true;  # https://gitlab.freedesktop.org/libfprint/libfprint/-/issues/484
- 
-   meta = with lib; {
-     description = "Goodix driver module for libfprint-2-tod Touch OEM Driver";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299625
+base-commit: c6bad4895aa098ff7b97643d42939954e2f156e2

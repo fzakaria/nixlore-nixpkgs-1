@@ -1,19 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron apps to be built from source
-Date: Thu, 28 Mar 2024 18:17:53 +0000
-Message-ID: <296939.c2025837073@nixpkgs.nixlore.dev>
-In-Reply-To: <296939@nixpkgs.nixlore.dev>
-References: <296939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coconutbattery: 3.9.14 -> 3.9.17
+Date: Thu, 28 Mar 2024 18:23:11 +0000
+Message-ID: <296708.c2025846496@nixpkgs.nixlore.dev>
+In-Reply-To: <296708@nixpkgs.nixlore.dev>
+References: <296708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296939#issuecomment-2025837073
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296708#issuecomment-2025846496
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd try to add some more:
+Result of `nixpkgs-review pr 296708` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- [ ] `mailspring` currently packaged from`.deb`
-- [ ] `yesplaymusic` currently packaged from `.deb`
-- [ ] `figma-linux` currently packaged from `.deb`
+  1 package built:
+
+- coconutbattery

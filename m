@@ -1,94 +1,91 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] python312Packages.starlette-context: init at 0.3.6
-Date: Thu, 28 Mar 2024 14:35:59 +0000
-Message-ID: <299768.patch.84193256b53f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] python312Packages.llama-index-vector-stores-postgres: init at 0.1.3
+Date: Thu, 28 Mar 2024 14:36:00 +0000
+Message-ID: <299768.patch.655a28646eef@nixpkgs.nixlore.dev>
 In-Reply-To: <299768@nixpkgs.nixlore.dev>
 References: <299768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299768/commits/84193256b53f6ebae225edc4086effeae1c3929c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299768/commits/655a28646eefbf37b01d0bfa52d5f887f903b34d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Middleware for Starlette that allows you to store and access the
-context data of a request
-
-https://github.com/tomwojcik/starlette-context
 ---
- .../starlette-context/default.nix             | 51 +++++++++++++++++++
+ .../default.nix                               | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/starlette-context/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
 
-diff --git a/pkgs/development/python-modules/starlette-context/default.nix b/pkgs/development/python-modules/starlette-context/default.nix
+diff --git a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
 new file mode 100644
-index 000000000000..2657e9740a60
+index 000000000000..4751a0fce866
 --- /dev/null
-+++ b/pkgs/development/python-modules/starlette-context/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
++, asyncpg
 +, buildPythonPackage
-+, fetchFromGitHub
-+, httpx
++, fetchPypi
++, llama-index-core
++, pgvector
 +, poetry-core
-+, pytest-asyncio
-+, pytestCheckHook
++, psycopg2
++, pythonRelaxDepsHook
 +, pythonOlder
-+, starlette
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "starlette-context";
-+  version = "0.3.6";
++  pname = "llama-index-vector-stores-postgres";
++  version = "0.1.3";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "tomwojcik";
-+    repo = "starlette-context";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-ZKwE2M86clYKdptd0o/j8VYUOj/Y/72uUnpxFbJ65vw=";
++  src = fetchPypi {
++    pname = "llama_index_vector_stores_postgres";
++    inherit version;
++    hash = "sha256-vWqCcda9dDPLceoOEgMivpBmkLbKs/poEjzCk/q4HwI=";
 +  };
++
++  pythonRemoveDeps = [
++    "psycopg2-binary"
++  ];
 +
 +  build-system = [
 +    poetry-core
++    pythonRelaxDepsHook
 +  ];
 +
 +  dependencies = [
-+    starlette
-+  ];
-+
-+  nativeCheckInputs = [
-+    httpx
-+    pytest-asyncio
-+    pytestCheckHook
++    asyncpg
++    llama-index-core
++    pgvector
++    psycopg2
 +  ];
 +
 +  pythonImportsCheck = [
-+    "starlette_context"
++    "llama_index.vector_stores.postgres"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Middleware for Starlette that allows you to store and access the context data of a request";
-+    homepage = "https://github.com/tomwojcik/starlette-context";
-+    changelog = "https://github.com/tomwojcik/starlette-context/releases/tag/v${version}";
++    description = "LlamaIndex Vector Store Integration for Postgres";
++    homepage = "https://github.com/run-llama/llama_index/tree/main/llama-index-integrations/vector_stores/llama-index-vector-stores-postgres";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2209f7386643..450e1105b8b5 100644
+index 450e1105b8b5..49e05591355c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14234,6 +14234,8 @@ self: super: with self; {
+@@ -6812,6 +6812,8 @@ self: super: with self; {
  
-   starlette = callPackage ../development/python-modules/starlette { };
+   llama-index-vector-stores-chroma = callPackage ../development/python-modules/llama-index-vector-stores-chroma { };
  
-+  starlette-context = callPackage ../development/python-modules/starlette-context { };
++  llama-index-vector-stores-postgres = callPackage ../development/python-modules/llama-index-vector-stores-postgres { };
 +
-   starlette-wtf = callPackage ../development/python-modules/starlette-wtf { };
+   llama-parse = callPackage ../development/python-modules/llama-parse { };
  
-   starkbank-ecdsa = callPackage ../development/python-modules/starkbank-ecdsa { };
+   llamaindex-py-client = callPackage ../development/python-modules/llamaindex-py-client { };

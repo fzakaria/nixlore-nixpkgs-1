@@ -1,53 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "python311Packages.pathlib-abc: 0.1.1 -> 0.2.0"
-Date: Thu, 28 Mar 2024 16:47:54 +0000
-Message-ID: <299791.c2025670910@nixpkgs.nixlore.dev>
-In-Reply-To: <299791@nixpkgs.nixlore.dev>
-References: <299791@nixpkgs.nixlore.dev>
+Subject: Re: Xorg loads wrong GLX extension with Nvidia Legacy 390 driver
+Date: Thu, 28 Mar 2024 16:49:13 +0000
+Message-ID: <299684.c2025674011@nixpkgs.nixlore.dev>
+In-Reply-To: <299684@nixpkgs.nixlore.dev>
+References: <299684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299791#issuecomment-2025670910
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299684#issuecomment-2025674011
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299791` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The code that generates the `ModulePath` part of the config was last touched by @delroth in https://github.com/NixOS/nixpkgs/pull/230186, and before that 15 years ago.
 
-  26 packages failed to build:
+That PR improved reproducibility by sorting the directories *within* a store path, but also reduced reproducibility by sorting the store paths themselves, making the order dependent on their hashes.
 
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.spacy
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.pathy
-- python312Packages.pathy.dist
-- python312Packages.spacy
-- python312Packages.spacy-lookups-data
-- python312Packages.spacy-lookups-data.dist
-- python312Packages.spacy-transformers
-- python312Packages.spacy-transformers.dist
-- python312Packages.spacy.dist
-- python312Packages.textacy
-- python312Packages.textacy.dist
-- python312Packages.textnets
-- python312Packages.textnets.dist
+It should be easy enough to keep the intended order of `services.xserver.modules` specified [here](https://github.com/NixOS/nixpkgs/blob/8f72bd17eae0d1a7fcb63e3f1a3baa7dadebef68/nixos/modules/services/x11/xserver.nix#L802-L806) (note that drivers come before `xorgserver`) while listing the contents of each module reproducibly; I'll open a PR shortly.
 
-  6 packages built:
-
-- python311Packages.pathlib-abc
-- python311Packages.pathlib-abc.dist
-- python311Packages.pathy
-- python311Packages.pathy.dist
-- python312Packages.pathlib-abc
-- python312Packages.pathlib-abc.dist
+Another option would be to merge all the `modules` into a single `ModulePath` with `buildEnv`; this would fix this specific issue since the nvidia packages have a [higher](https://github.com/NixOS/nixpkgs/blob/8f72bd17eae0d1a7fcb63e3f1a3baa7dadebef68/pkgs/os-specific/linux/nvidia-x11/generic.nix#L243) `meta.priority` than `xorgserver`, but I don't know about other drivers.

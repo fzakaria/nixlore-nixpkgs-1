@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/thanos: Added grpc-compression option
-Date: Thu, 28 Mar 2024 15:06:40 +0000
-Message-ID: <296759.c2025452245@nixpkgs.nixlore.dev>
-In-Reply-To: <296759@nixpkgs.nixlore.dev>
-References: <296759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {wayfire, wayfire-plugins-extra}: 0.8.0 -> 0.8.1; wayfirePlugins.{focus-request,wayfire-shadows,wwp-switcher}: init
+Date: Thu, 28 Mar 2024 15:11:40 +0000
+Message-ID: <296824.merged.1711638700@nixpkgs.nixlore.dev>
+In-Reply-To: <296824@nixpkgs.nixlore.dev>
+References: <296824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296759#issuecomment-2025452245
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296824
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1560
+Merged into master as e332b3bba1d938e675e86e3a3d8db8deb71c38e8.

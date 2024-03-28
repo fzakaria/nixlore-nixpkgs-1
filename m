@@ -1,27 +1,19 @@
-From: "stuebinm" <stuebinm@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mollysocket: init at 1.3.0, nixos/mollysocket: init
-Date: Thu, 28 Mar 2024 00:06:28 +0000
-Message-ID: <278981.rc1542167962@nixpkgs.nixlore.dev>
-In-Reply-To: <278981.patch.078994248a1e@nixpkgs.nixlore.dev>
-References: <278981@nixpkgs.nixlore.dev> <278981.patch.078994248a1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libguestfs with appliance by default
+Date: Thu, 28 Mar 2024 09:53:14 +0000
+Message-ID: <278954.c2024803355@nixpkgs.nixlore.dev>
+In-Reply-To: <278954@nixpkgs.nixlore.dev>
+References: <278954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278981#discussion_r1542167962
-X-GitHub-Login: stuebinm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278954#issuecomment-2024803355
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mollysocket.nix b/nixos/modules/services/misc/mollysocket.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +      type = with types; nullOr path;
-> +    };
-> +
-> +    logLevel = mkOption {
-> +      default = "info";
-> +      description = "Verbosity";
-> +      example = "debug";
-> +      type = types.enum [ "error" "info" "debug" ];
+I thought about patching supermin upstream like [suggested by main dev](https://github.com/NixOS/nixpkgs/issues/37540#issuecomment-374902245) or bypass supermin and use out tooling to directly create an image.
+https://github.com/NixOS/nixpkgs/blob/9aa8130ed3ad2de99e87c4244eeaf324a65784d1/nixos/lib/make-disk-image.nix#L213-L218
+with this second solution we could have even smaller images than with supermin.
 
-i really dislike this kind of type definition. Not only is it missing simple cases (log levels in rust also include `"warn"` `"off"` ...), but also the `env_logger` crate which `mollysocket` uses for logging [actually has its own syntax for what is allowed inside the `RUST_LOG` variable](https://docs.rs/env_logger/latest/env_logger/), so this needlessly hides configuration options.
+EDIT: thanks for those hints through codebase.

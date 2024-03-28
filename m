@@ -1,43 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] python311Packages.woob: relax packaging constraint
-Date: Thu, 28 Mar 2024 15:52:30 +0000
-Message-ID: <299786.patch.4067f4cb183f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] python312Packages.notus-scanner: relax packaging constraint
+Date: Thu, 28 Mar 2024 15:52:31 +0000
+Message-ID: <299786.patch.91aab1d01556@nixpkgs.nixlore.dev>
 In-Reply-To: <299786@nixpkgs.nixlore.dev>
 References: <299786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299786/commits/4067f4cb183fe86a7699db5b3d04a7464f4808e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299786/commits/91aab1d01556c8b8be32a70df4116a48550b0a5a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/woob/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/notus-scanner/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/woob/default.nix b/pkgs/development/python-modules/woob/default.nix
-index 0887533adb9a..abc876b388a8 100644
---- a/pkgs/development/python-modules/woob/default.nix
-+++ b/pkgs/development/python-modules/woob/default.nix
-@@ -2,7 +2,7 @@
- , babel
- , buildPythonPackage
- , fetchFromGitLab
--, fetchpatch
-+, pythonRelaxDepsHook
- , html2text
- , lxml
- , packaging
-@@ -37,6 +37,11 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/notus-scanner/default.nix b/pkgs/development/python-modules/notus-scanner/default.nix
+index 263aebada6a5..51a41bedc920 100644
+--- a/pkgs/development/python-modules/notus-scanner/default.nix
++++ b/pkgs/development/python-modules/notus-scanner/default.nix
+@@ -27,6 +27,7 @@ buildPythonPackage rec {
+   };
  
-   nativeBuildInputs = [
-     setuptools
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
+   pythonRelaxDeps = [
 +    "packaging"
+     "python-gnupg"
    ];
  
-   propagatedBuildInputs = [

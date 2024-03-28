@@ -1,18 +1,17 @@
-From: "urob" <urob@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim treesitter plugin conflicts with bundled treesitter grammer
-Date: Thu, 28 Mar 2024 02:21:40 +0000
-Message-ID: <282927.c2024283571@nixpkgs.nixlore.dev>
-In-Reply-To: <282927@nixpkgs.nixlore.dev>
-References: <282927@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gitlab: Add CI database connection for >=15.9
+Date: Thu, 28 Mar 2024 03:23:33 +0000
+Message-ID: <282935.c2024328657@nixpkgs.nixlore.dev>
+In-Reply-To: <282935@nixpkgs.nixlore.dev>
+References: <282935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282927#issuecomment-2024283571
-X-GitHub-Login: urob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282935#issuecomment-2024328657
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cause of the issue and the fix are documented here: https://github.com/nvim-treesitter/nvim-treesitter/issues/3092:
-> Since 0.8.0, Neovim bundles parsers and queries for c, lua, vim, and help. If you use nvim-treesitter, *you must make sure these parsers are installed via nvim-treesitter* so that both parser and queries (which are always installed) are taken from nvim-treesitter. (It's important for this that your nvim-treesitter plugin directory comes before both /usr/local/share/nvim/* and /usr/lib/nvim in your runtimepath.)
+This appears to be rather urgent as it seems that GitLab backups currently fail with a warning in installations configured with only one connection.
 
-TL;DR: at a minimum, one must install parsers for c, lua, vim, and help. As mentioned above, `nvim-treesitter.withAllGrammars` will do - albeit being somewhat overkill.
+Having cherry-picked https://github.com/NixOS/nixpkgs/pull/274518 onto the current state of `nixos-23.11` I see no indication that the change regresses cloning via SSH.

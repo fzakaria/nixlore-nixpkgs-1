@@ -1,32 +1,27 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] elm: refactor file structure
-Date: Thu, 28 Mar 2024 15:39:59 +0000
-Message-ID: <299780.rc1543190239@nixpkgs.nixlore.dev>
-In-Reply-To: <299780.patch.d05f19f5c298@nixpkgs.nixlore.dev>
-References: <299780@nixpkgs.nixlore.dev> <299780.patch.d05f19f5c298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add buildDubPackage and dub-to-nix for building dub based packages
+Date: Thu, 28 Mar 2024 15:40:36 +0000
+Message-ID: <299618.rc1543191143@nixpkgs.nixlore.dev>
+In-Reply-To: <299618.rc1542269690@nixpkgs.nixlore.dev>
+References: <299618@nixpkgs.nixlore.dev> <299618.rc1542269690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299780#discussion_r1543190239
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618#discussion_r1543191143
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/lib/makeDotElm.nix b/pkgs/development/compilers/elm/lib/makeDotElm.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/development/tools/literate-programming/Literate/default.nix b/pkgs/development/tools/literate-programming/Literate/default.nix
+> @@ -1,28 +1,48 @@
 > [...]
-> +
-> +          configurePhase = ''
-> +            true
-> +          '';
-> +
-> +          buildPhase = ''
-> +            true
-> +          '';
+> +  doCheck = true;
+>  
+> -  meta = with lib; {
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    dub test
+> +    runHook postCheck
+> +  '';
 
-since you're already touching these files - I would change this to use
-
-    dontConfigure = true;
-    dontBuild = true;
-    
- instead and remove the 2 noOped phases.
+It turns out `Literate` didn't actually have any tests, but had a `Makefile` entry for testing. I'll try to build `serve-d` to test if the checking logic actually works.

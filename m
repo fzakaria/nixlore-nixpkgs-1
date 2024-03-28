@@ -1,33 +1,25 @@
-From: "imrying" <imrying@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dlang dstep: init at 1.0.4
-Date: Thu, 28 Mar 2024 20:42:35 +0000
-Message-ID: <299797.c2026081292@nixpkgs.nixlore.dev>
-In-Reply-To: <299797@nixpkgs.nixlore.dev>
-References: <299797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkite-test-collector-rust: 0.1.0 -> 0.1.3
+Date: Thu, 28 Mar 2024 20:43:19 +0000
+Message-ID: <299828.r1967251571@nixpkgs.nixlore.dev>
+In-Reply-To: <299828@nixpkgs.nixlore.dev>
+References: <299828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299797#issuecomment-2026081292
-X-GitHub-Login: imrying
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299828#pullrequestreview-1967251571
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I packaged the binary from releases since they are statically linked, and the configuration flow does not allow for easily updating to nix-style due to linker flags have to being set. If possible I think we could generate the linker_flags.txt manually and use this. Let me know if it is okay to package the binaries directly :-).
-> 
-> yes building from source would be more preferable. What is this linker_flags.txt you are referring to? I found no mention of this file in the github repo of dstep. I only see in the readme that you need to run configure to the path where libclang lives:
-> 
-> ```
-> $ ./configure --llvm-path /usr/lib/llvm-4.0
-> ```
-> 
-> so
-> 
-> ```
-> configurePhase = ''
-> ./configure --llvm-path ${clang.cc.lib}/lib
-> '';
-> ```
-> 
-> probably works.
+Approved.
 
-Will give it a try tommorow
+LGTM (pending ofborg), built fine and was able to run the binary with `--help`.
+
+Result of `nixpkgs-review pr 299828` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- buildkite-test-collector-rust
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>

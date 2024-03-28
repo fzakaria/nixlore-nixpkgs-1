@@ -1,34 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.deprecat: disable sphinx tests
-Date: Thu, 28 Mar 2024 09:48:47 +0000
-Message-ID: <299711.patch.b39e6ad6a796@nixpkgs.nixlore.dev>
-In-Reply-To: <299711@nixpkgs.nixlore.dev>
-References: <299711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aioambient: add certifi
+Date: Thu, 28 Mar 2024 09:48:51 +0000
+Message-ID: <299710.c2024794720@nixpkgs.nixlore.dev>
+In-Reply-To: <299710@nixpkgs.nixlore.dev>
+References: <299710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299711/commits/b39e6ad6a7969a765e9a71b1e774d1c13763f235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299710#issuecomment-2024794720
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deprecat/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 299710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/deprecat/default.nix b/pkgs/development/python-modules/deprecat/default.nix
-index 5584261bcc54..a87394dea289 100644
---- a/pkgs/development/python-modules/deprecat/default.nix
-+++ b/pkgs/development/python-modules/deprecat/default.nix
-@@ -37,6 +37,11 @@ buildPythonPackage rec {
-     "deprecat"
-   ];
- 
-+  disabledTestPaths = [
-+    # https://github.com/mjhajharia/deprecat/issues/13
-+    "tests/test_sphinx.py"
-+  ];
-+
-   meta = with lib; {
-     description = "Decorator to deprecate old python classes, functions or methods";
-     homepage = "https://github.com/mjhajharia/deprecat";
+  5 packages built:
+
+- home-assistant-component-tests.ambient_station
+- python311Packages.aioambient
+- python311Packages.aioambient.dist
+- python312Packages.aioambient
+- python312Packages.aioambient.dist

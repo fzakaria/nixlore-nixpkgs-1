@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xgcc
-Date: Thu, 28 Mar 2024 21:01:35 +0000
-Message-ID: <299240.closed.1711659695@nixpkgs.nixlore.dev>
-In-Reply-To: <299240@nixpkgs.nixlore.dev>
-References: <299240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] expat: apply patch CVE-2024-28757
+Date: Thu, 28 Mar 2024 21:57:06 +0000
+Message-ID: <299306.c2026203219@nixpkgs.nixlore.dev>
+In-Reply-To: <299306@nixpkgs.nixlore.dev>
+References: <299306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299240
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299306#issuecomment-2026203219
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@ofborg eval

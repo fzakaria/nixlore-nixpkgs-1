@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] platformsh: 4.11.4 -> 4.17.0
-Date: Thu, 28 Mar 2024 08:37:03 +0000
-Message-ID: <299508.r1965481868@nixpkgs.nixlore.dev>
-In-Reply-To: <299508@nixpkgs.nixlore.dev>
-References: <299508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Avoid top-level `with ...;` in `pkgs/development/node-packages`
+Date: Thu, 28 Mar 2024 08:41:46 +0000
+Message-ID: <299236.c2024678987@nixpkgs.nixlore.dev>
+In-Reply-To: <299236@nixpkgs.nixlore.dev>
+References: <299236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299508#pullrequestreview-1965481868
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299236#issuecomment-2024678987
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+At least it's explicit now. But that's again a case for pinging code owners!

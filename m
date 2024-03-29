@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.mitogen: 0.3.4 -> 0.3.5
-Date: Fri, 29 Mar 2024 02:31:04 +0000
-Message-ID: <299891.patch.276d72f92593@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.mitogen: refactor
+Date: Fri, 29 Mar 2024 02:31:05 +0000
+Message-ID: <299891.patch.6586a5bcb890@nixpkgs.nixlore.dev>
 In-Reply-To: <299891@nixpkgs.nixlore.dev>
 References: <299891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299891/commits/276d72f925931df6193935c618fe6f0ff91bcea5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299891/commits/6586a5bcb89049bd886ca2c49b1288ea19ccd63c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mitogen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mitogen/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
-index 167378cecbbb..aaef14dbf062 100644
+index aaef14dbf062..0a9dd029a5d2 100644
 --- a/pkgs/development/python-modules/mitogen/default.nix
 +++ b/pkgs/development/python-modules/mitogen/default.nix
-@@ -6,7 +6,7 @@
+@@ -2,22 +2,27 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "mitogen";
--  version = "0.3.4";
-+  version = "0.3.5";
-   format = "setuptools";
+   version = "0.3.5";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -14,8 +14,8 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "mitogen-hq";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-tMpjmSqZffFGbo06W/FAut584F8eOPrcLKjj2bnB+Zo=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-EDybx25eqJiMeoyB/lkuuofGTS8Q0ZjtB8HaKuGaKhk=";
+-    repo = pname;
++    repo = "mitogen";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-EDybx25eqJiMeoyB/lkuuofGTS8Q0ZjtB8HaKuGaKhk=";
    };
  
++  build-system = [
++    setuptools
++  ];
++
    # Tests require network access and Docker support
+   doCheck = false;
+ 
+@@ -28,6 +33,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python Library for writing distributed self-replicating programs";
+     homepage = "https://github.com/mitogen-hq/mitogen";
++    changelog = "https://github.com/mitogen-hq/mitogen/blob/v${version}/docs/changelog.rst";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ fab ];
+   };

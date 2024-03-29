@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.flask-paginate: 2023.10.24 -> 2024.3.28
-Date: Fri, 29 Mar 2024 20:39:58 +0000
-Message-ID: <300077.patch.45cccd284355@nixpkgs.nixlore.dev>
-In-Reply-To: <300077@nixpkgs.nixlore.dev>
-References: <300077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/incus: fix OVMF path for existing VMs
+Date: Fri, 29 Mar 2024 20:40:13 +0000
+Message-ID: <300060.c2027716054@nixpkgs.nixlore.dev>
+In-Reply-To: <300060@nixpkgs.nixlore.dev>
+References: <300060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300077/commits/45cccd284355b768279256ebb4f3b5c00edef6d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300060#issuecomment-2027716054
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-paginate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/flask-paginate/default.nix b/pkgs/development/python-modules/flask-paginate/default.nix
-index f28579e04a46..ec2082b0ec18 100644
---- a/pkgs/development/python-modules/flask-paginate/default.nix
-+++ b/pkgs/development/python-modules/flask-paginate/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "flask-paginate";
--  version = "2023.10.24";
-+  version = "2024.3.28";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "lixxu";
-     repo = "flask-paginate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9633YLHMF9S1DLK7ZS4qmCOzslXdHLSgpKoJFNvkXlA=";
-+    hash = "sha256-HqjgmqRH83N+CbTnkkEJnuo+c+n5wLwdsPXyY2i5XRg=";
-   };
- 
-   propagatedBuildInputs = [
+@ofborg build incus.passthru.tests

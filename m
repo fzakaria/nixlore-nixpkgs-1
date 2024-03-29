@@ -1,20 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] coreutils: 9.4 -> 9.5
-Date: Fri, 29 Mar 2024 12:59:56 +0000
-Message-ID: <299945.c2027218276@nixpkgs.nixlore.dev>
-In-Reply-To: <299945@nixpkgs.nixlore.dev>
-References: <299945@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.metacoq:_1.2.1_=E2=86=92_1.3.1?=
+Date: Fri, 29 Mar 2024 13:00:42 +0000
+Message-ID: <299719.merged.1711717242@nixpkgs.nixlore.dev>
+In-Reply-To: <299719@nixpkgs.nixlore.dev>
+References: <299719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299945#issuecomment-2027218276
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299719
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-About `advcpmv` that depends on this:
-
-```
-advcpmv> Coreutils version does not match advcpmv version!
-advcpmv> advcpmv-data needs to be updated to support coreutils 9.5
-```
+Merged into master as 824952ff6b32b0019465b139b5c76d915ec074ea.

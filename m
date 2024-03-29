@@ -1,47 +1,121 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redict: init at 7.3.0
-Date: Fri, 29 Mar 2024 18:06:41 +0000
-Message-ID: <300049@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redict: init at 7.3.0
+Date: Fri, 29 Mar 2024 18:06:42 +0000
+Message-ID: <300049.patch.b6fe3d7cec83@nixpkgs.nixlore.dev>
+In-Reply-To: <300049@nixpkgs.nixlore.dev>
+References: <300049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300049/commits/b6fe3d7cec83db28cd0ca5fde7a4e3c8b50df9a0
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Redict Announcement: https://redict.io/posts/2024-03-22-redict-is-an-independent-fork/
+Release Notes: https://redict.io/posts/2024-04-03-redict-7.3.0-released/
 ---
+ pkgs/by-name/re/redict/package.nix | 94 ++++++++++++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/re/redict/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300049
-base-commit: 3fedc8e53cf06db8bb871afaf335c02260f3d8f0
+diff --git a/pkgs/by-name/re/redict/package.nix b/pkgs/by-name/re/redict/package.nix
+new file mode 100644
+index 000000000000..39133faa9b1b
+--- /dev/null
++++ b/pkgs/by-name/re/redict/package.nix
+@@ -0,0 +1,94 @@
++{ lib, stdenv, fetchFromGitea, fetchurl, fetchpatch, lua, jemalloc, pkg-config, nixosTests
++, tcl, which, ps, getconf
++, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
++# dependency ordering is broken at the moment when building with openssl
++, tlsSupport ? !stdenv.hostPlatform.isStatic, openssl
++
++# Using system jemalloc fixes cross-compilation and various setups.
++# However the experimental 'active defragmentation' feature of redict requires
++# their custom patched version of jemalloc.
++, useSystemJemalloc ? true
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "redict";
++  version = "7.3.0";
++
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "redict";
++    repo = "redict";
++    rev = finalAttrs.version;
++    hash = "sha256-vtDb+VqDAtrce6dpDRnPO6N9Z6dFfy8fUUqNeiZ+r5c=";
++  };
++
++  patches = lib.optionals useSystemJemalloc [
++    # use system jemalloc
++    (fetchurl {
++      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/redis/-/raw/102cc861713c796756abd541bf341a4512eb06e6/redis-5.0-use-system-jemalloc.patch";
++      hash = "sha256-VPRfoSnctkkkzLrXEWQX3Lh5HmZaCXoJafyOG007KzM=";
++    })
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ lua ]
++    ++ lib.optional useSystemJemalloc jemalloc
++    ++ lib.optional withSystemd systemd
++    ++ lib.optionals tlsSupport [ openssl ];
++
++  preBuild = lib.optionalString stdenv.isDarwin ''
++    substituteInPlace src/Makefile --replace "-flto" ""
++  '';
++
++  # More cross-compiling fixes.
++  makeFlags = [ "PREFIX=${placeholder "out"}" ]
++    ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [ "AR=${stdenv.cc.targetPrefix}ar" "RANLIB=${stdenv.cc.targetPrefix}ranlib" ]
++    ++ lib.optionals withSystemd [ "USE_SYSTEMD=yes" ]
++    ++ lib.optionals tlsSupport [ "BUILD_TLS=yes" ];
++
++  enableParallelBuilding = true;
++
++  hardeningEnable = lib.optionals (!stdenv.isDarwin) [ "pie" ];
++
++  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isClang [ "-std=c11" ]);
++
++  # darwin currently lacks a pure `pgrep` which is extensively used here
++  doCheck = !stdenv.isDarwin;
++  nativeCheckInputs = [ which tcl ps ] ++ lib.optionals stdenv.hostPlatform.isStatic [ getconf ];
++  checkPhase = ''
++    runHook preCheck
++
++    # disable test "Connect multiple replicas at the same time": even
++    # upstream find this test too timing-sensitive
++    substituteInPlace tests/integration/replication.tcl \
++      --replace 'foreach mdl {no yes}' 'foreach mdl {}'
++
++    substituteInPlace tests/support/server.tcl \
++      --replace 'exec /usr/bin/env' 'exec env'
++
++    sed -i '/^proc wait_load_handlers_disconnected/{n ; s/wait_for_condition 50 100/wait_for_condition 50 500/; }' \
++      tests/support/util.tcl
++
++    ./runtest \
++      --no-latency \
++      --timeout 2000 \
++      --clients $NIX_BUILD_CORES \
++      --tags -leaks \
++      --skipunit integration/failover # flaky and slow
++
++    runHook postCheck
++  '';
++
++  passthru.tests.redict = nixosTests.redict;
++
++  meta = with lib; {
++    homepage = "https://redict.io";
++    description = "A distributed key/value store";
++    license = licenses.lgpl3Only;
++    platforms = platforms.all;
++    changelog = "https://codeberg.org/redict/redict/releases/tag/${finalAttrs.version}";
++    maintainers = with maintainers; [ yuka gmemstr ];
++    mainProgram = "redict-cli";
++  };
++})

@@ -1,48 +1,36 @@
-From: "dyniec" <dyniec@users.noreply.github.com>
+From: =?utf-8?q?Pawe=C5=82_Dybiec?= <pawel@dybiec.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.flake8-builtins: init at 2.3.0
-Date: Fri, 29 Mar 2024 21:56:21 +0000
-Message-ID: <300097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dyniec
+Date: Fri, 29 Mar 2024 21:56:22 +0000
+Message-ID: <300097.patch.11ed0e99ae53@nixpkgs.nixlore.dev>
+In-Reply-To: <300097@nixpkgs.nixlore.dev>
+References: <300097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300097/commits/11ed0e99ae53f18748874da804978642efadce50
 X-GitHub-Login: dyniec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add [flake8-builtins](https://pypi.org/project/flake8-builtins/#description) to nixpkgs. It's a plugin to flake8.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) - tested behavior of flake8 when flake8-builtins is present with `nix-shell -I nixpkgs=$(pwd) -p  'python39.withPackages(ps : with ps; [ flake8-builtins flake8])'`
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300097
-base-commit: 49f8dac9317ca2fde82d8e54499ba9f0a4510c69
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b328568e5b6a..eb2641e21289 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5366,6 +5366,13 @@
+     githubId = 277927;
+     name = "Dylan Taylor";
+   };
++  dyniec = {
++    email = "pawel+nixpkgs@dybiec.info";
++    matrix = "@dyniec:matrix.org";
++    github = "dyniec";
++    githubId = 7108963;
++    name = "Paweł Dybiec";
++  };
+   dysinger = {
+     email = "tim@dysinger.net";
+     github = "dysinger";

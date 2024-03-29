@@ -1,19 +1,15 @@
-From: "SebastianWendel" <SebastianWendel@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Initial Prometheus DNSSEC Exporter package, module and test
-Date: Fri, 29 Mar 2024 09:45:01 +0000
-Message-ID: <299230.c2026959120@nixpkgs.nixlore.dev>
-In-Reply-To: <299230@nixpkgs.nixlore.dev>
-References: <299230@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-23.11]_webkitgtk:_2.42.5_?= =?utf-8?q?=E2=86=92_2.44.0?=
+Date: Fri, 29 Mar 2024 10:16:40 +0000
+Message-ID: <299521.merged.1711707400@nixpkgs.nixlore.dev>
+In-Reply-To: <299521@nixpkgs.nixlore.dev>
+References: <299521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299230#issuecomment-2026959120
-X-GitHub-Login: SebastianWendel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299521
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant thanks for taking the time to give me useful feedback! 
-I accidentally messed up my setup and branch, which ended up in a new PR:
-https://github.com/NixOS/nixpkgs/pull/299946
-
-I hope it's a good fit this time.
+Merged into release-23.11 as fb003bf6332198a6134312ae138182de9242a1e6.

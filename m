@@ -1,49 +1,58 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "Alex Rice" <alexrice999@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacsPackages.texpresso: init
-Date: Fri, 29 Mar 2024 11:56:40 +0000
-Message-ID: <299977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacsPackages.texpresso: init
+Date: Fri, 29 Mar 2024 11:56:41 +0000
+Message-ID: <299977.patch.34405fbe2a96@nixpkgs.nixlore.dev>
+In-Reply-To: <299977@nixpkgs.nixlore.dev>
+References: <299977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299977/commits/34405fbe2a96e1053eef9d0b3e15898732f8030c
 X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Pulled emacs mode from the texpresso source into an emacs package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emacs/elisp-packages/manual-packages.nix  |  2 ++
+ .../manual-packages/texpresso/default.nix     | 19 +++++++++++++++++++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages/texpresso/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299977
-base-commit: 6a2bf3ad24583dd4486bf669b6790d61ac239879
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 9a908039b8f5..02cf40eb9639 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -85,6 +85,8 @@ in
+ 
+   sv-kalender = callPackage ./manual-packages/sv-kalender { };
+ 
++  texpresso = callPackage ./manual-packages/texpresso { inherit (pkgs) texpresso; };
++
+   tree-sitter-langs = callPackage ./manual-packages/tree-sitter-langs { final = self; };
+ 
+   treesit-grammars = callPackage ./manual-packages/treesit-grammars { };
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/texpresso/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/texpresso/default.nix
+new file mode 100644
+index 000000000000..cd449ab0f5d9
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/texpresso/default.nix
+@@ -0,0 +1,19 @@
++{ lib
++, trivialBuild
++, texpresso
++}:
++trivialBuild {
++  pname = "texpresso";
++  version = texpresso.version;
++  src = texpresso.src;
++
++  preInstall = ''
++    cd emacs
++  '';
++
++  meta = {
++    inherit (texpresso.meta) homepage license;
++    description = "Emacs mode for TeXpresso";
++    maintainers = [ lib.maintainers.alexarice ];
++  };
++}

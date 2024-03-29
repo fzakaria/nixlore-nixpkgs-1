@@ -1,15 +1,24 @@
-From: "Noratrieb" <Noratrieb@users.noreply.github.com>
+From: "zentag" <zentag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some displays not recognized anymore after update
-Date: Fri, 29 Mar 2024 13:13:36 +0000
-Message-ID: <299944.c2027231006@nixpkgs.nixlore.dev>
-In-Reply-To: <299944@nixpkgs.nixlore.dev>
-References: <299944@nixpkgs.nixlore.dev>
+Subject: Package request: textpieces
+Date: Fri, 29 Mar 2024 13:14:05 +0000
+Message-ID: <299991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299944#issuecomment-2027231006
-X-GitHub-Login: Noratrieb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299991
+X-GitHub-Login: zentag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CPU: AMD Ryzen 9 3950X, GPU: NVIDIA GeForce RTX 2080 Ti
+**Project description**
+Small tool for quick text transformations such as checksums, encoding, decoding and so on. Written in Vala for GNOME desktop.
+
+**Metadata**
+
+* homepage URL: https://apps.gnome.org/Textpieces/
+* source URL: https://github.com/liferooter/textpieces
+* license: GPL 3.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299991

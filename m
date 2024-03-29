@@ -1,40 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.webauthn: 2.0.0 -> 2.1.0
-Date: Fri, 29 Mar 2024 02:50:56 +0000
-Message-ID: <299895.patch.c9d623a63abd@nixpkgs.nixlore.dev>
-In-Reply-To: <299895@nixpkgs.nixlore.dev>
-References: <299895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.k3b: add dynamically loaded dependencies
+Date: Fri, 29 Mar 2024 02:59:23 +0000
+Message-ID: <299695.c2026530595@nixpkgs.nixlore.dev>
+In-Reply-To: <299695@nixpkgs.nixlore.dev>
+References: <299695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299895/commits/c9d623a63abdeb55add5d2ef1fb8005c7a6137c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299695#issuecomment-2026530595
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/webauthn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This doesn't seem to solve the issue for me:
 
-diff --git a/pkgs/development/python-modules/webauthn/default.nix b/pkgs/development/python-modules/webauthn/default.nix
-index ad28892290ee..f1197fe4a7af 100644
---- a/pkgs/development/python-modules/webauthn/default.nix
-+++ b/pkgs/development/python-modules/webauthn/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "webauthn";
--  version = "2.0.0";
-+  version = "2.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "duo-labs";
-     repo = "py_webauthn";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-StqoSrzErV13/OUpSWbI+6N5tSFPEpvnmQcDiZMaXPI=";
-+    hash = "sha256-AfQ3lt0WvoThU5kCE7MzhAXwbqmNaCrUqOMWI937hO4=";
-   };
- 
-   propagatedBuildInputs = [
+![Could not load libcdparanoia](https://github.com/NixOS/nixpkgs/assets/8355305/67bad1b7-dab1-42ab-b818-fa799b9f35d3)
+Flac is also still missing from the format list, despite the wrapper configuration. Running k3b inside `nix shell nixpkgs#flac` fixes this.

@@ -1,52 +1,70 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "YievCkim" <YievCkim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: 0.0.29-15726-ebf48800e -> 0.0.31-16271-4ecf8ecd0
-Date: Fri, 29 Mar 2024 11:24:22 +0000
-Message-ID: <299971.patch.e9b79cc33c6a@nixpkgs.nixlore.dev>
-In-Reply-To: <299971@nixpkgs.nixlore.dev>
-References: <299971@nixpkgs.nixlore.dev>
+Subject: warning from clang when using ocaml
+Date: Fri, 29 Mar 2024 11:29:43 +0000
+Message-ID: <299972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299971/commits/e9b79cc33c6abaa7f4d559f61d5760fb7220830e
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299972
+X-GitHub-Login: YievCkim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix the update script.
----
- pkgs/by-name/rp/rpcs3/package.nix | 8 ++++----
- pkgs/by-name/rp/rpcs3/update.sh   | 2 +-
- 2 files changed, 5 insertions(+), 5 deletions(-)
+### Describe the bug
+I have opam installed on my system and manage ocaml compiler with it. Anytime I compile something I get this warning:
+```
+clang-16: warning: argument unused during compilation: '-idirafter /nix/store/...-glibc-2.38-44-dev/include' [-Wunused-command-line-argument]
+```
 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index 058d95bb4414..ebd4fedee2ad 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -32,10 +32,10 @@
- 
- let
-   # Keep these separate so the update script can regex them
--  rpcs3GitVersion = "15726-ebf48800e";
--  rpcs3Version = "0.0.29-15726-ebf48800e";
--  rpcs3Revision = "ebf48800e6bf2569fa0a59974ab2daaeb3a92f23";
--  rpcs3Hash = "sha256-HJQ+DCZy8lwMCfq0N9StKD8bP1hCBxGMAucbQ9esy/I=";
-+  rpcs3GitVersion = "16271-4ecf8ecd0";
-+  rpcs3Version = "0.0.31-16271-4ecf8ecd0";
-+  rpcs3Revision = "4ecf8ecd06c15f0557e1d9243f31e4c2d7baebe2";
-+  rpcs3Hash = "sha256-y7XLYo1qYYiNE4TXVxfUTCmyGkthpj3IU1gdKTgb8KY=";
- 
-   inherit (qt6Packages) qtbase qtmultimedia wrapQtAppsHook qtwayland;
- in
-diff --git a/pkgs/by-name/rp/rpcs3/update.sh b/pkgs/by-name/rp/rpcs3/update.sh
-index 8eb3752a460d..b53d23f88fce 100755
---- a/pkgs/by-name/rp/rpcs3/update.sh
-+++ b/pkgs/by-name/rp/rpcs3/update.sh
-@@ -4,7 +4,7 @@
- set -eou pipefail
- 
- ROOT="$(dirname "$(readlink -f "$0")")"
--if [[ ! "$(basename $ROOT)" == "rpcs3" || ! -f "$ROOT/default.nix" ]]; then
-+if [[ ! "$(basename $ROOT)" == "rpcs3" || ! -f "$ROOT/package.nix" ]]; then
-     echo "ERROR: Not in the rpcs3 folder"
-     exit 1
- fi
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install opam package
+2. try to build something
+
+### Expected behavior
+These warnings mess up compiler and dune outputs, making them hard to read. I would like to remove these warnings.
+
+### Additional context
+
+Maybe this comes from something wrong on my side. In this case please let me know what I should do to fix that.
+
+### Notify maintainers
+@henrytill @marsam 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+these 6 paths will be fetched (0.69 MiB download, 10.03 MiB unpacked):
+  /nix/store/g0kc0z0wzs2s4kl377zssyxmmk5z9vim-file-5.45
+  /nix/store/ihhhd1r1a2wb4ndm24rnm83rfnjw5n0z-gcc-wrapper-12.3.0
+  /nix/store/7n1vikpxsl1gs5h8f0f8zqfj2mcdy1ii-gnu-config-2023-09-19
+  /nix/store/5vyb54sgl2x1ihrdfvj46vi2w1acv9nn-gnumake-4.4.1
+  /nix/store/10i1kjjq5szjn1gp6418x8bc1hswqc90-stdenv-linux
+  /nix/store/lfldnv3apxsd59g1jl65kw6xfkmv5w27-update-autotools-gnu-config-scripts-hook
+copying path '/nix/store/7n1vikpxsl1gs5h8f0f8zqfj2mcdy1ii-gnu-config-2023-09-19' from 'https://cache.nixos.org'...
+copying path '/nix/store/g0kc0z0wzs2s4kl377zssyxmmk5z9vim-file-5.45' from 'https://cache.nixos.org'...
+copying path '/nix/store/ihhhd1r1a2wb4ndm24rnm83rfnjw5n0z-gcc-wrapper-12.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/5vyb54sgl2x1ihrdfvj46vi2w1acv9nn-gnumake-4.4.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/lfldnv3apxsd59g1jl65kw6xfkmv5w27-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/10i1kjjq5szjn1gp6418x8bc1hswqc90-stdenv-linux' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.5648.44733514b72e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(mik): `""`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299972

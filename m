@@ -1,22 +1,15 @@
-From: "Lilacious" <Lilacious@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.flake8-builtins: init at 2.3.0
-Date: Fri, 29 Mar 2024 22:31:13 +0000
-Message-ID: <300097.c2027793511@nixpkgs.nixlore.dev>
-In-Reply-To: <300097@nixpkgs.nixlore.dev>
-References: <300097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vvvvvv: 2.4 -> 2.4.1
+Date: Fri, 29 Mar 2024 22:32:53 +0000
+Message-ID: <300093.c2027794294@nixpkgs.nixlore.dev>
+In-Reply-To: <300093@nixpkgs.nixlore.dev>
+References: <300093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300097#issuecomment-2027793511
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300093#issuecomment-2027794294
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.flake8-builtins
-- python311Packages.flake8-builtins.dist
-- python312Packages.flake8-builtins
-- python312Packages.flake8-builtins.dist
+Not sure what is happening but when trying to `nixpkgs-review`, it take huge amount of memory to build, causing my computer to swap

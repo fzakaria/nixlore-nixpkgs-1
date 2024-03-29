@@ -1,73 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.agate: refactor
-Date: Fri, 29 Mar 2024 10:15:18 +0000
-Message-ID: <299956.patch.d316ef5e408f@nixpkgs.nixlore.dev>
-In-Reply-To: <299956@nixpkgs.nixlore.dev>
-References: <299956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php82Extensions.mongodb: 1.17.3 -> 1.18.0
+Date: Fri, 29 Mar 2024 10:18:11 +0000
+Message-ID: <299637.merged.1711707491@nixpkgs.nixlore.dev>
+In-Reply-To: <299637@nixpkgs.nixlore.dev>
+References: <299637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299956/commits/d316ef5e408fa52728ec15e17c7d2e3c1b59ba4e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299637
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Python 3.12 support
----
- .../python-modules/agate/default.nix            | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/agate/default.nix b/pkgs/development/python-modules/agate/default.nix
-index 9c464014bb61..48a30b9a40ef 100644
---- a/pkgs/development/python-modules/agate/default.nix
-+++ b/pkgs/development/python-modules/agate/default.nix
-@@ -7,30 +7,35 @@
- , isodate
- , leather
- , lxml
--, nose
- , parsedatetime
- , pyicu
-+, pynose
- , python-slugify
--, pytimeparse
- , pythonOlder
-+, pytimeparse
- , pytz
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "agate";
-   version = "1.9.1";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "wireservice";
--    repo = pname;
-+    repo = "agate";
-     rev = "refs/tags/${version}";
-     hash = "sha256-I7jvZA/m06kUuUcfglySaroDbJ5wbgiF2lb84EFPmpw=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     babel
-     isodate
-     leather
-@@ -43,7 +48,7 @@ buildPythonPackage rec {
-     cssselect
-     glibcLocales
-     lxml
--    nose
-+    pynose
-     pyicu
-     pytz
-   ];
+Merged into master as 768b5e056453fcc965322e64011ce371338bb557.

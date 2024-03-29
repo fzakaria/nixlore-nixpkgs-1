@@ -1,30 +1,30 @@
-From: "truatpasteurdotfr" <truatpasteurdotfr@users.noreply.github.com>
+From: "mpilgrem" <mpilgrem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MacBookPro12,1 hang on poweroff/reboot when zfs module is added
-Date: Fri, 29 Mar 2024 21:02:10 +0000
-Message-ID: <300080.c2027734294@nixpkgs.nixlore.dev>
-In-Reply-To: <300080@nixpkgs.nixlore.dev>
-References: <300080@nixpkgs.nixlore.dev>
+Subject: Package request: haskell.compiler.ghc<X><Y><Z> for GHC X.Y.Z (latest major versions)
+Date: Fri, 29 Mar 2024 21:04:27 +0000
+Message-ID: <300085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300080#issuecomment-2027734294
-X-GitHub-Login: truatpasteurdotfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300085
+X-GitHub-Login: mpilgrem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have remove the recommended line from the configuration file:
-`boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackages; `
+Motivation: https://github.com/commercialhaskell/stack/issues/6536
 
-And the v20 poweroff and reboot without hanging.
-```
-Version 19 -> 20:
-  initrd-linux: 6.7.10 → 6.1.82, -163.5 KiB
-  kernel: -334.5 KiB
-  linux: 6.7.10, 6.7.10-modules → 6.1.82, 6.1.82-modules, -15245.4 KiB
-  nixos-system-mbp121: 23.11.5648.44733514b72e → 23.11.5742.219951b495fc
-  zfs-kernel: 2.2.3-6.7.10 → 2.2.3-6.1.82, -184.1 KiB
-```
-dmesg attached is no longer reporting the `BUG: kernel NULL pointer dereference` error.
-[dmesg.v20.txt](https://github.com/NixOS/nixpkgs/files/14808553/dmesg.v20.txt)
+https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=haskell.compiler.ghc
 
-kernel 6.7.10 bug?
+already provides `haskell.compiler.ghc<X><Y><Z>` for many recent versions of GHC X.Y.Z but, apparently systematically, not the most recent version of GHC in the GHC X.Y series.
+
+For example:
+
+GHC 9.4.8: Missing (but `haskell.compiler.94` exists)
+GHC 9.4.7: `haskell.compiler.ghc947`
+GHC 9.4.6: `haskell.compiler.ghc946`
+GHC 9.4.5: `haskell.compiler.ghc945`
+GHC 9.4.4 and earlier: missing (but that is understandable)
+
+Stack can use only GHC versions that are in the Nix package repository, and assumes that GHC X.Y.Z is available as `haskell.compiler.ghc<X><Y><Z>`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300085

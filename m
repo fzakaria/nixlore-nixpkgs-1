@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Lilacious" <Lilacious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hydrapaper: init at 3.3.2
-Date: Fri, 29 Mar 2024 23:57:17 +0000
-Message-ID: <300104.r1969691033@nixpkgs.nixlore.dev>
-In-Reply-To: <300104@nixpkgs.nixlore.dev>
-References: <300104@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2024 23:57:57 +0000
+Message-ID: <300104.rc1544963415@nixpkgs.nixlore.dev>
+In-Reply-To: <300104.rc1544963102@nixpkgs.nixlore.dev>
+References: <300104@nixpkgs.nixlore.dev> <300104.rc1544963102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300104#pullrequestreview-1969691033
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300104#discussion_r1544963415
+X-GitHub-Login: Lilacious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/hy/hydrapaper/package.nix b/pkgs/by-name/hy/hydrapaper/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  gobject-introspection,
+> +  pandoc,
+> +  libadwaita,
+> +  glib,
+> +  pkg-config,
+> +  dbus,
+> +  appstream,
+> +  gtk4
+
+Ah yes, indeed.

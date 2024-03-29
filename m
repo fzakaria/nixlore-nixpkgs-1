@@ -1,66 +1,101 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] httping: add passthru.{tests.version,updateScript}
-Date: Fri, 29 Mar 2024 22:40:08 +0000
-Message-ID: <300106.patch.bc7d0c3ed19d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] httping: 2.9 -> 3.6
+Date: Fri, 29 Mar 2024 22:40:09 +0000
+Message-ID: <300106.patch.e6cb8bef457f@nixpkgs.nixlore.dev>
 In-Reply-To: <300106@nixpkgs.nixlore.dev>
 References: <300106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300106/commits/bc7d0c3ed19d226b6d2cb6d3ee5bca504aa208e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300106/commits/e6cb8bef457f52e2bcc124fa0c23b7be13586ed4
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/folkertvanheusden/HTTPing/compare/v2.9...v3.6
 ---
- pkgs/tools/networking/httping/default.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/httping/default.nix | 35 +++++++++++------------
+ 1 file changed, 16 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/tools/networking/httping/default.nix b/pkgs/tools/networking/httping/default.nix
-index 087e002723e5..c6c2c765c459 100644
+index c6c2c765c459..4a9647bf4c16 100644
 --- a/pkgs/tools/networking/httping/default.nix
 +++ b/pkgs/tools/networking/httping/default.nix
-@@ -6,18 +6,20 @@
+@@ -1,7 +1,7 @@
+ {
++  cmake,
+   fetchFromGitHub,
+-  fetchpatch,
+-  fftw ? null,
++  fftw,
+   gettext,
    lib,
    libintl,
-   ncurses,
-+  nix-update-script,
-   openssl,
-   stdenv,
-+  testers,
- }:
+@@ -14,26 +14,17 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "httping";
-   version = "2.9";
+-  version = "2.9";
++  version = "3.6";
  
    src = fetchFromGitHub {
      owner = "folkertvanheusden";
      repo = "HTTPing";
--    rev = "refs/tags/v${version}";
-+    rev = "refs/tags/v${finalAttrs.version}";
-     hash = "sha256-aExTXXtW03UKMuMjTMx1k/MUpcRMh1PdSPkDGH+Od70=";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-aExTXXtW03UKMuMjTMx1k/MUpcRMh1PdSPkDGH+Od70=";
++    hash = "sha256-lDgQC3VzfcLqMOQSaRZ/znMamAAGYq/9C9bHgI4G7B8=";
    };
  
-@@ -47,6 +49,14 @@ stdenv.mkDerivation rec {
-     "PREFIX="
+-  patches = [
+-    # Pull upstream fix for missing <unistd.h>
+-    #   https://github.com/folkertvanheusden/HTTPing/pull/8
+-    (fetchpatch {
+-      name = "add-unistd.patch";
+-      url = "https://github.com/folkertvanheusden/HTTPing/commit/aad3c275686344fe9a235faeac4ee3832f3aa8d5.patch";
+-      hash = "sha256-bz3AMQTSfSTwUyf9WbkAFWVmFo06ei+Qd55x+RRDREY=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
++    cmake
+     gettext
    ];
  
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      command = "${lib.getExe finalAttrs.finalPackage} --version";
-+      package = finalAttrs.finalPackage;
-+    };
-+    updateScript = nix-update-script { };
-+  };
+@@ -44,11 +35,16 @@ stdenv.mkDerivation (finalAttrs: {
+     openssl
+   ];
+ 
+-  makeFlags = [
+-    "DESTDIR=$(out)"
+-    "PREFIX="
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
+   ];
+ 
++  installPhase = ''
++    runHook preInstall
++    install -D httping $out/bin/httping
++    runHook postInstall
++  '';
 +
-   meta = with lib; {
-     description = "ping with HTTP requests";
-     homepage = "https://vanheusden.com/httping";
-@@ -61,4 +71,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ ];
-     platforms = platforms.linux ++ platforms.darwin;
+   passthru = {
+     tests.version = testers.testVersion {
+       command = "${lib.getExe finalAttrs.finalPackage} --version";
+@@ -58,7 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
    };
--}
-+})
+ 
+   meta = with lib; {
+-    description = "ping with HTTP requests";
++    changelog = "https://github.com/folkertvanheusden/HTTPing/releases/tag/v${finalAttrs.version}";
++    description = "Ping with HTTP requests";
+     homepage = "https://vanheusden.com/httping";
+     license = licenses.agpl3Only;
+     longDescription = ''
+@@ -69,6 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     mainProgram = "httping";
+     maintainers = [ ];
+-    platforms = platforms.linux ++ platforms.darwin;
++    platforms = platforms.linux;
+   };
+ })

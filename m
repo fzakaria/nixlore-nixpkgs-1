@@ -1,15 +1,15 @@
-From: "physics-enthusiast" <physics-enthusiast@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Add stdenv-wide override of all derivations
-Date: Fri, 29 Mar 2024 08:39:08 +0000
-Message-ID: <299416.c2026881356@nixpkgs.nixlore.dev>
-In-Reply-To: <299416@nixpkgs.nixlore.dev>
-References: <299416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediawriter: 5.0.9 -> 5.1.0
+Date: Fri, 29 Mar 2024 09:12:23 +0000
+Message-ID: <299367.c2026922360@nixpkgs.nixlore.dev>
+In-Reply-To: <299367@nixpkgs.nixlore.dev>
+References: <299367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299416#issuecomment-2026881356
-X-GitHub-Login: physics-enthusiast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299367#issuecomment-2026922360
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.stdenv
+Superseded by #299551

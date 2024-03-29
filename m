@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dafny: 4.5.0 -> 4.6.0
-Date: Fri, 29 Mar 2024 12:49:00 +0000
-Message-ID: <299916.merged.1711716540@nixpkgs.nixlore.dev>
-In-Reply-To: <299916@nixpkgs.nixlore.dev>
-References: <299916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: build gdk-pixbuf loader and thumbnailer
+Date: Fri, 29 Mar 2024 12:50:11 +0000
+Message-ID: <299988.c2027197773@nixpkgs.nixlore.dev>
+In-Reply-To: <299988@nixpkgs.nixlore.dev>
+References: <299988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299916
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299988#issuecomment-2027197773
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62bf950eb3fb4b8bc86a747a576c2338e2cbce41.
+I'm building on top of the gnome-46 branch together with 269563 to test this. Thanks!

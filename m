@@ -1,48 +1,15 @@
-From: "willswats" <willswats@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprshade: fix systemd user service
-Date: Fri, 29 Mar 2024 12:22:17 +0000
-Message-ID: <299984.patch.21ac8f8cd880@nixpkgs.nixlore.dev>
-In-Reply-To: <299984@nixpkgs.nixlore.dev>
-References: <299984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vala_0_{48,54}: drop
+Date: Fri, 29 Mar 2024 12:25:31 +0000
+Message-ID: <299850.c2027177725@nixpkgs.nixlore.dev>
+In-Reply-To: <299850@nixpkgs.nixlore.dev>
+References: <299850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299984/commits/21ac8f8cd880c3c6e4f4055ad3148b70b0fcc476
-X-GitHub-Login: willswats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299850#issuecomment-2027177725
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/hyprwm/hyprshade/default.nix           | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix b/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix
-index 61690f8f8bdb..0393c6eddd3b 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprshade/default.nix
-@@ -4,6 +4,8 @@
- , hatchling
- , more-itertools
- , click
-+, hyprland
-+, makeWrapper
- }:
- 
- buildPythonPackage rec {
-@@ -20,12 +22,15 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     hatchling
-+    makeWrapper
-   ];
- 
-   propagatedBuildInputs = [ more-itertools click ];
- 
-   postFixup = ''
--    wrapProgram $out/bin/hyprshade --set HYPRSHADE_SHADERS_DIR $out/share/hyprshade/shaders
-+    wrapProgram $out/bin/hyprshade \
-+      --set HYPRSHADE_SHADERS_DIR $out/share/hyprshade/shaders \
-+      --prefix PATH : ${lib.makeBinPath [ hyprland ]}
-   '';
- 
-   meta = with lib; {
+Looks like it was [removed](https://github.com/vala-lang/vala-www/commit/748295efc5127647ecc9930407e5eb9769808dfa#diff-28043ff911f28a5cb5742f7638363546311225a63eabc365af5356c70d4deb77L585-R605) from the [new website](https://vala.dev/).

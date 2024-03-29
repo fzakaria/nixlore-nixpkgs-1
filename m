@@ -1,30 +1,31 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.pbdSLAP: trying to fix build
-Date: Fri, 29 Mar 2024 16:08:27 +0000
-Message-ID: <300026.patch.d4c083647725@nixpkgs.nixlore.dev>
-In-Reply-To: <300026@nixpkgs.nixlore.dev>
-References: <300026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] railway-travel: init at 2.4.0
+Date: Fri, 29 Mar 2024 16:08:39 +0000
+Message-ID: <299999.rc1544654500@nixpkgs.nixlore.dev>
+In-Reply-To: <299999.patch.a233581eaadd@nixpkgs.nixlore.dev>
+References: <299999@nixpkgs.nixlore.dev> <299999.patch.a233581eaadd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300026/commits/d4c0836477256be5b291cb894009f7703d4daf64
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299999#discussion_r1544654500
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ra/railway-travel/package.nix b/pkgs/by-name/ra/railway-travel/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    ];
+> +
+> +  meta = with lib; {
+> +    description = "Find all your travel information";
+> +    homepage = "https://gitlab.com/schmiddi-on-mobile/railway";
+> +    changelog = "https://gitlab.com/schmiddi-on-mobile/railway/-/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [lilacious];
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d96e323a7cdb..16582a63b632 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -933,6 +933,7 @@ let
-   packagesToSkipCheck = [
-     "Rmpi"     # tries to run MPI processes
-     "pbdMPI"   # tries to run MPI processes
-+    "pbdSLAP"   # tries to run MPI processes
-     "data_table" # fails to rename shared library before check
-   ];
- 
+```suggestion
+    maintainers = with maintainers; [ lilacious ];
+```
+
+See https://github.com/NixOS/rfcs/blob/master/rfcs/0166-nix-formatting.md#attribute-sets-and-lists. Are you using Alejandra?

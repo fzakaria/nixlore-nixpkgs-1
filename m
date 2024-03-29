@@ -1,243 +1,49 @@
-From: "Martino Fontana" <tinozzo123@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vvvvvv: move to pkgs/by-name
-Date: Fri, 29 Mar 2024 21:46:05 +0000
-Message-ID: <300093.patch.14405dccb71b@nixpkgs.nixlore.dev>
-In-Reply-To: <300093@nixpkgs.nixlore.dev>
-References: <300093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.meshtastic: 2.3.0 -> 2.3.3
+Date: Fri, 29 Mar 2024 21:48:51 +0000
+Message-ID: <300094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300093/commits/14405dccb71bc834569ae79df568b00d95a06104
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300094
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vv/vvvvvv/package.nix | 98 ++++++++++++++++++++++++++++++
- pkgs/games/vvvvvv/default.nix      | 98 ------------------------------
- pkgs/top-level/all-packages.nix    |  2 +-
- 3 files changed, 99 insertions(+), 99 deletions(-)
- create mode 100644 pkgs/by-name/vv/vvvvvv/package.nix
- delete mode 100644 pkgs/games/vvvvvv/default.nix
+Changelog: https://github.com/meshtastic/python/releases/tag/2.3.3
 
-diff --git a/pkgs/by-name/vv/vvvvvv/package.nix b/pkgs/by-name/vv/vvvvvv/package.nix
-new file mode 100644
-index 000000000000..a03f3617d2ff
---- /dev/null
-+++ b/pkgs/by-name/vv/vvvvvv/package.nix
-@@ -0,0 +1,98 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, fetchurl
-+, cmake
-+, makeWrapper
-+, copyDesktopItems
-+, makeDesktopItem
-+, faudio
-+, physfs
-+, SDL2
-+, tinyxml-2
-+, Foundation
-+, IOKit
-+, makeAndPlay ? false
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "vvvvvv";
-+  version = "2.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "TerryCavanagh";
-+    repo = "VVVVVV";
-+    rev = version;
-+    sha256 = "sha256-HosrYBzx1Kh7rQIH7IAoOTPgpm4lgYOVR3MWtWX3usQ=";
-+    fetchSubmodules = true;
-+  };
-+
-+  dataZip = fetchurl {
-+    url = "https://thelettervsixtim.es/makeandplay/data.zip";
-+    name = "data.zip";
-+    sha256 = "sha256-x2eAlZT2Ry2p9WE252ZX44ZA1YQWSkYRIlCsYpPswOo=";
-+    meta.license = lib.licenses.unfree;
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeWrapper
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    faudio
-+    physfs
-+    SDL2
-+    tinyxml-2
-+  ] ++ lib.optionals stdenv.isDarwin [ Foundation IOKit ];
-+
-+  cmakeDir = "../desktop_version";
-+
-+  cmakeFlags = [
-+    "-DBUNDLE_DEPENDENCIES=OFF"
-+  ] ++ lib.optional makeAndPlay "-DMAKEANDPLAY=ON";
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      type = "Application";
-+      name = "VVVVVV";
-+      desktopName = "VVVVVV";
-+      comment = meta.description;
-+      exec = pname;
-+      icon = "VVVVVV";
-+      terminal = false;
-+      categories = [ "Game" ];
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 VVVVVV $out/bin/${pname}
-+    install -Dm644 "$src/desktop_version/icon.ico" "$out/share/pixmaps/VVVVVV.png"
-+    cp -r "$src/desktop_version/fonts/" "$out/share/"
-+    cp -r "$src/desktop_version/lang/" "$out/share/"
-+
-+    wrapProgram $out/bin/${pname} \
-+      --add-flags "-assets ${dataZip}" \
-+      --add-flags "-langdir $out/share/lang" \
-+      --add-flags "-fontsdir $out/share/fonts"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A retro-styled platform game" + lib.optionalString makeAndPlay " (redistributable, without original levels)";
-+    longDescription = ''
-+      VVVVVV is a platform game all about exploring one simple mechanical
-+      idea - what if you reversed gravity instead of jumping?
-+    '' + lib.optionalString makeAndPlay ''
-+      (Redistributable version, doesn't include the original levels.)
-+    '';
-+    homepage = "https://thelettervsixtim.es";
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ martfont ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/games/vvvvvv/default.nix b/pkgs/games/vvvvvv/default.nix
-deleted file mode 100644
-index a03f3617d2ff..000000000000
---- a/pkgs/games/vvvvvv/default.nix
-+++ /dev/null
-@@ -1,98 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, fetchurl
--, cmake
--, makeWrapper
--, copyDesktopItems
--, makeDesktopItem
--, faudio
--, physfs
--, SDL2
--, tinyxml-2
--, Foundation
--, IOKit
--, makeAndPlay ? false
--}:
--
--stdenv.mkDerivation rec {
--  pname = "vvvvvv";
--  version = "2.4.1";
--
--  src = fetchFromGitHub {
--    owner = "TerryCavanagh";
--    repo = "VVVVVV";
--    rev = version;
--    sha256 = "sha256-HosrYBzx1Kh7rQIH7IAoOTPgpm4lgYOVR3MWtWX3usQ=";
--    fetchSubmodules = true;
--  };
--
--  dataZip = fetchurl {
--    url = "https://thelettervsixtim.es/makeandplay/data.zip";
--    name = "data.zip";
--    sha256 = "sha256-x2eAlZT2Ry2p9WE252ZX44ZA1YQWSkYRIlCsYpPswOo=";
--    meta.license = lib.licenses.unfree;
--  };
--
--  nativeBuildInputs = [
--    cmake
--    makeWrapper
--    copyDesktopItems
--  ];
--
--  buildInputs = [
--    faudio
--    physfs
--    SDL2
--    tinyxml-2
--  ] ++ lib.optionals stdenv.isDarwin [ Foundation IOKit ];
--
--  cmakeDir = "../desktop_version";
--
--  cmakeFlags = [
--    "-DBUNDLE_DEPENDENCIES=OFF"
--  ] ++ lib.optional makeAndPlay "-DMAKEANDPLAY=ON";
--
--  desktopItems = [
--    (makeDesktopItem {
--      type = "Application";
--      name = "VVVVVV";
--      desktopName = "VVVVVV";
--      comment = meta.description;
--      exec = pname;
--      icon = "VVVVVV";
--      terminal = false;
--      categories = [ "Game" ];
--    })
--  ];
--
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm755 VVVVVV $out/bin/${pname}
--    install -Dm644 "$src/desktop_version/icon.ico" "$out/share/pixmaps/VVVVVV.png"
--    cp -r "$src/desktop_version/fonts/" "$out/share/"
--    cp -r "$src/desktop_version/lang/" "$out/share/"
--
--    wrapProgram $out/bin/${pname} \
--      --add-flags "-assets ${dataZip}" \
--      --add-flags "-langdir $out/share/lang" \
--      --add-flags "-fontsdir $out/share/fonts"
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    description = "A retro-styled platform game" + lib.optionalString makeAndPlay " (redistributable, without original levels)";
--    longDescription = ''
--      VVVVVV is a platform game all about exploring one simple mechanical
--      idea - what if you reversed gravity instead of jumping?
--    '' + lib.optionalString makeAndPlay ''
--      (Redistributable version, doesn't include the original levels.)
--    '';
--    homepage = "https://thelettervsixtim.es";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ martfont ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d8ae8d5366f..fcb18177234f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37864,7 +37864,7 @@ with pkgs;
- 
-   voxelands = callPackage ../games/voxelands { };
- 
--  vvvvvv = callPackage ../games/vvvvvv {
-+  vvvvvv = callPackage ../by-name/vv/vvvvvv/package.nix {
-     inherit (darwin.apple_sdk.frameworks) Foundation IOKit;
-   };
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300094
+base-commit: 3cd1103ccd12d1d6adbdf15cdc864a953e30472d

@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Brave: add arm64 support
-Date: Fri, 29 Mar 2024 14:10:35 +0000
-Message-ID: <298042.rc1544557598@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2024 14:11:46 +0000
+Message-ID: <298042.rc1544559031@nixpkgs.nixlore.dev>
 In-Reply-To: <298042.patch.321f34088522@nixpkgs.nixlore.dev>
 References: <298042@nixpkgs.nixlore.dev> <298042.patch.321f34088522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#discussion_r1544557598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#discussion_r1544559031
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > -latestVersionAarch64="$(curl -sL https://brave-browser-apt-release.s3.brave.com/dists/stable/main/binary-arm64/Packages | sed -r -n 's/^Version: (.*)/\1/p' | head -n1)"
 > +latestVersion="$(curl -sL https://brave-browser-apt-release.s3.brave.com/dists/stable/main/binary-arm64/Packages | sed -r -n 's/^Version: (.*)/\1/p' | head -n1)"
 
-This code is so long I almost did not notice:
-
-You changed AMD and ARM here
+```suggestion
+latestVersionAmd64="$(curl -sL https://brave-browser-apt-release.s3.brave.com/dists/stable/main/binary-amd64/Packages \
+  | sed -r -n 's/^Version: (.*)/\1/p' | head -n1)"
+```

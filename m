@@ -1,33 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mizani: 0.11.0 -> 0.11.1
-Date: Fri, 29 Mar 2024 12:35:24 +0000
-Message-ID: <299985.c2027185293@nixpkgs.nixlore.dev>
-In-Reply-To: <299985@nixpkgs.nixlore.dev>
-References: <299985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.improved-search-nvim: init at 2023-12-21
+Date: Fri, 29 Mar 2024 12:35:58 +0000
+Message-ID: <299697.c2027185816@nixpkgs.nixlore.dev>
+In-Reply-To: <299697@nixpkgs.nixlore.dev>
+References: <299697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299985#issuecomment-2027185293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299697#issuecomment-2027185816
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 299697` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  2 packages built:
 
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-
-  10 packages built:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.mizani
-- python311Packages.mizani.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+- vimPlugins.improved-search-nvim
+- vimPlugins.jupytext-nvim

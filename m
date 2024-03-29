@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docuum: init at 0.23.1
-Date: Fri, 29 Mar 2024 18:16:19 +0000
-Message-ID: <296729.merged.1711736179@nixpkgs.nixlore.dev>
-In-Reply-To: <296729@nixpkgs.nixlore.dev>
-References: <296729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] tutanota-desktop: 3.118.27 -> 3.122.5, use appimage
+Date: Fri, 29 Mar 2024 23:32:15 +0000
+Message-ID: <297032.c2027820998@nixpkgs.nixlore.dev>
+In-Reply-To: <297032@nixpkgs.nixlore.dev>
+References: <297032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296729
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297032#issuecomment-2027820998
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6bad4895aa098ff7b97643d42939954e2f156e2.
+Can this be merged now?

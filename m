@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wyoming-satellite: init at 1.2.0
-Date: Fri, 29 Mar 2024 14:02:51 +0000
-Message-ID: <277407.merged.1711720971@nixpkgs.nixlore.dev>
-In-Reply-To: <277407@nixpkgs.nixlore.dev>
-References: <277407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jitsi-meet: allow to customize jitsi auth
+Date: Fri, 29 Mar 2024 20:10:00 +0000
+Message-ID: <277387.c2027691001@nixpkgs.nixlore.dev>
+In-Reply-To: <277387@nixpkgs.nixlore.dev>
+References: <277387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277407
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277387#issuecomment-2027691001
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e29e9c2559ed7a81b875fb4ff4024d40ff4498a.
+@cleeyv @ryantm @Lassulus @yayayayaka ping as you are the jitsi module maintainers

@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jacktrip: 2.2.4 -> 2.2.5
-Date: Fri, 29 Mar 2024 15:17:12 +0000
-Message-ID: <299918.merged.1711725432@nixpkgs.nixlore.dev>
-In-Reply-To: <299918@nixpkgs.nixlore.dev>
-References: <299918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Manual: clean-up Coq derivation example
+Date: Fri, 29 Mar 2024 15:17:26 +0000
+Message-ID: <299927.r1968756078@nixpkgs.nixlore.dev>
+In-Reply-To: <299927@nixpkgs.nixlore.dev>
+References: <299927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299918
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299927#pullrequestreview-1968756078
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79874fa59074d2af296a5a30036f763121305a63.
+Approved.
+
+Soon enough a `nixfmt-rfc-style` wind is going to blow, making this quite pretty code look substantially more vertical.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

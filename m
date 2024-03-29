@@ -1,20 +1,34 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] healthchecks: 2.10 -> 3.3
-Date: Thu, 28 Mar 2024 23:05:46 +0000
-Message-ID: <282912.c2026289326@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2024 00:21:51 +0000
+Message-ID: <282912.r1967589306@nixpkgs.nixlore.dev>
 In-Reply-To: <282912@nixpkgs.nixlore.dev>
 References: <282912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#issuecomment-2026289326
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#pullrequestreview-1967589306
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gmemstr Turns out its not healthchecks thats failing to build here, but django_5 which is seemingly broken on master. That there are no other consumers of django_5 in-tree on master yet might explain how this slipped through the cracks.
-See https://github.com/NixOS/nixpkgs/pull/299861 
+Approved.
 
-> I'd love to understand what happened here (EDIT: and I'd like to, so I can be a better reviewer going forward).
+Yep, looking all good now! :)
 
-@n8henrie How are you testing this PR? Are you picking the commits or code into your own nixpkgs checkout? If so, you might base it off a version without a broken django (i.e. your django is != 5.0.3). You should be able to reproduce the borg failure if you clone my branch at https://github.com/phaer/nixpkgs/tree/healthchecks-update
+Result of `nixpkgs-review pr 282912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  5 packages built:
+
+- healthchecks
+- python311Packages.oncalendar
+- python311Packages.oncalendar.dist
+- python312Packages.oncalendar
+- python312Packages.oncalendar.dist
+
+Reviewed-by: gmemstr <gmemstr@users.noreply.github.com>

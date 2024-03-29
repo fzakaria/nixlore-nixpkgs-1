@@ -1,15 +1,45 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.8-zen1 -> 6.8.2-zen2 ; linuxKernel.kernels.linux_lqx: 6.7.9-lqx1 -> 6.7.11-lqx1
+Subject: [PATCH 1/1] sqlc: 1.25.0 -> 1.26.0
 Date: Fri, 29 Mar 2024 01:07:27 +0000
-Message-ID: <299839.merged.1711674447@nixpkgs.nixlore.dev>
-In-Reply-To: <299839@nixpkgs.nixlore.dev>
-References: <299839@nixpkgs.nixlore.dev>
+Message-ID: <299876.patch.4f3886e6c789@nixpkgs.nixlore.dev>
+In-Reply-To: <299876@nixpkgs.nixlore.dev>
+References: <299876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299839
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299876/commits/4f3886e6c789e9f563195a9c407be2c8e16e4010
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d216878fd8c131cd368e6680c722b2815de3a22.
+---
+ pkgs/development/tools/database/sqlc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/database/sqlc/default.nix b/pkgs/development/tools/database/sqlc/default.nix
+index 68e75f602549..ea65552bf3cf 100644
+--- a/pkgs/development/tools/database/sqlc/default.nix
++++ b/pkgs/development/tools/database/sqlc/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+ 
+ let
+-  version = "1.25.0";
++  version = "1.26.0";
+ in
+ buildGoModule {
+   pname = "sqlc";
+@@ -11,11 +11,11 @@ buildGoModule {
+     owner = "sqlc-dev";
+     repo = "sqlc";
+     rev = "v${version}";
+-    hash = "sha256-VrR/oSGyKtbKHfQaiLQ9oKyWC1Y7lTZO1aUSS5bCkKY=";
++    hash = "sha256-o23FQytw+zpkmTTxxxunHx3NvLF5q0ZSl1NV+D+XKww=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-C5OOTAYoSt4anz1B/NGDHY5NhxfyTZ6EHis04LFnMPM=";
++  vendorHash = "sha256-T4DUuZg1yVxSgw/SXgajpvYwzfYZYxzLE3F7U9bpUTw=";
+ 
+   subPackages = [ "cmd/sqlc" ];
+ 

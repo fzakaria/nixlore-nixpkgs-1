@@ -1,27 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] railway-travel: init at 2.4.0
-Date: Fri, 29 Mar 2024 16:10:46 +0000
-Message-ID: <299999.rc1544656664@nixpkgs.nixlore.dev>
-In-Reply-To: <299999.patch.a233581eaadd@nixpkgs.nixlore.dev>
-References: <299999@nixpkgs.nixlore.dev> <299999.patch.a233581eaadd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-03-26
+Date: Fri, 29 Mar 2024 16:10:56 +0000
+Message-ID: <300027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299999#discussion_r1544656664
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300027
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/railway-travel/package.nix b/pkgs/by-name/ra/railway-travel/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +      gdk-pixbuf
-> +      glib
-> +      gtk4
-> +      libadwaita
-> +      pango
-> +    ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.Security
+Bot-based backport to `release-23.11`, triggered by a label in #299453.
 
-Probably not enough here. Some `env.NIX_CFLAGS_COMPILE` might also be needed on darwin, I'll look into it tonight.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300027
+base-commit: fb003bf6332198a6134312ae138182de9242a1e6

@@ -1,38 +1,19 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "truatpasteurdotfr" <truatpasteurdotfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.pkgdepends: fix compile error
-Date: Fri, 29 Mar 2024 20:46:58 +0000
-Message-ID: <300082.patch.3e1c1ccfc8cb@nixpkgs.nixlore.dev>
-In-Reply-To: <300082@nixpkgs.nixlore.dev>
-References: <300082@nixpkgs.nixlore.dev>
+Subject: Re: MacBookPro12,1 hang on poweroff/reboot when zfs module is added
+Date: Fri, 29 Mar 2024 20:49:16 +0000
+Message-ID: <300080.c2027723079@nixpkgs.nixlore.dev>
+In-Reply-To: <300080@nixpkgs.nixlore.dev>
+References: <300080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300082/commits/3e1c1ccfc8cba4b80dea105910fe84db7f3fee16
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300080#issuecomment-2027723079
+X-GitHub-Login: truatpasteurdotfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Locate patchShebangs correctly
-
-Co-authored-by: Justin Bedő <cu@cua0.org>
----
- pkgs/development/r-modules/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d96e323a7cdb..777e12e5459a 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -1507,6 +1507,12 @@ let
-         patchShebangs src/library/ps/configure
-       '';
-     });
-+
-+    pkgdepends = old.pkgdepends.overrideAttrs (attrs: {
-+      postPatch = ''
-+        patchShebangs configure
-+      '';
-+    });
-   };
- in
-   self
+It is possibly a side effect to the kernel version change due to adding zfs support.
+I have an `BUG: kernel NULL pointer dereference, address: 0000000000000020` in dmesg for v19
+compared to v18 in `dmesg`.
+[dmesg.v18.txt](https://github.com/NixOS/nixpkgs/files/14808461/dmesg.v18.txt)
+[dmesg.v19.txt](https://github.com/NixOS/nixpkgs/files/14808462/dmesg.v19.txt)

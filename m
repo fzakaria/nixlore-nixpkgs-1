@@ -1,17 +1,17 @@
-From: "ChanceHarrison" <ChanceHarrison@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
-Date: Fri, 29 Mar 2024 19:49:20 +0000
-Message-ID: <300055.c2027673601@nixpkgs.nixlore.dev>
-In-Reply-To: <300055@nixpkgs.nixlore.dev>
-References: <300055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.200 -> 3.0.201
+Date: Fri, 29 Mar 2024 19:49:29 +0000
+Message-ID: <300033.r1969522365@nixpkgs.nixlore.dev>
+In-Reply-To: <300033@nixpkgs.nixlore.dev>
+References: <300033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2027673601
-X-GitHub-Login: ChanceHarrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300033#pullrequestreview-1969522365
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NightH4nter: Much to what @Aleksanaa said, `liblzma` isn't a shared library of `sshd` (edit: dangerous generalization, I should say in nixpkgs), the lack of output from the linked `detect.sh` is because:
+Approved.
 
-> P.S. in the detect.sh script, the "set -eu" line plays a bad trick: it aborts the check if sshd is not actually linked to liblzma. ([from oss-sec thread](https://seclists.org/oss-sec/2024/q1/275))
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

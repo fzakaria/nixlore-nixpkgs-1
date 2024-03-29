@@ -1,97 +1,20 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mbusd: migrate to by-name
-Date: Fri, 29 Mar 2024 14:20:47 +0000
-Message-ID: <300004.patch.854f5dbff2a4@nixpkgs.nixlore.dev>
-In-Reply-To: <300004@nixpkgs.nixlore.dev>
-References: <300004@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] signal-desktop: 7.2.1 -> 7.3.1, signal-desktop (aarch64): 6.46.0 -> 7.3.0
+Date: Fri, 29 Mar 2024 14:20:53 +0000
+Message-ID: <300005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300004/commits/854f5dbff2a4cc390543b6de3757dfeca87bf29c
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300005
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mb/mbusd/package.nix | 25 +++++++++++++++++++++++++
- pkgs/servers/mbusd/default.nix    | 25 -------------------------
- pkgs/top-level/all-packages.nix   |  2 --
- 3 files changed, 25 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/by-name/mb/mbusd/package.nix
- delete mode 100644 pkgs/servers/mbusd/default.nix
+Bot-based backport to `release-23.11`, triggered by a label in #299799.
 
-diff --git a/pkgs/by-name/mb/mbusd/package.nix b/pkgs/by-name/mb/mbusd/package.nix
-new file mode 100644
-index 000000000000..318caea30bff
---- /dev/null
-+++ b/pkgs/by-name/mb/mbusd/package.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mbusd";
-+  version = "0.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "3cky";
-+    repo = "mbusd";
-+    rev = "v${version}";
-+    hash = "sha256-RQRSqlbPwBhw0SiNSP+euMVAwVBJo3lx0qB5gyWA+cM=";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkg-config ];
-+
-+  meta = with lib; {
-+    description = "Modbus TCP to Modbus RTU (RS-232/485) gateway";
-+    homepage = "https://github.com/3cky/mbusd";
-+    changelog = "https://github.com/3cky/mbusd/blob/v${version}/CHANGELOG.md";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ sikmir ];
-+    platforms = platforms.unix;
-+    mainProgram = "mbusd";
-+  };
-+}
-diff --git a/pkgs/servers/mbusd/default.nix b/pkgs/servers/mbusd/default.nix
-deleted file mode 100644
-index 318caea30bff..000000000000
---- a/pkgs/servers/mbusd/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config }:
--
--stdenv.mkDerivation rec {
--  pname = "mbusd";
--  version = "0.5.2";
--
--  src = fetchFromGitHub {
--    owner = "3cky";
--    repo = "mbusd";
--    rev = "v${version}";
--    hash = "sha256-RQRSqlbPwBhw0SiNSP+euMVAwVBJo3lx0qB5gyWA+cM=";
--  };
--
--  nativeBuildInputs = [ cmake pkg-config ];
--
--  meta = with lib; {
--    description = "Modbus TCP to Modbus RTU (RS-232/485) gateway";
--    homepage = "https://github.com/3cky/mbusd";
--    changelog = "https://github.com/3cky/mbusd/blob/v${version}/CHANGELOG.md";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ sikmir ];
--    platforms = platforms.unix;
--    mainProgram = "mbusd";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2a2eb37fa0ca..6ab6e113b5b5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26207,8 +26207,6 @@ with pkgs;
- 
-   mattermost-desktop = callPackage ../applications/networking/instant-messengers/mattermost-desktop { };
- 
--  mbusd = callPackage ../servers/mbusd { };
--
-   memcached = callPackage ../servers/memcached { };
- 
-   merecat = callPackage ../servers/http/merecat { };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300005
+base-commit: fb003bf6332198a6134312ae138182de9242a1e6

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.google-cloud-error-reporting: 1.10.0 -> 1.11.0
+Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
 Date: Fri, 29 Mar 2024 17:17:50 +0000
-Message-ID: <299892.merged.1711732670@nixpkgs.nixlore.dev>
-In-Reply-To: <299892@nixpkgs.nixlore.dev>
-References: <299892@nixpkgs.nixlore.dev>
+Message-ID: <300028.merged.1711732670@nixpkgs.nixlore.dev>
+In-Reply-To: <300028@nixpkgs.nixlore.dev>
+References: <300028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299892
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ac029c8bdaf4d3372f10ced6415b1b842f53dcf.
+Merged into staging-next as d6dc19adbda4fd92fe9a332327a8113eaa843894.

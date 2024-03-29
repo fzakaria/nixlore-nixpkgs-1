@@ -1,48 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.blockdiag: refactor
-Date: Fri, 29 Mar 2024 11:03:09 +0000
-Message-ID: <299965.patch.eeb36f32a06f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.seqdiag: refactor
+Date: Fri, 29 Mar 2024 11:03:10 +0000
+Message-ID: <299965.patch.c429ad9c8f56@nixpkgs.nixlore.dev>
 In-Reply-To: <299965@nixpkgs.nixlore.dev>
 References: <299965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299965/commits/eeb36f32a06f33dd344a07b50d688050ad333943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299965/commits/c429ad9c8f561b061a9da6f918c575d1acefa503
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blockdiag/default.nix      | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ .../python-modules/seqdiag/default.nix        | 27 +++++++++----------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blockdiag/default.nix b/pkgs/development/python-modules/blockdiag/default.nix
-index 4444e3475946..47b598b306cb 100644
---- a/pkgs/development/python-modules/blockdiag/default.nix
-+++ b/pkgs/development/python-modules/blockdiag/default.nix
-@@ -1,31 +1,30 @@
- { lib
+diff --git a/pkgs/development/python-modules/seqdiag/default.nix b/pkgs/development/python-modules/seqdiag/default.nix
+index bbf7cca1293a..8b8a89bd49db 100644
+--- a/pkgs/development/python-modules/seqdiag/default.nix
++++ b/pkgs/development/python-modules/seqdiag/default.nix
+@@ -2,7 +2,7 @@
+ , blockdiag
  , buildPythonPackage
- , docutils
-+, ephem
  , fetchFromGitHub
- , fetchpatch
- , funcparserlib
 -, nose
- , pillow
--, ephem
--, pythonOlder
 +, pynose
  , pytestCheckHook
-+, pythonOlder
- , reportlab
+ , pythonOlder
  , setuptools
- , webcolors
--, python
- }:
- 
+@@ -11,24 +11,27 @@
  buildPythonPackage rec {
-   pname = "blockdiag";
+   pname = "seqdiag";
    version = "3.0.0";
 -  format = "setuptools";
 +  pyproject = true;
@@ -51,49 +40,51 @@ index 4444e3475946..47b598b306cb 100644
  
    src = fetchFromGitHub {
      owner = "blockdiag";
-     repo = "blockdiag";
+-    repo = pname;
 -    rev = version;
++    repo = "seqdiag";
 +    rev = "refs/tags/${version}";
-     hash = "sha256-j8FoNUIJJOaahaol1MRPyY2jcPCEIlaAD4bmM2QKFFI=";
+     hash = "sha256-Dh9JMx50Nexi0q39rYr9MpkKmQRAfT7lzsNOXoTuphg=";
    };
  
-@@ -38,18 +37,21 @@ buildPythonPackage rec {
-     })
-   ];
- 
 -  propagatedBuildInputs = [
+-    blockdiag
 +  build-system = [
      setuptools
-+  ];
-+
-+  dependencies = [
-+    docutils
-     funcparserlib
-     pillow
--    webcolors
-     reportlab
--    docutils
-+    webcolors
    ];
  
++  dependencies = [
++    blockdiag
++  ];
++
    nativeCheckInputs = [
-     ephem
 -    nose
 +    pynose
      pytestCheckHook
    ];
  
-@@ -68,10 +70,11 @@ buildPythonPackage rec {
+@@ -36,21 +39,17 @@ buildPythonPackage rec {
+     "src/seqdiag/tests/"
+   ];
+ 
+-  disabledTests = [
+-    # UnicodeEncodeError: 'latin-1' codec can't encode...
+-    "test_setup_inline_svg_is_true_with_multibytes"
+-  ];
+-
+   pythonImportsCheck = [
+     "seqdiag"
+   ];
  
    meta = with lib; {
-     description = "Generate block-diagram image from spec-text file (similar to Graphviz)";
--    mainProgram = "blockdiag";
+     description = "Generate sequence-diagram image from spec-text file (similar to Graphviz)";
+-    mainProgram = "seqdiag";
      homepage = "http://blockdiag.com/";
-+    changelog = "https://github.com/blockdiag/blockdiag/blob/${version}/CHANGES.rst";
++    changelog = "https://github.com/blockdiag/seqdiag/blob/${version}/CHANGES.rst";
      license = licenses.asl20;
 -    platforms = platforms.unix;
      maintainers = with maintainers; [ bjornfor ];
-+    mainProgram = "blockdiag";
++    mainProgram = "seqdiag";
 +    platforms = platforms.unix;
    };
  }

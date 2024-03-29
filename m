@@ -1,17 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-outdated: init at 4.6.0
-Date: Fri, 29 Mar 2024 16:33:29 +0000
-Message-ID: <299787.r1968982447@nixpkgs.nixlore.dev>
-In-Reply-To: <299787@nixpkgs.nixlore.dev>
-References: <299787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "stdenv.darwin: bootstrap darwin using updated tools"
+Date: Fri, 29 Mar 2024 16:34:05 +0000
+Message-ID: <300032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299787#pullrequestreview-1968982447
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300032
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#295558
 
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+reverting due to https://www.openwall.com/lists/oss-security/2024/03/29/4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300032
+base-commit: e3201828048cfd842855fcd1f26d63277bb19c84

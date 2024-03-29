@@ -1,15 +1,15 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hebrew spell checker on gnome apps only
-Date: Fri, 29 Mar 2024 09:46:08 +0000
-Message-ID: <299924.closed.1711705568@nixpkgs.nixlore.dev>
-In-Reply-To: <299924@nixpkgs.nixlore.dev>
-References: <299924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xserver: respect module order
+Date: Fri, 29 Mar 2024 09:47:38 +0000
+Message-ID: <299805.merged.1711705658@nixpkgs.nixlore.dev>
+In-Reply-To: <299805@nixpkgs.nixlore.dev>
+References: <299805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299924
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299805
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 3c9e0924c437c28446fb4166efe2747965553930.

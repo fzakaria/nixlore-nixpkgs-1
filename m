@@ -1,51 +1,52 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rpcs3: 0.0.29-15726-ebf48800e -> 0.0.31-16271-4ecf8ecd0
-Date: Fri, 29 Mar 2024 11:24:21 +0000
-Message-ID: <299971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rpcs3: 0.0.29-15726-ebf48800e -> 0.0.31-16271-4ecf8ecd0
+Date: Fri, 29 Mar 2024 11:24:22 +0000
+Message-ID: <299971.patch.e9b79cc33c6a@nixpkgs.nixlore.dev>
+In-Reply-To: <299971@nixpkgs.nixlore.dev>
+References: <299971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299971/commits/e9b79cc33c6abaa7f4d559f61d5760fb7220830e
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrades rpcs3, fixing the build breakage and the update script.
-
-Will close https://github.com/NixOS/nixpkgs/issues/299439.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also fix the update script.
 ---
+ pkgs/by-name/rp/rpcs3/package.nix | 8 ++++----
+ pkgs/by-name/rp/rpcs3/update.sh   | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299971
-base-commit: 7d55d624b1df7e097a96454cc37da7d17bff5ec8
+diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
+index 058d95bb4414..ebd4fedee2ad 100644
+--- a/pkgs/by-name/rp/rpcs3/package.nix
++++ b/pkgs/by-name/rp/rpcs3/package.nix
+@@ -32,10 +32,10 @@
+ 
+ let
+   # Keep these separate so the update script can regex them
+-  rpcs3GitVersion = "15726-ebf48800e";
+-  rpcs3Version = "0.0.29-15726-ebf48800e";
+-  rpcs3Revision = "ebf48800e6bf2569fa0a59974ab2daaeb3a92f23";
+-  rpcs3Hash = "sha256-HJQ+DCZy8lwMCfq0N9StKD8bP1hCBxGMAucbQ9esy/I=";
++  rpcs3GitVersion = "16271-4ecf8ecd0";
++  rpcs3Version = "0.0.31-16271-4ecf8ecd0";
++  rpcs3Revision = "4ecf8ecd06c15f0557e1d9243f31e4c2d7baebe2";
++  rpcs3Hash = "sha256-y7XLYo1qYYiNE4TXVxfUTCmyGkthpj3IU1gdKTgb8KY=";
+ 
+   inherit (qt6Packages) qtbase qtmultimedia wrapQtAppsHook qtwayland;
+ in
+diff --git a/pkgs/by-name/rp/rpcs3/update.sh b/pkgs/by-name/rp/rpcs3/update.sh
+index 8eb3752a460d..b53d23f88fce 100755
+--- a/pkgs/by-name/rp/rpcs3/update.sh
++++ b/pkgs/by-name/rp/rpcs3/update.sh
+@@ -4,7 +4,7 @@
+ set -eou pipefail
+ 
+ ROOT="$(dirname "$(readlink -f "$0")")"
+-if [[ ! "$(basename $ROOT)" == "rpcs3" || ! -f "$ROOT/default.nix" ]]; then
++if [[ ! "$(basename $ROOT)" == "rpcs3" || ! -f "$ROOT/package.nix" ]]; then
+     echo "ERROR: Not in the rpcs3 folder"
+     exit 1
+ fi

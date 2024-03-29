@@ -1,61 +1,49 @@
-From: "Thomas" <thomas@mcth.fr>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Change package to add default. Removal of lib.mdDoc since deprecated. Removal of deprecated settings in garage.
-Date: Fri, 29 Mar 2024 22:16:07 +0000
-Message-ID: <300100.patch.8ea634670dd0@nixpkgs.nixlore.dev>
-In-Reply-To: <300100@nixpkgs.nixlore.dev>
-References: <300100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.exifr: set tool paths
+Date: Fri, 29 Mar 2024 22:16:17 +0000
+Message-ID: <300101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300100/commits/8ea634670dd0d798ee819112972e43b0871a47f5
-X-GitHub-Login: tcheronneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300101
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/garage.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
-index 63035ba64476..ef2ce4372cc6 100644
---- a/nixos/modules/services/web-servers/garage.nix
-+++ b/nixos/modules/services/web-servers/garage.nix
-@@ -39,7 +39,7 @@ in
-     systemdLoadCredential = mkOption {
-       type = types.listOf types.str;
-       default = [];
--      description = lib.mdDoc "Optional load credential for systemd. Useful if you want to use sops or agenix to manage your secrets.";
-+      description = "Optional load credential for systemd. Useful if you want to use sops or agenix to manage your secrets.";
-     };
- 
-     settings = mkOption {
-@@ -59,27 +59,17 @@ in
-             description = "The main data storage, put this on your large storage (e.g. high capacity HDD)";
-           };
- 
--          replication_mode = mkOption {
--            default = "none";
--            type = types.enum ([ "none" "1" "2" "3" "2-dangerous" "3-dangerous" "3-degraded" 1 2 3 ]);
--            apply = v: toString v;
--            description = "Garage replication mode, defaults to none, see: <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/#replication-mode> for reference.";
--          };
--
-           rpc_bind_addr = mkOption {
-             default = "[::]:3901";
-             type = types.str;
--            description = lib.mdDoc "The address and port on which to bind for inter-cluster communications.";
-+            description = "The address and port on which to bind for inter-cluster communications.";
-           };
-         };
-       };
-       description = "Garage configuration, see <https://garagehq.deuxfleurs.fr/documentation/reference-manual/configuration/> for reference.";
-     };
- 
--    package = mkOption {
--      type = types.package;
--      description = "Garage package to use, needs to be set explicitly. If you are upgrading from a major version, please read NixOS and Garage release notes for upgrade instructions.";
--    };
-+    package = mkPackageOptionMD pkgs "garage" { };
-   };
- 
-   config = mkIf cfg.enable {
+exifr needs exiftool and perl. This can be set by the user via options, or `configure_*` functions. In this PR, I inject an `options()` call in the packages `.onLoad()` and `.onAttach()` functions, so that both system deps are set up and the package compiles. The user can still change the command paths after loading/attaching the package.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300101
+base-commit: 3f13bc4fef62a732583659a9d4aa17e6853b0c08

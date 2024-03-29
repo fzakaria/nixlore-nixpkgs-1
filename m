@@ -1,29 +1,19 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Adding swhkd to nixpkgs and added WhenFreedom to maintainers.
-Date: Fri, 29 Mar 2024 23:51:52 +0000
-Message-ID: <299648.rc1544960206@nixpkgs.nixlore.dev>
-In-Reply-To: <299648.patch.36d5149b8bbb@nixpkgs.nixlore.dev>
-References: <299648@nixpkgs.nixlore.dev> <299648.patch.36d5149b8bbb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nbconvert: 7.16.2 -> 7.16.3
+Date: Fri, 29 Mar 2024 23:51:58 +0000
+Message-ID: <300031.r1969689488@nixpkgs.nixlore.dev>
+In-Reply-To: <300031@nixpkgs.nixlore.dev>
+References: <300031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299648#discussion_r1544960206
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300031#pullrequestreview-1969689488
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swhkd/package.nix b/pkgs/by-name/sw/swhkd/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +    cargoHash = "sha256-NAVqwYJA0+X0dFC3PBaW+QJxvJtSgl4Y/VNfNO3jnLA=";
-> +
-> +    preBuild = ''
-> +      cargo generate-lockfile
-> +    '';
-> +
-> +    buildInputs = with pkgs; [
+Approved.
 
-```suggestion
-    buildInputs = [
-```
+Changelog looks innocuous, LGTM.
+
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>

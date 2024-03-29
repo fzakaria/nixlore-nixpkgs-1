@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] panoply: 5.3.3 -> 5.3.4
-Date: Fri, 29 Mar 2024 11:40:16 +0000
-Message-ID: <299886.merged.1711712416@nixpkgs.nixlore.dev>
-In-Reply-To: <299886@nixpkgs.nixlore.dev>
-References: <299886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Libsystem: remove broken `postFetch` step in `darling.src`
+Date: Fri, 29 Mar 2024 11:41:32 +0000
+Message-ID: <299969.c2027123101@nixpkgs.nixlore.dev>
+In-Reply-To: <299969@nixpkgs.nixlore.dev>
+References: <299969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299886
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299969#issuecomment-2027123101
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 662f469cc60ff670eb8cf3b0b0e23711153e6d25.
+The files should already be extracted before `postFetch` in `fetchzip`, so no need to `tar -xzf $renamed` again. I think something like the following would be sufficient.
+
+```nix
+postFetch = ''
+  rm -rf $out/src/{OpenDirectory,opendirectory}
+'';
+```

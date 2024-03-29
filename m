@@ -1,17 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
-Date: Fri, 29 Mar 2024 17:08:06 +0000
-Message-ID: <300028.r1969079026@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2024 17:08:38 +0000
+Message-ID: <300028.r1969080426@nixpkgs.nixlore.dev>
 In-Reply-To: <300028@nixpkgs.nixlore.dev>
 References: <300028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#pullrequestreview-1969079026
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#pullrequestreview-1969080426
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+Reviewed-by: szlend <szlend@users.noreply.github.com>

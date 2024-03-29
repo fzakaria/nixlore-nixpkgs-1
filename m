@@ -1,23 +1,22 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hetznerHEAD: init at 0.9pre20221026.
-Date: Fri, 29 Mar 2024 17:22:40 +0000
-Message-ID: <300023.rc1544713051@nixpkgs.nixlore.dev>
-In-Reply-To: <300023.rc1544668070@nixpkgs.nixlore.dev>
-References: <300023@nixpkgs.nixlore.dev> <300023.rc1544668070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.reptor: 0.14 -> 0.16
+Date: Fri, 29 Mar 2024 17:23:11 +0000
+Message-ID: <300037.c2027519400@nixpkgs.nixlore.dev>
+In-Reply-To: <300037@nixpkgs.nixlore.dev>
+References: <300037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300023#discussion_r1544713051
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300037#issuecomment-2027519400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5267,6 +5267,10 @@ self: super: with self; {
->  
->    hetzner = callPackage ../development/python-modules/hetzner { };
->  
-> +  hetznerHEAD = callPackage ../development/python-modules/hetzner {
-> +    head = true;
+Result of `nixpkgs-review pr 300037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We do have other packages like this, e.g. ghcHEAD, mltonHEAD. If there is no recent release and the HEAD version has useful functionality/bug fixes (as this case does), why shouldn’t we add it to the package set?
+  4 packages built:
+
+- reptor (python311Packages.reptor)
+- reptor.dist (python311Packages.reptor.dist)
+- python312Packages.reptor
+- python312Packages.reptor.dist

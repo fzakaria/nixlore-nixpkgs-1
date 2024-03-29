@@ -1,21 +1,17 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-c: 0.9.29 -> 0.9.31
-Date: Fri, 29 Mar 2024 00:10:41 +0000
-Message-ID: <299789.c2026355557@nixpkgs.nixlore.dev>
-In-Reply-To: <299789@nixpkgs.nixlore.dev>
-References: <299789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 7.2.1 -> 7.3.1, signal-desktop (aarch64): 6.46.0 -> 7.3.0
+Date: Fri, 29 Mar 2024 00:10:49 +0000
+Message-ID: <299799.c2026355883@nixpkgs.nixlore.dev>
+In-Reply-To: <299799@nixpkgs.nixlore.dev>
+References: <299799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299789#issuecomment-2026355557
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299799#issuecomment-2026355883
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure, but it seems to me like these few dependencies are very deep inside the dependency tree. 
+> any reason to not push both to 7.3.1?
 
-Oh of course. That's a very simple explanation. 
-
-> So yeah, just something we have to live with, I think.
-
-Agreed. Thanks for digging in.
+Actually this is a good observation, temporarily rescinding my approval. I'd like to know as well :sweat_smile:

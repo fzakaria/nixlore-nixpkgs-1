@@ -1,31 +1,38 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "runeksvendsen" <runeksvendsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vial: correct `meta.mainProgram`
-Date: Fri, 29 Mar 2024 11:42:37 +0000
-Message-ID: <299974.patch.52c2c0fb3d47@nixpkgs.nixlore.dev>
-In-Reply-To: <299974@nixpkgs.nixlore.dev>
-References: <299974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Libsystem: remove broken `postFetch` step in `darling.src`
+Date: Fri, 29 Mar 2024 11:46:20 +0000
+Message-ID: <299969.c2027128868@nixpkgs.nixlore.dev>
+In-Reply-To: <299969@nixpkgs.nixlore.dev>
+References: <299969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299974/commits/52c2c0fb3d47c6c7a2f2f79ca84b3663b3b36843
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299969#issuecomment-2027128868
+X-GitHub-Login: runeksvendsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vial/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> The files should already be extracted before `postFetch` in `fetchzip`, so no need to `tar -xzf $renamed` again. I think something like the following would be sufficient.
+> 
+> ```nix
+> postFetch = ''
+>   rm -rf $out/src/{OpenDirectory,opendirectory}
+> '';
+> ```
 
-diff --git a/pkgs/tools/misc/vial/default.nix b/pkgs/tools/misc/vial/default.nix
-index 613abcdf7dbf..e4c2b2989394 100644
---- a/pkgs/tools/misc/vial/default.nix
-+++ b/pkgs/tools/misc/vial/default.nix
-@@ -27,7 +27,7 @@ appimageTools.wrapType2 {
-     description = "An Open-source GUI and QMK fork for configuring your keyboard in real time";
-     homepage = "https://get.vial.today";
-     license = lib.licenses.gpl2Plus;
--    mainProgram = "vial";
-+    mainProgram = "Vial";
-     maintainers = with lib.maintainers; [ kranzes ];
-     platforms = [ "x86_64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+@wegank  That's one option. Alternatively, we could keep just the part that merges the two directories. Something like:
+
+```nix
+postFetch = ''
+  cd $out
+
+  # The archive contains both `src/opendirectory` and `src/OpenDirectory`.
+  # If `src/opendirectory` and `src/OpenDirectory` refer to different
+  # things, then combine them into `src/OpenDirectory` to match the result
+  # on case-insensitive filesystems.
+  if [ "$(stat -c %i src/opendirectory)" != "$(stat -c %i src/OpenDirectory)" ]; then
+    mv src/opendirectory/* src/OpenDirectory/
+    rmdir src/opendirectory
+  fi
+'';
+```

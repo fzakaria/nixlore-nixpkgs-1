@@ -1,51 +1,106 @@
-From: "Lilacious" <Lilacious@users.noreply.github.com>
+From: "Yuchen He" <yuchenhe126@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.gffutils: init at 0.12.0
-Date: Fri, 29 Mar 2024 09:59:39 +0000
-Message-ID: <299954@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.gffutils: init at 0.12.0
+Date: Fri, 29 Mar 2024 09:59:40 +0000
+Message-ID: <299954.patch.fb8be24916f0@nixpkgs.nixlore.dev>
+In-Reply-To: <299954@nixpkgs.nixlore.dev>
+References: <299954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299954/commits/fb8be24916f0771b03e2783309c524a019670ec2
 X-GitHub-Login: Lilacious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[GFF and GTF file manipulation and interconversion](https://github.com/daler/gffutils) for bioinformatics.
-
-It is a hard dependency for [panaroo](https://github.com/gtonkinhill/panaroo), which has a package request in #299235.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Yuchen He <yuchenhe126@gmail.com>
 ---
+ .../python-modules/gffutils/default.nix       | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gffutils/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299954
-base-commit: 503897c0fd30782903d4573473e73cfb4654b8f7
+diff --git a/pkgs/development/python-modules/gffutils/default.nix b/pkgs/development/python-modules/gffutils/default.nix
+new file mode 100644
+index 000000000000..1f685e0bc8f5
+--- /dev/null
++++ b/pkgs/development/python-modules/gffutils/default.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++  fetchurl,
++  pkgs,
++}:
++
++with python3.pkgs;
++
++  buildPythonApplication rec {
++    pname = "gffutils";
++    version = "0.12.0";
++    #pyproject = true;
++
++    src = fetchFromGitHub {
++      owner = "daler";
++      repo = "gffutils";
++      rev = "v${version}";
++      hash = "sha256-IU4KIkejU2p0DBpznk6kQR5lYqWYNjle40e4XKu+H0g=";
++    };
++
++    testsrc1 = fetchurl {
++      url = "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M28/gencode.vM28.annotation.gtf.gz";
++      sha256 = "sha256-rDoey8nG5OszLMN/qYM40V4TGFQmzrnJjRHl9ODkNB8=";
++    };
++
++    testsrc2 = fetchurl {
++      url = "ftp://ftp.ensembl.org/pub/release-83/gff3/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.83.gff3.gz";
++      sha256 = "sha256-skEtp4G7aFwXrHXWOfb1Gl2fhVgpTwJE7B8ETlRlfPg=";
++    };
++
++    nativeBuildInputs = [
++      setuptools
++      wheel
++    ];
++
++    propagatedBuildInputs = [
++      argcomplete
++      argh
++      pyfaidx
++      simplejson
++      six
++    ];
++
++    nativeCheckInputs = [
++      pytest
++      pkgs.gzip
++    ];
++
++    checkPhase = ''
++      cp ${testsrc1} gffutils/test/data/gencode.vM28.annotation.gtf.gz
++      cp ${testsrc2} gffutils/test/data/Saccharomyces_cerevisiae.R64-1-1.83.gff3.gz
++      gzip -d gffutils/test/data/Saccharomyces_cerevisiae.R64-1-1.83.gff3.gz
++    '';
++
++    pythonImportsCheck = ["gffutils"];
++
++    meta = with lib; {
++      description = "GFF and GTF file manipulation and interconversion";
++      homepage = "https://github.com/daler/gffutils";
++      license = licenses.mit;
++      maintainers = with maintainers; [lilacious];
++      mainProgram = "gffutils";
++    };
++  }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b030a14a79b4..4eef52481862 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4689,6 +4689,8 @@ self: super: with self; {
+ 
+   gevent-websocket = callPackage ../development/python-modules/gevent-websocket { };
+ 
++  gffutils = callPackage ../development/python-modules/gffutils { };
++
+   gflags = callPackage ../development/python-modules/gflags { };
+ 
+   gflanguages = callPackage ../development/python-modules/gflanguages { };

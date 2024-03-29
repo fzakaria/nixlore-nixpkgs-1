@@ -1,21 +1,36 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] juce: enable extras (includes Projucer)
-Date: Thu, 28 Mar 2024 22:30:17 +0000
-Message-ID: <288898.c2026242752@nixpkgs.nixlore.dev>
-In-Reply-To: <288898@nixpkgs.nixlore.dev>
-References: <288898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLuarocksPackage: accept structured luarocks config
+Date: Fri, 29 Mar 2024 18:06:09 +0000
+Message-ID: <288669.c2027559540@nixpkgs.nixlore.dev>
+In-Reply-To: <288669@nixpkgs.nixlore.dev>
+References: <288669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288898#issuecomment-2026242752
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288669#issuecomment-2027559540
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->instead of making the Projucer optional, it is instead better to add multiple-output derivation support.
+@teto this PR breaks build of luadbi-mysql package:
+```
+lua5.2-luadbi-mysql> structuredAttrs is enabled
+lua5.2-luadbi-mysql> Running phase: unpackPhase
+lua5.2-luadbi-mysql> unpacking source archive /nix/store/npzmjakmxhqyshmr1m33yvb0y6faa9lf-luadbi-73a234c
+lua5.2-luadbi-mysql> source root is luadbi-73a234c
+lua5.2-luadbi-mysql> Running phase: patchPhase
+lua5.2-luadbi-mysql> Running phase: updateAutotoolsGnuConfigScriptsPhase
+lua5.2-luadbi-mysql> Running phase: configurePhase
+lua5.2-luadbi-mysql> Running phase: buildPhase
+lua5.2-luadbi-mysql> Running phase: installPhase
+lua5.2-luadbi-mysql> Missing dependencies for luadbi-mysql 0.7.2-1:
+lua5.2-luadbi-mysql>    luadbi 0.7.2 (not installed)
+lua5.2-luadbi-mysql> luadbi-mysql 0.7.2-1 depends on lua >= 5.1, < 5.4 (5.2-1 provided by VM: success)
+lua5.2-luadbi-mysql> luadbi-mysql 0.7.2-1 depends on luadbi 0.7.2 (not installed)
+lua5.2-luadbi-mysql> mkdir: cannot create directory '/homeless-shelter': Permission denied
+lua5.2-luadbi-mysql> Warning: Failed searching manifest: Failed downloading https://luarocks.org/manifest-5.2 - failed downloading https://luarocks.org/manifest-5.2
+lua5.2-luadbi-mysql> Warning: Failed searching manifest: Failed downloading https://raw.githubusercontent.com/rocks-moonscript-org/moonrocks-mirror/master/manifest-5.2 - failed downloading https://raw.githubusercontent.com/rocks-moonscript-org/moonrocks-mirror/master/manifest-5.2
+lua5.2-luadbi-mysql> Warning: Failed searching manifest: Failed downloading https://loadk.com/luarocks/manifest-5.2 - failed downloading https://loadk.com/luarocks/manifest-5.2
+lua5.2-luadbi-mysql> Error: Could not satisfy dependency luadbi 0.7.2: No results matching query were found for Lua 5.2.
 
-Do you mean adding an entry to `all-packages.nix` so there's a new package? (Like what bespoke synth does to have `bespokesynth` and `bespokesynth-with-vst2` [here](https://github.com/NixOS/nixpkgs/blob/4cabba34a34ad591d28bb110dfb5499d92781437/pkgs/top-level/all-packages.nix#L30135-L30141).)
-
-If so, I think that's a good idea. Projucer especially makes sense to have available as a separate package.
-
-PS: while you're at it, it might be a good opportunity to rebase to master and fix the merge conflict.
+```

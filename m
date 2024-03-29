@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ascii-draw: init at 0.3.0
-Date: Fri, 29 Mar 2024 21:00:56 +0000
-Message-ID: <300045.rc1544868701@nixpkgs.nixlore.dev>
-In-Reply-To: <300045.patch.b56c11921422@nixpkgs.nixlore.dev>
-References: <300045@nixpkgs.nixlore.dev> <300045.patch.b56c11921422@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2024 21:02:12 +0000
+Message-ID: <300045.rc1544869478@nixpkgs.nixlore.dev>
+In-Reply-To: <300045.rc1544868701@nixpkgs.nixlore.dev>
+References: <300045@nixpkgs.nixlore.dev> <300045.rc1544868701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300045#discussion_r1544868701
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300045#discussion_r1544869478
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ aleksana ];
 > +    platforms = lib.platforms.unix;
 
-```suggestion
-    platforms = lib.platforms.linux;
-```
-
-https://github.com/Nokse22/ascii-draw/blob/fa082de8f84f81f5c239e0aeaaf67e33ef8d4cb9/src/ascii-draw.in#L34
-
-https://www.gnu.org/software/gnulib/manual/html_node/bindtextdomain.html
+oops

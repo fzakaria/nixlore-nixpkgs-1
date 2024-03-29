@@ -1,70 +1,25 @@
-From: "JustinAzoff" <JustinAzoff@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pcre2: JIT not enabled in 10.43
-Date: Fri, 29 Mar 2024 18:53:41 +0000
-Message-ID: <300056@nixpkgs.nixlore.dev>
+Subject: xz: release tarballs contain a backdoor (CVE-2024-3094)
+Date: Fri, 29 Mar 2024 18:55:40 +0000
+Message-ID: <300057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300056
-X-GitHub-Login: JustinAzoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300057
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Malicious code was discovered in the upstream tarballs of xz, starting with version 5.6.0. Through a series of complex obfuscations, the liblzma build process extracts a prebuilt object file from a disguised test file existing in the source code, which is then used to modify specific functions in the liblzma code. This results in a modified liblzma library that can be used by any software linked against this library, intercepting and modifying the data interaction with this library.
 
-A bug in pcre2 configure scripts cause the JIT not to be enabled.  This makes apps that use pcre2 heavily, like suricata, extremely slow.
+My understanding is that the tarballs Nixpkgs currently downloads from Github *are* compromised. 
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+References:
 
-```
-$ nix build -L 'nixpkgs#pcre2' --rebuild
-...
-pcre2> pcre2-10.43 configuration summary:
-...
-pcre2>     Enable JIT compiling support ....... : no
-```
-
-or
-
-```
-$ nix shell 'nixpkgs#pcre2' -c pcre2grep --help|grep jit
-      --no-jit                 ignored: this pcre2grep does not support JIT
-```
-
-
-### Expected behavior
-
-JIT should be enabled
-
-### Additional context
-
-This was fixed upstream 6 days ago:
-
-https://github.com/PCRE2Project/pcre2/pull/396/commits/ab7f871db829ccc9b108c5cf0d60aac02521819c
-
-As part of digging into this issue I looked to see how this may be broken on other distributions, and noticed that debian takes a different approach, instead of using `auto`, they do this:
-
-```
-#enable JIT only on architectures that support it (see pcre2jit.3)
-ifneq ($(filter amd64 armel armhf arm64 i386 mips mipsel mips64el powerpc ppc64 ppc64el riscv64 s390x, $(DEB_HOST_ARCH)),)
-deb_maint_conf_args +=--enable-jit
-else
-deb_maint_conf_args +=--disable-jit
-endif
-```
-
-So I'm not sure if the preferred approach here would be to include the upstream patch, or use the more explicit `--enable-jit` option on supported platforms.
-
-### Notify maintainers
-
-@ttuegel
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* https://access.redhat.com/security/cve/CVE-2024-3094
+* https://www.cve.org/CVERecord?id=CVE-2024-3094
+* https://nvd.nist.gov/vuln/detail/CVE-2024-3094
+* https://www.openwall.com/lists/oss-security/2024/03/29/4
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/300056
+GitHub: https://github.com/NixOS/nixpkgs/issues/300057

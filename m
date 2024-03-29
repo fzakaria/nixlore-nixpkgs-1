@@ -1,19 +1,19 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: migrate trivial files to doc-comment format
-Date: Fri, 29 Mar 2024 23:03:59 +0000
-Message-ID: <299986.c2027808836@nixpkgs.nixlore.dev>
-In-Reply-To: <299986@nixpkgs.nixlore.dev>
-References: <299986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dotnet: add feature bands
+Date: Fri, 29 Mar 2024 23:20:34 +0000
+Message-ID: <299822.c2027816106@nixpkgs.nixlore.dev>
+In-Reply-To: <299822@nixpkgs.nixlore.dev>
+References: <299822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299986#issuecomment-2027808836
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299822#issuecomment-2027816106
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it looks as though this is just a string replacement of `/*` with `/**`.
+Logs for the 2 build failures:
+[dotnet-vmr-9.0.0-preview.1.log](https://github.com/NixOS/nixpkgs/files/14809108/dotnet-vmr-9.0.0-preview.1.log)
+[roslyn-ls-4.10.0-2.24124.2.log](https://github.com/NixOS/nixpkgs/files/14809109/roslyn-ls-4.10.0-2.24124.2.log)
 
-remember, documentation that is only relevant to nixpkgs contributors does not belong in the manual.
-
-and commented out code defiantly does not belong in the manual.
+I'm checking if they're a result of this PR or not currently.

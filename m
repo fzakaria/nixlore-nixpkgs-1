@@ -1,15 +1,15 @@
-From: "skeuchel" <skeuchel@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: orjson on RISC-V
-Date: Thu, 28 Mar 2024 18:20:13 +0000
-Message-ID: <279133.c2025841608@nixpkgs.nixlore.dev>
-In-Reply-To: <279133@nixpkgs.nixlore.dev>
-References: <279133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] convert elisp packages to melpaBuild
+Date: Fri, 29 Mar 2024 23:31:30 +0000
+Message-ID: <279195.c2027820694@nixpkgs.nixlore.dev>
+In-Reply-To: <279195@nixpkgs.nixlore.dev>
+References: <279195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279133#issuecomment-2025841608
-X-GitHub-Login: skeuchel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279195#issuecomment-2027820694
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is still still open? Cross compiling via `nix build nixpkgs#pkgsCross.riscv64.python311Packages.orjson` works for me.
+Too much conflicts. Let's restart.

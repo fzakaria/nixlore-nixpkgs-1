@@ -1,49 +1,43 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/centrifugo: fix shards address list order in tests
-Date: Fri, 29 Mar 2024 13:44:14 +0000
-Message-ID: <299995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/centrifugo: fix shards address list order in tests
+Date: Fri, 29 Mar 2024 13:44:15 +0000
+Message-ID: <299995.patch.f27f3cdc10c3@nixpkgs.nixlore.dev>
+In-Reply-To: <299995@nixpkgs.nixlore.dev>
+References: <299995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299995/commits/f27f3cdc10c3962e6b5f152cdb78b38db46f71ab
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Redis shards list must be consistent between Centrifugo nodes. Before this change, NixOS tests were using invalid configurtaion since shards[hash(ch)] may select different Redis shard instance on each Centrifugo node. We don’t currently have any tests that exposed this behavior though.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Redis shards list must be consistent between Centrifugo nodes. Before
+this change, NixOS tests were using invalid configurtaion since
+shards[hash(ch)] may select different Redis shard instance on each
+Centrifugo node. We don’t currently have any tests that exposed this
+behavior though.
 ---
+ nixos/tests/centrifugo.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299995
-base-commit: 43521f902181b2c13b2ce3b2813473a4da9b5f33
+diff --git a/nixos/tests/centrifugo.nix b/nixos/tests/centrifugo.nix
+index 45c2904f5585..8e940f74caa4 100644
+--- a/nixos/tests/centrifugo.nix
++++ b/nixos/tests/centrifugo.nix
+@@ -24,12 +24,10 @@ in
+             engine = "redis";
+             # Connect to local Redis shard via Unix socket.
+             redis_address =
+-              let
+-                otherNodes = lib.take index nodes ++ lib.drop (index + 1) nodes;
+-              in
+-              map (name: "${name}:${toString redisPort}") otherNodes ++ [
++              let toRedisAddresses = map (name: "${name}:${toString redisPort}"); in
++              toRedisAddresses (lib.take index nodes) ++ [
+                 "unix://${config.services.redis.servers.centrifugo.unixSocket}"
+-              ];
++              ] ++ toRedisAddresses (lib.drop (index + 1) nodes);
+             usage_stats_disable = true;
+             api_insecure = true;
+           };

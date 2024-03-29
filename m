@@ -1,35 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: python3Packages.whey
-Date: Fri, 29 Mar 2024 00:15:49 +0000
-Message-ID: <299872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: add __structuredAttrs support to setup hooks
+Date: Fri, 29 Mar 2024 00:17:47 +0000
+Message-ID: <299622.c2026362984@nixpkgs.nixlore.dev>
+In-Reply-To: <299622@nixpkgs.nixlore.dev>
+References: <299622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299872
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622#issuecomment-2026362984
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Python wheel builder
+@jtojnar According to the [`cmake` man page 1](https://cmake.org/cmake/help/latest/manual/cmake.1.html), the *last* argument takes precedence over previous ones.
 
-**Metadata**
-
-* homepage URL: https://whey.readthedocs.io/en/latest/
-* source URL: https://github.com/repo-helper/whey
-* license: MIT
-* platforms: all
-
-**Problems**
-whey depends on consolekit which depends on coincidence which is built using whey
-cc @mweinelt 
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/299872
+In the current interface, one overrides a CMake cache variable already specified by a flag by *appending* the new flag to `cmakeFlagsArray`. The current precedence: cmake-setup-hook-provided default < `cmakeFlags` < `cmakeFlagsArray` is quite reasonable IMO.

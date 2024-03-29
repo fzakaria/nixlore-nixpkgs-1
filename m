@@ -1,17 +1,27 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "Lilacious" <Lilacious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: 0.0.8 -> 0.0.9
-Date: Fri, 29 Mar 2024 16:09:36 +0000
-Message-ID: <300002.r1968906265@nixpkgs.nixlore.dev>
-In-Reply-To: <300002@nixpkgs.nixlore.dev>
-References: <300002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] railway-travel: init at 2.4.0
+Date: Fri, 29 Mar 2024 16:10:38 +0000
+Message-ID: <299999.rc1544656557@nixpkgs.nixlore.dev>
+In-Reply-To: <299999.rc1544654500@nixpkgs.nixlore.dev>
+References: <299999@nixpkgs.nixlore.dev> <299999.rc1544654500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300002#pullrequestreview-1968906265
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299999#discussion_r1544656557
+X-GitHub-Login: Lilacious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ra/railway-travel/package.nix b/pkgs/by-name/ra/railway-travel/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    ];
+> +
+> +  meta = with lib; {
+> +    description = "Find all your travel information";
+> +    homepage = "https://gitlab.com/schmiddi-on-mobile/railway";
+> +    changelog = "https://gitlab.com/schmiddi-on-mobile/railway/-/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [lilacious];
 
-Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>
+Yes I am 😅

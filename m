@@ -1,54 +1,53 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synology-drive-client: 3.3.0 -> 3.4.0
-Date: Fri, 29 Mar 2024 22:17:31 +0000
-Message-ID: <300102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synology-drive-client: 3.3.0 -> 3.4.0
+Date: Fri, 29 Mar 2024 22:17:32 +0000
+Message-ID: <300102.patch.e908a93cfafd@nixpkgs.nixlore.dev>
+In-Reply-To: <300102@nixpkgs.nixlore.dev>
+References: <300102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300102/commits/e908a93cfafd754f0a56a4444be8bb58e73b7b9f
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release Notes can be found here: https://www.synology.com/en-global/releaseNote/SynologyDriveClient
-
-I've got the changed URL from https://www.synology.com/en-global/dsm/feature/drive
-(yeah, the new URL looks quite phishy but it's what i've got from the official site and the old returned 404).
-
-Haven't done anyhing regarding darwin despite hoping that i've calculated the correct hash.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/synology-drive-client/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300102
-base-commit: 5fb37d253c7c41c0829120a64bac596910f138a9
+diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
+index 7d3efef57de9..84ca42cec167 100644
+--- a/pkgs/applications/networking/synology-drive-client/default.nix
++++ b/pkgs/applications/networking/synology-drive-client/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, writeScript, qt5, fetchurl, autoPatchelfHook, dpkg, glibc, cpio, xar, undmg, gtk3, pango, libxcb }:
+ let
+   pname = "synology-drive-client";
+-  baseUrl = "https://global.download.synology.com/download/Utility/SynologyDriveClient";
+-  version = "3.3.0-15082";
++  baseUrl = "https://global.synologydownload.com/download/Utility/SynologyDriveClient";
++  version = "3.4.0-15724";
+   buildNumber = with lib; last (splitString "-" version);
+   meta = with lib; {
+     description = "Desktop application to synchronize files and folders between the computer and the Synology Drive server.";
+@@ -29,8 +29,8 @@ let
+     inherit pname version meta passthru;
+ 
+     src = fetchurl {
+-      url = "${baseUrl}/${version}/Ubuntu/Installer/x86_64/synology-drive-client-${buildNumber}.x86_64.deb";
+-      sha256 = "sha256-ha3KRpEIT7w6pUVUwZV011W1F/v/hNq9f3ArfzU0ZGc=";
++      url = "${baseUrl}/${version}/Ubuntu/Installer/synology-drive-client-${buildNumber}.x86_64.deb";
++      sha256 = "sha256-Zf6JMghXy8ODbR4MhVSPmD4QDu003MTc7YNfbiRVRoY=";
+     };
+ 
+     nativeBuildInputs = [ autoPatchelfHook dpkg ];
+@@ -60,7 +60,7 @@ let
+ 
+     src = fetchurl {
+       url = "${baseUrl}/${version}/Mac/Installer/synology-drive-client-${buildNumber}.dmg";
+-      sha256 = "sha256-dxmpB31ZjO1uAnAbY13OjVR81CCDLf9vJC20iZaPZJ4=";
++      sha256 = "sha256-65mZeRYHGl+n9TeTx7bxRrGPjcZiV9UlyfcCZ3GwOhE=";
+     };
+ 
+     nativeBuildInputs = [ cpio xar undmg ];

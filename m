@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ChanceHarrison" <ChanceHarrison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brev-cli: 0.6.277 -> 0.6.279
-Date: Fri, 29 Mar 2024 19:48:40 +0000
-Message-ID: <300010.merged.1711741720@nixpkgs.nixlore.dev>
-In-Reply-To: <300010@nixpkgs.nixlore.dev>
-References: <300010@nixpkgs.nixlore.dev>
+Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
+Date: Fri, 29 Mar 2024 19:49:20 +0000
+Message-ID: <300055.c2027673601@nixpkgs.nixlore.dev>
+In-Reply-To: <300055@nixpkgs.nixlore.dev>
+References: <300055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300010
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2027673601
+X-GitHub-Login: ChanceHarrison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08f2602e07f233722f6fb320b72785d3474444c3.
+@NightH4nter: Much to what @Aleksanaa said, `liblzma` isn't a shared library of `sshd` (edit: dangerous generalization, I should say in nixpkgs), the lack of output from the linked `detect.sh` is because:
+
+> P.S. in the detect.sh script, the "set -eu" line plays a bad trick: it aborts the check if sshd is not actually linked to liblzma. ([from oss-sec thread](https://seclists.org/oss-sec/2024/q1/275))

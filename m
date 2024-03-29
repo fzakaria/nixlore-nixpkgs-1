@@ -1,27 +1,19 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
-Date: Thu, 28 Mar 2024 20:37:39 +0000
-Message-ID: <296718.rc1543619777@nixpkgs.nixlore.dev>
-In-Reply-To: <296718.rc1540053630@nixpkgs.nixlore.dev>
-References: <296718@nixpkgs.nixlore.dev> <296718.rc1540053630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell-language-server: low-tech solution for removing hls plugins
+Date: Fri, 29 Mar 2024 10:20:29 +0000
+Message-ID: <296698.c2027030528@nixpkgs.nixlore.dev>
+In-Reply-To: <296698@nixpkgs.nixlore.dev>
+References: <296698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#discussion_r1543619777
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296698#issuecomment-2027030528
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/mautrix-meta.nix b/nixos/modules/services/matrix/mautrix-meta.nix
-> @@ -0,0 +1,210 @@
-> [...]
-> +
-> +            hostname = "0.0.0.0";
-> +            port = 29319;
-> +            address = "http://localhost:${toString cfg.settings.appservice.port}";
-> +          };
-> +
-> +          meta = {
-> +            mode = "instagram";
+> I think they changed the plugins from being separate cabal packages to being one cabal package with multiple components. That is a significant difference for use because now all of hls builds in one nix-derivation instead of dozens. I think this means that a) what you want to achieve is even easier: Simply disable the stan flag and then hls-stan-plugin won’t be build. However now the hls derivation depends directly on stan and we probably want to set that dependency to null.
 
-Thank you for pointing out that redis uses multiple instances, I have tried to replicate something similar. I have also added assertions for the meta.mode, and also decided to add assertions for homeserver domain and address, since the bridge won't start without these, and I don't think we can configure default domain.
+Alas, it's not that simple: `./Setup configure` will still try to configure all components, including the ones we don't want to build, and complain about missing dependencies. There is an option to specify *one* component to be configured (and built) (see https://cabal.readthedocs.io/en/stable/setup-commands.html#runhaskell-setup-hs-configure), but we don't want to build just one either.
+
+AFAICT the only way of completely removing a plugin and its dependencies (as is needed right now to fix `ghc92.haskell-language-server` in `haskell-updates` where `ormolu` doesn't build) would be to patch the cabal file and mark the undesired component as `buildable: False` (in addition to disabling the relevant flag and setting the dependency to `null`).

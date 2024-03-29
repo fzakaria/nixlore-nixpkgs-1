@@ -1,30 +1,27 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.rmsb: fixed build
-Date: Fri, 29 Mar 2024 11:48:34 +0000
-Message-ID: <299975.patch.f650c2c07817@nixpkgs.nixlore.dev>
-In-Reply-To: <299975@nixpkgs.nixlore.dev>
-References: <299975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ida-free: init at `8.4.240320`
+Date: Fri, 29 Mar 2024 11:48:51 +0000
+Message-ID: <299777.rc1544412029@nixpkgs.nixlore.dev>
+In-Reply-To: <299777.rc1543173858@nixpkgs.nixlore.dev>
+References: <299777@nixpkgs.nixlore.dev> <299777.rc1543173858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299975/commits/f650c2c0781716d97e5dff94b42d6c609ab19aa6
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299777#discussion_r1544412029
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/id/ida-free/package.nix b/pkgs/by-name/id/ida-free/package.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Freeware version of the world's smartest and most feature-full disassembler";
+> +    homepage = "https://hex-rays.com/ida-free/";
+> +    license = licenses.unfree;
+> +    mainProgram = "ida64";
+> +    maintainers = with maintainers; [ msanft ];
+> +    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d96e323a7cdb..24b5bef5b192 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -306,6 +306,7 @@ let
-   packagesWithRDepends = {
-     FactoMineR = [ self.car ];
-     pander = [ self.codetools ];
-+    rmsb = [ self.rstantools ];
-   };
- 
-   packagesWithNativeBuildInputs = {
+Yes. Thanks for the heads-up here. I'll implement the MacOS installation once I get my hands on a machine, but probably not in this PR.

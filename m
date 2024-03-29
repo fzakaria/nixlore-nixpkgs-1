@@ -1,20 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
-Date: Fri, 29 Mar 2024 07:21:08 +0000
-Message-ID: <286822.c2026798374@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2024 20:24:21 +0000
+Message-ID: <286822.c2027702749@nixpkgs.nixlore.dev>
 In-Reply-To: <286822@nixpkgs.nixlore.dev>
 References: <286822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#issuecomment-2026798374
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822#issuecomment-2027702749
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that some builds broke because of this PR (succeed when I revert it locally):
-  `libpeas2` https://hydra.nixos.org/build/254049435/nixlog/3/tail
-  `knot-resolver` https://hydra.nixos.org/build/254409026/nixlog/2/tail
-  
-_I haven't investigated why, so far._
-/cc staging-next PR #298548
+it seems that buildLuarockPackage puts files in /share/lua/5.1, even withing luajitPackages.  luajit doesn't check there by default, nix used to patch it to, but we just removed that behavior.
+
+we need to either reinstitute that, or change where files are installed (the latter feels more in line with how other lua*Packages work, but would at the very least need a changelog entry)

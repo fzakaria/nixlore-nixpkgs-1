@@ -1,30 +1,20 @@
-From: "Lilacious" <Lilacious@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydrapaper: init at 3.3.2
-Date: Fri, 29 Mar 2024 23:28:48 +0000
-Message-ID: <300104.rc1544950256@nixpkgs.nixlore.dev>
-In-Reply-To: <300104.patch.256bec2353b2@nixpkgs.nixlore.dev>
-References: <300104@nixpkgs.nixlore.dev> <300104.patch.256bec2353b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] brave: 1.64.109 -> 1.64.113
+Date: Fri, 29 Mar 2024 23:33:06 +0000
+Message-ID: <300115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300104#discussion_r1544950256
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300115
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hydrapaper/package.nix b/pkgs/by-name/hy/hydrapaper/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  gobject-introspection,
-> +  pandoc,
-> +  libadwaita,
-> +  glib,
-> +  pkg-config,
-> +  dbus,
-> +  appstream,
-> +  gtk3
+Bot-based backport to `release-23.11`, triggered by a label in #299547.
 
-```suggestion
-  gtk4
-  wrapGAppsHook
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300115
+base-commit: fb003bf6332198a6134312ae138182de9242a1e6

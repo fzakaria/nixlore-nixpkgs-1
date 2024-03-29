@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rPackages.hdf5r: fix compile error
-Date: Fri, 29 Mar 2024 03:45:12 +0000
-Message-ID: <291004.c2026586724@nixpkgs.nixlore.dev>
-In-Reply-To: <291004@nixpkgs.nixlore.dev>
-References: <291004@nixpkgs.nixlore.dev>
+Subject: Re: Can't login as Admin to MediaWiki
+Date: Fri, 29 Mar 2024 15:57:48 +0000
+Message-ID: <290618.c2027418307@nixpkgs.nixlore.dev>
+In-Reply-To: <290618@nixpkgs.nixlore.dev>
+References: <290618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291004#issuecomment-2026586724
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290618#issuecomment-2027418307
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in #298837 by leveraging `Rhdf5lib`'s library. If we need a newer version we can work on updating `Rhdf5lib`.
+Cheers. Essentially the issue is, Don't use spaces in the MediaWiki name prior to 24.05, Else it will parse incorrectly. The administrator login name should be "admin"

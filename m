@@ -1,17 +1,17 @@
-From: "LunarLambda" <LunarLambda@users.noreply.github.com>
+From: "meain" <meain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: fix applying of our `STATIC_ROOT_PATH` patch
-Date: Fri, 29 Mar 2024 15:44:10 +0000
-Message-ID: <299811.c2027403557@nixpkgs.nixlore.dev>
-In-Reply-To: <299811@nixpkgs.nixlore.dev>
-References: <299811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: 0.0.8 -> 0.0.9
+Date: Fri, 29 Mar 2024 15:45:36 +0000
+Message-ID: <300002.r1968834602@nixpkgs.nixlore.dev>
+In-Reply-To: <300002@nixpkgs.nixlore.dev>
+References: <300002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299811#issuecomment-2027403557
-X-GitHub-Login: LunarLambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300002#pullrequestreview-1968834602
+X-GitHub-Login: meain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update landed, installed, confirm it works like a charm!
+Approved.
 
-The lack of a version bump made it a little harder to install (had to uninstall, then reinstall, or maybe I'm just doing it wrong ^^;) (EDIT: think I just did it wrong, forgot to run nix-channel --update)
+Reviewed-by: meain <meain@users.noreply.github.com>

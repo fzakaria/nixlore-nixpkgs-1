@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.dvc-task: 0.3.0 -> 0.4.0
-Date: Fri, 29 Mar 2024 19:48:58 +0000
-Message-ID: <300069.patch.699e09188d04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.dvc-task: refactor
+Date: Fri, 29 Mar 2024 19:48:59 +0000
+Message-ID: <300069.patch.3fb49b676f43@nixpkgs.nixlore.dev>
 In-Reply-To: <300069@nixpkgs.nixlore.dev>
 References: <300069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300069/commits/699e09188d04f4348bc6cfd01560821037c1e6d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300069/commits/3fb49b676f43871a9fc35952780f02e86f45f3c9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dvc-task/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dvc-task/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dvc-task/default.nix b/pkgs/development/python-modules/dvc-task/default.nix
-index 9596957b9612..f21c4cda54f7 100644
+index f21c4cda54f7..6b1d65d10b0d 100644
 --- a/pkgs/development/python-modules/dvc-task/default.nix
 +++ b/pkgs/development/python-modules/dvc-task/default.nix
-@@ -15,7 +15,7 @@
- 
+@@ -16,22 +16,22 @@
  buildPythonPackage rec {
    pname = "dvc-task";
--  version = "0.3.0";
-+  version = "0.4.0";
-   format = "pyproject";
+   version = "0.4.0";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
      owner = "iterative";
-     repo = pname;
+-    repo = pname;
++    repo = "dvc-task";
      rev = "refs/tags/${version}";
--    hash = "sha256-nrE8PdvzhH7lO0flvNkGC61NOVT4aj2E2gKEDRkp+b4=";
-+    hash = "sha256-zSPv+eMGSsGXKtgi9r4EiGY1ZURXeJXWBKvR2GnfP8I=";
+     hash = "sha256-zSPv+eMGSsGXKtgi9r4EiGY1ZURXeJXWBKvR2GnfP8I=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     kombu
+     shortuuid
+     celery

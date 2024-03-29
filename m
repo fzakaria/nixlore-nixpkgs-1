@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Craftzman7" <Craftzman7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django_5: drop obsolete patch
-Date: Thu, 28 Mar 2024 23:12:43 +0000
-Message-ID: <299212.merged.1711667563@nixpkgs.nixlore.dev>
-In-Reply-To: <299212@nixpkgs.nixlore.dev>
-References: <299212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exodus: 24.11.5 -> 24.13.3
+Date: Fri, 29 Mar 2024 02:41:12 +0000
+Message-ID: <299074.r1967728267@nixpkgs.nixlore.dev>
+In-Reply-To: <299074@nixpkgs.nixlore.dev>
+References: <299074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299212
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299074#pullrequestreview-1967728267
+X-GitHub-Login: Craftzman7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f144cea8c6fdcd5c880a3d201fab34ce7f0b39d0.
+Approved.
+
+Reviewed-by: Craftzman7 <Craftzman7@users.noreply.github.com>

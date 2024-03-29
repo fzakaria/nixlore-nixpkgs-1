@@ -1,49 +1,73 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hetznerHEAD: init at 0.9pre20221026.
-Date: Fri, 29 Mar 2024 15:32:00 +0000
-Message-ID: <300023@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hetznerHEAD: init at 0.9pre20221026.
+Date: Fri, 29 Mar 2024 15:32:01 +0000
+Message-ID: <300023.patch.605bd14107cd@nixpkgs.nixlore.dev>
+In-Reply-To: <300023@nixpkgs.nixlore.dev>
+References: <300023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300023/commits/605bd14107cdcdda2295ec50f861fd3d808a80b0
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.8.3 is out of date, in particular it does not support rescue mode with SSH keys specified.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+0.8.3 is out of date, in particular it does not support rescue mode
+with SSH keys specified.
 ---
+ .../python-modules/hetzner/default.nix        | 20 +++++++++++++------
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 2 files changed, 18 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300023
-base-commit: 1d27473f618112093ab12fb66cbcf637c120caca
+diff --git a/pkgs/development/python-modules/hetzner/default.nix b/pkgs/development/python-modules/hetzner/default.nix
+index 07b8f0ed2d42..65da765d6e32 100644
+--- a/pkgs/development/python-modules/hetzner/default.nix
++++ b/pkgs/development/python-modules/hetzner/default.nix
+@@ -1,18 +1,26 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-}:
+-
+-buildPythonPackage rec {
++, head ? false
++}: let
++  version-info = if head then {
++    version = "0.9pre20221026";
++    rev = "e9f802c7b37a23efa3e6411364a5333c9c956258";
++    sha256 = "sha256-s0d0rTK5sZVE6H/cESvc/IXenDdM2oZvdlx6k5fA5W8=";
++  } else rec {
++    version = "0.8.3";
++    rev = "v${version}";
++    sha256 = "0nhm7j2y4rgmrl0c1rklg982qllp7fky34dchqwd4czbsdnv9j7a";
++  };
++in buildPythonPackage {
+   pname = "hetzner";
+-  version = "0.8.3";
++  inherit (version-info) version;
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
++    inherit (version-info) rev sha256;
+     repo = "hetzner";
+     owner = "aszlig";
+-    rev = "v${version}";
+-    sha256 = "0nhm7j2y4rgmrl0c1rklg982qllp7fky34dchqwd4czbsdnv9j7a";
+   };
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 61ed5392c5b2..0a83e9856dcd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5267,6 +5267,10 @@ self: super: with self; {
+ 
+   hetzner = callPackage ../development/python-modules/hetzner { };
+ 
++  hetznerHEAD = callPackage ../development/python-modules/hetzner {
++    head = true;
++  };
++
+   heudiconv = callPackage ../development/python-modules/heudiconv { };
+ 
+   hexbytes = callPackage ../development/python-modules/hexbytes { };

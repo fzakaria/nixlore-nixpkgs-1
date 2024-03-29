@@ -1,43 +1,45 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-autoinherit: 0.1.3 -> 0.1.4
-Date: Fri, 29 Mar 2024 08:01:33 +0000
-Message-ID: <299925.patch.10448c0fe31c@nixpkgs.nixlore.dev>
-In-Reply-To: <299925@nixpkgs.nixlore.dev>
-References: <299925@nixpkgs.nixlore.dev>
+Subject: Re: Hebrew spell checker on gnome apps only
+Date: Fri, 29 Mar 2024 08:04:16 +0000
+Message-ID: <299924.c2026837486@nixpkgs.nixlore.dev>
+In-Reply-To: <299924@nixpkgs.nixlore.dev>
+References: <299924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299925/commits/10448c0fe31c9b5c3bab47337ec823c85a561640
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299924#issuecomment-2026837486
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/by-name/ca/cargo-autoinherit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+It looks like linked to enchant because if I look at my .config/enchant folder I get
+```
+:~$ ls -al ~/.config/enchant/
+total 8
+drwx------   2 thatoo users 4096 24 mars  15:53 .
+drwx------ 156 thatoo users 4096 29 mars  08:23 ..
+-rw-rw-r--   1 thatoo users    0  4 août   2012 en.dic
+-rw-rw-r--   1 thatoo users    0  4 août   2012 en.exc
+-rw-rw-r--   1 thatoo users    0 27 sept.  2015 en_US.dic
+-rw-rw-r--   1 thatoo users    0 27 sept.  2015 en_US.exc
+-rw-rw-r--   1 thatoo users    0 15 mars   2012 fr.dic
+-rw-rw-r--   1 thatoo users    0 15 mars   2012 fr.exc
+-rw-r--r--   1 thatoo users    0 27 sept.  2015 fr_FR.dic
+-rw-r--r--   1 thatoo users    0 27 sept.  2015 fr_FR.exc
+-rw-rw-r--   1 thatoo users    0 20 févr.  2020 fr_MC.dic
+-rw-rw-r--   1 thatoo users    0 20 févr.  2020 fr_MC.exc
+-rw-r--r--   1 thatoo users    0 24 mars  15:53 he.dic
+-rw-r--r--   1 thatoo users    0 24 mars  15:53 he.exc
+```
+If I look at it for a new user, there is no .config/enchant folder but if I open Text editor and do a spell check and then look again at it, then I get
+```
+~$ sudo ls -al /home/temp/.config/enchant/
+total 8
+drwx------  2 temp users 4096 29 mars  08:53 .
+drwx------ 14 temp users 4096 29 mars  08:53 ..
+-rw-r--r--  1 temp users    0 29 mars  08:53 he.dic
+-rw-r--r--  1 temp users    0 29 mars  08:53 he.exc
+```
 
-diff --git a/pkgs/by-name/ca/cargo-autoinherit/package.nix b/pkgs/by-name/ca/cargo-autoinherit/package.nix
-index d9a424c3cd20..71beb30ee32f 100644
---- a/pkgs/by-name/ca/cargo-autoinherit/package.nix
-+++ b/pkgs/by-name/ca/cargo-autoinherit/package.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-autoinherit";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "mainmatter";
-     repo = "cargo-autoinherit";
-     rev = "v${version}";
--    hash = "sha256-TMRomAWxieM7CpoFISOR5J433CY9WnHbA/FlL2NMQDw=";
-+    hash = "sha256-BuZDCd4SwSYg5eKV61L3RpPVmq5NZDAOc9zOz5QiSNI=";
-   };
- 
--  cargoHash = "sha256-8uJZ/ZHb2TnFJqgBsF1HBAWc+MNZoxaxXInp1T3Zd34=";
-+  cargoHash = "sha256-9hhrVkC1xB2E/vatkiM4PIJyXq+0GDoqlgXZXc8WehU=";
- 
-   meta = with lib; {
-     description = "Automatically DRY up your Rust dependencies";
+Here is the doc to enchant I could find but it didn't really help me : https://man.archlinux.org/man/extra/enchant/enchant.5.en
+as I could not find any enchant not enchant-lsmod-2 command...

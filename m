@@ -1,27 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet: add feature bands
-Date: Fri, 29 Mar 2024 20:11:54 +0000
-Message-ID: <299822.rc1544831297@nixpkgs.nixlore.dev>
-In-Reply-To: <299822.patch.3328c8b30f90@nixpkgs.nixlore.dev>
-References: <299822@nixpkgs.nixlore.dev> <299822.patch.3328c8b30f90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] railway-travel: init at 2.4.0
+Date: Fri, 29 Mar 2024 20:13:11 +0000
+Message-ID: <299999.c2027693443@nixpkgs.nixlore.dev>
+In-Reply-To: <299999@nixpkgs.nixlore.dev>
+References: <299999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299822#discussion_r1544831297
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299999#issuecomment-2027693443
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-> @@ -390,17 +388,33 @@ Examples:
-> [...]
-> +    declare -A feature_bands
-> +    unset latest_sdk
-> +
-> +    for sdk_version in "${sdk_versions[@]}"; do
-> +      sdk_base_version=${sdk_version%-*}
-> +      feature_band=${sdk_base_version:0:-2}xx
-> +      # sometimes one release has e.g. both 8.0.202 and 8.0.203
-> +      [[ ! ${feature_bands[$feature_band]+true} ]] || continue
+Result of `nixpkgs-review pr 299999` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Do we have a guarantee here that they're sorted in highest to lowest version? Or do we risk ending up with 8.0.202 in nixpkgs when 8.0.203 was available but placed later on the list of SDK versions?
+  1 package built:
+
+- railway-travel

@@ -1,15 +1,19 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mycelium: allow specifying extra args to mycelium
-Date: Fri, 29 Mar 2024 13:41:10 +0000
-Message-ID: <299987.merged.1711719670@nixpkgs.nixlore.dev>
-In-Reply-To: <299987@nixpkgs.nixlore.dev>
-References: <299987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mycelium: 0.4.3 -> 0.4.5
+Date: Fri, 29 Mar 2024 13:41:24 +0000
+Message-ID: <299990.c2027264885@nixpkgs.nixlore.dev>
+In-Reply-To: <299990@nixpkgs.nixlore.dev>
+References: <299990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299990#issuecomment-2027264885
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4a4b9e5657de980ad04cd7197bbef624f5f1411.
+Result of `nixpkgs-review pr 299990` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mycelium

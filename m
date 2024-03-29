@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karmor: 1.2.0 -> 1.2.1
-Date: Thu, 28 Mar 2024 23:56:21 +0000
-Message-ID: <299871.patch.f2a5fa82b59b@nixpkgs.nixlore.dev>
-In-Reply-To: <299871@nixpkgs.nixlore.dev>
-References: <299871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 7.2.1 -> 7.3.1, signal-desktop (aarch64): 6.46.0 -> 7.3.0
+Date: Fri, 29 Mar 2024 00:04:45 +0000
+Message-ID: <299799.c2026349138@nixpkgs.nixlore.dev>
+In-Reply-To: <299799@nixpkgs.nixlore.dev>
+References: <299799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299871/commits/f2a5fa82b59bfba0f8a82604ee8c4261be1fe531
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299799#issuecomment-2026349138
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/karmor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 299799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/karmor/default.nix b/pkgs/applications/networking/cluster/karmor/default.nix
-index 7b61d9390b29..b87c022d67a8 100644
---- a/pkgs/applications/networking/cluster/karmor/default.nix
-+++ b/pkgs/applications/networking/cluster/karmor/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "karmor";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "kubearmor";
-     repo = "kubearmor-client";
-     rev = "v${version}";
--    hash = "sha256-hul348zF81oXTcvcfRpNYiiqfocS3HPwcPdXp7Ij91Y=";
-+    hash = "sha256-NNCV/+Jh/tjc7SC4E9/gtiVthVmAxZBOyW3MFISbkH4=";
-   };
- 
-   vendorHash = "sha256-CKOZxmUVZWFb7cc+amPwyMv5ScujWeipEqm95m63SYk=";
+  1 package built:
+
+- signal-desktop

@@ -1,15 +1,15 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
-Date: Fri, 29 Mar 2024 16:04:05 +0000
-Message-ID: <296718.c2027425299@nixpkgs.nixlore.dev>
-In-Reply-To: <296718@nixpkgs.nixlore.dev>
-References: <296718@nixpkgs.nixlore.dev>
+Subject: Re: nixos/darkhttpd: fails to bind to ipv4 because of --ipv6 argument
+Date: Fri, 29 Mar 2024 16:19:11 +0000
+Message-ID: <297010.c2027442641@nixpkgs.nixlore.dev>
+In-Reply-To: <297010@nixpkgs.nixlore.dev>
+References: <297010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#issuecomment-2027425299
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297010#issuecomment-2027442641
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have solved the predefined instances. Now there are both facebook and instagram with predefined options, and they can be enabled. It doesn't suffice to only enable them though, as permissions and homeserver info have to be set. I think it will be better to force the user to configure these than to rely on the defaults.
+I have also found the "all" option no longer works, giving the same error.

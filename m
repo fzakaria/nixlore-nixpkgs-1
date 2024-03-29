@@ -1,30 +1,27 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.cabal-gild: Make myself maintainer
-Date: Fri, 29 Mar 2024 10:47:05 +0000
-Message-ID: <299962.patch.1ec7dbf2f2e3@nixpkgs.nixlore.dev>
-In-Reply-To: <299962@nixpkgs.nixlore.dev>
-References: <299962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/monado: refactor
+Date: Fri, 29 Mar 2024 10:47:23 +0000
+Message-ID: <299841.rc1544353350@nixpkgs.nixlore.dev>
+In-Reply-To: <299841.patch.15837e64e921@nixpkgs.nixlore.dev>
+References: <299841@nixpkgs.nixlore.dev> <299841.patch.15837e64e921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299962/commits/1ec7dbf2f2e3119993c3f659ffbde2ad37055f25
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299841#discussion_r1544353350
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/hardware/monado.nix b/nixos/modules/services/hardware/monado.nix
+> @@ -51,12 +63,10 @@ in
+> [...]
+> -          XRT_COMPOSITOR_LOG = mkDefault "debug";
+> -          XRT_PRINT_OPTIONS = mkDefault "on";
+> -          IPC_EXIT_ON_DISCONNECT = mkDefault "off";
+> +        environment = cfg.environment // {
+> +          XRT_COMPOSITOR_LOG = if builtins.hasAttr "XRT_COMPOSITOR_LOG" cfg.environment then cfg.environment.XRT_COMPOSITOR_LOG else "debug";
+> +          XRT_PRINT_OPTIONS = if builtins.hasAttr "XRT_PRINT_OPTIONS" cfg.environment then cfg.environment.XRT_PRINT_OPTIONS else "on";
+> +          IPC_EXIT_ON_DISCONNECT = if builtins.hasAttr "IPC_EXIT_ON_DISCONNECT" cfg.environment then cfg.environment.IPC_EXIT_ON_DISCONNECT else "off";
+>          };
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 1f992210feb3..6a94a14184c0 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -434,6 +434,7 @@ package-maintainers:
-     - nix-diff
-   turion:
-     - Agda
-+    - cabal-gild
-     - dunai
-     - essence-of-live-coding
-     - essence-of-live-coding-gloss
+I think it would actually be better to set these values as defaults for `services.monado.environment`, so the module system can just do its job

@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cpaplham" <cpaplham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 6.6.3271.53 -> 6.6.3271.55
-Date: Fri, 29 Mar 2024 19:03:22 +0000
-Message-ID: <300058.patch.7ab3cff4557c@nixpkgs.nixlore.dev>
-In-Reply-To: <300058@nixpkgs.nixlore.dev>
-References: <300058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Downgrade xz: 5.6.1 -> 5.4.6
+Date: Fri, 29 Mar 2024 19:04:46 +0000
+Message-ID: <300059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300058/commits/7ab3cff4557c351c8cb05933f834963260cd720b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300059
+X-GitHub-Login: cpaplham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vivaldi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index 45b687fa812f..4dd1251c0911 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -24,7 +24,7 @@ let
-   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
- in stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "6.6.3271.53";
-+  version = "6.6.3271.55";
- 
-   suffix = {
-     aarch64-linux = "arm64";
-@@ -34,8 +34,8 @@ in stdenv.mkDerivation rec {
-   src = fetchurl {
-     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}-1_${suffix}.deb";
-     hash = {
--      aarch64-linux = "sha256-iB8BPA7A2S9fsg5n6QDt6iKFnS1lQ6Xp2yO9VBGndq8=";
--      x86_64-linux = "sha256-2HS8SxaKu0NF++J8PhGJWEbA9FU1a+g/t9+HIKjvt58=";
-+      aarch64-linux = "sha256-IqCmDqcZDLT1abx67gAsGHR8DVVIAGZ/sifZi8bxUNc=";
-+      x86_64-linux = "sha256-n0CHm1Dtd2QhGNhI/9WzQ6CeCyMAHkBpOMC2w3ylk2g=";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
+This downgrades `xz` to 5.4.6, the last version before [a backdoor was added to it](https://www.openwall.com/lists/oss-security/2024/03/29/4). This is unlikely to be properly exploitable on NixOS, in a practial manner at least, since `sshd` doesn't link against `xz`/`liblzma`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300059
+base-commit: 2d864d1843c54a11f7f5b0279f937d73b3bd0a39

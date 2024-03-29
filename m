@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.{blockdiag,actdiag,nwdiag,seqdiag}: refactor
-Date: Fri, 29 Mar 2024 17:17:17 +0000
-Message-ID: <299965.merged.1711732637@nixpkgs.nixlore.dev>
-In-Reply-To: <299965@nixpkgs.nixlore.dev>
-References: <299965@nixpkgs.nixlore.dev>
+Subject: Re: Hardware acceleration for Chromium fails while Vulkan and VA-API are available
+Date: Fri, 29 Mar 2024 17:17:40 +0000
+Message-ID: <299773.c2027513942@nixpkgs.nixlore.dev>
+In-Reply-To: <299773@nixpkgs.nixlore.dev>
+References: <299773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299965
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299773#issuecomment-2027513942
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0654b12015db34974277b8065d010575b0603cd.
+Might be resolved by #293063 which fixes the ANGLE vulkan loader.
+
+Running `nixos-unstable` chromium with the `VK_LOADER_DEBUG=driver` environment variable shows it does not find any icds, which leads me to think it is using the unpatched ANGLE vulkan loader.

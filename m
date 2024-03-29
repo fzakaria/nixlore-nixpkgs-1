@@ -1,19 +1,21 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.image_textlinedetector: fixed build
-Date: Fri, 29 Mar 2024 00:09:28 +0000
-Message-ID: <299831.r1967581616@nixpkgs.nixlore.dev>
-In-Reply-To: <299831@nixpkgs.nixlore.dev>
-References: <299831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 7.2.1 -> 7.3.1, signal-desktop (aarch64): 6.46.0 -> 7.3.0
+Date: Fri, 29 Mar 2024 00:09:37 +0000
+Message-ID: <299799.r1967581671@nixpkgs.nixlore.dev>
+In-Reply-To: <299799@nixpkgs.nixlore.dev>
+References: <299799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299831#pullrequestreview-1967581616
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299799#pullrequestreview-1967581671
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Building on aarch64-darwin with `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 299831"` worked fine. Can't test functionality, though.
+LGTM
 
-Reviewed-by: iFreilicht <iFreilicht@users.noreply.github.com>
+Though I'm unable to test the aarch64 version, the previous one is so behind in releases that it probably isn't allowed to connect by the server, but I'm open to being corrected here
+
+Reviewed-by: equirosa <equirosa@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] darwin.stdenv: improvements and overrideSDK rewrite
-Date: Fri, 29 Mar 2024 12:08:34 +0000
-Message-ID: <287609.rc1544443760@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2024 12:21:18 +0000
+Message-ID: <287609.rc1544451225@nixpkgs.nixlore.dev>
 In-Reply-To: <287609.rc1544423630@nixpkgs.nixlore.dev>
 References: <287609@nixpkgs.nixlore.dev> <287609.rc1544423630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287609#discussion_r1544443760
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287609#discussion_r1544451225
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                ln -s "$sourceFile" "$targetFile"
 > +              fi
 
-`mkProxyPackage` checks whether `replacements` is empty before building the package (and returns the original package if it is). If it’s non-empty, that means there’s at least one input that will be replaces in `nix-support`.
-
-When the `replacePropagatedInputs` bash function recurses, it tries to replace the folder with a symlink if it contains only symlinks. That is untested due to a lack of packages with propagated inputs in a subfolder.
+Ah, so you're checking if the replacements applied to a file, not whether the replacements are actually not a change at all?

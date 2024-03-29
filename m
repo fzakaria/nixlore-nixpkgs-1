@@ -1,38 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dafny: 4.5.0 -> 4.6.0
-Date: Fri, 29 Mar 2024 05:00:21 +0000
-Message-ID: <299916.patch.3806a820246d@nixpkgs.nixlore.dev>
-In-Reply-To: <299916@nixpkgs.nixlore.dev>
-References: <299916@nixpkgs.nixlore.dev>
+Subject: flutter/ld: spaces in path makes building impossible
+Date: Fri, 29 Mar 2024 05:01:55 +0000
+Message-ID: <299917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299916/commits/3806a820246d376faf79c0a4b7c29ea8ac9c5d9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299917
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/dafny/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Basically, if you try to build a flutter project in a path with spaces using nix, it just fails with
 
-diff --git a/pkgs/applications/science/logic/dafny/default.nix b/pkgs/applications/science/logic/dafny/default.nix
-index 83d472c1abb1..acf4f05000bf 100644
---- a/pkgs/applications/science/logic/dafny/default.nix
-+++ b/pkgs/applications/science/logic/dafny/default.nix
-@@ -8,13 +8,13 @@
- 
- buildDotnetModule rec {
-   pname = "Dafny";
--  version = "4.5.0";
-+  version = "4.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "dafny-lang";
-     repo = "dafny";
-     rev = "v${version}";
--    hash = "sha256-NsQhJY++IaLyFc5jqo7TyZBcz0P8VUizGLxdIe9KEO4=";
-+    hash = "sha256-3t0drxM7PZzrLbxBKYa6Gja2u6GK6Pc+ejoswag3P3k=";
-   };
- 
-   postPatch = ''
+```
+/nix/store/j2y057vz3i19yh4zjsan1s3q256q15rd-binutils-2.41/bin/ld: cannot find $REST_OF_PATH/outputs/out/lib: No such file or directory
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)
+ninja: build stopped: subcommand failed.
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. create a flutter project  (using a nix flake) in a path that has spaces 
+2. use nix develop or vscode + extensions to run "flutter build"
+3.  fails as described
+
+### Expected behavior
+Just runs
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+If it's in a path without spaces, it works.
+On a Fedora VM, exact same path, without nix, just the sdk downloaded and set up in $PATH, it works fine too.
+Maybe related to https://github.com/NixOS/nixpkgs/issues/226034 ? 
+
+### Notify maintainers
+@hacker1024 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0-zen1, NixOS, 24.05 (Uakari), 24.05.20240323.44d0940`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/amxd2p02wx78nyaa4bkb0hjvgwhz1dq7-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/299917

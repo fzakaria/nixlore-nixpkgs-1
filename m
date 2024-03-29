@@ -1,22 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: init at `8.4.240320`
-Date: Fri, 29 Mar 2024 11:49:59 +0000
-Message-ID: <299777.rc1544415389@nixpkgs.nixlore.dev>
-In-Reply-To: <299777.rc1543181948@nixpkgs.nixlore.dev>
-References: <299777@nixpkgs.nixlore.dev> <299777.rc1543181948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynamodb-local: add java.naming module for JRE
+Date: Fri, 29 Mar 2024 11:51:28 +0000
+Message-ID: <299833.r1968389119@nixpkgs.nixlore.dev>
+In-Reply-To: <299833@nixpkgs.nixlore.dev>
+References: <299833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299777#discussion_r1544415389
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299833#pullrequestreview-1968389119
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/id/ida-free/srcs.json b/pkgs/by-name/id/ida-free/srcs.json
-> @@ -0,0 +1,14 @@
-> +{
-> +    "x86_64-linux": {
-> +        "url": "https://out7.hex-rays.com/files/idafree84_linux.run",
-> +        "sha256": "1wg60afkhjj7my2la4x4qf6gdxzl2aqdbvd6zfnwf8n3bl7ckn2a"
+Approved.
 
-I didn't think of this actually, but you should be correct. At a first glance, they don't seem to offer pinned downloads. Do you have an idea on how to handle this?
+Reviewed-by: drupol <drupol@users.noreply.github.com>

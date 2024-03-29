@@ -1,17 +1,17 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "returnofblank" <returnofblank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `python3Packages.bidict` on darwin
-Date: Fri, 29 Mar 2024 18:32:22 +0000
-Message-ID: <299933.c2027583727@nixpkgs.nixlore.dev>
-In-Reply-To: <299933@nixpkgs.nixlore.dev>
-References: <299933@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Yuzu
+Date: Fri, 29 Mar 2024 18:32:52 +0000
+Message-ID: <300041.c2027584162@nixpkgs.nixlore.dev>
+In-Reply-To: <300041@nixpkgs.nixlore.dev>
+References: <300041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299933#issuecomment-2027583727
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300041#issuecomment-2027584162
+X-GitHub-Login: returnofblank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Reproduced this and submitted a patch in https://github.com/NixOS/nixpkgs/pull/300044 that fixed it for me locally.
+I'm not too knowledgeable on this topic, but just my two cents
 
-Thanks, I can confirm that the patch does work.
+Is it really a good idea to add software that is no longer maintained into the repos? The github repository you sent just seems like its supposed to be an exact mirror of Yuzu before it got taken down, so it would no longer receive updates and patches like Suyu. I don't think a no longer maintained mirror of a project has a place in any massive repo like nixpkgs due to security reasons and stuff.

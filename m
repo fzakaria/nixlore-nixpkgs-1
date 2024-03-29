@@ -1,59 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Manual: clean-up Coq derivation example
-Date: Fri, 29 Mar 2024 08:09:13 +0000
-Message-ID: <299927.patch.5d3e264ef820@nixpkgs.nixlore.dev>
-In-Reply-To: <299927@nixpkgs.nixlore.dev>
-References: <299927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.62.1 -> 0.63.0
+Date: Fri, 29 Mar 2024 08:13:35 +0000
+Message-ID: <299888.merged.1711700015@nixpkgs.nixlore.dev>
+In-Reply-To: <299888@nixpkgs.nixlore.dev>
+References: <299888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299927/commits/5d3e264ef82059e4af48411a6dce495955ca66de
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299888
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/coq.section.md | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
-
-diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
-index db3724773345..fdc824781cd1 100644
---- a/doc/languages-frameworks/coq.section.md
-+++ b/doc/languages-frameworks/coq.section.md
-@@ -56,22 +56,17 @@ Here is a simple package example. It is a pure Coq library, thus it depends on C
- { lib, mkCoqDerivation, version ? null
- , coq, mathcomp, mathcomp-finmap, mathcomp-bigenough }:
- 
--let
--  inherit (lib) licenses maintainers switch;
--  inherit (lib.versions) range;
--in
--
- mkCoqDerivation {
-   /* namePrefix leads to e.g. `name = coq8.11-mathcomp1.11-multinomials-1.5.2` */
-   namePrefix = [ "coq" "mathcomp" ];
-   pname = "multinomials";
-   owner = "math-comp";
-   inherit version;
--  defaultVersion =  with versions; switch [ coq.version mathcomp.version ] [
--      { cases = [ (range "8.7" "8.12")  "1.11.0" ];             out = "1.5.2"; }
--      { cases = [ (range "8.7" "8.11")  (range "1.8" "1.10") ]; out = "1.5.0"; }
--      { cases = [ (range "8.7" "8.10")  (range "1.8" "1.10") ]; out = "1.4"; }
--      { cases = [ "8.6"                 (range "1.6" "1.7") ];  out = "1.1"; }
-+  defaultVersion = with lib.versions; lib.switch [ coq.version mathcomp.version ] [
-+      { cases = [ (range "8.7" "8.12") (isEq "1.11") ];        out = "1.5.2"; }
-+      { cases = [ (range "8.7" "8.11") (range "1.8" "1.10") ]; out = "1.5.0"; }
-+      { cases = [ (range "8.7" "8.10") (range "1.8" "1.10") ]; out = "1.4"; }
-+      { cases = [ (isEq "8.6")         (range "1.6" "1.7") ];  out = "1.1"; }
-     ] null;
-   release = {
-     "1.5.2".sha256 = "15aspf3jfykp1xgsxf8knqkxv8aav2p39c2fyirw7pwsfbsv2c4s";
-@@ -90,7 +85,7 @@ mkCoqDerivation {
- 
-   meta = {
-     description = "A Coq/SSReflect Library for Monoidal Rings and Multinomials";
--    license = licenses.cecill-c;
-+    license = lib.licenses.cecill-c;
-   };
- }
- ```
+Merged into master as 106b852a304e2acba34eadec4500b3ac00cce10c.

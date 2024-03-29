@@ -1,61 +1,46 @@
-From: "albertodonato" <albertodonato@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incus from unstable channel not starting
-Date: Fri, 29 Mar 2024 20:45:13 +0000
-Message-ID: <300081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.pkgdepends: fix compile error
+Date: Fri, 29 Mar 2024 20:46:57 +0000
+Message-ID: <300082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300081
-X-GitHub-Login: albertodonato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300082
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The incus service with the unstable package is failing to start. Looking at the journalctl log I see this error:
+## Description of changes
 
-`incusd[211777]: Error: exec: "ip": executable file not found in $PATH`
+Needed a bit of shebangs patching
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install the unstable package (`/nix/store/ll0k1kv97gskvxdnzr2qfkqpx7pwq7hm-incus-0.6.0`)
-2. Enable the service
-3. Look at the log with `journalctl -ef -u incus`
+## Things done
 
-### Expected behavior
-The service should start once enabled.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
-
-$ nix-shell -p nix-info --run "nix-info -m"
-these 2 paths will be fetched (0.02 MiB download, 0.11 MiB unpacked):
-  /nix/store/ihhhd1r1a2wb4ndm24rnm83rfnjw5n0z-gcc-wrapper-12.3.0
-  /nix/store/10i1kjjq5szjn1gp6418x8bc1hswqc90-stdenv-linux
-copying path '/nix/store/ihhhd1r1a2wb4ndm24rnm83rfnjw5n0z-gcc-wrapper-12.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/10i1kjjq5szjn1gp6418x8bc1hswqc90-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.5648.44733514b72e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/300081
+GitHub: https://github.com/NixOS/nixpkgs/pull/300082
+base-commit: bda9e420d9c3b18d418d5942c60225baaaf7c033

@@ -1,21 +1,29 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sunshine: init
-Date: Fri, 29 Mar 2024 03:40:15 +0000
-Message-ID: <294641.c2026583226@nixpkgs.nixlore.dev>
-In-Reply-To: <294641@nixpkgs.nixlore.dev>
-References: <294641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pytensor: 2.18.6 -> 2.20.0
+Date: Fri, 29 Mar 2024 12:11:38 +0000
+Message-ID: <294574.c2027166793@nixpkgs.nixlore.dev>
+In-Reply-To: <294574@nixpkgs.nixlore.dev>
+References: <294574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-2026583226
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294574#issuecomment-2027166793
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I would like to divide it into two module: `programs.sunshine` and `services.sunshine`. Some people(like me) may only want to start it manually form terminal unusually, instaed of a systemd service.
-> 
-> or `programs.sunshine` and `programs.sunshine.autoStart` like
-> 
-> https://github.com/NixOS/nixpkgs/blob/0a5801395a69ae214be3faf5fc67e2a866ea4117/nixos/modules/programs/clash-verge.nix#L7
+Result of `nixpkgs-review pr 294574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fair ask -- this is not my use case, unfortunately -- not sure I'll have time to add/test it here. Could certainly be added with a later PR though.
+  4 packages failed to build:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist
+
+  4 packages built:
+
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist

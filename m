@@ -1,26 +1,21 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "pdg137" <pdg137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] home-manager: 2023-09-14 -> unstable-2023-12-31
-Date: Thu, 28 Mar 2024 09:13:33 +0000
-Message-ID: <273694.c2024729476@nixpkgs.nixlore.dev>
+Date: Fri, 29 Mar 2024 06:53:46 +0000
+Message-ID: <273694.c2026770528@nixpkgs.nixlore.dev>
 In-Reply-To: <273694@nixpkgs.nixlore.dev>
 References: <273694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273694#issuecomment-2024729476
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273694#issuecomment-2026770528
+X-GitHub-Login: pdg137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've since switched to using home manager as a NixOS Module, so I can't comment on whether it would be an issue. I generally think, though that a versioned branch of `nixpkgs` should have a version of Home Manager in it that is made for that `nixpkgs` branch. I.e. in `nixos-23.11` or `nixpkgs-23.11-darwin` the version of the `home-manager` package in there should be `23.11`. Backporting newer versions of Home Manager is likely not something that should be done without extensive testing.
+The 2e8634c version of home-manager that we switched to in this PR does indeed report its version as "23.11-pre":
 
-EDIT: This backport didn't upgrade the version of `home-manager` in `nixos-23.11` to `24.05`, I just ran this command:
-```
-❯ nix --experimental-features 'nix-command flakes' run nixpkgs/nixos-23.11#home-manager -- --version
-23.11-pre
-```
-I think it's possible that there's something a little weird going on with your `NIX_PATH`, because it looks like your `nix-shell` is using `nixpkgs-unstable`:
-```
-❯ nix --experimental-features 'nix-command flakes' run nixpkgs/nixpkgs-unstable#home-manager -- --version
-24.05-pre
-```
+https://github.com/nix-community/home-manager/blob/2e8634c252890cb38c60ab996af04926537cbc27/home-manager/home-manager#L1041
+
+Don't ask me why! The json file I linked to has the actual 24.05 version displayed in the warning message. Do you not get that warning?
+
+EDIT: looks like the PR mentioned above might fix it?

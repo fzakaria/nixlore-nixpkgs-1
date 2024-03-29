@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacula: 13.0.4 -> 15.0.2
-Date: Thu, 28 Mar 2024 21:57:37 +0000
-Message-ID: <294730.merged.1711663057@nixpkgs.nixlore.dev>
-In-Reply-To: <294730@nixpkgs.nixlore.dev>
-References: <294730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sunshine: init
+Date: Fri, 29 Mar 2024 03:40:15 +0000
+Message-ID: <294641.c2026583226@nixpkgs.nixlore.dev>
+In-Reply-To: <294641@nixpkgs.nixlore.dev>
+References: <294641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294730
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-2026583226
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cabba34a34ad591d28bb110dfb5499d92781437.
+> > I would like to divide it into two module: `programs.sunshine` and `services.sunshine`. Some people(like me) may only want to start it manually form terminal unusually, instaed of a systemd service.
+> 
+> or `programs.sunshine` and `programs.sunshine.autoStart` like
+> 
+> https://github.com/NixOS/nixpkgs/blob/0a5801395a69ae214be3faf5fc67e2a866ea4117/nixos/modules/programs/clash-verge.nix#L7
+
+Fair ask -- this is not my use case, unfortunately -- not sure I'll have time to add/test it here. Could certainly be added with a later PR though.

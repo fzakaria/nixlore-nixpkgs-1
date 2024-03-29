@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "mpilgrem" <mpilgrem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libarchive: pull the fix for a suspicious commit
-Date: Fri, 29 Mar 2024 23:48:31 +0000
-Message-ID: <300114.c2027827081@nixpkgs.nixlore.dev>
-In-Reply-To: <300114@nixpkgs.nixlore.dev>
-References: <300114@nixpkgs.nixlore.dev>
+Subject: Re: Package request: haskell.compiler.ghc<X><Y><Z> for GHC X.Y.Z (latest major versions)
+Date: Fri, 29 Mar 2024 23:51:19 +0000
+Message-ID: <300085.c2027828113@nixpkgs.nixlore.dev>
+In-Reply-To: <300085@nixpkgs.nixlore.dev>
+References: <300085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300114#issuecomment-2027827081
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300085#issuecomment-2027828113
+X-GitHub-Login: mpilgrem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likely too early, we might need to wait a bit to let the dust settle: https://github.com/libarchive/libarchive/pull/1609#issuecomment-2027815994
+@eclairevoyant, thanks - but now I am confused (I am not a Nix user myself): does the search function at https://search.nixos.org/packages not return all packages? The Stack user who raised the motivating issue gave the example of `haskell.compiler.ghc96` but no `haskell.compiler.ghc964`. Perhaps they were also relying on the search functionality.

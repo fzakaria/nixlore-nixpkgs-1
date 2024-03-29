@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pynvim-pp: unstable-2023-08-03 -> unstable-2024-03-11
-Date: Fri, 29 Mar 2024 14:13:35 +0000
-Message-ID: <299970.merged.1711721615@nixpkgs.nixlore.dev>
-In-Reply-To: <299970@nixpkgs.nixlore.dev>
-References: <299970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: build gdk-pixbuf loader and thumbnailer
+Date: Fri, 29 Mar 2024 14:13:56 +0000
+Message-ID: <299988.rc1544561665@nixpkgs.nixlore.dev>
+In-Reply-To: <299988.patch.319f05e7db9e@nixpkgs.nixlore.dev>
+References: <299988@nixpkgs.nixlore.dev> <299988.patch.319f05e7db9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299970
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299988#discussion_r1544561665
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d4404497de4b116fac957c62820fc3d71d2b27b.
+> diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
+> @@ -8,15 +8,22 @@
+> [...]
+>  , asciidoc
+>  , graphviz
+>  , doxygen
+>  , python3
+>  }:
+>  
+> +let
+> +  inherit (gdk-pixbuf) moduleDir;
+
+```suggestion
+```
+since this is just used once, we can avoid this here

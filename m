@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jab" <jab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
-Date: Fri, 29 Mar 2024 19:43:32 +0000
-Message-ID: <300028.c2027668527@nixpkgs.nixlore.dev>
-In-Reply-To: <300028@nixpkgs.nixlore.dev>
-References: <300028@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `python3Packages.bidict` on darwin
+Date: Fri, 29 Mar 2024 19:44:29 +0000
+Message-ID: <299933.c2027669346@nixpkgs.nixlore.dev>
+In-Reply-To: <299933@nixpkgs.nixlore.dev>
+References: <299933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2027668527
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299933#issuecomment-2027669346
+X-GitHub-Login: jab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is certainly no implicit trust in previous versions. The backdoor was found in the 5.6.x series, and many distros have agreed that going back to 5.4.6 is the reasonable choice for now. We are also operating under the assumption that NixOS 23.11, shipping 5.4.4, is likely safe.
+Nice work, @shivaraj-bh. 🕵️
 
-The changes to the repository will certainly be scrutinized going forward, and when further problems are found we'll deal with them as needed.
+It looks like 92c34d01035c9bca16ad8d5b6c2babdad24bb87a is the commit that upgraded to pytest 8, but that was [merged](#300044) two weeks ago. So I'm not sure how this passed for https://github.com/NixOS/nixpkgs/commit/76ea2eb90fc9f732662055fc0e07b3e155ad2e84 4 days ago.

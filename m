@@ -1,36 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vscode-extensions.myriad-dreamin.tinymist: init at 0.11.1
-Date: Fri, 29 Mar 2024 08:44:39 +0000
-Message-ID: <299929.patch.3bb6d54ec318@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tinymist: add code comment
+Date: Fri, 29 Mar 2024 08:44:40 +0000
+Message-ID: <299929.patch.ea72831f39ba@nixpkgs.nixlore.dev>
 In-Reply-To: <299929@nixpkgs.nixlore.dev>
 References: <299929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299929/commits/3bb6d54ec31886b70ee7e8871611b131046966d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299929/commits/ea72831f39ba7a5b75a6dd4f0a23bbfeb7021128
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ti/tinymist/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 36aae165e6a7..e7b8eb96c328 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3193,10 +3193,10 @@ let
+diff --git a/pkgs/by-name/ti/tinymist/package.nix b/pkgs/by-name/ti/tinymist/package.nix
+index 19473454839a..9cd26ccf8fcc 100644
+--- a/pkgs/by-name/ti/tinymist/package.nix
++++ b/pkgs/by-name/ti/tinymist/package.nix
+@@ -11,6 +11,8 @@
  
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/myriad-dreamin.tinymist/changelog";
--          description = "A VSCode extension for providing a language server for Typst";
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=nvarner.typst-lsp";
-+          description = "A VSCode extension for providing an integration solution for Typst";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=myriad-dreamin.tinymist";
-           homepage = "https://github.com/myriad-dreamin/tinymist";
--          license = lib.licenses.mit;
-+          license = lib.licenses.asl20;
-           maintainers = [ lib.maintainers.drupol ];
-         };
-       };
+ rustPlatform.buildRustPackage rec {
+   pname = "tinymist";
++  # Please update the corresponding vscode extension when updating
++  # this derivation.
+   version = "0.11.1";
+ 
+   src = fetchFromGitHub {

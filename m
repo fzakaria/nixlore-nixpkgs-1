@@ -1,30 +1,33 @@
-From: "Silvan Mosberger" <github@infinisil.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update lib/types.nix
-Date: Fri, 29 Mar 2024 12:34:21 +0000
-Message-ID: <299986.patch.335a0a4e2291@nixpkgs.nixlore.dev>
-In-Reply-To: <299986@nixpkgs.nixlore.dev>
-References: <299986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mizani: 0.11.0 -> 0.11.1
+Date: Fri, 29 Mar 2024 12:35:24 +0000
+Message-ID: <299985.c2027185293@nixpkgs.nixlore.dev>
+In-Reply-To: <299985@nixpkgs.nixlore.dev>
+References: <299985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299986/commits/335a0a4e229114c2b30c1d9f01f74c030a2e90b9
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299985#issuecomment-2027185293
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/types.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 299985` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index eb643c80cd69..e9bc939478c5 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -328,6 +328,7 @@ rec {
-           "signedInt${toString bit}" "${toString bit} bit signed integer";
- 
-       in {
-+        # TODO: Deduplicate with docs in nixos/doc/manual/development/option-types.section.md
-         /**
-           An int with a fixed range.
- 
+  2 packages failed to build:
+
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+
+  10 packages built:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.mizani
+- python311Packages.mizani.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python312Packages.mizani
+- python312Packages.mizani.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist

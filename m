@@ -1,75 +1,50 @@
-From: "KubC08" <KubC08@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The Nix package produces an invalid dev include directory
-Date: Fri, 29 Mar 2024 21:41:29 +0000
-Message-ID: <300092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vvvvvv: 2.4 -> 2.4.1
+Date: Fri, 29 Mar 2024 21:46:03 +0000
+Message-ID: <300093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300092
-X-GitHub-Login: KubC08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300093
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Upon using the Nix package within "buildInputs" and using one of the headers that calls upon value/context.hh, there is always an error that "util.hh" could not be found. Upon viewing the store directory of nix/include/nix directory, there is a clear util.hh however the problematic header is inside value/context.hh which does not contain a util.hh file.
+## Description of changes
 
-Attempting to use a newer version of Nix (higher than 2.18) the error changes to "comparator.hh" missing in the same file.
+Diff: https://github.com/TerryCavanagh/VVVVVV/compare/2.4...2.4.1
+https://github.com/TerryCavanagh/VVVVVV/releases/tag/2.4.1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Include nix in "buildInputs" of a package
-2. Add code that uses anything within libexpr (primops.hh)
-3. Run "nix build" on the package
+## Things done
 
-### Expected behavior
-The package would build normally.
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/54985640/a310bc44-ef4c-40d7-b7f0-722b100d4ecd)
-![image](https://github.com/NixOS/nixpkgs/assets/54985640/fb2b824b-b045-4102-a31c-acb4e52b3de7)
-
-### Additional context
-None.
-
-### Notify maintainers
-@eelcovisser @lovesegfault @Artturin @Ma27 
-
-### Metadata
-```nix
-{
-	lib,
-	stdenv,
-	premake5,
-	gcc,
-	gnumake,
-	nix,
-}:
-
-stdenv.mkDerivation {
-	pname = "X";
-	version = "1.0.0";
-	src = ./;
-
-	nativeBuildInputs = [ premake5 gcc gnumake ];
-	buildInputs = [ nix ];
-
-	makeFlags = [ "config=release_linux" ];
-
-	meta = with lib; {
-		description = "X";
-		homepage = "X";
-		license = licenses.gpl3;
-		platforms = [ "x86_64-linux" ];
-	};
-}
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/300092
+GitHub: https://github.com/NixOS/nixpkgs/pull/300093
+base-commit: 3cd1103ccd12d1d6adbdf15cdc864a953e30472d

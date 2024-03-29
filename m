@@ -1,49 +1,59 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Manual: clean-up Coq derivation example
-Date: Fri, 29 Mar 2024 08:09:12 +0000
-Message-ID: <299927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Manual: clean-up Coq derivation example
+Date: Fri, 29 Mar 2024 08:09:13 +0000
+Message-ID: <299927.patch.5d3e264ef820@nixpkgs.nixlore.dev>
+In-Reply-To: <299927@nixpkgs.nixlore.dev>
+References: <299927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299927/commits/5d3e264ef82059e4af48411a6dce495955ca66de
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Change the example in the manual to better reflect the current practice of Coq packaging
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/coq.section.md | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299927
-base-commit: 40fe01a193edb01deddc0f4c19c02630c5b3dc8c
+diff --git a/doc/languages-frameworks/coq.section.md b/doc/languages-frameworks/coq.section.md
+index db3724773345..fdc824781cd1 100644
+--- a/doc/languages-frameworks/coq.section.md
++++ b/doc/languages-frameworks/coq.section.md
+@@ -56,22 +56,17 @@ Here is a simple package example. It is a pure Coq library, thus it depends on C
+ { lib, mkCoqDerivation, version ? null
+ , coq, mathcomp, mathcomp-finmap, mathcomp-bigenough }:
+ 
+-let
+-  inherit (lib) licenses maintainers switch;
+-  inherit (lib.versions) range;
+-in
+-
+ mkCoqDerivation {
+   /* namePrefix leads to e.g. `name = coq8.11-mathcomp1.11-multinomials-1.5.2` */
+   namePrefix = [ "coq" "mathcomp" ];
+   pname = "multinomials";
+   owner = "math-comp";
+   inherit version;
+-  defaultVersion =  with versions; switch [ coq.version mathcomp.version ] [
+-      { cases = [ (range "8.7" "8.12")  "1.11.0" ];             out = "1.5.2"; }
+-      { cases = [ (range "8.7" "8.11")  (range "1.8" "1.10") ]; out = "1.5.0"; }
+-      { cases = [ (range "8.7" "8.10")  (range "1.8" "1.10") ]; out = "1.4"; }
+-      { cases = [ "8.6"                 (range "1.6" "1.7") ];  out = "1.1"; }
++  defaultVersion = with lib.versions; lib.switch [ coq.version mathcomp.version ] [
++      { cases = [ (range "8.7" "8.12") (isEq "1.11") ];        out = "1.5.2"; }
++      { cases = [ (range "8.7" "8.11") (range "1.8" "1.10") ]; out = "1.5.0"; }
++      { cases = [ (range "8.7" "8.10") (range "1.8" "1.10") ]; out = "1.4"; }
++      { cases = [ (isEq "8.6")         (range "1.6" "1.7") ];  out = "1.1"; }
+     ] null;
+   release = {
+     "1.5.2".sha256 = "15aspf3jfykp1xgsxf8knqkxv8aav2p39c2fyirw7pwsfbsv2c4s";
+@@ -90,7 +85,7 @@ mkCoqDerivation {
+ 
+   meta = {
+     description = "A Coq/SSReflect Library for Monoidal Rings and Multinomials";
+-    license = licenses.cecill-c;
++    license = lib.licenses.cecill-c;
+   };
+ }
+ ```

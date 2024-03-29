@@ -1,30 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] doc: improve fetchers overview, deduplicate readme content, follow doc conventions
-Date: Thu, 28 Mar 2024 21:41:43 +0000
-Message-ID: <297654.rc1543758096@nixpkgs.nixlore.dev>
-In-Reply-To: <297654.patch.defeadfac852@nixpkgs.nixlore.dev>
-References: <297654@nixpkgs.nixlore.dev> <297654.patch.defeadfac852@nixpkgs.nixlore.dev>
+Subject: Re: PAM upgrade (?) broke empty password logins
+Date: Fri, 29 Mar 2024 12:16:01 +0000
+Message-ID: <297920.c2027170537@nixpkgs.nixlore.dev>
+In-Reply-To: <297920@nixpkgs.nixlore.dev>
+References: <297920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#discussion_r1543758096
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297920#issuecomment-2027170537
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-> @@ -1,88 +1,540 @@
-> [...]
-> +[]{#fetchurl}
-> +## `fetchurl` {#sec-pkgs-fetchers-fetchurl}
-> +
-> +`fetchurl` returns a derivation which downloads content from a given URL and stores the unaltered contents within the Nix store.
-> +
-> +It uses {manpage}`curl(1)` internally, and allows its behaviour to be modified by specifying a few attributes in the argument to `fetchurl` (see the documentation for attributes `curlOpts`, `curlOptsList`, and `netrcPhase`).
-> +
-> +### File naming {#sec-pkgs-fetchers-fetchurl-file-naming}
+The upstream merged empty password handling fix as https://github.com/linux-pam/linux-pam/pull/784
 
-```suggestion
-```
-
-Don't think this is needed. The section is not that long.
+Updated https://github.com/NixOS/nixpkgs/pull/298994 to include upstream fix instead.

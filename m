@@ -1,32 +1,24 @@
-From: "Yuchen He" <yuchenhe126@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.gffutils: enable pyproject
-Date: Fri, 29 Mar 2024 09:59:41 +0000
-Message-ID: <299954.patch.a2c1cea019f3@nixpkgs.nixlore.dev>
-In-Reply-To: <299954@nixpkgs.nixlore.dev>
-References: <299954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.python-whois: 0.8.0 -> 0.9.3
+Date: Fri, 29 Mar 2024 10:02:09 +0000
+Message-ID: <299951.c2027010302@nixpkgs.nixlore.dev>
+In-Reply-To: <299951@nixpkgs.nixlore.dev>
+References: <299951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299954/commits/a2c1cea019f3d19a9710238c8d9d3ba991642760
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299951#issuecomment-2027010302
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Yuchen He <yuchenhe126@gmail.com>
----
- pkgs/development/python-modules/gffutils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 299951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/gffutils/default.nix b/pkgs/development/python-modules/gffutils/default.nix
-index 1f685e0bc8f5..e9683a305d64 100644
---- a/pkgs/development/python-modules/gffutils/default.nix
-+++ b/pkgs/development/python-modules/gffutils/default.nix
-@@ -11,7 +11,7 @@ with python3.pkgs;
-   buildPythonApplication rec {
-     pname = "gffutils";
-     version = "0.12.0";
--    #pyproject = true;
-+    pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "daler";
+  6 packages built:
+
+- offensive-azure
+- offensive-azure.dist
+- python311Packages.python-whois
+- python311Packages.python-whois.dist
+- python312Packages.python-whois
+- python312Packages.python-whois.dist

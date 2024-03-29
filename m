@@ -1,47 +1,160 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] masterpdfeditor: 5.9.35 -> 5.9.82
-Date: Fri, 29 Mar 2024 10:57:53 +0000
-Message-ID: <299963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] masterpdfeditor: 5.9.35 -> 5.9.82
+Date: Fri, 29 Mar 2024 10:57:54 +0000
+Message-ID: <299963.patch.4dc098872b34@nixpkgs.nixlore.dev>
+In-Reply-To: <299963@nixpkgs.nixlore.dev>
+References: <299963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299963/commits/4dc098872b34ad83f766f9c9130baa31947f4ea4
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/masterpdfeditor/default.nix          | 47 -------------
+ pkgs/by-name/ma/masterpdfeditor/package.nix   | 66 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 66 insertions(+), 49 deletions(-)
+ delete mode 100644 pkgs/applications/misc/masterpdfeditor/default.nix
+ create mode 100644 pkgs/by-name/ma/masterpdfeditor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/299963
-base-commit: 82a35d388606993109cbac25045443c8ba8dc2d6
+diff --git a/pkgs/applications/misc/masterpdfeditor/default.nix b/pkgs/applications/misc/masterpdfeditor/default.nix
+deleted file mode 100644
+index 192b3dd7c73e..000000000000
+--- a/pkgs/applications/misc/masterpdfeditor/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ stdenv, fetchurl, sane-backends, qtbase, qtsvg, nss, autoPatchelfHook, lib, wrapQtAppsHook }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "masterpdfeditor";
+-  version = "5.9.35";
+-
+-  src = fetchurl {
+-    url = "https://code-industry.net/public/master-pdf-editor-${version}-qt5.x86_64.tar.gz";
+-    sha256 = "sha256-c5DYS0PQemZ8Sql2KjnuMspCLDJzU95rsbuIdoxWDM0=";
+-  };
+-
+-  nativeBuildInputs = [ autoPatchelfHook wrapQtAppsHook ];
+-
+-  buildInputs = [ nss qtbase qtsvg sane-backends stdenv.cc.cc ];
+-
+-  dontStrip = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    p=$out/opt/masterpdfeditor
+-    mkdir -p $out/bin
+-
+-    substituteInPlace masterpdfeditor5.desktop \
+-      --replace 'Exec=/opt/master-pdf-editor-5' "Exec=$out/bin" \
+-      --replace 'Path=/opt/master-pdf-editor-5' "Path=$out/bin" \
+-      --replace 'Icon=/opt/master-pdf-editor-5' "Icon=$out/share/pixmaps"
+-
+-    install -Dm644 -t $out/share/pixmaps      masterpdfeditor5.png
+-    install -Dm644 -t $out/share/applications masterpdfeditor5.desktop
+-    install -Dm755 -t $p                      masterpdfeditor5
+-    install -Dm644 license.txt $out/share/$name/LICENSE
+-    ln -s $p/masterpdfeditor5 $out/bin/masterpdfeditor5
+-    cp -v -r stamps templates lang fonts $p
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "Master PDF Editor";
+-    homepage = "https://code-industry.net/free-pdf-editor/";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfreeRedistributable;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ cmcdragonkai ];
+-  };
+-}
+diff --git a/pkgs/by-name/ma/masterpdfeditor/package.nix b/pkgs/by-name/ma/masterpdfeditor/package.nix
+new file mode 100644
+index 000000000000..5d75cfb335c4
+--- /dev/null
++++ b/pkgs/by-name/ma/masterpdfeditor/package.nix
+@@ -0,0 +1,66 @@
++{ stdenv
++, fetchurl
++, sane-backends
++, nss
++, autoPatchelfHook
++, lib
++, libsForQt5
++, pkcs11helper
++}:
++
++stdenv.mkDerivation rec {
++  pname = "masterpdfeditor";
++  version = "5.9.82";
++
++  src = fetchurl {
++    url = "https://code-industry.net/public/master-pdf-editor-${version}-qt5.x86_64.tar.gz";
++    sha256 = "sha256-CbrhhQJ0iiXz8hUJEi+/xb2ZGbunuPuIIgmCRgJhNVU=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  buildInputs = with libsForQt5; [
++    nss
++    qtbase
++    qtsvg
++    sane-backends
++    stdenv.cc.cc
++    pkcs11helper
++  ];
++
++  dontStrip = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    p=$out/opt/masterpdfeditor
++    mkdir -p $out/bin
++
++    substituteInPlace masterpdfeditor5.desktop \
++      --replace-fail 'Exec=/opt/master-pdf-editor-5' "Exec=$out/bin" \
++      --replace-fail 'Path=/opt/master-pdf-editor-5' "Path=$out/bin" \
++      --replace-fail 'Icon=/opt/master-pdf-editor-5' "Icon=$out/share/pixmaps"
++
++    install -Dm644 -t $out/share/pixmaps      masterpdfeditor5.png
++    install -Dm644 -t $out/share/applications masterpdfeditor5.desktop
++    install -Dm755 -t $p                      masterpdfeditor5
++    install -Dm644 license_en.txt $out/share/$name/LICENSE
++    ln -s $p/masterpdfeditor5 $out/bin/masterpdfeditor5
++    cp -v -r stamps templates lang fonts $p
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Master PDF Editor";
++    homepage = "https://code-industry.net/free-pdf-editor/";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = licenses.unfreeRedistributable;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ cmcdragonkai ];
++    mainProgram = "masterpdfeditor5";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4eb8ffd9795e..4c86a679a967 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29843,8 +29843,6 @@ with pkgs;
+ 
+   anilibria-winmaclinux = libsForQt5.callPackage ../applications/video/anilibria-winmaclinux { };
+ 
+-  masterpdfeditor = libsForQt5.callPackage ../applications/misc/masterpdfeditor { };
+-
+   masterpdfeditor4 = libsForQt5.callPackage ../applications/misc/masterpdfeditor4 { };
+ 
+   master_me = callPackage ../applications/audio/master_me {

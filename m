@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: 7.4.0-beta.1 -> 7.4.0-beta.2
-Date: Fri, 29 Mar 2024 14:23:26 +0000
-Message-ID: <299855.merged.1711722206@nixpkgs.nixlore.dev>
-In-Reply-To: <299855@nixpkgs.nixlore.dev>
-References: <299855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] railway-travel: init at 2.4.0
+Date: Fri, 29 Mar 2024 14:23:29 +0000
+Message-ID: <299999.r1968641666@nixpkgs.nixlore.dev>
+In-Reply-To: <299999@nixpkgs.nixlore.dev>
+References: <299999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299855
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299999#pullrequestreview-1968641666
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f2eee9300f6cdd599ddb0aac5ec916d2da0fe84.
+Please choose another attribute name: https://search.nixos.org/packages?channel=23.11&show=railway&from=0&size=50&sort=relevance&type=packages&query=railway

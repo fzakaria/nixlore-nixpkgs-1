@@ -1,47 +1,95 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] checking meta repository performance
-Date: Fri, 29 Mar 2024 14:21:15 +0000
-Message-ID: <300006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: add meta.repository field
+Date: Fri, 29 Mar 2024 14:21:16 +0000
+Message-ID: <300006.patch.1fd5ab8b0a41@nixpkgs.nixlore.dev>
+In-Reply-To: <300006@nixpkgs.nixlore.dev>
+References: <300006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300006/commits/1fd5ab8b0a419df0ffab4f4a2fe09ab324446029
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/stdenv/meta.chapter.md                    |  4 +++
+ .../coq-modules/serapi/default.nix            |  3 +-
+ pkgs/stdenv/generic/check-meta.nix            | 28 ++++++++++++++++++-
+ 3 files changed, 33 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300006
-base-commit: c8e4c3756f2e715df2d65d85019bff477dc3f896
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index 7f57eda791ea..cfcc5549e8d1 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -47,6 +47,10 @@ Release branch. Used to specify that a package is not going to receive updates t
+ 
+ The package’s homepage. Example: `https://www.gnu.org/software/hello/manual/`
+ 
++### `repository` {#var-meta-repository}
++
++A webpage where the package's source code can be viewed.  `https` links are preferred if available.  Automatically set to a default value if the package uses a `fetchFrom*` fetcher for its `src`. Example: `https://github.com/forthy42/gforth`
++
+ ### `downloadPage` {#var-meta-downloadPage}
+ 
+ The page where a link to the current version can be found. Example: `https://ftp.gnu.org/gnu/hello/`
+diff --git a/pkgs/development/coq-modules/serapi/default.nix b/pkgs/development/coq-modules/serapi/default.nix
+index f48cce55d4dc..d993bbdf1020 100644
+--- a/pkgs/development/coq-modules/serapi/default.nix
++++ b/pkgs/development/coq-modules/serapi/default.nix
+@@ -71,7 +71,8 @@ in
+           if version == "8.11.0+0.11.1" then version
+           else builtins.replaceStrings [ "+" ] [ "." ] version
+         }.tbz";
+-    sha256 = release."${version}".sha256;
++    # abort/syntax error will fail package set eval, but throw is "fine"
++    sha256 = release."${version}".sha256 or (throw "Unknown version '${version}'");
+   };
+ 
+   patches =
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 63c853e3dc31..eb4482be7894 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -296,6 +296,10 @@ let
+       str
+     ];
+     downloadPage = str;
++    repository = union [
++      (listOf str)
++      str
++    ];
+     changelog = union [
+       (listOf str)
+       str
+@@ -444,7 +448,29 @@ let
+     let
+       outputs = attrs.outputs or [ "out" ];
+     in
+-    {
++    optionalAttrs (attrs ? src.meta.homepage || attrs ? srcs && isList attrs.srcs && any (src: src ? meta.homepage) attrs.srcs) {
++      # should point to an http-browsable source tree, if available.
++      # fetchers like fetchFromGitHub set it automatically.
++      # this could be handled a lot easier if we nulled it instead
++      # of having it be undefined, but that wouldn't match the
++      # other attributes.
++      repository = let
++        getSrcs = attrs:
++          if attrs ? src
++          then
++            [ attrs.src ]
++          else
++            lib.filter (src: src ? meta.homepage) attrs.srcs;
++        getHomePages = srcs: map (src: src.meta.homepage) srcs;
++        unlist = list:
++          if lib.length list == 1
++          then
++            lib.elemAt list 0
++          else
++            list;
++      in
++        unlist (getHomePages (getSrcs attrs));
++    } // {
+       # `name` derivation attribute includes cross-compilation cruft,
+       # is under assert, and is sanitized.
+       # Let's have a clean always accessible version here.

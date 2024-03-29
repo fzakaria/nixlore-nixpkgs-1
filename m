@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oculante: 0.8.16 -> 0.8.17
-Date: Fri, 29 Mar 2024 15:04:48 +0000
-Message-ID: <300017.patch.4b92ad9effb5@nixpkgs.nixlore.dev>
-In-Reply-To: <300017@nixpkgs.nixlore.dev>
-References: <300017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] railway-travel: init at 2.4.0
+Date: Fri, 29 Mar 2024 15:06:10 +0000
+Message-ID: <299999.c2027361039@nixpkgs.nixlore.dev>
+In-Reply-To: <299999@nixpkgs.nixlore.dev>
+References: <299999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300017/commits/4b92ad9effb5455b382b8990c6d36a997079af17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299999#issuecomment-2027361039
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/oculante/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/graphics/oculante/default.nix b/pkgs/applications/graphics/oculante/default.nix
-index f83184a488aa..fbbe037257bb 100644
---- a/pkgs/applications/graphics/oculante/default.nix
-+++ b/pkgs/applications/graphics/oculante/default.nix
-@@ -22,16 +22,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "oculante";
--  version = "0.8.16";
-+  version = "0.8.17";
- 
-   src = fetchFromGitHub {
-     owner = "woelper";
-     repo = "oculante";
-     rev = version;
--    hash = "sha256-C8USTDW5C+mjj/fr242is/42RpmUvcK3lUeaq0/BSGA=";
-+    hash = "sha256-kSCmBdTh4Z6b49fItv68w+hdIFH98g8lCfIVqj08wgg=";
-   };
- 
--  cargoHash = "sha256-w8k0QG509PRHHB1e4WThYnM6R0PwWMbSBxs2B0zQ0ww=";
-+  cargoHash = "sha256-vZwzIV0l9iHEf2Iz/n1jY9Ai+YU5UkeSJPSqDkKy+nI=";
- 
-   nativeBuildInputs = [
-     cmake
+Please also put the commit `maintainers: add lilacious` before `railway: init at 2.4.0`, as `lilacious` hasn't been defined there.

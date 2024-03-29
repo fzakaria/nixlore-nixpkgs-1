@@ -1,32 +1,51 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.11.61 -> 1.11.63
-Date: Fri, 29 Mar 2024 06:12:19 +0000
-Message-ID: <299820.c2026729348@nixpkgs.nixlore.dev>
-In-Reply-To: <299820@nixpkgs.nixlore.dev>
-References: <299820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus: 2.49.1 -> 2.51.1
+Date: Fri, 29 Mar 2024 06:26:32 +0000
+Message-ID: <299922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299820#issuecomment-2026729348
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299922
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is pinned to electron_28 in all-packages.nix
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-28 Mar 2024 23:41:19 Felix Uhl ***@***.***>:
+## Description of changes
+Diff: https://github.com/prometheus/prometheus/compare/v2.49.1...v2.51.1
+Changelog: https://github.com/prometheus/prometheus/blob/v2.51.1/CHANGELOG.md
 
-> 
-> ***@***.**** approved this pull request.
-> 
-> Tried to build with *nix-shell -p nixpkgs-review --run "nixpkgs-review pr 299820"* first, but that built *element-web* instead (though successfully).
-> 
-> Instead, *nix build .#element-desktop && ./result/bin/element-desktop* worked as expected on aarch64-darwin. I tested the app and was able to sign in and send messages 👍
-> 
-> @yu-re-ka[https://github.com/yu-re-ka] *element-desktop.nix* uses *electron*, which is already version 29.1.4. So I'd say there's nothing to be done regarding that, right?
-> 
-> —
-> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/299820#pullrequestreview-1967482930], or unsubscribe[https://github.com/notifications/unsubscribe-auth/AURNSZINWJNK4VJANDDPEITY2SE75AVCNFSM6AAAAABFNMY2XCVHI2DSMVQWIX3LMV43YUDVNRWFEZLROVSXG5CSMV3GSZLXHMYTSNRXGQ4DEOJTGA].
-> You are receiving this because you were mentioned.
-> [Tracking image][https://github.com/notifications/beacon/AURNSZKMLE2SABW6DR72J5DY2SE75A5CNFSM6AAAAABFNMY2XCWGG33NNVSW45C7OR4XAZNRKB2WY3CSMVYXKZLTORJGK5TJMV32UY3PNVWWK3TUL5UWJTTVIVUDE.gif]
->
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299922
+base-commit: 8cb260087ac59ec54d3171c7b74b81b3acca670f

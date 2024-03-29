@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: jan
-Date: Fri, 29 Mar 2024 13:10:04 +0000
-Message-ID: <297548.c2027227936@nixpkgs.nixlore.dev>
-In-Reply-To: <297548@nixpkgs.nixlore.dev>
-References: <297548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doge: 3.7.0 -> 3.8.0
+Date: Fri, 29 Mar 2024 13:23:39 +0000
+Message-ID: <297153.c2027241753@nixpkgs.nixlore.dev>
+In-Reply-To: <297153@nixpkgs.nixlore.dev>
+References: <297153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297548#issuecomment-2027227936
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297153#issuecomment-2027241753
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/292319
+a review and merge would be appreciated

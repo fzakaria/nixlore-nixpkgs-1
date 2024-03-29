@@ -1,15 +1,21 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop: 7.2.1 -> 7.3.1, signal-desktop (aarch64): 6.46.0 -> 7.3.0
-Date: Fri, 29 Mar 2024 00:07:03 +0000
-Message-ID: <299799.c2026351344@nixpkgs.nixlore.dev>
-In-Reply-To: <299799@nixpkgs.nixlore.dev>
-References: <299799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblc3: 1.0.4 -> 1.1.0
+Date: Fri, 29 Mar 2024 00:07:47 +0000
+Message-ID: <299631.r1967580315@nixpkgs.nixlore.dev>
+In-Reply-To: <299631@nixpkgs.nixlore.dev>
+References: <299631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299799#issuecomment-2026351344
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299631#pullrequestreview-1967580315
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any reason to not push both to 7.3.1?
+Approved.
+
+Diff & upstream changelog look fine, pipewire still builds fine.
+
+This version adds support for LC3 Plus, but pipewire ties LC3 Plus support to a different library so it does not actually pick that up yet. I assume pipewire upstream will fix that in a future release.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>

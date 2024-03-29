@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.tencentcloud-sdk-python: 3.0.1118 -> 3.0.1119
-Date: Fri, 29 Mar 2024 09:49:35 +0000
-Message-ID: <299947.c2026964802@nixpkgs.nixlore.dev>
-In-Reply-To: <299947@nixpkgs.nixlore.dev>
-References: <299947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.unstable: 2.21.0 -> 2.21.1
+Date: Fri, 29 Mar 2024 09:52:15 +0000
+Message-ID: <299829.r1968213584@nixpkgs.nixlore.dev>
+In-Reply-To: <299829@nixpkgs.nixlore.dev>
+References: <299829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299947#issuecomment-2026964802
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299829#pullrequestreview-1968213584
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+Reviewed-by: wegank <wegank@users.noreply.github.com>

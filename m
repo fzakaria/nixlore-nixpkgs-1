@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnquery: 10.8.4 -> 10.9.2
-Date: Fri, 29 Mar 2024 17:58:20 +0000
-Message-ID: <300047.patch.663059bd9af0@nixpkgs.nixlore.dev>
-In-Reply-To: <300047@nixpkgs.nixlore.dev>
-References: <300047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 8.6.0 -> 8.7.1
+Date: Fri, 29 Mar 2024 17:59:06 +0000
+Message-ID: <299580.c2027552683@nixpkgs.nixlore.dev>
+In-Reply-To: <299580@nixpkgs.nixlore.dev>
+References: <299580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300047/commits/663059bd9af0c3a154bd3857fb0e882c3783d5f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299580#issuecomment-2027552683
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cnquery/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/cnquery/default.nix b/pkgs/tools/security/cnquery/default.nix
-index 7fac37bd02f3..c3e8caf06e47 100644
---- a/pkgs/tools/security/cnquery/default.nix
-+++ b/pkgs/tools/security/cnquery/default.nix
-@@ -5,18 +5,18 @@
- 
- buildGoModule rec {
-   pname = "cnquery";
--  version = "10.8.4";
-+  version = "10.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnquery";
-     rev = "v${version}";
--    hash = "sha256-YzoUl7dfmJpTAdJq2o8DrgRKvRoLcyIWiLUD7e7UOMk=";
-+    hash = "sha256-4oAJ55qCUaqsJJ+memW078ZuKyvHoO71XhfowEg7dpg=";
-   };
- 
-   subPackages = [ "apps/cnquery" ];
- 
--  vendorHash = "sha256-FWPhKDndu+QNxERYc3aQCKAYiSR0BTrZOd3ZW8aG4HU=";
-+  vendorHash = "sha256-M8U6M3ejRrbQMfTh4JWYRLMQLfaDwtPiJOUEywiH6sg=";
- 
-   meta = with lib; {
-     description = "cloud-native, graph-based asset inventory";
+I will try to cover Linux aarch64 during the week-end but I will need a hand for darwin

@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
-Date: Thu, 28 Mar 2024 16:41:03 +0000
-Message-ID: <289587.c2025657510@nixpkgs.nixlore.dev>
-In-Reply-To: <289587@nixpkgs.nixlore.dev>
-References: <289587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpackages.RcppCGAL: fixed build
+Date: Fri, 29 Mar 2024 08:48:13 +0000
+Message-ID: <289775.c2026894093@nixpkgs.nixlore.dev>
+In-Reply-To: <289775@nixpkgs.nixlore.dev>
+References: <289775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-2025657510
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289775#issuecomment-2026894093
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase and add bolt for LLVM 18 as well.
+fixed with: https://github.com/NixOS/nixpkgs/pull/298837/commits/120c0c1924c1775755ec5658ce902da0a8c64464

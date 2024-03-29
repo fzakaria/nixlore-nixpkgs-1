@@ -1,89 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tholoo" <tholoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.nwdiag: refactor
-Date: Fri, 29 Mar 2024 11:03:12 +0000
-Message-ID: <299965.patch.ed8589195ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <299965@nixpkgs.nixlore.dev>
-References: <299965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.hydrogram: init at 0.1.4
+Date: Fri, 29 Mar 2024 11:03:22 +0000
+Message-ID: <299966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299965/commits/ed8589195ce0ddacefce908cb02e50645dd8841a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299966
+X-GitHub-Login: tholoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nwdiag/default.nix         | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/nwdiag/default.nix b/pkgs/development/python-modules/nwdiag/default.nix
-index a35d6159731a..54bd6a1f9fea 100644
---- a/pkgs/development/python-modules/nwdiag/default.nix
-+++ b/pkgs/development/python-modules/nwdiag/default.nix
-@@ -2,7 +2,7 @@
- , blockdiag
- , fetchFromGitHub
- , buildPythonPackage
--, nose
-+, pynose
- , pytestCheckHook
- , setuptools
- , pythonOlder
-@@ -11,24 +11,27 @@
- buildPythonPackage rec {
-   pname = "nwdiag";
-   version = "3.0.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "blockdiag";
--    repo = pname;
--    rev = version;
-+    repo = "nwdiag";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-uKrdkXpL5YBr953sRsHknYg+2/WwrZmyDf8BMA2+0tU=";
-   };
- 
--  propagatedBuildInputs = [
--    blockdiag
-+  build-system = [
-     setuptools
-   ];
- 
-+  dependencies = [
-+    blockdiag
-+  ];
-+
-   nativeCheckInputs = [
--    nose
-+    pynose
-     pytestCheckHook
-   ];
- 
-@@ -37,8 +40,9 @@ buildPythonPackage rec {
-   ];
- 
-   disabledTests = [
--    # UnicodeEncodeError: 'latin-1' codec can't encode...
--    "test_setup_inline_svg_is_true_with_multibytes"
-+    # AttributeError: 'TestRstDirectives' object has no attribute 'assertRegexpMatches'
-+    "svg"
-+    "noviewbox"
-   ];
- 
-   pythonImportsCheck = [
-@@ -48,8 +52,10 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Generate network-diagram image from spec-text file (similar to Graphviz)";
-     homepage = "http://blockdiag.com/";
-+    changelog = "https://github.com/blockdiag/nwdiag/blob/${version}/CHANGES.rst";
-     license = licenses.asl20;
--    platforms = platforms.unix;
-     maintainers = with maintainers; [ bjornfor ];
-+    mainProgram = "rackdiag";
-+    platforms = platforms.unix;
-   };
- }
+Init hydrogram, an asynchronous Telegram MTProto API framework in Python, designed for fluid user and bot interactions.
+https://github.com/hydrogram/hydrogram
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299966
+base-commit: 0a92232f3f151072f99beb0c59946af09b120faf

@@ -1,21 +1,30 @@
-From: "norpol" <norpol@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
-Date: Fri, 29 Mar 2024 23:47:46 +0000
-Message-ID: <300028.c2027826833@nixpkgs.nixlore.dev>
-In-Reply-To: <300028@nixpkgs.nixlore.dev>
-References: <300028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Adding swhkd to nixpkgs and added WhenFreedom to maintainers.
+Date: Fri, 29 Mar 2024 23:48:01 +0000
+Message-ID: <299648.rc1544958583@nixpkgs.nixlore.dev>
+In-Reply-To: <299648.patch.36d5149b8bbb@nixpkgs.nixlore.dev>
+References: <299648@nixpkgs.nixlore.dev> <299648.patch.36d5149b8bbb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2027826833
-X-GitHub-Login: norpol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299648#discussion_r1544958583
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I feel like security issues like this should be put into unstable quicker is there not a process for this?
+> diff --git a/pkgs/by-name/sw/swhkd/package.nix b/pkgs/by-name/sw/swhkd/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    ];
+> +
+> +    meta = with lib; {
+> +        description = "Wayland fork of sxhkd";
+> +        homepage = "https://github.com/waycrate/swhkd";
+> +        license = licenses.bsd2;
+> +        maintainers = with maintainers; [ WhenFreedom ];
+> +        mainProgram = "swhkd";
 
-You can follow the discussion on the [NixOS Discourse](https://discourse.nixos.org/t/cve-2024-3094-malicious-code-in-xz-5-6-0-and-5-6-1-tarballs/42405/5).
+```suggestion
+```
 
-> [...]  am running a infected version seemingly [...]
-
-It appears to be not in an exploitable fashion for NixOS, due to built-time checks that specifically targeted deb/rpm systems. We'll have to wait for the first analysis of all the commits that were made since the malicious actor joined the xz project.
+the package contains two executibles, neither can meaningfully run without the other, therefore neither can be described as the main program.

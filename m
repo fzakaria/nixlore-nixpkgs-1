@@ -1,31 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "HannahMR" <HannahMR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pex: refactor
-Date: Fri, 29 Mar 2024 04:23:13 +0000
-Message-ID: <299905.patch.d1ce28b31b1c@nixpkgs.nixlore.dev>
-In-Reply-To: <299905@nixpkgs.nixlore.dev>
-References: <299905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add HannahMR
+Date: Fri, 29 Mar 2024 04:29:51 +0000
+Message-ID: <299906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299905/commits/d1ce28b31b1cb0e8649fc8ecd8818bc1218132be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299906
+X-GitHub-Login: HannahMR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pex/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pex/default.nix b/pkgs/development/python-modules/pex/default.nix
-index 4022cc7da4dd..7b962064a832 100644
---- a/pkgs/development/python-modules/pex/default.nix
-+++ b/pkgs/development/python-modules/pex/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     hash = "sha256-fQ/IYjYZL7wUpxslCB6cSMVD19vB57Jw1i7/iK/SJFw=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
-   ];
- 
+Adding maintainer HannahMR
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/299906
+base-commit: 7fc25040e209c2e30fd5580071eecc8786a7e58b

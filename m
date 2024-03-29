@@ -1,26 +1,26 @@
 From: "David Warde-Farley" <dwf@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rocmPackages_5.miopen: correctly link gtest
-Date: Fri, 29 Mar 2024 20:41:23 +0000
-Message-ID: <300079.patch.516577950334@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rocmPackages_6.miopen: correctly link gtest
+Date: Fri, 29 Mar 2024 20:41:24 +0000
+Message-ID: <300079.patch.4eac13a88cad@nixpkgs.nixlore.dev>
 In-Reply-To: <300079@nixpkgs.nixlore.dev>
 References: <300079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300079/commits/516577950334e577d880f7f6ddc490338a2d0e3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300079/commits/4eac13a88cadc64d65c90a34bb699a31f239aa3b
 X-GitHub-Login: dwf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/5/miopen/default.nix | 4 ++++
+ pkgs/development/rocm-modules/6/miopen/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/rocm-modules/5/miopen/default.nix b/pkgs/development/rocm-modules/5/miopen/default.nix
-index 33959efa00eb..1c072ef1a304 100644
---- a/pkgs/development/rocm-modules/5/miopen/default.nix
-+++ b/pkgs/development/rocm-modules/5/miopen/default.nix
-@@ -156,6 +156,7 @@ in stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/rocm-modules/6/miopen/default.nix b/pkgs/development/rocm-modules/6/miopen/default.nix
+index f78bcb602e69..09bcf1042953 100644
+--- a/pkgs/development/rocm-modules/6/miopen/default.nix
++++ b/pkgs/development/rocm-modules/6/miopen/default.nix
+@@ -155,6 +155,7 @@ in stdenv.mkDerivation (finalAttrs: {
      python3Packages.breathe
      python3Packages.myst-parser
    ] ++ lib.optionals buildTests [
@@ -28,7 +28,7 @@ index 33959efa00eb..1c072ef1a304 100644
      zlib
    ];
  
-@@ -190,6 +191,9 @@ in stdenv.mkDerivation (finalAttrs: {
+@@ -185,6 +186,9 @@ in stdenv.mkDerivation (finalAttrs: {
      substituteInPlace test/gtest/CMakeLists.txt \
        --replace "include(googletest)" ""
  

@@ -1,15 +1,21 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.41.0 -> 1.41.1
-Date: Fri, 29 Mar 2024 23:54:53 +0000
-Message-ID: <299875.merged.1711756493@nixpkgs.nixlore.dev>
-In-Reply-To: <299875@nixpkgs.nixlore.dev>
-References: <299875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Adding swhkd to nixpkgs and added WhenFreedom to maintainers.
+Date: Fri, 29 Mar 2024 23:56:44 +0000
+Message-ID: <299648.r1969686706@nixpkgs.nixlore.dev>
+In-Reply-To: <299648@nixpkgs.nixlore.dev>
+References: <299648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299875
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299648#pullrequestreview-1969686706
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd75d22750541115d5e3876838645d2d9123c842.
+Changes requested.
+
+welcome to nixpkgs!
+
+i think this is fine without anything `pkexec`-related, automatic startup should be handled in a future nixos module, if desired.
+
+there's a few stylistic issues, and i'm not sure about the preBuild hook, but it looks pretty good other than that.

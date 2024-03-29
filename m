@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pywebpush: 1.14.1 -> 2.0.0
-Date: Fri, 29 Mar 2024 21:55:18 +0000
-Message-ID: <300038.merged.1711749318@nixpkgs.nixlore.dev>
-In-Reply-To: <300038@nixpkgs.nixlore.dev>
-References: <300038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
+Date: Fri, 29 Mar 2024 21:55:23 +0000
+Message-ID: <300028.c2027772222@nixpkgs.nixlore.dev>
+In-Reply-To: <300028@nixpkgs.nixlore.dev>
+References: <300028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300038
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2027772222
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9449234cad4bab1f4c6e5e846501525c5c7fe523.
+Because release tarballs (not GitHub-generated ones) **are** affected, and they are used here.

@@ -1,17 +1,21 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Utility suggestion: fetchPatchFromGitHub
-Date: Thu, 28 Mar 2024 23:30:47 +0000
-Message-ID: <299393.c2026315200@nixpkgs.nixlore.dev>
-In-Reply-To: <299393@nixpkgs.nixlore.dev>
-References: <299393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: Fix systemd-vconsole-setup
+Date: Fri, 29 Mar 2024 00:31:44 +0000
+Message-ID: <299456.r1967605718@nixpkgs.nixlore.dev>
+In-Reply-To: <299456@nixpkgs.nixlore.dev>
+References: <299456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299393#issuecomment-2026315200
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299456#pullrequestreview-1967605718
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fetchPatchFromDebian` is visual noise to me, it's too many short camel-case words. it also implies "debian" is a place, which i would argue it is not.
+Approved.
 
-i also think `fetchYFromX` looks too close to `fetchFromX` when skimming code.
+Working fine! :smiley: :+1: 
+
+Maybe consider squashing and prefix the commit message with "nixos/console:"
+
+Reviewed-by: lelgenio <lelgenio@users.noreply.github.com>

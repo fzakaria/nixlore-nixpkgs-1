@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
-Date: Fri, 29 Mar 2024 17:18:14 +0000
-Message-ID: <300028.c2027514498@nixpkgs.nixlore.dev>
-In-Reply-To: <300028@nixpkgs.nixlore.dev>
-References: <300028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pylacus: 1.8.2 -> 1.9.0
+Date: Fri, 29 Mar 2024 17:18:56 +0000
+Message-ID: <300030.r1969109047@nixpkgs.nixlore.dev>
+In-Reply-To: <300030@nixpkgs.nixlore.dev>
+References: <300030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2027514498
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300030#pullrequestreview-1969109047
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A committer of theirs added the exploit to the git repo disguised as test artifacts. Why should we trust anything else they have done? Reverting to 5.4.6 and waiting for further analysis is the way we go.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

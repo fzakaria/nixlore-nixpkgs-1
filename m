@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "workingjubilee" <workingjubilee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ascii-draw: init at 0.3.0
-Date: Fri, 29 Mar 2024 21:02:12 +0000
-Message-ID: <300045.rc1544869478@nixpkgs.nixlore.dev>
-In-Reply-To: <300045.rc1544868701@nixpkgs.nixlore.dev>
-References: <300045@nixpkgs.nixlore.dev> <300045.rc1544868701@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.77 will clash harder with GNU binutils on Darwin Nix
+Date: Fri, 29 Mar 2024 21:09:12 +0000
+Message-ID: <299606.c2027739600@nixpkgs.nixlore.dev>
+In-Reply-To: <299606@nixpkgs.nixlore.dev>
+References: <299606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300045#discussion_r1544869478
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299606#issuecomment-2027739600
+X-GitHub-Login: workingjubilee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/ascii-draw/package.nix b/pkgs/by-name/as/ascii-draw/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "An app to draw diagrams or anything using only ASCII";
-> +    homepage = "https://github.com/Nokse22/ascii-draw";
-> +    license = lib.licenses.gpl3Plus;
-> +    mainProgram = "ascii-draw";
-> +    maintainers = with lib.maintainers; [ aleksana ];
-> +    platforms = lib.platforms.unix;
-
-oops
+llvm-strip (which is just llvm-objcopy, but often strip is objcopy, so that's nothing new) should serve most of our needs and afaict costs less than a megabyte of additional weight on the system. 175kb it seems, perhaps less. If Nix would prefer, we could potentially just ship that with our toolchain, so that we take ownership of making sure it works with Rust binaries.

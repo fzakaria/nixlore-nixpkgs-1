@@ -1,34 +1,37 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Daniel Underwood" <git@danielunderwood.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: add __structuredAttrs support to setup hooks
+Subject: [PATCH 1/1] prusa-slicer: 2.7.2 -> 2.7.3
 Date: Fri, 29 Mar 2024 13:57:16 +0000
-Message-ID: <299622.rc1544546558@nixpkgs.nixlore.dev>
-In-Reply-To: <299622.rc1543829526@nixpkgs.nixlore.dev>
-References: <299622@nixpkgs.nixlore.dev> <299622.rc1543829526@nixpkgs.nixlore.dev>
+Message-ID: <299998.patch.37f61fa6238a@nixpkgs.nixlore.dev>
+In-Reply-To: <299998@nixpkgs.nixlore.dev>
+References: <299998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622#discussion_r1544546558
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299998/commits/37f61fa6238aabf4f5e094ae0085e240ba81e6a9
+X-GitHub-Login: danielunderwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cm/cmake/setup-hook.sh b/pkgs/by-name/cm/cmake/setup-hook.sh
-> @@ -45,21 +56,21 @@ cmakeConfigurePhase() {
-> [...]
->      # strip. Otherwise they are taken to be relative to the source root of the
->      # package being built.
-> -    cmakeFlags="-DCMAKE_CXX_COMPILER=$CXX $cmakeFlags"
-> -    cmakeFlags="-DCMAKE_C_COMPILER=$CC $cmakeFlags"
-> -    cmakeFlags="-DCMAKE_AR=$(command -v $AR) $cmakeFlags"
-> -    cmakeFlags="-DCMAKE_RANLIB=$(command -v $RANLIB) $cmakeFlags"
-> -    cmakeFlags="-DCMAKE_STRIP=$(command -v $STRIP) $cmakeFlags"
-> +    cmakeFlagsArray=("-DCMAKE_CXX_COMPILER=$CXX" "${cmakeFlagsArray[@]}")
+---
+ pkgs/applications/misc/prusa-slicer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> This is meant to prepend the flag to `cmakeFlagsArray`
-
-Hum, understood.
-
-> Nevertheless, it's surely awkward to have to repeat `'${cmakeFlagsArray[@]}"` so many times.
-
-I have not linted my own code :(
-Anyway my question was answered. TKS!
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index 0a9e0c23fae9..959b13eea912 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -66,12 +66,12 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prusa-slicer";
+-  version = "2.7.2";
++  version = "2.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "prusa3d";
+     repo = "PrusaSlicer";
+-    hash = "sha256-IZRw6qEe4hM/Sfhx0je11vaMHeuW/e4ZP5zMTuptb2k=";
++    hash = "sha256-pV9KQlZoCQZWi12VUKntKzFUuZgGpDoh1aNMoAHTbZI=";
+     rev = "version_${finalAttrs.version}";
+   };
+ 

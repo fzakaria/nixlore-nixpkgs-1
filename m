@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pywebpush: 1.14.1 -> 2.0.0
-Date: Fri, 29 Mar 2024 17:16:10 +0000
-Message-ID: <300038.c2027512428@nixpkgs.nixlore.dev>
-In-Reply-To: <300038@nixpkgs.nixlore.dev>
-References: <300038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
+Date: Fri, 29 Mar 2024 17:16:26 +0000
+Message-ID: <300028.c2027512689@nixpkgs.nixlore.dev>
+In-Reply-To: <300028@nixpkgs.nixlore.dev>
+References: <300028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300038#issuecomment-2027512428
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2027512689
+X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> We should probably leave a comment to not update to 5.6.0/1 by rrynatm or someone not being aware of this.
 
-  9 packages built:
+Would it be worth, at least temporarily, adding it to the skiplist to avoid the risk of someone accepting a bot-proposed update?
 
-- home-assistant-component-tests.html5
-- python311Packages.django-webpush
-- python311Packages.django-webpush.dist
-- python311Packages.pywebpush
-- python311Packages.pywebpush.dist
-- python312Packages.django-webpush
-- python312Packages.django-webpush.dist
-- python312Packages.pywebpush
-- python312Packages.pywebpush.dist
+https://github.com/ryantm/nixpkgs-update/blob/main/src/Skiplist.hs

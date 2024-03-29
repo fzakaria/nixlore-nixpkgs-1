@@ -1,15 +1,15 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages.hdf5r: fix issue with missing files
-Date: Fri, 29 Mar 2024 03:48:20 +0000
-Message-ID: <299863.closed.1711684100@nixpkgs.nixlore.dev>
-In-Reply-To: <299863@nixpkgs.nixlore.dev>
-References: <299863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.image_textlinedetector: fixed build
+Date: Fri, 29 Mar 2024 03:49:37 +0000
+Message-ID: <299831.merged.1711684177@nixpkgs.nixlore.dev>
+In-Reply-To: <299831@nixpkgs.nixlore.dev>
+References: <299831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299831
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into r-updates as 468583ced4a659d088da8a052bf40440996c123d.

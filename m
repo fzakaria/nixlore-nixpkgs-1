@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: init at 0.11.5
-Date: Fri, 29 Mar 2024 09:49:15 +0000
-Message-ID: <299932.c2026964477@nixpkgs.nixlore.dev>
-In-Reply-To: <299932@nixpkgs.nixlore.dev>
-References: <299932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.tencentcloud-sdk-python: 3.0.1118 -> 3.0.1119
+Date: Fri, 29 Mar 2024 09:49:35 +0000
+Message-ID: <299947.c2026964802@nixpkgs.nixlore.dev>
+In-Reply-To: <299947@nixpkgs.nixlore.dev>
+References: <299947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299932#issuecomment-2026964477
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299947#issuecomment-2026964802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix builds software in total isolation, even isolated from the Git files. Therefore, relying on something else than Git is a good idea. So yeah, maybe reading it from `cargo.toml` would be a better choice.
+Result of `nixpkgs-review pr 299947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

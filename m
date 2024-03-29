@@ -1,15 +1,19 @@
-From: "Lilacious" <Lilacious@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] railway-travel: init at 2.4.0
-Date: Fri, 29 Mar 2024 14:47:17 +0000
-Message-ID: <299999.r1968678495@nixpkgs.nixlore.dev>
-In-Reply-To: <299999@nixpkgs.nixlore.dev>
-References: <299999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idris2Packages.buildIdris: better nix-shell support via shellHook
+Date: Fri, 29 Mar 2024 14:51:21 +0000
+Message-ID: <300012.c2027345248@nixpkgs.nixlore.dev>
+In-Reply-To: <300012@nixpkgs.nixlore.dev>
+References: <300012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299999#pullrequestreview-1968678495
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300012#issuecomment-2027345248
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved
+Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- idris2Packages.idris2Lsp

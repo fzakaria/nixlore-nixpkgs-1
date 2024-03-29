@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: build gdk-pixbuf loader and thumbnailer
-Date: Fri, 29 Mar 2024 14:14:04 +0000
-Message-ID: <299988.rc1544561762@nixpkgs.nixlore.dev>
-In-Reply-To: <299988.patch.319f05e7db9e@nixpkgs.nixlore.dev>
-References: <299988@nixpkgs.nixlore.dev> <299988.patch.319f05e7db9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libkrun: 1.7.2 -> 1.8.1
+Date: Fri, 29 Mar 2024 14:14:13 +0000
+Message-ID: <299867.merged.1711721653@nixpkgs.nixlore.dev>
+In-Reply-To: <299867@nixpkgs.nixlore.dev>
+References: <299867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299988#discussion_r1544561762
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299867
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libjxl/default.nix b/pkgs/development/libraries/libjxl/default.nix
-> @@ -96,17 +106,30 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> +  postPatch = ''
-> +    substituteInPlace plugins/gdk-pixbuf/jxl.thumbnailer \
-> +      --replace '/usr/bin/gdk-pixbuf-thumbnailer' "$out/libexec/gdk-pixbuf-thumbnailer-jxl"
-> +  '';
-> +
-> +  postInstall = ''
-> +    GDK_PIXBUF_MODULEDIR="$out/${moduleDir}" \
-
-```suggestion
-    GDK_PIXBUF_MODULEDIR="$out/${gdk-pixbuf.moduleDir}" \
-```
+Merged into master as 4bb7a3ceecc3112ec80d35fc8926371eb4713670.

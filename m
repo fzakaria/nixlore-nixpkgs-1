@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] supabase-cli: 1.156.3 -> 1.162.6
-Date: Sat, 30 Mar 2024 08:00:57 +0000
-Message-ID: <300189.patch.a6b7f6ef0be8@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] proto: 0.34.3 -> 0.34.4
+Date: Sat, 30 Mar 2024 08:00:58 +0000
+Message-ID: <300189.patch.690e43f74a05@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/a6b7f6ef0be88f7856085a37678647033a0df387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/690e43f74a05783fb12e992d1bf8211bcee0b47c
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/supabase-cli/default.nix | 6 +++---
+ pkgs/by-name/pr/proto/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/supabase-cli/default.nix b/pkgs/development/tools/supabase-cli/default.nix
-index b3e389987f4b..201cc66d2130 100644
---- a/pkgs/development/tools/supabase-cli/default.nix
-+++ b/pkgs/development/tools/supabase-cli/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
+index 20b5fa4b7e0a..94753d08d47e 100644
+--- a/pkgs/by-name/pr/proto/package.nix
++++ b/pkgs/by-name/pr/proto/package.nix
+@@ -10,16 +10,16 @@
  
- buildGoModule rec {
-   pname = "supabase-cli";
--  version = "1.156.3";
-+  version = "1.162.6";
+ rustPlatform.buildRustPackage rec {
+   pname = "proto";
+-  version = "0.34.3";
++  version = "0.34.4";
  
    src = fetchFromGitHub {
-     owner = "supabase";
-     repo = "cli";
+     owner = "moonrepo";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-mNWM+EKd6RVnh82aoKkqV8nOu9IZHslvE1qovkvo5yQ=";
-+    hash = "sha256-BCJlYutgfHlJqUR1W/yWHkc/trszUuZZmgMMGd1XdFU=";
+-    hash = "sha256-4stIazXr7+P6gF98NTWQoVW52ov9tQ1DQjPPuN7ssLU=";
++    hash = "sha256-sh4EeK9LGY1t7BDWV31pOjp6CYhOIRR/wCb6LAv68ok=";
    };
  
--  vendorHash = "sha256-8V4rg7rKmogzZNPdNBhllxU4aDTQrSzabb5hDHqp+lU=";
-+  vendorHash = "sha256-n69PwTcjEWqLetcRUM1YFkovYsE90Q3WaoBr4L/IwQU=";
+-  cargoHash = "sha256-lijDw55F7QBPqA17CPoee5unW/++LXo3Gbn24C7FLi8=";
++  cargoHash = "sha256-PU6r6Iwv00TLhAZSt9hERWvCgpC27Cuf3rrsjN1gO5k=";
  
-   ldflags = [
-     "-s"
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.SystemConfiguration

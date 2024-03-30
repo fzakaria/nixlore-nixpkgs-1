@@ -1,20 +1,19 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: add and enable passkeys build option
-Date: Sat, 30 Mar 2024 21:04:39 +0000
-Message-ID: <298463.r1970058359@nixpkgs.nixlore.dev>
-In-Reply-To: <298463@nixpkgs.nixlore.dev>
-References: <298463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahk_x11: init at 1.0.4
+Date: Sat, 30 Mar 2024 21:48:05 +0000
+Message-ID: <298173.r1970061801@nixpkgs.nixlore.dev>
+In-Reply-To: <298173@nixpkgs.nixlore.dev>
+References: <298173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298463#pullrequestreview-1970058359
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298173#pullrequestreview-1970061801
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Okay, thanks for that input, i wasnt aware that i also had to enable that in the browser extention, tho it makes total sense.
-Works like a charm, thank you!
+Nice bug catch!
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

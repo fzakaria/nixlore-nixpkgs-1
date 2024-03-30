@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpg-tui: 0.10.0 -> 0.11.0
-Date: Sat, 30 Mar 2024 20:33:19 +0000
-Message-ID: <298314.merged.1711830799@nixpkgs.nixlore.dev>
-In-Reply-To: <298314@nixpkgs.nixlore.dev>
-References: <298314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcloudproviders: 0.3.5 -> 0.3.6
+Date: Sat, 30 Mar 2024 21:01:07 +0000
+Message-ID: <298267.merged.1711832467@nixpkgs.nixlore.dev>
+In-Reply-To: <298267@nixpkgs.nixlore.dev>
+References: <298267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298314
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298267
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85bd601b67ca59f71ecd96a24ecf22f9bb68e070.
+Merged into master as 7a82321638b3102349b7b4b6e12c10dcc96f55c4.

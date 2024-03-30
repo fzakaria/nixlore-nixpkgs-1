@@ -1,50 +1,57 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocmPackages: fix deprecation notices
-Date: Sat, 30 Mar 2024 12:09:26 +0000
-Message-ID: <300220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocmPackages: fix miopengemm deprecation notices
+Date: Sat, 30 Mar 2024 12:09:27 +0000
+Message-ID: <300220.patch.bfca76c4dd52@nixpkgs.nixlore.dev>
+In-Reply-To: <300220@nixpkgs.nixlore.dev>
+References: <300220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300220/commits/bfca76c4dd52d3e393f6889a829e9103552a049b
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This cleans up some of the deprecation notices that I added with ROCm 6.0 (https://github.com/NixOS/nixpkgs/pull/287846), which were or became inaccurate,
-and deprecates `mivisionx-opencl` since `miopen-opencl` was deprecated in ROCm 6.0.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/rocm-modules/6/default.nix | 6 +++---
+ pkgs/top-level/aliases.nix                  | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300220
-base-commit: e7b5a19dfc9aa37ed4f33bf188de38018700a7f5
+diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+index e4e745f74b56..d6293b4b4ab3 100644
+--- a/pkgs/development/rocm-modules/6/default.nix
++++ b/pkgs/development/rocm-modules/6/default.nix
+@@ -236,9 +236,9 @@ in rec {
+   # hipTensor - Only supports GFX9
+ 
+   miopengemm= throw ''
+-    'miopen-opencl' has been deprecated.
++    'miopengemm' has been deprecated.
+     It is still available for some time as part of rocmPackages_5.
+-  ''; # Added 2024-3-3;
++  ''; # Added 2024-3-3
+ 
+   composable_kernel = callPackage ./composable_kernel {
+     inherit rocmUpdateScript rocm-cmake clr;
+@@ -264,7 +264,7 @@ in rec {
+   miopen-opencl= throw ''
+     'miopen-opencl' has been deprecated.
+     It is still available for some time as part of rocmPackages_5.
+-  ''; # Added 2024-3-3;
++  ''; # Added 2024-3-3
+ 
+   migraphx = callPackage ./migraphx {
+     inherit rocmUpdateScript rocm-cmake rocblas composable_kernel miopen clr half rocm-device-libs;
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 12a5057bc5f7..3b131082d722 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -762,7 +762,7 @@ mapAliases ({
+   migraphx = throw "'migraphx' has been replaced with 'rocmPackages.migraphx'"; # Added 2023-10-08
+   minishift = throw "'minishift' has been removed as it was discontinued upstream. Use 'crc' to setup a microshift cluster instead"; # Added 2023-12-30
+   miopen = throw "'miopen' has been replaced with 'rocmPackages.miopen'"; # Added 2023-10-08
+-  miopengemm = throw "'miopengemm' has been replaced with 'rocmPackages.miopengemm'"; # Added 2023-10-08
++  miopengemm = throw "'miopengemm' has been replaced with 'rocmPackages_5.miopengemm'"; # Added 2023-10-08
+   miopen-hip = throw "'miopen-hip' has been replaced with 'rocmPackages.miopen-hip'"; # Added 2023-10-08
+   miopen-opencl = throw "'miopen-opencl' has been replaced with 'rocmPackages.miopen-opencl'"; # Added 2023-10-08
+   mime-types = mailcap; # Added 2022-01-21

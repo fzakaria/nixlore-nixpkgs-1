@@ -1,47 +1,109 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "laalsaas" <laalsaas@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] q5go: init at 2.1.3
-Date: Sat, 30 Mar 2024 21:28:40 +0000
-Message-ID: <300324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] q5go: init at 2.1.3
+Date: Sat, 30 Mar 2024 21:28:41 +0000
+Message-ID: <300324.patch.ebace4b0e076@nixpkgs.nixlore.dev>
+In-Reply-To: <300324@nixpkgs.nixlore.dev>
+References: <300324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300324/commits/ebace4b0e076934c3c4f2399653e088ea0d2553b
 X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../q5/q5go/0001-remove-bogus-qtchooser.patch | 36 +++++++++++++++++
+ pkgs/by-name/q5/q5go/package.nix              | 40 +++++++++++++++++++
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/q5/q5go/0001-remove-bogus-qtchooser.patch
+ create mode 100644 pkgs/by-name/q5/q5go/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300324
-base-commit: 354766a0f978793add8a3dfa8bde2a0104c230c3
+diff --git a/pkgs/by-name/q5/q5go/0001-remove-bogus-qtchooser.patch b/pkgs/by-name/q5/q5go/0001-remove-bogus-qtchooser.patch
+new file mode 100644
+index 000000000000..4672c980d81e
+--- /dev/null
++++ b/pkgs/by-name/q5/q5go/0001-remove-bogus-qtchooser.patch
+@@ -0,0 +1,36 @@
++commit f7955a501474b1dd7873b46b8c4616ca99f9b673 (HEAD -> master)
++Author: laalsaas <laalsaas@systemli.org>
++Date:   Sat Mar 30 21:59:07 2024 +0100
++
++    remove bogus qtchooser
++
++diff --git a/configure.ac b/configure.ac
++index 3ba294d..9c1149e 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -58,25 +58,6 @@ if test -z "$RCC" ; then
++     AC_MSG_ERROR([Cannot find 'rcc'])
++ fi
++ 
++-AC_PATH_PROG(qtchooser, qtchooser, , $PATH:$QTDIR/bin)
++-if test -z "QTCHOOSER" ; then
++-    AC_MSG_ERROR([Cannot find 'qtchooser'])
++-else
++-    QT_LABELS="$(qtchooser -list-versions)"
++-    if grep -q "qt5" <<< "$QT_LABELS" ; then
++-        QT5_NAME="qt5"
++-    elif grep -q "5-64" <<< "$QT_LABELS" ; then
++-        QT5_NAME="5-64"
++-    elif grep -q "5" <<< "$QT_LABELS" ; then
++-        QT5_NAME="5"
++-    else
++-        AC_MSG_ERROR([Cannot find a version of 'qt5' within 'qtchooser'])
++-    fi
++-    MOC="qtchooser -run-tool=moc -qt=$QT5_NAME"
++-    UIC="qtchooser -run-tool=uic -qt=$QT5_NAME"
++-    RCC="qtchooser -run-tool=rcc -qt=$QT5_NAME"
++-fi
++-
++ CXXFLAGS="$CXXFLAGS $QT5_CFLAGS -fPIC"
++ 
++ AC_SUBST(QT5_LIBS)
+diff --git a/pkgs/by-name/q5/q5go/package.nix b/pkgs/by-name/q5/q5go/package.nix
+new file mode 100644
+index 000000000000..5aca9f401731
+--- /dev/null
++++ b/pkgs/by-name/q5/q5go/package.nix
+@@ -0,0 +1,40 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, pkg-config
++, libsForQt5
++, autoreconfHook
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "q5go";
++  version = "2.1.3";
++  src = fetchFromGitHub {
++    owner = "bernds";
++    repo = "q5Go";
++    rev = "q5go-${finalAttrs.version}";
++    hash = "sha256-MQ/FqAsBnQVaP9VDbFfEbg5ymteb/NSX4nS8YG49HXU=";
++  };
++
++  patches = [
++    ./0001-remove-bogus-qtchooser.patch
++  ];
++  buildInputs = with libsForQt5; [
++    qtbase
++    qtsvg
++    qtmultimedia
++  ];
++  nativeBuildInputs = [
++    libsForQt5.wrapQtAppsHook
++    pkg-config
++    autoreconfHook
++  ];
++
++  meta = with lib; {
++    description = "A tool for Go players: SGF editor, analysis tool, game database and pattern search tool, IGS client";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ laalsaas ];
++    mainProgram = "q5go";
++    platforms = platforms.all;
++  };
++})

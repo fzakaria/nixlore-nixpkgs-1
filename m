@@ -1,17 +1,19 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet: add feature bands
-Date: Sat, 30 Mar 2024 22:53:16 +0000
-Message-ID: <299822.c2028488501@nixpkgs.nixlore.dev>
-In-Reply-To: <299822@nixpkgs.nixlore.dev>
-References: <299822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.2.1 -> 2.2.2
+Date: Sat, 30 Mar 2024 22:53:21 +0000
+Message-ID: <299607.c2028488509@nixpkgs.nixlore.dev>
+In-Reply-To: <299607@nixpkgs.nixlore.dev>
+References: <299607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299822#issuecomment-2028488501
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299607#issuecomment-2028488509
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @konradmalik could you take a look at the `roslyn-ls` change here? It should allow it to be built on new SDKs without deps changing.
+> 126 packages failed to build:
+> ...
+> python312Packages.torchWithCuda
 
-Change looks ok. Also I've built and tested the package - works ok. Thanks!
+Hm

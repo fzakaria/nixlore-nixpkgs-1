@@ -1,50 +1,126 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tetrio-desktop: use nixpkgs electron
-Date: Sat, 30 Mar 2024 05:02:24 +0000
-Message-ID: <300166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tetrio-desktop: use nixpkgs electron
+Date: Sat, 30 Mar 2024 05:02:25 +0000
+Message-ID: <300166.patch.96da6f53e02e@nixpkgs.nixlore.dev>
+In-Reply-To: <300166@nixpkgs.nixlore.dev>
+References: <300166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300166/commits/96da6f53e02e8ac7fc5136461429a742db5550db
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-@wackbyte
-
-I'll make this a bit better, but wanted to get this out quickly to have some eyes on it. Now that upstream is using a modern version of electron, we can wrap it with our electron instead of using the provided binary.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/tetrio-desktop/package.nix | 62 ++++++----------------
+ 1 file changed, 17 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300166
-base-commit: 8042af035cd1d38d9de8e802f80f551b36c16aac
+diff --git a/pkgs/by-name/te/tetrio-desktop/package.nix b/pkgs/by-name/te/tetrio-desktop/package.nix
+index d7fed29e7dae..274cd2d26957 100644
+--- a/pkgs/by-name/te/tetrio-desktop/package.nix
++++ b/pkgs/by-name/te/tetrio-desktop/package.nix
+@@ -2,19 +2,9 @@
+ , lib
+ , fetchurl
+ , dpkg
+-, autoPatchelfHook
+-, wrapGAppsHook
+-, alsa-lib
+-, cups
+-, libGL
+-, libX11
+-, libXScrnSaver
+-, libXtst
+-, mesa
+-, nss
+-, gtk3
+-, libpulseaudio
+-, systemd
++, makeWrapper
++, addOpenGLRunpath
++, electron
+ , withTetrioPlus ? false # For backwards compatibility. At the time of writing, the latest released tetrio plus version is not compatible with tetrio desktop.
+ , tetrio-plus ? false # For backwards compatibility. At the time of writing, the latest released tetrio plus version is not compatible with tetrio desktop.
+ }:
+@@ -22,13 +12,6 @@
+ lib.warnIf (withTetrioPlus != false) "withTetrioPlus: Currently unsupported with tetrio-desktop 9.0.0. Please remove this attribute."
+ lib.warnIf (tetrio-plus != false) "tetrio-plus: Currently unsupported with tetrio-desktop 9.0.0. Please remove this attribute."
+ 
+-(let
+-  libPath = lib.makeLibraryPath [
+-    libGL
+-    libpulseaudio
+-    systemd
+-  ];
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tetrio-desktop";
+   version = "9.0.0";
+@@ -40,31 +23,17 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     dpkg
+-    autoPatchelfHook
+-    wrapGAppsHook
+-  ];
+-
+-  dontWrapGApps = true;
+-
+-  buildInputs = [
+-    alsa-lib
+-    cups
+-    libX11
+-    libXScrnSaver
+-    libXtst
+-    mesa
+-    nss
+-    gtk3
++    makeWrapper
+   ];
+ 
+-  unpackCmd = "dpkg -x $curSrc src";
+-
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin
+-    cp -r opt/ usr/share/ $out
+-    ln -s $out/opt/TETR.IO/TETR.IO $out/bin/tetrio
++    mkdir -p $out
++    cp -r usr/share/ $out
++
++    mkdir -p $out/share/TETR.IO/
++    cp opt/TETR.IO/resources/app.asar $out/share/TETR.IO/app.asar
+ 
+     substituteInPlace $out/share/applications/TETR.IO.desktop \
+       --replace-fail "Exec=/opt/TETR.IO/TETR.IO" "Exec=$out/bin/tetrio"
+@@ -73,12 +42,14 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   postFixup = ''
+-    wrapProgram $out/opt/TETR.IO/TETR.IO \
+-      --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/TETR.IO \
+-      ''${gappsWrapperArgs[@]}
++    makeShellWrapper '${lib.getExe electron}' $out/bin/tetrio \
++      --prefix LD_LIBRARY_PATH : ${addOpenGLRunpath.driverLink}/lib \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --add-flags $out/share/TETR.IO/app.asar
+   '';
+ 
+   meta = {
++    changelog = "https://tetr.io/about/desktop/history/";
+     description = "TETR.IO desktop client";
+     downloadPage = "https://tetr.io/about/desktop/";
+     homepage = "https://tetr.io";
+@@ -88,7 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
+       Play against friends and foes all over the world, or claim a spot on the leaderboards - the stacker future is yours!
+     '';
+     mainProgram = "tetrio";
+-    maintainers = with lib.maintainers; [ wackbyte ];
++    maintainers = with lib.maintainers; [ wackbyte huantian ];
+     platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+   };
+-}))
++})

@@ -1,22 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cider: set `meta.mainProgram` and `ozone` platform hints
-Date: Wed, 27 Mar 2024 13:50:52 +0000
-Message-ID: <287462.rc1541156463@nixpkgs.nixlore.dev>
-In-Reply-To: <287462.rc1540658723@nixpkgs.nixlore.dev>
-References: <287462@nixpkgs.nixlore.dev> <287462.rc1540658723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wastebin: init at 2.4.3
+Date: Sat, 30 Mar 2024 05:06:51 +0000
+Message-ID: <287455.r1969810718@nixpkgs.nixlore.dev>
+In-Reply-To: <287455@nixpkgs.nixlore.dev>
+References: <287455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287462#discussion_r1541156463
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287455#pullrequestreview-1969810718
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/cider/default.nix b/pkgs/applications/audio/cider/default.nix
-> @@ -26,5 +30,6 @@ appimageTools.wrapType2 rec {
->      license = licenses.agpl3;
->      maintainers = [ maintainers.cigrainger ];
->      platforms = [ "x86_64-linux" ];
-> +    mainProgram = "cider";
+Approved.
 
-Not for that, it's just common good sense, especially when what you are modifying is already sorted.
+Fine.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

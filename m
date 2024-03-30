@@ -1,19 +1,27 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onthespot: Fix build issue; python3Packages.pyogg: 0.6.9a1 > 0.6.14a1
-Date: Sat, 30 Mar 2024 07:57:26 +0000
-Message-ID: <299760.r1969853317@nixpkgs.nixlore.dev>
-In-Reply-To: <299760@nixpkgs.nixlore.dev>
-References: <299760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.psd-tools: fixed build
+Date: Sat, 30 Mar 2024 07:57:31 +0000
+Message-ID: <299993.c2027959500@nixpkgs.nixlore.dev>
+In-Reply-To: <299993@nixpkgs.nixlore.dev>
+References: <299993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299760#pullrequestreview-1969853317
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299993#issuecomment-2027959500
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 299993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks!
+  2 packages failed to build:
 
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+- python312Packages.psd-tools
+- python312Packages.psd-tools.dist
+
+  4 packages built:
+
+- hydrus
+- hydrus.doc
+- python311Packages.psd-tools
+- python311Packages.psd-tools.dist

@@ -1,42 +1,17 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vencord: 1.7.3 -> 1.7.4
-Date: Sat, 30 Mar 2024 13:35:12 +0000
-Message-ID: <300239.patch.ef78dce87f19@nixpkgs.nixlore.dev>
-In-Reply-To: <300239@nixpkgs.nixlore.dev>
-References: <300239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.tasty-autocollect: fix build by disabling tests
+Date: Sat, 30 Mar 2024 13:35:23 +0000
+Message-ID: <300237.r1969925378@nixpkgs.nixlore.dev>
+In-Reply-To: <300237@nixpkgs.nixlore.dev>
+References: <300237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300239/commits/ef78dce87f198f3abe9afec1561155e056f5fba2
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300237#pullrequestreview-1969925378
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/ve/vencord/default.nix       |   65 +
- pkgs/by-name/ve/vencord/package-lock.json | 5598 ++++++++++++++++++++
- pkgs/by-name/ve/vencord/update.sh         |   24 +
- pkgs/misc/vencord/default.nix             |   65 -
- pkgs/misc/vencord/package-lock.json       | 5605 ---------------------
- pkgs/misc/vencord/update.sh               |   24 -
- pkgs/top-level/all-packages.nix           |    4 +-
- 7 files changed, 5688 insertions(+), 5697 deletions(-)
- create mode 100644 pkgs/by-name/ve/vencord/default.nix
- create mode 100644 pkgs/by-name/ve/vencord/package-lock.json
- create mode 100755 pkgs/by-name/ve/vencord/update.sh
- delete mode 100644 pkgs/misc/vencord/default.nix
- delete mode 100644 pkgs/misc/vencord/package-lock.json
- delete mode 100755 pkgs/misc/vencord/update.sh
+Approved.
 
-[nixlore: this patch is 489009 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/by-name/ve/vencord/default.nix b/pkgs/by-name/ve/vencord/default.nix
-diff --git a/pkgs/by-name/ve/vencord/package-lock.json b/pkgs/by-name/ve/vencord/package-lock.json
-diff --git a/pkgs/by-name/ve/vencord/update.sh b/pkgs/by-name/ve/vencord/update.sh
-diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
-diff --git a/pkgs/misc/vencord/package-lock.json b/pkgs/misc/vencord/package-lock.json
-diff --git a/pkgs/misc/vencord/update.sh b/pkgs/misc/vencord/update.sh
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ef78dce87f198f3abe9afec1561155e056f5fba2.patch
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>

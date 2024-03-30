@@ -1,42 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vunnel: init at 0.21.1
-Date: Sat, 30 Mar 2024 10:47:32 +0000
-Message-ID: <300197.c2028010032@nixpkgs.nixlore.dev>
-In-Reply-To: <300197@nixpkgs.nixlore.dev>
-References: <300197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: add libedit
+Date: Sat, 30 Mar 2024 10:55:24 +0000
+Message-ID: <300157.r1969887672@nixpkgs.nixlore.dev>
+In-Reply-To: <300157@nixpkgs.nixlore.dev>
+References: <300157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300197#issuecomment-2028010032
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300157#pullrequestreview-1969887672
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
-
-- python312Packages.pysnow
-- python312Packages.pysnow.dist
-
-  19 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- python311Packages.ijson
-- python311Packages.ijson.dist
-- python311Packages.pysnow
-- python311Packages.pysnow.dist
-- python312Packages.ijson
-- python312Packages.ijson.dist
-- vunnel
-- vunnel.dist
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

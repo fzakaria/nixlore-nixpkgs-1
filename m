@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Taskopen: 1.1.5 -> 2.0.1
-Date: Sat, 30 Mar 2024 13:16:57 +0000
-Message-ID: <297473.c2028051474@nixpkgs.nixlore.dev>
-In-Reply-To: <297473@nixpkgs.nixlore.dev>
-References: <297473@nixpkgs.nixlore.dev>
+Subject: Re: ocenaudio fails to build on NixOS 23.11
+Date: Sat, 30 Mar 2024 15:06:43 +0000
+Message-ID: <297504.c2028098667@nixpkgs.nixlore.dev>
+In-Reply-To: <297504@nixpkgs.nixlore.dev>
+References: <297504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297473#issuecomment-2028051474
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297504#issuecomment-2028098667
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wouldn't it make sense to use `buildNimPackage` for this? Also the commit messages needs to be updated to follow the contributing guidelines.
+Okay, thanks, I'll close this bug :)

@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 7.3.1 -> 7.4.0
-Date: Sat, 30 Mar 2024 14:12:53 +0000
-Message-ID: <300078.c2028082955@nixpkgs.nixlore.dev>
-In-Reply-To: <300078@nixpkgs.nixlore.dev>
-References: <300078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flask-paginate: 2023.10.24 -> 2024.3.28
+Date: Sat, 30 Mar 2024 14:12:58 +0000
+Message-ID: <300077.merged.1711807978@nixpkgs.nixlore.dev>
+In-Reply-To: <300077@nixpkgs.nixlore.dev>
+References: <300077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300078#issuecomment-2028082955
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300077
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-300078-to-release-23.11 origin/release-23.11
-cd .worktree/backport-300078-to-release-23.11
-git switch --create backport-300078-to-release-23.11
-git cherry-pick -x e13959136e4bf082b4d1ec67f505ee62a1e1841d
-```
+Merged into master as bd041fafade41b1db32253f0f523ad3c90ea8ba8.

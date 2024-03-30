@@ -1,60 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dep-scan: 5.2.12 -> 5.2.14
-Date: Sat, 30 Mar 2024 09:07:57 +0000
-Message-ID: <300196.patch.e9669ba06738@nixpkgs.nixlore.dev>
-In-Reply-To: <300196@nixpkgs.nixlore.dev>
-References: <300196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vunnel: init at 0.21.1
+Date: Sat, 30 Mar 2024 09:10:49 +0000
+Message-ID: <300197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300196/commits/e9669ba0673826f5b1c0bb83608c2fff39607b3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300197
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/owasp-dep-scan/dep-scan/compare/refs/tags/v5.2.12...v5.2.14
+## Description of changes
+Tool for collecting vulnerability data from various sources
 
-Changelog: https://github.com/owasp-dep-scan/dep-scan/releases/tag/v5.2.14
+https://github.com/anchore/vunnel
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/de/dep-scan/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/de/dep-scan/package.nix b/pkgs/by-name/de/dep-scan/package.nix
-index 67f88409d99e..74aa2530fbd0 100644
---- a/pkgs/by-name/de/dep-scan/package.nix
-+++ b/pkgs/by-name/de/dep-scan/package.nix
-@@ -5,26 +5,29 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "dep-scan";
--  version = "5.2.12";
-+  version = "5.2.14";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "owasp-dep-scan";
-     repo = "dep-scan";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-UoppQAokiWBcgTcSmwfoqrDKt/QHYd2NBR3CpNOqI4k=";
-+    hash = "sha256-G8i/tGEDgjPnIP04nrbx4HseiaU6N1GJGSg78yhaqII=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pytest.ini \
--      --replace " --cov-append --cov-report term --cov depscan" ""
-+      --replace-fail " --cov-append --cov-report term --cov depscan" ""
-+    # Already fixed by upstream
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "==5.6.4" ">=5.6.4"
-   '';
- 
--  nativeBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     appthreat-vulnerability-db
-     cvss
-     defusedxml
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300197
+base-commit: 1729a61ebf54dad1fe8c3cfeeadbad530e041169

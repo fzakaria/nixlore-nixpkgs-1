@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/83] vault: 1.15.6 -> 1.16.0
-Date: Sat, 30 Mar 2024 19:26:14 +0000
-Message-ID: <300311.patch.535dfea4a824@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/83] exodus: 24.11.5 -> 24.13.3
+Date: Sat, 30 Mar 2024 19:26:15 +0000
+Message-ID: <300311.patch.378b1c816e38@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/535dfea4a824b19372024250a7be0a834e9bbf40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/378b1c816e38ebb3c36f2d85bd3f03e1c01c9294
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vault/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/blockchains/exodus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
-index 6b5b0d595809..d3a9b1a906e7 100644
---- a/pkgs/tools/security/vault/default.nix
-+++ b/pkgs/tools/security/vault/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
+index 60189088b201..d1e389dc6140 100644
+--- a/pkgs/applications/blockchains/exodus/default.nix
++++ b/pkgs/applications/blockchains/exodus/default.nix
+@@ -27,13 +27,13 @@
  
- buildGoModule rec {
-   pname = "vault";
--  version = "1.15.6";
-+  version = "1.16.0";
+ stdenv.mkDerivation rec {
+   pname = "exodus";
+-  version = "24.11.5";
++  version = "24.13.3";
  
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "vault";
-     rev = "v${version}";
--    hash = "sha256-XqPuikUUm8C02Uv6qZHPz/KEmrvBrr8gOznQ7qbMKnU=";
-+    hash = "sha256-nrpe7GyT2GpnCWdJhHefx1iAvJPzahv4wjQe0xTRSys=";
+   src = fetchurl {
+     name = "exodus-linux-x64-${version}.zip";
+     url = "https://downloads.exodus.com/releases/${pname}-linux-x64-${version}.zip";
+     curlOptsList = [ "--user-agent" "Mozilla/5.0" ];
+-    sha256 = "sha256-sh6Ym+Dm5UIEiESIu1cuY8XSsnJcENCzW7b4S562ax8=";
++    sha256 = "sha256-hhPHWo+nQXgluB6qn57wndX1eslLv3lLpdxm+COGMO8=";
    };
  
--  vendorHash = "sha256-97/nNRwTJnoW1gRvWhdsO36TuLdGTX67o0oTiGMotrs=";
-+  vendorHash = "sha256-Bxa0244qowVnFJb9AUdJTp6CRo+GZTswVLg6lF1QITo=";
- 
-   proxyVendor = true;
- 
+   nativeBuildInputs = [ unzip ];

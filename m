@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.annoy: refactor
-Date: Sat, 30 Mar 2024 09:31:24 +0000
-Message-ID: <299997.rc1545257090@nixpkgs.nixlore.dev>
-In-Reply-To: <299997.rc1544560925@nixpkgs.nixlore.dev>
-References: <299997@nixpkgs.nixlore.dev> <299997.rc1544560925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
+Date: Sat, 30 Mar 2024 09:35:35 +0000
+Message-ID: <299579.c2027992204@nixpkgs.nixlore.dev>
+In-Reply-To: <299579@nixpkgs.nixlore.dev>
+References: <299579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299997#discussion_r1545257090
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579#issuecomment-2027992204
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/annoy/default.nix b/pkgs/development/python-modules/annoy/default.nix
-> @@ -18,12 +20,22 @@ buildPythonPackage rec {
->      hash = "sha256-nL/r7+Cl+EPropxr5MhNYB9PQa1N7QSG8biMOwdznBU=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
-> +      --replace-fail "'nose>=1.0'" ""
+> Thanks for taking the initiative! We don't really add new packages to the gnome space anymore - this should go into `pkgs/by-name` instead. Since they haven't actually tagged a release, the version should be `unstable-DATE`, rather than 0.1.0 - once they tag a release it appears it'll follow standard gnome versioning.
 
-No sure, what the issue is as `pythonRemoveDeps` can also not handle it.
+Thanks for your feedback, I've fixed these problems with today's latest commit. Please say to me if it is good now

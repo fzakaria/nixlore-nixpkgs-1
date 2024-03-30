@@ -1,19 +1,18 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add buildDubPackage and dub-to-nix for building dub based packages
-Date: Sat, 30 Mar 2024 15:23:34 +0000
-Message-ID: <299618.r1969978070@nixpkgs.nixlore.dev>
-In-Reply-To: <299618@nixpkgs.nixlore.dev>
-References: <299618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: migrate trivial files to doc-comment format
+Date: Sat, 30 Mar 2024 15:37:14 +0000
+Message-ID: <299986.c2028132143@nixpkgs.nixlore.dev>
+In-Reply-To: <299986@nixpkgs.nixlore.dev>
+References: <299986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618#pullrequestreview-1969978070
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299986#issuecomment-2028132143
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks fine.
+Oops. Right you are talking about `test/misc.nix`.
+It is a little more than just a string replacement. Also a migration to Markdown/Commonmark. 
 
-is there a way to tell dub to respect $NIX_BUILD_CORES ?
-
-imo docs and a release notes item are required to merge.
+This PR belongs to this one: https://github.com/NixOS/nixpkgs/pull/262987 there it is obvious that it is not just a string replacement.

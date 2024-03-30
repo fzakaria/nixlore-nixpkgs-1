@@ -1,19 +1,16 @@
-From: "steinuil" <steinuil@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psd-tools: fixed build
-Date: Sat, 30 Mar 2024 12:33:03 +0000
-Message-ID: <299993.c2028039497@nixpkgs.nixlore.dev>
-In-Reply-To: <299993@nixpkgs.nixlore.dev>
-References: <299993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.headlines-nvim: add nvim-treesitter dependency
+Date: Sat, 30 Mar 2024 12:33:39 +0000
+Message-ID: <299752.c2028039618@nixpkgs.nixlore.dev>
+In-Reply-To: <299752@nixpkgs.nixlore.dev>
+References: <299752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299993#issuecomment-2028039497
-X-GitHub-Login: steinuil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299752#issuecomment-2028039618
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~The build failures on Python 3.12 are due to aggdraw not supporting 3.12 at all, it's using some deprecated C APIs that were removed in 3.12. Considering that the only package that uses aggdraw and psd-tools in nixpkgs is Hydrus and Hydrus is pinned to 3.11 I don't think it's going to be an issue.~~
-
-Edit: looks like aggdraw added support for Python 3.12 in a recent release and needs to be updated to fix building psd-tools on 3.12.
-
-[Build logs for python312Packages.aggdraw](https://gist.github.com/steinuil/b0a0e4ec4cef0663d5214de33edc4ad8#file-aggdraw-txt)
+The website mentions it being dependent on nvim-treesitter but is that really the case ? on a quick skim, it seems to use vim.treesitter. If it's just to install grammars, might be best to just install grammars directly but since treesitter is such an annoying thing, we would pull an unstable grammar while the user uses stable neovim.
+In this peculiar case I wonder if the best thing is not to just do nothing.

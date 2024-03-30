@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl: 8.6.0 -> 8.7.1
-Date: Sat, 30 Mar 2024 05:15:44 +0000
-Message-ID: <299580.c2027920863@nixpkgs.nixlore.dev>
-In-Reply-To: <299580@nixpkgs.nixlore.dev>
-References: <299580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
+Date: Sat, 30 Mar 2024 05:24:24 +0000
+Message-ID: <300028.c2027923400@nixpkgs.nixlore.dev>
+In-Reply-To: <300028@nixpkgs.nixlore.dev>
+References: <300028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299580#issuecomment-2027920863
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2027923400
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully built all relevant `curl.tests` (apart from haskell one, ghc too big for me) and `curlFull.tests.withCheck` on macos 12 x86_64.
+Nothing prevents you from following `staging-next` for example, if you want to rebuild stuff yourselves.
 
-Also built equivalent for, nixos x86_64, along with `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants of `curl.tests.withCheck` and `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants of `curlFull.tests.withCheck`.
+As for mechanisms that avoid rebuilds, there is NixOS option `system.replaceRuntimeDependencies`.  I believe it's not commonly used by people; I'd say it's a bit cumbersome.  With critical vulnerabilities you can sometimes find people posting snippets how they use it for that particular case.

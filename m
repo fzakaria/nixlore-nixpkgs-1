@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mk-python-derivation: Refactor
-Date: Sat, 30 Mar 2024 07:23:38 +0000
-Message-ID: <293151.merged.1711783418@nixpkgs.nixlore.dev>
-In-Reply-To: <293151@nixpkgs.nixlore.dev>
-References: <293151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium: fix ANGLE vulkan backend on NixOS
+Date: Sat, 30 Mar 2024 12:42:52 +0000
+Message-ID: <293063.c2028042436@nixpkgs.nixlore.dev>
+In-Reply-To: <293063@nixpkgs.nixlore.dev>
+References: <293063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293151
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293063#issuecomment-2028042436
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfb98374f3afb4e15567d484dcf566352e13f3f3.
+Quoted shell variables and rebased to a newer version of nixpkgs.

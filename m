@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hmajid2301" <hmajid2301@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sat, 30 Mar 2024 11:07:35 +0000
-Message-ID: <300207.patch.27e0515364bc@nixpkgs.nixlore.dev>
-In-Reply-To: <300207@nixpkgs.nixlore.dev>
-References: <300207@nixpkgs.nixlore.dev>
+Subject: Re: Package request: nvim-treesitter/norg-meta
+Date: Sat, 30 Mar 2024 11:08:41 +0000
+Message-ID: <300206.closed.1711796921@nixpkgs.nixlore.dev>
+In-Reply-To: <300206@nixpkgs.nixlore.dev>
+References: <300206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300207/commits/27e0515364bcb0dafa3ff30286aab181d42361d9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300206
+X-GitHub-Login: hmajid2301
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index ebed5dab1989..ea09b5b8bf6a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4193,7 +4193,8 @@
-       rokuecp
-     ];
-     "romy" = ps: with ps; [
--    ]; # missing inputs: romy
-+      romy
-+    ];
-     "roomba" = ps: with ps; [
-       roombapy
-     ];
-@@ -6424,6 +6425,7 @@
-     "rmvtransport"
-     "roborock"
-     "roku"
-+    "romy"
-     "roomba"
-     "roon"
-     "rpi_power"
+Closed.

@@ -1,62 +1,49 @@
-From: "tcmal" <me@aria.rip>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] akkoma: add tcmal as maintainer
-Date: Sat, 30 Mar 2024 23:34:09 +0000
-Message-ID: <300343.patch.f8b9215e9fe9@nixpkgs.nixlore.dev>
-In-Reply-To: <300343@nixpkgs.nixlore.dev>
-References: <300343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sarasa-gothic: 1.0.8 -> 1.0.9
+Date: Sat, 30 Mar 2024 23:35:09 +0000
+Message-ID: <300344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300343/commits/f8b9215e9fe939497143ba2cfc9ad0ab8e26a6d8
-X-GitHub-Login: tcmal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300344
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix            | 6 ++++++
- nixos/modules/services/web-apps/akkoma.nix | 2 +-
- pkgs/servers/akkoma/default.nix            | 2 +-
- 3 files changed, 8 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4d9715f9784b..040d7b9ede3e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19567,6 +19567,12 @@
-     githubId = 2389333;
-     name = "Andy Tockman";
-   };
-+  tcmal = {
-+    email = "me@aria.rip";
-+    github = "tcmal";
-+    githubId = 4183876;
-+    name = "Aria Shrimpton";
-+  };
-   teatwig = {
-     email = "nix@teatwig.net";
-     name = "tea";
-diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
-index f55134f49bfd..a5a93c6198fd 100644
---- a/nixos/modules/services/web-apps/akkoma.nix
-+++ b/nixos/modules/services/web-apps/akkoma.nix
-@@ -1125,6 +1125,6 @@ in {
-     };
-   };
- 
--  meta.maintainers = with maintainers; [ mvs ];
-+  meta.maintainers = with maintainers; [ mvs tcmal ];
-   meta.doc = ./akkoma.md;
- }
-diff --git a/pkgs/servers/akkoma/default.nix b/pkgs/servers/akkoma/default.nix
-index 6e48f5a9f2ba..d38049f32567 100644
---- a/pkgs/servers/akkoma/default.nix
-+++ b/pkgs/servers/akkoma/default.nix
-@@ -222,7 +222,7 @@ beamPackages.mixRelease rec {
-     description = "ActivityPub microblogging server";
-     homepage = "https://akkoma.social";
-     license = licenses.agpl3Only;
--    maintainers = with maintainers; [ mvs ];
-+    maintainers = with maintainers; [ mvs tcmal ];
-     platforms = platforms.unix;
-   };
- }
+https://github.com/be5invis/Sarasa-Gothic/releases/tag/v1.0.9
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300344
+base-commit: 10d7d08d3f79543a083772726983b8570098fc3c

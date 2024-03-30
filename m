@@ -1,26 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireplumber: 0.5.0 -> 0.5.1
-Date: Sat, 30 Mar 2024 17:47:44 +0000
-Message-ID: <300284.c2028370543@nixpkgs.nixlore.dev>
-In-Reply-To: <300284@nixpkgs.nixlore.dev>
-References: <300284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.kivy: 2.1.0 -> 2.3.0
+Date: Sat, 30 Mar 2024 17:47:56 +0000
+Message-ID: <300169.rc1545468790@nixpkgs.nixlore.dev>
+In-Reply-To: <300169.patch.3bb637318bb7@nixpkgs.nixlore.dev>
+References: <300169@nixpkgs.nixlore.dev> <300169.patch.3bb637318bb7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300284#issuecomment-2028370543
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300169#discussion_r1545468790
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300284` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+> @@ -6,29 +6,20 @@
+>  , Accelerate, ApplicationServices, AVFoundation, libcxx
+>  , withGstreamer ? true
+>  , gst_all_1
+> -, pillow, requests, pygments
+> +, pillow, requests, pygments, packaging
 
-  1 package failed to build:
-
-- pwvucontrol
-
-  4 packages built:
-
-- sink-rotate
-- wireplumber
-- wireplumber.dev
-- wireplumber.doc
+Sorry I should have been clearer, I meant this one as well

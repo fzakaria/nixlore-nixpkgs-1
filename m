@@ -1,44 +1,33 @@
-From: "terru" <stuebinm@disroot.org>
+From: "MultisampledNight" <contact@multisamplednight.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] doc: remove links to docbook documentation (#305328)
-Date: Sat, 30 Mar 2024 07:59:34 +0000
-Message-ID: <300189.patch.c7f02196fa39@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] neovide: remove multisn8 from maintainers
+Date: Sat, 30 Mar 2024 07:59:35 +0000
+Message-ID: <300189.patch.65f6d7b1087f@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/c7f02196fa3965a859b2e9574571ed319c5b3857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/65f6d7b1087f3a7a8bfccf506427e87439c3e6bb
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There appears to be no clear reason why docbook should be referenced here,
-except perhaps for historical reasons from when the manual still used
-docbook.
+I don't feel comfortable anymore with updating and maintaining the neovide
+package, or more to say being generally-trusted to do so.
 ---
- doc/README.md | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/neovim/neovide/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/doc/README.md b/doc/README.md
-index 1e9305d040ba..41afc090b374 100644
---- a/doc/README.md
-+++ b/doc/README.md
-@@ -106,12 +106,12 @@ This is a warning
- 
- The following are supported:
- 
--- [`caution`](https://tdg.docbook.org/tdg/5.0/caution.html)
--- [`important`](https://tdg.docbook.org/tdg/5.0/important.html)
--- [`note`](https://tdg.docbook.org/tdg/5.0/note.html)
--- [`tip`](https://tdg.docbook.org/tdg/5.0/tip.html)
--- [`warning`](https://tdg.docbook.org/tdg/5.0/warning.html)
--- [`example`](https://tdg.docbook.org/tdg/5.0/example.html)
-+- `caution`
-+- `important`
-+- `note`
-+- `tip`
-+- `warning`
-+- `example`
- 
- Example admonitions require a title to work.
- If you don't provide one, the manual won't be built.
+diff --git a/pkgs/applications/editors/neovim/neovide/default.nix b/pkgs/applications/editors/neovim/neovide/default.nix
+index b103c9f20be5..ce9b091add82 100644
+--- a/pkgs/applications/editors/neovim/neovide/default.nix
++++ b/pkgs/applications/editors/neovim/neovide/default.nix
+@@ -113,7 +113,7 @@ rustPlatform.buildRustPackage.override { stdenv = clangStdenv; } rec {
+     homepage = "https://github.com/neovide/neovide";
+     changelog = "https://github.com/neovide/neovide/releases/tag/${version}";
+     license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ ck3d multisn8 ];
++    maintainers = with maintainers; [ ck3d ];
+     platforms = platforms.all;
+   };
+ }

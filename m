@@ -1,15 +1,17 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: add meta.repository field
-Date: Sat, 30 Mar 2024 19:02:07 +0000
-Message-ID: <294347.c2028443273@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2024 19:45:49 +0000
+Message-ID: <294347.c2028452932@nixpkgs.nixlore.dev>
 In-Reply-To: <294347@nixpkgs.nixlore.dev>
 References: <294347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#issuecomment-2028443273
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#issuecomment-2028452932
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-alternatively, we could make it default to nil or an empty list, and remove the optional and `//`, that way evaluating other meta attributes doesn't evaluate `repository`.
+Some useful ideas on catching throws can be found on this nice code from @matejc (in memerian from Nixpkgs):
+
+https://blog.matejc.com/blogs/myblog/generate-package-info

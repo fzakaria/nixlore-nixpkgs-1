@@ -1,15 +1,17 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shipwright: 8.0.4 -> 8.0.5
-Date: Sat, 30 Mar 2024 16:18:55 +0000
-Message-ID: <292708.c2028209291@nixpkgs.nixlore.dev>
-In-Reply-To: <292708@nixpkgs.nixlore.dev>
-References: <292708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockutil: 3.0.2 -> 3.1.3 and refactor to build from source
+Date: Sat, 30 Mar 2024 16:59:53 +0000
+Message-ID: <293032.c2028287180@nixpkgs.nixlore.dev>
+In-Reply-To: <293032@nixpkgs.nixlore.dev>
+References: <293032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292708#issuecomment-2028209291
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293032#issuecomment-2028287180
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @j0lol
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1566

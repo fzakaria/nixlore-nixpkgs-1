@@ -1,27 +1,31 @@
-From: "noaccOS" <noaccOS@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] astartectl: init at 23.5.0
-Date: Sat, 30 Mar 2024 19:01:43 +0000
-Message-ID: <300258.rc1545479802@nixpkgs.nixlore.dev>
-In-Reply-To: <300258.rc1545464126@nixpkgs.nixlore.dev>
-References: <300258@nixpkgs.nixlore.dev> <300258.rc1545464126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: 0.1.3 -> 0.1.4
+Date: Sat, 30 Mar 2024 19:02:18 +0000
+Message-ID: <300306.r1970044298@nixpkgs.nixlore.dev>
+In-Reply-To: <300306@nixpkgs.nixlore.dev>
+References: <300306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300258#discussion_r1545479802
-X-GitHub-Login: noaccOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300306#pullrequestreview-1970044298
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/astartectl/package.nix b/pkgs/by-name/as/astartectl/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/astarte-platform/astartectl";
-> +    description = "Astarte command line client utility";
-> +    license = licenses.asl20;
-> +    mainProgram = "astartectl";
-> +    maintainers = with maintainers; [ noaccos ];
-> +    platforms = platforms.all;
+Approved.
 
-Thanks for the heads up, removed
+This review has been done with [warden](https://github.com/iogamaster/warden), please report any issues!
+
+Packages built
+
+✅ niri
+
+### `nix-info -m`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.77, NixOS, 24.05 (Uakari), 24.05.20240216.5863c27`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.19.3`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+
+Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>

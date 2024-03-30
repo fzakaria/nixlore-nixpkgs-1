@@ -1,33 +1,40 @@
-From: "zzzsyyy" <me@zzzsy.top>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] linux_xanmod: 6.6.27 -> 6.6.28
+Subject: [PATCH 3/6] python312Packages.llama-index-readers-file: 0.1.12 -> 0.1.13
 Date: Sat, 30 Mar 2024 07:59:45 +0000
-Message-ID: <300189.patch.d05534ff8bec@nixpkgs.nixlore.dev>
-In-Reply-To: <300189@nixpkgs.nixlore.dev>
-References: <300189@nixpkgs.nixlore.dev>
+Message-ID: <300190.patch.abfff76bd50f@nixpkgs.nixlore.dev>
+In-Reply-To: <300190@nixpkgs.nixlore.dev>
+References: <300190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/d05534ff8becc97df5426cdf1afbee51bc7670cd
-X-GitHub-Login: dretyuiop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300190/commits/abfff76bd50f159861434e3522c5f27f1296f52a
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ .../python-modules/llama-index-readers-file/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index c09f5c485e43..345868fc3712 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -6,8 +6,8 @@ let
-   # NOTE: When updating these, please also take a look at the changes done to
-   # kernel config in the xanmod version commit
-   ltsVariant = {
--    version = "6.6.27";
--    hash = "sha256-MYvt7QWRdUybbhva6B4MOYrwnJfuu/qvMlnaGKcO1Hw=";
-+    version = "6.6.28";
-+    hash = "sha256-0ld4pZIddfkGytxzqgC7AGD3gc2H9mhZbhpbFLD3G+s=";
-     variant = "lts";
+diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
+index f4b441142bfb..18a126dd3822 100644
+--- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
++++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "llama-index-readers-file";
+-  version = "0.1.12";
++  version = "0.1.13";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_readers_file";
+     inherit version;
+-    hash = "sha256-YGXL+AsPtdGJVYuLkK273JKsuGFH/KGS2I/MJwStKvM=";
++    hash = "sha256-gw8G7Hs0Q3/Du18mjSNcXHZAKWrbFI2Pkid9zrfwhG0=";
    };
  
+   pythonRelaxDeps = [

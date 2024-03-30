@@ -1,46 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/83] diswall: 0.5.1 -> 0.5.2
-Date: Sat, 30 Mar 2024 19:26:16 +0000
-Message-ID: <300311.patch.88a85a85e64d@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/83] cudaPackages/aliases: init
+Date: Sat, 30 Mar 2024 19:26:17 +0000
+Message-ID: <300311.patch.079138713030@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/88a85a85e64db04e8b02e913c81c423af93611d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/079138713030806d2d5ad486bb7cda0cf52620d5
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/diswall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/cuda-modules/aliases.nix | 4 ++++
+ pkgs/top-level/cuda-packages.nix          | 7 +++++--
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/cuda-modules/aliases.nix
 
-diff --git a/pkgs/applications/networking/diswall/default.nix b/pkgs/applications/networking/diswall/default.nix
-index 703b6c7456fa..6afe93fee471 100644
---- a/pkgs/applications/networking/diswall/default.nix
-+++ b/pkgs/applications/networking/diswall/default.nix
-@@ -5,20 +5,20 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "diswall";
--  version = "0.5.1";
-+  version = "0.5.2";
+diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
+new file mode 100644
+index 000000000000..3c4a791ebd71
+--- /dev/null
++++ b/pkgs/development/cuda-modules/aliases.nix
+@@ -0,0 +1,4 @@
++# Packges which have been deprecated or removed from cudaPackages
++final: prev: {
++
++}
+diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+index 4b8ad4646485..53c5bd82e564 100644
+--- a/pkgs/top-level/cuda-packages.nix
++++ b/pkgs/top-level/cuda-packages.nix
+@@ -26,6 +26,7 @@
+   lib,
+   newScope,
+   pkgs,
++  config,
+   __attrsFailEvaluation ? true,
+ }:
+ let
+@@ -85,7 +86,7 @@ let
+       (strings.replaceStrings ["."] ["_"] (versions.majorMinor version))
+     ];
  
-   src = fetchFromGitHub {
-     owner = "dis-works";
-     repo = "diswall-rs";
-     rev = "v${version}";
--    sha256 = "sha256-6XMw8fnuM1KyInYCw8DTonsj5gV9d+EuYfO5ggZ3YUU=";
-+    sha256 = "sha256-HoIkozwRV0xz14mOTM4BXDzPShRAp8a3quhvtWwnQ2I=";
-   };
+-  composedExtension = fixedPoints.composeManyExtensions [
++  composedExtension = fixedPoints.composeManyExtensions ([
+     (import ../development/cuda-modules/setup-hooks/extension.nix)
+     (callPackage ../development/cuda-modules/cuda/extension.nix {inherit cudaVersion;})
+     (callPackage ../development/cuda-modules/cuda/overrides.nix {inherit cudaVersion;})
+@@ -108,7 +109,9 @@ let
+     })
+     (callPackage ../development/cuda-modules/cuda-samples/extension.nix {inherit cudaVersion;})
+     (callPackage ../development/cuda-modules/cuda-library-samples/extension.nix {})
+-  ];
++  ] ++ lib.optionals config.allowAliases [
++    (import ../development/cuda-modules/aliases.nix)
++  ]);
  
-   buildInputs = lib.optionals stdenv.isDarwin [
-     Security
-   ];
- 
--  cargoHash = "sha256-So7XBC66y2SKbcjErg4Tnd/NcEpX5zYOEr60RvU9OOU=";
-+  cargoHash = "sha256-KA2hwaEhY2G+H4+xVgin6xhmRfnGcJBBWj9xWtD0h9I=";
- 
-   doCheck = false;
- 
+   cudaPackages = customisation.makeScope newScope (
+     fixedPoints.extends composedExtension passthruFunction

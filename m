@@ -1,40 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.llama-index-vector-stores-postgres: 0.1.3 -> 0.1.4.post1
-Date: Sat, 30 Mar 2024 07:59:47 +0000
-Message-ID: <300190.patch.a53ce1de35b3@nixpkgs.nixlore.dev>
-In-Reply-To: <300190@nixpkgs.nixlore.dev>
-References: <300190@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] klipper: unstable-2024-04-05 -> unstable-2024-04-15 (#305246)
+Date: Sat, 30 Mar 2024 07:59:48 +0000
+Message-ID: <300189.patch.a5002c7a06ae@nixpkgs.nixlore.dev>
+In-Reply-To: <300189@nixpkgs.nixlore.dev>
+References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300190/commits/a53ce1de35b3d70768ea46fe65c3f08bcea15caa
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/a5002c7a06aeb053125c4dd9959dc03cda879272
+X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-vector-stores-postgres/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/klipper/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-index 4751a0fce866..0fa3a9b23736 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-postgres/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
+index 3614e49e75bc..1bc2afb4f840 100644
+--- a/pkgs/servers/klipper/default.nix
++++ b/pkgs/servers/klipper/default.nix
+@@ -8,13 +8,13 @@
  
- buildPythonPackage rec {
-   pname = "llama-index-vector-stores-postgres";
--  version = "0.1.3";
-+  version = "0.1.4.post1";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "klipper";
+-  version = "unstable-2024-04-05";
++  version = "unstable-2024-04-15";
  
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_vector_stores_postgres";
-     inherit version;
--    hash = "sha256-vWqCcda9dDPLceoOEgMivpBmkLbKs/poEjzCk/q4HwI=";
-+    hash = "sha256-E75oSh9MH8aX00y//jhNbehqYdIm5HfEjb5Swn7J/cQ=";
+   src = fetchFromGitHub {
+     owner = "KevinOConnor";
+     repo = "klipper";
+-    rev = "01c7befacb5b71643130433f2afb3f22ece68d71";
+-    sha256 = "sha256-zFGFhO5EYyJ0qwQN+NOaKDlEu2LIbc9JAJVxFbMDJOU=";
++    rev = "2425a74638baa87efef3ca02253804d126101c8a";
++    sha256 = "sha256-ZGsMv4+Nv2G2bHRI5Vm1Uj+Uj6zee4oAVDMLrVrwurU=";
    };
  
-   pythonRemoveDeps = [
+   sourceRoot = "${src.name}/klippy";

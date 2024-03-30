@@ -1,51 +1,36 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] harmonia: cherry-pick nix-community/harmonia#293
-Date: Sat, 30 Mar 2024 21:32:43 +0000
-Message-ID: <300325.patch.d5109cb5b98a@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] python313: 3.13.0a2 -> 3.13.0a3
+Date: Sat, 30 Mar 2024 21:32:44 +0000
+Message-ID: <300325.patch.84c8ab36c327@nixpkgs.nixlore.dev>
 In-Reply-To: <300325@nixpkgs.nixlore.dev>
 References: <300325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/d5109cb5b98a89cdd15818ead0f52369b98fb991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/84c8ab36c327dca638e1bb2e565c2aa9de91ff94
 X-GitHub-Login: florentinl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This cherry-picks https://github.com/nix-community/harmonia/pull/293 into 0.7.3.
-We can't bump to Harmonia 0.7.5 in release-23.11 as it brings a
-libnixstore bump with backwards-incompatible changes (for a new Nix
-version that's not available in 23.11).
+https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0-alpha-3
+(cherry picked from commit 4757e347cf870ea62feb0c2d441877d4fcbad192)
 ---
- pkgs/tools/package-management/harmonia/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/harmonia/default.nix b/pkgs/tools/package-management/harmonia/default.nix
-index fd1ce1063245..ad436e55351e 100644
---- a/pkgs/tools/package-management/harmonia/default.nix
-+++ b/pkgs/tools/package-management/harmonia/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , boost
- , fetchFromGitHub
-+, fetchpatch
- , libsodium
- , nix
- , pkg-config
-@@ -20,6 +21,16 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-XtnK54HvZMKZGSCrVD0FO5PQLMo3Vkj8ezUlsfqStq0=";
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index b390d30a5cab..62e7c7ee9835 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -109,9 +109,9 @@ in {
+       major = "3";
+       minor = "13";
+       patch = "0";
+-      suffix = "a2";
++      suffix = "a3";
+     };
+-    hash = "sha256-ttRrRBkMTAJCHraaBC0WsMVUgb3agYxsQW3CRBE6nC0=";
++    hash = "sha256-IHhMgwTrHGnID5ZuvfB3W+LjfiPfO2JGHuwSqF3Pfq0=";
+     inherit (darwin) configd;
+     inherit passthruFun;
    };
- 
-+  patches = [
-+    # Cherry-pick of https://github.com/nix-community/harmonia/pull/293 into 0.7.3
-+    # We can't bump to 0.7.5 in release-23.11 as it brings a libnixstore bump
-+    # with backwards-incompatible changes (for a new Nix version).
-+    (fetchpatch {
-+      url = "https://github.com/nix-community/harmonia/pull/293/commits/3232511db91b7dce97172a8b018f0056585890f5.patch";
-+      hash = "sha256-BQ2eJkPTKnwa62dqy6qe7Jq+wJ2Ds5VhT5ST/xVlHiQ=";
-+    })
-+  ];
-+
-   cargoHash = "sha256-oQVHrfNPhslYk6APB/bhW+h+vk/gNTW/ZypoGGb5zPk=";
- 
-   nativeBuildInputs = [

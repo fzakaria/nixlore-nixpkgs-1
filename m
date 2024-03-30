@@ -1,53 +1,80 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zombietrackergps: 1.10 -> 1.15
-Date: Sat, 30 Mar 2024 18:10:14 +0000
-Message-ID: <300289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ldutils: 1.10 -> 1.15
+Date: Sat, 30 Mar 2024 18:10:15 +0000
+Message-ID: <300289.patch.d8c18f961b02@nixpkgs.nixlore.dev>
+In-Reply-To: <300289@nixpkgs.nixlore.dev>
+References: <300289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300289/commits/d8c18f961b02406788b5abff1b5934d72ee7dbdf
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes https://github.com/NixOS/nixpkgs/issues/300214
-
-Update ldutils and zombietrackergps from 1.10 -> 1.15.
-Change from qmake to cmake.
-No other derviation depends on ldutils.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/ldutils/default.nix | 32 +++++++++----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300289
-base-commit: c8f981bfaa8b59ad34cb11f0110af84ce5ae04a5
+diff --git a/pkgs/development/libraries/ldutils/default.nix b/pkgs/development/libraries/ldutils/default.nix
+index 0268aa8ce62d..157c86ec553e 100644
+--- a/pkgs/development/libraries/ldutils/default.nix
++++ b/pkgs/development/libraries/ldutils/default.nix
+@@ -1,41 +1,41 @@
+-{ mkDerivation
+-, lib
+-, fetchFromGitLab
+-, qtcharts
+-, qtsvg
+-, qmake
++{
++  mkDerivation,
++  lib,
++  fetchFromGitLab,
++  libsForQt5,
++  cmake,
+ }:
+-
+ mkDerivation rec {
+   pname = "ldutils";
+-  version = "1.10";
++  version = "1.15";
+ 
+   src = fetchFromGitLab {
+     owner = "ldutils-projects";
+     repo = pname;
+-    rev = "v_${version}";
+-    sha256 = "sha256-fP+tZY+ayaeuxPvywO/639sNE+IwrxaEJ245q9HTOCU=";
++    rev = "4fc416f694ce888c5bd4c4432a7730bb6260475c";
++    #rev = "v_${version}";
++    sha256 = "sha256-UMDayvz9RlcR4HVJNn7tN4FKbiKAFRSPaK0osA6OGTI=";
+   };
+ 
+-  buildInputs = [
++  buildInputs = with libsForQt5.qt5; [
+     qtcharts
+     qtsvg
+   ];
+ 
+   nativeBuildInputs = [
+-    qmake
++    cmake
+   ];
+ 
+-  qmakeFlags = [ "ldutils.pro" ];
++  qmakeFlags = ["ldutils.pro"];
+ 
+-  LDUTILS_LIB=placeholder "out";
+-  LDUTILS_INCLUDE=placeholder "out";
++  LDUTILS_LIB = placeholder "out";
++  LDUTILS_INCLUDE = placeholder "out";
+ 
+   meta = with lib; {
+     description = "Headers and link library for other ldutils projects";
+     homepage = "https://gitlab.com/ldutils-projects/ldutils";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ sohalt ];
++    maintainers = with maintainers; [sohalt];
+     platforms = platforms.linux;
+   };
+ }

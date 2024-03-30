@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] proto: 0.34.3 -> 0.34.4
-Date: Sat, 30 Mar 2024 08:00:58 +0000
-Message-ID: <300189.patch.690e43f74a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python311Packages.anywidget: 0.9.6 -> 0.9.7
+Date: Sat, 30 Mar 2024 08:00:59 +0000
+Message-ID: <300189.patch.a7163d39e682@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/690e43f74a05783fb12e992d1bf8211bcee0b47c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/a7163d39e6829248a808d1b49bc683c521c7ebfb
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/manzt/anywidget/releases/tag/anywidget%400.9.7
 ---
- pkgs/by-name/pr/proto/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/anywidget/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-index 20b5fa4b7e0a..94753d08d47e 100644
---- a/pkgs/by-name/pr/proto/package.nix
-+++ b/pkgs/by-name/pr/proto/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/python-modules/anywidget/default.nix b/pkgs/development/python-modules/anywidget/default.nix
+index 87450407ff99..69b6416517bd 100644
+--- a/pkgs/development/python-modules/anywidget/default.nix
++++ b/pkgs/development/python-modules/anywidget/default.nix
+@@ -14,14 +14,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "proto";
--  version = "0.34.3";
-+  version = "0.34.4";
+ buildPythonPackage rec {
+   pname = "anywidget";
+-  version = "0.9.6";
++  version = "0.9.7";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-4stIazXr7+P6gF98NTWQoVW52ov9tQ1DQjPPuN7ssLU=";
-+    hash = "sha256-sh4EeK9LGY1t7BDWV31pOjp6CYhOIRR/wCb6LAv68ok=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nhDPAXwcsxwrTBG1kEBj77bDXMb3j/Xckk3FENjCS5E=";
++    hash = "sha256-mepiQbJVtIHgzEhnjy8MjBOEMYLvlpLJ/wzMSm3+2bE=";
    };
  
--  cargoHash = "sha256-lijDw55F7QBPqA17CPoee5unW/++LXo3Gbn24C7FLi8=";
-+  cargoHash = "sha256-PU6r6Iwv00TLhAZSt9hERWvCgpC27Cuf3rrsjN1gO5k=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.SystemConfiguration
+   # We do not need the jupyterlab build dependency, because we do not need to

@@ -1,29 +1,23 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rocmPackages_5.mivisionx: fix build
-Date: Sat, 30 Mar 2024 22:12:18 +0000
-Message-ID: <300257.c2028481039@nixpkgs.nixlore.dev>
-In-Reply-To: <300257@nixpkgs.nixlore.dev>
-References: <300257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rerun-sdk: fix -liconv on darwin
+Date: Sat, 30 Mar 2024 22:15:11 +0000
+Message-ID: <300142.c2028481545@nixpkgs.nixlore.dev>
+In-Reply-To: <300142@nixpkgs.nixlore.dev>
+References: <300142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300257#issuecomment-2028481039
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300142#issuecomment-2028481545
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I decided to apply the same fixes to ROCm 6.0, because it looks like that will prevent duplicate work in the future. It seems to be the overall better option, even if I did not test those changes there.
+On aarch64-darwin, adding the following fixes the build:
 
-Result of `nixpkgs-review pr 300257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- rocmPackages.mivisionx
-- rocmPackages.mivisionx-cpu
-- rocmPackages.mivisionx-hip
-
-  3 packages built:
-
-- rocmPackages_5.mivisionx (rocmPackages_5.mivisionx-hip)
-- rocmPackages_5.mivisionx-cpu
-- rocmPackages_5.mivisionx-opencl
+```
+  buildInputs = lib.optionals stdenv.isDarwin [
+    libiconv
+    darwin.apple_sdk.frameworks.AppKit
+    darwin.apple_sdk.frameworks.CoreServices
+  ];
+```

@@ -1,53 +1,147 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] consul: 1.18.0 -> 1.18.1
-Date: Sat, 30 Mar 2024 03:08:49 +0000
-Message-ID: <300155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] consul: 1.18.0 -> 1.8.1
+Date: Sat, 30 Mar 2024 03:08:50 +0000
+Message-ID: <300155.patch.26425f36033d@nixpkgs.nixlore.dev>
+In-Reply-To: <300155@nixpkgs.nixlore.dev>
+References: <300155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300155/commits/26425f36033dd75741d5b1451791b02a165f1277
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/hashicorp/consul/releases/tag/v1.18.1
-
-Includes: Update google.golang.org/protobuf to v1.33.0 to address [CVE-2024-24786](https://nvd.nist.gov/vuln/detail/CVE-2024-24786). https://github.com/hashicorp/consul/issues/20801
-
-Added myself as a maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/consul/package.nix | 67 ++++++++++++++++++++++++++++++
+ pkgs/servers/consul/default.nix    | 47 ---------------------
+ 2 files changed, 67 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/co/consul/package.nix
+ delete mode 100644 pkgs/servers/consul/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300155
-base-commit: d5766175de1b5b0e09f7d25c0d552fe4ee617a91
+diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
+new file mode 100644
+index 000000000000..523edd32333e
+--- /dev/null
++++ b/pkgs/by-name/co/consul/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nixosTests,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "consul";
++  version = "1.18.1";
++
++  # Note: Currently only release tags are supported, because they have the Consul UI
++  # vendored. See
++  #   https://github.com/NixOS/nixpkgs/pull/48714#issuecomment-433454834
++  # If you want to use a non-release commit as `src`, you probably want to improve
++  # this derivation so that it can build the UI's JavaScript from source.
++  # See https://github.com/NixOS/nixpkgs/pull/49082 for something like that.
++  # Or, if you want to patch something that doesn't touch the UI, you may want
++  # to apply your changes as patches on top of a release commit.
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-r1xdz1rjvbvB93hRpvTNQwSqQLOJwqMhqCiXdIttY10=";
++  };
++
++  # This corresponds to paths with package main - normally unneeded but consul
++  # has a split module structure in one repo
++  subPackages = [
++    "."
++    "connect/certgen"
++  ];
++
++  vendorHash = "sha256-DcpEHJ88Ehz5m+ddMd44mYTz0agwYhoels5jWJzu1EM=";
++
++  doCheck = false;
++
++  ldflags = [
++    "-X github.com/hashicorp/consul/version.GitDescribe=v${version}"
++    "-X github.com/hashicorp/consul/version.Version=${version}"
++    "-X github.com/hashicorp/consul/version.VersionPrerelease="
++  ];
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) consul;
++    };
++
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "Tool for service discovery, monitoring and configuration";
++    changelog = "https://github.com/hashicorp/consul/releases/tag/v${version}";
++    homepage = "https://www.consul.io/";
++    platforms = platforms.linux ++ platforms.darwin;
++    license = licenses.bsl11;
++    maintainers = with maintainers; [
++      pradeepchhetri
++      vdemeester
++      nh2
++      techknowlogick
++    ];
++    mainProgram = "consul";
++  };
++}
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+deleted file mode 100644
+index 7b29967c91b1..000000000000
+--- a/pkgs/servers/consul/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+-
+-buildGoModule rec {
+-  pname = "consul";
+-  version = "1.18.0";
+-
+-  # Note: Currently only release tags are supported, because they have the Consul UI
+-  # vendored. See
+-  #   https://github.com/NixOS/nixpkgs/pull/48714#issuecomment-433454834
+-  # If you want to use a non-release commit as `src`, you probably want to improve
+-  # this derivation so that it can build the UI's JavaScript from source.
+-  # See https://github.com/NixOS/nixpkgs/pull/49082 for something like that.
+-  # Or, if you want to patch something that doesn't touch the UI, you may want
+-  # to apply your changes as patches on top of a release commit.
+-  src = fetchFromGitHub {
+-    owner = "hashicorp";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-Xhh6Rrcv/FoBjzhWR59gQ/R4A3ynqWYS8djNe3CnGCE=";
+-  };
+-
+-  passthru.tests.consul = nixosTests.consul;
+-
+-  # This corresponds to paths with package main - normally unneeded but consul
+-  # has a split module structure in one repo
+-  subPackages = ["." "connect/certgen"];
+-
+-  vendorHash = "sha256-pNFjLXjtgsK8fjCCmjYclZw1GM4BfyzkTuaRCRIMJ3c=";
+-
+-  doCheck = false;
+-
+-  ldflags = [
+-    "-X github.com/hashicorp/consul/version.GitDescribe=v${version}"
+-    "-X github.com/hashicorp/consul/version.Version=${version}"
+-    "-X github.com/hashicorp/consul/version.VersionPrerelease="
+-  ];
+-
+-  meta = with lib; {
+-    description = "Tool for service discovery, monitoring and configuration";
+-    changelog = "https://github.com/hashicorp/consul/releases/tag/v${version}";
+-    homepage = "https://www.consul.io/";
+-    platforms = platforms.linux ++ platforms.darwin;
+-    license = licenses.bsl11;
+-    maintainers = with maintainers; [ pradeepchhetri vdemeester nh2 techknowlogick];
+-    mainProgram = "consul";
+-  };
+-}

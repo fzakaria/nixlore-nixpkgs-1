@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/83] nestopia-ue: 1.52.0 -> 1.52.1
-Date: Sat, 30 Mar 2024 19:26:19 +0000
-Message-ID: <300311.patch.09344bdf06ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/83] kdePackages.k3b: add dynamically loaded dependencies, fix wrapper
+Date: Sat, 30 Mar 2024 19:26:20 +0000
+Message-ID: <300311.patch.87390de4a9c8@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/09344bdf06ca1b5e13c265a33351606ed67c13d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/87390de4a9c8055a871a3f5d14305ee53d1088d3
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #299248
 ---
- pkgs/by-name/ne/nestopia-ue/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/kde/gear/k3b/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/nestopia-ue/package.nix b/pkgs/by-name/ne/nestopia-ue/package.nix
-index c0d94f315fd5..78c15e6dfe83 100644
---- a/pkgs/by-name/ne/nestopia-ue/package.nix
-+++ b/pkgs/by-name/ne/nestopia-ue/package.nix
-@@ -20,13 +20,13 @@
+diff --git a/pkgs/kde/gear/k3b/default.nix b/pkgs/kde/gear/k3b/default.nix
+index 9eba27da8639..ba4a1fc6aab4 100644
+--- a/pkgs/kde/gear/k3b/default.nix
++++ b/pkgs/kde/gear/k3b/default.nix
+@@ -13,8 +13,10 @@
+   libsamplerate,
+   cdrdao,
+   cdrtools,
++  cdparanoia,
+   dvdplusrwtools,
+   libburn,
++  libdvdcss,
+   normalize,
+   sox,
+   transcode,
+@@ -38,7 +40,7 @@ mkKdeDerivation {
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nestopia";
--  version = "1.52.0";
-+  version = "1.52.1";
- 
-   src = fetchFromGitHub {
-     owner = "0ldsk00l";
-     repo = "nestopia";
-     rev = finalAttrs.version;
--    hash = "sha256-kd5hZ88fCLL8ysGMj7HsrSA7eCI5SL2xxiRXJiZqBZ8=";
-+    hash = "sha256-r8Z0Ejf5vWcdvxkUkUKJtipQIRoiwoRj0Bx06Gnxd08=";
-   };
- 
-   buildInputs = [
+   qtWrapperArgs = [
+-    "--prefix PATH ':' ${lib.makeBinPath [
++    "--prefix PATH : ${lib.makeBinPath [
+       cdrdao
+       cdrtools
+       dvdplusrwtools
+@@ -49,6 +51,10 @@ mkKdeDerivation {
+       vcdimager
+       flac
+     ]}"
++
++    # FIXME: this should really be done with patchelf --add-rpath, but it breaks the binary somehow
++    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ cdparanoia libdvdcss ]}"
+   ];
++
+   meta.mainProgram = "k3b";
+ }

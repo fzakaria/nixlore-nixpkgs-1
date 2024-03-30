@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.26.3 -> 0.26.6
-Date: Sat, 30 Mar 2024 17:05:45 +0000
-Message-ID: <300061.merged.1711818345@nixpkgs.nixlore.dev>
-In-Reply-To: <300061@nixpkgs.nixlore.dev>
-References: <300061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] borgbackup: 1.2.7 -> 1.2.8
+Date: Sat, 30 Mar 2024 17:12:10 +0000
+Message-ID: <300134.rc1545463506@nixpkgs.nixlore.dev>
+In-Reply-To: <300134.rc1545283336@nixpkgs.nixlore.dev>
+References: <300134@nixpkgs.nixlore.dev> <300134.rc1545283336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300061
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300134#discussion_r1545463506
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 430b949648e3907381c70931a1778404e369c25f.
+> diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
+> @@ -15,41 +15,31 @@
+> [...]
+>      # sandbox does not support setuid/setgid/sticky bits
+>      substituteInPlace src/borg/testsuite/archiver.py \
+> -      --replace "0o4755" "0o0755"
+> +      --replace-fail "0o4755" "0o0755"
+>    '';
+>  
+> -  nativeBuildInputs = with python.pkgs; [
+> +  build-system = with python.pkgs; [
+
+Then I think it should be a separate PR, so that we can backport the version update to stable.

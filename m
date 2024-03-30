@@ -1,15 +1,15 @@
-From: "mabl" <mabl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_orca-slicer_1.9.1_=E2=86=92_2.0?=
-Date: Sat, 30 Mar 2024 09:12:16 +0000
-Message-ID: <295351.c2027985354@nixpkgs.nixlore.dev>
-In-Reply-To: <295351@nixpkgs.nixlore.dev>
-References: <295351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uni-sync: init at 0.2.0, nixos/uni-sync: init
+Date: Sat, 30 Mar 2024 12:01:37 +0000
+Message-ID: <295236.merged.1711800097@nixpkgs.nixlore.dev>
+In-Reply-To: <295236@nixpkgs.nixlore.dev>
+References: <295236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295351#issuecomment-2027985354
-X-GitHub-Login: mabl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295236
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The official 2.0 release is out :-)
+Merged into master as 0fb5a30ab4985f7a7ddebb0b33e073952a4fa732.

@@ -1,15 +1,15 @@
-From: "SebastianWendel" <SebastianWendel@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Initial Prometheus DNSSEC Exporter package, module and test
-Date: Sat, 30 Mar 2024 17:34:49 +0000
-Message-ID: <299946.closed.1711820089@nixpkgs.nixlore.dev>
-In-Reply-To: <299946@nixpkgs.nixlore.dev>
-References: <299946@nixpkgs.nixlore.dev>
+Subject: Re: warning from clang when using ocaml
+Date: Sat, 30 Mar 2024 17:39:38 +0000
+Message-ID: <299972.c2028357115@nixpkgs.nixlore.dev>
+In-Reply-To: <299972@nixpkgs.nixlore.dev>
+References: <299972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299946
-X-GitHub-Login: SebastianWendel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299972#issuecomment-2028357115
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I believe this warning doesn't come from Opam. IIUC it comes from cc-wrapper: https://github.com/NixOS/nixpkgs/blob/8e94a18639fecb4e8572298eb49dba72efae337d/pkgs/build-support/cc-wrapper/default.nix#L521-L522 My guess is that Opam is using your system's Clang as compiler, and it's showing those warnings.

@@ -1,36 +1,51 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/83] micronaut: 4.3.6 -> 4.3.7
-Date: Sat, 30 Mar 2024 19:26:39 +0000
-Message-ID: <300311.patch.dc359bbfd53b@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/83] biome: 1.6.1 -> 1.6.3
+Date: Sat, 30 Mar 2024 19:26:40 +0000
+Message-ID: <300311.patch.904308524c75@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/dc359bbfd53b602e744c853c559d55ac9a12106c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/904308524c7577542143ad68c1606c4b615540e5
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/micronaut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/biome/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
-index 7304aa9e3ddb..a126ce98314c 100644
---- a/pkgs/development/tools/micronaut/default.nix
-+++ b/pkgs/development/tools/micronaut/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
+index dc49507bb96f..2072adf22641 100644
+--- a/pkgs/development/tools/biome/default.nix
++++ b/pkgs/development/tools/biome/default.nix
+@@ -12,16 +12,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "micronaut";
--  version = "4.3.6";
-+  version = "4.3.7";
+ rustPlatform.buildRustPackage rec {
+   pname = "biome";
+-  version = "1.6.1";
++  version = "1.6.3";
  
-   src = fetchzip {
-     url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${version}/micronaut-cli-${version}.zip";
--    sha256 = "sha256-iwV+yo9NkQr78ZMFiUAnFXPdK4ItB4o+75HNFpd7wpU=";
-+    sha256 = "sha256-TP7Ccv/Krc5l35AxyrkRmeRMSgQP9Q3BpNiHxlqLD4I=";
+   src = fetchFromGitHub {
+     owner = "biomejs";
+     repo = "biome";
+     rev = "cli/v${version}";
+-    hash = "sha256-JApGz2vDGU1IFmhyaT1noCRIP0YoucVvHq395/CJ1zA=";
++    hash = "sha256-DooUOp+fr5oOrx04SLlTGro8xc2LieVPNtdvDyTLL/s=";
    };
  
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
+-  cargoHash = "sha256-4m2xtj3FHd8DTS3BeUMVoo8Pzjkol96B6tvNyzqPhEo=";
++  cargoHash = "sha256-zMMfLDhiqG8Ahe+7PFjpOtwaBXbKkLDIIoHS329/4uQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoBuildFlags = [ "-p=biome_cli" ];
+   cargoTestFlags = cargoBuildFlags ++
+-    # skip a broken test from v1.6.1 release
++    # skip a broken test from v1.6.3 release
+     # this will be removed on the next version
+     [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
+ 

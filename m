@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/83] kraft: 0.7.5 -> 0.7.14
-Date: Sat, 30 Mar 2024 19:26:34 +0000
-Message-ID: <300311.patch.212fbc7ba0da@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/83] upbound: 0.24.2 -> 0.26.0
+Date: Sat, 30 Mar 2024 19:26:35 +0000
+Message-ID: <300311.patch.c7f998df756a@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/212fbc7ba0da22cfb92473f2e7e2c516b4c629f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/c7f998df756af111b2ab4200480f9dd032f60491
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/kraft/default.nix | 6 +++---
+ pkgs/development/tools/upbound/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/kraft/default.nix b/pkgs/applications/virtualization/kraft/default.nix
-index ca7384cdd19b..346c6356f1f2 100644
---- a/pkgs/applications/virtualization/kraft/default.nix
-+++ b/pkgs/applications/virtualization/kraft/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/tools/upbound/default.nix b/pkgs/development/tools/upbound/default.nix
+index 6d91ea46a969..ef01000065f8 100644
+--- a/pkgs/development/tools/upbound/default.nix
++++ b/pkgs/development/tools/upbound/default.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "kraftkit";
--  version = "0.7.5";
-+  version = "0.7.14";
+   pname = "upbound";
+-  version = "0.24.2";
++  version = "0.26.0";
  
    src = fetchFromGitHub {
-     owner = "unikraft";
-     repo = "kraftkit";
+     owner = pname;
+     repo = "up";
      rev = "v${version}";
--    hash = "sha256-kuI1RSipPj7e8tsnThAEkL3bpmgAEKSQthubfjtklp0=";
-+    hash = "sha256-5P+tfaT5eCEDCsQmlUUx2dkh/elC6wipbJc1sAhyTYQ=";
+-    sha256 = "sha256-MDpe5CM5pgbrdVozh1yXiALLd8BkhrtNjL/su2JubcE=";
++    sha256 = "sha256-xlPBz0FVG/bAUGH/RlguVG5rDcKMty7rX8Y+1VBbEpI=";
    };
  
--  vendorHash = "sha256-BPpUBGWzW4jkUgy/2oqvqXBNLmglUVTFA9XuGhUE1zo=";
-+  vendorHash = "sha256-tfg5bG/aKxmPyN12AsuK0D9ms6SwdbTh7QFRXmS4QzI=";
+-  vendorHash = "sha256-jHVwI5fQbS/FhRptRXtNezG1djaZKHJgpPJfuEH/zO0=";
++  vendorHash = "sha256-1NhcP/iEfEMtPSBP6wbTKi/fznoJ8HjaH88BPzVnf7w=";
  
-   ldflags = [
-     "-s"
+   subPackages = [ "cmd/docker-credential-up" "cmd/up" ];
+ 

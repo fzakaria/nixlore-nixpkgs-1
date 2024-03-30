@@ -1,49 +1,103 @@
-From: "leonm1" <leonm1@users.noreply.github.com>
+From: "Matt Leon" <ml@mattleon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python-matter-server: 5.8.1 -> 5.9.0
-Date: Sat, 30 Mar 2024 13:16:53 +0000
-Message-ID: <300232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python-matter-server: 5.8.1 -> 5.9.0
+Date: Sat, 30 Mar 2024 13:16:54 +0000
+Message-ID: <300232.patch.204ccc2323d8@nixpkgs.nixlore.dev>
+In-Reply-To: <300232@nixpkgs.nixlore.dev>
+References: <300232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300232/commits/204ccc2323d88dfde90c7111ee54dcd370cbbed8
 X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Release notes: https://github.com/home-assistant-libs/python-matter-server/releases/tag/5.9.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-matter-server/default.nix          |  4 +--
+ .../link-paa-root-certs.patch                 | 25 +++++++++----------
+ 2 files changed, 14 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300232
-base-commit: e68863fa7a3a5b6207ea9644c7c678576b89313d
+diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
+index 034a90844508..b157eba228ac 100644
+--- a/pkgs/development/python-modules/python-matter-server/default.nix
++++ b/pkgs/development/python-modules/python-matter-server/default.nix
+@@ -55,7 +55,7 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "python-matter-server";
+-  version = "5.8.1";
++  version = "5.9.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.10";
+@@ -64,7 +64,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "python-matter-server";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-iisDEopaKklLvvGDTo2fv0Fpkhuhd+7KoNnQA+QmjB8=";
++    hash = "sha256-O3AJ7vBjuwRGa4AMwWIdxn5m2F45rLCjCHeff18b/5E=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/python-modules/python-matter-server/link-paa-root-certs.patch b/pkgs/development/python-modules/python-matter-server/link-paa-root-certs.patch
+index 217fe42339ec..6c5271595056 100644
+--- a/pkgs/development/python-modules/python-matter-server/link-paa-root-certs.patch
++++ b/pkgs/development/python-modules/python-matter-server/link-paa-root-certs.patch
+@@ -1,22 +1,21 @@
+ diff --git a/matter_server/server/const.py b/matter_server/server/const.py
+-index 2a6140b..275353a 100644
++index 8cca3cf..43f02f5 100644
+ --- a/matter_server/server/const.py
+ +++ b/matter_server/server/const.py
+-@@ -15,7 +15,8 @@ DATA_MODEL_SCHEMA_VERSION = 6
+- # and always uses the development subfolder
+- # regardless of anything you pass into instantiating the controller
+- # revisit this once matter 1.1 is released
+--PAA_ROOT_CERTS_DIR: Final[pathlib.Path] = (
+-+PAA_ROOT_CERTS_DIR: Final[pathlib.Path] = pathlib.Path("@paacerts@")
++@@ -14,6 +14,8 @@ DATA_MODEL_SCHEMA_VERSION = 6
++ # Keep default location inherited from early version of the Python
++ # bindings.
++ DEFAULT_PAA_ROOT_CERTS_DIR: Final[pathlib.Path] = (
+++    pathlib.Path("@paacerts@"))
+ +(
+      pathlib.Path(__file__)
+      .parent.resolve()
+      .parent.resolve()
+ diff --git a/matter_server/server/helpers/paa_certificates.py b/matter_server/server/helpers/paa_certificates.py
+-index d186be1..d2cef54 100644
++index e530838..fdd6025 100644
+ --- a/matter_server/server/helpers/paa_certificates.py
+ +++ b/matter_server/server/helpers/paa_certificates.py
+-@@ -62,6 +62,8 @@ async def fetch_dcl_certificates(
++@@ -64,6 +64,8 @@ async def fetch_dcl_certificates(
+      fetch_production_certificates: bool = True,
+  ) -> int:
+      """Fetch DCL PAA Certificates."""
+@@ -25,16 +24,16 @@ index d186be1..d2cef54 100644
+      LOGGER.info("Fetching the latest PAA root certificates from DCL.")
+      fetch_count: int = 0
+      base_urls = set()
+-@@ -121,6 +123,8 @@ async def fetch_dcl_certificates(
++@@ -124,6 +126,8 @@ async def fetch_dcl_certificates(
+  
+- async def fetch_git_certificates() -> int:
++ async def fetch_git_certificates(paa_root_cert_dir: Path) -> int:
+      """Fetch Git PAA Certificates."""
+ +    return 0
+ +
+      fetch_count = 0
+      LOGGER.info("Fetching the latest PAA root certificates from Git.")
+  
+-@@ -162,6 +166,8 @@ async def fetch_certificates(
++@@ -159,6 +163,8 @@ async def fetch_certificates(
+      fetch_production_certificates: bool = True,
+  ) -> int:
+      """Fetch PAA Certificates."""
+@@ -42,4 +41,4 @@ index d186be1..d2cef54 100644
+ +
+      loop = asyncio.get_running_loop()
+  
+-     if not PAA_ROOT_CERTS_DIR.is_dir():
++     if not paa_root_cert_dir.is_dir():

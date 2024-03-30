@@ -1,73 +1,70 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] httpdirfs: format with nixfmt-rfc-style
-Date: Sat, 30 Mar 2024 16:14:35 +0000
-Message-ID: <300265.patch.b65cd9bb4df2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] httpdirfs: add passthru.{tests.version,updateScript}
+Date: Sat, 30 Mar 2024 16:14:36 +0000
+Message-ID: <300265.patch.2ebe93cb8caf@nixpkgs.nixlore.dev>
 In-Reply-To: <300265@nixpkgs.nixlore.dev>
 References: <300265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300265/commits/b65cd9bb4df254b62fb7a97d175f1a5792505c11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300265/commits/2ebe93cb8caf8c07efaa8d8723503c6c4028cc8d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/httpdirfs/default.nix | 31 +++++++++++++++-----
- 1 file changed, 24 insertions(+), 7 deletions(-)
+ pkgs/tools/filesystems/httpdirfs/default.nix | 21 ++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/httpdirfs/default.nix b/pkgs/tools/filesystems/httpdirfs/default.nix
-index 6163e1a0158a..1d4952edcbf9 100644
+index 1d4952edcbf9..caf75a26b74c 100644
 --- a/pkgs/tools/filesystems/httpdirfs/default.nix
 +++ b/pkgs/tools/filesystems/httpdirfs/default.nix
-@@ -1,4 +1,14 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, curl, expat, fuse, gumbo, libuuid }:
-+{
-+  curl,
-+  expat,
-+  fetchFromGitHub,
-+  fuse,
-+  gumbo,
-+  lib,
-+  libuuid,
-+  pkg-config,
-+  stdenv,
-+}:
+@@ -6,18 +6,20 @@
+   gumbo,
+   lib,
+   libuuid,
++  nix-update-script,
+   pkg-config,
+   stdenv,
++  testers,
+ }:
  
- stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
    pname = "httpdirfs";
-@@ -7,21 +17,28 @@ stdenv.mkDerivation rec {
+   version = "1.2.3";
+ 
    src = fetchFromGitHub {
      owner = "fangfufu";
-     repo = pname;
--    rev = version;
-+    rev = "refs/tags/${version}";
+-    repo = pname;
+-    rev = "refs/tags/${version}";
++    repo = "httpdirfs";
++    rev = "refs/tags/${finalAttrs.version}";
      sha256 = "sha256-rdeBlAV3t/si9x488tirUGLZRYAxh13zdRIQe0OPd+A=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ curl expat fuse gumbo libuuid ];
-+
-+  buildInputs = [
-+    curl
-+    expat
-+    fuse
-+    gumbo
-+    libuuid
-+  ];
+@@ -33,6 +35,17 @@ stdenv.mkDerivation rec {
  
    makeFlags = [ "prefix=${placeholder "out"}" ];
  
--  meta = with lib; {
-+  meta = {
++  passthru = {
++    # Disabled for Darwin because requires macFUSE installed outside NixOS
++    tests.version = lib.optionalAttrs stdenv.isLinux (
++      testers.testVersion {
++        command = "${lib.getExe finalAttrs.finalPackage} --version";
++        package = finalAttrs.finalPackage;
++      }
++    );
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
      description = "A FUSE filesystem for HTTP directory listings";
      homepage = "https://github.com/fangfufu/httpdirfs";
--    license = licenses.gpl3Only;
--    maintainers = with maintainers; [ sbruder schnusch ];
--    platforms = platforms.unix;
-+    license = lib.licenses.gpl3Only;
-     mainProgram = "httpdirfs";
-+    maintainers = with lib.maintainers; [ sbruder schnusch ];
-+    platforms = lib.platforms.unix;
+@@ -41,4 +54,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ sbruder schnusch ];
+     platforms = lib.platforms.unix;
    };
- }
+-}
++})

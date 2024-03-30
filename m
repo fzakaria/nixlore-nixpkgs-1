@@ -1,189 +1,53 @@
-From: "Casey Stark" <starkca90@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lens: 2023.5.310801 -> 2024.3.191333 & refactor
-Date: Sat, 30 Mar 2024 02:58:09 +0000
-Message-ID: <300154.patch.37f758195529@nixpkgs.nixlore.dev>
-In-Reply-To: <300154@nixpkgs.nixlore.dev>
-References: <300154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] consul: 1.18.0 -> 1.18.1
+Date: Sat, 30 Mar 2024 03:08:49 +0000
+Message-ID: <300155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300154/commits/37f758195529993adfae7642e16afac5eb610b96
-X-GitHub-Login: starkca90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300155
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://k8slens.dev/blog/announcing-lens-2024
+## Description of changes
 
-Refactor to make overlays possible
+https://github.com/hashicorp/consul/releases/tag/v1.18.1
+
+Includes: Update google.golang.org/protobuf to v1.33.0 to address [CVE-2024-24786](https://nvd.nist.gov/vuln/detail/CVE-2024-24786). https://github.com/hashicorp/consul/issues/20801
+
+Added myself as a maintainer
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/cluster/lens/common.nix        | 22 ----------
- .../networking/cluster/lens/darwin.nix        | 33 ++++++--------
- .../networking/cluster/lens/default.nix       | 44 +++++++++++++++++--
- .../networking/cluster/lens/linux.nix         | 19 ++------
- 4 files changed, 57 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/lens/common.nix
 
-diff --git a/pkgs/applications/networking/cluster/lens/common.nix b/pkgs/applications/networking/cluster/lens/common.nix
-deleted file mode 100644
-index e14a176bf464..000000000000
---- a/pkgs/applications/networking/cluster/lens/common.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ fetchurl }:
--let
--  build = "2023.5.310801-latest";
--in
--{
--  pname = "lens-desktop";
--  version = "6.5.2";
--  sources = {
--    x86_64-darwin = fetchurl {
--      sha256 = "sha256-AGU1kOQEYBAGqWaxftqSNVdPEblPDujKSBjMeaVNx6M=";
--      url = "https://api.k8slens.dev/binaries/Lens-${build}.dmg";
--    };
--    aarch64-darwin = fetchurl {
--      sha256 = "sha256-Xx+6GPAfjioTrqfFS7cFh6deraR+TtqLlwLbVQxfN8g=";
--      url = "https://api.k8slens.dev/binaries/Lens-${build}-arm64.dmg";
--    };
--    x86_64-linux = fetchurl {
--      sha256 = "sha256-DPgeAhM8k6RXg1Qw2bqJFLPh5q2o7Va6EAe/InQNXLg=";
--      url = "https://api.k8slens.dev/binaries/Lens-${build}.x86_64.AppImage";
--    };
--  };
--}
-diff --git a/pkgs/applications/networking/cluster/lens/darwin.nix b/pkgs/applications/networking/cluster/lens/darwin.nix
-index e8f17422ec1f..9b9b752b877b 100644
---- a/pkgs/applications/networking/cluster/lens/darwin.nix
-+++ b/pkgs/applications/networking/cluster/lens/darwin.nix
-@@ -1,27 +1,20 @@
--{ lib, stdenv, undmg, fetchurl }:
--let
--  common = import ./common.nix { inherit fetchurl; };
--  inherit (stdenv.hostPlatform) system;
--in
--stdenv.mkDerivation rec {
--  inherit (common) pname version;
--  src = common.sources.${system} or (throw "Source for ${pname} is not available for ${system}");
-+{ stdenv, pname, version, src, meta, undmg }:
- 
--  appName = "Lens";
-+stdenv.mkDerivation {
-+  inherit pname version src meta;
- 
--  sourceRoot = "${appName}.app";
-+  sourceRoot = ".";
-+
-+  nativeBuildInputs = [ undmg ];
- 
--  buildInputs = [ undmg ];
-   installPhase = ''
--    mkdir -p "$out/Applications/${appName}.app"
--    cp -R . "$out/Applications/${appName}.app"
-+    runHook preInstall
-+
-+    mkdir -p "$out/Applications"
-+    cp -R "Lens.app" "$out/Applications/Lens.app"
-+
-+    runHook postInstall
-   '';
- 
--  meta = with lib; {
--    description = "The Kubernetes IDE";
--    homepage = "https://k8slens.dev/";
--    license = licenses.lens;
--    maintainers = with maintainers; [ dbirks ];
--    platforms = [ "x86_64-darwin" "aarch64-darwin" ];
--  };
-+  dontFixup = true;
- }
-diff --git a/pkgs/applications/networking/cluster/lens/default.nix b/pkgs/applications/networking/cluster/lens/default.nix
-index 455065b07036..3e32f8778f74 100644
---- a/pkgs/applications/networking/cluster/lens/default.nix
-+++ b/pkgs/applications/networking/cluster/lens/default.nix
-@@ -1,5 +1,41 @@
--{ stdenv, callPackage }:
--if stdenv.isDarwin then
--  callPackage ./darwin.nix { }
-+{ stdenv
-+, callPackage
-+, fetchurl
-+, lib }:
-+
-+let
-+
-+  pname = "lens-desktop";
-+  version = "2024.3.191333";
-+
-+  sources = {
-+    x86_64-linux = {
-+      url = "https://api.k8slens.dev/binaries/Lens-${version}-latest.x86_64.AppImage";
-+      hash = "sha256-OywOjXzeW/5uyt50JrutiLgem9S1CrlwPFqfK6gUc7U=";
-+    };
-+    x86_64-darwin = {
-+      url = "https://api.k8slens.dev/binaries/Lens-${version}-latest.dmg";
-+      hash = "sha256-yf+WBcOdOM3XsfiXJThVws2r84vG2jwfNV1c+sq6A4s=";
-+    };
-+    aarch64-darwin = {
-+      url = "https://api.k8slens.dev/binaries/Lens-${version}-latest-arm64.dmg";
-+      hash = "sha256-hhd8MnwKWpvG7UebkeEoztS45SJVnpvvJ9Zy+y5swik=";
-+    };
-+  };
-+
-+  src = fetchurl {
-+    inherit (sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}")) url hash;
-+  };
-+
-+  meta = with lib; {
-+    description = "The Kubernetes IDE";
-+    homepage = "https://k8slens.dev/";
-+    license = licenses.lens;
-+    maintainers = with maintainers; [ dbirks RossComputerGuy starkca90 ];
-+    platforms = builtins.attrNames sources;
-+  };
-+
-+in if stdenv.isDarwin then
-+  callPackage ./darwin.nix { inherit pname version src meta; }
- else
--  callPackage ./linux.nix { }
-+  callPackage ./linux.nix { inherit pname version src meta; }
-diff --git a/pkgs/applications/networking/cluster/lens/linux.nix b/pkgs/applications/networking/cluster/lens/linux.nix
-index 8a21ceb432da..b54285fdafcc 100644
---- a/pkgs/applications/networking/cluster/lens/linux.nix
-+++ b/pkgs/applications/networking/cluster/lens/linux.nix
-@@ -1,19 +1,16 @@
--{ lib, fetchurl, appimageTools, makeWrapper, nss_latest, stdenv }:
-+{ lib, stdenv, pname, version, src, meta, appimageTools, makeWrapper, nss_latest }:
- let
--  common = import ./common.nix { inherit fetchurl; };
- 
--  inherit (stdenv.hostPlatform) system;
--
--  inherit (common) pname version;
--  src = common.sources.${stdenv.hostPlatform.system} or (throw "Source for ${pname} is not available for ${system}");
-   name = "${pname}-${version}";
- 
-   appimageContents = appimageTools.extractType2 {
-     inherit name src;
-   };
-+
- in
-+
- appimageTools.wrapType2 {
--  inherit name src;
-+  inherit name src meta;
- 
-   extraInstallCommands =
-     ''
-@@ -29,12 +26,4 @@ appimageTools.wrapType2 {
-     '';
- 
-   extraPkgs = _: [ nss_latest ];
--
--  meta = with lib; {
--    description = "The Kubernetes IDE";
--    homepage = "https://k8slens.dev/";
--    license = licenses.lens;
--    maintainers = with maintainers; [ dbirks RossComputerGuy ];
--    platforms = [ "x86_64-linux" ];
--  };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300155
+base-commit: d5766175de1b5b0e09f7d25c0d552fe4ee617a91

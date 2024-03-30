@@ -1,19 +1,19 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] masterpdfeditor: 5.9.35 -> 5.9.82
-Date: Sat, 30 Mar 2024 07:56:50 +0000
-Message-ID: <299963.c2027959370@nixpkgs.nixlore.dev>
-In-Reply-To: <299963@nixpkgs.nixlore.dev>
-References: <299963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onthespot: Fix build issue; python3Packages.pyogg: 0.6.9a1 > 0.6.14a1
+Date: Sat, 30 Mar 2024 07:57:26 +0000
+Message-ID: <299760.r1969853317@nixpkgs.nixlore.dev>
+In-Reply-To: <299760@nixpkgs.nixlore.dev>
+References: <299760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299963#issuecomment-2027959370
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299760#pullrequestreview-1969853317
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Thanks!
 
-- masterpdfeditor
+Reviewed-by: msanft <msanft@users.noreply.github.com>

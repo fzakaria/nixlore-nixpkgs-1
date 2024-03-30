@@ -1,24 +1,50 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: add libedit
-Date: Sat, 30 Mar 2024 17:38:25 +0000
-Message-ID: <300157.c2028355012@nixpkgs.nixlore.dev>
-In-Reply-To: <300157@nixpkgs.nixlore.dev>
-References: <300157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ell: 0.63 -> 0.64, iwd: 2.16 -> 2.17
+Date: Sat, 30 Mar 2024 17:41:00 +0000
+Message-ID: <300282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300157#issuecomment-2028355012
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300282
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this needs to be tested with a darwin stdenv build as well as a darwin freshBootstrapTools.test build
+## Description of changes
 
-fails building darwin stdenv:
+- ell changes: https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.64
+- iwd changes:  https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=2.17
 
-```
-error: build of '/nix/store/a4ddqm6sqs649ln5vdsf31s1h1147h39-stdenv-darwin.drv' on 'ssh-ng://nix@darwin03.nix-community.org' failed: output '/nix/store/4z4r0961jyaawfa5510i4i6qikn58zra-stdenv-darwin' is not allowed to refer to the following paths:
-         /nix/store/7n97igbgxzbsfgdkns1vpngjljd37wx5-ncurses-6.4
-         /nix/store/c596k316n2rvfwjfdrd7r80fn133zzfd-libedit-20230828-3.1
-copying 0 paths...
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300282
+base-commit: 61006b247a455b2a7c255db9d8f3fe0814df21d1

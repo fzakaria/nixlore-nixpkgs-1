@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.clarifai-grpc: 10.2.2 -> 10.2.3
-Date: Sat, 30 Mar 2024 14:53:07 +0000
-Message-ID: <300035.merged.1711810387@nixpkgs.nixlore.dev>
-In-Reply-To: <300035@nixpkgs.nixlore.dev>
-References: <300035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librime: 1.10.0 -> 1.11.0
+Date: Sat, 30 Mar 2024 14:54:39 +0000
+Message-ID: <300007.merged.1711810479@nixpkgs.nixlore.dev>
+In-Reply-To: <300007@nixpkgs.nixlore.dev>
+References: <300007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300007
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94d0fd7823f017ecbc5b919b275c8ab09bb019ce.
+Merged into master as 06640600dea565721d4ccaa5bb02d9a74a7e1916.

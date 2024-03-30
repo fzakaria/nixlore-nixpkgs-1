@@ -1,101 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/83] nixos/partition-manager: use qt6 when plasma6 is activated
-Date: Sat, 30 Mar 2024 19:25:44 +0000
-Message-ID: <300311.patch.f97a56374751@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/83] kuma-dp: 2.6.2 -> 2.6.3
+Date: Sat, 30 Mar 2024 19:25:45 +0000
+Message-ID: <300311.patch.6b5936e67316@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/f97a56374751ccd21a3b7266cf5bed01430496f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/6b5936e67316a4280bbeb5a0f974e03e72fe164e
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixes System Settings > Windows Shares complaining about the
-wrong QT version under Plasma6.
 ---
- nixos/modules/programs/partition-manager.nix       | 14 ++++++++++----
- .../modules/services/desktop-managers/plasma6.nix  |  1 +
- pkgs/applications/kde/partitionmanager/default.nix |  5 ++++-
- pkgs/kde/gear/partitionmanager/default.nix         |  5 +++++
- 4 files changed, 20 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/cluster/kuma/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/partition-manager.nix b/nixos/modules/programs/partition-manager.nix
-index bb7c91c941e2..63b637f9952b 100644
---- a/nixos/modules/programs/partition-manager.nix
-+++ b/nixos/modules/programs/partition-manager.nix
-@@ -1,15 +1,21 @@
- { config, lib, pkgs, ... }:
+diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
+index 865bc27f8b63..d8da50b9f524 100644
+--- a/pkgs/applications/networking/cluster/kuma/default.nix
++++ b/pkgs/applications/networking/cluster/kuma/default.nix
+@@ -15,17 +15,17 @@
  
--{
-+let
-+  cfg = config.programs.partition-manager;
-+in {
-   meta.maintainers = [ lib.maintainers.oxalica ];
+ buildGoModule rec {
+   inherit pname;
+-  version = "2.6.2";
++  version = "2.6.3";
+   tags = lib.optionals enableGateway [ "gateway" ];
  
-   options = {
--    programs.partition-manager.enable = lib.mkEnableOption (lib.mdDoc "KDE Partition Manager");
-+    programs.partition-manager = {
-+      enable = lib.mkEnableOption (lib.mdDoc "KDE Partition Manager");
-+
-+      package = lib.mkPackageOption pkgs [ "libsForQt5" "partitionmanager" ] { };
-+    };
+   src = fetchFromGitHub {
+     owner = "kumahq";
+     repo = "kuma";
+     rev = version;
+-    hash = "sha256-BYnrDB86O2I1DliHpDU65dDbGVmzBhfus4cgb2HpPQ4=";
++    hash = "sha256-m/mCnX/VFUPd3+DY+7znes55myIiJ8+T51NPcgWOiZc=";
    };
  
-   config = lib.mkIf config.programs.partition-manager.enable {
--    services.dbus.packages = [ pkgs.libsForQt5.kpmcore ];
-+    services.dbus.packages = [ cfg.package.kpmcore ];
-     # `kpmcore` need to be installed to pull in polkit actions.
--    environment.systemPackages = [ pkgs.libsForQt5.kpmcore pkgs.libsForQt5.partitionmanager ];
-+    environment.systemPackages = [ cfg.package.kpmcore cfg.package ];
-   };
- }
-diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
-index e20b431f0b58..5f1f2cec79e8 100644
---- a/nixos/modules/services/desktop-managers/plasma6.nix
-+++ b/nixos/modules/services/desktop-managers/plasma6.nix
-@@ -286,6 +286,7 @@ in {
-     };
+-  vendorHash = "sha256-p3r0LXqv7X7OyDIlZKfe964fD+E+5lmrToP4rqborlo=";
++  vendorHash = "sha256-otrm8avM35/8WqjSO8V8hMAzsh51unyrMVDv4321xoY=";
  
-     programs.kdeconnect.package = kdePackages.kdeconnect-kde;
-+    programs.partition-manager.package = kdePackages.partitionmanager;
- 
-     # FIXME: ugly hack. See #292632 for details.
-     system.userActivationScripts.rebuildSycoca = activationScript;
-diff --git a/pkgs/applications/kde/partitionmanager/default.nix b/pkgs/applications/kde/partitionmanager/default.nix
-index a898984d4502..90adde782c7f 100644
---- a/pkgs/applications/kde/partitionmanager/default.nix
-+++ b/pkgs/applications/kde/partitionmanager/default.nix
-@@ -1,5 +1,4 @@
- { mkDerivation
--, fetchurl
- , lib
- , extra-cmake-modules
- , kdoctools
-@@ -80,6 +79,10 @@ mkDerivation {
-     )
-   '';
- 
-+  passthru = {
-+    inherit kpmcore;
-+  };
-+
-   meta = with lib; {
-     description = "KDE Partition Manager";
-     longDescription = ''
-diff --git a/pkgs/kde/gear/partitionmanager/default.nix b/pkgs/kde/gear/partitionmanager/default.nix
-index 3d0215cb5e64..68cb09a01a5a 100644
---- a/pkgs/kde/gear/partitionmanager/default.nix
-+++ b/pkgs/kde/gear/partitionmanager/default.nix
-@@ -6,5 +6,10 @@ mkKdeDerivation {
-   pname = "partitionmanager";
- 
-   propagatedUserEnvPkgs = [kpmcore];
-+
-+  passthru = {
-+    inherit kpmcore;
-+  };
-+
-   meta.mainProgram = "partitionmanager";
- }
+   # no test files
+   doCheck = false;

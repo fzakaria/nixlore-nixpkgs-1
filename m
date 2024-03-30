@@ -1,40 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.llama-index-readers-file: 0.1.12 -> 0.1.13
-Date: Sat, 30 Mar 2024 07:59:45 +0000
-Message-ID: <300190.patch.abfff76bd50f@nixpkgs.nixlore.dev>
-In-Reply-To: <300190@nixpkgs.nixlore.dev>
-References: <300190@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] linux_xanmod_latest: 6.8.6 -> 6.8.7
+Date: Sat, 30 Mar 2024 07:59:46 +0000
+Message-ID: <300189.patch.d699328095c0@nixpkgs.nixlore.dev>
+In-Reply-To: <300189@nixpkgs.nixlore.dev>
+References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300190/commits/abfff76bd50f159861434e3522c5f27f1296f52a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/d699328095c00a824544fe7913c4fcb4e3937ccd
+X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-readers-file/default.nix       | 4 ++--
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-index f4b441142bfb..18a126dd3822 100644
---- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
-+++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-readers-file";
--  version = "0.1.12";
-+  version = "0.1.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_readers_file";
-     inherit version;
--    hash = "sha256-YGXL+AsPtdGJVYuLkK273JKsuGFH/KGS2I/MJwStKvM=";
-+    hash = "sha256-gw8G7Hs0Q3/Du18mjSNcXHZAKWrbFI2Pkid9zrfwhG0=";
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 345868fc3712..e94b74fb00d7 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -12,8 +12,8 @@ let
    };
  
-   pythonRelaxDeps = [
+   mainVariant = {
+-    version = "6.8.6";
+-    hash = "sha256-7GsiIl3rcLm/u2zxrjpP6dTxn7w/6at22gaU//mLlzw=";
++    version = "6.8.7";
++    hash = "sha256-S9UooZhMtvfyL2BVUfMBxvPLkZvXm37duWSjcpk5dvY=";
+     variant = "main";
+   };
+ 

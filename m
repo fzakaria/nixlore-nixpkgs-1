@@ -1,47 +1,53 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] codeowners: change non-committer qt-kde github team to committers in the qt-kde team
-Date: Sat, 30 Mar 2024 08:01:06 +0000
-Message-ID: <300189.patch.24fddd8bd68b@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] rPackages.rgoslin: add missing header
+Date: Sat, 30 Mar 2024 08:01:07 +0000
+Message-ID: <300189.patch.fd65f6da243a@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/24fddd8bd68bcf238ec9d66976d42e9181817639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/fd65f6da243a56faecb59e03586ed5989c011fa6
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/CODEOWNERS | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/r-modules/default.nix           |  4 ++++
+ pkgs/development/r-modules/patches/rgoslin.patch | 12 ++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/r-modules/patches/rgoslin.patch
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index cc45c86348f8..7ddc221d21c1 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -185,17 +185,17 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /lib/licenses.nix @alyssais
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index cf3cd20a5ed9..ecc3d2d66b42 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1353,6 +1353,10 @@ let
+         '';
+     });
  
- # Qt
--/pkgs/development/libraries/qt-5 @NixOS/qt-kde
--/pkgs/development/libraries/qt-6 @NixOS/qt-kde
-+/pkgs/development/libraries/qt-5 @K900 @NickCao @SuperSandro2000 @ttuegel
-+/pkgs/development/libraries/qt-6 @K900 @NickCao @SuperSandro2000 @ttuegel
- 
- # KDE / Plasma 5
--/pkgs/applications/kde @NixOS/qt-kde
--/pkgs/desktops/plasma-5 @NixOS/qt-kde
--/pkgs/development/libraries/kde-frameworks @NixOS/qt-kde
-+/pkgs/applications/kde @K900 @NickCao @SuperSandro2000 @ttuegel
-+/pkgs/desktops/plasma-5 @K900 @NickCao @SuperSandro2000 @ttuegel
-+/pkgs/development/libraries/kde-frameworks @K900 @NickCao @SuperSandro2000 @ttuegel
- 
- # KDE / Plasma 6
--/pkgs/kde @NixOS/qt-kde
--/maintainers/scripts/kde @NixOS/qt-kde
-+/pkgs/kde @K900 @NickCao @SuperSandro2000 @ttuegel
-+/maintainers/scripts/kde @K900 @NickCao @SuperSandro2000 @ttuegel
- 
- # PostgreSQL and related stuff
- /pkgs/servers/sql/postgresql @thoughtpolice @marsam
++    rgoslin = old.rgoslin.overrideAttrs (attrs: {
++      patches = [ ./patches/rgoslin.patch ];
++    });
++
+     rpanel = old.rpanel.overrideAttrs (attrs: {
+       preConfigure = ''
+         export TCLLIBPATH="${pkgs.bwidget}/lib/bwidget${pkgs.bwidget.version}"
+diff --git a/pkgs/development/r-modules/patches/rgoslin.patch b/pkgs/development/r-modules/patches/rgoslin.patch
+new file mode 100644
+index 000000000000..4e17b69b383f
+--- /dev/null
++++ b/pkgs/development/r-modules/patches/rgoslin.patch
+@@ -0,0 +1,12 @@
++diff --git a/src/cppgoslin/cppgoslin/domain/StringFunctions.h b/src/cppgoslin/cppgoslin/domain/StringFunctions.h
++index 70e8544..de5c040 100644
++--- a/src/cppgoslin/cppgoslin/domain/StringFunctions.h
+++++ b/src/cppgoslin/cppgoslin/domain/StringFunctions.h
++@@ -35,6 +35,7 @@ SOFTWARE.
++ #include "cppgoslin/domain/Element.h"
++ #include <algorithm>
++ #include <cctype>
+++#include <cstdint>
++ 
++ 
++ #define contains_val(X, Y) ((X).find(Y) != (X).end())

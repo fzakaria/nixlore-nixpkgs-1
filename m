@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/83] iamb: 0.0.8 -> 0.0.9
-Date: Sat, 30 Mar 2024 19:26:04 +0000
-Message-ID: <300311.patch.9d161c55e7f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/83] devbox: 0.10.1 -> 0.10.2
+Date: Sat, 30 Mar 2024 19:26:05 +0000
+Message-ID: <300311.patch.18c2b7180ea0@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/9d161c55e7f777c974f19af193f7ae293d30cb23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/18c2b7180ea0b36eb13b323849399edd988e6779
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/iamb/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/devbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/iamb/default.nix b/pkgs/applications/networking/instant-messengers/iamb/default.nix
-index 6e4e5276e582..03d8b1cc13db 100644
---- a/pkgs/applications/networking/instant-messengers/iamb/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/iamb/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "iamb";
--  version = "0.0.8";
-+  version = "0.0.9";
+diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
+index 3b25558a4266..c035f1ad498c 100644
+--- a/pkgs/development/tools/devbox/default.nix
++++ b/pkgs/development/tools/devbox/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ buildGoModule rec {
+   pname = "devbox";
+-  version = "0.10.1";
++  version = "0.10.2";
  
    src = fetchFromGitHub {
-     owner = "ulyssa";
-     repo = "iamb";
-     rev = "v${version}";
--    hash = "sha256-Mt4/UWySC6keoNvb1VDCVPoK24F0rmd0R47ZRPADkaw=";
-+    hash = "sha256-UYc7iphpzqZPwhOn/ia7XvnnlIUvM7nSFBz67ZkXmNs=";
+     owner = "jetpack-io";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-iKWOGp5Clk+YFXHv/5k+7DZMA9TQzyIQoTlQs4IMbu4=";
++    hash = "sha256-mZwvNNwB+btDbjVUQNucDXsBATGfjCvV1odAgkFkiSc=";
    };
  
--  cargoHash = "sha256-UbmeEcmUr3zx05Hk36tjsl0Y9ay7DNM1u/3lPqlXN2o=";
-+  cargoHash = "sha256-982FdK6ej3Bbg4R9e43VSwlni837ZK4rkMkoeYMyW8E=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [
+   ldflags = [

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgpt: 2.7.2 -> 2.7.3
-Date: Sat, 30 Mar 2024 14:08:40 +0000
-Message-ID: <300225.merged.1711807720@nixpkgs.nixlore.dev>
-In-Reply-To: <300225@nixpkgs.nixlore.dev>
-References: <300225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] glances: 3.4.0.3 -> 3.4.0.5
+Date: Sat, 30 Mar 2024 14:10:53 +0000
+Message-ID: <300103.merged.1711807853@nixpkgs.nixlore.dev>
+In-Reply-To: <300103@nixpkgs.nixlore.dev>
+References: <300103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300225
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300103
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7812bed06ee7bd8618aae304a391b92af6b9cca.
+Merged into release-23.11 as 98f494ae50f96d8c5a02cc294ca784df685e5ee0.

@@ -1,16 +1,23 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "eliminmax" <eliminmax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.headlines-nvim: add nvim-treesitter dependency
-Date: Sat, 30 Mar 2024 12:33:39 +0000
-Message-ID: <299752.c2028039618@nixpkgs.nixlore.dev>
-In-Reply-To: <299752@nixpkgs.nixlore.dev>
-References: <299752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
+Date: Sat, 30 Mar 2024 12:38:12 +0000
+Message-ID: <300028.c2028040684@nixpkgs.nixlore.dev>
+In-Reply-To: <300028@nixpkgs.nixlore.dev>
+References: <300028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299752#issuecomment-2028039618
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2028040684
+X-GitHub-Login: eliminmax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The website mentions it being dependent on nvim-treesitter but is that really the case ? on a quick skim, it seems to use vim.treesitter. If it's just to install grammars, might be best to just install grammars directly but since treesitter is such an annoying thing, we would pull an unstable grammar while the user uses stable neovim.
-In this peculiar case I wonder if the best thing is not to just do nothing.
+> Debian decided to roll back to 5.3.1, as 5.4.6 still includes a lot of potentially compromised commits: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1068024
+> 
+> Perhaps they could be used as a source repository. That rollback is not going to be easy, however.
+> 
+> I assume dropping the dep on xz entirely is functionally impossible?
+
+Debian contributors are discussing that possibility, it's not definitive yet as far as I can tell.
+
+*Disclaimer: I'm a Debian user trying to make sense of the situation, not (yet) a Debian contributor, and not a Nix user.*

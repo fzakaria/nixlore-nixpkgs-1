@@ -1,50 +1,224 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lxcfs: 5.0.4 -> 6.0.0
-Date: Sat, 30 Mar 2024 02:43:56 +0000
-Message-ID: <300151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] treewide: fix renamed incus container tests
+Date: Sat, 30 Mar 2024 02:43:57 +0000
+Message-ID: <300151.patch.248dc21a54b8@nixpkgs.nixlore.dev>
+In-Reply-To: <300151@nixpkgs.nixlore.dev>
+References: <300151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300151/commits/248dc21a54b85fd3c613252416eb309719569c2f
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **treewide: fix renamed incus container tests**
-- **lxcfs: 5.0.4 -> 6.0.0**
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lx/lxcfs/package.nix             | 82 +++++++++++++++++++
+ pkgs/os-specific/linux/lxc/default.nix        |  4 +-
+ pkgs/os-specific/linux/lxcfs/default.nix      | 77 -----------------
+ .../virtualization/distrobuilder/default.nix  |  4 +-
+ 4 files changed, 86 insertions(+), 81 deletions(-)
+ create mode 100644 pkgs/by-name/lx/lxcfs/package.nix
+ delete mode 100644 pkgs/os-specific/linux/lxcfs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300151
-base-commit: d5766175de1b5b0e09f7d25c0d552fe4ee617a91
+diff --git a/pkgs/by-name/lx/lxcfs/package.nix b/pkgs/by-name/lx/lxcfs/package.nix
+new file mode 100644
+index 000000000000..07dec2a8dc8f
+--- /dev/null
++++ b/pkgs/by-name/lx/lxcfs/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fuse3,
++  help2man,
++  makeWrapper,
++  meson,
++  ninja,
++  nixosTests,
++  pkg-config,
++  python3,
++  util-linux,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lxcfs";
++  version = "5.0.4";
++
++  src = fetchFromGitHub {
++    owner = "lxc";
++    repo = "lxcfs";
++    rev = "lxcfs-${version}";
++    sha256 = "sha256-vusxbFV7cnQVBOOo7E+fSyaE63f5QiE2xZhYavc8jJU=";
++  };
++
++  patches = [
++    # skip RPM spec generation
++    ./no-spec.patch
++
++    # skip installing systemd files
++    ./skip-init.patch
++
++    # fix pidfd checks and include
++    ./pidfd.patch
++  ];
++
++
++  nativeBuildInputs = [
++    meson
++    help2man
++    makeWrapper
++    ninja
++    (python3.withPackages (p: [ p.jinja2 ]))
++    pkg-config
++  ];
++  buildInputs = [ fuse3 ];
++
++  preConfigure = ''
++    patchShebangs tools/
++  '';
++
++  postInstall = ''
++    # `mount` hook requires access to the `mount` command from `util-linux`:
++    wrapProgram "$out/share/lxcfs/lxc.mount.hook" --prefix PATH : "${util-linux}/bin"
++  '';
++
++  postFixup = ''
++    # liblxcfs.so is reloaded with dlopen()
++    patchelf --set-rpath "$(patchelf --print-rpath "$out/bin/lxcfs"):$out/lib" "$out/bin/lxcfs"
++  '';
++
++  passthru.tests = {
++    incus-container-old-init = nixosTests.incus.container-old-init;
++    incus-container-new-init = nixosTests.incus.container-new-init;
++  passthru = {
++    tests = {
++      incus-container-legacy-init = nixosTests.incus.container-legacy-init;
++      incus-container-systemd-init = nixosTests.incus.container-systemd-init;
++    };
++  };
++
++  meta = {
++    description = "FUSE filesystem for LXC";
++    mainProgram = "lxcfs";
++    homepage = "https://linuxcontainers.org/lxcfs";
++    changelog = "https://linuxcontainers.org/lxcfs/news/";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.linux;
++    maintainers = lib.teams.lxc.members;
++  };
++}
+diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
+index 4026784f92a4..e525c9c3f5f7 100644
+--- a/pkgs/os-specific/linux/lxc/default.nix
++++ b/pkgs/os-specific/linux/lxc/default.nix
+@@ -63,8 +63,8 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     tests = {
+-      incus-old-init = nixosTests.incus.container-old-init;
+-      incus-new-init = nixosTests.incus.container-new-init;
++      incus-legacy-init = nixosTests.incus.container-legacy-init;
++      incus-systemd-init = nixosTests.incus.container-systemd-init;
+     };
+     updateScript = nix-update-script {
+       extraArgs = [
+diff --git a/pkgs/os-specific/linux/lxcfs/default.nix b/pkgs/os-specific/linux/lxcfs/default.nix
+deleted file mode 100644
+index 00c7f6f5edbd..000000000000
+--- a/pkgs/os-specific/linux/lxcfs/default.nix
++++ /dev/null
+@@ -1,77 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fuse3,
+-  help2man,
+-  makeWrapper,
+-  meson,
+-  ninja,
+-  nixosTests,
+-  pkg-config,
+-  python3,
+-  util-linux,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "lxcfs";
+-  version = "5.0.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "lxc";
+-    repo = "lxcfs";
+-    rev = "lxcfs-${version}";
+-    sha256 = "sha256-vusxbFV7cnQVBOOo7E+fSyaE63f5QiE2xZhYavc8jJU=";
+-  };
+-
+-  patches = [
+-    # skip RPM spec generation
+-    ./no-spec.patch
+-
+-    # skip installing systemd files
+-    ./skip-init.patch
+-
+-    # fix pidfd checks and include
+-    ./pidfd.patch
+-  ];
+-
+-
+-  nativeBuildInputs = [
+-    meson
+-    help2man
+-    makeWrapper
+-    ninja
+-    (python3.withPackages (p: [ p.jinja2 ]))
+-    pkg-config
+-  ];
+-  buildInputs = [ fuse3 ];
+-
+-  preConfigure = ''
+-    patchShebangs tools/
+-  '';
+-
+-  postInstall = ''
+-    # `mount` hook requires access to the `mount` command from `util-linux`:
+-    wrapProgram "$out/share/lxcfs/lxc.mount.hook" --prefix PATH : "${util-linux}/bin"
+-  '';
+-
+-  postFixup = ''
+-    # liblxcfs.so is reloaded with dlopen()
+-    patchelf --set-rpath "$(patchelf --print-rpath "$out/bin/lxcfs"):$out/lib" "$out/bin/lxcfs"
+-  '';
+-
+-  passthru.tests = {
+-    incus-container-old-init = nixosTests.incus.container-old-init;
+-    incus-container-new-init = nixosTests.incus.container-new-init;
+-  };
+-
+-  meta = {
+-    description = "FUSE filesystem for LXC";
+-    mainProgram = "lxcfs";
+-    homepage = "https://linuxcontainers.org/lxcfs";
+-    changelog = "https://linuxcontainers.org/lxcfs/news/";
+-    license = lib.licenses.asl20;
+-    platforms = lib.platforms.linux;
+-    maintainers = lib.teams.lxc.members;
+-  };
+-}
+diff --git a/pkgs/tools/virtualization/distrobuilder/default.nix b/pkgs/tools/virtualization/distrobuilder/default.nix
+index fb08c7110039..5ccf8070c3c9 100644
+--- a/pkgs/tools/virtualization/distrobuilder/default.nix
++++ b/pkgs/tools/virtualization/distrobuilder/default.nix
+@@ -52,8 +52,8 @@ buildGoModule rec {
+ 
+   passthru = {
+     tests = {
+-      incus-old-init = nixosTests.incus.container-old-init;
+-      incus-new-init = nixosTests.incus.container-new-init;
++      incus-legacy-init = nixosTests.incus.container-legacy-init;
++      incus-systemd-init = nixosTests.incus.container-systemd-init;
+     };
+ 
+     generator = callPackage ./generator.nix { inherit src version; };

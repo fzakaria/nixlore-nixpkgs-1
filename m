@@ -1,51 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/83] biome: 1.6.1 -> 1.6.3
-Date: Sat, 30 Mar 2024 19:26:40 +0000
-Message-ID: <300311.patch.904308524c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/83] vintagestory: 1.19.4 -> 1.19.5
+Date: Sat, 30 Mar 2024 19:26:41 +0000
+Message-ID: <300311.patch.b8a1cffcbb13@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/904308524c7577542143ad68c1606c4b615540e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/b8a1cffcbb1357b247231d49de06c116369c0ae8
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/biome/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/games/vintagestory/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/biome/default.nix b/pkgs/development/tools/biome/default.nix
-index dc49507bb96f..2072adf22641 100644
---- a/pkgs/development/tools/biome/default.nix
-+++ b/pkgs/development/tools/biome/default.nix
-@@ -12,16 +12,16 @@
+diff --git a/pkgs/games/vintagestory/default.nix b/pkgs/games/vintagestory/default.nix
+index 182f0621bfed..8b9468b81c76 100644
+--- a/pkgs/games/vintagestory/default.nix
++++ b/pkgs/games/vintagestory/default.nix
+@@ -20,11 +20,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "biome";
--  version = "1.6.1";
-+  version = "1.6.3";
+ stdenv.mkDerivation rec {
+   pname = "vintagestory";
+-  version = "1.19.4";
++  version = "1.19.5";
  
-   src = fetchFromGitHub {
-     owner = "biomejs";
-     repo = "biome";
-     rev = "cli/v${version}";
--    hash = "sha256-JApGz2vDGU1IFmhyaT1noCRIP0YoucVvHq395/CJ1zA=";
-+    hash = "sha256-DooUOp+fr5oOrx04SLlTGro8xc2LieVPNtdvDyTLL/s=";
+   src = fetchurl {
+     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${version}.tar.gz";
+-    hash = "sha256-A5NIWy902a0W/Y/sJL+qPrEJwCiU/TNIm7G3BtU6gzM=";
++    hash = "sha256-noweIb+lZhme1kEjU2+tIc0E99iShNngxEEyDMKJcpk=";
    };
  
--  cargoHash = "sha256-4m2xtj3FHd8DTS3BeUMVoo8Pzjkol96B6tvNyzqPhEo=";
-+  cargoHash = "sha256-zMMfLDhiqG8Ahe+7PFjpOtwaBXbKkLDIIoHS329/4uQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoBuildFlags = [ "-p=biome_cli" ];
-   cargoTestFlags = cargoBuildFlags ++
--    # skip a broken test from v1.6.1 release
-+    # skip a broken test from v1.6.3 release
-     # this will be removed on the next version
-     [ "-- --skip=diagnostics::test::termination_diagnostic_size" ];
  

@@ -1,8 +1,8 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] gitlab: 16.9.2 -> 16.10.1
-Date: Sat, 30 Mar 2024 11:47:17 +0000
-Message-ID: <298726.reopened.1711799237@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2024 11:47:30 +0000
+Message-ID: <298726.merged.1711799250@nixpkgs.nixlore.dev>
 In-Reply-To: <298726@nixpkgs.nixlore.dev>
 References: <298726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as afce1683c09ff117d1c15d083f7fe2655662c6d2.

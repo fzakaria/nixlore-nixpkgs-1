@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 72/83] android-tools: 34.0.4 -> 34.0.5
-Date: Sat, 30 Mar 2024 19:26:42 +0000
-Message-ID: <300311.patch.737d3d9c0c36@nixpkgs.nixlore.dev>
+Subject: [PATCH 73/83] uefisettings: unstable-2024-02-20 -> 0-unstable-2024-03-26
+Date: Sat, 30 Mar 2024 19:26:43 +0000
+Message-ID: <300311.patch.0300a7cb8114@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/737d3d9c0c36c182ee5cd7c2b179f5141bb9299a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/0300a7cb8114faea37d7eda759a8245ca4bfdc59
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/android-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ue/uefisettings/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
-index 891bea3fe474..ed0acaff3a5e 100644
---- a/pkgs/tools/misc/android-tools/default.nix
-+++ b/pkgs/tools/misc/android-tools/default.nix
-@@ -9,11 +9,11 @@ in
+diff --git a/pkgs/by-name/ue/uefisettings/package.nix b/pkgs/by-name/ue/uefisettings/package.nix
+index 9fd585340f96..f23f5d472a19 100644
+--- a/pkgs/by-name/ue/uefisettings/package.nix
++++ b/pkgs/by-name/ue/uefisettings/package.nix
+@@ -5,19 +5,25 @@
  
- stdenv.mkDerivation rec {
-   pname = "android-tools";
--  version = "34.0.4";
-+  version = "34.0.5";
+ rustPlatform.buildRustPackage {
+   name = "uefisettings";
+-  version = "unstable-2024-02-20";
++  version = "0-unstable-2024-03-26";
  
-   src = fetchurl {
-     url = "https://github.com/nmeum/android-tools/releases/download/${version}/android-tools-${version}.tar.xz";
--    hash = "sha256-eiL/nOqB/0849WBoeFjo+PtzNiRBJZfjzBqwJi+No6E=";
-+    hash = "sha256-+wnP8Sz7gqz0Ko6+u8A0JnG/zQIRdxY2i9xz/dpgMEo=";
+   src = fetchFromGitHub {
+     owner = "linuxboot";
+     repo = "uefisettings";
+-    rev = "eae8b8b622b7ac3c572eeb3b3513ed623e272fcc";
+-    hash = "sha256-zLgrxYBj5bEMZRw5sKWqKuV3jQOJ6dnzbzpoqE0OhKs=";
++    rev = "f90aed759b9c2217bea336e37ab5282616ece390";
++    hash = "sha256-Cik8uVdzhMmgXfx23axkUJBg8zd5afMgYvluN0BJsdo=";
    };
  
-   nativeBuildInputs = [ cmake ninja pkg-config perl go ];
+   cargoHash = "sha256-FCQ/1E6SZyVOOAlpqyaDWEZx0y0Wk3Caosvr48VamAA=";
+ 
+-  # Tests expect filesystem access to directories like /proc
+-  doCheck = false;
++  checkFlags = [
++    # Expects filesystem access to /proc and rootfs
++    "--skip=hii::efivarfs::tests::test_get_current_mount_flags_for_proc"
++    "--skip=hii::efivarfs::tests::test_get_current_mount_flags_for_root"
++    # Expects FHS
++    "--skip=ilorest::blobstore::Transport"
++    "--skip=ilorest::chif::IloRestChif"
++  ];
+ 
+   meta = with lib; {
+     description = "CLI tool to read/get/extract and write/change/modify BIOS/UEFI settings.";

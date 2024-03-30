@@ -1,24 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud-notify_push: 0.6.9 -> 0.6.10
-Date: Sat, 30 Mar 2024 00:48:58 +0000
-Message-ID: <298348.c2027850253@nixpkgs.nixlore.dev>
-In-Reply-To: <298348@nixpkgs.nixlore.dev>
-References: <298348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resholve: 0.9.1 -> 0.10.2, ongoing cross fixes
+Date: Sat, 30 Mar 2024 04:06:24 +0000
+Message-ID: <298515.r1969761957@nixpkgs.nixlore.dev>
+In-Reply-To: <298515@nixpkgs.nixlore.dev>
+References: <298515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298348#issuecomment-2027850253
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298515#pullrequestreview-1969761957
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-298348-to-release-23.11 origin/release-23.11
-cd .worktree/backport-298348-to-release-23.11
-git switch --create backport-298348-to-release-23.11
-git cherry-pick -x 103d4f8a494025a585cb38ab018b44af98851496 7bb3c84eb3f415de57155674a4cb7a9c4296fbe1
-```
+Can't really comment on the resholve related details, but can confirm that both `xdg-utils` and `lesspipe` cross compiling (at least for aarch64) are fixed by this.
+
+More generally, i think the resholve approach to improving the reliability of shell script packaging makes sense, but I am a little suspicious about the oil dependency. It is a fairly large project, with a vendored python 2 dependency (which is compiled to C++?!). If this is going to become the standard way for patching shell scripts in nixpkgs, it would be good to know that oil has a long term plan towards becoming, more boring?
+
+Reviewed-by: danielbarter <danielbarter@users.noreply.github.com>

@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/83] weaviate: 1.24.4 -> 1.24.6
-Date: Sat, 30 Mar 2024 19:26:18 +0000
-Message-ID: <300311.patch.230c5537faf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/83] nestopia-ue: 1.52.0 -> 1.52.1
+Date: Sat, 30 Mar 2024 19:26:19 +0000
+Message-ID: <300311.patch.09344bdf06ca@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/230c5537faf0127320c0395a50c92b01d8fa8ee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/09344bdf06ca1b5e13c265a33351606ed67c13d4
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/search/weaviate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ne/nestopia-ue/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/search/weaviate/default.nix b/pkgs/servers/search/weaviate/default.nix
-index 75f9e700cc0f..c465125cb0b8 100644
---- a/pkgs/servers/search/weaviate/default.nix
-+++ b/pkgs/servers/search/weaviate/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/by-name/ne/nestopia-ue/package.nix b/pkgs/by-name/ne/nestopia-ue/package.nix
+index c0d94f315fd5..78c15e6dfe83 100644
+--- a/pkgs/by-name/ne/nestopia-ue/package.nix
++++ b/pkgs/by-name/ne/nestopia-ue/package.nix
+@@ -20,13 +20,13 @@
  
- buildGoModule rec {
-   pname = "weaviate";
--  version = "1.24.4";
-+  version = "1.24.6";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nestopia";
+-  version = "1.52.0";
++  version = "1.52.1";
  
    src = fetchFromGitHub {
-     owner = "weaviate";
-     repo = "weaviate";
-     rev = "v${version}";
--    hash = "sha256-kovhusZ/4/wLr8FeBY6jBPdD1V718yI41fTjbtjGleM=";
-+    hash = "sha256-1IwLHSQxCSGLnva37JNIfaSzVBRAPNw/RYvx6ksFEFU=";
+     owner = "0ldsk00l";
+     repo = "nestopia";
+     rev = finalAttrs.version;
+-    hash = "sha256-kd5hZ88fCLL8ysGMj7HsrSA7eCI5SL2xxiRXJiZqBZ8=";
++    hash = "sha256-r8Z0Ejf5vWcdvxkUkUKJtipQIRoiwoRj0Bx06Gnxd08=";
    };
  
--  vendorHash = "sha256-0CPdBrEjBJiX/Fv0DhFaZqkixuEPW2Pttl5wCNxieYc=";
-+  vendorHash = "sha256-DMzwIxtF267C2OLyVdZ6CrCz44sy6ZeKL2qh8AkhS2I=";
- 
-   subPackages = [ "cmd/weaviate-server" ];
- 
+   buildInputs = [

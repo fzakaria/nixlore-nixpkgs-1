@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/83] tinygo: 0.31.1 -> 0.31.2
-Date: Sat, 30 Mar 2024 19:26:33 +0000
-Message-ID: <300311.patch.db93b9596edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/83] kraft: 0.7.5 -> 0.7.14
+Date: Sat, 30 Mar 2024 19:26:34 +0000
+Message-ID: <300311.patch.212fbc7ba0da@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/db93b9596edbfbda2b081be6189908a1c638b41c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/212fbc7ba0da22cfb92473f2e7e2c516b4c629f3
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/tinygo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/kraft/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/tinygo/default.nix b/pkgs/development/compilers/tinygo/default.nix
-index 6a572acd62ee..4ff3f9c7379f 100644
---- a/pkgs/development/compilers/tinygo/default.nix
-+++ b/pkgs/development/compilers/tinygo/default.nix
-@@ -29,13 +29,13 @@ in
+diff --git a/pkgs/applications/virtualization/kraft/default.nix b/pkgs/applications/virtualization/kraft/default.nix
+index ca7384cdd19b..346c6356f1f2 100644
+--- a/pkgs/applications/virtualization/kraft/default.nix
++++ b/pkgs/applications/virtualization/kraft/default.nix
+@@ -7,16 +7,16 @@
  
  buildGoModule rec {
-   pname = "tinygo";
--  version = "0.31.1";
-+  version = "0.31.2";
+   pname = "kraftkit";
+-  version = "0.7.5";
++  version = "0.7.14";
  
    src = fetchFromGitHub {
-     owner = "tinygo-org";
-     repo = "tinygo";
+     owner = "unikraft";
+     repo = "kraftkit";
      rev = "v${version}";
--    sha256 = "sha256-YocRTgGSyjnQsYd4a2nCQ0vdQi/z2gHPguix5xIkkgc=";
-+    sha256 = "sha256-e0zXxIdAtJZXJdP/S6lHRnPm5Rsf638Fhox8XcqOWrk=";
-     fetchSubmodules = true;
+-    hash = "sha256-kuI1RSipPj7e8tsnThAEkL3bpmgAEKSQthubfjtklp0=";
++    hash = "sha256-5P+tfaT5eCEDCsQmlUUx2dkh/elC6wipbJc1sAhyTYQ=";
    };
  
+-  vendorHash = "sha256-BPpUBGWzW4jkUgy/2oqvqXBNLmglUVTFA9XuGhUE1zo=";
++  vendorHash = "sha256-tfg5bG/aKxmPyN12AsuK0D9ms6SwdbTh7QFRXmS4QzI=";
+ 
+   ldflags = [
+     "-s"

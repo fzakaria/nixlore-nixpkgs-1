@@ -1,12 +1,12 @@
 From: "Yuxuan Shui" <yshuiv7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pytest-datadir: enable doCheck
-Date: Sat, 30 Mar 2024 22:50:23 +0000
-Message-ID: <300338.patch.8745a387f058@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sphinxcontrib-jquery: enable doCheck
+Date: Sat, 30 Mar 2024 22:50:24 +0000
+Message-ID: <300338.patch.72a6519af88a@nixpkgs.nixlore.dev>
 In-Reply-To: <300338@nixpkgs.nixlore.dev>
 References: <300338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300338/commits/8745a387f058b770c1e56e80a43d8643e53b60b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300338/commits/72a6519af88a69e15400fe50e2965fe62c483410
 X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 runtime deps check fails otherwise.
 ---
- pkgs/development/python-modules/pytest-datadir/default.nix | 2 ++
+ .../development/python-modules/sphinxcontrib-jquery/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest-datadir/default.nix b/pkgs/development/python-modules/pytest-datadir/default.nix
-index 4adaee73ceae..32e3742644fa 100644
---- a/pkgs/development/python-modules/pytest-datadir/default.nix
-+++ b/pkgs/development/python-modules/pytest-datadir/default.nix
-@@ -28,6 +28,8 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+diff --git a/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix b/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix
+index fef662c85dae..74b0a8a24f5c 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix
+@@ -33,6 +33,8 @@ buildPythonPackage rec {
+     })
+   ];
  
 +  doCheck = true;
 +
-   pythonImportsCheck = [ "pytest_datadir" ];
- 
-   meta = with lib; {
+   nativeBuildInputs = [
+     flit-core
+   ];

@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] thunderbird-unwrapped: 115.8.1 -> 115.9.0
-Date: Sat, 30 Mar 2024 21:33:09 +0000
-Message-ID: <300325.patch.e2d47d69371a@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] wolfssl: add patches for CVE-2024-0901 & CVE-2024-1545
+Date: Sat, 30 Mar 2024 21:33:10 +0000
+Message-ID: <300325.patch.8dbe5d189ab0@nixpkgs.nixlore.dev>
 In-Reply-To: <300325@nixpkgs.nixlore.dev>
 References: <300325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/e2d47d69371ac971a35226ecd126e3346773d83f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/8dbe5d189ab0dc416dda6bef49c338cedf7e9dd5
 X-GitHub-Login: florentinl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 593a84ba6812d50f697f2dcc488dd4034f542c9f)
+all three security issues mentioned in 5.7.0's release notes,
+CVE-2024-0901 is significant, CVE-2024-1545 (+ its eddsa variant)
+have admittedly limited value in patching because the added
+mitigation is disabled by default (as in 5.7.0)
 ---
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/libraries/wolfssl/default.nix | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index dfe749d7d0bd..956842ca9bcc 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -44,13 +44,13 @@ rec {
+diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+index 60a6e10c8334..0478b5359b09 100644
+--- a/pkgs/development/libraries/wolfssl/default.nix
++++ b/pkgs/development/libraries/wolfssl/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , Security
+ , autoreconfHook
+ , util-linux
+@@ -23,6 +24,27 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-HXl8GgngC1J8Dlt7fXBrVRa+IV7thVr+MIpeuf3Khcg=";
+   };
  
-   thunderbird-115 = (buildMozillaMach rec {
-     pname = "thunderbird";
--    version = "115.8.1";
-+    version = "115.9.0";
-     application = "comm/mail";
-     applicationName = "Mozilla Thunderbird";
-     binaryName = pname;
-     src = fetchurl {
-       url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--      sha512 = "4d28f865f482a0d4c91f26ef26709a00f78955699b4ca191f960bcdb8d2c0c95c2a8e8782129d5660e192c605cba021fac553b13868861086a608f0c50aa5da7";
-+      sha512 = "8ff0bed6e6d7f337ebae09011a10b59343ae7a8355ed1da2d72ec0d4218010adfae78e42565e5b784df26cef4702f313dc9616ac5ca5530fb772d77bdf7f2ea4";
-     };
-     extraPatches = [
-       # The file to be patched is different from firefox's `no-buildconfig-ffx90.patch`.
++  patches = [
++    (fetchpatch {
++      name = "CVE-2024-0901.patch";
++      url = "https://github.com/wolfSSL/wolfssl/commit/9db20774d8abe0725734d48090bd4f650a477b8a.patch";
++      hash = "sha256-tO0fVBtEuvoJLUgDwjz3otk4yj1txASXEt0c0Rf9g3Q=";
++    })
++    # simply adds an optional rowhammer-resistant mode for RSA decryption,
++    # *not enabled by default*
++    (fetchpatch {
++      name = "CVE-2024-1545.patch";
++      url = "https://github.com/wolfSSL/wolfssl/commit/de4a6f9e00f6fbcaa7e20ed7bd89b5d50179e634.patch";
++      hash = "sha256-6DctT4GSBDqVeON9QsTsxVXTLD20zE64uUxGTZZFl5M=";
++    })
++    # CVE-2024-1545, but for eddsa
++    (fetchpatch {
++      name = "eddsa-check-priv.patch";
++      url = "https://github.com/wolfSSL/wolfssl/commit/c8d0bb0bd8fcd3dd177ec04e9a659a006df51b73.patch";
++      hash = "sha256-YlGBilR1pgH7BVuvL/liwOtgx/f+1troyV9Rl6Ftkr4=";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs ./scripts
+     # ocsp stapling tests require network access, so skip them

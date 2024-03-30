@@ -1,69 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.async-upnp-client: refactor
-Date: Sat, 30 Mar 2024 12:53:43 +0000
-Message-ID: <300226.patch.d8b3f3fb4624@nixpkgs.nixlore.dev>
-In-Reply-To: <300226@nixpkgs.nixlore.dev>
-References: <300226@nixpkgs.nixlore.dev>
+Subject: Build failure: kstars
+Date: Sat, 30 Mar 2024 13:01:22 +0000
+Message-ID: <300227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300226/commits/d8b3f3fb46243d231645ba179f11c536982172c8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300227
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../async-upnp-client/default.nix             | 20 +++----------------
- 1 file changed, 3 insertions(+), 17 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 4c6515dd426d..d896a16f5ab6 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -34,11 +34,11 @@ buildPythonPackage rec {
-     hash = "sha256-RmpQOVZ/s3Zv2e+iS7LTI5Wh/g0yy0Xv0M8ppsbYZPg=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     async-timeout
-     defusedxml
-@@ -56,20 +56,6 @@ buildPythonPackage rec {
-     # socket.gaierror: [Errno -2] Name or service not known
-     "test_async_get_local_ip"
-     "test_get_local_ip"
--    # OSError: [Errno 101] Network is unreachable
--    "test_auto_resubscribe_fail"
--    "test_init"
--    "test_on_notify_dlna_event"
--    "test_on_notify_upnp_event"
--    "test_server_init"
--    "test_server_start"
--    "test_start_server"
--    "test_subscribe"
--    "test_subscribe_auto_resubscribe"
--    "test_subscribe_fail"
--    "test_subscribe_manual_resubscribe"
--    "test_subscribe_renew"
--    "test_unsubscribe"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "test_deferred_callback_url"
-   ];
-@@ -85,10 +71,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Asyncio UPnP Client library for Python";
--    mainProgram = "upnp-client";
-     homepage = "https://github.com/StevenLooman/async_upnp_client";
-     changelog = "https://github.com/StevenLooman/async_upnp_client/blob/${version}/CHANGES.rst";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ hexa ];
-+    mainProgram = "upnp-client";
-   };
- }
+There is a hash mismatch for kstars in nixpkgs-unstable
+
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#kstars`
+
+### Build log
+
+```
+$ nix build nixpkgs#kstars
+error: hash mismatch in fixed-output derivation '/nix/store/0ps64p08rn47dwp7bvn5fvnlcd6qya3h-source.drv':
+         specified: sha256-28RRW+ncMiQcBb/lybEKTeV08ZkF3IqLkeTHNW5nhls=
+            got:    sha256-enID8edG6JS0uOeHFnPjswHXSp2v444JKf/388/2DzI=
+error: 1 dependencies of derivation '/nix/store/ds1ipaxn309705gwibzxcvrp4dgqr5w0-kstars-3.6.9.drv' failed to build
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@timput
+@hjones2199
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.23, NixOS, 24.05 (Uakari), 24.05.20240329.d8fe5e6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/cb1gs888vfqxawvc65q1dk6jzbayh3wz-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300227

@@ -1,54 +1,102 @@
-From: "K900" <me@0upti.me>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/83] kdePackages.k3b: add dynamically loaded dependencies, fix wrapper
-Date: Sat, 30 Mar 2024 19:26:20 +0000
-Message-ID: <300311.patch.87390de4a9c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/83] autoFixElfFiles: init
+Date: Sat, 30 Mar 2024 19:26:21 +0000
+Message-ID: <300311.patch.d9d856d8d9c3@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/87390de4a9c8055a871a3f5d14305ee53d1088d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/d9d856d8d9c36751abd7ecb982b7070ab56ce553
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #299248
 ---
- pkgs/kde/gear/k3b/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .../au/autoFixElfFiles/auto-fix-elf-files.sh  | 64 +++++++++++++++++++
+ pkgs/by-name/au/autoFixElfFiles/package.nix   |  5 ++
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/au/autoFixElfFiles/auto-fix-elf-files.sh
+ create mode 100644 pkgs/by-name/au/autoFixElfFiles/package.nix
 
-diff --git a/pkgs/kde/gear/k3b/default.nix b/pkgs/kde/gear/k3b/default.nix
-index 9eba27da8639..ba4a1fc6aab4 100644
---- a/pkgs/kde/gear/k3b/default.nix
-+++ b/pkgs/kde/gear/k3b/default.nix
-@@ -13,8 +13,10 @@
-   libsamplerate,
-   cdrdao,
-   cdrtools,
-+  cdparanoia,
-   dvdplusrwtools,
-   libburn,
-+  libdvdcss,
-   normalize,
-   sox,
-   transcode,
-@@ -38,7 +40,7 @@ mkKdeDerivation {
-   ];
- 
-   qtWrapperArgs = [
--    "--prefix PATH ':' ${lib.makeBinPath [
-+    "--prefix PATH : ${lib.makeBinPath [
-       cdrdao
-       cdrtools
-       dvdplusrwtools
-@@ -49,6 +51,10 @@ mkKdeDerivation {
-       vcdimager
-       flac
-     ]}"
+diff --git a/pkgs/by-name/au/autoFixElfFiles/auto-fix-elf-files.sh b/pkgs/by-name/au/autoFixElfFiles/auto-fix-elf-files.sh
+new file mode 100644
+index 000000000000..045ddd15b1dc
+--- /dev/null
++++ b/pkgs/by-name/au/autoFixElfFiles/auto-fix-elf-files.sh
+@@ -0,0 +1,64 @@
++# shellcheck shell=bash
++# List all dynamically linked ELF files in the outputs and apply a generic fix
++# action provided as a parameter (currently used to add the CUDA or the
++# cuda_compat driver to the runpath of binaries)
++echo "Sourcing fix-elf-files.sh"
 +
-+    # FIXME: this should really be done with patchelf --add-rpath, but it breaks the binary somehow
-+    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ cdparanoia libdvdcss ]}"
-   ];
++# Returns the exit code of patchelf --print-rpath.
++# A return code of 0 (success) means the ELF file has a dynamic section, while
++# a non-zero return code means the ELF file is statically linked (or is not an
++# ELF file).
++elfHasDynamicSection() {
++  local libPath
 +
-   meta.mainProgram = "k3b";
- }
++  if [[ $# -eq 0 ]]; then
++    echo "elfHasDynamicSection: no library path provided" >&2
++    exit 1
++  elif [[ $# -gt 1 ]]; then
++    echo "elfHasDynamicSection: too many arguments" >&2
++    exit 1
++  elif [[ "$1" == "" ]]; then
++    echo "elfHasDynamicSection: empty library path" >&2
++    exit 1
++  else
++    libPath="$1"
++    shift 1
++  fi
++
++  patchelf --print-rpath "$libPath" >& /dev/null
++  return $?
++}
++
++# Run a fix action on all dynamically linked ELF files in the outputs.
++autoFixElfFiles() {
++  local fixAction
++  local outputPaths
++
++  if [[ $# -eq 0 ]]; then
++    echo "autoFixElfFiles: no fix action provided" >&2
++    exit 1
++  elif [[ $# -gt 1 ]]; then
++    echo "autoFixElfFiles: too many arguments" >&2
++    exit 1
++  elif [[ "$1" == "" ]]; then
++    echo "autoFixElfFiles: empty fix action" >&2
++    exit 1
++  else
++    fixAction="$1"
++  fi
++
++  mapfile -t outputPaths < <(for o in $(getAllOutputNames); do echo "${!o}"; done)
++
++  find "${outputPaths[@]}" -type f -print0  | while IFS= read -rd "" f; do
++    if ! isELF "$f"; then
++      continue
++    elif elfHasDynamicSection "$f"; then
++      # patchelf returns an error on statically linked ELF files, and in
++      # practice fixing actions all involve patchelf
++      echo "autoFixElfFiles: using $fixAction to fix $f" >&2
++      $fixAction "$f"
++    elif (( "${NIX_DEBUG:-0}" >= 1 )); then
++      echo "autoFixElfFiles: skipping a statically-linked ELF file $f"
++    fi
++  done
++}
+diff --git a/pkgs/by-name/au/autoFixElfFiles/package.nix b/pkgs/by-name/au/autoFixElfFiles/package.nix
+new file mode 100644
+index 000000000000..db8258e9b43b
+--- /dev/null
++++ b/pkgs/by-name/au/autoFixElfFiles/package.nix
+@@ -0,0 +1,5 @@
++{ makeSetupHook }:
++
++makeSetupHook {
++  name = "auto-fix-elf-files";
++} ./auto-fix-elf-files.sh

@@ -1,59 +1,33 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cudaPackages.autoAdd{Driver,OpengGL}Runpath: deprecate
-Date: Sat, 30 Mar 2024 21:01:59 +0000
-Message-ID: <300321.patch.52eb8850b82e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/rl-24.05: Add deprecation entry for cudaPackages.autoAdd{DriverRunpath,OpenGLRunpathHook}
+Date: Sat, 30 Mar 2024 21:02:00 +0000
+Message-ID: <300321.patch.dadbcf93673b@nixpkgs.nixlore.dev>
 In-Reply-To: <300321@nixpkgs.nixlore.dev>
 References: <300321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300321/commits/52eb8850b82e0c3eceafc96fe72c56054fbd0451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300321/commits/dadbcf93673bb8d6004936992eea55e6fbecbb22
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/aliases.nix        | 16 +++++++++++++++-
- .../cuda-modules/setup-hooks/extension.nix       |  7 -------
- 2 files changed, 15 insertions(+), 8 deletions(-)
+ nixos/doc/manual/release-notes/rl-2405.section.md | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
-index 3c4a791ebd71..36dd07d773bd 100644
---- a/pkgs/development/cuda-modules/aliases.nix
-+++ b/pkgs/development/cuda-modules/aliases.nix
-@@ -1,4 +1,18 @@
- # Packges which have been deprecated or removed from cudaPackages
--final: prev: {
-+final: prev:
-+let
-+  mkRenamed =
-+    oldName: newName: newPkg:
-+    final.lib.warn "cudaPackages.${oldName} is deprecated, use ${newName} instead" newPkg;
-+in
-+{
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index dd6acc9b0404..a5e8ab4addfa 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -176,6 +176,10 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ - `programs.nix-ld.libraries` no longer sets `baseLibraries` via the option's default but in config and now merges any additional libraries with the default ones.
+   This means that `lib.mkForce` must be used to clear the list of default libraries.
  
-+  # Deprecated: an alias kept for compatibility. Consider removing after 24.05
-+  autoFixElfFiles = mkRenamed "autoFixElfFiles" "pkgs.autoFixElfFiles" final.pkgs.autoFixElfFiles; # Added 2024-03-30
-+  autoAddDriverRunpath =
-+    mkRenamed "autoAddDriverRunpath" "pkgs.autoAddDriverRunpath"
-+      final.pkgs.autoAddDriverRunpath; # Added 2024-03-30
-+  autoAddOpenGLRunpathHook =
-+    mkRenamed "autoAddOpenGLRunpathHook" "pkgs.autoAddDriverRunpath"
-+      final.pkgs.autoAddDriverRunpath; # Added 2024-03-30
- }
-diff --git a/pkgs/development/cuda-modules/setup-hooks/extension.nix b/pkgs/development/cuda-modules/setup-hooks/extension.nix
-index c385b4a06797..327f335f1890 100644
---- a/pkgs/development/cuda-modules/setup-hooks/extension.nix
-+++ b/pkgs/development/cuda-modules/setup-hooks/extension.nix
-@@ -1,11 +1,4 @@
- final: _: {
--  # TODO:
--  # - Move to cuda-modules/aliases.nix once
--  #   https://github.com/NixOS/nixpkgs/issues/141803 is ready.
--  # - Consider removing after 24.11.
--  inherit (final.pkgs) autoAddDriverRunpath autoFixElfFiles;
--  autoAddOpenGLRunpathHook = final.autoAddDriverRunpath;
--
-   # Internal hook, used by cudatoolkit and cuda redist packages
-   # to accommodate automatic CUDAToolkit_ROOT construction
-   markForCudatoolkitRootHook = final.callPackage (
++- `cudaPackages.autoAddOpenGLRunpathHook` and `cudaPackages.autoAddDriverRunpath` have been deprecated for `pkgs.autoAddDriverRunpath`. Functionality has not changed, but the setuphook has been renamed and moved to the top-level package scope.
++
++- `cudaPackages.autoFixElfFiles` has been deprecated for `pkgs.autoFixElfFiles`. Functionality has not changed, but the setuphook has been renamed and moved to the top-level package scope.
++
+ - `pdns` was updated to version [v4.9.x](https://doc.powerdns.com/authoritative/changelog/4.9.html), which introduces breaking changes. Check out the [Upgrade Notes](https://doc.powerdns.com/authoritative/upgrading.html#to-4-9-0) for details.
+ 
+ - `unrar` was updated to v7. See [changelog](https://www.rarlab.com/unrar7notes.htm) for more information.

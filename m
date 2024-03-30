@@ -1,60 +1,40 @@
-From: "Janik H." <janik@aq0.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] gnomeExtensions: drop piegames from maintainers
+Subject: [PATCH 1/6] python312Packages.llama-index-graph-stores-neo4j: 0.1.3 -> 0.1.4
 Date: Sat, 30 Mar 2024 07:59:43 +0000
-Message-ID: <300189.patch.1c4e654ac509@nixpkgs.nixlore.dev>
-In-Reply-To: <300189@nixpkgs.nixlore.dev>
-References: <300189@nixpkgs.nixlore.dev>
+Message-ID: <300190.patch.b39c38a5b677@nixpkgs.nixlore.dev>
+In-Reply-To: <300190@nixpkgs.nixlore.dev>
+References: <300190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/1c4e654ac509fd52421e2eec2d16bb050b3f943b
-X-GitHub-Login: dretyuiop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300190/commits/b39c38a5b677f403226f9ae374a3984bb2798a94
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upon request of @piegamesde
 ---
- .github/CODEOWNERS                                     | 2 +-
- nixos/tests/gnome-extensions.nix                       | 2 +-
- pkgs/desktops/gnome/extensions/buildGnomeExtension.nix | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/llama-index-graph-stores-neo4j/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index aff7aee0f797..cc45c86348f8 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -298,7 +298,7 @@ nixos/modules/services/networking/networkmanager.nix @Janik-Haag
+diff --git a/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix b/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
+index 8561c2299ebe..bc2664e53012 100644
+--- a/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
++++ b/pkgs/development/python-modules/llama-index-graph-stores-neo4j/default.nix
+@@ -9,7 +9,7 @@
  
- # GNOME
- /pkgs/desktops/gnome                              @jtojnar
--/pkgs/desktops/gnome/extensions       @piegamesde @jtojnar
-+/pkgs/desktops/gnome/extensions                   @jtojnar
- /pkgs/build-support/make-hardcode-gsettings-patch @jtojnar
+ buildPythonPackage rec {
+   pname = "llama-index-graph-stores-neo4j";
+-  version = "0.1.3";
++  version = "0.1.4";
+   pyproject = true;
  
- # Cinnamon
-diff --git a/nixos/tests/gnome-extensions.nix b/nixos/tests/gnome-extensions.nix
-index a9bb5e3766b7..51ccabd7e6a6 100644
---- a/nixos/tests/gnome-extensions.nix
-+++ b/nixos/tests/gnome-extensions.nix
-@@ -2,7 +2,7 @@ import ./make-test-python.nix (
- { pkgs, lib, ...}:
- {
-   name = "gnome-extensions";
--  meta.maintainers = [ lib.maintainers.piegames ];
-+  meta.maintainers = [ ];
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_graph_stores_neo4j";
+     inherit version;
+-    hash = "sha256-AUWezvdONxz5H42VpTjh7NrBkTdWjtBJyMvA8kSh5w4=";
++    hash = "sha256-zr3EAFuLzbQKnGPVE6BsLEtNpnfYhDq9brxWPFtQiG8=";
+   };
  
-   nodes.machine =
-     { pkgs, ... }:
-diff --git a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-index 16ccc43895d6..a36251e81ec8 100644
---- a/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-+++ b/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix
-@@ -55,7 +55,7 @@ let
-       longDescription = description;
-       homepage = link;
-       license = lib.licenses.gpl2Plus; # https://wiki.gnome.org/Projects/GnomeShell/Extensions/Review#Licensing
--      maintainers = with lib.maintainers; [ piegames ];
-+      maintainers = with lib.maintainers; [ ];
-     };
-     passthru = {
-       extensionPortalSlug = pname;
+   build-system = [

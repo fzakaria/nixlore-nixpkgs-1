@@ -1,40 +1,52 @@
-From: "stevenewey" <stevenewey@users.noreply.github.com>
+From: "schuetzm" <schuetzm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incus from unstable channel not starting
-Date: Sat, 30 Mar 2024 09:44:44 +0000
-Message-ID: <300081.c2027994298@nixpkgs.nixlore.dev>
-In-Reply-To: <300081@nixpkgs.nixlore.dev>
-References: <300081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mysqlBackup: use rsyncable compression
+Date: Sat, 30 Mar 2024 09:45:01 +0000
+Message-ID: <300201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300081#issuecomment-2027994298
-X-GitHub-Login: stevenewey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300201
+X-GitHub-Login: schuetzm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same issue, specifically running Incus from unstable on a 23.11 stable system. There was a recent change in #294548 that moves the runtime dependencies from the package to the module.
+## Description of changes
 
-I worked around it on my system using the module from unstable...
+This adds a `gzipOptions` option to `mysqlBackup` and defaults it to `--no-name --rsyncable`.
 
-```nix
-{
-  # from my system's module in nixosConfiguration...
+* Besides rsync, `--rsyncable` benefits backup tools that use content based chunking to reduce the amount of data that has to be stored. In my experiments, it increased the resulting file by about 2%, which is an acceptable tradeoff IMO.
+* `--no-name` prevents gzip from adding a timestamp to the file. If the SQL hasn't changed, this will result in a bitwise identical gzipped file, which is also friendly to backup tools that can only deduplicate entire files.
 
-  disabledModules = [ "virtualisation/incus.nix" ]; 
+## Things done
 
-  imports = [
-      "${inputs.nixpkgs-unstable}/nixos/modules/virtualisation/incus.nix" 
-  ];
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  # client package now separated...
-  virtualisation.incus.clientPackage = pkgs.unstable.incus.client; 
+---
 
-}
-```
+Add a :+1: [reaction] to [pull requests you find important].
 
-I also needed #300060 for my VMs, which hasn't merged into unstable yet, so temporarily I've changed the import above to...
-```
-      "${inputs.nixpkgs-master}/nixos/modules/virtualisation/incus.nix" 
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Hope that helps!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300201
+base-commit: 2c5b304712b4ef7b012c5aae631ed4270a0b3664

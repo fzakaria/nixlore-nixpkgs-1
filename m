@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ascii-draw: init at 0.3.0
-Date: Sat, 30 Mar 2024 13:06:52 +0000
-Message-ID: <300045.c2028048761@nixpkgs.nixlore.dev>
-In-Reply-To: <300045@nixpkgs.nixlore.dev>
-References: <300045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-outdated: init at 4.6.0
+Date: Sat, 30 Mar 2024 13:40:44 +0000
+Message-ID: <299787.r1969926039@nixpkgs.nixlore.dev>
+In-Reply-To: <299787@nixpkgs.nixlore.dev>
+References: <299787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300045#issuecomment-2028048761
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299787#pullrequestreview-1969926039
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty sure it won't work inside flatpak, but I'm not currently interested in testing flatpak's behavior with these directories. At the same time, my implementation is also relatively sloppy. Let's first see how upstream developers respond to my issue.
+Approved.
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>

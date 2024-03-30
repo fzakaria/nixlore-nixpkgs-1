@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_libre.akvcam: 1.2.5 -> 1.2.6
-Date: Sat, 30 Mar 2024 19:49:14 +0000
-Message-ID: <299086.closed.1711828154@nixpkgs.nixlore.dev>
-In-Reply-To: <299086@nixpkgs.nixlore.dev>
-References: <299086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_7_hardened.akvcam: 1.2.5 -> 1.2.6
+Date: Sat, 30 Mar 2024 19:49:15 +0000
+Message-ID: <299113.closed.1711828155@nixpkgs.nixlore.dev>
+In-Reply-To: <299113@nixpkgs.nixlore.dev>
+References: <299113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299113
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

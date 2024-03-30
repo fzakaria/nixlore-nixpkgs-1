@@ -1,15 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: teck-programmer
-Date: Sat, 30 Mar 2024 17:01:13 +0000
-Message-ID: <292529.c2028289877@nixpkgs.nixlore.dev>
-In-Reply-To: <292529@nixpkgs.nixlore.dev>
-References: <292529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireplumber: add `extraConfig` / `extraScripts` options for WirePlumber 0.5
+Date: Sat, 30 Mar 2024 17:43:17 +0000
+Message-ID: <292115.c2028363133@nixpkgs.nixlore.dev>
+In-Reply-To: <292115@nixpkgs.nixlore.dev>
+References: <292115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292529#issuecomment-2028289877
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292115#issuecomment-2028363133
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's fair.
+Upstream has a big migration guide now: https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/migration.html

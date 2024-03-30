@@ -1,16 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add buildDubPackage and dub-to-nix for building dub based packages
-Date: Sat, 30 Mar 2024 18:42:15 +0000
-Message-ID: <299618.c2028438878@nixpkgs.nixlore.dev>
-In-Reply-To: <299618@nixpkgs.nixlore.dev>
-References: <299618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] coreutils: 9.4 -> 9.5
+Date: Sat, 30 Mar 2024 18:42:34 +0000
+Message-ID: <299945.c2028438946@nixpkgs.nixlore.dev>
+In-Reply-To: <299945@nixpkgs.nixlore.dev>
+References: <299945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618#issuecomment-2028438878
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299945#issuecomment-2028438946
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I updated https://github.com/NixOS/nixpkgs/pull/288841 to the new lockfile format, here's how you could do extra dub dependencies:
-https://github.com/NixOS/nixpkgs/blob/dae2ee5c84d647add18220d5dbf14a4d8784cfd3/pkgs/applications/misc/inochi2d/generic.nix#L62-L73
+Fixes CVE-2024-0684.
+
+https://www.openwall.com/lists/oss-security/2024/01/18/2

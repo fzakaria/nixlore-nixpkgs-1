@@ -1,47 +1,70 @@
-From: "noaccOS" <noaccOS@users.noreply.github.com>
+From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] astartectl: init at 23.5.0
-Date: Sat, 30 Mar 2024 15:33:58 +0000
-Message-ID: <300258@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] rocmPackages_6.mivisionx: add __STDC_CONSTANT_MACROS
+Date: Sat, 30 Mar 2024 15:33:59 +0000
+Message-ID: <300257.patch.48b253cf6e5e@nixpkgs.nixlore.dev>
+In-Reply-To: <300257@nixpkgs.nixlore.dev>
+References: <300257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300258
-X-GitHub-Login: noaccOS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300257/commits/48b253cf6e5e843b239c3858e52cab3eb21db8e3
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change adapts c3157ea4aa805d04e12301bc79c17996f0181152 for ROCm 6,
+in case it fixes the same problem right out of the gate.
+Since rocAL is getting deprecated, dropping this and moving the
+rocAL build to its own derivation is also a possibility.
 ---
+ ...ONSTANT_MACROS-to-make-rocAL-compile.patch | 25 +++++++++++++++++++
+ .../rocm-modules/6/mivisionx/default.nix      |  4 +++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/rocm-modules/6/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300258
-base-commit: 5bb7dee2ab26bbbadd148edf3dc3f3f8bd83b3e3
+diff --git a/pkgs/development/rocm-modules/6/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch b/pkgs/development/rocm-modules/6/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
+new file mode 100644
+index 000000000000..18946835e12e
+--- /dev/null
++++ b/pkgs/development/rocm-modules/6/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
+@@ -0,0 +1,25 @@
++From f0e66bd446d44df1d30faaad520613f5fb7f5916 Mon Sep 17 00:00:00 2001
++From: Martin Schwaighofer <mschwaig@users.noreply.github.com>
++Date: Sat, 30 Mar 2024 15:36:52 +0100
++Subject: [PATCH] set __STDC_CONSTANT_MACROS to make rocAL compile
++
++---
++ CMakeLists.txt | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 42b139b6..509915f1 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -149,6 +149,8 @@ message("-- ${Cyan}     -D MIGRAPHX=${MIGRAPHX} [Turn ON/OFF MIGraphX Module (de
++ message("-- ${Cyan}     -D BACKEND=${BACKEND} [Select MIVisionX Backend [options:CPU/OPENCL/HIP](default:HIP)]${ColourReset}")
++ message("-- ${Cyan}     -D BUILD_WITH_AMD_ADVANCE=${BUILD_WITH_AMD_ADVANCE} [Turn ON/OFF Build for AMD advanced GPUs(default:OFF)]${ColourReset}")
++ 
+++add_definitions(-D__STDC_CONSTANT_MACROS)
+++
++ add_subdirectory(amd_openvx)
++ add_subdirectory(amd_openvx_extensions)
++ add_subdirectory(utilities)
++-- 
++2.43.0
++
+diff --git a/pkgs/development/rocm-modules/6/mivisionx/default.nix b/pkgs/development/rocm-modules/6/mivisionx/default.nix
+index e3e6172709fe..8459dff1c892 100644
+--- a/pkgs/development/rocm-modules/6/mivisionx/default.nix
++++ b/pkgs/development/rocm-modules/6/mivisionx/default.nix
+@@ -46,6 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-d32lcJq24MXeIWbNbo6putWaol5kF2io6cz4ZuL+DbE=";
+   };
+ 
++  patches = [
++    ./0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     rocm-cmake

@@ -1,27 +1,92 @@
-From: "lonyelon" <lonyelon@users.noreply.github.com>
+From: "meutraa" <meutraa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl8852au: init at 70bdde2
-Date: Sat, 30 Mar 2024 12:39:27 +0000
-Message-ID: <279702.rc1545335951@nixpkgs.nixlore.dev>
-In-Reply-To: <279702.rc1545319740@nixpkgs.nixlore.dev>
-References: <279702@nixpkgs.nixlore.dev> <279702.rc1545319740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Sat, 30 Mar 2024 12:50:20 +0000
+Message-ID: <279789.c2028044123@nixpkgs.nixlore.dev>
+In-Reply-To: <279789@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279702#discussion_r1545335951
-X-GitHub-Login: lonyelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2028044123
+X-GitHub-Login: meutraa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rtl8852au/default.nix b/pkgs/os-specific/linux/rtl8852au/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with lib; {
-> +    description = "Driver for Realtek 802.11ac, rtl8852au, provides the 8852au mod";
-> +    homepage = "https://github.com/lwfinger/rtl8852au";
-> +    license = licenses.gpl2Only;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ lonyelon ];
+When I am trying support-initrd-edid only:
+```nix
+{
+  inputs = { nixpkgs.url = "github:nazarewk/nixpkgs/support-initrd-edid"; };
+    
+  outputs = inputs@{ self, nixpkgs, ... }: {
+    nixosConfigurations = {
+      samara = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ({ pkgs, ... }: {
+            services.udev.enable = true;
+            boot.kernelParams = [ "drm.edid_firmware=DP-1:edid/g9.bin" ];
+            hardware.firmware = [
+              (pkgs.runCommand "edid" { } ''
+                mkdir -p $out/lib/firmware/edid
+                base64 -d > "$out/lib/firmware/edid/g9.bin" <<'EOF'
+                AP///////wBB0P8JAAAAAAAAAQMIAAB46u6Vo1RMmSYPUFQhCACBwIEAgYCVAKnAswABAQEB79wAGPE4QEAwIDoAwA4xAAAaAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAkUCAzBARJA/BAMjCQcHgwEAAOMFwwFtGgAAAgcw8AAEYAJLAuYGBQFgSgDlAYuEkAFWXgCgoKApUDAgNQCAaCEAABpvwgCgoKBVUDAgNQCAaCEAABo06YAYcTgzQGwgNQDgDhEAABpHawAY8TgfQDAgOgDADjEAABoAAAAAAAAAz3ASeQAAAwFkXvYCgP8TPwF/gB8AnwUuACAABwDCgQEA/xMXAS+AHwCfBVMAAgAJAG+7AAD/ExcBL4AfAJ8FKAACAAkAStUBAP8OFwEvgB8ANwSGAAIACQCvlAEA/wk/AX+AHwCfBToAAgAEAAAAAAAAAAAAAAAAAAAAAAAAACqQ
+                EOF
+              '')
+            ];
+          })
+        ];
+      };
+    };
+  };
+}
+```
+And my original configuration:
+```nix
+{
+  inputs = { 
+    nixpkgs.url = "github:nazarewk/nixpkgs/hardware-firmware-edid-fix";
+  };
 
-Done!
+  outputs = inputs@{ self, nixpkgs, ... }: {
+    nixosConfigurations = {
+      samara = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          ({ pkgs, ... }: {
+            hardware.display = {
+              outputs."DP-1".edid = "edid.bin";
+              edid.packages = [
+                (pkgs.runCommand "edid" { } ''
+                  mkdir -p $out/lib/firmware/edid
+                  base64 -d > "$out/lib/firmware/edid/edid.bin" <<'EOF'
+                  AP///////wBB0P8JAAAAAAAAAQMIAAB46u6Vo1RMmSYPUFQhCACBwIEAgYCVAKnAswABAQEB79wAGPE4QEAwIDoAwA4xAAAaAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAkUCAzBARJA/BAMjCQcHgwEAAOMFwwFtGgAAAgcw8AAEYAJLAuYGBQFgSgDlAYuEkAFWXgCgoKApUDAgNQCAaCEAABpvwgCgoKBVUDAgNQCAaCEAABo06YAYcTgzQGwgNQDgDhEAABpHawAY8TgfQDAgOgDADjEAABoAAAAAAAAAz3ASeQAAAwFkXvYCgP8TPwF/gB8AnwUuACAABwDCgQEA/xMXAS+AHwCfBVMAAgAJAG+7AAD/ExcBL4AfAJ8FKAACAAkAStUBAP8OFwEvgB8ANwSGAAIACQCvlAEA/wk/AX+AHwCfBToAAgAEAAAAAAAAAAAAAAAAAAAAAAAAACqQ
+                  EOF
+                '')
+              ];
+            };
+          })
+        ];
+      };
+    };
+  };
+}
+```
+Both of these used to work. I used the top one before you turned the PR into a hardware module, and the bottom one after.
+
+I've reverted to my original solution before this PR which still does work, it is just not as nice:
+```nix
+{
+  systemd.services.edid = let
+    edid =
+      "AP///////wBB0P8JAAAAAAAAAQMIAAB46u6Vo1RMmSYPUFQhCACBwIEAgYCVAKnAswABAQEB79wAGPE4QEAwIDoAwA4xAAAaAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAkUCAzBARJA/BAMjCQcHgwEAAOMFwwFtGgAAAgcw8AAEYAJLAuYGBQFgSgDlAYuEkAFWXgCgoKApUDAgNQCAaCEAABpvwgCgoKBVUDAgNQCAaCEAABo06YAYcTgzQGwgNQDgDhEAABpHawAY8TgfQDAgOgDADjEAABoAAAAAAAAAz3ASeQAAAwFkXvYCgP8TPwF/gB8AnwUuACAABwDCgQEA/xMXAS+AHwCfBVMAAgAJAG+7AAD/ExcBL4AfAJ8FKAACAAkAStUBAP8OFwEvgB8ANwSGAAIACQCvlAEA/wk/AX+AHwCfBToAAgAEAAAAAAAAAAAAAAAAAAAAAAAAACqQ";
+  in {
+    enable = true;   
+    script = ''    
+      sleep 3
+      echo ${edid} | base64 -d > /sys/kernel/debug/dri/1/DP-1/edid_override
+      echo 1 >/sys/kernel/debug/dri/1/DP-1/trigger_hotplug
+    '';
+    wantedBy = [ "graphical.target" ];
+  };   
+}
+```

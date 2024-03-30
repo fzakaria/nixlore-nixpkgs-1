@@ -1,23 +1,21 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Reformat all nix blocks in markdown files
-Date: Sat, 30 Mar 2024 15:49:32 +0000
-Message-ID: <299694.c2028155267@nixpkgs.nixlore.dev>
-In-Reply-To: <299694@nixpkgs.nixlore.dev>
-References: <299694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: migrate trivial files to doc-comment format
+Date: Sat, 30 Mar 2024 16:17:33 +0000
+Message-ID: <299986.c2028207056@nixpkgs.nixlore.dev>
+In-Reply-To: <299986@nixpkgs.nixlore.dev>
+References: <299986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299694#issuecomment-2028155267
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299986#issuecomment-2028207056
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> how well that would work tbh. I checked and I see bloc
+doc comments can be useful, but i would also like to note a few things:
+1. overuse of individual function doc comments can lead to lower quality documentation that never explains the operation of the library as a whole
+2. markdown-formatted doc comments are harder for editors to perform syntax highlighting on than external markdown documentation
 
-Right seems rather complicated to somehow parse those example since they are all different and cannot be parsed into an AST. Without a proper convention.
+i think the best approach is to have doc comments be *supplemental* to the existing nix manual, instead of replacing it.
 
-We need to introduce a good convention for those examples before we try to parse them.
-
-One idea. Since nix doesn't use the fat arrow `=>` we could split the example there and see if the head is parseable.
-
-Since this `=>` is already kind of established. One difficulty is that we would need some context awareness to make sure `=>` comes after the expression. (Means we have to custom build our own nix example parser :smile:  )
+additionally, you seem to have turned a few file-header comments into doc comments, and it's not clear how or if these should be rendered into the manual (probably not, since they mostly explain implementation details)

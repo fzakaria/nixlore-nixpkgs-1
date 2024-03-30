@@ -1,56 +1,64 @@
-From: "Lena" <126529524+acuteenvy@users.noreply.github.com>
+From: "stefanidzedev" <stefanidzedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helix: 23.10 -> 24.03
-Date: Sat, 30 Mar 2024 14:49:34 +0000
-Message-ID: <300251.patch.1a0acec61c41@nixpkgs.nixlore.dev>
-In-Reply-To: <300251@nixpkgs.nixlore.dev>
-References: <300251@nixpkgs.nixlore.dev>
+Subject: Build failure: Authy
+Date: Sat, 30 Mar 2024 14:52:50 +0000
+Message-ID: <300252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300251/commits/1a0acec61c41714d9b8b680f2321deb448cc0687
-X-GitHub-Login: acuteenvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300252
+X-GitHub-Login: stefanidzedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/helix/default.nix | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
-index 323218f9437b..698b4f8a1b16 100644
---- a/pkgs/applications/editors/helix/default.nix
-+++ b/pkgs/applications/editors/helix/default.nix
-@@ -1,29 +1,18 @@
--{ fetchpatch, fetchzip, lib, rustPlatform, git, installShellFiles, makeWrapper }:
-+{ fetchzip, lib, rustPlatform, git, installShellFiles, makeWrapper }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "helix";
--  version = "23.10";
-+  version = "24.03";
- 
-   # This release tarball includes source code for the tree-sitter grammars,
-   # which is not ordinarily part of the repository.
-   src = fetchzip {
-     url = "https://github.com/helix-editor/helix/releases/download/${version}/helix-${version}-source.tar.xz";
--    hash = "sha256-PH4n+zm5ShwOrzzQm0Sn8b8JzAW/CF8UzzKZYE3e2WA=";
-+    hash = "sha256-1myVGFBwdLguZDPo1jrth/q2i5rn5R2+BVKIkCCUalc=";
-     stripRoot = false;
-   };
- 
--  patches = [
--    # Fixes implicit int error in rescript grammar when building with clang 16.
--    # https://github.com/nkrkv/tree-sitter-rescript/pull/227.
--    (fetchpatch {
--      url = "https://github.com/nkrkv/tree-sitter-rescript/commit/ea93cbf7d9c52f925ed296b4714737e8088f3a19.patch";
--      hash = "sha256-gpGPiy+yEs+dMJEnE5O3WC7iSB/6PLJYBYRcdTx//+o=";
--      extraPrefix = "runtime/grammars/sources/rescript/";
--      stripLen = 1;
--    })
--  ];
--
--  cargoHash = "sha256-B8RO6BADDbPchowSfNVgviGvVgH23iF42DdhEBKBQzs=";
-+  cargoHash = "sha256-THzPUVcmboVJHu3rJ6rev3GrkNilZRMlitCx7M1+HBE=";
- 
-   nativeBuildInputs = [ git installShellFiles makeWrapper ];
- 
+Steps to reproduce the behavior:
+1. build *Authy*, stable or unstable channel
+
+### Build log
+
+```console
+building '/nix/store/j7v7md0cp58li621jd36qk0f1xnkhzw2-H8ZpNgIoPyvmkgxOWw5MSzsXK1wRZiHn_21.snap.drv'...
+
+trying https://api.snapcraft.io/api/v1/snaps/download/H8ZpNgIoPyvmkgxOWw5MSzsXK1wRZiHn_21.snap
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0   205    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download H8ZpNgIoPyvmkgxOWw5MSzsXK1wRZiHn_21.snap from any mirror
+error: builder for '/nix/store/j7v7md0cp58li621jd36qk0f1xnkhzw2-H8ZpNgIoPyvmkgxOWw5MSzsXK1wRZiHn_21.snap.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/kvlivs4myj4pwbifpl2qbmsx8l2brlym-authy-2.4.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/lymka0ll326k2ndisknyyh1hp8iagknd-user-environment.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/24q0x4gr5ikypwjs20h6099ilpc74l6x-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/adwwkvxi38hriz3pnqa6wgknxxkh51f5-nixos-system-nixos-23.11.5742.219951b495fc.drv' failed to build
+
+```
+
+### Additional context
+
+No additional context, seems like the package of one of the dependencies was taken off snap for some reason
+
+### Notify maintainers
+Could not run `nix eval` for some reason...
+
+### Metadata
+```console
+[stefanidze@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.5541.56528ee42526`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300252

@@ -1,17 +1,19 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Extensions.blackfire: 1.92.10 -> 1.92.13
-Date: Sat, 30 Mar 2024 17:58:16 +0000
-Message-ID: <300283.r1970034107@nixpkgs.nixlore.dev>
-In-Reply-To: <300283@nixpkgs.nixlore.dev>
-References: <300283@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Authy
+Date: Sat, 30 Mar 2024 18:00:17 +0000
+Message-ID: <300252.c2028390292@nixpkgs.nixlore.dev>
+In-Reply-To: <300252@nixpkgs.nixlore.dev>
+References: <300252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300283#pullrequestreview-1970034107
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300252#issuecomment-2028390292
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It seems that Twilio have deprecated the desktop apps. 
+[Their announcement](https://www.twilio.com/en-us/changelog/end-of-life--eol--of-twilio-authy-desktop-apps).
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Looking on [Snapcraft](https://snapcraft.io/search?q=authy) it seems that they have pulled the snap from Snapcraft.
+It also seems that the Flatpak has been removed. See [here](https://github.com/flathub/com.authy.Authy) and [here](https://flathub.org/apps/search?q=authy).

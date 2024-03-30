@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] copilot-cli: 1.33.2 -> 1.33.3
-Date: Sat, 30 Mar 2024 08:00:54 +0000
-Message-ID: <300189.patch.92dd0bf07b7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] cirrus-cli: 0.115.3 -> 0.116.0
+Date: Sat, 30 Mar 2024 08:00:55 +0000
+Message-ID: <300189.patch.9ccce7f4773c@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/92dd0bf07b7fdc01f50edcac9616110a8eb061cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/9ccce7f4773c29b9ce7776277247fc377f244207
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/copilot-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/continuous-integration/cirrus-cli/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/copilot-cli/default.nix b/pkgs/tools/admin/copilot-cli/default.nix
-index 4664c60694d3..505e44f3b3c1 100644
---- a/pkgs/tools/admin/copilot-cli/default.nix
-+++ b/pkgs/tools/admin/copilot-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
+index 8fc481e1f5ae..be2f7f75229a 100644
+--- a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
++++ b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
+@@ -6,13 +6,13 @@
  
  buildGoModule rec {
-   pname = "copilot-cli";
--  version = "1.33.2";
-+  version = "1.33.3";
+   pname = "cirrus-cli";
+-  version = "0.115.3";
++  version = "0.116.0";
  
    src = fetchFromGitHub {
-     owner = "aws";
+     owner = "cirruslabs";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-+1ri9l6ngNIMFYg+n0wDluqZ6/Zl3it4yPOBglk/0JU=";
-+    hash = "sha256-WPPEox4NKFsVUpLkXawCK2QFwW1BAFaxQ85elvrneHo=";
+-    sha256 = "sha256-kO2RgT5Y3fvayiYSFZsiHNwmOpIrNvNuD3BzbvhNRvg=";
++    sha256 = "sha256-cij6Yw8UEPDHsm9Oy809PWxfPpbCGXUFRALKFH80pqM=";
    };
  
--  vendorHash = "sha256-HoiBg32L+aRsdDXFOvwZFURV2RttLIGuOOjB8lcYGXU=";
-+  vendorHash = "sha256-tVZ8TxJ77Qy+wn+O0otjZ6/VoKkav4OhNKWcrLhudgU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   vendorHash = "sha256-tkKxg08uL1vlOyD/tpRLzjHpOVWOmYZxcq8B+Q7/3Zo=";

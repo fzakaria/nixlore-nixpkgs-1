@@ -1,50 +1,134 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] matrix-synapse-unwrapped: 1.102.0 -> 1.103.0
-Date: Sat, 30 Mar 2024 21:32:00 +0000
-Message-ID: <300325.patch.d3aada61e199@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] joshuto: migrate to by-name
+Date: Sat, 30 Mar 2024 21:32:01 +0000
+Message-ID: <300325.patch.39c925f9bda9@nixpkgs.nixlore.dev>
 In-Reply-To: <300325@nixpkgs.nixlore.dev>
 References: <300325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/d3aada61e199a7461b663dc14cf699e58e4c146f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/39c925f9bda931e5099307af9411cc2923a6c223
 X-GitHub-Login: florentinl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.103.0
-
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
-(cherry picked from commit 77e418f4cb3bef4de46b7c51530767a98f7d1941)
+(cherry picked from commit f2e13524e85a93331109b1ab0051bce57c48ac2f)
 ---
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../file-managers/joshuto/default.nix         | 43 -------------------
+ pkgs/by-name/jo/joshuto/package.nix           | 43 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 43 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/file-managers/joshuto/default.nix
+ create mode 100644 pkgs/by-name/jo/joshuto/package.nix
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 2370dbc94349..7e2944a5f70a 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.102.0";
-+  version = "1.103.0";
-   format = "pyproject";
+diff --git a/pkgs/applications/file-managers/joshuto/default.nix b/pkgs/applications/file-managers/joshuto/default.nix
+deleted file mode 100644
+index f2bb67292306..000000000000
+--- a/pkgs/applications/file-managers/joshuto/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, installShellFiles
+-, stdenv
+-, darwin
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "joshuto";
+-  version = "0.9.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "kamiyaa";
+-    repo = "joshuto";
+-    rev = "v${version}";
+-    hash = "sha256-d2r8xPGnH/299wjEijilgqy3u/xJgtRmwzJdHt0sA+o=";
+-  };
+-
+-  cargoHash = "sha256-amgqoL7NYfl3WzTtgvDoBX46rsL9248rbCis6MHVQhE=";
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.Foundation
+-  ];
+-
+-  postInstall = ''
+-    installShellCompletion --cmd joshuto \
+-      --bash <($out/bin/joshuto completions bash) \
+-      --zsh <($out/bin/joshuto completions zsh) \
+-      --fish <($out/bin/joshuto completions fish)
+-  '';
+-
+-  meta = with lib; {
+-    description = "Ranger-like terminal file manager written in Rust";
+-    homepage = "https://github.com/kamiyaa/joshuto";
+-    changelog = "https://github.com/kamiyaa/joshuto/releases/tag/${src.rev}";
+-    license = licenses.lgpl3Only;
+-    maintainers = with maintainers; [ figsoda totoroot xrelkd ];
+-    mainProgram = "joshuto";
+-  };
+-}
+diff --git a/pkgs/by-name/jo/joshuto/package.nix b/pkgs/by-name/jo/joshuto/package.nix
+new file mode 100644
+index 000000000000..f2bb67292306
+--- /dev/null
++++ b/pkgs/by-name/jo/joshuto/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "joshuto";
++  version = "0.9.6";
++
++  src = fetchFromGitHub {
++    owner = "kamiyaa";
++    repo = "joshuto";
++    rev = "v${version}";
++    hash = "sha256-d2r8xPGnH/299wjEijilgqy3u/xJgtRmwzJdHt0sA+o=";
++  };
++
++  cargoHash = "sha256-amgqoL7NYfl3WzTtgvDoBX46rsL9248rbCis6MHVQhE=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Foundation
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd joshuto \
++      --bash <($out/bin/joshuto completions bash) \
++      --zsh <($out/bin/joshuto completions zsh) \
++      --fish <($out/bin/joshuto completions fish)
++  '';
++
++  meta = with lib; {
++    description = "Ranger-like terminal file manager written in Rust";
++    homepage = "https://github.com/kamiyaa/joshuto";
++    changelog = "https://github.com/kamiyaa/joshuto/releases/tag/${src.rev}";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ figsoda totoroot xrelkd ];
++    mainProgram = "joshuto";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3d3e16c47205..c0812675ae6e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2949,8 +2949,6 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-RJsuvNqqUiiVw6uKkG81rqo1ZoszUHK4UIJh8MReFqo=";
-+    hash = "sha256-NwHX4pOM2PUf2MldaPTOzP9gOcTmILxM1Sx2HPkLBcw=";
-   };
+   felix-fm = callPackage ../applications/file-managers/felix-fm { };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-PoPJnSZ9QpcpVbqDMlqwgAqu0K8oornpihErLHXb6Gc=";
-+    hash = "sha256-AyV0JPPJkJ4jdaw0FUXPqGF3Qkce1+RK70FkXAw+bLA=";
-   };
+-  joshuto = callPackage ../applications/file-managers/joshuto { };
+-
+   krusader = libsForQt5.callPackage ../applications/file-managers/krusader { };
  
-   postPatch = ''
+   lesscpy = callPackage ../development/compilers/lesscpy { };

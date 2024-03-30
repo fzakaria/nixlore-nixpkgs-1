@@ -1,19 +1,23 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add buildDubPackage and dub-to-nix for building dub based packages
-Date: Sat, 30 Mar 2024 15:48:29 +0000
-Message-ID: <299618.c2028153124@nixpkgs.nixlore.dev>
-In-Reply-To: <299618@nixpkgs.nixlore.dev>
-References: <299618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Reformat all nix blocks in markdown files
+Date: Sat, 30 Mar 2024 15:49:32 +0000
+Message-ID: <299694.c2028155267@nixpkgs.nixlore.dev>
+In-Reply-To: <299694@nixpkgs.nixlore.dev>
+References: <299694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618#issuecomment-2028153124
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299694#issuecomment-2028155267
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is there a way to tell dub to respect $NIX_BUILD_CORES ?
+> how well that would work tbh. I checked and I see bloc
 
-there is `--build-mode=singleFile --parallel` which will separate the workload onto multiple cores, however we can't specify the exact number of cores.
+Right seems rather complicated to somehow parse those example since they are all different and cannot be parsed into an AST. Without a proper convention.
 
-Edit: after testing, it doesn't really make a difference, or just makes it worse (at least for me). If people really want to use this, they can just use `dubFlags`
+We need to introduce a good convention for those examples before we try to parse them.
+
+One idea. Since nix doesn't use the fat arrow `=>` we could split the example there and see if the head is parseable.
+
+Since this `=>` is already kind of established. One difficulty is that we would need some context awareness to make sure `=>` comes after the expression. (Means we have to custom build our own nix example parser :smile:  )

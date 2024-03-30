@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.49.1 -> 0.49.2
-Date: Sat, 30 Mar 2024 22:10:29 +0000
-Message-ID: <300334.patch.88eccbda808b@nixpkgs.nixlore.dev>
-In-Reply-To: <300334@nixpkgs.nixlore.dev>
-References: <300334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rocmPackages_5.mivisionx: fix build
+Date: Sat, 30 Mar 2024 22:12:18 +0000
+Message-ID: <300257.c2028481039@nixpkgs.nixlore.dev>
+In-Reply-To: <300257@nixpkgs.nixlore.dev>
+References: <300257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300334/commits/88eccbda808b5786372447484ebfc9137dd2dfcf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300257#issuecomment-2028481039
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I decided to apply the same fixes to ROCm 6.0, because it looks like that will prevent duplicate work in the future. It seems to be the overall better option, even if I did not test those changes there.
 
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index d35d0e6c259d..c75b4854daa5 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.49.1";
-+  version = "0.49.2";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${version}/metabase.jar";
--    hash = "sha256-oyh25h59udfwuLqZJ4ngGYL+tup9GEWgegcTNb0PeHE=";
-+    hash = "sha256-PmfzYPnfIFX92I0tnXJoZa3EdOF7EFo5bc0T9bo4bS0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Result of `nixpkgs-review pr 300257` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages marked as broken and skipped:
+
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+
+  3 packages built:
+
+- rocmPackages_5.mivisionx (rocmPackages_5.mivisionx-hip)
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-opencl

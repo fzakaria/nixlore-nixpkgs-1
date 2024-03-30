@@ -1,29 +1,58 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lens: 6.5.2 (2023.5.310801) -> 2024.3.191333 & refactor
-Date: Sat, 30 Mar 2024 20:34:08 +0000
-Message-ID: <300154.rc1545493231@nixpkgs.nixlore.dev>
-In-Reply-To: <300154.patch.37f758195529@nixpkgs.nixlore.dev>
-References: <300154@nixpkgs.nixlore.dev> <300154.patch.37f758195529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.11] cimg: 3.3.1 -> 3.3.3
+Date: Sat, 30 Mar 2024 20:36:22 +0000
+Message-ID: <300303.c2028463592@nixpkgs.nixlore.dev>
+In-Reply-To: <300303@nixpkgs.nixlore.dev>
+References: <300303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300154#discussion_r1545493231
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300303#issuecomment-2028463592
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/lens/default.nix b/pkgs/applications/networking/cluster/lens/default.nix
-> @@ -1,5 +1,41 @@
-> [...]
-> +    aarch64-darwin = {
-> +      url = "https://api.k8slens.dev/binaries/Lens-${version}-latest-arm64.dmg";
-> +      hash = "sha256-hhd8MnwKWpvG7UebkeEoztS45SJVnpvvJ9Zy+y5swik=";
-> +    };
-> +  };
-> +
-> +  src = fetchurl {
-> +    inherit (sources.${stdenv.system}) url hash;
+nixpkgs-review is happy on Linux x86_64 and aarch64, no new failures.
 
-```suggestion
-    inherit (sources.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}")) url hash;
-```
+Result of `nixpkgs-review pr 300303` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- openroad
+
+  14 packages built:
+
+- cimg
+- cimg.doc
+- darktable
+- gimp-with-plugins
+- gimpPlugins.gmic
+- gmic
+- gmic-qt
+- gmic.dev
+- gmic.lib
+- gmic.man
+- imgcat
+- osm2pgsql
+- phash
+- photoprism
+
+Result of `nixpkgs-review pr 300303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  15 packages built:
+
+- cimg
+- cimg.doc
+- darktable
+- gimp-with-plugins
+- gimpPlugins.gmic
+- gmic
+- gmic-qt
+- gmic.dev
+- gmic.lib
+- gmic.man
+- imgcat
+- openroad
+- osm2pgsql
+- phash
+- photoprism

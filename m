@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma-dp: 2.6.2 -> 2.6.3
-Date: Sat, 30 Mar 2024 02:26:39 +0000
-Message-ID: <300149.patch.3af083202c6d@nixpkgs.nixlore.dev>
-In-Reply-To: <300149@nixpkgs.nixlore.dev>
-References: <300149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.gflanguages: 0.5.13 -> 5.0.4"
+Date: Sat, 30 Mar 2024 02:33:15 +0000
+Message-ID: <300144.c2027885015@nixpkgs.nixlore.dev>
+In-Reply-To: <300144@nixpkgs.nixlore.dev>
+References: <300144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300149/commits/3af083202c6dab1a96459e7f891dab746f20c87b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300144#issuecomment-2027885015
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index 865bc27f8b63..d8da50b9f524 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -15,17 +15,17 @@
- 
- buildGoModule rec {
-   inherit pname;
--  version = "2.6.2";
-+  version = "2.6.3";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     rev = version;
--    hash = "sha256-BYnrDB86O2I1DliHpDU65dDbGVmzBhfus4cgb2HpPQ4=";
-+    hash = "sha256-m/mCnX/VFUPd3+DY+7znes55myIiJ8+T51NPcgWOiZc=";
-   };
- 
--  vendorHash = "sha256-p3r0LXqv7X7OyDIlZKfe964fD+E+5lmrToP4rqborlo=";
-+  vendorHash = "sha256-otrm8avM35/8WqjSO8V8hMAzsh51unyrMVDv4321xoY=";
- 
-   # no test files
-   doCheck = false;
+I think `nixpkgs-review` will fail on this PR, because `fontbakery` and its chain of Python dependencies are broken on master right now, for various different reasons. I'm looking at that but will send separate PRs for those breakages.

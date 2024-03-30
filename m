@@ -1,15 +1,17 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: space-cadet-pinball
-Date: Sat, 30 Mar 2024 16:24:24 +0000
-Message-ID: <299092.c2028220345@nixpkgs.nixlore.dev>
-In-Reply-To: <299092@nixpkgs.nixlore.dev>
-References: <299092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] validator-nu: fix version output and modernize package
+Date: Sat, 30 Mar 2024 16:59:52 +0000
+Message-ID: <299207.c2028287154@nixpkgs.nixlore.dev>
+In-Reply-To: <299207@nixpkgs.nixlore.dev>
+References: <299207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299092#issuecomment-2028220345
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299207#issuecomment-2028287154
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/297929
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1566

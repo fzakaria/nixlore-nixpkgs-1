@@ -1,38 +1,46 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] lxqt.pavucontrol-qt: 1.4.0 -> 2.0.0
-Date: Sat, 30 Mar 2024 08:00:18 +0000
-Message-ID: <300189.patch.9a95665f978d@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] lxqt.pcmanfm-qt: 1.4.1 -> 2.0.0
+Date: Sat, 30 Mar 2024 08:00:19 +0000
+Message-ID: <300189.patch.9ece7dd09791@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/9a95665f978dc3aed24c4cc6365ef7aa9bcff7a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/9ece7dd097914b83be86b09f8955191e0b5903bb
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/pavucontrol-qt/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/desktops/lxqt/pcmanfm-qt/default.nix | 30 +++++++++++++----------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-index 6703ed1154fc..1ddb787309ee 100644
---- a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-+++ b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-@@ -1,24 +1,26 @@
+diff --git a/pkgs/desktops/lxqt/pcmanfm-qt/default.nix b/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
+index 3d8efb1e9f0a..466c365d2c3b 100644
+--- a/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/pcmanfm-qt/default.nix
+@@ -1,29 +1,31 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
 -, pkg-config
--, lxqt-build-tools
- , libpulseaudio
-+, lxqt-build-tools
++, layer-shell-qt
+ , libexif
++, libfm-qt
+ , lxqt-build-tools
+ , lxqt-menu-data
++, menu-cache
 +, pkg-config
  , qtbase
- , qttools
+-, qttools
+-, qtx11extras
+ , qtimageformats
+-, libfm-qt
+-, menu-cache
++, qttools
 +, qtwayland
 +, wrapQtAppsHook
  , gitUpdater
@@ -40,20 +48,20 @@ index 6703ed1154fc..1ddb787309ee 100644
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "pavucontrol-qt";
--  version = "1.4.0";
+   pname = "pcmanfm-qt";
+-  version = "1.4.1";
 +  version = "2.0.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-eNhoqY1pak96x0xCypvgHmgCYjw4CYH8ABtWjIZrD3w=";
-+    hash = "sha256-dhFVVqJIX40oiHCcnG1166RsllXtfaO7MqM6ZNizjQQ=";
+-    hash = "sha256-Z3OivGlUZQVoeMWn8ZBvhajH5hrvVMIsjGKcrx5FkEE=";
++    hash = "sha256-PyCtcn+QHwX/iy85A3y7Phf8ogdSRrwtXrJYGxrjyLM=";
    };
  
    nativeBuildInputs = [
-@@ -26,11 +28,13 @@ mkDerivation rec {
+@@ -31,22 +33,24 @@ mkDerivation rec {
      pkg-config
      lxqt-build-tools
      qttools
@@ -61,10 +69,24 @@ index 6703ed1154fc..1ddb787309ee 100644
    ];
  
    buildInputs = [
--    qtbase
-     libpulseaudio
-+    qtbase
++    layer-shell-qt
+     libexif
++    libfm-qt
+     lxqt-menu-data
++    menu-cache
+     qtbase
+-    qtx11extras
+     qtimageformats # add-on module to support more image file formats
+-    libfm-qt
+-    menu-cache
 +    qtwayland
    ];
  
    passthru.updateScript = gitUpdater { };
+ 
+   postPatch = ''
+-    substituteInPlace config/pcmanfm-qt/lxqt/settings.conf.in --replace @LXQT_SHARE_DIR@ /run/current-system/sw/share/lxqt
++    substituteInPlace config/pcmanfm-qt/lxqt/settings.conf.in --replace-fail @LXQT_SHARE_DIR@ /run/current-system/sw/share/lxqt
+   '';
+ 
+   meta = with lib; {

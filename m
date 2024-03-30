@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/83] python311Packages.plaid-python: 19.0.0 -> 20.0.1
-Date: Sat, 30 Mar 2024 19:25:41 +0000
-Message-ID: <300311.patch.ebf891bbec50@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/83] pupdate: 3.9.0 -> 3.9.1
+Date: Sat, 30 Mar 2024 19:25:42 +0000
+Message-ID: <300311.patch.359a1f3c8943@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/ebf891bbec50892e43f630d74cf6692b1a495fb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/359a1f3c89431034ca962b17258929577896e6d9
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plaid-python/default.nix | 4 ++--
+ pkgs/by-name/pu/pupdate/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plaid-python/default.nix b/pkgs/development/python-modules/plaid-python/default.nix
-index a49adbc2acbf..dfc981b615e6 100644
---- a/pkgs/development/python-modules/plaid-python/default.nix
-+++ b/pkgs/development/python-modules/plaid-python/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/pu/pupdate/package.nix b/pkgs/by-name/pu/pupdate/package.nix
+index b9671c7bc930..0e8ae1565418 100644
+--- a/pkgs/by-name/pu/pupdate/package.nix
++++ b/pkgs/by-name/pu/pupdate/package.nix
+@@ -12,13 +12,13 @@
  
- buildPythonPackage rec {
-   pname = "plaid-python";
--  version = "19.0.0";
-+  version = "20.0.1";
-   format = "setuptools";
+ buildDotnetModule rec {
+   pname = "pupdate";
+-  version = "3.9.0";
++  version = "3.9.1";
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mwWE5AZjqoUkPzyvuARotcRU2mKnqkoBh6priXLzE/I=";
-+    hash = "sha256-TSydetm05gELugfRr6IGEfSrDhCOHzm73BTqbGkAXpk=";
+   src = fetchFromGitHub {
+     owner = "mattpannella";
+     repo = "${pname}";
+     rev = "${version}";
+-    hash = "sha256-T37zIYtfnoNJ/aHMfqKIx/zj6mqmY/3sN3LmxJglxHM=";
++    hash = "sha256-3Bts/jTyivZ+ch7UjFo3oGVRmVK2QhCYh8NkeQhDYDY=";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [

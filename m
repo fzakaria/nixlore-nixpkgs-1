@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/83] avalanchego: 1.11.2 -> 1.11.3
-Date: Sat, 30 Mar 2024 19:26:24 +0000
-Message-ID: <300311.patch.19e5a121bbde@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/83] mendeley: 2.110.2 -> 2.111.0
+Date: Sat, 30 Mar 2024 19:26:25 +0000
+Message-ID: <300311.patch.528e0ab5e71f@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/19e5a121bbdef36db1f5e082c6fddd92b070030e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/528e0ab5e71ffa84a38265eccfa1407fa33aa948
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/avalanchego/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/office/mendeley/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
-index 83ca257a98b1..d06ced1189ee 100644
---- a/pkgs/applications/networking/avalanchego/default.nix
-+++ b/pkgs/applications/networking/avalanchego/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
+index 2808dd14e2c6..03eee188ac56 100644
+--- a/pkgs/applications/office/mendeley/default.nix
++++ b/pkgs/applications/office/mendeley/default.nix
+@@ -7,13 +7,13 @@
  
- buildGoModule rec {
-   pname = "avalanchego";
--  version = "1.11.2";
-+  version = "1.11.3";
+ let
+   pname = "mendeley";
+-  version = "2.110.2";
++  version = "2.111.0";
  
-   src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-E75lqQkaCub/WpxvVHB5YP1E1ygjUURJ1VWrjvcV96o=";
-+    hash = "sha256-VeszkBExveXmajnVLHDp9Fc9xngnUKBbVY55L260rds=";
+   executableName = "${pname}-reference-manager";
+ 
+   src = fetchurl {
+     url = "https://static.mendeley.com/bin/desktop/mendeley-reference-manager-${version}-x86_64.AppImage";
+-    hash = "sha256-AJNNCPEwLAO1+Zub6Yyad5Zcsl35zf4dEboyGE9wSX8=";
++    hash = "sha256-tN76RKHETTMkJ239I6+a36RPTuWqYlCSs+tEP+BcB+M=";
    };
  
--  vendorHash = "sha256-Xrr4QE0FN6sII4xOjPbhwBlNgEwOlogKRNStjrjH7H0=";
-+  vendorHash = "sha256-8K8loSdeISkA06LBkZgro+mEbQEZY1sdzplq7IKZ4kI=";
-   # go mod vendor has a bug, see: https://github.com/golang/go/issues/57529
-   proxyVendor = true;
- 
+   appimageContents = appimageTools.extractType2 {

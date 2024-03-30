@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glasskube: 0.0.4 -> 0.1.0
-Date: Sat, 30 Mar 2024 18:31:00 +0000
-Message-ID: <297884.c2028435744@nixpkgs.nixlore.dev>
-In-Reply-To: <297884@nixpkgs.nixlore.dev>
-References: <297884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] saunafs: init at 4.0.1
+Date: Sat, 30 Mar 2024 18:58:07 +0000
+Message-ID: <297811.rc1545478979@nixpkgs.nixlore.dev>
+In-Reply-To: <297811.rc1545462114@nixpkgs.nixlore.dev>
+References: <297811@nixpkgs.nixlore.dev> <297811.rc1545462114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297884#issuecomment-2028435744
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297811#discussion_r1545478979
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297884` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/sa/saunafs/package.nix b/pkgs/by-name/sa/saunafs/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    (boost175.override { stdenv = gcc11Stdenv; })
+> +    (yaml-cpp.override { stdenv = gcc11Stdenv; })
 
-  1 package built:
-
-- glasskube
+Because of `gcc11Stdenv.mkDerivation`, without overriding stdenv, linking errors will be thrown

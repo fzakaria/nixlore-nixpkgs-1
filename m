@@ -1,19 +1,16 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 12.80 -> 12.82
-Date: Sat, 30 Mar 2024 21:16:20 +0000
-Message-ID: <299728.r1970059288@nixpkgs.nixlore.dev>
-In-Reply-To: <299728@nixpkgs.nixlore.dev>
-References: <299728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Reformat all nix blocks in markdown files
+Date: Sat, 30 Mar 2024 21:29:36 +0000
+Message-ID: <299694.c2028473196@nixpkgs.nixlore.dev>
+In-Reply-To: <299694@nixpkgs.nixlore.dev>
+References: <299694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299728#pullrequestreview-1970059288
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299694#issuecomment-2028473196
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I tested this on my x86_64 NixOS staging-next machine and I didn't observe issues with using exiftool to view EXIF data or strip GPS info.
-
-Reviewed-by: ivan <ivan@users.noreply.github.com>
+👍 That's what I was implying here. It left much room for interpretations ^^. 
+With the comment I wanted to express that this problem is way too complex to be solved with just this PR but i am totally agreeing in what direction this goes.

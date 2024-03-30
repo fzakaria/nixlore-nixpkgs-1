@@ -1,17 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upsun: init at 5.0.12
-Date: Sat, 30 Mar 2024 00:16:05 +0000
-Message-ID: <299451.c2027838640@nixpkgs.nixlore.dev>
-In-Reply-To: <299451@nixpkgs.nixlore.dev>
-References: <299451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry_mac: fix mainProgram name
+Date: Sat, 30 Mar 2024 02:01:46 +0000
+Message-ID: <299366.merged.1711764106@nixpkgs.nixlore.dev>
+In-Reply-To: <299366@nixpkgs.nixlore.dev>
+References: <299366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299451#issuecomment-2027838640
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299366
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reason for not building from source?
-
-also, if you are going to include a prebuilt binary, please set [`meta.sourceProvenance`](https://nixos.org/manual/nixpkgs/unstable/#sec-meta-sourceProvenance) appropriately.
+Merged into master as d5766175de1b5b0e09f7d25c0d552fe4ee617a91.

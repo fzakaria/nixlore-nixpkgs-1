@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet: add feature bands
-Date: Sat, 30 Mar 2024 16:34:42 +0000
-Message-ID: <299822.c2028238189@nixpkgs.nixlore.dev>
-In-Reply-To: <299822@nixpkgs.nixlore.dev>
-References: <299822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
+Date: Sat, 30 Mar 2024 16:36:07 +0000
+Message-ID: <300028.c2028240695@nixpkgs.nixlore.dev>
+In-Reply-To: <300028@nixpkgs.nixlore.dev>
+References: <300028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299822#issuecomment-2028238189
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2028240695
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@konradmalik could you take a look at the `roslyn-ls` change here?  It should allow it to be built on new SDKs without deps changing.
+Might be better to raise a separate issue for an extended discussion of rapidly hotfixing when many rebuilds are involved.
+
+As far as I know this revert was out of precaution but there's not a rush to jump to it because the nix build of liblzma didn't have the backdoor injected. There's more discussion in https://discourse.nixos.org/t/cve-2024-3094-malicious-code-in-xz-5-6-0-and-5-6-1-tarballs/42405?u=lun and there was some on matrix earlier.

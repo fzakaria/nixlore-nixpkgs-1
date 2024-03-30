@@ -1,19 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: HEMTT
-Date: Fri, 29 Mar 2024 18:57:35 +0000
-Message-ID: <299028.c2027613221@nixpkgs.nixlore.dev>
-In-Reply-To: <299028@nixpkgs.nixlore.dev>
-References: <299028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: 3.3.1 -> 3.3.5
+Date: Sat, 30 Mar 2024 13:22:02 +0000
+Message-ID: <299025.merged.1711804922@nixpkgs.nixlore.dev>
+In-Reply-To: <299025@nixpkgs.nixlore.dev>
+References: <299025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299028#issuecomment-2027613221
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299025
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone attempting this next:
-there is a cargo dependency, which tries to fetch itself from the internet
-https://github.com/acemod/arma3-wiki/blob/f59f5f2d7b0872feb01987ab777ae543b90af5c9/clients/rust/build.rs
-
-I don't know how to go about patching a cargo dependency, so I'm giving up on this.
+Merged into master as def9bae3ef88a3e29c0fdadb52b011d69d98e568.

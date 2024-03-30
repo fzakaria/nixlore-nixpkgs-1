@@ -1,41 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] renode-dts2repl: unstable-2024-03-12 -> unstable-2024-03-19
-Date: Sat, 30 Mar 2024 21:32:16 +0000
-Message-ID: <300325.patch.f60b03281247@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] renode: 1.14.0 -> 1.15.0
+Date: Sat, 30 Mar 2024 21:32:17 +0000
+Message-ID: <300325.patch.938de5149106@nixpkgs.nixlore.dev>
 In-Reply-To: <300325@nixpkgs.nixlore.dev>
 References: <300325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/f60b032812479e3be987dee8a3b25861b06696dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/938de5149106b9d95920a5a13e73b43de1753be5
 X-GitHub-Login: florentinl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22ed6e2804ae2cbcfb05e15be895dfa6e804afd6)
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
+(cherry picked from commit 4bb2a7c78500a5bc0874fbf420ff173fba88d1ad)
 ---
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/re/renode/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index 24736a889e51..8f277a02e220 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
+index 33646daac8c5..7ea55e0fff98 100644
+--- a/pkgs/by-name/re/renode/package.nix
++++ b/pkgs/by-name/re/renode/package.nix
+@@ -23,11 +23,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "renode";
+-  version = "1.14.0";
++  version = "1.15.0";
  
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "unstable-2024-03-12";
-+  version = "unstable-2024-03-19";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "eff98d616e3541e54ca783c84f598c9e348a76a8";
--    hash = "sha256-qNHj5WOSca04ceGeRNa60M6cH9/rRHLEF1YX75yYDO8=";
-+    rev = "dc4160a3a4c23aee846625ac9115fe2cbb91fe42";
-+    hash = "sha256-cy4XLKKiWqEvWWDHmj2bhp38pbtSxp+P92r7NxueAaE=";
+   src = fetchurl {
+-    url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
+-    hash = "sha256-1wfVHtCYc99ACz8m2XEg1R0nIDh9xP4ffV/vxeeEHxE=";
++    url = "https://github.com/renode/renode/releases/download/v${finalAttrs.version}/renode-${finalAttrs.version}.linux-portable.tar.gz";
++    hash = "sha256-w3HKYctW1LmiAse/27Y1Gmz9hDprQ1CK7+TXIexCrkg=";
    };
  
    nativeBuildInputs = [
+@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Virtual development framework for complex embedded systems";
+-    homepage = "https://renode.org";
++    homepage = "https://renode.io";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ otavio ];
+     platforms = [ "x86_64-linux" ];

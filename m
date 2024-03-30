@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma-experimental: 2.6.2 -> 2.6.3
+Subject: [PATCH 1/1] kuma-dp: 2.6.2 -> 2.6.3
 Date: Sat, 30 Mar 2024 02:26:39 +0000
-Message-ID: <300148.patch.568f9f82b438@nixpkgs.nixlore.dev>
-In-Reply-To: <300148@nixpkgs.nixlore.dev>
-References: <300148@nixpkgs.nixlore.dev>
+Message-ID: <300149.patch.3af083202c6d@nixpkgs.nixlore.dev>
+In-Reply-To: <300149@nixpkgs.nixlore.dev>
+References: <300149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300148/commits/568f9f82b438a68496e5a6bc200a7c8058386bc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300149/commits/3af083202c6dab1a96459e7f891dab746f20c87b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

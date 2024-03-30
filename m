@@ -1,74 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stevenewey" <stevenewey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.llama-index-*: updates
-Date: Sat, 30 Mar 2024 09:41:22 +0000
-Message-ID: <300190.c2027993619@nixpkgs.nixlore.dev>
-In-Reply-To: <300190@nixpkgs.nixlore.dev>
-References: <300190@nixpkgs.nixlore.dev>
+Subject: Re: Incus from unstable channel not starting
+Date: Sat, 30 Mar 2024 09:44:44 +0000
+Message-ID: <300081.c2027994298@nixpkgs.nixlore.dev>
+In-Reply-To: <300081@nixpkgs.nixlore.dev>
+References: <300081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300190#issuecomment-2027993619
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300081#issuecomment-2027994298
+X-GitHub-Login: stevenewey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300190` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I had the same issue, specifically running Incus from unstable on a 23.11 stable system. There was a recent change in #294548 that moves the runtime dependencies from the package to the module.
 
-  56 packages built:
+I worked around it on my system using the module from unstable...
 
-- python311Packages.llama-index
-- python311Packages.llama-index-agent-openai
-- python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-graph-stores-neo4j
-- python311Packages.llama-index-graph-stores-neo4j.dist
-- python311Packages.llama-index-llms-openai
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.llama-index-llms-openai.dist
-- python311Packages.llama-index-multi-modal-llms-openai
-- python311Packages.llama-index-multi-modal-llms-openai.dist
-- python311Packages.llama-index-program-openai
-- python311Packages.llama-index-program-openai.dist
-- python311Packages.llama-index-question-gen-openai
-- python311Packages.llama-index-question-gen-openai.dist
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python311Packages.llama-index-vector-stores-google
-- python311Packages.llama-index-vector-stores-google.dist
-- python311Packages.llama-index-vector-stores-postgres
-- python311Packages.llama-index-vector-stores-postgres.dist
-- python311Packages.llama-index-vector-stores-qdrant
-- python311Packages.llama-index-vector-stores-qdrant.dist
-- python311Packages.llama-index.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-agent-openai
-- python312Packages.llama-index-agent-openai.dist
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-program-openai
-- python312Packages.llama-index-program-openai.dist
-- python312Packages.llama-index-question-gen-openai
-- python312Packages.llama-index-question-gen-openai.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
+```nix
+{
+  # from my system's module in nixosConfiguration...
+
+  disabledModules = [ "virtualisation/incus.nix" ]; 
+
+  imports = [
+      "${inputs.nixpkgs-unstable}/nixos/modules/virtualisation/incus.nix" 
+  ];
+
+  # client package now separated...
+  virtualisation.incus.clientPackage = pkgs.unstable.incus.client; 
+
+}
+```
+
+I also needed #300060 for my VMs, which hasn't merged into unstable yet, so temporarily I've changed the import above to...
+```
+      "${inputs.nixpkgs-master}/nixos/modules/virtualisation/incus.nix" 
+```
+
+Hope that helps!

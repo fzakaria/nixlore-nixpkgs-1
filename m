@@ -1,40 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.llama-index-llms-openai: 0.1.13 -> 0.1.14
-Date: Sat, 30 Mar 2024 07:59:44 +0000
-Message-ID: <300190.patch.0a7244fda0a1@nixpkgs.nixlore.dev>
-In-Reply-To: <300190@nixpkgs.nixlore.dev>
-References: <300190@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] linux_xanmod: 6.6.27 -> 6.6.28
+Date: Sat, 30 Mar 2024 07:59:45 +0000
+Message-ID: <300189.patch.d05534ff8bec@nixpkgs.nixlore.dev>
+In-Reply-To: <300189@nixpkgs.nixlore.dev>
+References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300190/commits/0a7244fda0a10a25ec9da849aa3067918a7b1f0a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/d05534ff8becc97df5426cdf1afbee51bc7670cd
+X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-llms-openai/default.nix        | 4 ++--
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-index 24085ab77603..fbb23ae82bdc 100644
---- a/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-llms-openai";
--  version = "0.1.13";
-+  version = "0.1.14";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_llms_openai";
-     inherit version;
--    hash = "sha256-wP2TIlWsm/crawLDgR7rvzQxqnYDrqqzHIEVR/REsco=";
-+    hash = "sha256-frpmiCroT6QrGIlBI0uEJnxI5EnvIU9RF1bcrT+fC2I=";
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index c09f5c485e43..345868fc3712 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -6,8 +6,8 @@ let
+   # NOTE: When updating these, please also take a look at the changes done to
+   # kernel config in the xanmod version commit
+   ltsVariant = {
+-    version = "6.6.27";
+-    hash = "sha256-MYvt7QWRdUybbhva6B4MOYrwnJfuu/qvMlnaGKcO1Hw=";
++    version = "6.6.28";
++    hash = "sha256-0ld4pZIddfkGytxzqgC7AGD3gc2H9mhZbhpbFLD3G+s=";
+     variant = "lts";
    };
  
-   build-system = [

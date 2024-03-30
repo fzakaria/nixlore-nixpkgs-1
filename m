@@ -1,139 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dotnet: add feature bands
-Date: Sat, 30 Mar 2024 19:03:55 +0000
-Message-ID: <299822.c2028443821@nixpkgs.nixlore.dev>
-In-Reply-To: <299822@nixpkgs.nixlore.dev>
-References: <299822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: Enable debug-shell.service.
+Date: Sat, 30 Mar 2024 19:09:32 +0000
+Message-ID: <299717.r1970044958@nixpkgs.nixlore.dev>
+In-Reply-To: <299717@nixpkgs.nixlore.dev>
+References: <299717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299822#issuecomment-2028443821
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299717#pullrequestreview-1970044958
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Yeah, I saw the fancier (and weightier) package being added. I think it's worth it by default.
 
-- dotnet-outdated
-
-  117 packages built:
-
-- ArchiSteamFarm
-- BeatSaberModManager
-- alttpr-opentracker
-- am2rlauncher
-- audiobookshelf
-- avalonia-ilspy
-- azure-functions-core-tools
-- bicep
-- bililiverecorder
-- boogie
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- csharp-ls
-- csharpier
-- csharprepl
-- dafny
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-aspnetcore
-- dotnet-aspnetcore_7
-- dotnet-aspnetcore_8
-- dotnet-runtime
-- dotnet-runtime_7
-- dotnet-runtime_8
-- dotnet-sdk
-- dotnet-sdk_7
-- dotnet-sdk_8
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.artifacts
-- dotnetCorePackages.dotnet_8.sdk.packages
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.sdk_6_0_1xx
-- dotnetCorePackages.sdk_7_0_1xx
-- dotnetCorePackages.sdk_7_0_3xx
-- dotnetCorePackages.sdk_8_0_1xx
-- eventstore
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- git-credential-manager
-- github-runner
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- ilspycmd
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.rider
-- kavita
-- knossosnet
-- libation
-- lidarr
-- lubelogger
-- marksman
-- mqttmultimeter
-- msbuild
-- naps2
-- nbxplorer
-- netcoredbg
-- networkminer
-- nuget-to-nix
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- openutau
-- osu-lazer
-- parabolic
-- pbm
-- pinta
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- pupdate
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pythonnet
-- python311Packages.pythonnet.dist
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
-- python312Packages.pythonnet
-- python312Packages.pythonnet.dist
-- radarr
-- readarr
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- slskd
-- sonarr
-- space-station-14-launcher
-- technitium-dns-server
-- tone
-- torrentstream
-- vintagestory
-- wasabibackend
-- xivlauncher
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

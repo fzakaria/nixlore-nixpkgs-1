@@ -1,33 +1,29 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] stdenv: set repository as an empty list by default
-Date: Sat, 30 Mar 2024 17:50:16 +0000
-Message-ID: <300286.patch.6609a772d1ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] fetchbzr: set meta.repository attribute
+Date: Sat, 30 Mar 2024 17:50:17 +0000
+Message-ID: <300286.patch.e744d514a1c5@nixpkgs.nixlore.dev>
 In-Reply-To: <300286@nixpkgs.nixlore.dev>
 References: <300286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300286/commits/6609a772d1ef5eed0982ceddc07e079a55244921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300286/commits/e744d514a1c5dfd77778fe8a726897c0cfd86791
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/check-meta.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/build-support/fetchbzr/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index a8b43dbbfb4c..03c0488151e3 100644
---- a/pkgs/stdenv/generic/check-meta.nix
-+++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -465,6 +465,10 @@ let
-       # Let's have a clean always accessible version here.
-       name = attrs.name or "${attrs.pname}-${attrs.version}";
+diff --git a/pkgs/build-support/fetchbzr/default.nix b/pkgs/build-support/fetchbzr/default.nix
+index b7db9e9274da..94eed7c6eea3 100644
+--- a/pkgs/build-support/fetchbzr/default.nix
++++ b/pkgs/build-support/fetchbzr/default.nix
+@@ -12,4 +12,6 @@ stdenvNoCC.mkDerivation {
+   outputHash = sha256;
  
-+      # `repository` shall default to an empty list
+   inherit url rev;
 +
-+      repository = attrs.repository or [];
-+
-       # If the packager hasn't specified `outputsToInstall`, choose a default,
-       # which is the name of `p.bin or p.out or p` along with `p.man` when
-       # present.
++  meta.repository = [ url ];
+ }

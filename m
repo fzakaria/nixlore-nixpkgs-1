@@ -1,42 +1,23 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "zachary-sunforge" <zachary-sunforge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luau-lsp: init at 1.28.1
-Date: Sat, 30 Mar 2024 00:49:23 +0000
-Message-ID: <297426.rc1544983313@nixpkgs.nixlore.dev>
-In-Reply-To: <297426.patch.21ec21e58165@nixpkgs.nixlore.dev>
-References: <297426@nixpkgs.nixlore.dev> <297426.patch.21ec21e58165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] joshuto: 0.9.6 -> 0.9.8
+Date: Sat, 30 Mar 2024 04:31:41 +0000
+Message-ID: <297246.c2027911014@nixpkgs.nixlore.dev>
+In-Reply-To: <297246@nixpkgs.nixlore.dev>
+References: <297246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297426#discussion_r1544983313
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297246#issuecomment-2027911014
+X-GitHub-Login: zachary-sunforge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    mkdir build && cd build
-> +    cmake .. -DCMAKE_BUILD_TYPE=Release
-> +    cmake --build . --target Luau.LanguageServer.CLI --config Release
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp ./luau-lsp $out/bin/luau-lsp
+I am getting the same error as the x86_64-linux test shows when I try to update my system now.
 
-```suggestion
-    runHook preBuild
-    mkdir build && cd build
-    cmake .. -DCMAKE_BUILD_TYPE=Release
-    cmake --build . --target Luau.LanguageServer.CLI --config Release
-    runHook postBuild
-  '';
-
-  installPhase = ''
-    runHook preInstall
-    mkdir -p $out/bin
-    cp ./luau-lsp $out/bin/luau-lsp
-    runHook postInstall
 ```
-
-gotta run the phase hooks!
+       > error: package `clap_lex v0.7.0` cannot be built because it requires rustc 1.74 or newer, while the currently active rustc version is 1.73.0
+       > Either upgrade to rustc 1.74 or newer, or use
+       > cargo update -p clap_lex@0.7.0 --precise ver
+       > where `ver` is the latest version of `clap_lex` supporting rustc 1.73.0
+       For full logs, run 'nix log /nix/store/ymnzgsdc1wll20h98ni5lz06z83spf7d-joshuto-0.9.8.drv'.
+```

@@ -1,263 +1,47 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lxcfs: 5.0.4 -> 6.0.0
-Date: Sat, 30 Mar 2024 02:43:58 +0000
-Message-ID: <300151.patch.811965cd34f8@nixpkgs.nixlore.dev>
-In-Reply-To: <300151@nixpkgs.nixlore.dev>
-References: <300151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cowsql: 0.15.4 -> 0.15.6
+Date: Sat, 30 Mar 2024 02:53:52 +0000
+Message-ID: <300152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300151/commits/811965cd34f8878e6ad555a0c51ba73881c3acdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300152
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxcfs/no-spec.patch          | 24 ++++++++++++++++
- pkgs/by-name/lx/lxcfs/package.nix            | 13 ++++-----
- pkgs/by-name/lx/lxcfs/pidfd.patch            | 29 ++++++++++++++++++++
- pkgs/by-name/lx/lxcfs/skip-init.patch        | 12 ++++++++
- pkgs/os-specific/linux/lxcfs/no-spec.patch   | 24 ----------------
- pkgs/os-specific/linux/lxcfs/pidfd.patch     | 29 --------------------
- pkgs/os-specific/linux/lxcfs/skip-init.patch | 12 --------
- pkgs/top-level/all-packages.nix              |  1 -
- 8 files changed, 71 insertions(+), 73 deletions(-)
- create mode 100644 pkgs/by-name/lx/lxcfs/no-spec.patch
- create mode 100644 pkgs/by-name/lx/lxcfs/pidfd.patch
- create mode 100644 pkgs/by-name/lx/lxcfs/skip-init.patch
- delete mode 100644 pkgs/os-specific/linux/lxcfs/no-spec.patch
- delete mode 100644 pkgs/os-specific/linux/lxcfs/pidfd.patch
- delete mode 100644 pkgs/os-specific/linux/lxcfs/skip-init.patch
+## Description of changes
 
-diff --git a/pkgs/by-name/lx/lxcfs/no-spec.patch b/pkgs/by-name/lx/lxcfs/no-spec.patch
-new file mode 100644
-index 000000000000..ead4bfcf80f7
---- /dev/null
-+++ b/pkgs/by-name/lx/lxcfs/no-spec.patch
-@@ -0,0 +1,24 @@
-+diff --git a/meson.build b/meson.build
-+index a0289ad..93fc61a 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -253,19 +253,6 @@ if want_tests == true
-+         c_args: '-DRELOADTEST -DDEBUG')
-+ endif
-+ 
-+-# RPM spec.
-+-lxcfs_spec = custom_target(
-+-    'lxcfs.spec',
-+-    build_by_default: true,
-+-    input: 'lxcfs.spec.in',
-+-    output: 'lxcfs.spec',
-+-    command: [
-+-        meson_render_jinja2,
-+-        config_h,
-+-        '@INPUT@',
-+-        '@OUTPUT@',
-+-    ])
-+-
-+ # Man pages
-+ if want_docs == true
-+     help2man = find_program('help2man')
-diff --git a/pkgs/by-name/lx/lxcfs/package.nix b/pkgs/by-name/lx/lxcfs/package.nix
-index 07dec2a8dc8f..67562ddc7baa 100644
---- a/pkgs/by-name/lx/lxcfs/package.nix
-+++ b/pkgs/by-name/lx/lxcfs/package.nix
-@@ -7,6 +7,7 @@
-   makeWrapper,
-   meson,
-   ninja,
-+  nix-update-script,
-   nixosTests,
-   pkg-config,
-   python3,
-@@ -15,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lxcfs";
--  version = "5.0.4";
-+  version = "6.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "lxc";
-     repo = "lxcfs";
--    rev = "lxcfs-${version}";
--    sha256 = "sha256-vusxbFV7cnQVBOOo7E+fSyaE63f5QiE2xZhYavc8jJU=";
-+    rev = "v${version}";
-+    sha256 = "sha256-Mx2ZTul3hUEL9SloYSOh+MGoc2QmZg88MTsfIOvaIZU=";
-   };
- 
-   patches = [
-@@ -35,7 +36,6 @@ stdenv.mkDerivation rec {
-     ./pidfd.patch
-   ];
- 
--
-   nativeBuildInputs = [
-     meson
-     help2man
-@@ -60,14 +60,13 @@ stdenv.mkDerivation rec {
-     patchelf --set-rpath "$(patchelf --print-rpath "$out/bin/lxcfs"):$out/lib" "$out/bin/lxcfs"
-   '';
- 
--  passthru.tests = {
--    incus-container-old-init = nixosTests.incus.container-old-init;
--    incus-container-new-init = nixosTests.incus.container-new-init;
-   passthru = {
-     tests = {
-       incus-container-legacy-init = nixosTests.incus.container-legacy-init;
-       incus-container-systemd-init = nixosTests.incus.container-systemd-init;
-     };
-+
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/lx/lxcfs/pidfd.patch b/pkgs/by-name/lx/lxcfs/pidfd.patch
-new file mode 100644
-index 000000000000..3d9b6faa57f9
---- /dev/null
-+++ b/pkgs/by-name/lx/lxcfs/pidfd.patch
-@@ -0,0 +1,29 @@
-+diff --git a/meson.build b/meson.build
-+index a0289ad..211b01b 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -134,11 +134,13 @@ foreach ident: [
-+      '''#include <stdlib.h>
-+         #include <unistd.h>
-+         #include <signal.h>
-++        #include <sys/pidfd.h>
-+         #include <sys/wait.h>'''],
-+     ['pidfd_open',
-+      '''#include <stdlib.h>
-+         #include <unistd.h>
-+         #include <signal.h>
-++        #include <sys/pidfd.h>
-+         #include <sys/wait.h>'''],
-+ ]
-+     have = cc.has_function(ident[0], prefix: ident[1], args: '-D_GNU_SOURCE')
-+diff --git a/src/bindings.c b/src/bindings.c
-+index 13259c1..e760330 100644
-+--- a/src/bindings.c
-++++ b/src/bindings.c
-+@@ -1,5 +1,6 @@
-+ /* SPDX-License-Identifier: LGPL-2.1+ */
-+ 
-++#include <sys/pidfd.h>
-+ #include "config.h"
-+ 
-+ #include <dirent.h>
-diff --git a/pkgs/by-name/lx/lxcfs/skip-init.patch b/pkgs/by-name/lx/lxcfs/skip-init.patch
-new file mode 100644
-index 000000000000..6e7cdc90d706
---- /dev/null
-+++ b/pkgs/by-name/lx/lxcfs/skip-init.patch
-@@ -0,0 +1,12 @@
-+diff --git a/meson.build b/meson.build
-+index a0289ad..10c0a28 100644
-+--- a/meson.build
-++++ b/meson.build
-+@@ -285,7 +285,6 @@ endif
-+ 
-+ 
-+ # Include sub-directories.
-+-subdir('config/init')
-+ subdir('share')
-+ subdir('tests')
-+ 
-diff --git a/pkgs/os-specific/linux/lxcfs/no-spec.patch b/pkgs/os-specific/linux/lxcfs/no-spec.patch
-deleted file mode 100644
-index ead4bfcf80f7..000000000000
---- a/pkgs/os-specific/linux/lxcfs/no-spec.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--diff --git a/meson.build b/meson.build
--index a0289ad..93fc61a 100644
----- a/meson.build
--+++ b/meson.build
--@@ -253,19 +253,6 @@ if want_tests == true
--         c_args: '-DRELOADTEST -DDEBUG')
-- endif
-- 
---# RPM spec.
---lxcfs_spec = custom_target(
---    'lxcfs.spec',
---    build_by_default: true,
---    input: 'lxcfs.spec.in',
---    output: 'lxcfs.spec',
---    command: [
---        meson_render_jinja2,
---        config_h,
---        '@INPUT@',
---        '@OUTPUT@',
---    ])
---
-- # Man pages
-- if want_docs == true
--     help2man = find_program('help2man')
-diff --git a/pkgs/os-specific/linux/lxcfs/pidfd.patch b/pkgs/os-specific/linux/lxcfs/pidfd.patch
-deleted file mode 100644
-index 3d9b6faa57f9..000000000000
---- a/pkgs/os-specific/linux/lxcfs/pidfd.patch
-+++ /dev/null
-@@ -1,29 +0,0 @@
--diff --git a/meson.build b/meson.build
--index a0289ad..211b01b 100644
----- a/meson.build
--+++ b/meson.build
--@@ -134,11 +134,13 @@ foreach ident: [
--      '''#include <stdlib.h>
--         #include <unistd.h>
--         #include <signal.h>
--+        #include <sys/pidfd.h>
--         #include <sys/wait.h>'''],
--     ['pidfd_open',
--      '''#include <stdlib.h>
--         #include <unistd.h>
--         #include <signal.h>
--+        #include <sys/pidfd.h>
--         #include <sys/wait.h>'''],
-- ]
--     have = cc.has_function(ident[0], prefix: ident[1], args: '-D_GNU_SOURCE')
--diff --git a/src/bindings.c b/src/bindings.c
--index 13259c1..e760330 100644
----- a/src/bindings.c
--+++ b/src/bindings.c
--@@ -1,5 +1,6 @@
-- /* SPDX-License-Identifier: LGPL-2.1+ */
-- 
--+#include <sys/pidfd.h>
-- #include "config.h"
-- 
-- #include <dirent.h>
-diff --git a/pkgs/os-specific/linux/lxcfs/skip-init.patch b/pkgs/os-specific/linux/lxcfs/skip-init.patch
-deleted file mode 100644
-index 6e7cdc90d706..000000000000
---- a/pkgs/os-specific/linux/lxcfs/skip-init.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/meson.build b/meson.build
--index a0289ad..10c0a28 100644
----- a/meson.build
--+++ b/meson.build
--@@ -285,7 +285,6 @@ endif
-- 
-- 
-- # Include sub-directories.
---subdir('config/init')
-- subdir('share')
-- subdir('tests')
-- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d3bab087bf0a..d9e676750cdf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10587,7 +10587,6 @@ with pkgs;
-   lwc = callPackage ../tools/misc/lwc { };
- 
-   lxc = callPackage ../os-specific/linux/lxc {  };
--  lxcfs = callPackage ../os-specific/linux/lxcfs { };
- 
-   lxd = callPackage ../tools/admin/lxd/wrapper.nix { };
-   lxd-unwrapped = callPackage ../tools/admin/lxd {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300152
+base-commit: d5766175de1b5b0e09f7d25c0d552fe4ee617a91

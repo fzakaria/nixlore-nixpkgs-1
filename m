@@ -1,26 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add meta.repository field
-Date: Fri, 29 Mar 2024 23:28:18 +0000
-Message-ID: <294347.rc1544950044@nixpkgs.nixlore.dev>
-In-Reply-To: <294347.rc1544578743@nixpkgs.nixlore.dev>
-References: <294347@nixpkgs.nixlore.dev> <294347.rc1544578743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nextcloud app oidc_login
+Date: Sat, 30 Mar 2024 00:29:47 +0000
+Message-ID: <294371.c2027843856@nixpkgs.nixlore.dev>
+In-Reply-To: <294371@nixpkgs.nixlore.dev>
+References: <294371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#discussion_r1544950044
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294371#issuecomment-2027843856
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -444,7 +448,29 @@ let
->      let
->        outputs = attrs.outputs or [ "out" ];
->      in
-> -    {
-> +    optionalAttrs (attrs ? src.meta.homepage || attrs ? srcs && isList attrs.srcs && any (src: src ? meta.homepage) attrs.srcs) {
+> the commit message should be changed so that it is also clear that other packages have also been updated.
 
-I don't wanna lose my vacation days.
-
-(You know what?...)
-https://github.com/NixOS/nixpkgs/pull/300286
+Best to update everything first and then add the app, in separate commits.

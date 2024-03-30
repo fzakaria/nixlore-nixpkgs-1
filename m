@@ -1,129 +1,74 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typst-live: move to `pkgs/by-name`
-Date: Sat, 30 Mar 2024 09:37:40 +0000
-Message-ID: <300200.patch.02910df6a561@nixpkgs.nixlore.dev>
-In-Reply-To: <300200@nixpkgs.nixlore.dev>
-References: <300200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.llama-index-*: updates
+Date: Sat, 30 Mar 2024 09:41:22 +0000
+Message-ID: <300190.c2027993619@nixpkgs.nixlore.dev>
+In-Reply-To: <300190@nixpkgs.nixlore.dev>
+References: <300190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300200/commits/02910df6a5616ae0694d7986385ad7e62313d839
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300190#issuecomment-2027993619
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typst-live/package.nix        | 41 +++++++++++++++++++
- pkgs/tools/typesetting/typst-live/default.nix | 41 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 41 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/by-name/ty/typst-live/package.nix
- delete mode 100644 pkgs/tools/typesetting/typst-live/default.nix
+Result of `nixpkgs-review pr 300190` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ty/typst-live/package.nix b/pkgs/by-name/ty/typst-live/package.nix
-new file mode 100644
-index 000000000000..8968adbb5e1b
---- /dev/null
-+++ b/pkgs/by-name/ty/typst-live/package.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, rustPlatform
-+, fetchCrate
-+, stdenv
-+, darwin
-+, makeWrapper
-+, typst
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "typst-live";
-+  version = "0.7.0";
-+
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-9GhrWhT0mYU2OOeoHGd5XY7BKO/S7cKTnURXi9dF+IU=";
-+  };
-+
-+  cargoHash = "sha256-KGwmTXkY2nv5oWwjs5ZLz6u3bJ7YWJQPqOqJJNxKDkM=";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    darwin.apple_sdk.frameworks.CoreServices
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/typst-live \
-+      --suffix PATH : ${lib.makeBinPath [ typst ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Hot reloading for your typst files";
-+    homepage = "https://github.com/ItsEthra/typst-live";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda ];
-+    mainProgram = "typst-live";
-+  };
-+}
-diff --git a/pkgs/tools/typesetting/typst-live/default.nix b/pkgs/tools/typesetting/typst-live/default.nix
-deleted file mode 100644
-index 8968adbb5e1b..000000000000
---- a/pkgs/tools/typesetting/typst-live/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{ lib
--, rustPlatform
--, fetchCrate
--, stdenv
--, darwin
--, makeWrapper
--, typst
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "typst-live";
--  version = "0.7.0";
--
--  src = fetchCrate {
--    inherit pname version;
--    hash = "sha256-9GhrWhT0mYU2OOeoHGd5XY7BKO/S7cKTnURXi9dF+IU=";
--  };
--
--  cargoHash = "sha256-KGwmTXkY2nv5oWwjs5ZLz6u3bJ7YWJQPqOqJJNxKDkM=";
--
--  nativeBuildInputs = [
--    makeWrapper
--  ];
--
--  buildInputs = lib.optionals stdenv.isDarwin [
--    darwin.apple_sdk.frameworks.CoreServices
--  ];
--
--  postInstall = ''
--    wrapProgram $out/bin/typst-live \
--      --suffix PATH : ${lib.makeBinPath [ typst ]}
--  '';
--
--  meta = with lib; {
--    description = "Hot reloading for your typst files";
--    homepage = "https://github.com/ItsEthra/typst-live";
--    license = licenses.mit;
--    maintainers = with maintainers; [ figsoda ];
--    mainProgram = "typst-live";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 039950c8bc9e..d133beae8152 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14104,8 +14104,6 @@ with pkgs;
- 
-   typos = callPackage ../development/tools/typos { };
- 
--  typst-live = callPackage ../tools/typesetting/typst-live { };
--
-   tz = callPackage ../tools/misc/tz { };
- 
-   u9fs = callPackage ../servers/u9fs { };
+  56 packages built:
+
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-index.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist

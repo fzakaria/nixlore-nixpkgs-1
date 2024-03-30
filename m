@@ -1,48 +1,308 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {lib}mediainfo{-gui}: 24.01{.1} -> 24.03
-Date: Sat, 30 Mar 2024 16:48:05 +0000
-Message-ID: <300271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {lib}mediainfo{-gui}: move to by-name structure
+Date: Sat, 30 Mar 2024 16:48:06 +0000
+Message-ID: <300271.patch.81295a476a48@nixpkgs.nixlore.dev>
+In-Reply-To: <300271@nixpkgs.nixlore.dev>
+References: <300271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300271/commits/81295a476a484e20d810f3fa21c4758b9bfd84fb
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-close: https://github.com/NixOS/nixpkgs/pull/301161
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/mediainfo-gui/default.nix            | 37 ------------------
+ pkgs/applications/misc/mediainfo/default.nix  | 33 ----------------
+ pkgs/by-name/li/libmediainfo/package.nix      | 39 +++++++++++++++++++
+ pkgs/by-name/me/mediainfo-gui/package.nix     | 37 ++++++++++++++++++
+ pkgs/by-name/me/mediainfo/package.nix         | 33 ++++++++++++++++
+ .../libraries/libmediainfo/default.nix        | 39 -------------------
+ pkgs/top-level/all-packages.nix               |  6 ---
+ 7 files changed, 109 insertions(+), 115 deletions(-)
+ delete mode 100644 pkgs/applications/misc/mediainfo-gui/default.nix
+ delete mode 100644 pkgs/applications/misc/mediainfo/default.nix
+ create mode 100644 pkgs/by-name/li/libmediainfo/package.nix
+ create mode 100644 pkgs/by-name/me/mediainfo-gui/package.nix
+ create mode 100644 pkgs/by-name/me/mediainfo/package.nix
+ delete mode 100644 pkgs/development/libraries/libmediainfo/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300271
-base-commit: df7c06fe940c83d735a8d4bcfe7185d1ac9c9222
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+deleted file mode 100644
+index bbb4f6432fb4..000000000000
+--- a/pkgs/applications/misc/mediainfo-gui/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, libmediainfo, wxGTK32
+-, desktop-file-utils, libSM, imagemagick, darwin }:
+-
+-let
+-  inherit (darwin.apple_sdk.frameworks) Cocoa;
+-in
+-stdenv.mkDerivation rec {
+-  pname = "mediainfo-gui";
+-  version = "24.01.1";
+-
+-  src = fetchurl {
+-    url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    hash = "sha256-MupkbVyGxj1UQY0QsnNiYKtD5Lcn+B6N1ez16bXj/TQ=";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-
+-  buildInputs = [ libmediainfo wxGTK32 desktop-file-utils libSM imagemagick ]
+-    ++ lib.optionals stdenv.isDarwin [ Cocoa ];
+-
+-  sourceRoot = "MediaInfo/Project/GNU/GUI";
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    description = "Supplies technical and tag information about a video or audio file (GUI version)";
+-    longDescription = ''
+-      MediaInfo is a convenient unified display of the most relevant technical
+-      and tag data for video and audio files.
+-    '';
+-    homepage = "https://mediaarea.net/";
+-    license = licenses.bsd2;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.devhell ];
+-    mainProgram = "mediainfo-gui";
+-  };
+-}
+diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
+deleted file mode 100644
+index 3891715e7b23..000000000000
+--- a/pkgs/applications/misc/mediainfo/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, libzen, libmediainfo, zlib }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "mediainfo";
+-  version = "24.01.1";
+-
+-  src = fetchurl {
+-    url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    hash = "sha256-MupkbVyGxj1UQY0QsnNiYKtD5Lcn+B6N1ez16bXj/TQ=";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ libzen libmediainfo zlib ];
+-
+-  sourceRoot = "MediaInfo/Project/GNU/CLI";
+-
+-  configureFlags = [ "--with-libmediainfo=${libmediainfo}" ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    description = "Supplies technical and tag information about a video or audio file";
+-    longDescription = ''
+-      MediaInfo is a convenient unified display of the most relevant technical
+-      and tag data for video and audio files.
+-    '';
+-    homepage = "https://mediaarea.net/";
+-    license = licenses.bsd2;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.devhell ];
+-    mainProgram = "mediainfo";
+-  };
+-}
+diff --git a/pkgs/by-name/li/libmediainfo/package.nix b/pkgs/by-name/li/libmediainfo/package.nix
+new file mode 100644
+index 000000000000..ee81e63ba5e4
+--- /dev/null
++++ b/pkgs/by-name/li/libmediainfo/package.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, libzen, zlib }:
++
++stdenv.mkDerivation rec {
++  pname = "libmediainfo";
++  version = "24.01";
++
++  src = fetchurl {
++    url = "https://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.xz";
++    hash = "sha256-oC38Zon0hc7Ab6EqNBTDw6ooU7Td4YrqtLVKVsgxYlk=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  buildInputs = [ zlib ];
++  propagatedBuildInputs = [ libzen ];
++
++  sourceRoot = "MediaInfoLib/Project/GNU/Library";
++
++  postPatch = lib.optionalString (stdenv.cc.targetPrefix != "") ''
++    substituteInPlace configure.ac \
++      --replace "pkg-config " "${stdenv.cc.targetPrefix}pkg-config "
++  '';
++
++  configureFlags = [ "--enable-shared" ];
++
++  enableParallelBuilding = true;
++
++  postInstall = ''
++    install -vD -m 644 libmediainfo.pc "$out/lib/pkgconfig/libmediainfo.pc"
++  '';
++
++  meta = with lib; {
++    description = "Shared library for mediainfo";
++    homepage = "https://mediaarea.net/";
++    changelog = "https://mediaarea.net/MediaInfo/ChangeLog";
++    license = licenses.bsd2;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.devhell ];
++  };
++}
+diff --git a/pkgs/by-name/me/mediainfo-gui/package.nix b/pkgs/by-name/me/mediainfo-gui/package.nix
+new file mode 100644
+index 000000000000..bbb4f6432fb4
+--- /dev/null
++++ b/pkgs/by-name/me/mediainfo-gui/package.nix
+@@ -0,0 +1,37 @@
++{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, libmediainfo, wxGTK32
++, desktop-file-utils, libSM, imagemagick, darwin }:
++
++let
++  inherit (darwin.apple_sdk.frameworks) Cocoa;
++in
++stdenv.mkDerivation rec {
++  pname = "mediainfo-gui";
++  version = "24.01.1";
++
++  src = fetchurl {
++    url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
++    hash = "sha256-MupkbVyGxj1UQY0QsnNiYKtD5Lcn+B6N1ez16bXj/TQ=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++
++  buildInputs = [ libmediainfo wxGTK32 desktop-file-utils libSM imagemagick ]
++    ++ lib.optionals stdenv.isDarwin [ Cocoa ];
++
++  sourceRoot = "MediaInfo/Project/GNU/GUI";
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Supplies technical and tag information about a video or audio file (GUI version)";
++    longDescription = ''
++      MediaInfo is a convenient unified display of the most relevant technical
++      and tag data for video and audio files.
++    '';
++    homepage = "https://mediaarea.net/";
++    license = licenses.bsd2;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.devhell ];
++    mainProgram = "mediainfo-gui";
++  };
++}
+diff --git a/pkgs/by-name/me/mediainfo/package.nix b/pkgs/by-name/me/mediainfo/package.nix
+new file mode 100644
+index 000000000000..3891715e7b23
+--- /dev/null
++++ b/pkgs/by-name/me/mediainfo/package.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, libzen, libmediainfo, zlib }:
++
++stdenv.mkDerivation rec {
++  pname = "mediainfo";
++  version = "24.01.1";
++
++  src = fetchurl {
++    url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
++    hash = "sha256-MupkbVyGxj1UQY0QsnNiYKtD5Lcn+B6N1ez16bXj/TQ=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  buildInputs = [ libzen libmediainfo zlib ];
++
++  sourceRoot = "MediaInfo/Project/GNU/CLI";
++
++  configureFlags = [ "--with-libmediainfo=${libmediainfo}" ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Supplies technical and tag information about a video or audio file";
++    longDescription = ''
++      MediaInfo is a convenient unified display of the most relevant technical
++      and tag data for video and audio files.
++    '';
++    homepage = "https://mediaarea.net/";
++    license = licenses.bsd2;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.devhell ];
++    mainProgram = "mediainfo";
++  };
++}
+diff --git a/pkgs/development/libraries/libmediainfo/default.nix b/pkgs/development/libraries/libmediainfo/default.nix
+deleted file mode 100644
+index ee81e63ba5e4..000000000000
+--- a/pkgs/development/libraries/libmediainfo/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, libzen, zlib }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libmediainfo";
+-  version = "24.01";
+-
+-  src = fetchurl {
+-    url = "https://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.xz";
+-    hash = "sha256-oC38Zon0hc7Ab6EqNBTDw6ooU7Td4YrqtLVKVsgxYlk=";
+-  };
+-
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ zlib ];
+-  propagatedBuildInputs = [ libzen ];
+-
+-  sourceRoot = "MediaInfoLib/Project/GNU/Library";
+-
+-  postPatch = lib.optionalString (stdenv.cc.targetPrefix != "") ''
+-    substituteInPlace configure.ac \
+-      --replace "pkg-config " "${stdenv.cc.targetPrefix}pkg-config "
+-  '';
+-
+-  configureFlags = [ "--enable-shared" ];
+-
+-  enableParallelBuilding = true;
+-
+-  postInstall = ''
+-    install -vD -m 644 libmediainfo.pc "$out/lib/pkgconfig/libmediainfo.pc"
+-  '';
+-
+-  meta = with lib; {
+-    description = "Shared library for mediainfo";
+-    homepage = "https://mediaarea.net/";
+-    changelog = "https://mediaarea.net/MediaInfo/ChangeLog";
+-    license = licenses.bsd2;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.devhell ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5b454bfcb0e..9efb1dae6e80 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22629,8 +22629,6 @@ with pkgs;
+ 
+   libmediaart = callPackage ../development/libraries/libmediaart { };
+ 
+-  libmediainfo = callPackage ../development/libraries/libmediainfo { };
+-
+   libmhash = callPackage ../development/libraries/libmhash { };
+ 
+   libmodbus = callPackage ../development/libraries/libmodbus { };
+@@ -33018,10 +33016,6 @@ with pkgs;
+   mediaelch-qt5 = libsForQt5.callPackage ../applications/misc/mediaelch { };
+   mediaelch-qt6 = qt6Packages.callPackage ../applications/misc/mediaelch { };
+ 
+-  mediainfo = callPackage ../applications/misc/mediainfo { };
+-
+-  mediainfo-gui = callPackage ../applications/misc/mediainfo-gui { };
+-
+   mediathekview = callPackage ../applications/video/mediathekview { jre = temurin-bin-20; };
+ 
+   meteo = callPackage ../applications/networking/weather/meteo { };

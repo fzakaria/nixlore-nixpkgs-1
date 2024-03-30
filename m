@@ -1,19 +1,21 @@
-From: "binarycat" <binarycat@envs.net>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: add meta.repository field
-Date: Sat, 30 Mar 2024 19:32:15 +0000
-Message-ID: <300313.patch.0c01466c95ef@nixpkgs.nixlore.dev>
-In-Reply-To: <300313@nixpkgs.nixlore.dev>
-References: <300313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl: use pkgs.autoAddDriverRunpath
+Date: Sat, 30 Mar 2024 19:35:59 +0000
+Message-ID: <300295.r1970047226@nixpkgs.nixlore.dev>
+In-Reply-To: <300295@nixpkgs.nixlore.dev>
+References: <300295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313/commits/0c01466c95ef33aa7af6342da3cc4d408d5084cd
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300295#pullrequestreview-1970047226
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
----
-[nixlore: this commit changes 40379 files, too many to show as a patch.]
+Looks good to me! Feel free to merge when CI checks pass.
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/0c01466c95ef33aa7af6342da3cc4d408d5084cd.patch
+@jonringer is there an issue open to track moving this utility out of the CUDA packages set?
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

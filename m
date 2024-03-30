@@ -1,15 +1,42 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.safe-coloured-text-layout: remove pin to 0.0.0.0
-Date: Sat, 30 Mar 2024 10:47:01 +0000
-Message-ID: <300184.c2028009906@nixpkgs.nixlore.dev>
-In-Reply-To: <300184@nixpkgs.nixlore.dev>
-References: <300184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vunnel: init at 0.21.1
+Date: Sat, 30 Mar 2024 10:47:32 +0000
+Message-ID: <300197.c2028010032@nixpkgs.nixlore.dev>
+In-Reply-To: <300197@nixpkgs.nixlore.dev>
+References: <300197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300184#issuecomment-2028009906
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300197#issuecomment-2028010032
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the files changed here are auto-generated. What you want to do is wait for the next Hackage bump, and then add something like `safe-coloured-text-layout = self.safe-coloured-text-layout_0_1_0_0;` to `configuration-common.nix`, and remove `safe-coloured-text-layout` from `broken.yaml`.
+Result of `nixpkgs-review pr 300197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python312Packages.pysnow
+- python312Packages.pysnow.dist
+
+  19 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- python311Packages.ijson
+- python311Packages.ijson.dist
+- python311Packages.pysnow
+- python311Packages.pysnow.dist
+- python312Packages.ijson
+- python312Packages.ijson.dist
+- vunnel
+- vunnel.dist

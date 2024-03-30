@@ -1,33 +1,21 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Avoid top-level `with ...;` in `pkgs/development/haskell-modules`
-Date: Sat, 30 Mar 2024 22:12:15 +0000
-Message-ID: <299015.c2028481026@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2024 23:40:26 +0000
+Message-ID: <299015.c2028497500@nixpkgs.nixlore.dev>
 In-Reply-To: <299015@nixpkgs.nixlore.dev>
 References: <299015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299015#issuecomment-2028481026
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299015#issuecomment-2028497500
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the long import lists are annoying to book keep getting rid of the with statement is worth it. So thank you for that.
+Another pro of `inherit`: tiny performance improvement over attribute selection.
 
-However most of the changes in this PR are converting `lib.foo` to `inherit (lib) foo`. Since this has nothing to do with `with` they need a different and stronger justification. Let’s collect some argument.
+The "which lib does it come from" con is somewhat alleviated by the explicit `inherit`, it just requires the annoying jumping.
 
-Pro:
+In some cases, as in related Python PRs, it's possible to find smaller scopes for the large number of imports. It's a bit of code organisation issue, which can't easily be solved without tearing everything apart, or maybe not at all.
 
-* shorter code
-* We already do this for some functions in some files in `haskell-modules`
-* consistent way of importing things
-
-Cons:
-
-* harder to tell whether an imported library function is from lib or haskellLib.
-* Increases "annoying bookkeeping" implying potential merge conflicts and jumping in the file during development.
-* Adds noise to this PR, could be done separately
-
-Maybe others have other arguments? I am on the fence.
-
-Thank you anyway for pushing this. While resistance is to be expected I appreciate that people are trying to work on nixpkgs code quality.
+On top of removing `with`, I think this is net positive, however slightly. And arguably one can still shift things around if touching the code shows that it's impractical to work with.

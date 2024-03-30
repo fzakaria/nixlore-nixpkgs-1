@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pghero: init at 3.5.0
-Date: Sat, 30 Mar 2024 12:19:37 +0000
-Message-ID: <269460.rc1545325623@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2024 12:19:52 +0000
+Message-ID: <269460.rc1545325806@nixpkgs.nixlore.dev>
 In-Reply-To: <269460.patch.a5499ee53569@nixpkgs.nixlore.dev>
 References: <269460@nixpkgs.nixlore.dev> <269460.patch.a5499ee53569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269460#discussion_r1545325623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269460#discussion_r1545325806
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/pghero.nix b/nixos/modules/services/misc/pghero.nix
 > @@ -0,0 +1,138 @@
 > [...]
+> +        Restart = "always";
 > +
 > +        WorkingDirectory = "${cfg.package}/share/pghero";
 > +
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +        SupplementaryGroups = cfg.extraGroups;
 > +
 > +        DynamicUser = true;
-> +        UMask = "0077";
 
-Why forbid users in the same group from reading the files?
+DynamicUser probably works poorly with postgres socket authentication.

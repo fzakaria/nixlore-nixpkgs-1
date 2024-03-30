@@ -1,15 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sphinx-rtd-dark-mode: init at 1.3.0
-Date: Sat, 30 Mar 2024 17:29:08 +0000
-Message-ID: <296444.c2028338462@nixpkgs.nixlore.dev>
-In-Reply-To: <296444@nixpkgs.nixlore.dev>
-References: <296444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] workout-tracker: init at 0.10.5
+Date: Sat, 30 Mar 2024 22:26:25 +0000
+Message-ID: <296361.rc1545505158@nixpkgs.nixlore.dev>
+In-Reply-To: <296361.patch.050f4664b55e@nixpkgs.nixlore.dev>
+References: <296361@nixpkgs.nixlore.dev> <296361.patch.050f4664b55e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296444#issuecomment-2028338462
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296361#discussion_r1545505158
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha. I guess my changes in "python3Packages.sphinx-rtd-theme: use pyproject=true" would trigger quite a big rebuild. So happy to drop that for now and open a PR to staging instead, if it's wanted at all.
+> diff --git a/pkgs/by-name/wo/workout-tracker/package.nix b/pkgs/by-name/wo/workout-tracker/package.nix
+> @@ -0,0 +1,32 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  ...
+
+```suggestion
+```

@@ -1,58 +1,59 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] ldb: add meta.pkgConfigModules, passthru.tests.pkg-config
-Date: Sat, 30 Mar 2024 08:00:52 +0000
-Message-ID: <300189.patch.93a94519ae45@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] acpica-tools: 20230628 -> 20240322, build from source repo
+Date: Sat, 30 Mar 2024 08:00:53 +0000
+Message-ID: <300189.patch.a06d93920e1b@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/93a94519ae45c89ff48e01be594bc342e3bfdf3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/a06d93920e1b6ba3f65bcaf3cd4a569ad8042927
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes:
+https://github.com/acpica/acpica/blob/G20240322/documents/changes.txt
 ---
- pkgs/development/libraries/ldb/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/tools/system/acpica-tools/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/ldb/default.nix b/pkgs/development/libraries/ldb/default.nix
-index 2f2f19524535..cdcf21edd799 100644
---- a/pkgs/development/libraries/ldb/default.nix
-+++ b/pkgs/development/libraries/ldb/default.nix
-@@ -13,14 +13,15 @@
- , cmocka
- , wafHook
- , libxcrypt
-+, testers
+diff --git a/pkgs/tools/system/acpica-tools/default.nix b/pkgs/tools/system/acpica-tools/default.nix
+index 7c41e7c8a518..5525c73f43a8 100644
+--- a/pkgs/tools/system/acpica-tools/default.nix
++++ b/pkgs/tools/system/acpica-tools/default.nix
+@@ -1,17 +1,19 @@
+ { lib
+ , stdenv
+-, fetchurl
++, fetchFromGitHub
+ , bison
+ , flex
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ldb";
-   version = "2.9.0";
+ stdenv.mkDerivation rec {
+   pname = "acpica-tools";
+-  version = "20230628";
++  version = "20240322";
  
-   src = fetchurl {
--    url = "mirror://samba/ldb/${pname}-${version}.tar.gz";
-+    url = "mirror://samba/ldb/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-     hash = "sha256-EFqv9xrYgaf661gv1BauKCIbb94zj/+CgoBlBiwlB6U=";
+-  src = fetchurl {
+-    url = "https://downloadmirror.intel.com/783534/acpica-unix-${version}.tar.gz";
+-    hash = "sha256-hodqdF49Ik3P0iLtPeRltHVZ6FgR3y25gg7wmp3/XM4=";
++  src = fetchFromGitHub {
++    owner = "acpica";
++    repo = "acpica";
++    rev = "refs/tags/G${version}";
++    hash = "sha256-k5rDaRKYPwdP4SmEXlrqsA2NLZDlqXBclz1Lwmufa2M=";
    };
  
-@@ -70,11 +71,16 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ bison flex ];
+@@ -29,9 +31,6 @@ stdenv.mkDerivation rec {
  
-   stripDebugList = [ "bin" "lib" "modules" ];
+   env.NIX_CFLAGS_COMPILE = toString ([
+     "-O3"
+-  ] ++ lib.optionals (stdenv.cc.isGNU) [
+-    # Needed with GCC 12
+-    "-Wno-dangling-pointer"
+   ]);
  
-+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
-+    package = finalAttrs.finalPackage;
-+  };
-+
-   meta = with lib; {
-     broken = stdenv.isDarwin;
-     description = "A LDAP-like embedded database";
-     homepage = "https://ldb.samba.org/";
-     license = licenses.lgpl3Plus;
-+    pkgConfigModules = [ "ldb" ];
-     platforms = platforms.all;
-   };
--}
-+})
+   enableParallelBuilding = true;

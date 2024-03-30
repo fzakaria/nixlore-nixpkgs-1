@@ -1,31 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
-Date: Sat, 30 Mar 2024 12:52:58 +0000
-Message-ID: <300028.c2028044757@nixpkgs.nixlore.dev>
-In-Reply-To: <300028@nixpkgs.nixlore.dev>
-References: <300028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
+Date: Sat, 30 Mar 2024 12:54:48 +0000
+Message-ID: <300051.rc1545344144@nixpkgs.nixlore.dev>
+In-Reply-To: <300051.rc1545268506@nixpkgs.nixlore.dev>
+References: <300051@nixpkgs.nixlore.dev> <300051.rc1545268506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2028044757
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#discussion_r1545344144
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> New -rapidfix branches for those who want to opt in to immediate security fixes even if they have to recompile everything
+> diff --git a/pkgs/by-name/vd/vdhcoapp/package.nix b/pkgs/by-name/vd/vdhcoapp/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    mkdir -p $out/opt/vdhcoapp
+> +
+> +    cp -r . "$out/opt/vdhcoapp"
+> +
+> +    makeWrapper ${nodejs}/bin/node $out/bin/vdhcoapp \
+> +      --add-flags $out/opt/vdhcoapp/src/main.js
+> +    runHook postInstall
+> +  '';
 
-I don't think you understand the significance of rebuilding the bootstrap tools. Even with a build farm and tuned remote builders this can easily take an entire day or more which is extremely impractically for anyone to use. It arguable way easier to ditch the current staging-next branch and replace it in such situations. 
+Did you try to verify the result?
+I am quite sure that running the vdhco binaries installer does not do what we should expect from it in the nixpkgs context.
 
-Using system.replaceRuntimeDependencies in those situations is easier. Or if you just want to replace xz in openssh, you can work with overlays and get down to probably just a few rebuilds.
+I see that the following is happening
 
-> And given that the scale of the problem will only grow as Nixpkgs gets larger and mass-rebuilds take longer, it might be good to start preparing a plan now.
+```
+vdhcoapp> Writing /build/.mozilla/native-messaging-hosts/net.downloadhelper.coapp.json
+vdhcoapp> Writing /build/.var/app/org.mozilla.firefox/.mozilla/native-messaging-hosts/net.downloadhelper.coapp.json
+```
 
-Reducing the size of stdenv or the reverse deps of key packages is helping that. We already did that for openssh in the past and now updates to it can go straight to master instead of staging first.
+So it seems that its installing to `$HOME`, which is not valid in our context here as we are  running from a building user that has its `$HOME` set to `/build`.
+We could install them system wide, but they are sadly also not valid in out context, so we might want to patch the file to write to `$out`. 
+https://github.com/aclap-dev/vdhcoapp/blob/0b40d3e101c429fdae4e02ba1f593c2416b51eff/config.toml#L187 
 
-> A significantly cut-down Hydra jobset just for critical, time-sensitive changes. Test that NixOS boots, a curated selection of the most used packages (like DEs, browsers, programming language compilers etc.) build, the most important stuff run, and that's it. Not sure how hard this would be to implement in practice.
+Instead of patching we could also let it write to `$HOME` and move the manifest afterwards to some place, where it would be picked up by the `nativeMessagingHosts` option(s)  (hint: idk how that is done for chrome/chromium, but there is an [option](https://search.nixos.org/options?channel=unstable&show=programs.firefox.nativeMessagingHosts.packages&from=0&size=50&sort=relevance&type=packages&query=programs.firefox.nativeMessagingHosts.packages) for at least firefox in nixpkgs and there is also [one in home-manager](https://home-manager-options.extranix.com/?query=programs.firefox.nativeMessagingHosts&release=master), and it would be cool to support those for a good user experience) .
 
-That already exists and is called nixos-unstable-small.
-
-> An "emergency build fund" for temporarily renting build capacity in the cloud. No clue how much this would cost or who would pay for it.
-
-That likely does not help as much as you want it to. xz is a dependency of bootstrapping things and many things in there are not as parallelized. Also adding those builders takes time and hydra is not great at greatly utilizing them and distributing builds.
+In addition it seems to have some installation detection (so for which browser it should install the manifests, as it's just installing Firefox for me), and i am not sure if that logic is valid in our context here. I would expect the derivation to have all *common* manifests avaiable (so chrome, chromium, firefox, ...), it we need to provide some way that its detecting in which browser context it is installed to generate the right manifest files.

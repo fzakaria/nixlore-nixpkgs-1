@@ -1,38 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/83] devbox: 0.10.1 -> 0.10.2
-Date: Sat, 30 Mar 2024 19:26:05 +0000
-Message-ID: <300311.patch.18c2b7180ea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/83] argocd: 2.10.4 -> 2.10.5
+Date: Sat, 30 Mar 2024 19:26:06 +0000
+Message-ID: <300311.patch.2d06d90c78eb@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/18c2b7180ea0b36eb13b323849399edd988e6779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/2d06d90c78ebdd05409b92edbab6873810f063bf
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/devbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/argocd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
-index 3b25558a4266..c035f1ad498c 100644
---- a/pkgs/development/tools/devbox/default.nix
-+++ b/pkgs/development/tools/devbox/default.nix
-@@ -5,13 +5,13 @@
- }:
+diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+index d40532db8a16..32005b5ae8c6 100644
+--- a/pkgs/applications/networking/cluster/argocd/default.nix
++++ b/pkgs/applications/networking/cluster/argocd/default.nix
+@@ -2,17 +2,17 @@
+ 
  buildGoModule rec {
-   pname = "devbox";
--  version = "0.10.1";
-+  version = "0.10.2";
+   pname = "argocd";
+-  version = "2.10.4";
++  version = "2.10.5";
  
    src = fetchFromGitHub {
-     owner = "jetpack-io";
-     repo = pname;
-     rev = version;
--    hash = "sha256-iKWOGp5Clk+YFXHv/5k+7DZMA9TQzyIQoTlQs4IMbu4=";
-+    hash = "sha256-mZwvNNwB+btDbjVUQNucDXsBATGfjCvV1odAgkFkiSc=";
+     owner = "argoproj";
+     repo = "argo-cd";
+     rev = "v${version}";
+-    hash = "sha256-D7vkVvYLImC9dtqPU3Gxe5sQO92qxnx4533ykBm7u7c=";
++    hash = "sha256-koTNC6ClKgmrgrELxtGz4rKe/VV/9kPK99Cmm50aB94=";
    };
  
-   ldflags = [
+   proxyVendor = true; # darwin/linux hash mismatch
+-  vendorHash = "sha256-O13zMtrXgW3SiJmAn64/QW/CJN0+d0h0MMyEWKsy9WE=";
++  vendorHash = "sha256-BqXTjmeKfCCwdwJ3gSOyvKfuqkjN+0S/1xe5vM406Ig=";
+ 
+   # Set target as ./cmd per cli-local
+   # https://github.com/argoproj/argo-cd/blob/master/Makefile#L227

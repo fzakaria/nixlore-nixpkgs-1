@@ -1,27 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: init at `8.4.240320`
-Date: Sat, 30 Mar 2024 11:53:40 +0000
-Message-ID: <299777.rc1545311384@nixpkgs.nixlore.dev>
-In-Reply-To: <299777.rc1543164837@nixpkgs.nixlore.dev>
-References: <299777@nixpkgs.nixlore.dev> <299777.rc1543164837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
+Date: Sat, 30 Mar 2024 11:54:04 +0000
+Message-ID: <300051.rc1545311639@nixpkgs.nixlore.dev>
+In-Reply-To: <300051.patch.65380e038b18@nixpkgs.nixlore.dev>
+References: <300051@nixpkgs.nixlore.dev> <300051.patch.65380e038b18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299777#discussion_r1545311384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#discussion_r1545311639
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/id/ida-free/package.nix b/pkgs/by-name/id/ida-free/package.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +  nativeBuildInputs = [ makeWrapper copyDesktopItems ];
-> +
-> +  # We just get a runfile in $src, so no need to unpack it.
-> +  dontUnpack = true;
-> +
-> +  installPhase =
-> +    let
-> +      libraries = [
+> diff --git a/pkgs/by-name/vd/vdhcoapp/package.nix b/pkgs/by-name/vd/vdhcoapp/package.nix
+> @@ -0,0 +1,75 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, buildNpmPackage
+> +, toml2json
+> +, nodejs
+> +, ffmpeg
+> +, callPackage
+> +, filepicker ? callPackage ./filepicker.nix {}
 
-Yeah, using LD_LIBRARY_PATH for all of them is kinda dirty.
+Why is that callPackage needed?

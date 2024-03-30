@@ -1,19 +1,15 @@
-From: "lonyelon" <lonyelon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl8852au: init at 70bdde2
-Date: Sat, 30 Mar 2024 21:25:36 +0000
-Message-ID: <279702.c2028472489@nixpkgs.nixlore.dev>
-In-Reply-To: <279702@nixpkgs.nixlore.dev>
-References: <279702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-ls: 0.48.0 -> 0.51.0
+Date: Sat, 30 Mar 2024 21:53:00 +0000
+Message-ID: <279591.c2028477654@nixpkgs.nixlore.dev>
+In-Reply-To: <279591@nixpkgs.nixlore.dev>
+References: <279591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279702#issuecomment-2028472489
-X-GitHub-Login: lonyelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279591#issuecomment-2028477654
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @lonyelon can you change order of commits. otherwise first commit is referencing an attribute that doesn't exist
-
-Done! <3
-
-I had not even thought about that lol
+Still failing according to ofborg...

@@ -1,17 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] postgresql: more cleanup
-Date: Sat, 30 Mar 2024 12:38:50 +0000
-Message-ID: <293996.c2028040865@nixpkgs.nixlore.dev>
-In-Reply-To: <293996@nixpkgs.nixlore.dev>
-References: <293996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor tailscale nginx-auth module
+Date: Sat, 30 Mar 2024 13:14:56 +0000
+Message-ID: <293954.rc1545355454@nixpkgs.nixlore.dev>
+In-Reply-To: <293954.patch.3cf6c4ddb3e9@nixpkgs.nixlore.dev>
+References: <293954@nixpkgs.nixlore.dev> <293954.patch.3cf6c4ddb3e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293996#issuecomment-2028040865
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293954#discussion_r1545355454
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can I do anything to help the review process?
+> diff --git a/nixos/modules/services/networking/tailscale-auth.nix b/nixos/modules/services/networking/tailscale-auth.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +    };
+> +
+> +    systemd.services.tailscale-nginx-auth = {
+> +      description = "Tailscale NGINX Authentication service";
+> +      requires = [ "tailscale-nginx-auth.socket" ];
+> +
+> +      serviceConfig = {
+> +        ExecStart = "${getExe cfg.package}";
 
-Not on my end unfortunately, it's mostly an issue of time vs. other stuff I care about. That said, this PR and another larger change I'd really like to see moved forward are pretty high up on my todo list, so I'd like to assure you that I haven't forgotten about this and that I'll do my best to help bringing this forward soonish.
+```suggestion
+        ExecStart = getExe cfg.package;
+```

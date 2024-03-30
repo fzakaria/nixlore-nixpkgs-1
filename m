@@ -1,49 +1,74 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] coreutils: apply patch for CVE-2024-0684
-Date: Sat, 30 Mar 2024 19:09:04 +0000
-Message-ID: <300310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coreutils: apply patch for CVE-2024-0684
+Date: Sat, 30 Mar 2024 19:09:05 +0000
+Message-ID: <300310.patch.bbd6f0097b36@nixpkgs.nixlore.dev>
+In-Reply-To: <300310@nixpkgs.nixlore.dev>
+References: <300310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300310/commits/bbd6f0097b36f2b6873d141f0093e475355d21e2
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://www.openwall.com/lists/oss-security/2024/01/18/2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (built `coreutils`, `coreutils-full`)
-  - [x] aarch64-linux (built `coreutils`, `coreutils-full`)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/coreutils/CVE-2024-0684.patch | 31 +++++++++++++++++++
+ pkgs/tools/misc/coreutils/default.nix         |  5 +++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/misc/coreutils/CVE-2024-0684.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300310
-base-commit: 40e0c42557e1d2987fc815a8f21826088d917968
+diff --git a/pkgs/tools/misc/coreutils/CVE-2024-0684.patch b/pkgs/tools/misc/coreutils/CVE-2024-0684.patch
+new file mode 100644
+index 000000000000..64583afd3681
+--- /dev/null
++++ b/pkgs/tools/misc/coreutils/CVE-2024-0684.patch
+@@ -0,0 +1,31 @@
++From c4c5ed8f4e9cd55a12966d4f520e3a13101637d9 Mon Sep 17 00:00:00 2001
++From: Paul Eggert <eggert@cs.ucla.edu>
++Date: Tue, 16 Jan 2024 13:48:32 -0800
++Subject: [PATCH] split: do not shrink hold buffer
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++* src/split.c (line_bytes_split): Do not shrink hold buffer.
++If it’s large for this batch it’s likely to be large for the next
++batch, and for ‘split’ it’s not worth the complexity/CPU hassle to
++shrink it.  Do not assume hold_size can be bufsize.
++---
++ src/split.c | 3 ---
++ 1 file changed, 3 deletions(-)
++
++diff --git a/src/split.c b/src/split.c
++index 64020c859..037960a59 100644
++--- a/src/split.c
+++++ b/src/split.c
++@@ -809,10 +809,7 @@ line_bytes_split (intmax_t n_bytes, char *buf, idx_t bufsize)
++             {
++               cwrite (n_out == 0, hold, n_hold);
++               n_out += n_hold;
++-              if (n_hold > bufsize)
++-                hold = xirealloc (hold, bufsize);
++               n_hold = 0;
++-              hold_size = bufsize;
++             }
++ 
++           /* Output to eol if present.  */
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index beee4241c541..cc2a5f18ecb1 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -39,6 +39,11 @@ stdenv.mkDerivation rec {
+     hash = "sha256-rbz8/omSNbceh2jc8HzVMlILf1T5qAZIQ/jRmakEu6o=";
+   };
+ 
++  patches = [
++    # https://www.openwall.com/lists/oss-security/2024/01/18/2
++    ./CVE-2024-0684.patch
++  ];
++
+   postPatch = ''
+     # The test tends to fail on btrfs, f2fs and maybe other unusual filesystems.
+     sed '2i echo Skipping dd sparse test && exit 77' -i ./tests/dd/sparse.sh

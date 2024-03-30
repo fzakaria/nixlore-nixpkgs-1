@@ -1,19 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahk_x11: init at 1.0.4
-Date: Sat, 30 Mar 2024 21:48:05 +0000
-Message-ID: <298173.r1970061801@nixpkgs.nixlore.dev>
-In-Reply-To: <298173@nixpkgs.nixlore.dev>
-References: <298173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dns-lexicon: 3.16.1 -> 3.17.0
+Date: Sat, 30 Mar 2024 22:11:02 +0000
+Message-ID: <298157.c2028480847@nixpkgs.nixlore.dev>
+In-Reply-To: <298157@nixpkgs.nixlore.dev>
+References: <298157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298173#pullrequestreview-1970061801
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298157#issuecomment-2028480847
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice bug catch!
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+@ofborg build python311Packages.certbot-dns-ovh

@@ -1,62 +1,42 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/83] cudaPackages/aliases: init
-Date: Sat, 30 Mar 2024 19:26:17 +0000
-Message-ID: <300311.patch.079138713030@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/83] weaviate: 1.24.4 -> 1.24.6
+Date: Sat, 30 Mar 2024 19:26:18 +0000
+Message-ID: <300311.patch.230c5537faf0@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/079138713030806d2d5ad486bb7cda0cf52620d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/230c5537faf0127320c0395a50c92b01d8fa8ee6
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/aliases.nix | 4 ++++
- pkgs/top-level/cuda-packages.nix          | 7 +++++--
- 2 files changed, 9 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/cuda-modules/aliases.nix
+ pkgs/servers/search/weaviate/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
-new file mode 100644
-index 000000000000..3c4a791ebd71
---- /dev/null
-+++ b/pkgs/development/cuda-modules/aliases.nix
-@@ -0,0 +1,4 @@
-+# Packges which have been deprecated or removed from cudaPackages
-+final: prev: {
-+
-+}
-diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
-index 4b8ad4646485..53c5bd82e564 100644
---- a/pkgs/top-level/cuda-packages.nix
-+++ b/pkgs/top-level/cuda-packages.nix
-@@ -26,6 +26,7 @@
-   lib,
-   newScope,
-   pkgs,
-+  config,
-   __attrsFailEvaluation ? true,
- }:
- let
-@@ -85,7 +86,7 @@ let
-       (strings.replaceStrings ["."] ["_"] (versions.majorMinor version))
-     ];
+diff --git a/pkgs/servers/search/weaviate/default.nix b/pkgs/servers/search/weaviate/default.nix
+index 75f9e700cc0f..c465125cb0b8 100644
+--- a/pkgs/servers/search/weaviate/default.nix
++++ b/pkgs/servers/search/weaviate/default.nix
+@@ -5,16 +5,16 @@
  
--  composedExtension = fixedPoints.composeManyExtensions [
-+  composedExtension = fixedPoints.composeManyExtensions ([
-     (import ../development/cuda-modules/setup-hooks/extension.nix)
-     (callPackage ../development/cuda-modules/cuda/extension.nix {inherit cudaVersion;})
-     (callPackage ../development/cuda-modules/cuda/overrides.nix {inherit cudaVersion;})
-@@ -108,7 +109,9 @@ let
-     })
-     (callPackage ../development/cuda-modules/cuda-samples/extension.nix {inherit cudaVersion;})
-     (callPackage ../development/cuda-modules/cuda-library-samples/extension.nix {})
--  ];
-+  ] ++ lib.optionals config.allowAliases [
-+    (import ../development/cuda-modules/aliases.nix)
-+  ]);
+ buildGoModule rec {
+   pname = "weaviate";
+-  version = "1.24.4";
++  version = "1.24.6";
  
-   cudaPackages = customisation.makeScope newScope (
-     fixedPoints.extends composedExtension passthruFunction
+   src = fetchFromGitHub {
+     owner = "weaviate";
+     repo = "weaviate";
+     rev = "v${version}";
+-    hash = "sha256-kovhusZ/4/wLr8FeBY6jBPdD1V718yI41fTjbtjGleM=";
++    hash = "sha256-1IwLHSQxCSGLnva37JNIfaSzVBRAPNw/RYvx6ksFEFU=";
+   };
+ 
+-  vendorHash = "sha256-0CPdBrEjBJiX/Fv0DhFaZqkixuEPW2Pttl5wCNxieYc=";
++  vendorHash = "sha256-DMzwIxtF267C2OLyVdZ6CrCz44sy6ZeKL2qh8AkhS2I=";
+ 
+   subPackages = [ "cmd/weaviate-server" ];
+ 

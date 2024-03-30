@@ -1,43 +1,20 @@
-From: "Qusic" <Qusic@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hydra build failure: python310Packages.requests-unixsocket
-Date: Sat, 30 Mar 2024 14:53:32 +0000
-Message-ID: <300253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sportstracker: init at 8.0.1
+Date: Sat, 30 Mar 2024 14:54:09 +0000
+Message-ID: <300075.c2028095300@nixpkgs.nixlore.dev>
+In-Reply-To: <300075@nixpkgs.nixlore.dev>
+References: <300075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300253
-X-GitHub-Login: Qusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300075#issuecomment-2028095300
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*Removed issue template as it's a somewhat different case.*
+It looks like `libjfxwebkit.so` isn't currently supported in the latest JDKs.
+https://github.com/NixOS/nixpkgs/issues/162064
 
-I found that `qemu_full` is failing on [hydra](https://hydra.nixos.org/build/254441706) due to cached test failure from [python310Packages.requests-unixsocket](https://hydra.nixos.org/build/254312738/nixlog/322) and decided to take a look.
-However I cannot reproduce it locally:
+Not sure what I can do, but I'll try some things.
 
-```
-$ nix build --rebuild -L nixpkgs#python310Packages.requests-unixsocket
-# omitted build log for brevity
-python3.10-requests-unixsocket> Running phase: pytestCheckPhase
-python3.10-requests-unixsocket> Executing pytestCheckPhase
-python3.10-requests-unixsocket> ============================= test session starts ==============================
-python3.10-requests-unixsocket> platform linux -- Python 3.10.14, pytest-8.0.2, pluggy-1.4.0
-python3.10-requests-unixsocket> rootdir: /build/requests-unixsocket-0.3.0
-python3.10-requests-unixsocket> configfile: pytest.ini
-python3.10-requests-unixsocket> collected 5 items                                                              
-python3.10-requests-unixsocket> requests_unixsocket/tests/test_requests_unixsocket.py .....              [100%]
-python3.10-requests-unixsocket> ============================== 5 passed in 0.10s ===============================
-python3.10-requests-unixsocket> Finished executing pytestCheckPhase
-python3.10-requests-unixsocket> Running phase: pytestcachePhase
-python3.10-requests-unixsocket> Running phase: pytestRemoveBytecodePhase
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/300253
+This PR might solve the problem: https://github.com/NixOS/nixpkgs/pull/222971 (though ATM it doesn't yet edit `jdk21`)

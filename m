@@ -1,15 +1,16 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colstr: init at 1.0.0
-Date: Sat, 30 Mar 2024 13:19:18 +0000
-Message-ID: <276491.c2028052110@nixpkgs.nixlore.dev>
-In-Reply-To: <276491@nixpkgs.nixlore.dev>
-References: <276491@nixpkgs.nixlore.dev>
+Subject: Re: jfsutils: not reproducible
+Date: Sat, 30 Mar 2024 13:31:02 +0000
+Message-ID: <276433.c2028070054@nixpkgs.nixlore.dev>
+In-Reply-To: <276433@nixpkgs.nixlore.dev>
+References: <276433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491#issuecomment-2028052110
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276433#issuecomment-2028070054
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yup, did that.
+https://sources.debian.org/patches/haproxy/2.6.12-1%2Bdeb12u1/reproducible.patch/ 🤨
+What is this

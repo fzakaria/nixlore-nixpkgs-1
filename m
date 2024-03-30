@@ -1,22 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: init at `8.4.240320`
-Date: Sat, 30 Mar 2024 11:45:52 +0000
-Message-ID: <299777.rc1545307245@nixpkgs.nixlore.dev>
-In-Reply-To: <299777.rc1543181948@nixpkgs.nixlore.dev>
-References: <299777@nixpkgs.nixlore.dev> <299777.rc1543181948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
+Date: Sat, 30 Mar 2024 11:48:33 +0000
+Message-ID: <300051.rc1545308683@nixpkgs.nixlore.dev>
+In-Reply-To: <300051.rc1545268506@nixpkgs.nixlore.dev>
+References: <300051@nixpkgs.nixlore.dev> <300051.rc1545268506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299777#discussion_r1545307245
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#discussion_r1545308683
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/id/ida-free/srcs.json b/pkgs/by-name/id/ida-free/srcs.json
-> @@ -0,0 +1,14 @@
-> +{
-> +    "x86_64-linux": {
-> +        "url": "https://out7.hex-rays.com/files/idafree84_linux.run",
-> +        "sha256": "1wg60afkhjj7my2la4x4qf6gdxzl2aqdbvd6zfnwf8n3bl7ckn2a"
+> diff --git a/pkgs/by-name/vd/vdhcoapp/package.nix b/pkgs/by-name/vd/vdhcoapp/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +    mkdir -p $out/opt/vdhcoapp
+> +
+> +    cp -r . "$out/opt/vdhcoapp"
+> +
+> +    makeWrapper ${nodejs}/bin/node $out/bin/vdhcoapp \
+> +      --add-flags $out/opt/vdhcoapp/src/main.js
+> +    runHook postInstall
+> +  '';
 
-web.archive.org cam solve this
+true, this is now done in the postInstall hook. fixed.

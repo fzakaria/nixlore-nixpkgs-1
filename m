@@ -1,19 +1,20 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stylance-cli: init at 0.3.0
-Date: Fri, 29 Mar 2024 23:21:11 +0000
-Message-ID: <290782.c2027816372@nixpkgs.nixlore.dev>
-In-Reply-To: <290782@nixpkgs.nixlore.dev>
-References: <290782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] corretto: fix Darwin build
+Date: Sat, 30 Mar 2024 19:14:53 +0000
+Message-ID: <290808.c2028446589@nixpkgs.nixlore.dev>
+In-Reply-To: <290808@nixpkgs.nixlore.dev>
+References: <290808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290782#issuecomment-2027816372
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290808#issuecomment-2028446589
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 290782` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+As it turns out, that zip error is misleading. It seems when an error occurs the build tries to update or delete support/src.zip and fails to do so.
+Investigating the [make file the error pointed to](https://github.com/corretto/corretto-11/blob/develop/make/lib/Lib-java.base.gmk) I noticed several missing dependencies.
+I've added them and the build advanced a little.
+The current error mentions a problem building libjimage.diz. It seems the dependency for that should come included with the zulu package. So maybe it's just a configuration problem?
 
-  1 package built:
-
-- stylance-cli
+[Most recent build log](https://gist.github.com/pcasaretto/b53825ef807f683abcd419a1cc67d0ba)

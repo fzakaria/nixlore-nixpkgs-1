@@ -1,24 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud26: 26.0.12 -> 26.0.13, nextcloud27: 27.1.7 -> 27.1.8, nextcloud28: 28.0.3 -> 28.0.4
-Date: Sat, 30 Mar 2024 22:54:26 +0000
-Message-ID: <300126.c2028488700@nixpkgs.nixlore.dev>
-In-Reply-To: <300126@nixpkgs.nixlore.dev>
-References: <300126@nixpkgs.nixlore.dev>
+Subject: nix flake check fails to set localSystem
+Date: Sat, 30 Mar 2024 22:58:04 +0000
+Message-ID: <300339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300126#issuecomment-2028488700
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300339
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+### Describe the bug
+`nix flake check nixpkgs` fails without --impure because of being unable to get localSystem form builtins.currentSystem
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-300126-to-release-23.11 origin/release-23.11
-cd .worktree/backport-300126-to-release-23.11
-git switch --create backport-300126-to-release-23.11
-git cherry-pick -x aa7ffdd1e5c1bf27b773e02e579b5492c082dd75 2264eda25431b453264a7cc5afa1b69163b7e341 51c9db4e57ef5b10a5ca829e214f82c19c0f1262 9119e4c9dee5efeaaf9c455d9108b21e078f3907
+### Steps To Reproduce
+Steps to reproduce the behavior:
+`nix flake check nixpkgs`
+
+### Expected behavior
+check completes successfully.
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.2, NixOS, 24.05 (Uakari), 24.05.20240327.38760f8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/0njs708nib1ad96grmxaaqfgriw3jk12-90dajdi85ysds27xjz5n2slcxasll9hf-source`
 ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300339

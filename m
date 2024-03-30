@@ -1,60 +1,100 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "Elian Doran" <contact@eliandoran.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ut1999: add x86_64-darwin, aarch64-linux, i686-linux support, innoextract: enable on darwin
-Date: Sat, 30 Mar 2024 09:54:45 +0000
-Message-ID: <300203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ut1999: add support for i686-linux
+Date: Sat, 30 Mar 2024 09:54:46 +0000
+Message-ID: <300203.patch.1f047397ab47@nixpkgs.nixlore.dev>
+In-Reply-To: <300203@nixpkgs.nixlore.dev>
+References: <300203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300203/commits/1f047397ab4775f81f619613f62898ff6b46a64c
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Added support for `x86_64-darwin` for `ut1999`
-- Added support for `i686-linux` for `ut1999`
-- Added support for `aarch64-linux` for `ut1999`
-  - Did not test audio as my setup had some issues with PulseAudio dumping core. I can see from the logs `ALAudio: Failed to Initialize Open AL device (alcOpenDevice)`.
-- Added support for darwin for `innoextract` (needed by `ut1999`).
-
-For `aarch64-linux` it was a bit of a challenge as I run into some `.so` files from its `System` directory that were not being loaded dynamically. This led me to raise https://github.com/OldUnreal/UnrealTournamentPatches/issues/1557, but I had to close it since I cannot confirm if it's a NixOS-specific issue or something wrong upstream.
-
-Here's a photo of it running on a PinePhone, on NixOS Mobile:
-
-![image](https://github.com/NixOS/nixpkgs/assets/21236836/aea87e9a-7fa8-4288-bbc8-899c6e87c28e)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] i686-linux (on a rebase on `nixos-23.11` due to too many builds to make otherwise)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ut/ut1999/package.nix | 40 +++++++++++++++++++-----------
+ 1 file changed, 26 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300203
-base-commit: 2aa0e89d57611560e2dbbeed1cc3b9db6261d52b
+diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
+index 92cb223d5467..0d98b412e867 100644
+--- a/pkgs/by-name/ut/ut1999/package.nix
++++ b/pkgs/by-name/ut/ut1999/package.nix
+@@ -2,6 +2,17 @@
+ , runCommand, libgcc, wxGTK32, innoextract, libGL, SDL2, openal, libmpg123, libxmp }:
+ 
+ let
++  version = "469d";
++  srcs = {
++    x86_64-linux = fetchurl {
++      url = "https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v${version}/OldUnreal-UTPatch${version}-Linux-amd64.tar.bz2";
++      hash = "sha256-aoGzWuakwN/OL4+xUq8WEpd2c1rrNN/DkffI2vDVGjs=";
++    };
++    i686-linux = fetchurl {
++      url = "https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v${version}/OldUnreal-UTPatch${version}-Linux-x86.tar.bz2";
++      hash = "sha256-1JsFKuAAj/LtYvOUPFu0Hn+zvY3riW0YlJbLd4UnaKU=";
++    };
++  };
+   unpackGog = runCommand "ut1999-gog" {
+     src = requireFile rec {
+       name = "setup_ut_goty_2.0.0.5.exe";
+@@ -21,14 +32,15 @@ let
+     mkdir $out
+     cp -r app/* $out
+   '';
+-in stdenv.mkDerivation rec {
++  systemDir = {
++    x86_64-linux = "System64";
++    i686-linux = "System";
++  }.${stdenv.hostPlatform.system} or (throw "unsupported system: ${stdenv.hostPlatform.system}");
++in stdenv.mkDerivation {
+   name = "ut1999";
+-  version = "469d";
++  inherit version;
+   sourceRoot = ".";
+-  src = fetchurl {
+-    url = "https://github.com/OldUnreal/UnrealTournamentPatches/releases/download/v${version}/OldUnreal-UTPatch${version}-Linux-amd64.tar.bz2";
+-    hash = "sha256-aoGzWuakwN/OL4+xUq8WEpd2c1rrNN/DkffI2vDVGjs=";
+-  };
++  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   buildInputs = [
+     libgcc
+@@ -54,10 +66,10 @@ in stdenv.mkDerivation rec {
+     cp -r ./* $out
+ 
+     # Remove bundled libraries to use native versions instead
+-    rm $out/System64/libmpg123.so* \
+-      $out/System64/libopenal.so* \
+-      $out/System64/libSDL2* \
+-      $out/System64/libxmp.so*
++    rm $out/${systemDir}/libmpg123.so* \
++      $out/${systemDir}/libopenal.so* \
++      $out/${systemDir}/libSDL2* \
++      $out/${systemDir}/libxmp.so*
+ 
+     chmod -R 755 $out
+ 
+@@ -67,8 +79,8 @@ in stdenv.mkDerivation rec {
+     ln -s ${unpackGog}/Maps $out
+     cp -n ${unpackGog}/System/*.{u,int} $out/System || true
+ 
+-    ln -s "$out/System64/ut-bin" "$out/bin/ut1999"
+-    ln -s "$out/System64/ucc-bin" "$out/bin/ut1999-ucc"
++    ln -s "$out/${systemDir}/ut-bin" "$out/bin/ut1999"
++    ln -s "$out/${systemDir}/ucc-bin" "$out/bin/ut1999-ucc"
+ 
+     convert "${unpackGog}/gfw_high.ico" "ut1999.png"
+     install -D ut1999-5.png "$out/share/icons/hicolor/256x256/apps/ut1999.png"
+@@ -90,9 +102,9 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Unreal Tournament GOTY (1999) with the OldUnreal patch.";
+     license = licenses.unfree;
+-    platforms = [ "x86_64-linux" ];
++    platforms = attrNames srcs;
+     maintainers = with maintainers; [ eliandoran ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     mainProgram = "ut1999";
+   };
+ }

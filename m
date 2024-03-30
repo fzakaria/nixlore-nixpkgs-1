@@ -1,49 +1,63 @@
-From: "amsam0" <amsam0@users.noreply.github.com>
+From: "naturecodevoid" <44983869+naturecodevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.kivy: 2.1.0 -> 2.3.0
-Date: Sat, 30 Mar 2024 05:15:03 +0000
-Message-ID: <300169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.kivy: 2.1.0 -> 2.3.0
+Date: Sat, 30 Mar 2024 05:15:04 +0000
+Message-ID: <300169.patch.d3103adafb16@nixpkgs.nixlore.dev>
+In-Reply-To: <300169@nixpkgs.nixlore.dev>
+References: <300169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300169/commits/d3103adafb16ea3d4c6cdada4f8789d227492d7b
 X-GitHub-Login: amsam0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade kivy from 2.1.0 to 2.3.0. The previously manually included patch is not needed, and it seems that it fails to build without `packaging` as a dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/kivy/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300169
-base-commit: d5766175de1b5b0e09f7d25c0d552fe4ee617a91
+diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+index d9b8e23fe416..95d2081eeef3 100644
+--- a/pkgs/development/python-modules/kivy/default.nix
++++ b/pkgs/development/python-modules/kivy/default.nix
+@@ -6,29 +6,20 @@
+ , Accelerate, ApplicationServices, AVFoundation, libcxx
+ , withGstreamer ? true
+ , gst_all_1
+-, pillow, requests, pygments
++, pillow, requests, pygments, packaging
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "kivy";
+-  version = "2.1.0";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "kivy";
+     repo = "kivy";
+     rev = version;
+-    hash = "sha256-k9LIiLtlHY6H1xfVylI/Xbm7R6pCpC5UHe8GWnCwEGA=";
++    hash = "sha256-QJ490vjpEj/JSE9OzSvDpkCruaTFdlThUHIEAMm0BZ4";
+   };
+ 
+-  patches = [
+-    # Fixes incompatible function pointer conversion errors with clang 16.
+-    # https://github.com/kivy/kivy/pull/8415
+-    (fetchpatch {
+-      url = "https://github.com/kivy/kivy/commit/a0ec8ff79fcbc1b82391132a89c8fc21ef1c5c55.patch";
+-      hash = "sha256-2Kpkx75uWPiEiEqkOxBKl3HENKUGVHbQV4haeI5Gl3A=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     cython
+@@ -61,6 +52,7 @@ buildPythonPackage rec {
+     pillow
+     pygments
+     requests
++    packaging
+   ];
+ 
+   KIVY_NO_CONFIG = 1;

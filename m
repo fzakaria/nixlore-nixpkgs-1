@@ -1,111 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vunnel: init at 0.21.1
-Date: Sat, 30 Mar 2024 09:10:51 +0000
-Message-ID: <300197.patch.446ae7f31e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <300197@nixpkgs.nixlore.dev>
-References: <300197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.mypy-boto3-*: updates
+Date: Sat, 30 Mar 2024 09:17:35 +0000
+Message-ID: <300188.c2027986728@nixpkgs.nixlore.dev>
+In-Reply-To: <300188@nixpkgs.nixlore.dev>
+References: <300188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300197/commits/446ae7f31e1df1373d928b6dee94aea5b8ef6120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300188#issuecomment-2027986728
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool for collecting vulnerability data from various sources
+Result of `nixpkgs-review pr 300188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/anchore/vunnel
----
- pkgs/by-name/vu/vunnel/package.nix | 83 ++++++++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/vu/vunnel/package.nix
+  20 packages built:
 
-diff --git a/pkgs/by-name/vu/vunnel/package.nix b/pkgs/by-name/vu/vunnel/package.nix
-new file mode 100644
-index 000000000000..6575d5a8d5c4
---- /dev/null
-+++ b/pkgs/by-name/vu/vunnel/package.nix
-@@ -0,0 +1,83 @@
-+{ lib
-+, fetchFromGitHub
-+, git
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "vunnel";
-+  version = "0.21.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "anchore";
-+    repo = "vunnel";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-m+khfAEN+fO3UuCYBqshlvjIXSzebeWBQtoQtPalIio=";
-+  };
-+
-+  pythonRelaxDeps = [
-+    "ijson"
-+    "sqlalchemy"
-+  ];
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  build-system = with python3.pkgs; [
-+    poetry-core
-+    poetry-dynamic-versioning
-+  ];
-+
-+  dependencies = with python3.pkgs; [
-+    click
-+    colorlog
-+    cvss
-+    defusedxml
-+    ijson
-+    importlib-metadata
-+    iso8601
-+    lxml
-+    mashumaro
-+    mergedeep
-+    orjson
-+    pytest-snapshot
-+    python-dateutil
-+    pyyaml
-+    requests
-+    sqlalchemy
-+    xsdata
-+    xxhash
-+    zstandard
-+  ];
-+
-+  nativeCheckInputs = [
-+    git
-+  ] ++ (with python3.pkgs; [
-+    jsonschema
-+    pytest-mock
-+    pytest-unordered
-+    pytestCheckHook
-+  ]);
-+
-+  pythonImportsCheck = [
-+    "vunnel"
-+  ];
-+
-+  disabledTests = [
-+    # Compare output
-+    "test_status"
-+    # TypeError
-+    "test_parser"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool for collecting vulnerability data from various sources";
-+    homepage = "https://github.com/anchore/vunnel";
-+    changelog = "https://github.com/anchore/vunnel/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "vunnel";
-+  };
-+}
+- python311Packages.mypy-boto3-codebuild
+- python311Packages.mypy-boto3-codebuild.dist
+- python311Packages.mypy-boto3-internetmonitor
+- python311Packages.mypy-boto3-internetmonitor.dist
+- python311Packages.mypy-boto3-iotwireless
+- python311Packages.mypy-boto3-iotwireless.dist
+- python311Packages.mypy-boto3-marketplace-catalog
+- python311Packages.mypy-boto3-marketplace-catalog.dist
+- python311Packages.mypy-boto3-sagemaker
+- python311Packages.mypy-boto3-sagemaker.dist
+- python312Packages.mypy-boto3-codebuild
+- python312Packages.mypy-boto3-codebuild.dist
+- python312Packages.mypy-boto3-internetmonitor
+- python312Packages.mypy-boto3-internetmonitor.dist
+- python312Packages.mypy-boto3-iotwireless
+- python312Packages.mypy-boto3-iotwireless.dist
+- python312Packages.mypy-boto3-marketplace-catalog
+- python312Packages.mypy-boto3-marketplace-catalog.dist
+- python312Packages.mypy-boto3-sagemaker
+- python312Packages.mypy-boto3-sagemaker.dist

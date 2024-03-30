@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst-live: move to `pkgs/by-name`
-Date: Sat, 30 Mar 2024 13:04:55 +0000
-Message-ID: <300200.merged.1711803895@nixpkgs.nixlore.dev>
-In-Reply-To: <300200@nixpkgs.nixlore.dev>
-References: <300200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gitlab: Add option sidekiq.concurrency, nixosTests.gitlab: Set sidekiq.concurrency
+Date: Sat, 30 Mar 2024 13:05:13 +0000
+Message-ID: <300229.c2028048129@nixpkgs.nixlore.dev>
+In-Reply-To: <300229@nixpkgs.nixlore.dev>
+References: <300229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300200
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300229#issuecomment-2028048129
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e512552704590bba314a1cb682db69c0ff62213.
+@ofborg test gitlab

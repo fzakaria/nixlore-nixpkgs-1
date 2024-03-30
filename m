@@ -1,27 +1,17 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages.RQuantLib: Fix quantlib
-Date: Sat, 30 Mar 2024 22:32:26 +0000
-Message-ID: <300087.rc1545505777@nixpkgs.nixlore.dev>
-In-Reply-To: <300087.rc1544908277@nixpkgs.nixlore.dev>
-References: <300087@nixpkgs.nixlore.dev> <300087.rc1544908277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud26: 26.0.12 -> 26.0.13, nextcloud27: 27.1.7 -> 27.1.8, nextcloud28: 28.0.3 -> 28.0.4
+Date: Sat, 30 Mar 2024 22:32:29 +0000
+Message-ID: <300126.r1970065199@nixpkgs.nixlore.dev>
+In-Reply-To: <300126@nixpkgs.nixlore.dev>
+References: <300126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300087#discussion_r1545505777
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300126#pullrequestreview-1970065199
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/quantlib/default.nix b/pkgs/development/libraries/quantlib/default.nix
-> @@ -7,20 +7,32 @@
-> [...]
->    nativeBuildInputs = [ cmake ];
->    buildInputs = [ boost ];
->  
-> +  # Required by RQuantLib, may be beneficial for others too
-> +  postPatch = ''
-> +    substituteInPlace CMakeLists.txt --replace-fail \
-> +    "QL_HIGH_RESOLUTION_DATE \"Enable date resolution down to microseconds\" OFF" \
-> +    "QL_HIGH_RESOLUTION_DATE \"Enable date resolution down to microseconds\" ON"
+Approved.
 
-That worked. Let me know if you want to be maintainer instead ;-)
+Reviewed-by: wegank <wegank@users.noreply.github.com>

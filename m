@@ -1,46 +1,39 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] ruff: 0.3.7 -> 0.4.1
-Date: Sat, 30 Mar 2024 08:00:40 +0000
-Message-ID: <300189.patch.81359845f225@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] kitty: 0.34.0 -> 0.34.1
+Date: Sat, 30 Mar 2024 08:00:41 +0000
+Message-ID: <300189.patch.301d7b4df747@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/81359845f2258392e248bc9c88421847e74ebbdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/301d7b4df74733f43a8c509be881e3dde2ece249
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/astral-sh/ruff/compare/refs/tags/v0.3.7...v0.4.1
-
-Changelog: https://github.com/astral-sh/ruff/releases/tag/v0.4.1
 ---
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/terminal-emulators/kitty/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index 6b2b720590e6..17e43d5fe593 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.3.7";
-+  version = "0.4.1";
+diff --git a/pkgs/applications/terminal-emulators/kitty/default.nix b/pkgs/applications/terminal-emulators/kitty/default.nix
+index 32faa487d65b..675e47e5f57a 100644
+--- a/pkgs/applications/terminal-emulators/kitty/default.nix
++++ b/pkgs/applications/terminal-emulators/kitty/default.nix
+@@ -31,14 +31,14 @@
+ with python3Packages;
+ buildPythonApplication rec {
+   pname = "kitty";
+-  version = "0.34.0";
++  version = "0.34.1";
+   format = "other";
  
    src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
+     owner = "kovidgoyal";
+     repo = "kitty";
      rev = "refs/tags/v${version}";
--    hash = "sha256-PS4YJpVut+KtEgSlTVtoVdlu6FVipPIzsl01/Io5N64=";
-+    hash = "sha256-VTFwuNoqh0RLk0AHTPWEwrja0/aErmUlz82MnCc58jA=";
+-    hash = "sha256-IP1CWMHiWnBSbt+78EQ6hfX2A9FDhlwt0KLthXtO4dA=";
++    hash = "sha256-r7KZcSqREILMp0F9ajeHS5sglq/o88h2t+4BgbABjOY=";
    };
  
--  cargoHash = "sha256-kxzI/MlhboF0cWnyciK4vewWGXijPsOV0tPzfo1DHWc=";
-+  cargoHash = "sha256-COZGGmc6v3WGh8NICoRZ5iYrVs0tML8gG2b1LqWbJs0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   goModules = (buildGo122Module {

@@ -1,39 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] klipper: unstable-2024-04-05 -> unstable-2024-04-15 (#305246)
+Subject: [PATCH 6/6] python312Packages.llama-index-vector-stores-qdrant: 0.1.4 -> 0.1.5
 Date: Sat, 30 Mar 2024 07:59:48 +0000
-Message-ID: <300189.patch.a5002c7a06ae@nixpkgs.nixlore.dev>
-In-Reply-To: <300189@nixpkgs.nixlore.dev>
-References: <300189@nixpkgs.nixlore.dev>
+Message-ID: <300190.patch.bc4fe62df668@nixpkgs.nixlore.dev>
+In-Reply-To: <300190@nixpkgs.nixlore.dev>
+References: <300190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/a5002c7a06aeb053125c4dd9959dc03cda879272
-X-GitHub-Login: dretyuiop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300190/commits/bc4fe62df668644791c220867ffff991cbfad78c
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../llama-index-vector-stores-qdrant/default.nix              | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index 3614e49e75bc..1bc2afb4f840 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix
+index e0c34a935c76..39727d6ef7f3 100644
+--- a/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix
++++ b/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix
+@@ -10,7 +10,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "unstable-2024-04-05";
-+  version = "unstable-2024-04-15";
+ buildPythonPackage rec {
+   pname = "llama-index-vector-stores-qdrant";
+-  version = "0.1.4";
++  version = "0.1.5";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "01c7befacb5b71643130433f2afb3f22ece68d71";
--    sha256 = "sha256-zFGFhO5EYyJ0qwQN+NOaKDlEu2LIbc9JAJVxFbMDJOU=";
-+    rev = "2425a74638baa87efef3ca02253804d126101c8a";
-+    sha256 = "sha256-ZGsMv4+Nv2G2bHRI5Vm1Uj+Uj6zee4oAVDMLrVrwurU=";
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_vector_stores_qdrant";
+     inherit version;
+-    hash = "sha256-UIiEL7ZUcGQusyhs9cFsPOZ8qxH7ouoCnQMemlho0lA=";
++    hash = "sha256-Q4+ehywPz+jrA36AtU9yiicRr2nU6BCO6Y42j0SKPdI=";
    };
  
-   sourceRoot = "${src.name}/klippy";
+   build-system = [

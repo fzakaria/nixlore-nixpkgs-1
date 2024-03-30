@@ -1,42 +1,67 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "Leon Schoorl" <leon@qbaylogic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] mullvad-browser: 13.0.10 -> 13.0.12
-Date: Sat, 30 Mar 2024 21:32:13 +0000
-Message-ID: <300325.patch.2ce1f48431ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] jdupes: update src url
+Date: Sat, 30 Mar 2024 21:32:14 +0000
+Message-ID: <300325.patch.779421b21188@nixpkgs.nixlore.dev>
 In-Reply-To: <300325@nixpkgs.nixlore.dev>
 References: <300325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/2ce1f48431ce1ec08c72330632df1a7c248caffc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/779421b211889b4367b722646925a5ca2b42fdbf
 X-GitHub-Login: florentinl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mullvad/mullvad-browser/releases/tag/13.0.12
-(cherry picked from commit d68fe668ba8993192f00bea6a76977121b9c16d5)
+Migrate to codeberg: https://www.jdupes.com/2023/10/05/news-github-is-out-codeberg-is-in
 ---
- .../networking/browsers/mullvad-browser/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/jdupes/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-index c74677490d5e..06c5d0c81686 100644
---- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-+++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-@@ -90,7 +90,7 @@ let
-       ++ lib.optionals mediaSupport [ ffmpeg ]
-   );
+diff --git a/pkgs/tools/misc/jdupes/default.nix b/pkgs/tools/misc/jdupes/default.nix
+index cb81ef9a9983..2eb917824e4a 100644
+--- a/pkgs/tools/misc/jdupes/default.nix
++++ b/pkgs/tools/misc/jdupes/default.nix
+@@ -1,10 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch }:
++{ lib, stdenv, fetchFromGitea, fetchpatch }:
  
--  version = "13.0.10";
-+  version = "13.0.12";
+ stdenv.mkDerivation rec {
+   pname = "jdupes";
+   version = "1.21.0";
  
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -102,7 +102,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-+8b3K3XLSPlndR12KNUH0lsPquhTupxQrLBuSEGac7Y=";
-+      hash = "sha256-qqz3tdic2muBQI6JXc0/uxBeenWFYHN43K7qJee9q78=";
-     };
-   };
- 
+-  src = fetchFromGitHub {
++  src = fetchFromGitea {
++    domain = "codeberg.org";
+     owner = "jbruchon";
+     repo  = "jdupes";
+     rev   = "v${version}";
+@@ -18,17 +19,17 @@ stdenv.mkDerivation rec {
+   patches = [
+     (fetchpatch {
+       name = "darwin-stack-size.patch";
+-      url = "https://github.com/jbruchon/jdupes/commit/8f5b06109b44a9e4316f9445da3044590a6c63e2.patch";
++      url = "https://codeberg.org/jbruchon/jdupes/commit/8f5b06109b44a9e4316f9445da3044590a6c63e2.patch";
+       sha256 = "0saq92v0mm5g979chr062psvwp3i3z23mgqrcliq4m07lvwc7i3s";
+     })
+     (fetchpatch {
+       name = "linux-header-ioctl.patch";
+-      url = "https://github.com/jbruchon/jdupes/commit/0d4d98f51c99999d2c6dbbb89d554af551b5b69b.patch";
++      url = "https://codeberg.org/jbruchon/jdupes/commit/0d4d98f51c99999d2c6dbbb89d554af551b5b69b.patch";
+       sha256 = "sha256-lyuZeRp0Laa8I9nDl1HGdlKa59OvGRQJnRg2fTWv7mQ=";
+     })
+     (fetchpatch {
+       name = "darwin-apfs-comp.patch";
+-      url = "https://github.com/jbruchon/jdupes/commit/517b7035945eacd82323392b13bc17b044bcc89d.patch";
++      url = "https://codeberg.org/jbruchon/jdupes/commit/517b7035945eacd82323392b13bc17b044bcc89d.patch";
+       sha256 = "sha256-lvOab6tyEyKUtik3JBdIs5SHpVjcQEDfN7n2bfUszBw=";
+     })
+   ];
+@@ -59,7 +60,7 @@ stdenv.mkDerivation rec {
+       duplicate files. This fork known as 'jdupes' is heavily modified
+       from and improved over the original.
+     '';
+-    homepage = "https://github.com/jbruchon/jdupes";
++    homepage = "https://codeberg.org/jbruchon/jdupes";
+     license = licenses.mit;
+     maintainers = with maintainers; [ romildo ];
+     mainProgram = "jdupes";

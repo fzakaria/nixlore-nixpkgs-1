@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pghero: init at 3.5.0
-Date: Sat, 30 Mar 2024 12:19:52 +0000
-Message-ID: <269460.rc1545325806@nixpkgs.nixlore.dev>
-In-Reply-To: <269460.patch.a5499ee53569@nixpkgs.nixlore.dev>
-References: <269460@nixpkgs.nixlore.dev> <269460.patch.a5499ee53569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: add option sidekiq.concurrency
+Date: Sat, 30 Mar 2024 13:04:52 +0000
+Message-ID: <269226.c2028047996@nixpkgs.nixlore.dev>
+In-Reply-To: <269226@nixpkgs.nixlore.dev>
+References: <269226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269460#discussion_r1545325806
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269226#issuecomment-2028047996
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/pghero.nix b/nixos/modules/services/misc/pghero.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +        Restart = "always";
-> +
-> +        WorkingDirectory = "${cfg.package}/share/pghero";
-> +
-> +        EnvironmentFile = cfg.environmentFiles;
-> +        SupplementaryGroups = cfg.extraGroups;
-> +
-> +        DynamicUser = true;
-
-DynamicUser probably works poorly with postgres socket authentication.
+Closing in favor of #300229

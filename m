@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/83] clickhouse-backup: 2.4.34 -> 2.4.35
-Date: Sat, 30 Mar 2024 19:25:49 +0000
-Message-ID: <300311.patch.b199a73ef792@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/83] crowdin-cli: 3.19.0 -> 3.19.1
+Date: Sat, 30 Mar 2024 19:25:50 +0000
+Message-ID: <300311.patch.3d4ea68e3ab0@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/b199a73ef792aa65d0ee1107327c1a31882d0afc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/3d4ea68e3ab06ec9ec50b94477712bc557844880
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/database/clickhouse-backup/default.nix | 4 ++--
+ pkgs/tools/text/crowdin-cli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/database/clickhouse-backup/default.nix b/pkgs/development/tools/database/clickhouse-backup/default.nix
-index 79b4f6ea9dc5..ca597e47f66f 100644
---- a/pkgs/development/tools/database/clickhouse-backup/default.nix
-+++ b/pkgs/development/tools/database/clickhouse-backup/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/tools/text/crowdin-cli/default.nix b/pkgs/tools/text/crowdin-cli/default.nix
+index a640b11d3808..712da353282f 100644
+--- a/pkgs/tools/text/crowdin-cli/default.nix
++++ b/pkgs/tools/text/crowdin-cli/default.nix
+@@ -14,11 +14,11 @@
  
- buildGoModule rec {
-   pname = "clickhouse-backup";
--  version = "2.4.34";
-+  version = "2.4.35";
+ stdenv.mkDerivation rec {
+   pname = "crowdin-cli";
+-  version = "3.19.0";
++  version = "3.19.1";
  
-   src = fetchFromGitHub {
-     owner = "AlexAkulov";
-     repo = "clickhouse-backup";
-     rev = "v${version}";
--    hash = "sha256-aRNPkgkWmVCzHaOHzIAPdZyofqIWX5w5U+bsO1MrKow=";
-+    hash = "sha256-SE4+NUH1W0YPjx59yjOun1tLbn6Je2nG2wcfb8+YSfw=";
+   src = fetchurl {
+     url = "https://github.com/crowdin/${pname}/releases/download/${version}/${pname}.zip";
+-    hash = "sha256-E8I5yWOEGZwiM3oHhmZhvppuCAWLDFx7X7DVfo29W+U=";
++    hash = "sha256-ydkVdPhd9c5VPI6T9i+/yfbLHjOGNJbMw02AJCyuTGs=";
    };
  
-   vendorHash = "sha256-5da3Tt4rKbzFPwYVhkkxCY/YpJePdE7WLDlTtPI8w1Q=";
+   nativeBuildInputs = [ installShellFiles makeWrapper unzip ];

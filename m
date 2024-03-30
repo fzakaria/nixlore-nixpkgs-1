@@ -1,151 +1,66 @@
 From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] rocmPackages_5.mivisionx: patch libjpeg-turbo
-Date: Sat, 30 Mar 2024 15:33:56 +0000
-Message-ID: <300257.patch.65b9c406397d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] rocmPackages_5.mivisionx: add __STDC_CONSTANT_MACROS to fix build
+Date: Sat, 30 Mar 2024 15:33:57 +0000
+Message-ID: <300257.patch.c3157ea4aa80@nixpkgs.nixlore.dev>
 In-Reply-To: <300257@nixpkgs.nixlore.dev>
 References: <300257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300257/commits/65b9c406397dc9bb0b24428ddc28ed7a251e858f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300257/commits/c3157ea4aa805d04e12301bc79c17996f0181152
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MIVisionX needs as specific older version of libjpeg-turbo.
-The more recent version that is in nixpgks now is built
-with a completely different set of patches, so I have resurreced the
-only patch that was applied previously from an older verion of nixpkgs.
-
-See:
-git show 2cc1925c040c7a564079cf187a187031d5f2c0b1:pkgs/development/libraries/libjpeg-turbo/0001-Compile-transupp.c-as-part-of-the-library.patch
 ---
- ...le-transupp.c-as-part-of-the-library.patch | 104 ++++++++++++++++++
- pkgs/development/rocm-modules/5/default.nix   |   3 +
- 2 files changed, 107 insertions(+)
- create mode 100644 pkgs/development/rocm-modules/5/0001-Compile-transupp.c-as-part-of-the-library.patch
+ ...ONSTANT_MACROS-to-make-rocAL-compile.patch | 25 +++++++++++++++++++
+ .../rocm-modules/5/mivisionx/default.nix      |  4 +++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/rocm-modules/5/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
 
-diff --git a/pkgs/development/rocm-modules/5/0001-Compile-transupp.c-as-part-of-the-library.patch b/pkgs/development/rocm-modules/5/0001-Compile-transupp.c-as-part-of-the-library.patch
+diff --git a/pkgs/development/rocm-modules/5/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch b/pkgs/development/rocm-modules/5/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
 new file mode 100644
-index 000000000000..0a09a8845c13
+index 000000000000..18946835e12e
 --- /dev/null
-+++ b/pkgs/development/rocm-modules/5/0001-Compile-transupp.c-as-part-of-the-library.patch
-@@ -0,0 +1,104 @@
-+From 4a0584f7c05641143151ebdc1be1163bebf9d35d Mon Sep 17 00:00:00 2001
-+From: Las <las@protonmail.ch>
-+Date: Sun, 3 Jan 2021 18:35:37 +0000
-+Subject: [PATCH] Compile transupp.c as part of the library
++++ b/pkgs/development/rocm-modules/5/mivisionx/0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
+@@ -0,0 +1,25 @@
++From f0e66bd446d44df1d30faaad520613f5fb7f5916 Mon Sep 17 00:00:00 2001
++From: Martin Schwaighofer <mschwaig@users.noreply.github.com>
++Date: Sat, 30 Mar 2024 15:36:52 +0100
++Subject: [PATCH] set __STDC_CONSTANT_MACROS to make rocAL compile
 +
-+The exported symbols are made weak to not conflict with users
-+of the library that already vendor this functionality.
 +---
-+ CMakeLists.txt |  4 ++--
-+ transupp.c     | 14 +++++++-------
-+ 2 files changed, 9 insertions(+), 9 deletions(-)
++ CMakeLists.txt | 2 ++
++ 1 file changed, 2 insertions(+)
 +
 +diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 0ca6f98..a9a0fae 100644
++index 42b139b6..509915f1 100644
 +--- a/CMakeLists.txt
 ++++ b/CMakeLists.txt
-+@@ -533,7 +533,7 @@ set(JPEG_SOURCES jcapimin.c jcapistd.c jccoefct.c jccolor.c jcdctmgr.c jchuff.c
-+   jdatasrc.c jdcoefct.c jdcolor.c jddctmgr.c jdhuff.c jdicc.c jdinput.c
-+   jdmainct.c jdmarker.c jdmaster.c jdmerge.c jdphuff.c jdpostct.c jdsample.c
-+   jdtrans.c jerror.c jfdctflt.c jfdctfst.c jfdctint.c jidctflt.c jidctfst.c
-+-  jidctint.c jidctred.c jquant1.c jquant2.c jutils.c jmemmgr.c jmemnobs.c)
-++  jidctint.c jidctred.c jquant1.c jquant2.c jutils.c jmemmgr.c jmemnobs.c transupp.c)
++@@ -149,6 +149,8 @@ message("-- ${Cyan}     -D MIGRAPHX=${MIGRAPHX} [Turn ON/OFF MIGraphX Module (de
++ message("-- ${Cyan}     -D BACKEND=${BACKEND} [Select MIVisionX Backend [options:CPU/OPENCL/HIP](default:HIP)]${ColourReset}")
++ message("-- ${Cyan}     -D BUILD_WITH_AMD_ADVANCE=${BUILD_WITH_AMD_ADVANCE} [Turn ON/OFF Build for AMD advanced GPUs(default:OFF)]${ColourReset}")
 + 
-+ if(WITH_ARITH_ENC OR WITH_ARITH_DEC)
-+   set(JPEG_SOURCES ${JPEG_SOURCES} jaricom.c)
-+@@ -1489,7 +1489,7 @@ install(EXPORT ${CMAKE_PROJECT_NAME}Targets
-+ 
-+ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/jconfig.h
-+   ${CMAKE_CURRENT_SOURCE_DIR}/jerror.h ${CMAKE_CURRENT_SOURCE_DIR}/jmorecfg.h
-+-  ${CMAKE_CURRENT_SOURCE_DIR}/jpeglib.h
-++  ${CMAKE_CURRENT_SOURCE_DIR}/jpeglib.h ${CMAKE_CURRENT_SOURCE_DIR}/transupp.h
-+   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-+ 
-+ include(cmakescripts/BuildPackages.cmake)
-+diff --git a/transupp.c b/transupp.c
-+index 6e86077..2da49a7 100644
-+--- a/transupp.c
-++++ b/transupp.c
-+@@ -1386,7 +1386,7 @@ jt_read_integer(const char **strptr, JDIMENSION *result)
-+  * This code is loosely based on XParseGeometry from the X11 distribution.
-+  */
-+ 
-+-GLOBAL(boolean)
-++GLOBAL(boolean) __attribute__((weak))
-+ jtransform_parse_crop_spec(jpeg_transform_info *info, const char *spec)
-+ {
-+   info->crop = FALSE;
-+@@ -1486,7 +1486,7 @@ trim_bottom_edge(jpeg_transform_info *info, JDIMENSION full_height)
-+  * and transformation is not perfect.  Otherwise returns TRUE.
-+  */
-+ 
-+-GLOBAL(boolean)
-++GLOBAL(boolean) __attribute__((weak))
-+ jtransform_request_workspace(j_decompress_ptr srcinfo,
-+                              jpeg_transform_info *info)
-+ {
-+@@ -2033,7 +2033,7 @@ adjust_exif_parameters(JOCTET *data, unsigned int length, JDIMENSION new_width,
-+  * to jpeg_write_coefficients().
-+  */
-+ 
-+-GLOBAL(jvirt_barray_ptr *)
-++GLOBAL(jvirt_barray_ptr *) __attribute__((weak))
-+ jtransform_adjust_parameters(j_decompress_ptr srcinfo, j_compress_ptr dstinfo,
-+                              jvirt_barray_ptr *src_coef_arrays,
-+                              jpeg_transform_info *info)
-+@@ -2152,7 +2152,7 @@ jtransform_adjust_parameters(j_decompress_ptr srcinfo, j_compress_ptr dstinfo,
-+  * Note that some transformations will modify the source data arrays!
-+  */
-+ 
-+-GLOBAL(void)
-++GLOBAL(void) __attribute__((weak))
-+ jtransform_execute_transform(j_decompress_ptr srcinfo, j_compress_ptr dstinfo,
-+                              jvirt_barray_ptr *src_coef_arrays,
-+                              jpeg_transform_info *info)
-+@@ -2264,7 +2264,7 @@ jtransform_execute_transform(j_decompress_ptr srcinfo, j_compress_ptr dstinfo,
-+  *           (may use custom action then)
-+  */
-+ 
-+-GLOBAL(boolean)
-++GLOBAL(boolean) __attribute__((weak))
-+ jtransform_perfect_transform(JDIMENSION image_width, JDIMENSION image_height,
-+                              int MCU_width, int MCU_height,
-+                              JXFORM_CODE transform)
-+@@ -2303,7 +2303,7 @@ jtransform_perfect_transform(JDIMENSION image_width, JDIMENSION image_height,
-+  * This must be called before jpeg_read_header() to have the desired effect.
-+  */
-+ 
-+-GLOBAL(void)
-++GLOBAL(void) __attribute__((weak))
-+ jcopy_markers_setup(j_decompress_ptr srcinfo, JCOPY_OPTION option)
-+ {
-+ #ifdef SAVE_MARKERS_SUPPORTED
-+@@ -2331,7 +2331,7 @@ jcopy_markers_setup(j_decompress_ptr srcinfo, JCOPY_OPTION option)
-+  * JFIF APP0 or Adobe APP14 markers if selected.
-+  */
-+ 
-+-GLOBAL(void)
-++GLOBAL(void) __attribute__((weak))
-+ jcopy_markers_execute(j_decompress_ptr srcinfo, j_compress_ptr dstinfo,
-+                       JCOPY_OPTION option)
-+ {
+++add_definitions(-D__STDC_CONSTANT_MACROS)
+++
++ add_subdirectory(amd_openvx)
++ add_subdirectory(amd_openvx_extensions)
++ add_subdirectory(utilities)
 +-- 
-+2.29.2
++2.43.0
 +
-diff --git a/pkgs/development/rocm-modules/5/default.nix b/pkgs/development/rocm-modules/5/default.nix
-index aaf000b79f13..7b7f4125d08d 100644
---- a/pkgs/development/rocm-modules/5/default.nix
-+++ b/pkgs/development/rocm-modules/5/default.nix
-@@ -318,6 +318,9 @@ in rec {
-         rev = "640d7ee1917fcd3b6a5271aa6cf4576bccc7c5fb";
-         sha256 = "sha256-T52whJ7nZi8jerJaZtYInC2YDN0QM+9tUDqiNr6IsNY=";
-       };
-+
-+      # overwrite all patches, since patches for newer version do not apply
-+      patches = [ ./0001-Compile-transupp.c-as-part-of-the-library.patch ];
-     };
+diff --git a/pkgs/development/rocm-modules/5/mivisionx/default.nix b/pkgs/development/rocm-modules/5/mivisionx/default.nix
+index 39fd4f5b76e3..24b103a24c1f 100644
+--- a/pkgs/development/rocm-modules/5/mivisionx/default.nix
++++ b/pkgs/development/rocm-modules/5/mivisionx/default.nix
+@@ -47,6 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-jmOgwESNALQt7ctmUY9JHgKq47tCwsW1ybynkX9236U=";
    };
  
++  patches = [
++    ./0001-set-__STDC_CONSTANT_MACROS-to-make-rocAL-compile.patch
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     rocm-cmake

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kuma-dp: 2.6.2 -> 2.6.3
-Date: Sat, 30 Mar 2024 14:29:00 +0000
-Message-ID: <300149.merged.1711808940@nixpkgs.nixlore.dev>
-In-Reply-To: <300149@nixpkgs.nixlore.dev>
-References: <300149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sportstracker: init at 8.0.1
+Date: Sat, 30 Mar 2024 14:29:38 +0000
+Message-ID: <300075.c2028088340@nixpkgs.nixlore.dev>
+In-Reply-To: <300075@nixpkgs.nixlore.dev>
+References: <300075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300149
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300075#issuecomment-2028088340
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1be526adf84d13f034af4d1f5bbe805b4f5e2a5f.
+Here is a .fit file (link available for one download only) : https://lufi.leprette.fr/r/wTpvHsfbwh#lmr8dkpNnlBjd5jvCME8DNy4TRAb29hY+Z40kNNI46A=

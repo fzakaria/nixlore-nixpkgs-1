@@ -1,87 +1,69 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] lxqt.screengrab: 2.7.0 -> 2.8.0
-Date: Sat, 30 Mar 2024 08:00:22 +0000
-Message-ID: <300189.patch.ff18d9b46479@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] lxqt.xdg-desktop-portal-lxqt: 0.5.0 -> 1.0.1
+Date: Sat, 30 Mar 2024 08:00:23 +0000
+Message-ID: <300189.patch.b583699dd531@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/ff18d9b464792a59595d67a243c97afc0762a2aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/b583699dd531e700db1eef3b84ab82b6fe4344a3
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/screengrab/default.nix | 35 ++++++++++++-----------
- 1 file changed, 18 insertions(+), 17 deletions(-)
+ .../lxqt/xdg-desktop-portal-lxqt/default.nix       | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/screengrab/default.nix b/pkgs/desktops/lxqt/screengrab/default.nix
-index d2c00bebef01..a7e65d746b60 100644
---- a/pkgs/desktops/lxqt/screengrab/default.nix
-+++ b/pkgs/desktops/lxqt/screengrab/default.nix
-@@ -1,29 +1,30 @@
+diff --git a/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix b/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
+index 622a445bb9fd..6f668abb7ea5 100644
+--- a/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
++++ b/pkgs/desktops/lxqt/xdg-desktop-portal-lxqt/default.nix
+@@ -1,5 +1,5 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
--, pkg-config
--, qtbase
--, qttools
--, qtx11extras
--, qtsvg
-+, autoPatchelfHook
-+, gitUpdater
  , kwindowsystem
-+, libXdmcp
-+, libpthreadstubs
- , libqtxdg
- , perl
--, xorg
--, autoPatchelfHook
--, gitUpdater
-+, pkg-config
+@@ -7,24 +7,26 @@
+ , libfm-qt
+ , lxqt-qtplugin
+ , menu-cache
+-, qtx11extras
 +, qtbase
-+, qtsvg
-+, qttools
 +, wrapQtAppsHook
+ , gitUpdater
+ , extraQtStyles ? []
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "screengrab";
--  version = "2.7.0";
-+  version = "2.8.0";
+   pname = "xdg-desktop-portal-lxqt";
+-  version = "0.5.0";
++  version = "1.0.1";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-mmN3BQum7X0GWTUYauEN2mAo3GWdmtkIl2i84g5cp78=";
-+    hash = "sha256-PMe2NyIoc12n4l/oWPi3GL6pemuHyxL2HFBLTIyD690=";
+-    hash = "sha256-6yfLjDK8g8cpeeyuFUEjERTLLn6h3meKjD2Eb7Cj9qY=";
++    hash = "sha256-JSbFZ7R1Cu5VPPb50fRVSAsaE0LE15BbbHpvJZP6+w0=";
    };
  
    nativeBuildInputs = [
-@@ -32,16 +33,16 @@ mkDerivation rec {
-     perl # needed by LXQtTranslateDesktop.cmake
-     qttools
-     autoPatchelfHook # fix libuploader.so and libextedit.so not found
+     cmake
 +    wrapQtAppsHook
    ];
  
    buildInputs = [
--    qtbase
+@@ -33,7 +35,7 @@ mkDerivation rec {
+     libfm-qt
+     lxqt-qtplugin
+     menu-cache
 -    qtx11extras
--    qtsvg
-     kwindowsystem
-+    libXdmcp
-+    libpthreadstubs
-     libqtxdg
--    xorg.libpthreadstubs
--    xorg.libXdmcp
 +    qtbase
-+    qtsvg
-   ];
+   ]
+   ++ extraQtStyles;
  
-   passthru.updateScript = gitUpdater { };

@@ -1,38 +1,32 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/83] tgpt: 2.7.2 -> 2.7.3
-Date: Sat, 30 Mar 2024 19:25:32 +0000
-Message-ID: <300311.patch.ae944c6159a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/83] signal-desktop: 7.3.1 -> 7.4.0
+Date: Sat, 30 Mar 2024 19:25:33 +0000
+Message-ID: <300311.patch.bf0d237e9c1d@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/ae944c6159a0b0d417c5ccdb8d8106b8b195567c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/bf0d237e9c1ddca4b88005f86d63c69874ca50b3
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tg/tgpt/package.nix | 4 ++--
+ .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tg/tgpt/package.nix b/pkgs/by-name/tg/tgpt/package.nix
-index d63ff34c21d3..0719016d1e8f 100644
---- a/pkgs/by-name/tg/tgpt/package.nix
-+++ b/pkgs/by-name/tg/tgpt/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "tgpt";
--  version = "2.7.2";
-+  version = "2.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "aandrew-me";
-     repo = "tgpt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-FbnweHiKfxqFegZnRlvdVbTmH4ImjddVOBlbGRT/SGw=";
-+    hash = "sha256-tInbOCrGXZkyGrkXSppK7Qugh0E2CdjmybMeH49Wc5s=";
-   };
- 
-   vendorHash = "sha256-docq/r6yyMPsuUyFbtCMaYfEVL0gLmyTy4PbrAemR00=";
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+index 3cb0d3572515..0d4d46be06b4 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "7.3.1";
++  version = "7.4.0";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-J99mSSzl+TxWb6whzJ4oZs8a7NnKFVL3iNvWmvlQIaw=";
++  hash = "sha256-9a8Y8ncatynKspC/q0YxUWJj+nENr1ArwCZA9Ng8Mxk=";
+ }

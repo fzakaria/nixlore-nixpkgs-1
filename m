@@ -1,33 +1,19 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/rl-24.05: Add deprecation entry for cudaPackages.autoAdd{DriverRunpath,OpenGLRunpathHook}
-Date: Sat, 30 Mar 2024 21:02:00 +0000
-Message-ID: <300321.patch.dadbcf93673b@nixpkgs.nixlore.dev>
-In-Reply-To: <300321@nixpkgs.nixlore.dev>
-References: <300321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samba: 4.19.5 -> 4.20.0, ldb: 2.8.0 -> 2.9.0
+Date: Sat, 30 Mar 2024 21:04:02 +0000
+Message-ID: <300156.r1970058327@nixpkgs.nixlore.dev>
+In-Reply-To: <300156@nixpkgs.nixlore.dev>
+References: <300156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300321/commits/dadbcf93673bb8d6004936992eea55e6fbecbb22
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300156#pullrequestreview-1970058327
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+Approved.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index dd6acc9b0404..a5e8ab4addfa 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -176,6 +176,10 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- - `programs.nix-ld.libraries` no longer sets `baseLibraries` via the option's default but in config and now merges any additional libraries with the default ones.
-   This means that `lib.mkForce` must be used to clear the list of default libraries.
- 
-+- `cudaPackages.autoAddOpenGLRunpathHook` and `cudaPackages.autoAddDriverRunpath` have been deprecated for `pkgs.autoAddDriverRunpath`. Functionality has not changed, but the setuphook has been renamed and moved to the top-level package scope.
-+
-+- `cudaPackages.autoFixElfFiles` has been deprecated for `pkgs.autoFixElfFiles`. Functionality has not changed, but the setuphook has been renamed and moved to the top-level package scope.
-+
- - `pdns` was updated to version [v4.9.x](https://doc.powerdns.com/authoritative/changelog/4.9.html), which introduces breaking changes. Check out the [Upgrade Notes](https://doc.powerdns.com/authoritative/upgrading.html#to-4-9-0) for details.
- 
- - `unrar` was updated to v7. See [changelog](https://www.rarlab.com/unrar7notes.htm) for more information.
+I built and tested this PR on my x86_64 NixOS master and didn't observe any issues with my Samba servers.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>

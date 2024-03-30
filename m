@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nextcloud-notify_push: 0.6.9 -> 0.6.10
-Date: Sat, 30 Mar 2024 00:31:10 +0000
-Message-ID: <298348.rc1544976853@nixpkgs.nixlore.dev>
-In-Reply-To: <298348.patch.7bb3c84eb3f4@nixpkgs.nixlore.dev>
-References: <298348@nixpkgs.nixlore.dev> <298348.patch.7bb3c84eb3f4@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2024 00:47:43 +0000
+Message-ID: <298348.rc1544982758@nixpkgs.nixlore.dev>
+In-Reply-To: <298348.rc1544976853@nixpkgs.nixlore.dev>
+References: <298348@nixpkgs.nixlore.dev> <298348.rc1544976853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298348#discussion_r1544976853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298348#discussion_r1544982758
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    "sha256": "049hrp79fj1bp9nk9isjrk427k238974x7gsj68jplxfrgq3sdkz",
 > +    "url": "https://github.com/nextcloud/maps/releases/download/v1.2.0-2-nightly/maps-1.2.0-2-nightly.tar.gz",
 
-@SuperSandro2000 Please fix.
+Actually I included the fix in https://github.com/NixOS/nixpkgs/pull/300126.

@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/83] python311Packages.qtawesome: 1.3.0 -> 1.3.1
-Date: Sat, 30 Mar 2024 19:25:58 +0000
-Message-ID: <300311.patch.f21d4b0fa19c@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/83] autorestic: 1.8.1 -> 1.8.2
+Date: Sat, 30 Mar 2024 19:25:59 +0000
+Message-ID: <300311.patch.de68b97e7e65@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/f21d4b0fa19c741718e170748f16446de0d11302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/de68b97e7e65bf182fc151ec652b710126da59fe
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtawesome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/backup/autorestic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtawesome/default.nix b/pkgs/development/python-modules/qtawesome/default.nix
-index e1bd21ba0054..b5e668c10a68 100644
---- a/pkgs/development/python-modules/qtawesome/default.nix
-+++ b/pkgs/development/python-modules/qtawesome/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/tools/backup/autorestic/default.nix b/pkgs/tools/backup/autorestic/default.nix
+index 1fcb2dbccc85..5c718603fa98 100644
+--- a/pkgs/tools/backup/autorestic/default.nix
++++ b/pkgs/tools/backup/autorestic/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "qtawesome";
--  version = "1.3.0";
-+  version = "1.3.1";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "autorestic";
+-  version = "1.8.1";
++  version = "1.8.2";
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "spyder-ide";
+   src = fetchFromGitHub {
+     owner = "cupcakearmy";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CencHIgkiXDmSEasc1EgalhT8RXfyXKx0wy09NDsj54=";
-+    hash = "sha256-dF77vkrEl671fQvsHAX+JY9OmLA29kgAVswY2b3UyTg=";
+     rev = "v${version}";
+-    sha256 = "sha256-e/OBu1tcIxr/ddKhbFyOtvU8Oqr0gpBRNpHRyoFKw6M=";
++    sha256 = "sha256-g7P/q29LMZEibEP6Pmve2WwuxdmSpdqQpwG6/RPDMAM=";
    };
  
-   propagatedBuildInputs = [
+-  vendorHash = "sha256-K3+5DRXcx56sJ4XHikVtmoxmpJbBeAgPkN9KtHVgvYA=";
++  vendorHash = "sha256-1ya1h/v5uEVoZpPVugxXQC3FCH5GKPhcHIDm8rSY9OU=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

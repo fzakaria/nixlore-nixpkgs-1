@@ -1,31 +1,21 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "tcarrio" <tcarrio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using SDDM with custom themes
-Date: Fri, 29 Mar 2024 21:40:37 +0000
-Message-ID: <292761.c2027761708@nixpkgs.nixlore.dev>
-In-Reply-To: <292761@nixpkgs.nixlore.dev>
-References: <292761@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Entire ente.io stack
+Date: Sat, 30 Mar 2024 03:22:20 +0000
+Message-ID: <292641.c2027894884@nixpkgs.nixlore.dev>
+In-Reply-To: <292641@nixpkgs.nixlore.dev>
+References: <292641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292761#issuecomment-2027761708
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292641#issuecomment-2027894884
+X-GitHub-Login: tcarrio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: builder for '/nix/store/kfjifv45gnmf4yx0b1hsz01ah3xnnsg1-sddm-wrapped.drv' failed with exit code 1;
-       last 3 log lines:
-       > Error: detected mismatched Qt dependencies:
-       >     /nix/store/2mcqdmp7kb8pfkibxsm10z3s94j80s6y-qtbase-6.6.3
-       >     /nix/store/62jj0ky87hh1rxrjcz6w44ix2798skc2-qtbase-5.15.12-dev
-       For full logs, run 'nix log /nix/store/kfjifv45gnmf4yx0b1hsz01ah3xnnsg1-sddm-wrapped.drv'.
-error: 1 dependencies of derivation '/nix/store/bbr1ryr00ps0k6mrm4nxs9az5kwvxgf5-dbus-1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/kxvf6n7j9mcx2iih02niqfx658rwky8f-dbus-1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/n3b6zqnvsg5h2w1a04h8p0lw95byrsh1-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/w62ja5yx5nb7gr9wm6nn7fd5n8shh5jz-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1yrhaf4ivqnyi84h4yc1vnicn6yiy1il-tmpfiles.d.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/hfx1bjp3c29yqsw8bn9j1ai0917zq8sa-tmpfiles.d.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/z9gc35w5a5gs7ss1fgpyk2i168xzylwp-nixos-system-pavel-nix-24.05.20240329.0f20cd1.drv' failed to build
-```
+> We probably can't be lazy and just package prebuilt AppImage because AFAIK museum host is configured build-time.
 
-Well, if I try to downgrade sddm, I get this.
+Is this solely in relation to the `museum` backend, or the client too? I ended up building [the Ente Photos Desktop client from the AppImage](https://github.com/tcarrio/nix-config/blob/2c43af72954603e93d42dfe5f48f396f6f9867f1/pkgs/ente.nix) since I'm newer to nixpkgs packaging and just need the app to run to start restoring my Google Takeout. Undoubtedly it's better to go with a _from source_ approach, in general.
+
+I see it coming down to how willing _the maintainer_ is to upkeep parity with pure Nix expressions vs a simpler AppImage wrapper approach. If someone wants to offer that up, sure- but I'll probably just use my AppImage version until then.
+
+On the chance people would like an AppImage based version, and have interest in that being made available for the desktop client itself, :+1: this post. If enough people are interested I may contribute that up here.

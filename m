@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c-ares: 1.27.0 -> 1.28.0
-Date: Sat, 30 Mar 2024 01:25:06 +0000
-Message-ID: <300135.patch.9b10c0d2ad2b@nixpkgs.nixlore.dev>
-In-Reply-To: <300135@nixpkgs.nixlore.dev>
-References: <300135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: revert suspicious commit from bad actor
+Date: Sat, 30 Mar 2024 01:28:46 +0000
+Message-ID: <300122.rc1544998493@nixpkgs.nixlore.dev>
+In-Reply-To: <300122.patch.224a9a47b14d@nixpkgs.nixlore.dev>
+References: <300122@nixpkgs.nixlore.dev> <300122.patch.224a9a47b14d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300135/commits/9b10c0d2ad2bd966ee89abee5b9d9878c20d899b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300122#discussion_r1544998493
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/c-ares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+> @@ -44,6 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
+>        url = "https://github.com/libarchive/libarchive/commit/3bd918d92f8c34ba12de9c6604d96f9e262a59fc.patch";
+>        hash = "sha256-RM3xFM6S2DkM5DJ0kAba8eLzEXuY5/7AaU06maHJ6rM=";
+>      })
+> +    (fetchpatch {
+> +      name = "revert-suspicious-commit-from-known-bad-actor.patch";
+> +      url = "https://github.com/libarchive/libarchive/commit/e37efc16c8665f405182dd77eb1bbb32376f5484.patch";
+> +      hash = "sha256-sjj0J7jkKr7+sRdww3awDOHsL8vlNs/cG5FVLSPIEWc=";
+> +      revert = true;
 
-diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
-index 87b86036cff2..9faeb159817c 100644
---- a/pkgs/development/libraries/c-ares/default.nix
-+++ b/pkgs/development/libraries/c-ares/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "c-ares";
--  version = "1.27.0";
-+  version = "1.28.0";
- 
-   src = fetchurl {
-     url = "https://c-ares.org/download/${pname}-${version}.tar.gz";
--    hash = "sha256-CnK+ZpWZVcQ+KvL70DQY6Cor1UZGBOyaYhR+N6zrQgs=";
-+    hash = "sha256-PJL+u969/p3qDgNwg/VTV3ReDfNCQ/lmDu2HV9thdDA=";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+There is a following PR to make it use `safe_printf` again, we could use that patch directly, instead of hand-crafting the revert patch. https://github.com/libarchive/libarchive/pull/2101

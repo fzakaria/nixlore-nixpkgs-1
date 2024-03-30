@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchWithRocm: fix build
-Date: Sat, 30 Mar 2024 08:15:21 +0000
-Message-ID: <298609.c2027965882@nixpkgs.nixlore.dev>
-In-Reply-To: <298609@nixpkgs.nixlore.dev>
-References: <298609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gitlab: 16.9.2 -> 16.10.1
+Date: Sat, 30 Mar 2024 11:39:57 +0000
+Message-ID: <298726.r1969893697@nixpkgs.nixlore.dev>
+In-Reply-To: <298726@nixpkgs.nixlore.dev>
+References: <298726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298609#issuecomment-2027965882
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298726#pullrequestreview-1969893697
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we split this into 2 PRs? One for pytorch and one for deprecated packages. I don't see why they should be in the same one.
-
-If you do that we can merge both quickly 😊 or if you can give a compelling reason
+Cherry-picked to a release-23.11 branch, deployed on x86_64-linux for local testing and no issues observed. Should be good to go in my opinion.

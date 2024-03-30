@@ -1,36 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/83] crowdin-cli: 3.19.0 -> 3.19.1
-Date: Sat, 30 Mar 2024 19:25:50 +0000
-Message-ID: <300311.patch.3d4ea68e3ab0@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/83] python312Packages.asf-search: 7.0.7 -> 7.0.8
+Date: Sat, 30 Mar 2024 19:25:51 +0000
+Message-ID: <300311.patch.fa05cec17010@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/3d4ea68e3ab06ec9ec50b94477712bc557844880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/fa05cec170100f4a59eb30cc8993114279efaa9f
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/crowdin-cli/default.nix | 4 ++--
+ pkgs/development/python-modules/asf-search/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/crowdin-cli/default.nix b/pkgs/tools/text/crowdin-cli/default.nix
-index a640b11d3808..712da353282f 100644
---- a/pkgs/tools/text/crowdin-cli/default.nix
-+++ b/pkgs/tools/text/crowdin-cli/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/asf-search/default.nix b/pkgs/development/python-modules/asf-search/default.nix
+index e454101b2512..cffe2c064622 100644
+--- a/pkgs/development/python-modules/asf-search/default.nix
++++ b/pkgs/development/python-modules/asf-search/default.nix
+@@ -18,7 +18,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "crowdin-cli";
--  version = "3.19.0";
-+  version = "3.19.1";
+ buildPythonPackage rec {
+   pname = "asf-search";
+-  version = "7.0.7";
++  version = "7.0.8";
+   format = "setuptools";
  
-   src = fetchurl {
-     url = "https://github.com/crowdin/${pname}/releases/download/${version}/${pname}.zip";
--    hash = "sha256-E8I5yWOEGZwiM3oHhmZhvppuCAWLDFx7X7DVfo29W+U=";
-+    hash = "sha256-ydkVdPhd9c5VPI6T9i+/yfbLHjOGNJbMw02AJCyuTGs=";
+   disabled = pythonOlder "3.7";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "asfadmin";
+     repo = "Discovery-asf_search";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-4DqZGDg9VZsBWaVb3WpAegZVW1lk/5f9AR5Gxgik1gQ=";
++    hash = "sha256-wmTt6JFuigpFo/0s9DmKfAZT0dPPyoNeVRlh8vz/jkY=";
    };
  
-   nativeBuildInputs = [ installShellFiles makeWrapper unzip ];
+   propagatedBuildInputs = [

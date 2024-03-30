@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-backup: 2.4.34 -> 2.4.35
-Date: Sat, 30 Mar 2024 06:25:32 +0000
-Message-ID: <300179.patch.4b0576b803e8@nixpkgs.nixlore.dev>
-In-Reply-To: <300179@nixpkgs.nixlore.dev>
-References: <300179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv/check-meta: Fix performance regressions introduced in #294347
+Date: Sat, 30 Mar 2024 06:32:02 +0000
+Message-ID: <300177.r1969841174@nixpkgs.nixlore.dev>
+In-Reply-To: <300177@nixpkgs.nixlore.dev>
+References: <300177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300179/commits/4b0576b803e850cd5c6840b420852a35cbd367fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300177#pullrequestreview-1969841174
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/clickhouse-backup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/database/clickhouse-backup/default.nix b/pkgs/development/tools/database/clickhouse-backup/default.nix
-index 79b4f6ea9dc5..ca597e47f66f 100644
---- a/pkgs/development/tools/database/clickhouse-backup/default.nix
-+++ b/pkgs/development/tools/database/clickhouse-backup/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "clickhouse-backup";
--  version = "2.4.34";
-+  version = "2.4.35";
- 
-   src = fetchFromGitHub {
-     owner = "AlexAkulov";
-     repo = "clickhouse-backup";
-     rev = "v${version}";
--    hash = "sha256-aRNPkgkWmVCzHaOHzIAPdZyofqIWX5w5U+bsO1MrKow=";
-+    hash = "sha256-SE4+NUH1W0YPjx59yjOun1tLbn6Je2nG2wcfb8+YSfw=";
-   };
- 
-   vendorHash = "sha256-5da3Tt4rKbzFPwYVhkkxCY/YpJePdE7WLDlTtPI8w1Q=";
+faster eval is good, and these changes only increase code complexity by a very small amount.
+
+Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>

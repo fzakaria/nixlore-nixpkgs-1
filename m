@@ -1,24 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: fix ANGLE vulkan backend on NixOS
-Date: Fri, 29 Mar 2024 22:36:36 +0000
-Message-ID: <293063.rc1544925217@nixpkgs.nixlore.dev>
-In-Reply-To: <293063.patch.bb145640a099@nixpkgs.nixlore.dev>
-References: <293063@nixpkgs.nixlore.dev> <293063.patch.bb145640a099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mk-python-derivation: Refactor
+Date: Sat, 30 Mar 2024 07:23:38 +0000
+Message-ID: <293151.merged.1711783418@nixpkgs.nixlore.dev>
+In-Reply-To: <293151@nixpkgs.nixlore.dev>
+References: <293151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293063#discussion_r1544925217
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293151
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -483,6 +483,12 @@ let
->        for chromiumBinary in "$libExecPath/$packageName" "$libExecPath/libGLESv2.so"; do
->          patchelf --set-rpath "${lib.makeLibraryPath [ libGL vulkan-loader pciutils ]}:$(patchelf --print-rpath "$chromiumBinary")" "$chromiumBinary"
->        done
-> +
-> +      # replace bundled vulkan-loader
-> +      if [ -e $libExecPath/libvulkan.so.1 ]; then
-
-Nit: quote shell variables.
+Merged into master as cfb98374f3afb4e15567d484dcf566352e13f3f3.

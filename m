@@ -1,51 +1,73 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] httpdirfs: 1.2.3 -> 1.2.5
-Date: Sat, 30 Mar 2024 16:14:34 +0000
-Message-ID: <300265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] httpdirfs: format with nixfmt-rfc-style
+Date: Sat, 30 Mar 2024 16:14:35 +0000
+Message-ID: <300265.patch.b65cd9bb4df2@nixpkgs.nixlore.dev>
+In-Reply-To: <300265@nixpkgs.nixlore.dev>
+References: <300265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300265/commits/b65cd9bb4df254b62fb7a97d175f1a5792505c11
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/fangfufu/httpdirfs/compare/1.2.3...1.2.5
-https://github.com/fangfufu/httpdirfs/releases/tag/1.2.5
-https://github.com/fangfufu/httpdirfs/releases/tag/1.2.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/httpdirfs/default.nix | 31 +++++++++++++++-----
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300265
-base-commit: df7c06fe940c83d735a8d4bcfe7185d1ac9c9222
+diff --git a/pkgs/tools/filesystems/httpdirfs/default.nix b/pkgs/tools/filesystems/httpdirfs/default.nix
+index 6163e1a0158a..1d4952edcbf9 100644
+--- a/pkgs/tools/filesystems/httpdirfs/default.nix
++++ b/pkgs/tools/filesystems/httpdirfs/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, curl, expat, fuse, gumbo, libuuid }:
++{
++  curl,
++  expat,
++  fetchFromGitHub,
++  fuse,
++  gumbo,
++  lib,
++  libuuid,
++  pkg-config,
++  stdenv,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "httpdirfs";
+@@ -7,21 +17,28 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "fangfufu";
+     repo = pname;
+-    rev = version;
++    rev = "refs/tags/${version}";
+     sha256 = "sha256-rdeBlAV3t/si9x488tirUGLZRYAxh13zdRIQe0OPd+A=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ curl expat fuse gumbo libuuid ];
++
++  buildInputs = [
++    curl
++    expat
++    fuse
++    gumbo
++    libuuid
++  ];
+ 
+   makeFlags = [ "prefix=${placeholder "out"}" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A FUSE filesystem for HTTP directory listings";
+     homepage = "https://github.com/fangfufu/httpdirfs";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ sbruder schnusch ];
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl3Only;
+     mainProgram = "httpdirfs";
++    maintainers = with lib.maintainers; [ sbruder schnusch ];
++    platforms = lib.platforms.unix;
+   };
+ }

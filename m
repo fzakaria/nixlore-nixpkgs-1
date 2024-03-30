@@ -1,86 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "physics-enthusiast" <physics-enthusiast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.attrdict: refactor
-Date: Sat, 30 Mar 2024 07:59:52 +0000
-Message-ID: <299959.c2027959990@nixpkgs.nixlore.dev>
-In-Reply-To: <299959@nixpkgs.nixlore.dev>
-References: <299959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
+Date: Sat, 30 Mar 2024 08:17:26 +0000
+Message-ID: <300028.c2027966719@nixpkgs.nixlore.dev>
+In-Reply-To: <300028@nixpkgs.nixlore.dev>
+References: <300028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299959#issuecomment-2027959990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2027966719
+X-GitHub-Login: physics-enthusiast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299959` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Nothing prevents you from following `staging-next` for example, if you want to rebuild stuff yourselves.
+> 
+> As for mechanisms that avoid rebuilds, there is NixOS option `system.replaceRuntimeDependencies`. I believe it's not commonly used by people; I'd say it's a bit cumbersome. With critical vulnerabilities you can sometimes find people posting snippets how they use it for that particular case.
 
-  51 packages failed to build:
+Those may be decent measures for someone who regularly checks on their Nix/NixOS installation (manually picking `staging-next` commits that build for them and/or adding each vuln to `system.replaceRuntimeDependencies`) but I don't think that's necessarily a fair expectation to impose on regular users who just want to not have remote holes in their system. While keeping up with cybersecurity news could be said to be an important part of ensuring a system is secure, IMHO it's not a good look for us either (in the currently-hypothetical but arguably-inevitable future where one of these hits us directly) to continue to serve a known malicious package to unsuspecting updaters (who may have just run `nix flake update` and `nixos-rebuild` without paying attention) for [ten days](https://discourse.nixos.org/t/cve-2024-3094-malicious-code-in-xz-5-6-0-and-5-6-1-tarballs/42405/4) while `staging-next` gets pushed to `master` and then to `nixos-unstable`. And given that the scale of the problem will only grow as Nixpkgs gets larger and mass-rebuilds take longer, it might be good to start preparing a plan now.
 
-- asn1editor
-- asn1editor.dist
-- chirp
-- chirp.dist
-- displaycal
-- displaycal.dist
-- easyabc
-- grass
-- inkscape-extensions.silhouette
-- inkscape-extensions.silhouette.dist
-- kicad
-- kicad-small
-- kicad-testing
-- kicad-testing-small
-- kicad-unstable
-- kicad-unstable-small
-- kicadAddons.kikit
-- kicadAddons.kikit-library
-- kikit
-- kikit.dist
-- loxodo
-- loxodo.dist
-- mavproxy
-- mavproxy.dist
-- meerk40t
-- meerk40t.dist
-- metamorphose2
-- mymcplus
-- mymcplus.dist
-- playonlinux
-- printrun
-- printrun.dist
-- python311Packages.humblewx
-- python311Packages.humblewx.dist
-- python311Packages.kicad
-- python311Packages.pcbnewtransition
-- python311Packages.pcbnewtransition.dist
-- python311Packages.wxpython
-- python312Packages.humblewx
-- python312Packages.humblewx.dist
-- python312Packages.kicad
-- python312Packages.pcbnewtransition
-- python312Packages.pcbnewtransition.dist
-- python312Packages.wxpython
-- qgis
-- qgis-ltr
-- quisk
-- quisk.dist
-- timeline
-- woeusb-ng
-- woeusb-ng.dist
+Just throwing ideas out there, but possible compromises could include:
 
-  14 packages built:
-
-- python311Packages.attrdict
-- python311Packages.attrdict.dist
-- python311Packages.sphinxcontrib-wavedrom
-- python311Packages.sphinxcontrib-wavedrom.dist
-- python311Packages.wavedrom
-- python311Packages.wavedrom.dist
-- python312Packages.attrdict
-- python312Packages.attrdict.dist
-- python312Packages.sphinxcontrib-wavedrom
-- python312Packages.sphinxcontrib-wavedrom.dist
-- python312Packages.wavedrom
-- python312Packages.wavedrom.dist
-- yt-dlg
-- yt-dlg.dist
+- New `-rapidfix` branches for those who want to opt in to immediate security fixes even if they have to recompile everything, but don't want to play commit roulette with `staging-next` (whose explicit purpose is to work through major breaking changes). It would basically be a middle ground between the `nixos-` branches and `staging-next` where the aforementioned patches would be merged as soon as they evaluate properly but mundane breaking changes and refactors will not.
+- A significantly cut-down Hydra jobset just for critical, time-sensitive changes. Test that NixOS boots, a curated selection of the most used packages (like DEs, browsers, programming language compilers etc.) build, the most important stuff run, and that's it. Not sure how hard this would be to implement in practice.
+- An "emergency build fund" for temporarily renting build capacity in the cloud. No clue how much this would cost or who would pay for it.

@@ -1,15 +1,17 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages.bolt: init at 17.0.6
-Date: Sat, 30 Mar 2024 04:00:15 +0000
-Message-ID: <289587.c2027904315@nixpkgs.nixlore.dev>
-In-Reply-To: <289587@nixpkgs.nixlore.dev>
-References: <289587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: added shell completion scripts
+Date: Sat, 30 Mar 2024 11:04:45 +0000
+Message-ID: <289753.c2028014097@nixpkgs.nixlore.dev>
+In-Reply-To: <289753@nixpkgs.nixlore.dev>
+References: <289753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289587#issuecomment-2027904315
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289753#issuecomment-2028014097
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the patch has to be different for different llvm versions, I think I will try to upstream this and see if they accept it.
+> @gbtb I'm sorry, I tried and failed to resolve this conflict with the web editor. would you mind rebasing it?
+
+I've rebased this PR on top of the latest master.

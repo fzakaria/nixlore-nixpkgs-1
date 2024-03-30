@@ -1,23 +1,51 @@
-From: "KubC08" <KubC08@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The Nix package produces an invalid dev include directory
-Date: Sat, 30 Mar 2024 15:09:03 +0000
-Message-ID: <300092.c2028099479@nixpkgs.nixlore.dev>
-In-Reply-To: <300092@nixpkgs.nixlore.dev>
-References: <300092@nixpkgs.nixlore.dev>
+Subject: LunarVim has an invalid CC value
+Date: Sat, 30 Mar 2024 15:22:38 +0000
+Message-ID: <300254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300092#issuecomment-2028099479
-X-GitHub-Login: KubC08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300254
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick note, if anyone else is having an issue with this, here is a quick solution:
-```nix
-propagatedBuildInputs = [ nix ];
+### Describe the bug
+If lunarvim is started with CC already set to gcc then CC becomes cc:gcc which seems to be invalid.
 
-preBuild = ''
-  # Temporary fix for nix compile error (https://github.com/NixOS/nixpkgs/issues/300092)
-  export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem $propagatedBuildInputs/include/nix"
-'';
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install lunarvim
+2. Check the value of CC from the pop up terminal
+
+### Expected behavior
+CC should be set to something valid.
+
+### Additional context
+When trying to compile rust code with C dependencies I get this error `error occurred: Failed to find tool. Is cc:gcc installed?` Setting CC=gcc in the pop up terminal fixes the issues.
+
+### Notify maintainers
+@ProminentRetail
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.20240322.56528ee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(sasha): `"nixos, nixpkgs"`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/home/sasha/.nix-defexpr/channels/nixpkgs`
 ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300254

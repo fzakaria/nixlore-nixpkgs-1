@@ -1,40 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python312Packages.llama-index-vector-stores-qdrant: 0.1.4 -> 0.1.5
-Date: Sat, 30 Mar 2024 07:59:48 +0000
-Message-ID: <300190.patch.bc4fe62df668@nixpkgs.nixlore.dev>
-In-Reply-To: <300190@nixpkgs.nixlore.dev>
-References: <300190@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] mdbook-cmdrun: unstable-2023-01-10 -> 0.6.0-unstable-2024-04-15
+Date: Sat, 30 Mar 2024 07:59:49 +0000
+Message-ID: <300189.patch.1360ccb243b6@nixpkgs.nixlore.dev>
+In-Reply-To: <300189@nixpkgs.nixlore.dev>
+References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300190/commits/bc4fe62df668644791c220867ffff991cbfad78c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/1360ccb243b6ef400000f5d2beb52230ae9ef44b
+X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fixed checkPhase.
 ---
- .../llama-index-vector-stores-qdrant/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/text/mdbook-cmdrun/default.nix | 26 ++++++++++++++++-------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix
-index e0c34a935c76..39727d6ef7f3 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-qdrant/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/tools/text/mdbook-cmdrun/default.nix b/pkgs/tools/text/mdbook-cmdrun/default.nix
+index 3d797479c50e..8945a7cbd83b 100644
+--- a/pkgs/tools/text/mdbook-cmdrun/default.nix
++++ b/pkgs/tools/text/mdbook-cmdrun/default.nix
+@@ -1,21 +1,31 @@
+-{ lib, rustPlatform, fetchFromGitHub }:
++{ lib
++, mdbook
++, nodePackages
++, python3
++, util-linux
++, rustPlatform
++, fetchFromGitHub
++}:
  
- buildPythonPackage rec {
-   pname = "llama-index-vector-stores-qdrant";
--  version = "0.1.4";
-+  version = "0.1.5";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook-cmdrun";
+-  version = "unstable-2023-01-10";
++  version = "0.6.0-unstable-2024-04-15";
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_vector_stores_qdrant";
-     inherit version;
--    hash = "sha256-UIiEL7ZUcGQusyhs9cFsPOZ8qxH7ouoCnQMemlho0lA=";
-+    hash = "sha256-Q4+ehywPz+jrA36AtU9yiicRr2nU6BCO6Y42j0SKPdI=";
+   src = fetchFromGitHub {
+     owner = "FauconFan";
+     repo = pname;
+-    rev = "3f6d243cd9de5659f166a5642eb46b2a6d8384e7";
+-    hash = "sha256-JuKMAb3vwGTju9U1vaS9I39gObTz0JQQV4uol9SmsfM=";
++    rev = "d1fef67f100563c2a433b1f5dd5a71810db6b90d";
++    hash = "sha256-Q2h64XCyDxLmmCNC3wTw81pBotaMEUjY5y0Oq6q20cQ=";
    };
  
-   build-system = [
+-  # Tests are outdated currently, application works fine
+-  # See for more info: https://github.com/FauconFan/mdbook-cmdrun/issues/2
+-  doCheck = false;
++  nativeCheckInputs = [
++    mdbook # used by tests/book.rs
++    nodePackages.nodejs # used by tests/regression/inline_call/input.md
++    python3 # used by tests/regression/py_*
++    util-linux # used by tests/regression/shell/input.md
++  ];
+ 
+-  cargoHash = "sha256-h3xCnx6byToZx83uWNLz05F3VIDR0D1NVtSOKPuYeG4=";
++  cargoHash = "sha256-gT3DyQRJWn1HuR6fXeqk8aUPb+jmC+V1McdDN2JGXuI=";
+ 
+   meta = with lib; {
+     description = "mdbook preprocessor to run arbitrary commands";

@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] miru: 5.0.0 -> 5.0.3
-Date: Sat, 30 Mar 2024 05:15:34 +0000
-Message-ID: <300170.patch.302eec2650cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] miru: update homepage
+Date: Sat, 30 Mar 2024 05:15:35 +0000
+Message-ID: <300170.patch.07950a598ed2@nixpkgs.nixlore.dev>
 In-Reply-To: <300170@nixpkgs.nixlore.dev>
 References: <300170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300170/commits/302eec2650cb4d8c1e3ac0d059c84c3ac34046f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300170/commits/07950a598ed2b5ddf038c27aa86788d5ec21ee02
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/miru/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mi/miru/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/mi/miru/package.nix b/pkgs/by-name/mi/miru/package.nix
-index c89dc296d8b3..79d11a0800a3 100644
+index 79d11a0800a3..45e747ad9771 100644
 --- a/pkgs/by-name/mi/miru/package.nix
 +++ b/pkgs/by-name/mi/miru/package.nix
-@@ -5,12 +5,12 @@
+@@ -29,7 +29,7 @@ appimageTools.wrapType2 rec {
  
- appimageTools.wrapType2 rec {
-   pname = "miru";
--  version = "5.0.0";
-+  version = "5.0.3";
- 
-   src = fetchurl {
-     url = "https://github.com/ThaUnknown/miru/releases/download/v${version}/linux-Miru-${version}.AppImage";
-     name = "${pname}-${version}.AppImage";
--    sha256 = "sha256-Gp3pP973+peSr0pfUDqKQWZFiY4jdOp4tsn1336wcwY=";
-+    sha256 = "sha256-vKV1Scd+YiJMIV8EWx4udoOxTXW9NA7k/CxRVNRqrjk=";
-   };
- 
-   extraInstallCommands =
+   meta = with lib; {
+     description = "Stream anime torrents, real-time with no waiting for downloads";
+-    homepage = "https://github.com/ThaUnknown/miru#readme";
++    homepage = "https://miru.watch";
+     license = licenses.gpl3Plus;
+     maintainers = [ maintainers.d4ilyrun ];
+     mainProgram = "miru";

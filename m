@@ -1,40 +1,15 @@
-From: "rafaelrc7" <contact@rafaelrc.com>
+From: "florentinl" <florentinl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] stremio: add ffmpeg as runtime dependency to PATH
-Date: Sat, 30 Mar 2024 21:32:46 +0000
-Message-ID: <300325.patch.681dff6f1388@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] Merge pull request #297989 from flokli/harmonia-backport-293
+Date: Sat, 30 Mar 2024 21:32:47 +0000
+Message-ID: <300325.patch.4d259eae0397@nixpkgs.nixlore.dev>
 In-Reply-To: <300325@nixpkgs.nixlore.dev>
 References: <300325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/681dff6f13883a7e6b35520a2700fee138afab6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300325/commits/4d259eae03974d069a9f737a4cf4fcbcc02d65ee
 X-GitHub-Login: florentinl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b6c9a617ba692d1986adec17693b9fd85b8c6af2)
----
- pkgs/applications/video/stremio/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/applications/video/stremio/default.nix b/pkgs/applications/video/stremio/default.nix
-index a4ce7aa5f9b8..6dc5f80a2073 100644
---- a/pkgs/applications/video/stremio/default.nix
-+++ b/pkgs/applications/video/stremio/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , fetchurl
-+, ffmpeg
- , mpv
- , nodejs
- , qmake
-@@ -38,6 +39,8 @@ stdenv.mkDerivation rec {
-     install -Dm 644 images/stremio_window.png $out/share/pixmaps/smartcode-stremio.png
-     ln -s ${nodejs}/bin/node $out/opt/stremio/node
-     ln -s $server $out/opt/stremio/server.js
-+    wrapProgram $out/bin/stremio \
-+      --suffix PATH ":" ${lib.makeBinPath [ ffmpeg ]}
-   '';
- 
-   meta = with lib; {
+[nixlore: commit 4d259eae03974d069a9f737a4cf4fcbcc02d65ee is a merge and has no patch of its own.]

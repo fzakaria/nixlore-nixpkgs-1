@@ -1,17 +1,31 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: fix screen sharing on wayland
-Date: Sat, 30 Mar 2024 21:59:50 +0000
-Message-ID: <300331.r1970062651@nixpkgs.nixlore.dev>
-In-Reply-To: <300331@nixpkgs.nixlore.dev>
-References: <300331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add meta.repository (fixed)
+Date: Sat, 30 Mar 2024 22:00:21 +0000
+Message-ID: <300313.rc1545502253@nixpkgs.nixlore.dev>
+In-Reply-To: <300313.rc1545491269@nixpkgs.nixlore.dev>
+References: <300313@nixpkgs.nixlore.dev> <300313.rc1545491269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300331#pullrequestreview-1970062651
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313#discussion_r1545502253
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -453,7 +453,32 @@ let
+> [...]
+> +          if lib.length list == 1
+> +          then
+> +            lib.elemAt list 0
+> +          else
+> +            list;
+> +      in
+> +        unlist (getHomePages (getSrcs attrs));
+> +    } // {
 
-Please follow the [contributing guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions) with regards to commit messages.
+> if you want the field to default to unset
+
+no. This is only strange.
+
+But the surrounding code is no less strange.

@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leomeinel" <leomeinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-dts2repl: unstable-2024-03-22 -> unstable-2024-03-24
-Date: Sat, 30 Mar 2024 14:41:20 +0000
-Message-ID: <300250.patch.8cad900ec7c3@nixpkgs.nixlore.dev>
-In-Reply-To: <300250@nixpkgs.nixlore.dev>
-References: <300250@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild boot --flake .` fails due to build error for `git-2.42.0`
+Date: Sat, 30 Mar 2024 14:41:53 +0000
+Message-ID: <300212.c2028092123@nixpkgs.nixlore.dev>
+In-Reply-To: <300212@nixpkgs.nixlore.dev>
+References: <300212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300250/commits/8cad900ec7c3545716bf3fd3db6c947361a9e90d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300212#issuecomment-2028092123
+X-GitHub-Login: leomeinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I have a similar problem but I'm not sure if they are related.
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index 1ec43b01d89a..191cf5422e87 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "unstable-2024-03-22";
-+  version = "unstable-2024-03-24";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "b5c2d03cce95c2488d80ce5214131fba8d119fec";
--    hash = "sha256-q8Q5Lx2CQIjdL/LBRaYXvQl1MFw3Bh0RbnGHJgMnXyA=";
-+    rev = "b581d3b7e68f7822110bc4895f7826f3505be21c";
-+    hash = "sha256-Syu5DC8FP9Lyc7CVmUp38Vr3K7FK2Pv/jodzgnSB3cE=";
-   };
- 
-   nativeBuildInputs = [
+Not sure why you think it's related, other than that it's a build error with git, but if you think it's because of:
+
+`stdenv-linux/setup: line 131: pop_var_context: head of shell_variables not a function context`,
+
+please see [this](https://github.com/NixOS/nixpkgs/issues/214822) issue.
+
+It might be related, but, at least in the log, I didn't see the same error:
+
+```
+install -d -m 755 /usr/local/libexec/git-core
+install: cannot create directory '/usr': Permission denied
+make: *** [Makefile:69: install] Error 1
+make: Leaving directory '/build/git-2.42.0/contrib/subtree'
+```
+
+This might definetly also be related to home-manager though, since you said that you're also using it, which would at least make it kind of related, just wanted to give you some feedback.

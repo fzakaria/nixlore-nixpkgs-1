@@ -1,15 +1,16 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-upstream: init at 1.1.0
-Date: Sat, 30 Mar 2024 18:35:57 +0000
-Message-ID: <299851.merged.1711823757@nixpkgs.nixlore.dev>
-In-Reply-To: <299851@nixpkgs.nixlore.dev>
-References: <299851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add buildDubPackage and dub-to-nix for building dub based packages
+Date: Sat, 30 Mar 2024 18:42:15 +0000
+Message-ID: <299618.c2028438878@nixpkgs.nixlore.dev>
+In-Reply-To: <299618@nixpkgs.nixlore.dev>
+References: <299618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299851
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618#issuecomment-2028438878
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62cf6aa1daf0267a42adb241295eaa6f1adf9a40.
+Okay, I updated https://github.com/NixOS/nixpkgs/pull/288841 to the new lockfile format, here's how you could do extra dub dependencies:
+https://github.com/NixOS/nixpkgs/blob/dae2ee5c84d647add18220d5dbf14a4d8784cfd3/pkgs/applications/misc/inochi2d/generic.nix#L62-L73

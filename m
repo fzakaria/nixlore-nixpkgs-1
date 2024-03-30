@@ -1,37 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/83] python311Packages.py3status: 3.56 -> 3.57
-Date: Sat, 30 Mar 2024 19:25:36 +0000
-Message-ID: <300311.patch.27437d4da517@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/83] python312Packages.pytest-relaxed: 2.0.1 -> 2.0.2
+Date: Sat, 30 Mar 2024 19:25:37 +0000
+Message-ID: <300311.patch.0b13ee2cc48d@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/27437d4da51730a83e58b57ebaf0e0241552d1cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/0b13ee2cc48d3d14c6a023a9603814287b1de4c5
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py3status/default.nix | 4 ++--
+ pkgs/development/python-modules/pytest-relaxed/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
-index 004487bebbcd..6ec4405a0368 100644
---- a/pkgs/development/python-modules/py3status/default.nix
-+++ b/pkgs/development/python-modules/py3status/default.nix
-@@ -24,12 +24,12 @@
+diff --git a/pkgs/development/python-modules/pytest-relaxed/default.nix b/pkgs/development/python-modules/pytest-relaxed/default.nix
+index 84f7edb2b6e4..8a541c74e5f6 100644
+--- a/pkgs/development/python-modules/pytest-relaxed/default.nix
++++ b/pkgs/development/python-modules/pytest-relaxed/default.nix
+@@ -11,14 +11,14 @@
  
  buildPythonPackage rec {
-   pname = "py3status";
--  version = "3.56";
-+  version = "3.57";
-   pyproject = true;
+   pname = "pytest-relaxed";
+-  version = "2.0.1";
++  version = "2.0.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-dHc5t8QO4wtwFlLkiaSu5Ern/MsxNHZMd5aeqWdKwNo=";
-+    hash = "sha256-6l0l7sbPspdF/TYTOKaWsgOdpfDUs0PyFVKGUBNPwIA=";
+-    hash = "sha256-U6c3Lj/qpSdAm7QDU/gTxZt2Dl2L1H5vb88YfF2W3Qw=";
++    hash = "sha256-lW6gKOww27+2gN2Oe0p/uPgKI5WV6Ius4Bi/LA1xgkg=";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [

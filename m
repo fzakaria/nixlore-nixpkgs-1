@@ -1,46 +1,108 @@
-From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
+From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.tasty-autocollect: fix build by disabling tests
-Date: Sat, 30 Mar 2024 13:30:24 +0000
-Message-ID: <300237.patch.a12e54d1a977@nixpkgs.nixlore.dev>
-In-Reply-To: <300237@nixpkgs.nixlore.dev>
-References: <300237@nixpkgs.nixlore.dev>
+Subject: debBuild doesn't work with debian11x86_64
+Date: Sat, 30 Mar 2024 13:31:00 +0000
+Message-ID: <300238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300237/commits/a12e54d1a977e56a5a7c295322a352697bdc476a
-X-GitHub-Login: eldritch-cookie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300238
+X-GitHub-Login: the-sun-will-rise-tomorrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
- 2 files changed, 4 insertions(+), 1 deletion(-)
+### Describe the bug
+It looks like `releaseTools.debBuild` doesn't work with `debian11x86_64` any more, due to what appears to be an incompatible glibc.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2aca36ed8958..8805c0e3a754 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2835,6 +2835,10 @@ self: super: {
-   co-log-polysemy = doJailbreak super.co-log-polysemy;
-   co-log-polysemy-formatting = doJailbreak super.co-log-polysemy-formatting;
- 
-+  # calls ghc in tests
-+  # https://github.com/brandonchinn178/tasty-autocollect/issues/54
-+  tasty-autocollect = dontCheck super.tasty-autocollect;
-+
-   postgrest = lib.pipe super.postgrest [
-     # 2023-12-20: New version needs extra dependencies
-     (addBuildDepends [ self.extra self.fuzzyset_0_2_4 self.cache self.timeit ])
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index f91516aba7b4..56e70a7184d4 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5817,7 +5817,6 @@ broken-packages:
-   - tart # failure in job https://hydra.nixos.org/build/252723842 at 2024-03-16
-   - taskell # depends on old version of brick
-   - TaskMonad # failure in job https://hydra.nixos.org/build/233219257 at 2023-09-02
--  - tasty-autocollect # failure in job https://hydra.nixos.org/build/233256957 at 2023-09-02
-   - tasty-auto # failure in job https://hydra.nixos.org/build/233220008 at 2023-09-02
-   - tasty-checklist # failure in job https://hydra.nixos.org/build/252710481 at 2024-03-16
-   - tasty-fail-fast # failure in job https://hydra.nixos.org/build/233200040 at 2023-09-02
+It seems to still work for `debian12x86_64`.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Try to build:
+```nix
+let
+  pkgs = (import (fetchTarball "https://github.com/NixOS/nixpkgs/archive/0ef56bec7281e2372338f2dfe7c13327ce96f6bb.tar.gz")) {}; # 2024-01-01
+in pkgs.releaseTools.debBuild {
+  diskImage = pkgs.vmTools.diskImageFuns.debian11x86_64 {};
+  diskImageFormat = "qcow2";
+  src       = pkgs.ncurses.src;
+  name      = "ncurses-deb";
+  buildInputs = [];
+  meta.description = "No descr";
+}
+```
+
+Note: `NIXPKGS_ALLOW_INSECURE=1` must be used for `checkinstall`.
+
+### Expected behavior
+Should succeed, probably.
+
+### Screenshots
+Fails with:
+```
+Running phase: installPhase
+
+checkinstall 1.6.2, Copyright 2009 Felipe Eduardo Sanchez Diaz Duran
+           This software is released under the GNU GPL.
+
+The checkinstallrc file was not found at:
+/nix/store/a99al93d45kkcpwvrpj2m4skbj0rj1bc-checkinstall-1.6.2/sbin/../checkinstallrc
+
+Assuming default values.
+
+
+*****************************************
+**** Debian package creation selected ***
+*****************************************
+
+This package will be built according to these values: 
+
+0 -  Maintainer: [ root@(none) ]
+1 -  Summary: [ Package created with checkinstall 1.6.2 ]
+2 -  Name:    [ ncurses ]
+3 -  Version: [ 0.0.0 ]
+4 -  Release: [ 1 ]
+5 -  License: [ GPL ]
+6 -  Group:   [ checkinstall ]
+7 -  Architecture: [ amd64 ]
+8 -  Source location: [ ncurses-6.4 ]
+9 -  Alternate source location: [  ]
+10 - Requires: [  ]
+11 - Provides: [ ncurses ]
+12 - Conflicts: [  ]
+13 - Replaces: [  ]
+
+Enter a number to change any of them or press ENTER to continue: 
+
+Installing with /bin/sh -c make install...
+
+========================= Installation results ===========================
+/bin/sh: /lib/x86_64-linux-gnu/libc.so.6: version `GLIBC_2.34' not found (required by /nix/store/a99al93d45kkcpwvrpj2m4skbj0rj1bc-checkinstall-1.6.2/lib/installwatch.so)
+
+****  Installation failed. Aborting package creation.
+
+Cleaning up...OK
+
+Bye.
+
+[   45.476382] reboot: Power down
+```
+
+### Additional context
+Test expression based on https://wiki.nixos.org/wiki/Nixpkgs/Building_RPM_DEB_with_nixpkgs
+
+### Notify maintainers
+Not sure if anyone is maintaining this but the last people to touch this file were @tdemin @ztzg @abbradar
+
+### Metadata
+I don't think it's relevant.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300238

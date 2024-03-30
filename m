@@ -1,13 +1,13 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wails: fix build on darwin
-Date: Sat, 30 Mar 2024 22:35:27 +0000
-Message-ID: <293576.rc1545506020@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2024 22:37:48 +0000
+Message-ID: <293576.rc1545506295@nixpkgs.nixlore.dev>
 In-Reply-To: <293576.rc1545482480@nixpkgs.nixlore.dev>
 References: <293576@nixpkgs.nixlore.dev> <293576.rc1545482480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293576#discussion_r1545506020
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293576#discussion_r1545506295
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    stdenv = gccStdenv;
 > +  };
 
-FYI, I tested without `stdenv = gccStdenv;` on x86_64-darwin, and apps would not compile with `wails`, not even the tiny default app created with the `svelte` template.
+Ah, thanks for the info. Let's leave it as is.

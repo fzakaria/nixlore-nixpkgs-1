@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SebastianWendel" <SebastianWendel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "xz: 5.4.6 -> 5.6.1"
-Date: Sat, 30 Mar 2024 17:31:14 +0000
-Message-ID: <300028.c2028342764@nixpkgs.nixlore.dev>
-In-Reply-To: <300028@nixpkgs.nixlore.dev>
-References: <300028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Initial Prometheus DNSSEC Exporter package, module and test
+Date: Sat, 30 Mar 2024 17:34:49 +0000
+Message-ID: <299946.closed.1711820089@nixpkgs.nixlore.dev>
+In-Reply-To: <299946@nixpkgs.nixlore.dev>
+References: <299946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300028#issuecomment-2028342764
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299946
+X-GitHub-Login: SebastianWendel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This conversation is going way off topic. Future policy discussion should not be done on this PR.
+Closed without merging.

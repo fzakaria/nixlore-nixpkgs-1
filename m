@@ -1,19 +1,20 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud26: 26.0.12 -> 26.0.13, nextcloud27: 27.1.7 -> 27.1.8, nextcloud28: 28.0.3 -> 28.0.4
-Date: Sat, 30 Mar 2024 17:01:32 +0000
-Message-ID: <300126.r1970023422@nixpkgs.nixlore.dev>
-In-Reply-To: <300126@nixpkgs.nixlore.dev>
-References: <300126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.26.3 -> 0.26.6
+Date: Sat, 30 Mar 2024 17:01:52 +0000
+Message-ID: <300061.c2028291100@nixpkgs.nixlore.dev>
+In-Reply-To: <300061@nixpkgs.nixlore.dev>
+References: <300061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300126#pullrequestreview-1970023422
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300061#issuecomment-2028291100
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 300061` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-27.1.8 tested and working
+  2 packages built:
 
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+- netbird
+- netbird-ui

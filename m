@@ -1,56 +1,147 @@
-From: "Rebecca Turner" <rbt@sent.as>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/83] git-upstream: init at 1.1.0
-Date: Sat, 30 Mar 2024 19:26:45 +0000
-Message-ID: <300311.patch.59eb22cc5a3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/83] consul: 1.18.0 -> 1.8.1
+Date: Sat, 30 Mar 2024 19:26:46 +0000
+Message-ID: <300311.patch.4f7a32428894@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/59eb22cc5a3b54ea412f14086ee6337fc3b475d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/4f7a32428894f5ac12d4df649d0bdc3be2f84e7d
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/git-upstream/package.nix | 31 ++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/gi/git-upstream/package.nix
+ pkgs/by-name/co/consul/package.nix | 67 ++++++++++++++++++++++++++++++
+ pkgs/servers/consul/default.nix    | 47 ---------------------
+ 2 files changed, 67 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/co/consul/package.nix
+ delete mode 100644 pkgs/servers/consul/default.nix
 
-diff --git a/pkgs/by-name/gi/git-upstream/package.nix b/pkgs/by-name/gi/git-upstream/package.nix
+diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
 new file mode 100644
-index 000000000000..26d63852b61f
+index 000000000000..523edd32333e
 --- /dev/null
-+++ b/pkgs/by-name/gi/git-upstream/package.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/by-name/co/consul/package.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
++  buildGoModule,
 +  fetchFromGitHub,
-+  rustPlatform,
++  nixosTests,
 +  nix-update-script,
-+}: let
-+  pname = "git-upstream";
-+  version = "1.1.0";
-+in
-+  rustPlatform.buildRustPackage {
-+    inherit pname version;
++}:
 +
-+    src = fetchFromGitHub {
-+      owner = "9999years";
-+      repo = pname;
-+      rev = "refs/tags/v${version}";
-+      hash = "sha256-Pq0Z1WwrTP7dCwk6V/E0zu9sLLWr3kNuT3aJRZuRzhI=";
++buildGoModule rec {
++  pname = "consul";
++  version = "1.18.1";
++
++  # Note: Currently only release tags are supported, because they have the Consul UI
++  # vendored. See
++  #   https://github.com/NixOS/nixpkgs/pull/48714#issuecomment-433454834
++  # If you want to use a non-release commit as `src`, you probably want to improve
++  # this derivation so that it can build the UI's JavaScript from source.
++  # See https://github.com/NixOS/nixpkgs/pull/49082 for something like that.
++  # Or, if you want to patch something that doesn't touch the UI, you may want
++  # to apply your changes as patches on top of a release commit.
++  src = fetchFromGitHub {
++    owner = "hashicorp";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-r1xdz1rjvbvB93hRpvTNQwSqQLOJwqMhqCiXdIttY10=";
++  };
++
++  # This corresponds to paths with package main - normally unneeded but consul
++  # has a split module structure in one repo
++  subPackages = [
++    "."
++    "connect/certgen"
++  ];
++
++  vendorHash = "sha256-DcpEHJ88Ehz5m+ddMd44mYTz0agwYhoels5jWJzu1EM=";
++
++  doCheck = false;
++
++  ldflags = [
++    "-X github.com/hashicorp/consul/version.GitDescribe=v${version}"
++    "-X github.com/hashicorp/consul/version.Version=${version}"
++    "-X github.com/hashicorp/consul/version.VersionPrerelease="
++  ];
++
++  passthru = {
++    tests = {
++      inherit (nixosTests) consul;
 +    };
 +
-+    cargoHash = "sha256-jNpleFrOvt1m2TXTeBXfhTSjWNpCknNoKooF2xsO46w=";
++    updateScript = nix-update-script { };
++  };
 +
-+    meta = with lib; {
-+      homepage = "https://github.com/9999years/git-upstream";
-+      description = "A shortcut for `git push --set-upstream`";
-+      license = [licenses.mit];
-+      maintainers = [maintainers._9999years];
-+      mainProgram = "git-upstream";
-+    };
-+
-+    passthru.updateScript = nix-update-script {};
-+  }
++  meta = with lib; {
++    description = "Tool for service discovery, monitoring and configuration";
++    changelog = "https://github.com/hashicorp/consul/releases/tag/v${version}";
++    homepage = "https://www.consul.io/";
++    platforms = platforms.linux ++ platforms.darwin;
++    license = licenses.bsl11;
++    maintainers = with maintainers; [
++      pradeepchhetri
++      vdemeester
++      nh2
++      techknowlogick
++    ];
++    mainProgram = "consul";
++  };
++}
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+deleted file mode 100644
+index 7b29967c91b1..000000000000
+--- a/pkgs/servers/consul/default.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+-
+-buildGoModule rec {
+-  pname = "consul";
+-  version = "1.18.0";
+-
+-  # Note: Currently only release tags are supported, because they have the Consul UI
+-  # vendored. See
+-  #   https://github.com/NixOS/nixpkgs/pull/48714#issuecomment-433454834
+-  # If you want to use a non-release commit as `src`, you probably want to improve
+-  # this derivation so that it can build the UI's JavaScript from source.
+-  # See https://github.com/NixOS/nixpkgs/pull/49082 for something like that.
+-  # Or, if you want to patch something that doesn't touch the UI, you may want
+-  # to apply your changes as patches on top of a release commit.
+-  src = fetchFromGitHub {
+-    owner = "hashicorp";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-Xhh6Rrcv/FoBjzhWR59gQ/R4A3ynqWYS8djNe3CnGCE=";
+-  };
+-
+-  passthru.tests.consul = nixosTests.consul;
+-
+-  # This corresponds to paths with package main - normally unneeded but consul
+-  # has a split module structure in one repo
+-  subPackages = ["." "connect/certgen"];
+-
+-  vendorHash = "sha256-pNFjLXjtgsK8fjCCmjYclZw1GM4BfyzkTuaRCRIMJ3c=";
+-
+-  doCheck = false;
+-
+-  ldflags = [
+-    "-X github.com/hashicorp/consul/version.GitDescribe=v${version}"
+-    "-X github.com/hashicorp/consul/version.Version=${version}"
+-    "-X github.com/hashicorp/consul/version.VersionPrerelease="
+-  ];
+-
+-  meta = with lib; {
+-    description = "Tool for service discovery, monitoring and configuration";
+-    changelog = "https://github.com/hashicorp/consul/releases/tag/v${version}";
+-    homepage = "https://www.consul.io/";
+-    platforms = platforms.linux ++ platforms.darwin;
+-    license = licenses.bsl11;
+-    maintainers = with maintainers; [ pradeepchhetri vdemeester nh2 techknowlogick];
+-    mainProgram = "consul";
+-  };
+-}

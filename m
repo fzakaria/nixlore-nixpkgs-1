@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/83] autorestic: 1.8.1 -> 1.8.2
-Date: Sat, 30 Mar 2024 19:25:59 +0000
-Message-ID: <300311.patch.de68b97e7e65@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/83] python312Packages.jira: 3.6.0 -> 3.8.0
+Date: Sat, 30 Mar 2024 19:26:00 +0000
+Message-ID: <300311.patch.63fae807ec79@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/de68b97e7e65bf182fc151ec652b710126da59fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/63fae807ec7957ef36b902a4ade2aac244f8c4ae
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/autorestic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/jira/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/backup/autorestic/default.nix b/pkgs/tools/backup/autorestic/default.nix
-index 1fcb2dbccc85..5c718603fa98 100644
---- a/pkgs/tools/backup/autorestic/default.nix
-+++ b/pkgs/tools/backup/autorestic/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/jira/default.nix b/pkgs/development/python-modules/jira/default.nix
+index b569483f9211..1963fe2e8e89 100644
+--- a/pkgs/development/python-modules/jira/default.nix
++++ b/pkgs/development/python-modules/jira/default.nix
+@@ -22,7 +22,7 @@
  
- buildGoModule rec {
-   pname = "autorestic";
--  version = "1.8.1";
-+  version = "1.8.2";
+ buildPythonPackage rec {
+   pname = "jira";
+-  version = "3.6.0";
++  version = "3.8.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "cupcakearmy";
+   disabled = pythonOlder "3.8";
+@@ -31,7 +31,7 @@ buildPythonPackage rec {
+     owner = "pycontribs";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-e/OBu1tcIxr/ddKhbFyOtvU8Oqr0gpBRNpHRyoFKw6M=";
-+    sha256 = "sha256-g7P/q29LMZEibEP6Pmve2WwuxdmSpdqQpwG6/RPDMAM=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Wv6xjk1nyFIDKAypyQRlqFglzxe9Ems2ON3PEehUP/Q=";
++    hash = "sha256-zE0fceCnyv0qKak8sRCXPCauC0KeOmczY/ZkVoHNcS8=";
    };
  
--  vendorHash = "sha256-K3+5DRXcx56sJ4XHikVtmoxmpJbBeAgPkN9KtHVgvYA=";
-+  vendorHash = "sha256-1ya1h/v5uEVoZpPVugxXQC3FCH5GKPhcHIDm8rSY9OU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   nativeBuildInputs = [

@@ -1,47 +1,46 @@
-From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
+From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.tasty-autocollect: fix build by disabling tests
-Date: Sat, 30 Mar 2024 13:30:23 +0000
-Message-ID: <300237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.tasty-autocollect: fix build by disabling tests
+Date: Sat, 30 Mar 2024 13:30:24 +0000
+Message-ID: <300237.patch.a12e54d1a977@nixpkgs.nixlore.dev>
+In-Reply-To: <300237@nixpkgs.nixlore.dev>
+References: <300237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300237/commits/a12e54d1a977e56a5a7c295322a352697bdc476a
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300237
-base-commit: 9f983a6c2721f7bfe2dfe3b994f6c1059fbe4b73
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 2aca36ed8958..8805c0e3a754 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2835,6 +2835,10 @@ self: super: {
+   co-log-polysemy = doJailbreak super.co-log-polysemy;
+   co-log-polysemy-formatting = doJailbreak super.co-log-polysemy-formatting;
+ 
++  # calls ghc in tests
++  # https://github.com/brandonchinn178/tasty-autocollect/issues/54
++  tasty-autocollect = dontCheck super.tasty-autocollect;
++
+   postgrest = lib.pipe super.postgrest [
+     # 2023-12-20: New version needs extra dependencies
+     (addBuildDepends [ self.extra self.fuzzyset_0_2_4 self.cache self.timeit ])
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index f91516aba7b4..56e70a7184d4 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5817,7 +5817,6 @@ broken-packages:
+   - tart # failure in job https://hydra.nixos.org/build/252723842 at 2024-03-16
+   - taskell # depends on old version of brick
+   - TaskMonad # failure in job https://hydra.nixos.org/build/233219257 at 2023-09-02
+-  - tasty-autocollect # failure in job https://hydra.nixos.org/build/233256957 at 2023-09-02
+   - tasty-auto # failure in job https://hydra.nixos.org/build/233220008 at 2023-09-02
+   - tasty-checklist # failure in job https://hydra.nixos.org/build/252710481 at 2024-03-16
+   - tasty-fail-fast # failure in job https://hydra.nixos.org/build/233200040 at 2023-09-02

@@ -1,67 +1,58 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] lxqt.lxqt-panel: 1.4.0 -> 2.0.0
-Date: Sat, 30 Mar 2024 08:00:10 +0000
-Message-ID: <300189.patch.46d348b052ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] lxqt.lxqt-policykit: 1.4.0 -> 2.0.0
+Date: Sat, 30 Mar 2024 08:00:11 +0000
+Message-ID: <300189.patch.a217623bea7b@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/46d348b052ae7cd293e44e8da6fd212f0818d744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/a217623bea7b294cc895d3a950f8fc95f6f8c1fc
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-panel/default.nix | 30 ++++++++++++++---------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+ pkgs/desktops/lxqt/lxqt-policykit/default.nix | 36 ++++++++++---------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
-index 5b141e7962d5..dda96380a3eb 100644
---- a/pkgs/desktops/lxqt/lxqt-panel/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-panel/default.nix
-@@ -1,14 +1,19 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-policykit/default.nix b/pkgs/desktops/lxqt/lxqt-policykit/default.nix
+index da3480b73e39..601987b93ee8 100644
+--- a/pkgs/desktops/lxqt/lxqt-policykit/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-policykit/default.nix
+@@ -1,31 +1,32 @@
  { lib
 -, mkDerivation
 +, stdenv
  , fetchFromGitHub
  , cmake
- , pkg-config
- , alsa-lib
-+, libdbusmenu-lxqt
- , kguiaddons
- , kwindowsystem
-+, layer-shell-qt
- , libXdamage
-+, libXdmcp
-+, libXtst
- , libdbusmenu
- , liblxqt
-+, libpthreadstubs
- , libpulseaudio
- , libqtxdg
- , libstatgrab
-@@ -17,26 +22,26 @@
- , lxqt-build-tools
- , lxqt-globalkeys
- , lxqt-menu-data
--, gitUpdater
- , menu-cache
- , pcre
- , qtbase
- , qtsvg
- , qttools
+-, pkg-config
+-, lxqt-build-tools
+-, qtbase
+-, qttools
 -, qtx11extras
+-, qtsvg
+-, polkit
+-, polkit-qt
+ , kwindowsystem
+ , liblxqt
+ , libqtxdg
++, lxqt-build-tools
+ , pcre
++, pkg-config
++, polkit
++, polkit-qt-1
++, qtbase
++, qtsvg
++, qttools
 +, qtwayland
- , solid
--, xorg
 +, wrapQtAppsHook
-+, gitUpdater
+ , gitUpdater
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation rec {
-   pname = "lxqt-panel";
+   pname = "lxqt-policykit";
 -  version = "1.4.0";
 +  version = "2.0.0";
  
@@ -69,12 +60,12 @@ index 5b141e7962d5..dda96380a3eb 100644
      owner = "lxqt";
      repo = pname;
      rev = version;
--    hash = "sha256-LQq1XOA0dGXXORVr2H/gI+axvCAd4P3nB4zCFYWgagc=";
-+    hash = "sha256-2I7I3AiLptKbBXiTPbbpcj16zuIx0e9SQnvbalpoFvM=";
+-    hash = "sha256-w0o76oBFNy3syQqyFZdAbFUu8yX+uA6cMOHf3WfKPEU=";
++    hash = "sha256-oYKvQBilpD2RLhN1K6qgRNNAfohCOqmBrKcWy1fXZT8=";
    };
  
    nativeBuildInputs = [
-@@ -44,15 +49,21 @@ mkDerivation rec {
+@@ -33,18 +34,19 @@ mkDerivation rec {
      pkg-config
      lxqt-build-tools
      qttools
@@ -82,30 +73,20 @@ index 5b141e7962d5..dda96380a3eb 100644
    ];
  
    buildInputs = [
-     alsa-lib
-+    libdbusmenu-lxqt
-     kguiaddons
-     kwindowsystem
-+    layer-shell-qt
-     libXdamage
-+    libXdmcp
-+    libXtst
-     libdbusmenu
-     liblxqt
-+    libpthreadstubs
-     libpulseaudio
-     libqtxdg
-     libstatgrab
-@@ -64,11 +75,8 @@ mkDerivation rec {
-     pcre
-     qtbase
-     qtsvg
+-    qtbase
 -    qtx11extras
+-    qtsvg
+-    polkit
+-    polkit-qt
+     kwindowsystem
+     liblxqt
+     libqtxdg
+     pcre
++    polkit
++    polkit-qt-1
++    qtbase
++    qtsvg
 +    qtwayland
-     solid
--    xorg.libXdmcp
--    xorg.libXtst
--    xorg.libpthreadstubs
    ];
  
    passthru.updateScript = gitUpdater { };

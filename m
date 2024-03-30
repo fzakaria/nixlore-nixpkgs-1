@@ -1,35 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/83] buttercup-desktop: 2.26.1 -> 2.26.3
-Date: Sat, 30 Mar 2024 19:26:29 +0000
-Message-ID: <300311.patch.bf025e6b976a@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/83] pspp: 2.0.0 -> 2.0.1
+Date: Sat, 30 Mar 2024 19:26:30 +0000
+Message-ID: <300311.patch.e5bc1c261a63@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/bf025e6b976ae4a5ae160a8c7d6167a626c4f3f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/e5bc1c261a63bf67176b85782018e3f6adc79be7
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/buttercup-desktop/default.nix | 4 ++--
+ pkgs/applications/science/math/pspp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/buttercup-desktop/default.nix b/pkgs/tools/security/buttercup-desktop/default.nix
-index e38aaea42a4b..3926a3ee81c3 100644
---- a/pkgs/tools/security/buttercup-desktop/default.nix
-+++ b/pkgs/tools/security/buttercup-desktop/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/applications/science/math/pspp/default.nix b/pkgs/applications/science/math/pspp/default.nix
+index 032ae257c564..420b495e736e 100644
+--- a/pkgs/applications/science/math/pspp/default.nix
++++ b/pkgs/applications/science/math/pspp/default.nix
+@@ -6,11 +6,11 @@
  
- let
-   pname = "buttercup-desktop";
--  version = "2.26.1";
-+  version = "2.26.3";
+ stdenv.mkDerivation rec {
+   pname = "pspp";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
    src = fetchurl {
-     url = "https://github.com/buttercup/buttercup-desktop/releases/download/v${version}/Buttercup-linux-x86_64.AppImage";
--    sha256 = "sha256-usyq9qf6bBJHKreGzKzMdZYNmpZGtkUQScHyk1nvFQI=";
-+    sha256 = "sha256-jX8U+DcuoYGfxQgYOIn03Vg/OesMVLHZ1gbGBSlgIbI=";
+     url = "mirror://gnu/pspp/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-qPbLiGr1sIOENXm81vsZHAVKzOKMxotY58XwmZai2N8=";
++    sha256 = "sha256-jtuw8J6M+AEMrZ4FWeAjDX/FquRyHHVsNQVU3zMCTAA=";
    };
-   appimageContents = appimageTools.extractType2 { inherit pname src version; };
  
+   nativeBuildInputs = [ pkg-config texinfo python3 makeWrapper ];

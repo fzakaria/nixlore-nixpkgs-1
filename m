@@ -1,27 +1,31 @@
-From: "haruki7049" <haruki7049@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koruri: init at 20210720
-Date: Sat, 30 Mar 2024 14:53:28 +0000
-Message-ID: <297950.rc1545416414@nixpkgs.nixlore.dev>
-In-Reply-To: <297950.rc1536273637@nixpkgs.nixlore.dev>
-References: <297950@nixpkgs.nixlore.dev> <297950.rc1536273637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Brave: add arm64 support
+Date: Sat, 30 Mar 2024 14:59:18 +0000
+Message-ID: <298042.rc1545421279@nixpkgs.nixlore.dev>
+In-Reply-To: <298042.patch.321f34088522@nixpkgs.nixlore.dev>
+References: <298042@nixpkgs.nixlore.dev> <298042.patch.321f34088522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297950#discussion_r1545416414
-X-GitHub-Login: haruki7049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#discussion_r1545421279
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/koruri/package.nix b/pkgs/by-name/ko/koruri/package.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+> @@ -1,214 +1,17 @@
 > [...]
-> +    owner = "Koruri";
-> +    repo = "Koruri";
-> +    rev = "6e173461858616f7b701b8e297b3e408ae224c7f";
-> +    hash = "sha256-zL9UtT15mWvsXgGJqbTs6cOsQaoh/0AIAyQ5z7JpTXk=";
-> +  };
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm644 *.ttf -t $out/share/fonts/${pname}
+> +      then callPackage /make-brave.nix { } {
+> +      pname = "brave";
+> +      version = "1.64.113";
+> +      url = "https://github.com/brave/brave-browser/releases/download/v1.64.113/brave-browser_1.64.113_amd64.deb";
+> +      hash = "sha256-T0uVq1yxDXNi6x9ot5bs3NRaOQ+RwBThvULS6EZ+Bdg=";
+> +      platform = "x86_64-linux";
+> +    } else throw "Unsupported platform.";
+> +}
 
-What is the reason for such a correction?
+The last line should be blank.
+```suggestion
+}
+
+```

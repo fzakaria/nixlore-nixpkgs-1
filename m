@@ -1,15 +1,19 @@
-From: "bonsairobo" <bonsairobo@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ktx-tools: init at 4.3.2
-Date: Sat, 30 Mar 2024 01:02:38 +0000
-Message-ID: <267009.c2027854603@nixpkgs.nixlore.dev>
+Date: Sat, 30 Mar 2024 05:04:30 +0000
+Message-ID: <267009.c2027918358@nixpkgs.nixlore.dev>
 In-Reply-To: <267009@nixpkgs.nixlore.dev>
 References: <267009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267009#issuecomment-2027854603
-X-GitHub-Login: bonsairobo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267009#issuecomment-2027918358
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres Hello? I replied to your feedback months ago (twice!) and you never responded.
+I am cleaning up my backlog of 60+ notifications - I was away from my notebook in Christmas -,  and noticed no movement on some PRs, many of them before the pkgs/by-name advent.
+
+Apologies.
+
+Now, feel free to fix the merge conflicts.

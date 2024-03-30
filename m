@@ -1,37 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.googleapis-common-protos: 1.62.0 -> 1.63.0
-Date: Sat, 30 Mar 2024 13:12:58 +0000
-Message-ID: <300230.patch.753c6564bf27@nixpkgs.nixlore.dev>
-In-Reply-To: <300230@nixpkgs.nixlore.dev>
-References: <300230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luadbi-mysql: fix overrides => fix build
+Date: Sat, 30 Mar 2024 13:15:06 +0000
+Message-ID: <300221.c2028050895@nixpkgs.nixlore.dev>
+In-Reply-To: <300221@nixpkgs.nixlore.dev>
+References: <300221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300230/commits/753c6564bf2714230abdf7f68b4b747b05cf6d80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300221#issuecomment-2028050895
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/googleapis-common-protos/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 300221` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/googleapis-common-protos/default.nix b/pkgs/development/python-modules/googleapis-common-protos/default.nix
-index a56c73b173a7..4efc119a0125 100644
---- a/pkgs/development/python-modules/googleapis-common-protos/default.nix
-+++ b/pkgs/development/python-modules/googleapis-common-protos/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "googleapis-common-protos";
--  version = "1.62.0";
-+  version = "1.63.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-g/Ds6flOVnLM7YL1ktKl7fUnqW7ReU8LqzbVc1yZYnc=";
-+    hash = "sha256-F60BsR1fHQFxwG07pcBMVEdOiDtmuUlyK0k47iaU704=";
-   };
- 
-   nativeBuildInputs = [
+  1 package marked as broken and skipped:
+
+- lua54Packages.luadbi-mysql
+
+  4 packages built:
+
+- lua51Packages.luadbi-mysql
+- luaPackages.luadbi-mysql (lua52Packages.luadbi-mysql)
+- lua53Packages.luadbi-mysql
+- luajitPackages.luadbi-mysql

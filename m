@@ -1,98 +1,48 @@
-From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pvsneslib: init at 4.2.0
-Date: Sat, 30 Mar 2024 16:47:40 +0000
-Message-ID: <300270.patch.db521d5f4819@nixpkgs.nixlore.dev>
-In-Reply-To: <300270@nixpkgs.nixlore.dev>
-References: <300270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {lib}mediainfo{-gui}: 24.01{.1} -> 24.03
+Date: Sat, 30 Mar 2024 16:48:05 +0000
+Message-ID: <300271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300270/commits/db521d5f481991a5b5ba2cb9ca0afc14b0a1b612
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300271
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pv/pvsneslib/package.nix | 73 +++++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/pv/pvsneslib/package.nix
+## Description of changes
+close: https://github.com/NixOS/nixpkgs/pull/301161
 
-diff --git a/pkgs/by-name/pv/pvsneslib/package.nix b/pkgs/by-name/pv/pvsneslib/package.nix
-new file mode 100644
-index 000000000000..80f8e333d370
---- /dev/null
-+++ b/pkgs/by-name/pv/pvsneslib/package.nix
-@@ -0,0 +1,73 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, gcc
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pvsneslib";
-+  version = "4.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "alekmaul";
-+    repo = "pvsneslib";
-+    rev = version;
-+    hash = "sha256-Cl4+WvjKbq5IPqf7ivVYwBYwDDWWHGNeq4nWXPxsUHw=";
-+    fetchSubmodules = true;
-+  };
-+
-+  nativeBuildInputs = [ gcc cmake ];
-+
-+  dontConfigure = true;
-+
-+  postPatch = ''
-+    substituteInPlace tools/816-opt/Makefile \
-+      --replace-fail 'LDFLAGS := -lpthread' 'LDFLAGS :=' \
-+      --replace-fail 'LDFLAGS := -pthread' 'LDFLAGS += -pthread' \
-+      --replace-fail 'LDFLAGS += -lpthread -static' '# LDFLAGS += -lpthread -static'
-+
-+    substituteInPlace tools/bin2txt/Makefile \
-+                                    tools/gfx2snes/Makefile \
-+                                    tools/gfx4snes/Makefile \
-+                                    tools/snestools/Makefile \
-+                                    tools/816-opt/Makefile \
-+                                    tools/tmx2snes/Makefile \
-+      --replace-fail '$(CFLAGS) $(OBJS)' '$(LDFLAGS) $(OBJS)'
-+
-+    substituteInPlace tools/smconv/Makefile \
-+      --replace-fail '$(CFLAGS) $(LDFLAGS)' '$(LDFLAGS)'
-+
-+    substituteInPlace tools/constify/Makefile \
-+      --replace-fail '$(CFLAGS) $(DEFINES) $(OBJS)' '$(LDFLAGS) $(DEFINES) $(OBJS)'
-+
-+    substituteInPlace tools/snestools/Makefile \
-+      --replace-fail '-Wno-format' ' '
-+
-+    substituteInPlace tools/snesbrr/brr/Makefile \
-+      --replace-fail 'LDFLAGS ' 'LDFLAGS :=
-+      LDFLAGS '
-+
-+    substituteInPlace compiler/wla-dx/wlalink/write.c \
-+      --replace-fail 'sort_anonymous_labels()' 'sort_anonymous_labels(void)'
-+  '';
-+
-+  preBuild = ''
-+    export PVSNESLIB_HOME=$(pwd)
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    cp -r . $out
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Free and open source development kit for the Nintendo SNES";
-+    homepage = "https://github.com/alekmaul/pvsneslib";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ soyouzpanda ];
-+    mainProgram = "pvsneslib";
-+    platforms = lib.platforms.all;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300271
+base-commit: df7c06fe940c83d735a8d4bcfe7185d1ac9c9222

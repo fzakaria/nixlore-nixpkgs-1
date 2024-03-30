@@ -1,34 +1,15 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/gitlab: reduce memory usage
-Date: Sat, 30 Mar 2024 13:04:23 +0000
-Message-ID: <300229.patch.718026ea6d9a@nixpkgs.nixlore.dev>
-In-Reply-To: <300229@nixpkgs.nixlore.dev>
-References: <300229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-live: move to `pkgs/by-name`
+Date: Sat, 30 Mar 2024 13:04:55 +0000
+Message-ID: <300200.merged.1711803895@nixpkgs.nixlore.dev>
+In-Reply-To: <300200@nixpkgs.nixlore.dev>
+References: <300200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300229/commits/718026ea6d9a7fa7e17590204c71eb4bd162b5d2
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300200
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Yaya <github@uwu.is>
----
- nixos/tests/gitlab.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index c4d69a56c93a..52fe588930df 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -89,6 +89,10 @@ in {
-           dbFile = pkgs.writeText "dbsecret" "we2quaeZ";
-           jwsFile = pkgs.runCommand "oidcKeyBase" {} "${pkgs.openssl}/bin/openssl genrsa 2048 > $out";
-         };
-+
-+        # reduce memory usage
-+        sidekiq.concurrency = 1;
-+        puma.workers = 2;
-       };
-     };
-   };
+Merged into master as 4e512552704590bba314a1cb682db69c0ff62213.

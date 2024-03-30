@@ -1,39 +1,41 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tig: 2.5.8 -> 2.5.9
-Date: Sat, 30 Mar 2024 17:35:34 +0000
-Message-ID: <300280.patch.adf12b387836@nixpkgs.nixlore.dev>
-In-Reply-To: <300280@nixpkgs.nixlore.dev>
-References: <300280@nixpkgs.nixlore.dev>
+Subject: Sound over HDMI via USB-C dock complete gone
+Date: Sat, 30 Mar 2024 17:36:29 +0000
+Message-ID: <300281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300280/commits/adf12b387836190b7b60df19c345bcc759c51041
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300281
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/applications/version-management/tig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+After updating nixpkgs-unstable, my pipewire sound is gone. I use an USB-C dock that is connected via HDMI. All devices seem to get recognized just fine and pavu is reporting signal going to the sink but no tone. There were no other changes, meaning with the same config, I can just drop in the old `flake.lock` and get my sound back.
 
-diff --git a/pkgs/applications/version-management/tig/default.nix b/pkgs/applications/version-management/tig/default.nix
-index 1cce34df66ad..d7bd912b44d5 100644
---- a/pkgs/applications/version-management/tig/default.nix
-+++ b/pkgs/applications/version-management/tig/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tig";
--  version = "2.5.8";
-+  version = "2.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "jonas";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-VuuqR5fj0YvqIfVPH7N3rpAfIbcTwOx9W3H60saCToQ=";
-+    sha256 = "sha256-RASZgQUlt/5ivImowM+sNw8Oe8aVkuUNErfgddmFjic=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper autoreconfHook asciidoc xmlto docbook_xsl docbook_xml_dtd_45 findXMLCatalogs pkg-config ];
+```diff
+-        "rev": "b98a4e1746acceb92c509bc496ef3d0e5ad8d4aa",
++        "rev": "2726f127c15a4cc9810843b96cad73c7eb39e443",
+```
+
+### Metadata
+
+```console
+[confus@conix:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.1, NixOS, 24.05 (Uakari), 24.05.20240327.2726f12`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/etc/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300281

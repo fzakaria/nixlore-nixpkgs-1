@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/83] subxt: 0.34.0 -> 0.35.0
-Date: Sat, 30 Mar 2024 19:26:44 +0000
-Message-ID: <300311.patch.e632da28330e@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/83] git-upstream: init at 1.1.0
+Date: Sat, 30 Mar 2024 19:26:45 +0000
+Message-ID: <300311.patch.59eb22cc5a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <300311@nixpkgs.nixlore.dev>
 References: <300311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/e632da28330e188c9e45a9b9a41c500303ec1dd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300311/commits/59eb22cc5a3b54ea412f14086ee6337fc3b475d8
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/subxt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gi/git-upstream/package.nix | 31 ++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/gi/git-upstream/package.nix
 
-diff --git a/pkgs/development/tools/subxt/default.nix b/pkgs/development/tools/subxt/default.nix
-index 2090fe1aacac..e8ec817ffe57 100644
---- a/pkgs/development/tools/subxt/default.nix
-+++ b/pkgs/development/tools/subxt/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "subxt";
--  version = "0.34.0";
-+  version = "0.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "paritytech";
-     repo = "subxt";
-     rev = "v${version}";
--    hash = "sha256-1SkAYJ6YdZeaD3c1pekd/nwTEI9Zt/2fmA3Y7PPLxoE=";
-+    hash = "sha256-zNgk8muBxKA3YLP42EIuGSZOyUKRNTvzDvLks3IGHZk=";
-   };
- 
--  cargoHash = "sha256-a3LPvPCQklmrtC9XpxARgYeL4bmj2vFsLbiRGjNUGio=";
-+  cargoHash = "sha256-2aekzHVmAVWfJH7dQOlyiR6r3NESsu5W7B6osAOBUWY=";
- 
-   # Only build the command line client
-   cargoBuildFlags = [ "--bin" "subxt" ];
+diff --git a/pkgs/by-name/gi/git-upstream/package.nix b/pkgs/by-name/gi/git-upstream/package.nix
+new file mode 100644
+index 000000000000..26d63852b61f
+--- /dev/null
++++ b/pkgs/by-name/gi/git-upstream/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  nix-update-script,
++}: let
++  pname = "git-upstream";
++  version = "1.1.0";
++in
++  rustPlatform.buildRustPackage {
++    inherit pname version;
++
++    src = fetchFromGitHub {
++      owner = "9999years";
++      repo = pname;
++      rev = "refs/tags/v${version}";
++      hash = "sha256-Pq0Z1WwrTP7dCwk6V/E0zu9sLLWr3kNuT3aJRZuRzhI=";
++    };
++
++    cargoHash = "sha256-jNpleFrOvt1m2TXTeBXfhTSjWNpCknNoKooF2xsO46w=";
++
++    meta = with lib; {
++      homepage = "https://github.com/9999years/git-upstream";
++      description = "A shortcut for `git push --set-upstream`";
++      license = [licenses.mit];
++      maintainers = [maintainers._9999years];
++      mainProgram = "git-upstream";
++    };
++
++    passthru.updateScript = nix-update-script {};
++  }

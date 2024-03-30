@@ -1,39 +1,47 @@
-From: "kilianar" <mail@kilianar.de>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] stellarium: 23.4 -> 24.1
-Date: Sat, 30 Mar 2024 08:01:05 +0000
-Message-ID: <300189.patch.2f8fdbc6d6b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] codeowners: change non-committer qt-kde github team to committers in the qt-kde team
+Date: Sat, 30 Mar 2024 08:01:06 +0000
+Message-ID: <300189.patch.24fddd8bd68b@nixpkgs.nixlore.dev>
 In-Reply-To: <300189@nixpkgs.nixlore.dev>
 References: <300189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/2f8fdbc6d6b67df969b215c144cd7115bd815ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300189/commits/24fddd8bd68bcf238ec9d66976d42e9181817639
 X-GitHub-Login: dretyuiop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Stellarium/stellarium/releases/tag/v24.1
 ---
- pkgs/applications/science/astronomy/stellarium/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/CODEOWNERS | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
-index 59472c4b25ce..35d6bd8aba92 100644
---- a/pkgs/applications/science/astronomy/stellarium/default.nix
-+++ b/pkgs/applications/science/astronomy/stellarium/default.nix
-@@ -24,13 +24,13 @@
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index cc45c86348f8..7ddc221d21c1 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -185,17 +185,17 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /lib/licenses.nix @alyssais
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stellarium";
--  version = "23.4";
-+  version = "24.1";
+ # Qt
+-/pkgs/development/libraries/qt-5 @NixOS/qt-kde
+-/pkgs/development/libraries/qt-6 @NixOS/qt-kde
++/pkgs/development/libraries/qt-5 @K900 @NickCao @SuperSandro2000 @ttuegel
++/pkgs/development/libraries/qt-6 @K900 @NickCao @SuperSandro2000 @ttuegel
  
-   src = fetchFromGitHub {
-     owner = "Stellarium";
-     repo = "stellarium";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rDqDs6sFaZQbqJcCRhY5w8sFM2mYHHvw0Ud2Niimg4Y=";
-+    hash = "sha256-t3eFmiG9X2cmnjc/PQwZ2bw1SCHaNRA83wiT1cPbKJc=";
-   };
+ # KDE / Plasma 5
+-/pkgs/applications/kde @NixOS/qt-kde
+-/pkgs/desktops/plasma-5 @NixOS/qt-kde
+-/pkgs/development/libraries/kde-frameworks @NixOS/qt-kde
++/pkgs/applications/kde @K900 @NickCao @SuperSandro2000 @ttuegel
++/pkgs/desktops/plasma-5 @K900 @NickCao @SuperSandro2000 @ttuegel
++/pkgs/development/libraries/kde-frameworks @K900 @NickCao @SuperSandro2000 @ttuegel
  
-   patches = [
+ # KDE / Plasma 6
+-/pkgs/kde @NixOS/qt-kde
+-/maintainers/scripts/kde @NixOS/qt-kde
++/pkgs/kde @K900 @NickCao @SuperSandro2000 @ttuegel
++/maintainers/scripts/kde @K900 @NickCao @SuperSandro2000 @ttuegel
+ 
+ # PostgreSQL and related stuff
+ /pkgs/servers/sql/postgresql @thoughtpolice @marsam

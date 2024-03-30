@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: add libedit
-Date: Sat, 30 Mar 2024 10:55:24 +0000
-Message-ID: <300157.r1969887672@nixpkgs.nixlore.dev>
-In-Reply-To: <300157@nixpkgs.nixlore.dev>
-References: <300157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] curl: apply patches for CVE-2024-2398 and CVE-2024-2004
+Date: Sat, 30 Mar 2024 11:01:18 +0000
+Message-ID: <300199.r1969888593@nixpkgs.nixlore.dev>
+In-Reply-To: <300199@nixpkgs.nixlore.dev>
+References: <300199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300157#pullrequestreview-1969887672
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300199#pullrequestreview-1969888593
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hello,
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Quick question: Can't we get those patches from upstream directly?

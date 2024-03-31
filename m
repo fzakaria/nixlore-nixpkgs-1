@@ -1,23 +1,18 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Lilacious" <Lilacious@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xz-sourceEquivalence: init
-Date: Sun, 31 Mar 2024 20:29:26 +0000
-Message-ID: <300542.rc1545797611@nixpkgs.nixlore.dev>
-In-Reply-To: <300542.patch.fdb304d61d9f@nixpkgs.nixlore.dev>
-References: <300542@nixpkgs.nixlore.dev> <300542.patch.fdb304d61d9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydrapaper: init at 3.3.2
+Date: Sun, 31 Mar 2024 20:29:52 +0000
+Message-ID: <300104.c2028897210@nixpkgs.nixlore.dev>
+In-Reply-To: <300104@nixpkgs.nixlore.dev>
+References: <300104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300542#discussion_r1545797611
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300104#issuecomment-2028897210
+X-GitHub-Login: Lilacious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-> @@ -53,6 +53,16 @@ stdenv.mkDerivation (finalAttrs: {
->      tests.pkg-config = testers.hasPkgConfigModules {
->        package = finalAttrs.finalPackage;
->      };
-> +    tests.source-equivalence = testers.sourceEquivalence {
-> +      # No, this is not an exception to the header note.
+The gitlab description says:
+> A Gtk utility to set different backgrounds for each monitor on GNOME
 
-This actually won't work because `fetchpatch` is a dependency of `expat`.
+So I assume that it will not work in any other DEs or WMs other than gnome.

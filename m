@@ -1,97 +1,96 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python311Packages.jsonpath-python: init at 1.0.6
-Date: Sun, 31 Mar 2024 13:31:53 +0000
-Message-ID: <300476.patch.ab01704a7e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python311Packages.aifs: init at 0.0.9
+Date: Sun, 31 Mar 2024 13:31:54 +0000
+Message-ID: <300476.patch.1bdef9ac5482@nixpkgs.nixlore.dev>
 In-Reply-To: <300476@nixpkgs.nixlore.dev>
 References: <300476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300476/commits/ab01704a7e16b66931fc45942aee88d768623216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300476/commits/1bdef9ac5482f90a402e0b2a8634b7883950af18
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jsonpath-python: fixes
+aifs: fixes
 ---
- .../jsonpath-python/default.nix               | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 +++
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonpath-python/default.nix
+ .../python-modules/aifs/default.nix           | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aifs/default.nix
 
-diff --git a/pkgs/development/python-modules/jsonpath-python/default.nix b/pkgs/development/python-modules/jsonpath-python/default.nix
+diff --git a/pkgs/development/python-modules/aifs/default.nix b/pkgs/development/python-modules/aifs/default.nix
 new file mode 100644
-index 000000000000..95b12fc9f0d4
+index 000000000000..28a6c08b8aa3
 --- /dev/null
-+++ b/pkgs/development/python-modules/jsonpath-python/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/aifs/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, setuptools
-+, wheel
++, poetry-core
++, chromadb
++, unstructured
 +, pytestCheckHook
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "jsonpath-python";
-+  version = "1.0.6";
++buildPythonPackage {
++  pname = "aifs";
++  # versions are not tagged on github yet
++  version = "0.0.9";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sean2077";
-+    repo = "jsonpath-python";
-+    # Latest release is not tagged on github
-+    rev = "aead1e4db9890f12fc029ca57b9732aa16c62915";
-+    hash = "sha256-q1wjtW1USn88ISYDTnT6DA57WmZeUP25U2zrR8B/Rfk=";
++    owner = "OpenInterpreter";
++    repo = "aifs";
++    # Releases are not tagged on github yet
++    rev = "912547bfa576f4f8b9f8908b15179173376d630e";
++    hash = "sha256-ki84Ls14jcL6OrvFZmmZfQKReVg/yKqDLXXumVsLrsY=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    poetry-core
 +  ];
 +
-+  pythonImportsCheck = [ "jsonpath" ];
++  dependencies = [
++    chromadb
++    unstructured
++  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
++  # tests try to download a model
++  doCheck = false;
++
++  pythonImportsCheck = [ "aifs" ];
++
 +  meta = with lib; {
-+    description = "A more powerful JSONPath implementations in modern python";
-+    homepage = "https://github.com/sean2077/jsonpath-python";
-+    changelog = "https://github.com/sean2077/jsonpath-python/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mit;
++    description = "Local semantic search. Stupidly simple";
++    homepage = "https://github.com/OpenInterpreter/aifs";
++    license = with licenses; [ asl20 mit ];
 +    maintainers = with maintainers; [ happysalada ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7acda5b7144e..3cc83ca2eef8 100644
+index 3cc83ca2eef8..bd88ed0401df 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6067,6 +6067,8 @@ self: super: with self; {
+@@ -127,6 +127,8 @@ self: super: with self; {
  
-   jsonpath-ng = callPackage ../development/python-modules/jsonpath-ng { };
+   aggdraw = callPackage ../development/python-modules/aggdraw { };
  
-+  jsonpath-python = callPackage ../development/python-modules/jsonpath-python { };
++  aifs = callPackage ../development/python-modules/aifs { };
 +
-   jsonpickle = callPackage ../development/python-modules/jsonpickle { };
+   aigpy = callPackage ../development/python-modules/aigpy { };
  
-   jsonpointer = callPackage ../development/python-modules/jsonpointer { };
-@@ -9884,6 +9886,8 @@ self: super: with self; {
+   aio-geojson-client = callPackage ../development/python-modules/aio-geojson-client { };
+@@ -5838,6 +5840,7 @@ self: super: with self; {
  
-   python-ironicclient = callPackage ../development/python-modules/python-ironicclient { };
+   iso-639 = callPackage ../development/python-modules/iso-639 { };
  
-+  python-iso639 = callPackage ../development/python-modules/python-iso639 { };
 +
-   python-izone = callPackage ../development/python-modules/python-izone { };
+   iso4217 = callPackage ../development/python-modules/iso4217 { };
  
-   python-juicenet = callPackage ../development/python-modules/python-juicenet { };
-@@ -16174,6 +16178,8 @@ self: super: with self; {
- 
-   unstructured = callPackage ../development/python-modules/unstructured { };
- 
-+  unstructured-client = callPackage ../development/python-modules/unstructured-client { };
-+
-   unstructured-api-tools = callPackage ../development/python-modules/unstructured-api-tools { };
- 
-   unstructured-inference = callPackage ../development/python-modules/unstructured-inference { };
+   iso8601 = callPackage ../development/python-modules/iso8601 { };

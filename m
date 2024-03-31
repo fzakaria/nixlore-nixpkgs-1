@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saml2aws: 2.36.14 -> 2.36.15
-Date: Sun, 31 Mar 2024 14:16:58 +0000
-Message-ID: <300408.merged.1711894618@nixpkgs.nixlore.dev>
-In-Reply-To: <300408@nixpkgs.nixlore.dev>
-References: <300408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmenu: init at 1.2.0
+Date: Sun, 31 Mar 2024 14:17:20 +0000
+Message-ID: <300096.c2028764045@nixpkgs.nixlore.dev>
+In-Reply-To: <300096@nixpkgs.nixlore.dev>
+References: <300096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300408
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300096#issuecomment-2028764045
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a713acbeca09f737178653c6b6f8494cd320823c.
+> I'm not sure if you realize, but you still haven't fixed my review.
+
+huh? i don't see any reviews listed here on github, neither on this PR nor on the rmenu repo. And nothing on matrix either... What was the matter even?

@@ -1,49 +1,60 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waycheck: 1.1.1 -> 1.2.0
-Date: Sun, 31 Mar 2024 00:56:47 +0000
-Message-ID: <300357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waycheck: 1.1.1 -> 1.2.0
+Date: Sun, 31 Mar 2024 00:56:48 +0000
+Message-ID: <300357.patch.60963ed2fe43@nixpkgs.nixlore.dev>
+In-Reply-To: <300357@nixpkgs.nixlore.dev>
+References: <300357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300357/commits/60963ed2fe4303ba34131de1127b6b0e36eb6369
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.freedesktop.org/serebit/waycheck/-/releases/v1.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
 ---
+ pkgs/by-name/wa/waycheck/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300357
-base-commit: 7d55d624b1df7e097a96454cc37da7d17bff5ec8
+diff --git a/pkgs/by-name/wa/waycheck/package.nix b/pkgs/by-name/wa/waycheck/package.nix
+index ddbd67e88220..4ac98f6a640f 100644
+--- a/pkgs/by-name/wa/waycheck/package.nix
++++ b/pkgs/by-name/wa/waycheck/package.nix
+@@ -12,14 +12,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waycheck";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "serebit";
+     repo = "waycheck";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-kwkdTMA15oJHz9AXEkBGeuzYdEUpNuv/xnhzoKOHCE4=";
++    hash = "sha256-sDfIR+F2W59mh50jXoOrcNZ1nuckm3r7jN613BH4Eog=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -38,13 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontWrapGApps = true;
+ 
+-  preFixup = ''
+-    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  postPatch = ''
++    substituteInPlace scripts/mesonPostInstall.sh \
++      --replace-fail "#!/usr/bin/env sh" "#!${stdenv.shell}" \
++      --replace-fail "update-desktop-database -q" "update-desktop-database $out/share/applications"
+   '';
+ 
+-  preInstall = ''
+-    substituteInPlace ../scripts/mesonPostInstall.sh \
+-      --replace "update-desktop-database -q" "update-desktop-database $out/share/applications"
++  preFixup = ''
++    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
+ 
+   meta = {

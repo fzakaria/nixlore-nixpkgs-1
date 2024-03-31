@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: impacket: Error when running "example" scripts from the command line.
-Date: Sun, 31 Mar 2024 09:13:47 +0000
-Message-ID: <299206.closed.1711876427@nixpkgs.nixlore.dev>
-In-Reply-To: <299206@nixpkgs.nixlore.dev>
-References: <299206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatito: init at 0.1.1
+Date: Sun, 31 Mar 2024 17:02:43 +0000
+Message-ID: <299177.c2028823984@nixpkgs.nixlore.dev>
+In-Reply-To: <299177@nixpkgs.nixlore.dev>
+References: <299177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299206
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299177#issuecomment-2028823984
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/118

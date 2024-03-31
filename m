@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: split dbus into dbus-utils and dbus-daemon for dbus-broker
-Date: Sun, 31 Mar 2024 11:10:59 +0000
-Message-ID: <300458.c2028648536@nixpkgs.nixlore.dev>
-In-Reply-To: <300458@nixpkgs.nixlore.dev>
-References: <300458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] curl: apply patches for CVE-2024-2398 and CVE-2024-2004
+Date: Sun, 31 Mar 2024 11:13:46 +0000
+Message-ID: <300199.c2028650151@nixpkgs.nixlore.dev>
+In-Reply-To: <300199@nixpkgs.nixlore.dev>
+References: <300199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300458#issuecomment-2028648536
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300199#issuecomment-2028650151
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/would-it-be-feasible-to-make-dbus-broker-the-default-dbus-implementation/41760/18
+That issue does not seem to be introduced by this contribution, I'm also reproducing it on top of `release-23.11`. I'm checking to see if it something that has been introduced by #279453

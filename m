@@ -1,15 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fprintd (tests timeout)
-Date: Sun, 31 Mar 2024 19:55:50 +0000
-Message-ID: <299111.closed.1711914950@nixpkgs.nixlore.dev>
-In-Reply-To: <299111@nixpkgs.nixlore.dev>
-References: <299111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden.webvault: 2024.1.2b -> 2024.3.0
+Date: Sun, 31 Mar 2024 20:57:34 +0000
+Message-ID: <299197.c2028903093@nixpkgs.nixlore.dev>
+In-Reply-To: <299197@nixpkgs.nixlore.dev>
+References: <299197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299111
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299197#issuecomment-2028903093
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg test vaultwarden

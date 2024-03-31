@@ -1,104 +1,49 @@
-From: "getreu" <getreu@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: web-eid-app: can not sign with Estonian ID card
-Date: Sun, 31 Mar 2024 07:37:00 +0000
-Message-ID: <300435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdePackages.kservice: don't overresolve symlinks when generating sycoca
+Date: Sun, 31 Mar 2024 07:40:13 +0000
+Message-ID: <300436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300435
-X-GitHub-Login: getreu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300436
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Reproduce
+This revives the patch we were applying to KF5, but slightly cleaner.
 
-## Install
+## Description of changes
 
-1. Install the `web-eid-app` package in NixOS
+## Things done
 
-   Insert in `configuration.nix`:
-
-   ```nix
-    packages = with pkgs; [
-      firefox-esr
-      web-eid-app
-      p11-kit
-      opensc
-      
-    ];
-   ```
-   and below:
-
-   ```nix
-   services.pcscd.enable = true;
-   programs.firefox.enable = true;
-   programs.firefox.package = pkgs.firefox-esr;
-   programs.firefox.nativeMessagingHosts.packages = [ pkgs.web-eid-app ];
-   programs.firefox.policies.SecurityDevices.p11-kit-proxy = "${pkgs.p11-kit}/lib/p11-kit-proxy.so";
-   # Authentification
-   environment.etc."pkcs11/modules/opensc-pkcs11".text = ''
-     module: ${pkgs.opensc}/lib/opensc-pkcs11.so
-   '';
-   ```
-2. Enable logging (for testing only)
-
-   1. Enable logging:
-
-      ```sh
-      echo 'logging=true' > ~/.config/RIA/web-eid.conf
-      ```
-   2. Check success:
-
-      ```sh
-      web-eid
-      ```
-      A dialogue _About Web eID_ window appears. Click on `[Cancel]`.
-
-      ```sh
-      cat /.local/share/RIA/web-eid/web-eid.log
-      ```
-      You should see something like:
-
-      ```
-      2024-03-31T06:56:42.804Z INFO src/controller/controller.cpp:72:void Controller::run() - "web-eid" app "2.4.0+0" running in command-line mode
-      ```
-3. Install the browser extension within Firefox from
-   [Web eID – Get this Extension for Firefox (en-US)](https://addons.mozilla.org/en-US/firefox/addon/web-eid-webextension/)
-
-4. Link the `web-eid` manifest into the browser configuration
-
-   ```sh
-   mkdir -p ~/.mozilla/native-messaging-hosts/
-   cd ~/.mozilla/native-messaging-hosts/
-   ln -s "$(dirname $(dirname $(realpath $(which web-eid))))/share/web-eid/eu.webeid.json" .
-
-5. Check success
-
-   1. Enable logging: 
-   1. Insert Estionan ID card.
-   2. Check with DigiDoc that the card reader works and the ID card reader and
-      driver works. (Ok)
-   3. Goto <https://web-eid.eu/> and click on `[Authenticate]`.
-
-
-
-## Incorrect result
-
-
-Unfortunately, I get the following error page in the browser:
-
-```Authentication failed
-[Code]
-ERR_WEBEID_NATIVE_UNAVAILABLE
-[Message]
-a message from native application was expected, but native application closed connection
-```
-
-Furthermore, no log message in `/.local/share/RIA/web-eid/web-eid.log`.
-
-Help is welcome.
-
-I also filed a bug report upstream: https://github.com/web-eid/web-eid-app/issues/317
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/300435
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300436
+base-commit: 04e15baaadf09ff9043458d84459d51d94ea2501

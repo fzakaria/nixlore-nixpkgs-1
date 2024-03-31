@@ -1,31 +1,23 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.methylKit: fix deps
-Date: Sun, 31 Mar 2024 20:27:35 +0000
-Message-ID: <300543.patch.87238b00eddb@nixpkgs.nixlore.dev>
-In-Reply-To: <300543@nixpkgs.nixlore.dev>
-References: <300543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz-sourceEquivalence: init
+Date: Sun, 31 Mar 2024 20:29:26 +0000
+Message-ID: <300542.rc1545797611@nixpkgs.nixlore.dev>
+In-Reply-To: <300542.patch.fdb304d61d9f@nixpkgs.nixlore.dev>
+References: <300542@nixpkgs.nixlore.dev> <300542.patch.fdb304d61d9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300543/commits/87238b00eddbd64869edc185e49397339b68930b
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300542#discussion_r1545797611
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+> @@ -53,6 +53,16 @@ stdenv.mkDerivation (finalAttrs: {
+>      tests.pkg-config = testers.hasPkgConfigModules {
+>        package = finalAttrs.finalPackage;
+>      };
+> +    tests.source-equivalence = testers.sourceEquivalence {
+> +      # No, this is not an exception to the header note.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 72722d7e9e10..d4e8de8fb096 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -632,7 +632,7 @@ let
-     mappoly = [ pkgs.zlib.dev ];
-     VariantAnnotation = with pkgs; [ zlib.dev curl.dev bzip2.dev xz.dev ];
-     matchingMarkets = [ pkgs.zlib.dev ];
--    methylKit = [ pkgs.zlib.dev ];
-+    methylKit = with pkgs; [ zlib.dev bzip2.dev xz.dev ];
-     ndjson = [ pkgs.zlib.dev ];
-     podkat = [ pkgs.zlib.dev ];
-     qrqc = [ pkgs.zlib.dev ];
+This actually won't work because `fetchpatch` is a dependency of `expat`.

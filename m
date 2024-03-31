@@ -1,15 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] doc: improve fetchers overview, deduplicate readme content, follow doc conventions
-Date: Sun, 31 Mar 2024 20:16:56 +0000
-Message-ID: <297654.r1970398543@nixpkgs.nixlore.dev>
-In-Reply-To: <297654@nixpkgs.nixlore.dev>
-References: <297654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runelite: 2.6.13 -> 2.7.1
+Date: Sun, 31 Mar 2024 22:31:07 +0000
+Message-ID: <297696.merged.1711924267@nixpkgs.nixlore.dev>
+In-Reply-To: <297696@nixpkgs.nixlore.dev>
+References: <297696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#pullrequestreview-1970398543
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297696
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-look pretty good but i think there are some slight improvements that can be made.
+Merged into master as 7963987c4d6656b47cc40c09a14b78ce3e632647.

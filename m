@@ -1,31 +1,15 @@
-From: "maralorn" <mail@maralorn.de>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/33] carp: Disable build on haskell-updates
-Date: Sun, 31 Mar 2024 10:23:16 +0000
-Message-ID: <300455.patch.b837c3f233f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/33] Merge branch 'master' into haskell-updates
+Date: Sun, 31 Mar 2024 10:23:17 +0000
+Message-ID: <300455.patch.7a87fbb0c330@nixpkgs.nixlore.dev>
 In-Reply-To: <300455@nixpkgs.nixlore.dev>
 References: <300455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455/commits/b837c3f233f32f48623309e75a6b95f21eaa7015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455/commits/7a87fbb0c3303bf864238f4943e05f0a639a8396
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-haskell.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 9d6add877542..a4c523e9fe6f 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -270,7 +270,7 @@ let
-         cabal-install
-         cabal2nix
-         cachix
--        carp
-+        # carp broken on 2024-04-09
-         cedille
-         client-ip-echo
-         darcs
+[nixlore: commit 7a87fbb0c3303bf864238f4943e05f0a639a8396 is a merge and has no patch of its own.]

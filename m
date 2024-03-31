@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurobi, python312Packages.gurobipy: 9.5.1 -> 11.0.1
-Date: Sun, 31 Mar 2024 21:38:36 +0000
-Message-ID: <299968.merged.1711921116@nixpkgs.nixlore.dev>
-In-Reply-To: <299968@nixpkgs.nixlore.dev>
-References: <299968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libtoxcore: 0.2.18 -> 0.2.19
+Date: Sun, 31 Mar 2024 21:44:40 +0000
+Message-ID: <299633.rc1545806733@nixpkgs.nixlore.dev>
+In-Reply-To: <299633.rc1545595668@nixpkgs.nixlore.dev>
+References: <299633@nixpkgs.nixlore.dev> <299633.rc1545595668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299633#discussion_r1545806733
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 498ed67c4fc6716e0a1d1c8d4e33cbdf4f3b074b.
+> diff --git a/pkgs/by-name/to/toxic/package.nix b/pkgs/by-name/to/toxic/package.nix
+> @@ -23,11 +23,12 @@ stdenv.mkDerivation rec {
+> [...]
+> +  meta = src.meta // {
+>      description = "Reference CLI for Tox";
+>      mainProgram = "toxic";
+> -    license = licenses.gpl3Plus;
+> -    maintainers = with maintainers; [ ehmry ];
+> -    platforms = platforms.linux;
+> +    homepage = "https://github.com/TokTok/toxic";
+> +    license = lib.licenses.gpl3Plus;
+
+Indeed, this should be `gpl3Only`.

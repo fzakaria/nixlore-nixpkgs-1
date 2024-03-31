@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Gnome Warp v0.6.2 Darwin
-Date: Sun, 31 Mar 2024 16:34:37 +0000
-Message-ID: <300505.closed.1711902877@nixpkgs.nixlore.dev>
-In-Reply-To: <300505@nixpkgs.nixlore.dev>
-References: <300505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbcl: 2.4.2 -> 2.4.3
+Date: Sun, 31 Mar 2024 16:39:27 +0000
+Message-ID: <300065.merged.1711903167@nixpkgs.nixlore.dev>
+In-Reply-To: <300065@nixpkgs.nixlore.dev>
+References: <300065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300505
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300065
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 2629ee5b34480877216359c19f17b94ad9bb35c1.

@@ -1,15 +1,27 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] androidenv: fix NDK toolchains
-Date: Sun, 31 Mar 2024 04:26:11 +0000
-Message-ID: <300386.c2028549754@nixpkgs.nixlore.dev>
-In-Reply-To: <300386@nixpkgs.nixlore.dev>
-References: <300386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
+Date: Sun, 31 Mar 2024 04:30:08 +0000
+Message-ID: <300402.rc1545540650@nixpkgs.nixlore.dev>
+In-Reply-To: <300402.patch.e683c1658d06@nixpkgs.nixlore.dev>
+References: <300402@nixpkgs.nixlore.dev> <300402.patch.e683c1658d06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300386#issuecomment-2028549754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#discussion_r1545540650
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. FYI https://github.com/NixOS/nixpkgs/pull/300407
+> diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
+> @@ -148,29 +155,69 @@ in
+> [...]
+> -      # Trick build system into believing we have .git
+> +    # We don't use system libraries because dfhack needs old C++ ABI.
+> +    buildInputs = [ zlib ]
+> +      ++ lib.optional isV50 SDL2
+> +      ++ lib.optional (!isV50) SDL
+> +      ++ lib.optionals enableStoneSense [ allegro5 libGLU libGL ];
+> +
+> +    preConfigure = lib.optionalString isV50 ''
+
+These shouldn't have the lib.* prefix

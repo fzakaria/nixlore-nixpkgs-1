@@ -1,55 +1,64 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tplay: 0.4.0 -> 0.5.0
-Date: Sun, 31 Mar 2024 23:13:30 +0000
-Message-ID: <300578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tplay: 0.4.0 -> 0.5.0
+Date: Sun, 31 Mar 2024 23:13:31 +0000
+Message-ID: <300578.patch.5e264e2d13bd@nixpkgs.nixlore.dev>
+In-Reply-To: <300578@nixpkgs.nixlore.dev>
+References: <300578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300578/commits/5e264e2d13bd5571865672bbad2ff3bd3aac3443
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-@Demine0 mentioned that they're no longer a NixOS user and that `tplay` doesn't work on Mac. And I noticed there was a new rev, so I went ahead and bumped it.
-
-Seems to work:
-
-![screenshot-1711926380](https://github.com/NixOS/nixpkgs/assets/327028/87d0a8f8-9e00-44dc-ab97-3fe1dd95395a)
-
-(source: https://www.youtube.com/watch?app=desktop&v=6iviTZfiLGU)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tp/tplay/cargo.diff  | 13 -------------
+ pkgs/by-name/tp/tplay/package.nix |  7 +++----
+ 2 files changed, 3 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/by-name/tp/tplay/cargo.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300578
-base-commit: 4cba8b53da471aea2ab2b0c1f30a81e7c451f4b6
+diff --git a/pkgs/by-name/tp/tplay/cargo.diff b/pkgs/by-name/tp/tplay/cargo.diff
+deleted file mode 100644
+index 8248bdb8bd36..000000000000
+--- a/pkgs/by-name/tp/tplay/cargo.diff
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index 0eb70e4..8d81ba0 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -2069,7 +2069,7 @@ checksum = "b6bc1c9ce2b5135ac7f93c72918fc37feb872bdc6a5533a8b85eb4b86bfdae52"
+- 
+- [[package]]
+- name = "tplay"
+--version = "0.4.4"
+-+version = "0.4.5"
+- dependencies = [
+-  "clap",
+-  "crossbeam-channel",
+diff --git a/pkgs/by-name/tp/tplay/package.nix b/pkgs/by-name/tp/tplay/package.nix
+index 619192ddf50a..ec672aedd388 100644
+--- a/pkgs/by-name/tp/tplay/package.nix
++++ b/pkgs/by-name/tp/tplay/package.nix
+@@ -11,17 +11,16 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "tplay";
+-  version = "0.4.5";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "maxcurzi";
+     repo = "tplay";
+     rev =  "v${version}";
+-    hash = "sha256-qt5I5rel88NWJZ6dYLCp063PfVmGTzkUUKgF3JkhLQk=";
++    hash = "sha256-/3ui0VOxf+kYfb0JQXPVbjAyXPph2LOg2xB0DGmAbwc=";
+   };
+ 
+-  cargoHash = "sha256-0kHh7Wb9Dp+t2G9/Kz/3K43bQdFCl+q2Vc3W32koc2I=";
+-  cargoPatches = [ ./cargo.diff ];
++  cargoHash = "sha256-zRkIEH37pvxHUbnfg25GW1Z7od9XMkRmP2Qvs64uUjg=";
+   checkFlags = [
+         # requires network access
+     "--skip=pipeline::image_pipeline::tests::test_process"

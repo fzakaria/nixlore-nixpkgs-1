@@ -1,17 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sunshine: init
-Date: Sun, 31 Mar 2024 16:19:13 +0000
-Message-ID: <294641.c2028812673@nixpkgs.nixlore.dev>
-In-Reply-To: <294641@nixpkgs.nixlore.dev>
-References: <294641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] refind: add runtime dependencies
+Date: Sun, 31 Mar 2024 16:28:53 +0000
+Message-ID: <294997.c2028814937@nixpkgs.nixlore.dev>
+In-Reply-To: <294997@nixpkgs.nixlore.dev>
+References: <294997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-2028812673
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294997#issuecomment-2028814937
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well the issue isnt nvidia specific as far as I can tell, but rather something to do with permissions. I dont think it can see my GPU at all, nvenc or not. I mentioned in the reply earlier today that I tried with and without `CAP_SYS_ADMIN` and that does not help however If I would have to guess the issue might stem from this running as a user unit.
+@AndersonTorres, @chewblacka : Just a heads up, this broke cross building iso images, because sbsigntool doesn't cross compile. The correct solution here would be to fix sbsigntool cross, but it is packaged pretty weirdly, which makes it hard. Relevant issue here: https://github.com/NixOS/nixpkgs/issues/300071
 
-So it works for me with `vaapi` and AMD + Wayland (or Xorg) on unstable -- but more, asking did you try without the module (so just like you would normally run it, without this PR) as your user (so not root) but with `CAP_SYS_ADMIN`? Trying to see if it's something wrong with the PR, or if just running it without `systemd` as your user with `CAP_SYS_ADMIN` behaves the same way.
+At least from my perspective, cross building iso images is pretty important, so we may need to remove the sbsigntool runtime dependency.

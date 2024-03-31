@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.allure-python-commons-test: 2.13.3 -> 2.13.4
-Date: Sun, 31 Mar 2024 12:39:06 +0000
-Message-ID: <300466.patch.6ee367cd7f0b@nixpkgs.nixlore.dev>
-In-Reply-To: <300466@nixpkgs.nixlore.dev>
-References: <300466@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_spamassassin:_4.0.0_=E2=86=92_4.0.1?=
+Date: Sun, 31 Mar 2024 12:40:21 +0000
+Message-ID: <300345.c2028703169@nixpkgs.nixlore.dev>
+In-Reply-To: <300345@nixpkgs.nixlore.dev>
+References: <300345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300466/commits/6ee367cd7f0b50ba094202bfd243bc998a487407
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300345#issuecomment-2028703169
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/allure-python-commons-test/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/allure-python-commons-test/default.nix b/pkgs/development/python-modules/allure-python-commons-test/default.nix
-index 52a38b647a69..4a75e18835a4 100644
---- a/pkgs/development/python-modules/allure-python-commons-test/default.nix
-+++ b/pkgs/development/python-modules/allure-python-commons-test/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "allure-python-commons-test";
--  version = "2.13.3";
-+  version = "2.13.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-DGPxOoUGecpqKugrVR9iAa1VCBoInzUGTEY4GQB13SE=";
-+    hash = "sha256-WPthxhyKlN6fGdKXJLrjh3nbQ8h6CacYToyadh/p49M=";
-   };
- 
-   nativeBuildInputs = [
+Building with `spamd_ssl` tests also disabled works, the same applies to 4.0.0

@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql15Packages.pgrouting: 3.6.1 -> 3.6.2
-Date: Sun, 31 Mar 2024 00:54:58 +0000
-Message-ID: <300356.patch.05897d09e165@nixpkgs.nixlore.dev>
-In-Reply-To: <300356@nixpkgs.nixlore.dev>
-References: <300356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc-menu-generator: unstable-2024-03-12 -> unstable-2024-03-27
+Date: Sun, 31 Mar 2024 00:55:52 +0000
+Message-ID: <300259.c2028515055@nixpkgs.nixlore.dev>
+In-Reply-To: <300259@nixpkgs.nixlore.dev>
+References: <300259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300356/commits/05897d09e165833628f115eb286ce71a73ec07ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300259#issuecomment-2028515055
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgrouting.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 300259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-index 323f8a4ec090..669c27b58a77 100644
---- a/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgrouting";
--  version = "3.6.1";
-+  version = "3.6.2";
- 
-   nativeBuildInputs = [ cmake perl ];
-   buildInputs = [ postgresql boost ];
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner  = "pgRouting";
-     repo   = pname;
-     rev    = "v${version}";
--    hash   = "sha256-DyrBVGBLUkg0ODuHV3mCkyod2/hEtpZfLSvnrEQObaI=";
-+    hash   = "sha256-r+OkhieKTiOfYSnDbiy3p8V8cgb8I1+bneFwItDfDYo=";
-   };
- 
-   installPhase = ''
+  1 package built:
+
+- labwc-menu-generator

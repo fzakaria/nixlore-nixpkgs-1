@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-03-26
-Date: Sun, 31 Mar 2024 10:53:40 +0000
-Message-ID: <300027.merged.1711882420@nixpkgs.nixlore.dev>
-In-Reply-To: <300027@nixpkgs.nixlore.dev>
-References: <300027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onthespot: remove unused `PyOgg` dependency
+Date: Sun, 31 Mar 2024 10:58:43 +0000
+Message-ID: <299731.closed.1711882723@nixpkgs.nixlore.dev>
+In-Reply-To: <299731@nixpkgs.nixlore.dev>
+References: <299731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300027
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299731
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 475b7af49b5103da56e76b4e41334cb6b9aa36fc.
+Closed without merging.

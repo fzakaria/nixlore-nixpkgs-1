@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.qmk-nvim: init at 2024-02-15
-Date: Sun, 31 Mar 2024 17:15:15 +0000
-Message-ID: <300336.merged.1711905315@nixpkgs.nixlore.dev>
-In-Reply-To: <300336@nixpkgs.nixlore.dev>
-References: <300336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant.custom-components.garmin_connect: init at unstable-2024-01-16
+Date: Sun, 31 Mar 2024 17:16:41 +0000
+Message-ID: <300507.rc1545745062@nixpkgs.nixlore.dev>
+In-Reply-To: <300507.rc1545735391@nixpkgs.nixlore.dev>
+References: <300507@nixpkgs.nixlore.dev> <300507.rc1545735391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300336
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300507#discussion_r1545745062
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60a17414b295b524b5f5b7e5f231feae65b957a6.
+> diff --git a/pkgs/servers/home-assistant/custom-components/garmin_connect/default.nix b/pkgs/servers/home-assistant/custom-components/garmin_connect/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    sed -i 's/garminconnect==0.2.12/garminconnect>=0.2.15/g' \
+> +      custom_components/garmin_connect/manifest.json
+> +
+> +    # Required for new version of hass
+> +    # See: https://github.com/home-assistant/example-custom-config/issues/45
+> +    sed -i \
+> +      's/\(hass.config_entries.async\)_setup_platforms/await \1_forward_entry_setups/g' \
+> +      custom_components/garmin_connect/__init__.py
+
+not needed for head

@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "harris-chris" <harris-chris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] miniflux: 2.1.1 -> 2.1.2
-Date: Sun, 31 Mar 2024 01:54:39 +0000
-Message-ID: <300377.patch.16809edc9499@nixpkgs.nixlore.dev>
-In-Reply-To: <300377@nixpkgs.nixlore.dev>
-References: <300377@nixpkgs.nixlore.dev>
+Subject: Re: Package request: haskell.compiler.ghc<X><Y><Z> for GHC X.Y.Z (latest major versions)
+Date: Sun, 31 Mar 2024 02:01:43 +0000
+Message-ID: <300085.c2028527568@nixpkgs.nixlore.dev>
+In-Reply-To: <300085@nixpkgs.nixlore.dev>
+References: <300085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300377/commits/16809edc9499831623f108bfd1a1d11c8395e87f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300085#issuecomment-2028527568
+X-GitHub-Login: harris-chris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/miniflux/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I didn't realize that the nixpkgs search page isn't comprehensive, that's interesting. For the `nixpkgs` that I'm using, (23.11), I don't see that `haskell.compiler.ghc964` exists (see snippet below). It may be that it exists in some commits of `nixpkgs` but not anothers? If so then this relates to my other point, which is that relying on the user's `<nixpkgs>` is not perfectly robust - I nowadays use flakes almost exclusively and had my `<nixpkgs>` set to 21.05 or something quite ancient.
+```
+nix-repl> haskell.compiler.ghc964
+error:
+       … while evaluating the attribute 'compiler.ghc964'
 
-diff --git a/pkgs/servers/miniflux/default.nix b/pkgs/servers/miniflux/default.nix
-index 423a23e87885..cfc7ee8e5303 100644
---- a/pkgs/servers/miniflux/default.nix
-+++ b/pkgs/servers/miniflux/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "miniflux";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "miniflux";
-     repo = "v2";
-     rev = "refs/tags/${version}";
--    hash = "sha256-vXSOHZt6Ov5g4fQBg0bubCfn76aaVrjw2b+LRebbV6s=";
-+    hash = "sha256-ArGoSb4gL0Mpul9wQJWW0aaCpSgtBxqnEiv5wS1eIFY=";
-   };
- 
--  vendorHash = "sha256-p31kwJZQMYff5Us6mXpPmxbPrEXyxU6Sipf4LKSG3wU=";
-+  vendorHash = "sha256-FcUKlvIdXJ3fSvf02zZu4lYa6943s3l2LwFBQ/EqtyY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+         at /nix/store/j8han9cf3g8vba52yhiklaa6a500pcbv-source/pkgs/top-level/haskell-packages.nix:66:3:
+
+           65|
+           66|   compiler = {
+             |   ^
+           67|     ghc865Binary = callPackage ../development/compilers/ghc/8.6.5-binary.nix {
+
+       error: attribute 'ghc964' missing
+
+       at «string»:1:1:
+
+            1| haskell.compiler.ghc964
+             | ^
+       Did you mean one of ghc924, ghc94, ghc944, ghc96 or ghc962?
+```

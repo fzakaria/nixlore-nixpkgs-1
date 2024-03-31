@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aperture: 0.2-beta -> 0.3-beta
-Date: Sun, 31 Mar 2024 16:40:16 +0000
-Message-ID: <299832.merged.1711903216@nixpkgs.nixlore.dev>
-In-Reply-To: <299832@nixpkgs.nixlore.dev>
-References: <299832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Manual: clean-up Coq derivation example
+Date: Sun, 31 Mar 2024 17:35:12 +0000
+Message-ID: <299927.c2028836360@nixpkgs.nixlore.dev>
+In-Reply-To: <299927@nixpkgs.nixlore.dev>
+References: <299927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299832
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299927#issuecomment-2028836360
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35a3c22cf05dbdfedad8b4f5ce263f1f2e0694e1.
+Thank you for the change! A small request: please [preprend "doc:"](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#commit-conventions) to the title of future documentation PRs. It makes it easier/faster for us to find them :)

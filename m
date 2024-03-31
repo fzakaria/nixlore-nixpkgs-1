@@ -1,19 +1,49 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xivlauncher-rb: init at 1.0.8.2
-Date: Sun, 31 Mar 2024 03:01:00 +0000
-Message-ID: <300317.r1970081098@nixpkgs.nixlore.dev>
-In-Reply-To: <300317@nixpkgs.nixlore.dev>
-References: <300317@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] fontbakery: fix build failures
+Date: Sun, 31 Mar 2024 03:03:08 +0000
+Message-ID: <300400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300317#pullrequestreview-1970081098
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300400
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not tested the -rb launcher, and cannot commit to doing so in the future, but I don't have any particularly compelling argument as to why this shouldn't be merged if someone else can.
+## Description of changes
 
-It would be nice to have `xivlauncher` and `xivlauncher-rb`, rather than `xivlauncher.override { useRbPatchedLauncher = true; }`; unfortunately I don't think there's a particularly great way of doing that with by-name packages right now. (maybe you could add something to all-packages.nix, but then you'd end up duplicating an awful lot of the `postFixup` machinery, and I don't know how it'd interact with `buildDotnetModule`.) I had a brief go at getting `xivlauncher` and `xivlauncher.rb` to work (via `passthru.rb`) but couldn't figure it out.
+The bulk update of Python packages in PR #294305 introduced build failures in fontbakery and several of its dependencies. This fixes the whole chain to get fontbakery building again.
 
-The other alternative I guess would be to do what nvtop did, and have `xivlauncherPackages.default` and `xivlauncherPackages.rb`, but that seems strictly worse...
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- ~For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))~
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300400
+base-commit: 545b6a685980fb1846cf9115c7f1017d4caa1643

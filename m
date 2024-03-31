@@ -1,36 +1,44 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/33] haskellPackages.smtp-mail: remove obsolete patch
-Date: Sun, 31 Mar 2024 10:22:52 +0000
-Message-ID: <300455.patch.7b0a5c54045c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/33] haskellPackages.castagnoli: unbreak
+Date: Sun, 31 Mar 2024 10:22:53 +0000
+Message-ID: <300455.patch.67fc6ff7ff2c@nixpkgs.nixlore.dev>
 In-Reply-To: <300455@nixpkgs.nixlore.dev>
 References: <300455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455/commits/7b0a5c54045c87cc5284389063a107e6665416fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455/commits/67fc6ff7ff2cdef01a83d8518b9c0b598577e65f
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 64e6ed853897..15750dd77d58 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3036,13 +3036,6 @@ self: super: {
-     #   repa-query, repa-scalar, repa-store, repa-stream
-   ;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index ced72a5d30be..b2ac63b5cd4c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -693,7 +693,6 @@ broken-packages:
+   - cassava-records # failure in job https://hydra.nixos.org/build/233259049 at 2023-09-02
+   - cassava-streams # failure in job https://hydra.nixos.org/build/233222669 at 2023-09-02
+   - cassette # failure in job https://hydra.nixos.org/build/233201251 at 2023-09-02
+-  - castagnoli # failure in job https://hydra.nixos.org/build/233213036 at 2023-09-02
+   - castle # failure in job https://hydra.nixos.org/build/233204027 at 2023-09-02
+   - catamorphism # failure in job https://hydra.nixos.org/build/233208488 at 2023-09-02
+   - Catana # failure in job https://hydra.nixos.org/build/233196550 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 8fc642301a75..fa71c7ced658 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -60984,8 +60984,6 @@ self: {
+        testHaskellDepends = [ base bytestring primitive text ];
+        description = "Portable CRC-32C";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
  
--  # https://github.com/jhickner/smtp-mail/pull/41 Use crypton-connection instead of connection
--  smtp-mail = appendPatch (pkgs.fetchpatch {
--    name = "smtp-mail-crypton-connection.patch";
--    url = "https://github.com/jhickner/smtp-mail/commit/4c724c80814ab1da7c37256a6c10e04c88b9af95.patch";
--    hash = "sha256-rCyY4rB/wLspeAbLw1jji5BykYFLnmTjLiUyNkiEXmw";
--  }) (super.smtp-mail.override { connection = self.crypton-connection; });
--
-   # Use recent git version as the hackage version is outdated and not building on recent GHC versions
-   haskell-to-elm = overrideSrc {
-     version = "unstable-2023-12-02";
+   "caster" = callPackage

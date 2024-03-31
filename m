@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add faust2sndfile
-Date: Sun, 31 Mar 2024 03:42:26 +0000
-Message-ID: <292302.c2028543126@nixpkgs.nixlore.dev>
-In-Reply-To: <292302@nixpkgs.nixlore.dev>
-References: <292302@nixpkgs.nixlore.dev>
+Subject: Re: Package request: JanAI
+Date: Sun, 31 Mar 2024 16:04:35 +0000
+Message-ID: <292319.c2028807497@nixpkgs.nixlore.dev>
+In-Reply-To: <292319@nixpkgs.nixlore.dev>
+References: <292319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292302#issuecomment-2028543126
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292319#issuecomment-2028807497
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3726
+This was added in #287000.

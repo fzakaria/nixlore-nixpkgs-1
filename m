@@ -1,51 +1,52 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.universalmotif: fix build
-Date: Sun, 31 Mar 2024 21:39:18 +0000
-Message-ID: <300557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.universalmotif: fix build
+Date: Sun, 31 Mar 2024 21:39:19 +0000
+Message-ID: <300557.patch.03612d86ada0@nixpkgs.nixlore.dev>
+In-Reply-To: <300557@nixpkgs.nixlore.dev>
+References: <300557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300557/commits/03612d86ada0ca037e41ee87eb74195cbc3818e7
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 No need to try to strip debug symbols, Nix will do it anyway
-
-## Description of changes
-
-Patch out part of the Makevars file, substituteInPlace would have looked quite ugly with multi line string. At least I don't know how to do it nicely.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix                 |  4 ++++
+ .../development/r-modules/patches/universalmotif.patch | 10 ++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/r-modules/patches/universalmotif.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300557
-base-commit: be29ba421a881a7c288e3671bc765f1ca3dbe105
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 72722d7e9e10..4a814bc1c81f 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -1194,6 +1194,10 @@ let
+       ];
+     });
+ 
++    universalmotif = old.universalmotif.overrideAttrs (attrs: {
++      patches = [ ./patches/universalmotif.patch];
++    });
++
+     V8 = old.V8.overrideAttrs (attrs: {
+       postPatch = ''
+         substituteInPlace configure \
+diff --git a/pkgs/development/r-modules/patches/universalmotif.patch b/pkgs/development/r-modules/patches/universalmotif.patch
+new file mode 100644
+index 000000000000..162f4333371e
+--- /dev/null
++++ b/pkgs/development/r-modules/patches/universalmotif.patch
+@@ -0,0 +1,10 @@
++diff --git a/src/Makevars b/src/Makevars
++index 6e08950..e66fbbd 100644
++--- a/src/Makevars
+++++ b/src/Makevars
++@@ -1,5 +1 @@
++ CXX_STD=CXX11
++-PKG_LIBS=`"$(R_HOME)/bin/Rscript" -e "RcppThread::LdFlags()"`
++-strippedLib: $(SHLIB)
++-		if test -e "/usr/bin/strip" & test -e "/bin/uname" & [[ `uname` == "Linux" ]] ; then /usr/bin/strip --strip-debug $(SHLIB); fi
++-.phony: strippedLib

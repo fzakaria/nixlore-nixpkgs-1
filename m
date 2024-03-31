@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.rnc2rng: 2.6.6 -> 2.7.0
-Date: Sun, 31 Mar 2024 19:19:05 +0000
-Message-ID: <300534.patch.09e453d2b925@nixpkgs.nixlore.dev>
-In-Reply-To: <300534@nixpkgs.nixlore.dev>
-References: <300534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aranym: init at 1.1.0
+Date: Sun, 31 Mar 2024 19:21:11 +0000
+Message-ID: <300370.rc1545788759@nixpkgs.nixlore.dev>
+In-Reply-To: <300370.patch.42b731c4f9c4@nixpkgs.nixlore.dev>
+References: <300370@nixpkgs.nixlore.dev> <300370.patch.42b731c4f9c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300534/commits/09e453d2b9256d18ec7255d453e8e31975398c9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300370#discussion_r1545788759
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rnc2rng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ar/aranym/package.nix b/pkgs/by-name/ar/aranym/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +, autoreconfHook
+> +, fetchFromGitHub
+> +, libGLU
+> +, pkg-config
+> +, stdenv
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs:{
 
-diff --git a/pkgs/development/python-modules/rnc2rng/default.nix b/pkgs/development/python-modules/rnc2rng/default.nix
-index bece0219a1c7..90bfc37266f8 100644
---- a/pkgs/development/python-modules/rnc2rng/default.nix
-+++ b/pkgs/development/python-modules/rnc2rng/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "rnc2rng";
--  version = "2.6.6";
-+  version = "2.7.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "5a01d157857b5f010a94167e7092cc49efe2531d58e013f12c4e60b8c4df78f1";
-+    sha256 = "sha256-3Z/7vWnQnLB+bnqM+A/ShwP9xtO5Am+HVrScvjMUZ2s=";
-   };
- 
-   propagatedBuildInputs = [ rply ];
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+I believe this would be the preferred formatting for a function that returns a set.

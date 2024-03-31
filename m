@@ -1,15 +1,15 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libva segmentation faults on wayland
-Date: Sun, 31 Mar 2024 01:50:35 +0000
-Message-ID: <299818.closed.1711849835@nixpkgs.nixlore.dev>
-In-Reply-To: <299818@nixpkgs.nixlore.dev>
-References: <299818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-python-libraries: filter yanked PyPi releases
+Date: Sun, 31 Mar 2024 03:21:46 +0000
+Message-ID: <299632.closed.1711855306@nixpkgs.nixlore.dev>
+In-Reply-To: <299632@nixpkgs.nixlore.dev>
+References: <299632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299818
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299632
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

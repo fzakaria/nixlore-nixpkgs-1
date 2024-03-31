@@ -1,22 +1,35 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Eggflaw" <Eggflaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add nixos/ly module and package update
-Date: Sat, 30 Mar 2024 22:49:26 +0000
-Message-ID: <297434.c2028487902@nixpkgs.nixlore.dev>
-In-Reply-To: <297434@nixpkgs.nixlore.dev>
-References: <297434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luau-lsp: init at 1.28.1
+Date: Sun, 31 Mar 2024 08:03:22 +0000
+Message-ID: <297426.rc1545574760@nixpkgs.nixlore.dev>
+In-Reply-To: <297426.rc1545353799@nixpkgs.nixlore.dev>
+References: <297426@nixpkgs.nixlore.dev> <297426.rc1545353799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2028487902
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297426#discussion_r1545574760
+X-GitHub-Login: Eggflaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure why a TTY display manager would required xorg, but this
-> is why I'm not going to use it even though I like it.
+> diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    owner = "JohnnyMorganz";
+> +    repo = "luau-lsp";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-5+m5tLX0DRHrV6yI/SXc39orpAu1DlBmpNQ/rt7LUjQ=";
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  # Build fails if this is false
 
-It is not an issue on ly, but nixos modules. Wayland sessions and
-xsessions (desktop files) are generated in services.xserver.displayManager
-module (<nixpkgs>/services/x11/display-manager/default.nix defines
-options.services.xserver.displayManager.sessionData).
-Without xserver, no desktop files on wayland is generated currently.
+> do you know why ? seems like it could break several builds ?
+
+If I set it to false the build fails with the error "Error: could not load cache"
+log: https://gist.github.com/Eggflaw/795b8b25992eb976acf2de62ca4be702
+I don't know why this happens but setting it true fixes the issue
+
+> Have you tried settings cmakeFlagsArray accordingly ?
+
+sorry but I am new to this. I don't know how to incoporate it

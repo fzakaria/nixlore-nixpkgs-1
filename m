@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octavePackages.instrument-control: 0.9.2 -> 0.9.3
-Date: Sun, 31 Mar 2024 21:11:56 +0000
-Message-ID: <300552.patch.298ec153d02a@nixpkgs.nixlore.dev>
-In-Reply-To: <300552@nixpkgs.nixlore.dev>
-References: <300552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pvsneslib: init at 4.2.0
+Date: Sun, 31 Mar 2024 21:12:26 +0000
+Message-ID: <300270.rc1545803017@nixpkgs.nixlore.dev>
+In-Reply-To: <300270.patch.db521d5f4819@nixpkgs.nixlore.dev>
+References: <300270@nixpkgs.nixlore.dev> <300270.patch.db521d5f4819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300552/commits/298ec153d02a30e906c62bebf487020d6e1be15c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300270#discussion_r1545803017
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/octave-modules/instrument-control/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pv/pvsneslib/package.nix b/pkgs/by-name/pv/pvsneslib/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +      --replace-fail '$(CFLAGS) $(DEFINES) $(OBJS)' '$(LDFLAGS) $(DEFINES) $(OBJS)'
+> +
+> +    substituteInPlace tools/snestools/Makefile\
+> +      --replace-fail '-Wno-format' ' '
+> +
+> +    substituteInPlace tools/snesbrr/brr/Makefile\
+> +      --replace-fail 'LDFLAGS ' 'LDFLAGS :=
+> +      LDFLAGS '
 
-diff --git a/pkgs/development/octave-modules/instrument-control/default.nix b/pkgs/development/octave-modules/instrument-control/default.nix
-index a60770947c53..c975d49278ae 100644
---- a/pkgs/development/octave-modules/instrument-control/default.nix
-+++ b/pkgs/development/octave-modules/instrument-control/default.nix
-@@ -5,11 +5,11 @@
- 
- buildOctavePackage rec {
-   pname = "instrument-control";
--  version = "0.9.2";
-+  version = "0.9.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "sha256-N7lSJBA+DRex2jHWhSG7nUpJaFoSz26HhTtoc5/rdA0=";
-+    sha256 = "sha256-5ZufEs761qz0nKt0YYikJccqEtK+Qs9UcnJlRsW8VCM=";
-   };
- 
-   meta = with lib; {
+Why this LDFLAGS after a newline?

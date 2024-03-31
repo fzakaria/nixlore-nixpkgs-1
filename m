@@ -1,19 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Brave: add arm64 support
-Date: Sun, 31 Mar 2024 02:15:16 +0000
-Message-ID: <298042.r1970080727@nixpkgs.nixlore.dev>
-In-Reply-To: <298042@nixpkgs.nixlore.dev>
-References: <298042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwvucontrol: 0.2 -> 0.3.1
+Date: Sun, 31 Mar 2024 03:02:23 +0000
+Message-ID: <297581.r1970083770@nixpkgs.nixlore.dev>
+In-Reply-To: <297581@nixpkgs.nixlore.dev>
+References: <297581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#pullrequestreview-1970080727
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297581#pullrequestreview-1970083770
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Now it looks good to go.
+Built and tested basic functionality on x86_64-linux
 
-Please squash everything and fix possible problems.
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>

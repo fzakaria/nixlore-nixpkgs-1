@@ -1,49 +1,54 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Maxime Brunet" <max@brnt.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tanka: add fish and zsh shell completions
-Date: Sun, 31 Mar 2024 21:52:23 +0000
-Message-ID: <300562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tanka: add fish and zsh shell completions
+Date: Sun, 31 Mar 2024 21:52:24 +0000
+Message-ID: <300562.patch.f176f7e1b8b0@nixpkgs.nixlore.dev>
+In-Reply-To: <300562@nixpkgs.nixlore.dev>
+References: <300562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300562/commits/f176f7e1b8b0b95d5be9f49877deb3a86f35a555
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Same as what `tk complete` installs in the user's home directory.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/tanka/default.nix      | 25 ++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300562
-base-commit: bd9b1718a99d6d67ad71b69c6d33f7cbf6a90665
+diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
+index 61f56f425216..03b30a720900 100644
+--- a/pkgs/applications/networking/cluster/tanka/default.nix
++++ b/pkgs/applications/networking/cluster/tanka/default.nix
+@@ -23,7 +23,30 @@ buildGoModule rec {
+ 
+   postInstall = ''
+     echo "complete -C $out/bin/tk tk" > tk.bash
+-    installShellCompletion tk.bash
++
++    cat >tk.fish <<EOF
++
++    function __complete_tk
++        set -lx COMP_LINE (commandline -cp)
++        test -z (commandline -ct)
++        and set COMP_LINE "\$COMP_LINE "
++        $out/bin/tk
++    end
++    complete -f -c tk -a "(__complete_tk)"
++
++    EOF
++
++    cat >tk.zsh <<EOF
++    #compdef tk
++    autoload -U +X bashcompinit && bashcompinit
++    complete -o nospace -C $out/bin/tk tk
++    EOF
++
++    installShellCompletion \
++      --cmd tk \
++      --bash tk.bash \
++      --fish tk.fish \
++      --zsh tk.zsh
+   '';
+ 
+   meta = with lib; {

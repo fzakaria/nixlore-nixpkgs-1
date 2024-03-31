@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jrobsonchase" <jrobsonchase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pywbem: 1.6.2 -> 1.6.3
-Date: Sun, 31 Mar 2024 20:46:40 +0000
-Message-ID: <300546.patch.d29b0ef97deb@nixpkgs.nixlore.dev>
-In-Reply-To: <300546@nixpkgs.nixlore.dev>
-References: <300546@nixpkgs.nixlore.dev>
+Subject: Bluetooth-related kernel null pointer dereference
+Date: Sun, 31 Mar 2024 20:48:12 +0000
+Message-ID: <300547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300546/commits/d29b0ef97debe62f0d36ef79a25018682930f8be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300547
+X-GitHub-Login: jrobsonchase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywbem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pywbem/default.nix b/pkgs/development/python-modules/pywbem/default.nix
-index e13aafe71485..bba152dd4367 100644
---- a/pkgs/development/python-modules/pywbem/default.nix
-+++ b/pkgs/development/python-modules/pywbem/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "pywbem";
--  version = "1.6.2";
-+  version = "1.6.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-JugXm8F+MXa0zVdrn1p3MPhI1RvgUTdo/X8x/ZsnCpY=";
-+    hash = "sha256-eN8w3umMUIYgtZm4lR8yKoHGwKnXt4/+XgF7lBfNl7k=";
-   };
- 
-   propagatedBuildInputs = [
+Saw a stack trace on boot after updating my system nixpkgs to d8fe5e6c92d0d190646fb9f1056741a229980089. USB devices also seemed to stop working, even though they showed up in `lsusb`.
+
+Upstream kernel bugzilla: https://bugzilla.kernel.org/show_bug.cgi?id=218651
+Related Arch thread: https://bbs.archlinux.org/viewtopic.php?id=294292
+
+Seems like this impacts 6.6.23 and 6.8.2.
+
+I also noticed a hang on reboot which required me to hard shutdown. It seemed to get through killing all processes and unmounting filesystems, but then hung at the actual "shutdown".
+
+Reverting to 2726f127c15a4cc9810843b96cad73c7eb39e443 (and thus kernel 6.6.22) resolved the issue.
+
+### Screenshots
+
+[dmesg.txt](https://github.com/NixOS/nixpkgs/files/14817586/dmesg.txt)
+
+### Additional context
+
+```
+$ uname -a
+Linux tarvos 6.6.23 #1-NixOS SMP PREEMPT_DYNAMIC Tue Mar 26 22:22:53 UTC 2024 x86_64 GNU/Linux
+```
+
+### Notify maintainers
+
+@K900 
+@Ma27 
+
+### Metadata
+
+Pretty sure this isn't terribly helpful:
+```console
+$ nix run nixpkgs#nix-info
+system: "x86_64-linux", multi-user?: yes, version: nix-env (Nix) 2.18.2, nixpkgs: /nix/store/cb1gs888vfqxawvc65q1dk6jzbayh3wz-source
+```
+
+My system nixpkgs is `github:NixOS/nixpkgs/d8fe5e6c92d0d190646fb9f1056741a229980089`.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300547

@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "blinry" <blinry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tic-80: init at 1.1.2837
-Date: Sun, 31 Mar 2024 13:37:32 +0000
-Message-ID: <291129.r1970253436@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 14:29:39 +0000
+Message-ID: <291129.c2028773056@nixpkgs.nixlore.dev>
 In-Reply-To: <291129@nixpkgs.nixlore.dev>
 References: <291129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291129#pullrequestreview-1970253436
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291129#issuecomment-2028773056
+X-GitHub-Login: blinry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-A couple minor things and questions, other than that, diff LGTM
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Thanks for the review, @Atemu! I addressed your suggestions in f4888704a46976af7d0bace73e791a77603616d4.

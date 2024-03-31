@@ -1,89 +1,108 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.geocoder: init at 1.38.1
-Date: Sun, 31 Mar 2024 15:51:11 +0000
-Message-ID: <300501.patch.7b760892d2f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.polyswarm-api: init at 3.5.2
+Date: Sun, 31 Mar 2024 15:51:12 +0000
+Message-ID: <300501.patch.f5d6efdd9e6d@nixpkgs.nixlore.dev>
 In-Reply-To: <300501@nixpkgs.nixlore.dev>
 References: <300501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300501/commits/7b760892d2f0d4a8083f173bd534fb54e7b78b32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300501/commits/f5d6efdd9e6d3eeddb71b1c72586e583f040e809
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Geocoder is a simple and consistent
+Library to interface with the PolySwarm consumer APIs
 
-https://pypi.org/project/geocoder/
+https://github.com/polyswarm/polyswarm-api
 ---
- .../python-modules/geocoder/default.nix       | 47 +++++++++++++++++++
+ .../python-modules/polyswarm-api/default.nix  | 66 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/geocoder/default.nix
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/polyswarm-api/default.nix
 
-diff --git a/pkgs/development/python-modules/geocoder/default.nix b/pkgs/development/python-modules/geocoder/default.nix
+diff --git a/pkgs/development/python-modules/polyswarm-api/default.nix b/pkgs/development/python-modules/polyswarm-api/default.nix
 new file mode 100644
-index 000000000000..d3152b6a63c5
+index 000000000000..c9d851f49a6d
 --- /dev/null
-+++ b/pkgs/development/python-modules/geocoder/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/polyswarm-api/default.nix
+@@ -0,0 +1,66 @@
 +{ lib
 +, buildPythonPackage
-+, click
-+, fetchPypi
++, fetchFromGitHub
 +, future
++, jsonschema
++, pytestCheckHook
++, python-dateutil
 +, pythonOlder
-+, ratelim
++, pythonRelaxDepsHook
 +, requests
++, responses
 +, setuptools
-+, six
++, vcrpy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "geocoder";
-+  version = "1.38.1";
++  pname = "polyswarm-api";
++  version = "3.5.2";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-yZJTdMlhV30K7kA7Ceb46hlx2RPwEfAMpwx2vq96d+c=";
++  src = fetchFromGitHub {
++    owner = "polyswarm";
++    repo = "polyswarm-api";
++    rev = "refs/tags/${version}";
++    hash = "sha256-GMLgph6mjDSDn2CCfeqcqFY2gjtziH4xVHJhYTGRYw8=";
 +  };
++
++  pythonRelaxDeps = [
++    "future"
++  ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
 +  dependencies = [
-+    click
 +    future
-+    ratelim
++    jsonschema
++    python-dateutil
 +    requests
-+    six
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    responses
++    vcrpy
 +  ];
 +
 +  pythonImportsCheck = [
-+    "geocoder"
++    "polyswarm_api"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Module for geocoding";
-+    homepage = "https://pypi.org/project/geocoder/";
++    description = "Library to interface with the PolySwarm consumer APIs";
++    homepage = "https://github.com/polyswarm/polyswarm-api";
++    changelog = "https://github.com/polyswarm/polyswarm-api/releases/tag/${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 541bc2d28fd1..a545aad6568e 100644
+index a545aad6568e..a8a626417a17 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4635,6 +4635,8 @@ self: super: with self; {
+@@ -10068,6 +10068,8 @@ self: super: with self; {
  
-   geocachingapi = callPackage ../development/python-modules/geocachingapi { };
+   polygon3 = callPackage ../development/python-modules/polygon3 { };
  
-+  geocoder = callPackage ../development/python-modules/geocoder { };
++  polyswarm-api = callPackage ../development/python-modules/polyswarm-api { };
 +
-   geographiclib = callPackage ../development/python-modules/geographiclib { };
+   pomegranate = callPackage ../development/python-modules/pomegranate { };
  
-   geoip2 = callPackage ../development/python-modules/geoip2 { };
+   pontos = callPackage ../development/python-modules/pontos { };

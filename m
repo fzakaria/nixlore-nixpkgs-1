@@ -1,48 +1,99 @@
-From: "mrbrownt" <mrbrownt@users.noreply.github.com>
+From: "Todd Brown" <todd.brown@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefoxpwa: add libs for audio and video support
-Date: Sun, 31 Mar 2024 13:59:49 +0000
-Message-ID: <300482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefoxpwa: add libs for audio and video support
+Date: Sun, 31 Mar 2024 13:59:50 +0000
+Message-ID: <300482.patch.2d8675c56551@nixpkgs.nixlore.dev>
+In-Reply-To: <300482@nixpkgs.nixlore.dev>
+References: <300482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300482/commits/2d8675c56551b433a104411fbc688aecdd0760ff
 X-GitHub-Login: mrbrownt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added libglvnd, libpulseaudio, pipewire based on wrapped firefox. This enables hardware video decode and extended audio support. Tested on an intel gpu and nvidia (nvidia doesn't support hardware video decode in stock firefox atm).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+added libs used in firefox/wrapper.nix
 ---
+ pkgs/by-name/fi/firefoxpwa/package.nix | 65 ++++++++++++++++++--------
+ 1 file changed, 45 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300482
-base-commit: bd22babc47eb6244acc46880aac65c8c82678051
+diff --git a/pkgs/by-name/fi/firefoxpwa/package.nix b/pkgs/by-name/fi/firefoxpwa/package.nix
+index 971d5ac16fde..f0b0d52db038 100644
+--- a/pkgs/by-name/fi/firefoxpwa/package.nix
++++ b/pkgs/by-name/fi/firefoxpwa/package.nix
+@@ -1,22 +1,28 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, makeWrapper
+-, pkg-config
+-, installShellFiles
+-, firefox-unwrapped
+-, openssl
+-, stdenv
+-, udev
+-, libva
+-, mesa
+-, libnotify
+-, xorg
+-, cups
+-, pciutils
+-, libcanberra-gtk3
+-, extraLibs ? [ ]
+-, nixosTests
++{
++  extraLibs ? [ ],
++  fetchFromGitHub,
++  firefox-unwrapped,
++  installShellFiles,
++  lib,
++  libcanberra-gtk3,
++  makeWrapper,
++  nixosTests,
++  openssl,
++  pkg-config,
++  rustPlatform,
++  stdenv,
++  # Firefox req'd libs
++  cups,
++  ffmpeg,
++  libglvnd,
++  libnotify,
++  libpulseaudio,
++  libva,
++  mesa,
++  pciutils,
++  pipewire,
++  udev,
++  xorg,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -55,7 +61,26 @@ rustPlatform.buildRustPackage rec {
+   completions = "target/${stdenv.targetPlatform.config}/release/completions";
+ 
+   gtk_modules = map (x: x + x.gtkModule) [ libcanberra-gtk3 ];
+-  libs = let libs = lib.optionals stdenv.isLinux [ udev libva mesa libnotify xorg.libXScrnSaver cups pciutils ] ++ gtk_modules ++ extraLibs; in lib.makeLibraryPath libs + ":" + lib.makeSearchPathOutput "lib" "lib64" libs;
++  libs =
++    let
++      libs =
++        lib.optionals stdenv.isLinux [
++          cups
++          ffmpeg
++          libglvnd
++          libnotify
++          libpulseaudio
++          libva
++          mesa
++          pciutils
++          pipewire
++          udev
++          xorg.libXScrnSaver
++        ]
++        ++ gtk_modules
++        ++ extraLibs;
++    in
++    lib.makeLibraryPath libs + ":" + lib.makeSearchPathOutput "lib" "lib64" libs;
+ 
+   postInstall = ''
+     # Runtime

@@ -1,23 +1,17 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: migrate trivial files to doc-comment format
-Date: Sun, 31 Mar 2024 04:40:52 +0000
-Message-ID: <299986.rc1545541911@nixpkgs.nixlore.dev>
-In-Reply-To: <299986.patch.4f2c6061549b@nixpkgs.nixlore.dev>
-References: <299986@nixpkgs.nixlore.dev> <299986.patch.4f2c6061549b@nixpkgs.nixlore.dev>
+Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
+Date: Sun, 31 Mar 2024 05:10:10 +0000
+Message-ID: <300055.c2028557022@nixpkgs.nixlore.dev>
+In-Reply-To: <300055@nixpkgs.nixlore.dev>
+References: <300055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299986#discussion_r1545541911
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2028557022
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
-> @@ -10,7 +10,7 @@ let
->      expected = lib.sort lib.lessThan y;
->    };
->  
-> -  /*
-> +  /**
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This whole comment should probably turn back into a normal comment, it's for a function that is not exposed, and used only as a local helper.
+https://discourse.nixos.org/t/cve-2024-3094-malicious-code-in-xz-5-6-0-and-5-6-1-tarballs/42405/55

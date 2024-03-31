@@ -1,47 +1,26 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: virtscreen
-Date: Sun, 31 Mar 2024 12:55:23 +0000
-Message-ID: <300467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kservice: don't overresolve symlinks when generating sycoca
+Date: Sun, 31 Mar 2024 12:57:50 +0000
+Message-ID: <300436.rc1545649801@nixpkgs.nixlore.dev>
+In-Reply-To: <300436.patch.61253f0d4f73@nixpkgs.nixlore.dev>
+References: <300436@nixpkgs.nixlore.dev> <300436.patch.61253f0d4f73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300467
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300436#discussion_r1545649801
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/kde/frameworks/kservice/default.nix b/pkgs/kde/frameworks/kservice/default.nix
+> @@ -4,8 +4,10 @@ mkKdeDerivation {
+>  
+>    patches = [
+>      # follow symlinks when generating sycoca
+> -    # FIXME(later): upstream
+>      ./qdiriterator-follow-symlinks.patch
+> +    # but not too much
+> +    ./dont-overresolve-symlinks.patch
+> +    # FIXME(later): upstream?
 
-Steps to reproduce the behavior:
-1. set as nixos package
-2. use nix-shell -p to build up
-
-### Build log
-https://gist.github.com/jackyliu16/0945d99c485c21bf0d25b91e733d4c07
-
-
-### Additional context
-
-try both as nixos package and nix-shell, both operation failure.
-
-### Notify maintainers
-@borisbabic 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.19, NixOS, 24.05 (Uakari), 24.05.20240303.b8697e5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/etc/nix/path/nixpkgs`
-```
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/300467
+Shouldn't we combine the two files into one?

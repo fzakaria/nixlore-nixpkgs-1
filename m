@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.llama-index-agent-openai: 0.2.0 -> 0.2.1
-Date: Sun, 31 Mar 2024 19:15:11 +0000
-Message-ID: <300522.merged.1711912511@nixpkgs.nixlore.dev>
-In-Reply-To: <300522@nixpkgs.nixlore.dev>
-References: <300522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fvwm: refactor and migrate to by-name
+Date: Sun, 31 Mar 2024 19:15:27 +0000
+Message-ID: <300533.c2028881104@nixpkgs.nixlore.dev>
+In-Reply-To: <300533@nixpkgs.nixlore.dev>
+References: <300533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300522
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300533#issuecomment-2028881104
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8d649e4b26df1701b40dd81342f38dbc29382b8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3733

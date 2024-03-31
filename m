@@ -1,27 +1,24 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
-Date: Sun, 31 Mar 2024 13:35:05 +0000
-Message-ID: <296718.rc1545671696@nixpkgs.nixlore.dev>
-In-Reply-To: <296718.patch.5effc7956aca@nixpkgs.nixlore.dev>
-References: <296718@nixpkgs.nixlore.dev> <296718.patch.5effc7956aca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.withPackages: do not override .out, .all attributes
+Date: Sun, 31 Mar 2024 13:45:58 +0000
+Message-ID: <296751.c2028749074@nixpkgs.nixlore.dev>
+In-Reply-To: <296751@nixpkgs.nixlore.dev>
+References: <296751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#discussion_r1545671696
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296751#issuecomment-2028749074
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/mautrix-meta.nix b/nixos/modules/services/matrix/mautrix-meta.nix
-> @@ -0,0 +1,489 @@
-> [...]
-> +        matrix-synapse = lib.mkIf (config.services.matrix-synapse.enable) {
-> +          wants = [ cfg.registrationServiceUnit ];
-> +          after = [ cfg.registrationServiceUnit ];
-> +          serviceConfig = {
-> +            # Allow synapse to read the registration file
-> +            ReadWritePaths = [ (fullDataDir cfg) ];
-> +          };
-> +        };
+> Could this be related to nix shell not working?
+> 
+> ```
+>  ➜ nix shell nixpkgs#texliveMedium
+> error: path '«unknown»/nix/store/567f3f6bkiwwc9kiys6xnnk67msyvdj3-texlive-2023-env-man' is a symlink
+> ```
 
-Does this merge properly with `concatMapAttrs`? Have you tested with multiple instances?
+Oh my, I can't reproduce it on my machine, nixpkgs-unstable darwin. Could that be a nix (intentional) regression? Which nix version is it?
+
+(PS: by the way the man output is a symlink to a directory, surely there is no reason to reject it?)

@@ -1,53 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] malwoverview: init at 5.4.2
-Date: Sun, 31 Mar 2024 15:51:10 +0000
-Message-ID: <300501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.geocoder: init at 1.38.1
+Date: Sun, 31 Mar 2024 15:51:11 +0000
+Message-ID: <300501.patch.7b760892d2f0@nixpkgs.nixlore.dev>
+In-Reply-To: <300501@nixpkgs.nixlore.dev>
+References: <300501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300501/commits/7b760892d2f0d4a8083f173bd534fb54e7b78b32
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Geocoder is a simple and consistent
 
-Tool for threat hunting and gathering intel information from various sources
-
-https://github.com/alexandreborges/malwoverview
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://pypi.org/project/geocoder/
 ---
+ .../python-modules/geocoder/default.nix       | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/geocoder/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300501
-base-commit: fef6f3ff44bfb3a955d3a3cc946b8443697e0cce
+diff --git a/pkgs/development/python-modules/geocoder/default.nix b/pkgs/development/python-modules/geocoder/default.nix
+new file mode 100644
+index 000000000000..d3152b6a63c5
+--- /dev/null
++++ b/pkgs/development/python-modules/geocoder/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, click
++, fetchPypi
++, future
++, pythonOlder
++, ratelim
++, requests
++, setuptools
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "geocoder";
++  version = "1.38.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-yZJTdMlhV30K7kA7Ceb46hlx2RPwEfAMpwx2vq96d+c=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    click
++    future
++    ratelim
++    requests
++    six
++  ];
++
++  pythonImportsCheck = [
++    "geocoder"
++  ];
++
++  meta = with lib; {
++    description = "Module for geocoding";
++    homepage = "https://pypi.org/project/geocoder/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 541bc2d28fd1..a545aad6568e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4635,6 +4635,8 @@ self: super: with self; {
+ 
+   geocachingapi = callPackage ../development/python-modules/geocachingapi { };
+ 
++  geocoder = callPackage ../development/python-modules/geocoder { };
++
+   geographiclib = callPackage ../development/python-modules/geographiclib { };
+ 
+   geoip2 = callPackage ../development/python-modules/geoip2 { };

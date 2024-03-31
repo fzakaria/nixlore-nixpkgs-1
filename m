@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stuebinm" <stuebinm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.empy: 4.0.1 -> 4.1
-Date: Sun, 31 Mar 2024 17:56:14 +0000
-Message-ID: <300520.patch.e0399ef5e49c@nixpkgs.nixlore.dev>
-In-Reply-To: <300520@nixpkgs.nixlore.dev>
-References: <300520@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mattermost:_9.5.2_=E2=86=92_9.5.3?=
+Date: Sun, 31 Mar 2024 17:56:27 +0000
+Message-ID: <300342.c2028845075@nixpkgs.nixlore.dev>
+In-Reply-To: <300342@nixpkgs.nixlore.dev>
+References: <300342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300520/commits/e0399ef5e49c1b44d8d8286fa463a056dbb1e9e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300342#issuecomment-2028845075
+X-GitHub-Login: stuebinm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/empy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/empy/default.nix b/pkgs/development/python-modules/empy/default.nix
-index 123e098efff7..0d49b0a8a21a 100644
---- a/pkgs/development/python-modules/empy/default.nix
-+++ b/pkgs/development/python-modules/empy/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "empy";
--  version = "4.0.1";
-+  version = "4.1";
-   format = "setuptools";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-YjI3uYzWQ75eILrWJ1zJM//nz3ZFI5Lx0ybXZywqvWQ=";
-+    sha256 = "sha256-nXEul8E5WFm+E9K0V4jJGGzZfxwE2sUQOZEw8yhkM2c=";
-   };
-   pythonImportsCheck = [ "em" ];
-   meta = with lib; {
+@numinit tbh i'm not sure. it [seems to not have run since the update was released](https://r.ryantm.com/log/mattermost/2024-03-25.log) yet, so I'm still not sure if it works (last update it did run and just failed). Guess we'll see next time, didn't want to wait with this until the script ran again :woman_shrugging:

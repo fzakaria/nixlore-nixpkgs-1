@@ -1,49 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scala-cli: 1.2.0 -> 1.2.1
-Date: Sun, 31 Mar 2024 23:58:14 +0000
-Message-ID: <300586.patch.3016b14bc425@nixpkgs.nixlore.dev>
-In-Reply-To: <300586@nixpkgs.nixlore.dev>
-References: <300586@nixpkgs.nixlore.dev>
+Subject: Build failure: postman fails to install
+Date: Sun, 31 Mar 2024 23:58:25 +0000
+Message-ID: <300587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300586/commits/3016b14bc4256d81431e8c94938a8d95dd573c12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300587
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/scala-cli/sources.json        | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Build failure: `postman` fails to install on `NixOS 23.11`:
+https://github.com/NixOS/nixpkgs/tree/nixos-23.11/pkgs/development/web/postman
 
-diff --git a/pkgs/development/tools/build-managers/scala-cli/sources.json b/pkgs/development/tools/build-managers/scala-cli/sources.json
-index 54e1ce307a93..6ed32e666196 100644
---- a/pkgs/development/tools/build-managers/scala-cli/sources.json
-+++ b/pkgs/development/tools/build-managers/scala-cli/sources.json
-@@ -1,21 +1,21 @@
- {
--  "version": "1.2.0",
-+  "version": "1.2.1",
-   "assets": {
-     "aarch64-darwin": {
-       "asset": "scala-cli-aarch64-apple-darwin.gz",
--      "sha256": "1d9r45k9j7hniik5f6x9ym4lhkk6f1hs5rlxngsjb9v19jaik1nw"
-+      "sha256": "1cbsl8s57c2f5bg75gyzh4i4mbalf2clzyw529fgzv4q1zdm5wix"
-     },
-     "aarch64-linux": {
-       "asset": "scala-cli-aarch64-pc-linux.gz",
--      "sha256": "0rvw4ahcq546nxcrkm16b9bra4398d3glgj3911bpp1zbyhzihz0"
-+      "sha256": "00128rslq81wlz4ykarlzzbdw4w2cshhsx3qpir3g34cnmqp68h1"
-     },
-     "x86_64-darwin": {
-       "asset": "scala-cli-x86_64-apple-darwin.gz",
--      "sha256": "1z3rgsny3fk3jqzqkyggvjx4ha1xj3v0f2ascd8a2qkxhzr6gl77"
-+      "sha256": "1yk6fqvzh84ikxdm4rkcgpzyn2giq3qxrh3bgp96vip5jklb0d8k"
-     },
-     "x86_64-linux": {
-       "asset": "scala-cli-x86_64-pc-linux.gz",
--      "sha256": "00vgp421967iyz13rhfhfbq6xqc2g17grm4vabh9dzb5rmrpga8g"
-+      "sha256": "0k06vmkirrxbn7rlf03bxadx0gmx9jgx8rj2kdngma30mi9lpdjz"
-     }
-   }
- }
+```
+building '/nix/store/wivdcvbharqx3nmiwwh9g0jml2fjvqrm-postman-10.18.6.tar.gz.drv'...
+
+trying https://dl.pstmn.io/download/version/10.18.6/linux64
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download postman-10.18.6.tar.gz from any mirror
+error: builder for '/nix/store/wivdcvbharqx3nmiwwh9g0jml2fjvqrm-postman-10.18.6.tar.gz.drv' failed with exit code 1
+error: 1 dependencies of derivation '/nix/store/wvp9frkdx9bi8qp2m8dv0vz2wqsmd55p-postman-10.18.6.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/h4siymiwyyspi3fkfd78mnqavlhfllpc-system-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/28sjj8g1m7x0amv6m5apmyphsfiffivz-nixos-system-nixbox-23.11.5742.219951b495fc.drv' failed to build
+```
+
+![Bildschirmfoto vom 2024-04-01 01-56-04](https://github.com/NixOS/nixpkgs/assets/4227548/8f68d1a7-6d95-42d8-a0bb-dcec64a2772a)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300587

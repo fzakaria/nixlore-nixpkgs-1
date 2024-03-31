@@ -1,96 +1,65 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.aifs: init at 0.0.9
-Date: Sun, 31 Mar 2024 13:53:53 +0000
-Message-ID: <300481.patch.06bed05cb4db@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.openai: 1.13.3 -> 1.14.3
+Date: Sun, 31 Mar 2024 13:53:54 +0000
+Message-ID: <300481.patch.8d83d69b74f1@nixpkgs.nixlore.dev>
 In-Reply-To: <300481@nixpkgs.nixlore.dev>
 References: <300481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300481/commits/06bed05cb4db6f8469f647c2bce676b829402032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300481/commits/8d83d69b74f1770424f5e289ecd75ed206ba1102
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aifs: fixes
----
- .../python-modules/aifs/default.nix           | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  3 ++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/aifs/default.nix
+unstructured-client: fixes
 
-diff --git a/pkgs/development/python-modules/aifs/default.nix b/pkgs/development/python-modules/aifs/default.nix
-new file mode 100644
-index 000000000000..28a6c08b8aa3
---- /dev/null
-+++ b/pkgs/development/python-modules/aifs/default.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, chromadb
-+, unstructured
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage {
-+  pname = "aifs";
-+  # versions are not tagged on github yet
-+  version = "0.0.9";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "OpenInterpreter";
-+    repo = "aifs";
-+    # Releases are not tagged on github yet
-+    rev = "912547bfa576f4f8b9f8908b15179173376d630e";
-+    hash = "sha256-ki84Ls14jcL6OrvFZmmZfQKReVg/yKqDLXXumVsLrsY=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+  ];
-+
-+  dependencies = [
-+    chromadb
-+    unstructured
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  # tests try to download a model
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "aifs" ];
-+
-+  meta = with lib; {
-+    description = "Local semantic search. Stupidly simple";
-+    homepage = "https://github.com/OpenInterpreter/aifs";
-+    license = with licenses; [ asl20 mit ];
-+    maintainers = with maintainers; [ happysalada ];
-+  };
-+}
+formatting fix
+---
+ pkgs/development/python-modules/openai/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix                 | 3 ---
+ 2 files changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 7c8397dc304f..73170e9c236f 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -26,7 +26,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "openai";
+-  version = "1.13.3";
++  version = "1.14.3";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7.1";
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+     owner = "openai";
+     repo = "openai-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-8SHXUrPLZ7lgvB0jqZlcvKq5Zv2d2UqXjJpgiBpR8P8=";
++    hash = "sha256-d2alP0jcpExYezSrxhT/2Dr7hylJBqNfvrXh3+MFa34=";
+   };
+ 
+   nativeBuildInputs = [
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33ef31d18848..122241429993 100644
+index 122241429993..f1ac08d6c2f8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -127,6 +127,8 @@ self: super: with self; {
- 
-   aggdraw = callPackage ../development/python-modules/aggdraw { };
- 
-+  aifs = callPackage ../development/python-modules/aifs { };
-+
-   aigpy = callPackage ../development/python-modules/aigpy { };
- 
-   aio-geojson-client = callPackage ../development/python-modules/aio-geojson-client { };
-@@ -5842,6 +5844,7 @@ self: super: with self; {
+@@ -5844,7 +5844,6 @@ self: super: with self; {
  
    iso-639 = callPackage ../development/python-modules/iso-639 { };
  
-+
+-
    iso4217 = callPackage ../development/python-modules/iso4217 { };
  
    iso8601 = callPackage ../development/python-modules/iso8601 { };
+@@ -16225,8 +16224,6 @@ self: super: with self; {
+ 
+   unstructured = callPackage ../development/python-modules/unstructured { };
+ 
+-  unstructured-client = callPackage ../development/python-modules/unstructured-client { };
+-
+   unstructured-api-tools = callPackage ../development/python-modules/unstructured-api-tools { };
+ 
+   unstructured-client = callPackage ../development/python-modules/unstructured-client { };

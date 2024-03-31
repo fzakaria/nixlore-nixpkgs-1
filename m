@@ -1,24 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update python packages
-Date: Sun, 31 Mar 2024 14:24:20 +0000
-Message-ID: <300481.rc1545695119@nixpkgs.nixlore.dev>
-In-Reply-To: <300481.patch.643c4da95ec3@nixpkgs.nixlore.dev>
-References: <300481@nixpkgs.nixlore.dev> <300481.patch.643c4da95ec3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystalline: 0.12.1 -> 0.12.2
+Date: Sun, 31 Mar 2024 14:24:22 +0000
+Message-ID: <300454.r1970285573@nixpkgs.nixlore.dev>
+In-Reply-To: <300454@nixpkgs.nixlore.dev>
+References: <300454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300481#discussion_r1545695119
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300454#pullrequestreview-1970285573
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jsonpath-python/default.nix b/pkgs/development/python-modules/jsonpath-python/default.nix
-> @@ -0,0 +1,39 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, setuptools
-> +, wheel
+Approved.
 
-```suggestion
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

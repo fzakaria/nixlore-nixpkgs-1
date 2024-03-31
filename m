@@ -1,15 +1,34 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/33] Merge master into haskell-updates
-Date: Sun, 31 Mar 2024 10:23:05 +0000
-Message-ID: <300455.patch.dd538d227e3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/33] haskellPackages.zip: Don't check
+Date: Sun, 31 Mar 2024 10:23:06 +0000
+Message-ID: <300455.patch.636a1226a893@nixpkgs.nixlore.dev>
 In-Reply-To: <300455@nixpkgs.nixlore.dev>
 References: <300455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455/commits/dd538d227e3cfcaa671fabc5ae9f6fe06654d67d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455/commits/636a1226a893de34207f4737f6a45552efc65f0a
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit dd538d227e3cfcaa671fabc5ae9f6fe06654d67d is a merge and has no patch of its own.]
+Tests fail on macOS right now
+
+https://github.com/mrkkrp/zip/issues/112
+---
+ pkgs/development/haskell-modules/configuration-darwin.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 3c8b742254a8..480059de14c0 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -303,6 +303,8 @@ self: super: ({
+     stripLen = 1;
+   }) super.inline-c-cpp;
+ 
++  # Tests fail on macOS https://github.com/mrkkrp/zip/issues/112
++  zip = dontCheck super.zip;
+ } // lib.optionalAttrs pkgs.stdenv.isAarch64 {  # aarch64-darwin
+ 
+   # https://github.com/fpco/unliftio/issues/87

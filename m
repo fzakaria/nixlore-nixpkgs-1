@@ -1,21 +1,26 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-lib: fix restart/reloadTriggers when passing paths
-Date: Sun, 31 Mar 2024 13:03:44 +0000
-Message-ID: <298983.c2028716956@nixpkgs.nixlore.dev>
-In-Reply-To: <298983@nixpkgs.nixlore.dev>
-References: <298983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betterbird: 115.6.0-bb21-correct-series-take2 -> 115.9.0-bb26-build2
+Date: Sun, 31 Mar 2024 13:26:22 +0000
+Message-ID: <299026.r1970245119@nixpkgs.nixlore.dev>
+In-Reply-To: <299026@nixpkgs.nixlore.dev>
+References: <299026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298983#issuecomment-2028716956
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299026#pullrequestreview-1970245119
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-before:
-someone would have to add `restartTriggers = [ "{./secret-that-shouldnt-be-in-the-nix-store.txt}" ]` for it to end up in the nix store, and for the restart trigger to actually work. `restartTriggers = [ ./secret-that-shouldnt-be-in-the-nix-store.txt ]` would not include the secret in the nix store, but also fail to restart the service as expected, making its inclusion pointless.
+Approved.
 
-after:
-`restartTriggers = [ ./secret-that-shouldnt-be-in-the-nix-store.txt ]` would include the secret in the nix store, and restart the service as expected.
+Builds and starts correctly on Linux x86_64.
 
-Anyone that wants to use secrets as their restart triggers either have broken restart triggers, or are already writing secrets into the nix store.
+Result of `nixpkgs-review pr 299026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- betterbird-unwrapped
+- betterbird-unwrapped.debug
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

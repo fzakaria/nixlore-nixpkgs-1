@@ -1,31 +1,23 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "tonyd33" <tonyd33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.csaw: fix deps
-Date: Sun, 31 Mar 2024 20:36:06 +0000
-Message-ID: <300544.patch.8b44bfc3d2af@nixpkgs.nixlore.dev>
-In-Reply-To: <300544@nixpkgs.nixlore.dev>
-References: <300544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Hyper-V fixes, and Enhanced Guest support option
+Date: Sun, 31 Mar 2024 20:37:32 +0000
+Message-ID: <300418.c2028898872@nixpkgs.nixlore.dev>
+In-Reply-To: <300418@nixpkgs.nixlore.dev>
+References: <300418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300544/commits/8b44bfc3d2af5795c157486ca9855cd10cb7a879
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300418#issuecomment-2028898872
+X-GitHub-Login: tonyd33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tried this with GNOME, but it seems like it requires that pipewire is enabled, which conflicts with [the assertion](https://github.com/NixOS/nixpkgs/pull/300418/files#diff-349adf91977e07b2f9fb517755bf1dc4efa9c8df99eae925fbc49ec8e9e05538R71) to enable pulseaudio instead. Maybe we should remove the assertion or add a way to switch between pulseaudio and pipewire.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 72722d7e9e10..cc862afa212c 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -608,7 +608,7 @@ let
-     bamsignals = with pkgs; [ zlib.dev xz.dev bzip2 ];
-     Rbowtie = with pkgs; [ zlib.dev ];
-     gaston = with pkgs; [ zlib.dev ];
--    csaw = with pkgs; [ zlib.dev curl ];
-+    csaw = with pkgs; [ zlib.dev xz.dev bzip2.dev curl ];
-     DirichletMultinomial = with pkgs; [ gsl ];
-     DiffBind = with pkgs; [ zlib.dev ];
-     CNEr = with pkgs; [ zlib ];
+![image](https://github.com/NixOS/nixpkgs/assets/22553678/a2ab6b5e-ac2b-49c5-ad11-e4c5095a61ee)
+![image](https://github.com/NixOS/nixpkgs/assets/22553678/867da899-fbae-48a2-804a-957aef8f0a22)
+
+Even after removing the assertion, I still have trouble connecting on GNOME. I get this warning immediately after trying to connect:
+![image](https://github.com/NixOS/nixpkgs/assets/22553678/76af5d85-88e5-4f2c-81cf-bce28c21c109)
+
+**Edit:** This seems to be a general GNOME RDP issue or a possible misconfiguration on my part.

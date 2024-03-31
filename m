@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.elementpath: 4.3.0 -> 4.4.0
-Date: Sun, 31 Mar 2024 18:31:08 +0000
-Message-ID: <300528.patch.fb63b132a7cc@nixpkgs.nixlore.dev>
-In-Reply-To: <300528@nixpkgs.nixlore.dev>
-References: <300528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add meta.repository (fixed)
+Date: Sun, 31 Mar 2024 18:34:00 +0000
+Message-ID: <300313.rc1545769671@nixpkgs.nixlore.dev>
+In-Reply-To: <300313.rc1545491269@nixpkgs.nixlore.dev>
+References: <300313@nixpkgs.nixlore.dev> <300313.rc1545491269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300528/commits/fb63b132a7cc581a55b4a387eba5016cc900de05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313#discussion_r1545769671
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elementpath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -453,7 +453,32 @@ let
+> [...]
+> +          if lib.length list == 1
+> +          then
+> +            lib.elemAt list 0
+> +          else
+> +            list;
+> +      in
+> +        unlist (getHomePages (getSrcs attrs));
+> +    } // {
 
-diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
-index 79389d56fc70..a87762131abb 100644
---- a/pkgs/development/python-modules/elementpath/default.nix
-+++ b/pkgs/development/python-modules/elementpath/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "elementpath";
--  version = "4.3.0";
-+  version = "4.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "sissaschool";
-     repo = "elementpath";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DE8XAZwYzbYaTJoBNqHR0x4Wigmke+/zgj562X391qM=";
-+    hash = "sha256-n1Ps0CybeLeDR5E4UnqmSkbFe0SXyplomEGDchAweSY=";
-   };
- 
-   nativeBuildInputs = [
+most of check-meta actually has to do with reccomending remediations for how to fix common errors (such as enabling NIXPKGS_ALLOW_UNFREE)
+
+the actual verification is relatively simple.
+
+> It should not be so hard to just query src.meta.homepage
+
+no, but unfortunately we are running into a significant downside of lazy evaluation here, and there's not a ton we can do.

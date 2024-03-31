@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix-agent2-plugin-postgresql: 6.0.25 -> 6.4.12
-Date: Sun, 31 Mar 2024 14:53:07 +0000
-Message-ID: <294036.c2028784021@nixpkgs.nixlore.dev>
-In-Reply-To: <294036@nixpkgs.nixlore.dev>
-References: <294036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daytona-bin: init at 0.9.0
+Date: Sun, 31 Mar 2024 20:28:12 +0000
+Message-ID: <293826.c2028896886@nixpkgs.nixlore.dev>
+In-Reply-To: <293826@nixpkgs.nixlore.dev>
+References: <293826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294036#issuecomment-2028784021
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293826#issuecomment-2028896886
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+@mogery I'm looking for feedback before merging...

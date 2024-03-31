@@ -1,61 +1,51 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcre2: backport jit auto-detection
-Date: Sun, 31 Mar 2024 22:09:10 +0000
-Message-ID: <300565.patch.b5f1bca2813a@nixpkgs.nixlore.dev>
-In-Reply-To: <300565@nixpkgs.nixlore.dev>
-References: <300565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.aiodns: 3.1.1 -> 3.2.0
+Date: Sun, 31 Mar 2024 22:16:41 +0000
+Message-ID: <300566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300565/commits/b5f1bca2813a98bcb9e06580dbd45c7e916498fb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300566
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `pcre2` build without `jit` support. This happens
-because --wit-jit=auto was broken in this release. THe change backports
-upstream fix.
+Diff: https://github.com/saghul/aiodns/compare/refs/tags/v3.1.1...v3.2.0
 
-Before the change ./configure log:
+Changelog: https://github.com/saghul/aiodns/releases/tag/v3.2.0
 
-    pcre2>     Enable JIT compiling support ....... : no
+## Description of changes
 
-After the change:
+## Things done
 
-    pcre2>     Enable JIT compiling support ....... : yes
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I initially observed the failures on `rizin` as a spam of failures to
-JIT a trivial regex:
-
-    $ rizin
-    ERROR: Regex compilation for '\s+' failed at 0: bad JIT option
-    ERROR: Regex compilation for '\s+' failed at 0: bad JIT option
-    ...
-    ERROR: Regex compilation for '\s+' failed at 0: bad JIT option
-     -- Check your IO plugins with 'rizin -L'
-    [0x00000000]>
 ---
- pkgs/development/libraries/pcre2/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
-index 4d1c256e301b..23234c40e3f8 100644
---- a/pkgs/development/libraries/pcre2/default.nix
-+++ b/pkgs/development/libraries/pcre2/default.nix
-@@ -13,6 +13,16 @@ stdenv.mkDerivation rec {
-     hash = "sha256-4qU5hP8LB9/bWuRIa7ubIcyo598kNAlsyb8bcow1C8s=";
-   };
- 
-+  postPatch = ''
-+    # Fix jit autodetection:
-+    #   https://github.com/PCRE2Project/pcre2/pull/396
-+    # Applying manually to avoid fetchpatch and autoreconfHook.
-+    # TODO: remove once 10.44 is released
-+    substituteInPlace configure --replace-fail \
-+      '#include "src/sljit/sljitConfigInternal.h"' \
-+      '#include "src/sljit/sljitConfigCPU.h"'
-+  '';
-+
-   configureFlags = [
-     "--enable-pcre2-16"
-     "--enable-pcre2-32"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300566
+base-commit: 1dec519c482dd845ab8179eb0a8077e4cf061daf

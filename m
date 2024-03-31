@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: init at `8.4.240320`
-Date: Sun, 31 Mar 2024 18:13:54 +0000
-Message-ID: <299777.r1970363367@nixpkgs.nixlore.dev>
-In-Reply-To: <299777@nixpkgs.nixlore.dev>
-References: <299777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.composable_kernel: compress output
+Date: Sun, 31 Mar 2024 18:29:42 +0000
+Message-ID: <299589.c2028861433@nixpkgs.nixlore.dev>
+In-Reply-To: <299589@nixpkgs.nixlore.dev>
+References: <299589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299777#pullrequestreview-1970363367
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299589#issuecomment-2028861433
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> `lib/libdevice_operations.a`
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Do we even need the static library? Is it stripped?

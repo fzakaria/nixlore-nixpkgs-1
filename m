@@ -1,29 +1,27 @@
 From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] doc: improve fetchers overview, deduplicate readme content, follow doc conventions
-Date: Sun, 31 Mar 2024 06:46:56 +0000
-Message-ID: <297654.rc1545561292@nixpkgs.nixlore.dev>
-In-Reply-To: <297654.patch.defeadfac852@nixpkgs.nixlore.dev>
-References: <297654@nixpkgs.nixlore.dev> <297654.patch.defeadfac852@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 07:19:24 +0000
+Message-ID: <297654.rc1545566497@nixpkgs.nixlore.dev>
+In-Reply-To: <297654.rc1536477030@nixpkgs.nixlore.dev>
+References: <297654@nixpkgs.nixlore.dev> <297654.rc1536477030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#discussion_r1545561292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#discussion_r1545566497
 X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-> @@ -17,28 +13,90 @@ The differences are explained in this list:
+> @@ -23,66 +26,444 @@ The following table shows an overview of the differences:
 > [...]
-> +The following table summarises the differences:
->  
->  | Fetchers | Download | Output | Cache | Re-download when |
->  |-|-|-|-|-|
->  | `builtins.fetch*` | evaluation time | store path | `/nix/store`, `~/.cache/nix` | `tarball-ttl` expires, cache miss in `~/.cache/nix`, output store object not in local store |
->  | `pkgs.fetch*` | build time | derivation | `/nix/store`, substituters | output store object not available |
->  
-> +:::{.note}
+> +
+> +Downloads content from a given URL and stores the unaltered contents within the Nix store.
+> +
+> +`fetchurl` uses {manpage}`curl(1)` internally, and allows its behaviour to be modified by specifying a few attributes in the argument to `fetchurl` (see the documentation for attributes `curlOpts`, `curlOptsList`, and `netrcPhase`).
+> +
+> +### File naming {#sec-pkgs-fetchers-fetchurl-file-naming}
+> +
+> +The name of the file within the Nix store is controlled by the hash given to `fetchurl`, and also the `name` (or `pname` and `version`) values.
 
-```suggestion
-:::{.tip}
-```
+I split this PR into two. The `fetchurl` changes are in #300429 where I applied this suggestion.

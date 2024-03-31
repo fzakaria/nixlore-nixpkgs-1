@@ -1,16 +1,37 @@
-From: "Airradda" <Airradda@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
-Date: Sun, 31 Mar 2024 01:18:30 +0000
-Message-ID: <300055.c2028518618@nixpkgs.nixlore.dev>
-In-Reply-To: <300055@nixpkgs.nixlore.dev>
-References: <300055@nixpkgs.nixlore.dev>
+Subject: Re: libva segmentation faults on wayland
+Date: Sun, 31 Mar 2024 01:50:35 +0000
+Message-ID: <299818.c2028525886@nixpkgs.nixlore.dev>
+In-Reply-To: <299818@nixpkgs.nixlore.dev>
+References: <299818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2028518618
-X-GitHub-Login: Airradda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299818#issuecomment-2028525886
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version was downgraded in #300028, however, as hexa pointed out on [NixOS Discourse](https://discourse.nixos.org/t/cve-2024-3094-malicious-code-in-xz-5-6-0-and-5-6-1-tarballs/42405/5).
-> This is currently at the head of the queue, but since xz causes a stdenv rebuild on all four supported platforms, we are talking about a 220,000 packages in the queue that need to be built.
+Just closing out for any one in the future, I think the root cause was the (allowed) renumbering of the `/dev/dri` devices.
+
+I had been using the [patch](https://gitlab.freedesktop.org/wlroots/wlroots/-/issues/1823) that allows renderless evdi devices to use the main renderer of the host system, as you can see it contains a hardcoded `card0` reference. In addition, one needs to set
+`WLR_DRM_DEVICES = "/dev/dri/card0:/dev/dri/card1` to 'encourage' sway to use both 'cards'.
+
+I resolved the issue by updating the patch to use `renderD128` by default, and by no longer setting `WLR_DRM_DEVICES`.
+
+```nix
+overlays = [
+  (final: prev: {
+    wlroots_0_17 = prev.wlroots_0_17.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [
+        (prev.fetchpatch {
+          url = "https://gist.githubusercontent.com/hughobrien/7879f1faeab354dbc07a8af2f053e715/raw/9155431b6c30d1ab92898238e050c75764ecbe0e/DisplayLink.patch";
+          hash = "sha256-VUAoYgEs4A2T3bVOf5dRHZq+a9FRimU12ndBMEESw/M=";
+        })
+      ];
+    });
+  })
+];
+```
+
+Apologies for the noise Sandro.

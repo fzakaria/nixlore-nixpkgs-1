@@ -1,15 +1,15 @@
-From: "Pyxels" <Pyxels@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tilt: 0.33.6 -> 0.33.11
-Date: Tue, 26 Mar 2024 08:08:04 +0000
-Message-ID: <274231.closed.1711440484@nixpkgs.nixlore.dev>
-In-Reply-To: <274231@nixpkgs.nixlore.dev>
-References: <274231@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ethercat
+Date: Sun, 31 Mar 2024 16:14:47 +0000
+Message-ID: <274191.c2028810681@nixpkgs.nixlore.dev>
+In-Reply-To: <274191@nixpkgs.nixlore.dev>
+References: <274191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274231
-X-GitHub-Login: Pyxels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274191#issuecomment-2028810681
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This was added in #298581.

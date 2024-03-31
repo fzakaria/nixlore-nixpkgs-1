@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.dtw-python: 1.3.1 -> 1.4.2
-Date: Sun, 31 Mar 2024 05:44:28 +0000
-Message-ID: <300419.patch.c937699962a0@nixpkgs.nixlore.dev>
-In-Reply-To: <300419@nixpkgs.nixlore.dev>
-References: <300419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ut1999: add x86_64-darwin, aarch64-linux, i686-linux support, innoextract: enable on darwin
+Date: Sun, 31 Mar 2024 05:48:31 +0000
+Message-ID: <300203.rc1545551546@nixpkgs.nixlore.dev>
+In-Reply-To: <300203.patch.9c9dc1f366ee@nixpkgs.nixlore.dev>
+References: <300203@nixpkgs.nixlore.dev> <300203.patch.9c9dc1f366ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300419/commits/c937699962a05e41be7cbc926f05c3496b91f933
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300203#discussion_r1545551546
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dtw-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
+> @@ -102,7 +108,7 @@ in stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      description = "Unreal Tournament GOTY (1999) with the OldUnreal patch.";
+>      license = licenses.unfree;
+> -    platforms = [ "x86_64-linux" "i686-linux" ];
+> +    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
 
-diff --git a/pkgs/development/python-modules/dtw-python/default.nix b/pkgs/development/python-modules/dtw-python/default.nix
-index 11164736a2c0..02e4176e9b97 100644
---- a/pkgs/development/python-modules/dtw-python/default.nix
-+++ b/pkgs/development/python-modules/dtw-python/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "dtw-python";
--  version = "1.3.1";
-+  version = "1.4.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "DynamicTimeWarping";
-     repo = "dtw-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XO6uyQjWRPCZ7txsBJpFxr5fcNlwt+CBmV6AAWoxaHI=";
-+    hash = "sha256-Y0XzAPc2iJIp799gXTO7bUcHuOrDyqkd64DulLbdcAg=";
-   };
- 
-   nativeBuildInputs = [
+I see sometimes packages use `lib.attrNames srcs`; and then `src = srcs.${stdenv.hostPlatform.system}`.

@@ -1,16 +1,15 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jfsutils: not reproducible
-Date: Sat, 30 Mar 2024 13:31:02 +0000
-Message-ID: <276433.c2028070054@nixpkgs.nixlore.dev>
-In-Reply-To: <276433@nixpkgs.nixlore.dev>
-References: <276433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surelog: 1.80 -> 1.82
+Date: Sun, 31 Mar 2024 23:00:51 +0000
+Message-ID: <276432.c2028939965@nixpkgs.nixlore.dev>
+In-Reply-To: <276432@nixpkgs.nixlore.dev>
+References: <276432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276433#issuecomment-2028070054
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276432#issuecomment-2028939965
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://sources.debian.org/patches/haproxy/2.6.12-1%2Bdeb12u1/reproducible.patch/ 🤨
-What is this
+@ofborg build yosys-synlig

@@ -1,15 +1,23 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_orca-slicer_1.9.1_=E2=86=92_2.0?=
-Date: Sun, 31 Mar 2024 11:17:23 +0000
-Message-ID: <295351.c2028653032@nixpkgs.nixlore.dev>
-In-Reply-To: <295351@nixpkgs.nixlore.dev>
-References: <295351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/appimage: init
+Date: Sun, 31 Mar 2024 14:56:21 +0000
+Message-ID: <295452.rc1545709927@nixpkgs.nixlore.dev>
+In-Reply-To: <295452.patch.f1019f971971@nixpkgs.nixlore.dev>
+References: <295452@nixpkgs.nixlore.dev> <295452.patch.f1019f971971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295351#issuecomment-2028653032
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295452#discussion_r1545709927
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update PR is out. I'll add a backport PR when it's merged
+> diff --git a/nixos/modules/programs/appimage.nix b/nixos/modules/programs/appimage.nix
+> @@ -0,0 +1,37 @@
+> +{ lib, config, pkgs, ... }:
+> +
+> +let
+> +  cfg = config.programs.appimage;
+> +  finalPackage = cfg.package.override {extraPkgs = pkgs: cfg.extraPackages;};
+
+You could adopt a similar pattern to programs.steam.package here to make this a little more robust.

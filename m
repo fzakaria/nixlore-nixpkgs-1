@@ -1,32 +1,17 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <dasJ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/top-level/aliases.nix
-Date: Sun, 31 Mar 2024 13:02:13 +0000
-Message-ID: <300468.patch.69752c4d5b43@nixpkgs.nixlore.dev>
-In-Reply-To: <300468@nixpkgs.nixlore.dev>
-References: <300468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [23.11] nextcloud26: 26.0.12 -> 26.0.13, nextcloud27: 27.1.7 -> 27.1.8, nextcloud28: 28.0.3 -> 28.0.4
+Date: Sun, 31 Mar 2024 13:06:20 +0000
+Message-ID: <300349.r1970230315@nixpkgs.nixlore.dev>
+In-Reply-To: <300349@nixpkgs.nixlore.dev>
+References: <300349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300468/commits/69752c4d5b433d20ddbf934ab9138b0ec3a369c5
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300349#pullrequestreview-1970230315
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Silvan Mosberger <github@infinisil.com>
----
- pkgs/top-level/aliases.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 3fb0a9178b38..f6c1c7cfc043 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -845,7 +845,7 @@ mapAliases ({
-   nix_2_4 = nixVersions.nix_2_4;
-   nix_2_5 = nixVersions.nix_2_5;
-   nix_2_6 = nixVersions.nix_2_6;
--  nixfmt = lib.warn "nixfmt was renamed to nixfmt-classic. The nixfmt attribute will be used for the new RFC 166-style formatter in the future." nixfmt-classic; # Added 2024-03-31
-+  nixfmt = lib.warn "nixfmt was renamed to nixfmt-classic. The nixfmt attribute may be used for the new RFC 166-style formatter in the future, which is currently available as nixfmt-rfc-style" nixfmt-classic; # Added 2024-03-31
-   nixops = throw "'nixops' has been removed. Please use 'nixops_unstable_minimal' for the time being. E.g. nixops_unstable_minimal.withPlugins (ps: [ ps.nixops-gce ])"; # Added 2023-10-26
-   nixopsUnstable = nixops_unstable; # Added 2022-03-03
- 
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

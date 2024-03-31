@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cliff: 2.1.2 -> 2.2.0
-Date: Sun, 31 Mar 2024 14:13:46 +0000
-Message-ID: <300352.merged.1711894426@nixpkgs.nixlore.dev>
-In-Reply-To: <300352@nixpkgs.nixlore.dev>
-References: <300352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.awscrt: 0.20.5 -> 0.20.6
+Date: Sun, 31 Mar 2024 14:15:06 +0000
+Message-ID: <300422.r1970279322@nixpkgs.nixlore.dev>
+In-Reply-To: <300422@nixpkgs.nixlore.dev>
+References: <300422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300422#pullrequestreview-1970279322
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b05341bc2831e5913e8e720157bd4cd9facd949b.
+Approved.
+
+Diff: https://github.com/awslabs/aws-crt-python/compare/v0.20.5...v0.20.6
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

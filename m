@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trippy: 0.9.0 -> 0.10.0
-Date: Sun, 31 Mar 2024 21:42:12 +0000
-Message-ID: <300494.merged.1711921332@nixpkgs.nixlore.dev>
-In-Reply-To: <300494@nixpkgs.nixlore.dev>
-References: <300494@nixpkgs.nixlore.dev>
+Subject: Re: trezor-suite's use of appimageTools makes it hard to use allowUnfreePredicate
+Date: Sun, 31 Mar 2024 21:46:01 +0000
+Message-ID: <300554.c2028912756@nixpkgs.nixlore.dev>
+In-Reply-To: <300554@nixpkgs.nixlore.dev>
+References: <300554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300494
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300554#issuecomment-2028912756
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0cd1ca588701cad33d8d3934cd923be6c4e736a.
+Thanks @eclairevoyant, maybe I'll go ahead and close this and subscribe to that issue. Thanks for the pointer.

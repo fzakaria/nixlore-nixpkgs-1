@@ -1,26 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai-whisper-cpp: use pkgs.autoAddDriverRunpath
-Date: Sun, 31 Mar 2024 20:04:35 +0000
-Message-ID: <300288.rc1545794433@nixpkgs.nixlore.dev>
-In-Reply-To: <300288.patch.f47f68a7fb04@nixpkgs.nixlore.dev>
-References: <300288@nixpkgs.nixlore.dev> <300288.patch.f47f68a7fb04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RABBIT: init at 1.0.0
+Date: Sun, 31 Mar 2024 20:06:49 +0000
+Message-ID: <300209.merged.1711915609@nixpkgs.nixlore.dev>
+In-Reply-To: <300209@nixpkgs.nixlore.dev>
+References: <300209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300288#discussion_r1545794433
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300209
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
-> @@ -42,9 +43,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [
->        which
->        makeWrapper
-> -    ] ++ lib.optionals cudaSupport ( with cudaPackages ;[
-> +    ] ++ lib.optionals cudaSupport ((with cudaPackages ;[
->        cuda_nvcc
-> -
-> +    ]) ++ [
-
-The new indents aren't stable under any existing autoformatters
+Merged into master as 5ca75026a4cb8151b8671446dda17538b30687fb.

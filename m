@@ -1,17 +1,27 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
-Date: Sun, 31 Mar 2024 07:36:37 +0000
-Message-ID: <300055.c2028587369@nixpkgs.nixlore.dev>
-In-Reply-To: <300055@nixpkgs.nixlore.dev>
-References: <300055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
+Date: Sun, 31 Mar 2024 08:26:45 +0000
+Message-ID: <299579.rc1545578454@nixpkgs.nixlore.dev>
+In-Reply-To: <299579.rc1545473068@nixpkgs.nixlore.dev>
+References: <299579@nixpkgs.nixlore.dev> <299579.rc1545473068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2028587369
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579#discussion_r1545578454
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently, a kill switch has been identified, which could be used as a mitigation:
+> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +    owner = "GNOME/Incubator";
+> +    repo = "papers";
+> +    rev = "4374535f4f5e5cea613b2df7b3dc99e97da27d99";
+> +    hash = "sha256-wjLRGENJ+TjXV3JPn/lcqv3DonAsJrC0OiLs1DoNHkc=";
+> +  };
+> +
+> +  cargoDeps = rustPlatform.importCargoLock {
+> +    lockFile = "${src}/shell-rs/Cargo.lock";
 
-https://gist.github.com/thesamesam/223949d5a074ebc3dce9ee78baad9e27?permalink_comment_id=5006861#gistcomment-5006861
+I don't understand what you mean? How can I get the rust dependencies if I don't use "importCargoLock"?

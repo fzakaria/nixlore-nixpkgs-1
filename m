@@ -1,51 +1,31 @@
-From: "theotheroracle" <theotheroracle@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: diffutils-3.10-riscv64-linux on qemu
-Date: Sun, 31 Mar 2024 20:57:57 +0000
-Message-ID: <300550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pvsneslib: init at 4.2.0
+Date: Sun, 31 Mar 2024 20:58:22 +0000
+Message-ID: <300270.rc1545801401@nixpkgs.nixlore.dev>
+In-Reply-To: <300270.rc1545463952@nixpkgs.nixlore.dev>
+References: <300270@nixpkgs.nixlore.dev> <300270.rc1545463952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300550
-X-GitHub-Login: theotheroracle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300270#discussion_r1545801401
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/development/libraries/pvsneslib/default.nix b/pkgs/development/libraries/pvsneslib/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  };
+> +
+> +  patches = [ ./fixed_makefiles.patch ];
+> +
+> +  nativeBuildInputs = [ gnumake cmake gcc ];
+> +
+> +  configurePhase = ''
+> +    echo "No configurePhase"
 
-Steps to reproduce the behavior:
-1. build diffutils-3.10-riscv64-linux
+Changed.
 
-### Build log
+Disabled configurePhase because CMake try to configure something (root has no CMakefile) but cmake is required for compiler/wla-dx
 
-[diffutils-log.txt](https://github.com/NixOS/nixpkgs/files/14817596/diffutils-log.txt)
-
-### Additional context
-
-i had suspended the system halfway through the build, and suspected that might have caused an issue, so i ran the build again and got the same result
-
-### Notify maintainers
-
-@dasJ
-@alyssais
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-hive@sol ~> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.6, NixOS, 24.05 (Uakari), 24.05.20240226.13aff9b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.3`
- - nixpkgs: `/nix/store/1gpgihsi21bni03hy6i5ccw9lfrhnbqi-source`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/300550
+Removed unused nativeBuildInputs

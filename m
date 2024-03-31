@@ -1,15 +1,54 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stem: init at 1.8.2
-Date: Sun, 31 Mar 2024 23:05:12 +0000
-Message-ID: <300570.c2028941137@nixpkgs.nixlore.dev>
-In-Reply-To: <300570@nixpkgs.nixlore.dev>
-References: <300570@nixpkgs.nixlore.dev>
+Subject: Improve the default Firefox installation in Gnome ISO to ease nixos new users.
+Date: Sun, 31 Mar 2024 23:07:33 +0000
+Message-ID: <300577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300570#issuecomment-2028941137
-X-GitHub-Login: imadnyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300577
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, from the website it seems that this program is unmaintained. I'm not sure if it's wise to add this to Nixpkgs considering that.
+### Describe the bug
+
+After a fresh install of nixos thanks to the gnome ISO, Firefox is installed by default like that
+```
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.username = {
+    isNormalUser = true;
+    description = "Username";
+    extraGroups = [ "networkmanager" "wheel" ];
+    packages = with pkgs; [
+      firefox
+    #  thunderbird
+    ];
+  };
+```
+Whereas in nixos wiki it is written it should be installed "in your system or [Home Manager](https://nixos.wiki/wiki/Home_Manager) configuration" like that : 
+
+`programs.firefox.enable = true`
+
+and if I may, I would suggest to install it by default (in Gnome ISO at least, I don't know for KDE) like that : 
+
+ ```
+ programs.firefox = {
+    enable = true;
+    package = pkgs.firefox;
+    nativeMessagingHosts.packages = with pkgs; [
+      browserpass
+    ];
+  };
+```
+
+That would make it much easier for new user discovering nixos to see some similarity between the wiki and reality. And then, it makes it easy for one who would like to enable gsconnect for example. Currently, the user need to understand that the default installation is "wrong" and the wiki is correct and then move forward...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300577

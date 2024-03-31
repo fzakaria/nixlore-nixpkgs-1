@@ -1,43 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] calendar-cli: use pyproject = true
-Date: Sun, 31 Mar 2024 21:29:01 +0000
-Message-ID: <300556.patch.451eb7835dbd@nixpkgs.nixlore.dev>
-In-Reply-To: <300556@nixpkgs.nixlore.dev>
-References: <300556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.universalmotif: fix build
+Date: Sun, 31 Mar 2024 21:39:18 +0000
+Message-ID: <300557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300556/commits/451eb7835dbd42461098070c97d020692c36060f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300557
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/calendar-cli/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+No need to try to strip debug symbols, Nix will do it anyway
 
-diff --git a/pkgs/tools/networking/calendar-cli/default.nix b/pkgs/tools/networking/calendar-cli/default.nix
-index 1aae34bf8989..7cac9f4ae0f3 100644
---- a/pkgs/tools/networking/calendar-cli/default.nix
-+++ b/pkgs/tools/networking/calendar-cli/default.nix
-@@ -7,6 +7,7 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "calendar-cli";
-   version = "1.0.1";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tobixen";
-@@ -15,7 +16,11 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-w35ySLnfxXZR/a7BrPLYqXs2kqkuYhh5PcgNxJqjDtE=";
-   };
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3.pkgs; [
-     icalendar
-     caldav
-     pytz
+## Description of changes
+
+Patch out part of the Makevars file, substituteInPlace would have looked quite ugly with multi line string. At least I don't know how to do it nicely.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300557
+base-commit: be29ba421a881a7c288e3671bc765f1ca3dbe105

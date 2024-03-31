@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlton: 20210107 -> 20210117
-Date: Sun, 31 Mar 2024 04:21:01 +0000
-Message-ID: <300406.c2028548973@nixpkgs.nixlore.dev>
-In-Reply-To: <300406@nixpkgs.nixlore.dev>
-References: <300406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cssutils: 2.9.0 -> 2.10.1
+Date: Sun, 31 Mar 2024 04:23:27 +0000
+Message-ID: <300375.rc1545539983@nixpkgs.nixlore.dev>
+In-Reply-To: <300375.patch.46f803e21b5d@nixpkgs.nixlore.dev>
+References: <300375@nixpkgs.nixlore.dev> <300375.patch.46f803e21b5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300406#issuecomment-2028548973
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300375#discussion_r1545539983
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/cssutils/default.nix b/pkgs/development/python-modules/cssutils/default.nix
+> @@ -16,15 +16,15 @@
+> [...]
+>  buildPythonPackage rec {
+>    pname = "cssutils";
+> -  version = "2.9.0";
+> +  version = "2.10.1";
+>  
+>    disabled = pythonOlder "3.8";
+>  
+>    format = "pyproject";
 
-https://discourse.nixos.org/t/mlton-package-has-wrong-version-number-how-to-fix-this/42479/2
+```suggestion
+  pyproject = true;
+```

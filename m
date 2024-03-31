@@ -1,21 +1,19 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages/aliases: init
-Date: Sun, 31 Mar 2024 14:59:26 +0000
-Message-ID: <297218.c2028787470@nixpkgs.nixlore.dev>
-In-Reply-To: <297218@nixpkgs.nixlore.dev>
-References: <297218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] autoAddDriverRunpathHook: init
+Date: Sun, 31 Mar 2024 15:01:07 +0000
+Message-ID: <297212.c2028788335@nixpkgs.nixlore.dev>
+In-Reply-To: <297212@nixpkgs.nixlore.dev>
+References: <297212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297218#issuecomment-2028787470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297212#issuecomment-2028788335
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wouldn't it make sense to keep a mechanism for deprecation in place for future use?
+> I still believe this should have been a git mv of the existing hook to by-name followed by one inherit line in cuda-packages.nix, but you're right it's better we move on
 
-Or just use `allowAliases = false;` if you really don't want aliasing behavior.
+That would work if everything was gated behind `config.cudaSupport`, but there was likely free usages of the hook somewhere.
 
-> sounds good to me
-
-To clarify, this was remove the warnings, and make them into `throw`s
+Any warning emitted during ofborg eval will be a failure.

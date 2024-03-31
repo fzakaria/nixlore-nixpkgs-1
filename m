@@ -1,17 +1,27 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/libreddit: Don't hard code binary name in `ExecStart`
-Date: Sun, 31 Mar 2024 21:09:05 +0000
-Message-ID: <300463.r1970407747@nixpkgs.nixlore.dev>
-In-Reply-To: <300463@nixpkgs.nixlore.dev>
-References: <300463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pvsneslib: init at 4.2.0
+Date: Sun, 31 Mar 2024 21:09:23 +0000
+Message-ID: <300270.rc1545802665@nixpkgs.nixlore.dev>
+In-Reply-To: <300270.rc1545463952@nixpkgs.nixlore.dev>
+References: <300270@nixpkgs.nixlore.dev> <300270.rc1545463952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300463#pullrequestreview-1970407747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300270#discussion_r1545802665
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/pvsneslib/default.nix b/pkgs/development/libraries/pvsneslib/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  };
+> +
+> +  patches = [ ./fixed_makefiles.patch ];
+> +
+> +  nativeBuildInputs = [ gnumake cmake gcc ];
+> +
+> +  configurePhase = ''
+> +    echo "No configurePhase"
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Then you should try `dontUseCmakeConfigure = true;`

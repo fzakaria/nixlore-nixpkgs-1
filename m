@@ -1,15 +1,16 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "Airradda" <Airradda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hetznerHEAD: init at 0.9pre20221026.
-Date: Sun, 31 Mar 2024 01:17:44 +0000
-Message-ID: <300023.c2028518510@nixpkgs.nixlore.dev>
-In-Reply-To: <300023@nixpkgs.nixlore.dev>
-References: <300023@nixpkgs.nixlore.dev>
+Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
+Date: Sun, 31 Mar 2024 01:18:30 +0000
+Message-ID: <300055.c2028518618@nixpkgs.nixlore.dev>
+In-Reply-To: <300055@nixpkgs.nixlore.dev>
+References: <300055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300023#issuecomment-2028518510
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2028518618
+X-GitHub-Login: Airradda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy: Hm, maybe I really should do a new release. I'm currently on the road, but can do that on Tuesday.
+The version was downgraded in #300028, however, as hexa pointed out on [NixOS Discourse](https://discourse.nixos.org/t/cve-2024-3094-malicious-code-in-xz-5-6-0-and-5-6-1-tarballs/42405/5).
+> This is currently at the head of the queue, but since xz causes a stdenv rebuild on all four supported platforms, we are talking about a 220,000 packages in the queue that need to be built.

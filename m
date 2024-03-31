@@ -1,51 +1,72 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkcs11-provider: init at 0.3
-Date: Sun, 31 Mar 2024 04:35:47 +0000
-Message-ID: <300411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkcs11-provider: init at 0.3
+Date: Sun, 31 Mar 2024 04:35:48 +0000
+Message-ID: <300411.patch.473fd691a9e7@nixpkgs.nixlore.dev>
+In-Reply-To: <300411@nixpkgs.nixlore.dev>
+References: <300411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300411/commits/473fd691a9e7a73844604b8ccaff2d88a6293c97
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Init pkcs-provider at 0.3. This is a PKCS#11 provider for OpenSSL 3.
-
-Currently this is packaged in https://github.com/numinit/nixpkcs, pushing upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pk/pkcs11-provider/package.nix | 47 +++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/pk/pkcs11-provider/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300411
-base-commit: c1d0614ca71f89e14e053bf37f161189cc666280
+diff --git a/pkgs/by-name/pk/pkcs11-provider/package.nix b/pkgs/by-name/pk/pkcs11-provider/package.nix
+new file mode 100644
+index 000000000000..37f622bc9480
+--- /dev/null
++++ b/pkgs/by-name/pk/pkcs11-provider/package.nix
+@@ -0,0 +1,47 @@
++{ lib, stdenv, fetchFromGitHub
++, openssl, nss, p11-kit
++, opensc, gnutls, expect
++, autoreconfHook, autoconf-archive, pkg-config
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pkcs11-provider";
++  version = "0.3";
++
++  src = fetchFromGitHub {
++    owner = "latchset";
++    repo = "pkcs11-provider";
++    rev = "v${version}";
++    hash = "sha256-jEQYsINRZ7bi2UqOXUUmGpm+1h+1qBNe18KvfAw2JzU=";
++  };
++
++  buildInputs = [ openssl nss p11-kit ];
++  nativeBuildInputs = [ autoreconfHook pkg-config autoconf-archive ];
++
++  # don't add SoftHSM to here: https://github.com/openssl/openssl/issues/22508
++  nativeCheckInputs = [ p11-kit.bin opensc nss.tools gnutls openssl.bin expect ];
++
++  postPatch = ''
++    patchShebangs --build .
++
++    # Makefile redirects to logfiles; make sure we can catch them.
++    for name in softokn softhsm; do
++      ln -s /dev/stderr tests/setup-$name.log
++    done
++  '';
++
++  enableParallelBuilding = true;
++
++  # Frequently fails due to a race condition.
++  enableParallelInstalling = false;
++
++  doCheck = true;
++
++  meta = with lib; {
++    homepage = "https://github.com/latchset/pkcs11-provider";
++    description = "An OpenSSL 3.x provider to access hardware or software tokens using the PKCS#11 Cryptographic Token Interface";
++    maintainers = with maintainers; [ numinit ];
++    license = licenses.asl20;
++    platforms = platforms.unix;
++  };
++}

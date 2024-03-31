@@ -1,28 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] malwoverview: init at 5.4.2
-Date: Sun, 31 Mar 2024 16:00:03 +0000
-Message-ID: <300501.c2028806320@nixpkgs.nixlore.dev>
-In-Reply-To: <300501@nixpkgs.nixlore.dev>
-References: <300501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RABBIT: init at 1.0.0
+Date: Sun, 31 Mar 2024 16:03:19 +0000
+Message-ID: <300209.rc1545725565@nixpkgs.nixlore.dev>
+In-Reply-To: <300209.rc1545610574@nixpkgs.nixlore.dev>
+References: <300209@nixpkgs.nixlore.dev> <300209.rc1545610574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300501#issuecomment-2028806320
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300209#discussion_r1545725565
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300501` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ra/rabbit/package.nix b/pkgs/by-name/ra/rabbit/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    python3.pkgs.setuptools
+> +    python3.pkgs.wheel
+> +    python3.pkgs.pythonRelaxDepsHook
+> +  ];
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
 
-  10 packages built:
-
-- malwoverview
-- malwoverview.dist
-- python311Packages.geocoder
-- python311Packages.geocoder.dist
-- python311Packages.polyswarm-api
-- python311Packages.polyswarm-api.dist
-- python312Packages.geocoder
-- python312Packages.geocoder.dist
-- python312Packages.polyswarm-api
-- python312Packages.polyswarm-api.dist
+Done, thank you, TIL !

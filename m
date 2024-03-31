@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.llama-index-agent-openai: 0.2.0 -> 0.2.1
-Date: Sun, 31 Mar 2024 18:02:02 +0000
-Message-ID: <300522.patch.5dbcf0ece7c9@nixpkgs.nixlore.dev>
-In-Reply-To: <300522@nixpkgs.nixlore.dev>
-References: <300522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo: avoid using system curl on darwin
+Date: Sun, 31 Mar 2024 18:06:13 +0000
+Message-ID: <300521.c2028848502@nixpkgs.nixlore.dev>
+In-Reply-To: <300521@nixpkgs.nixlore.dev>
+References: <300521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300522/commits/5dbcf0ece7c903928e8ff6690760e7d5f8286bd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300521#issuecomment-2028848502
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/llama-index-agent-openai/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you!
 
-diff --git a/pkgs/development/python-modules/llama-index-agent-openai/default.nix b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-index 550b08375559..35b473ad8ef6 100644
---- a/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-agent-openai";
--  version = "0.2.0";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_agent_openai";
-     inherit version;
--    hash = "sha256-iDHuNk1TeBNAG6LK38JnAdPRrVODhQ9+fdytL1aNlO8=";
-+    hash = "sha256-ydCixD0vdSuA99PdflbhEsSd3b0Gl0lzFTz9uTdLYrQ=";
-   };
- 
-   pythonRelaxDeps = [
+I'm going to take a closer look at this at some point this week, but it may take me a bit to conduct a proper review, as I'd like to test this on multiple major macOS versions. (My main suspicion is that this may be a Sonoma issue, not a Ventura one as noted in the rust-overlay PR.)

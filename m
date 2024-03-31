@@ -1,57 +1,18 @@
-From: "averagebit" <averagebit@pm.me>
+From: "averagebit" <averagebit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sst: init at 0.0.246
-Date: Sun, 31 Mar 2024 13:35:19 +0000
-Message-ID: <300478.patch.e0e6cefba89a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sst: init at 0.0.246
+Date: Sun, 31 Mar 2024 13:35:38 +0000
+Message-ID: <300478.c2028743132@nixpkgs.nixlore.dev>
 In-Reply-To: <300478@nixpkgs.nixlore.dev>
 References: <300478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300478/commits/e0e6cefba89a41f8524d30914d543bbe758bc2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300478#issuecomment-2028743132
 X-GitHub-Login: averagebit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ss/sst/package.nix | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ss/sst/package.nix
+The current implementation of `sst` is installing the `bun` executable in a predefined path and is ignoring executables available in the `$PATH`, which in turn makes `sst` commands that depend on `bun` fail due to it looking for dynamically linked libraries. An environment variable `NO_BUN` has been implemented to optionally disable the `bun` dependency, which resolves that issue by using the locally installed `npm` instead. I'm not sure what the best approach to deal with that would be.
 
-diff --git a/pkgs/by-name/ss/sst/package.nix b/pkgs/by-name/ss/sst/package.nix
-new file mode 100644
-index 000000000000..2696e527db76
---- /dev/null
-+++ b/pkgs/by-name/ss/sst/package.nix
-@@ -0,0 +1,32 @@
-+{ pkgs
-+, lib
-+, fetchFromGitHub
-+, buildGoModule
-+,
-+}:
-+buildGoModule rec {
-+  pname = "sst";
-+  version = "0.0.246";
-+
-+  src = fetchFromGitHub {
-+    owner = "sst";
-+    repo = "ion";
-+    rev = "v${version}";
-+    hash = "sha256-tCAi2v/W5UF+YIkOkzTkIFsmhsI0KR0MNaumHBZ6TaE=";
-+  };
-+
-+  vendorHash = "sha256-F/6VawWgBjpNcjRT2rbf/01Dc5Xzd6KrUD3kFPVUVCQ=";
-+
-+  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
-+
-+  CGO_ENABLED = 0;
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/sst/ion";
-+    description = "Ion is a new engine for deploying SST apps. It uses Pulumi and Terraform, as opposed to CDK and CloudFormation..";
-+    mainProgram = "sst";
-+    maintainers = with maintainers; [ averagebit ];
-+    sourceProvenance = with sourceTypes; [ fromSource ];
-+    license = licenses.mit;
-+  };
-+}
+Relevant:
+https://github.com/sst/sst/issues/4857

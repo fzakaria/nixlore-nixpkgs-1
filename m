@@ -1,13 +1,13 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
-Date: Sun, 31 Mar 2024 16:32:59 +0000
-Message-ID: <296718.rc1545731521@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 16:35:23 +0000
+Message-ID: <296718.rc1545731994@nixpkgs.nixlore.dev>
 In-Reply-To: <296718.rc1545653642@nixpkgs.nixlore.dev>
 References: <296718@nixpkgs.nixlore.dev> <296718.rc1545653642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#discussion_r1545731521
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#discussion_r1545731994
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +              ExecStart = "${lib.getExe upperCfg.package} --config='${settingsFile cfg}'";
 
-Don't worry about it. Basically if the user configures data dir or registration file with a `'` or something we will have a bad time. But this is basically true of every nixos module...
+Oh, right!

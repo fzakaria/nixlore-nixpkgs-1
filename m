@@ -1,201 +1,47 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.HTTPBody: 1.22 -> 1.23
-Date: Sun, 31 Mar 2024 12:43:44 +0000
-Message-ID: <300461.c2028705010@nixpkgs.nixlore.dev>
-In-Reply-To: <300461@nixpkgs.nixlore.dev>
-References: <300461@nixpkgs.nixlore.dev>
+Subject: Build failure: virtscreen
+Date: Sun, 31 Mar 2024 12:55:23 +0000
+Message-ID: <300467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300461#issuecomment-2028705010
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300467
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review happy on Linux x86_64 and hydra_unstable.passthru.tests succeeds.
+### Steps To Reproduce
 
-Result of `nixpkgs-review pr 300461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Steps to reproduce the behavior:
+1. set as nixos package
+2. use nix-shell -p to build up
 
-  181 packages built:
+### Build log
+https://gist.github.com/jackyliu16/0945d99c485c21bf0d25b91e733d4c07
 
-- hydra_unstable
-- perl536Packages.ApacheAuthCookie
-- perl536Packages.ApacheAuthCookie.devdoc
-- perl536Packages.CatalystActionREST
-- perl536Packages.CatalystActionREST.devdoc
-- perl536Packages.CatalystActionRenderView
-- perl536Packages.CatalystActionRenderView.devdoc
-- perl536Packages.CatalystAuthenticationCredentialHTTP
-- perl536Packages.CatalystAuthenticationCredentialHTTP.devdoc
-- perl536Packages.CatalystAuthenticationStoreDBIxClass
-- perl536Packages.CatalystAuthenticationStoreDBIxClass.devdoc
-- perl536Packages.CatalystAuthenticationStoreHtpasswd
-- perl536Packages.CatalystAuthenticationStoreHtpasswd.devdoc
-- perl536Packages.CatalystAuthenticationStoreLDAP
-- perl536Packages.CatalystAuthenticationStoreLDAP.devdoc
-- perl536Packages.CatalystComponentInstancePerContext
-- perl536Packages.CatalystComponentInstancePerContext.devdoc
-- perl536Packages.CatalystControllerHTMLFormFu
-- perl536Packages.CatalystControllerHTMLFormFu.devdoc
-- perl536Packages.CatalystControllerPOD
-- perl536Packages.CatalystControllerPOD.devdoc
-- perl536Packages.CatalystDevel
-- perl536Packages.CatalystDevel.devdoc
-- perl536Packages.CatalystDispatchTypeRegex
-- perl536Packages.CatalystDispatchTypeRegex.devdoc
-- perl536Packages.CatalystModelDBICSchema
-- perl536Packages.CatalystModelDBICSchema.devdoc
-- perl536Packages.CatalystPluginAccessLog
-- perl536Packages.CatalystPluginAccessLog.devdoc
-- perl536Packages.CatalystPluginAuthentication
-- perl536Packages.CatalystPluginAuthentication.devdoc
-- perl536Packages.CatalystPluginAuthorizationACL
-- perl536Packages.CatalystPluginAuthorizationACL.devdoc
-- perl536Packages.CatalystPluginAuthorizationRoles
-- perl536Packages.CatalystPluginAuthorizationRoles.devdoc
-- perl536Packages.CatalystPluginCache
-- perl536Packages.CatalystPluginCache.devdoc
-- perl536Packages.CatalystPluginCacheHTTP
-- perl536Packages.CatalystPluginCacheHTTP.devdoc
-- perl536Packages.CatalystPluginCaptcha
-- perl536Packages.CatalystPluginCaptcha.devdoc
-- perl536Packages.CatalystPluginConfigLoader
-- perl536Packages.CatalystPluginConfigLoader.devdoc
-- perl536Packages.CatalystPluginFormValidator
-- perl536Packages.CatalystPluginFormValidator.devdoc
-- perl536Packages.CatalystPluginFormValidatorSimple
-- perl536Packages.CatalystPluginFormValidatorSimple.devdoc
-- perl536Packages.CatalystPluginPrometheusTiny
-- perl536Packages.CatalystPluginPrometheusTiny.devdoc
-- perl536Packages.CatalystPluginSession
-- perl536Packages.CatalystPluginSession.devdoc
-- perl536Packages.CatalystPluginSessionDynamicExpiry
-- perl536Packages.CatalystPluginSessionDynamicExpiry.devdoc
-- perl536Packages.CatalystPluginSessionStateCookie
-- perl536Packages.CatalystPluginSessionStateCookie.devdoc
-- perl536Packages.CatalystPluginSessionStoreFastMmap
-- perl536Packages.CatalystPluginSessionStoreFastMmap.devdoc
-- perl536Packages.CatalystPluginSessionStoreFile
-- perl536Packages.CatalystPluginSessionStoreFile.devdoc
-- perl536Packages.CatalystPluginSmartURI
-- perl536Packages.CatalystPluginSmartURI.devdoc
-- perl536Packages.CatalystPluginStackTrace
-- perl536Packages.CatalystPluginStackTrace.devdoc
-- perl536Packages.CatalystPluginStaticSimple
-- perl536Packages.CatalystPluginStaticSimple.devdoc
-- perl536Packages.CatalystPluginStatusMessage
-- perl536Packages.CatalystPluginStatusMessage.devdoc
-- perl536Packages.CatalystRuntime
-- perl536Packages.CatalystRuntime.devdoc
-- perl536Packages.CatalystTraitForRequestProxyBase
-- perl536Packages.CatalystTraitForRequestProxyBase.devdoc
-- perl536Packages.CatalystViewCSV
-- perl536Packages.CatalystViewCSV.devdoc
-- perl536Packages.CatalystViewDownload
-- perl536Packages.CatalystViewDownload.devdoc
-- perl536Packages.CatalystViewJSON
-- perl536Packages.CatalystViewJSON.devdoc
-- perl536Packages.CatalystViewTT
-- perl536Packages.CatalystViewTT.devdoc
-- perl536Packages.CatalystXComponentTraits
-- perl536Packages.CatalystXComponentTraits.devdoc
-- perl536Packages.CatalystXRoleApplicator
-- perl536Packages.CatalystXRoleApplicator.devdoc
-- perl536Packages.CatalystXScriptServerStarman
-- perl536Packages.CatalystXScriptServerStarman.devdoc
-- perl536Packages.HTTPBody
-- perl536Packages.HTTPBody.devdoc
-- perl536Packages.TaskCatalystTutorial
-- perl536Packages.TaskCatalystTutorial.devdoc
-- perl536Packages.TestWWWMechanizeCatalyst
-- perl536Packages.TestWWWMechanizeCatalyst.devdoc
-- perl538Packages.ApacheAuthCookie
-- perl538Packages.ApacheAuthCookie.devdoc
-- perl538Packages.CatalystActionREST
-- perl538Packages.CatalystActionREST.devdoc
-- perl538Packages.CatalystActionRenderView
-- perl538Packages.CatalystActionRenderView.devdoc
-- perl538Packages.CatalystAuthenticationCredentialHTTP
-- perl538Packages.CatalystAuthenticationCredentialHTTP.devdoc
-- perl538Packages.CatalystAuthenticationStoreDBIxClass
-- perl538Packages.CatalystAuthenticationStoreDBIxClass.devdoc
-- perl538Packages.CatalystAuthenticationStoreHtpasswd
-- perl538Packages.CatalystAuthenticationStoreHtpasswd.devdoc
-- perl538Packages.CatalystAuthenticationStoreLDAP
-- perl538Packages.CatalystAuthenticationStoreLDAP.devdoc
-- perl538Packages.CatalystComponentInstancePerContext
-- perl538Packages.CatalystComponentInstancePerContext.devdoc
-- perl538Packages.CatalystControllerHTMLFormFu
-- perl538Packages.CatalystControllerHTMLFormFu.devdoc
-- perl538Packages.CatalystControllerPOD
-- perl538Packages.CatalystControllerPOD.devdoc
-- perl538Packages.CatalystDevel
-- perl538Packages.CatalystDevel.devdoc
-- perl538Packages.CatalystDispatchTypeRegex
-- perl538Packages.CatalystDispatchTypeRegex.devdoc
-- perl538Packages.CatalystModelDBICSchema
-- perl538Packages.CatalystModelDBICSchema.devdoc
-- perl538Packages.CatalystPluginAccessLog
-- perl538Packages.CatalystPluginAccessLog.devdoc
-- perl538Packages.CatalystPluginAuthentication
-- perl538Packages.CatalystPluginAuthentication.devdoc
-- perl538Packages.CatalystPluginAuthorizationACL
-- perl538Packages.CatalystPluginAuthorizationACL.devdoc
-- perl538Packages.CatalystPluginAuthorizationRoles
-- perl538Packages.CatalystPluginAuthorizationRoles.devdoc
-- perl538Packages.CatalystPluginCache
-- perl538Packages.CatalystPluginCache.devdoc
-- perl538Packages.CatalystPluginCacheHTTP
-- perl538Packages.CatalystPluginCacheHTTP.devdoc
-- perl538Packages.CatalystPluginCaptcha
-- perl538Packages.CatalystPluginCaptcha.devdoc
-- perl538Packages.CatalystPluginConfigLoader
-- perl538Packages.CatalystPluginConfigLoader.devdoc
-- perl538Packages.CatalystPluginFormValidator
-- perl538Packages.CatalystPluginFormValidator.devdoc
-- perl538Packages.CatalystPluginFormValidatorSimple
-- perl538Packages.CatalystPluginFormValidatorSimple.devdoc
-- perl538Packages.CatalystPluginPrometheusTiny
-- perl538Packages.CatalystPluginPrometheusTiny.devdoc
-- perl538Packages.CatalystPluginSession
-- perl538Packages.CatalystPluginSession.devdoc
-- perl538Packages.CatalystPluginSessionDynamicExpiry
-- perl538Packages.CatalystPluginSessionDynamicExpiry.devdoc
-- perl538Packages.CatalystPluginSessionStateCookie
-- perl538Packages.CatalystPluginSessionStateCookie.devdoc
-- perl538Packages.CatalystPluginSessionStoreFastMmap
-- perl538Packages.CatalystPluginSessionStoreFastMmap.devdoc
-- perl538Packages.CatalystPluginSessionStoreFile
-- perl538Packages.CatalystPluginSessionStoreFile.devdoc
-- perl538Packages.CatalystPluginSmartURI
-- perl538Packages.CatalystPluginSmartURI.devdoc
-- perl538Packages.CatalystPluginStackTrace
-- perl538Packages.CatalystPluginStackTrace.devdoc
-- perl538Packages.CatalystPluginStaticSimple
-- perl538Packages.CatalystPluginStaticSimple.devdoc
-- perl538Packages.CatalystPluginStatusMessage
-- perl538Packages.CatalystPluginStatusMessage.devdoc
-- perl538Packages.CatalystRuntime
-- perl538Packages.CatalystRuntime.devdoc
-- perl538Packages.CatalystTraitForRequestProxyBase
-- perl538Packages.CatalystTraitForRequestProxyBase.devdoc
-- perl538Packages.CatalystViewCSV
-- perl538Packages.CatalystViewCSV.devdoc
-- perl538Packages.CatalystViewDownload
-- perl538Packages.CatalystViewDownload.devdoc
-- perl538Packages.CatalystViewJSON
-- perl538Packages.CatalystViewJSON.devdoc
-- perl538Packages.CatalystViewTT
-- perl538Packages.CatalystViewTT.devdoc
-- perl538Packages.CatalystXComponentTraits
-- perl538Packages.CatalystXComponentTraits.devdoc
-- perl538Packages.CatalystXRoleApplicator
-- perl538Packages.CatalystXRoleApplicator.devdoc
-- perl538Packages.CatalystXScriptServerStarman
-- perl538Packages.CatalystXScriptServerStarman.devdoc
-- perl538Packages.HTTPBody
-- perl538Packages.HTTPBody.devdoc
-- perl538Packages.TaskCatalystTutorial
-- perl538Packages.TaskCatalystTutorial.devdoc
-- perl538Packages.TestWWWMechanizeCatalyst
-- perl538Packages.TestWWWMechanizeCatalyst.devdoc
+
+### Additional context
+
+try both as nixos package and nix-shell, both operation failure.
+
+### Notify maintainers
+@borisbabic 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.19, NixOS, 24.05 (Uakari), 24.05.20240303.b8697e5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/etc/nix/path/nixpkgs`
+```
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300467

@@ -1,49 +1,31 @@
-From: "dko1905" <dko1905@users.noreply.github.com>
+From: "Daniel Florescu" <daniel@0chaos.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-migrate: update tags to all available drivers
-Date: Sun, 31 Mar 2024 18:06:44 +0000
-Message-ID: <300523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-migrate: update tags to all available drivers
+Date: Sun, 31 Mar 2024 18:06:45 +0000
+Message-ID: <300523.patch.de4369fc1419@nixpkgs.nixlore.dev>
+In-Reply-To: <300523@nixpkgs.nixlore.dev>
+References: <300523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300523/commits/de4369fc141919cf954e87219b96b09b18818b11
 X-GitHub-Login: dko1905
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-The 'tags' in the "buildfile" specify which databases are supported by the tool. A lot of popular databases (such as sqlite) are missing, and there seems to be no reason when looking at the commit history of go-migrate.
-
-## Things done
-Added [___all___](https://github.com/golang-migrate/migrate/tree/master/database) tags supported by [go-migrate](https://github.com/golang-migrate) while choosing the [sqlite3](https://github.com/mattn/go-sqlite3) driver for sqlite support. The driver was chosen because it is well known, fast and well supported in the go ecosystem.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/go-migrate/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300523
-base-commit: 0a087411842ecba13607a43a29369d08916ae11f
+diff --git a/pkgs/development/tools/go-migrate/default.nix b/pkgs/development/tools/go-migrate/default.nix
+index eec4419ef3bb..da20ec45c20b 100644
+--- a/pkgs/development/tools/go-migrate/default.nix
++++ b/pkgs/development/tools/go-migrate/default.nix
+@@ -16,7 +16,7 @@ buildGoModule rec {
+ 
+   subPackages = [ "cmd/migrate" ];
+ 
+-  tags = [ "postgres" "mysql" "redshift" "cassandra" "spanner" "cockroachdb" "clickhouse" "mongodb" "sqlserver" "firebird" "neo4j" "pgx" ];
++  tags = [ "cassandra" "clickhouse" "cockroachdb" "crate" "firebird" "mongodb" "multistmt" "mysql" "neo4j" "pgx" "postgres" "ql" "redshift" "rqlite" "shell" "snowflake" "spanner" "sqlite3" "sqlserver" "stub" "testing" "yugabytedb" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/golang-migrate/migrate";

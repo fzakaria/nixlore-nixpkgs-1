@@ -1,24 +1,17 @@
-From: "tymscar" <tymscar@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/sunshine: init
-Date: Sun, 31 Mar 2024 16:31:19 +0000
-Message-ID: <294641.c2028815576@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 16:46:41 +0000
+Message-ID: <294641.c2028819719@nixpkgs.nixlore.dev>
 In-Reply-To: <294641@nixpkgs.nixlore.dev>
 References: <294641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-2028815576
-X-GitHub-Login: tymscar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-2028819719
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The way I have it working is during [this commit](https://github.com/tymscar/dotfiles/tree/6e606286bf43c156b65a55075af6ef3e71629818).
-[Here](https://github.com/tymscar/dotfiles/blob/6e606286bf43c156b65a55075af6ef3e71629818/apps/i3wm/default.nix#L83) is where I start sunshine, from my i3 config.
-[Here](https://github.com/tymscar/dotfiles/blob/6e606286bf43c156b65a55075af6ef3e71629818/devices/bender/home.nix#L5-L9) is where I define it for cuda support. (it works without this too, unlike the service in this pr, but it just does not have nvenc support)
+You can use [security.wrappers](https://search.nixos.org/options?channel=unstable&show=security.wrappers&from=0&size=50&sort=relevance&type=packages&query=security.wrappers) to add `CAP_SYS_ADMIN` to a binary (like the module does). 
 
-
-I'm not sure how I could run that without root but with cap-sys-admin because I cant change the files in the nix store.
-
-But its very important to note that using the service you wrote, without capsysadmin, gives me errors like `Error: Failed to gain CAP_SYS_ADMIN` that go away if I set it to true.
-
-So that isnt the root of the issue here. The GPU not being detecting doesent seem to be influenced at all by it.
+But again, just trying to understand if it is a packaging problem, a module problem, or other. The difference between what the module does and what your linked configuration does is running `sunshine` as root -- the module runs it as a user (either with or without `CAP_SYS_ADMIN`), which is necessary in many configurations and, in fact, is what upstream does by default (runs as `systemd` user unit). If you have the same issue just running `sunshine &`  with `CAP_SYS_ADMIN` as a user without the PR, then it points to a problem not with this PR. Unfortunately not sure how much help I can be debugging this -- hardware encoding works fine on AMD as a user for what it's worth -- happy to help think about it but am not currently able to reproduce on any system I have.

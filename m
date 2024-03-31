@@ -1,41 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.tplink-omada-client: 1.3.12 -> 1.3.13
-Date: Sun, 31 Mar 2024 09:16:57 +0000
-Message-ID: <300449.patch.280f83b6e050@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.tplink-omada-client: refactor
+Date: Sun, 31 Mar 2024 09:16:58 +0000
+Message-ID: <300449.patch.87d29656d4de@nixpkgs.nixlore.dev>
 In-Reply-To: <300449@nixpkgs.nixlore.dev>
 References: <300449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300449/commits/280f83b6e050715b1c9ff609e3dd96e7e8a8800c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300449/commits/87d29656d4de2bd6fe40ae46dc523593e470cecf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/MarkGodwin/tplink-omada-api/releases/tag/release%2Fv1.3.13
 ---
- .../python-modules/tplink-omada-client/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tplink-omada-client/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tplink-omada-client/default.nix b/pkgs/development/python-modules/tplink-omada-client/default.nix
-index 82150d9e0518..79abafdda8ba 100644
+index 79abafdda8ba..d7636d44e9a0 100644
 --- a/pkgs/development/python-modules/tplink-omada-client/default.nix
 +++ b/pkgs/development/python-modules/tplink-omada-client/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tplink-omada-client";
--  version = "1.3.12";
-+  version = "1.3.13";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "tplink_omada_client";
-     inherit version;
--    hash = "sha256-ND+n2KCj5g1KdSWf/MxJwzprLZOkSUUC4Sp9Z51Tzkw=";
-+    hash = "sha256-hienEkaqy16HmeF1z8MslGb4es7OAvhh1XRTen/Q08c=";
+@@ -21,11 +21,11 @@ buildPythonPackage rec {
+     hash = "sha256-hienEkaqy16HmeF1z8MslGb4es7OAvhh1XRTen/Q08c=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     awesomeversion
+   ];
+@@ -39,10 +39,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Library for the TP-Link Omada SDN Controller API";
+-    mainProgram = "omada";
+     homepage = "https://github.com/MarkGodwin/tplink-omada-api";
+     changelog = "https://github.com/MarkGodwin/tplink-omada-api/releases/tag/release%2Fv${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "omada";
+   };
+ }

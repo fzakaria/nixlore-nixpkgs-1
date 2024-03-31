@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasp-desktop: init at 0.18.1
-Date: Sun, 31 Mar 2024 16:36:09 +0000
-Message-ID: <264366.closed.1711902969@nixpkgs.nixlore.dev>
-In-Reply-To: <264366@nixpkgs.nixlore.dev>
-References: <264366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot_4: change package naming
+Date: Sun, 31 Mar 2024 22:13:18 +0000
+Message-ID: <264283.c2028929892@nixpkgs.nixlore.dev>
+In-Reply-To: <264283@nixpkgs.nixlore.dev>
+References: <264283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264366
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264283#issuecomment-2028929892
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Make sense, but the merge commit has to be dropped.
+
+(And probably rename the package to `godot4`?)

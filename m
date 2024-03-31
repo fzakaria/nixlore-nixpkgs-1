@@ -1,17 +1,15 @@
-From: "hcsch" <hcsch@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libarchive
-Date: Sun, 31 Mar 2024 20:04:17 +0000
-Message-ID: <300512.c2028891422@nixpkgs.nixlore.dev>
-In-Reply-To: <300512@nixpkgs.nixlore.dev>
-References: <300512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Rename nixfmt to nixfmt-classic
+Date: Sun, 31 Mar 2024 20:04:25 +0000
+Message-ID: <300468.c2028891466@nixpkgs.nixlore.dev>
+In-Reply-To: <300468@nixpkgs.nixlore.dev>
+References: <300468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300512#issuecomment-2028891422
-X-GitHub-Login: hcsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300468#issuecomment-2028891466
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fails for me in a fresh `docker.io/nixos/nix:latest` container with `nix --extra-experimental-features nix-command --extra-experimental-features flakes build github:NixOS/nixpkgs/nixos-unstable#libarchive --rebuild` (not quite sure how to do this in a non-flake-y way)
-
-For reference, I'm building on an Intel i7-8705G.
+Let's discuss this a bit more in the formatting team before deciding what to do with the nixfmt attribute :)

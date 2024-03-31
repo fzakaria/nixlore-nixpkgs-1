@@ -1,39 +1,45 @@
-From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
+From: "Tony Zorman" <soliditsallgood@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/33] haskell.packages.ghc98.aeson: jailbreak
-Date: Sun, 31 Mar 2024 10:22:48 +0000
-Message-ID: <300455.patch.5ee48ebd3452@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/33] haskellPackages.optparse-applicative-cmdline-util: unbreak
+Date: Sun, 31 Mar 2024 10:22:49 +0000
+Message-ID: <300455.patch.f622969b9aa5@nixpkgs.nixlore.dev>
 In-Reply-To: <300455@nixpkgs.nixlore.dev>
 References: <300455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455/commits/5ee48ebd34521df8c5bdb71691167718b21adb01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455/commits/f622969b9aa5f49270e42e22955d1a41061fd007
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/haskell-modules/configuration-ghc-9.8.x.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 71835751d24e..cf197f9fb3f5 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -52,12 +52,14 @@ self: super: {
-   #
-   # Version upgrades
-   #
--  th-abstraction = doDistribute self.th-abstraction_0_6_0_0;
-+  th-abstraction = doDistribute self.th-abstraction_0_7_0_0;
-   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_8_2_20240223;
-   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_8_0_2;
-   ghc-lib = doDistribute self.ghc-lib_9_8_1_20231121;
-   megaparsec = doDistribute self.megaparsec_9_6_1;
--  aeson = doDistribute self.aeson_2_2_1_0;
-+  # TODO: remove when aeson updates or launches a revision
-+  # see https://github.com/haskell/aeson/issues/1089 and https://github.com/haskell/aeson/pulls/1088
-+  aeson = doJailbreak (doDistribute self.aeson_2_2_1_0);
-   attoparsec-aeson = doDistribute self.attoparsec-aeson_2_2_0_1;
-   xmonad = doDistribute self.xmonad_0_18_0;
-   apply-refact = self.apply-refact_0_14_0_0;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index ced72a5d30be..06ce4b63faec 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4233,7 +4233,6 @@ broken-packages:
+   - optimization # failure in job https://hydra.nixos.org/build/233191078 at 2023-09-02
+   - optional # failure in job https://hydra.nixos.org/build/233241818 at 2023-09-02
+   - options-time # failure in job https://hydra.nixos.org/build/233194289 at 2023-09-02
+-  - optparse-applicative-cmdline-util # failure in job https://hydra.nixos.org/build/252739738 at 2024-03-16
+   - optparse-applicative-simple # failure in job https://hydra.nixos.org/build/233236802 at 2023-09-02
+   - optparse-declarative # failure in job https://hydra.nixos.org/build/252718969 at 2024-03-16
+   - optparse-helper # failure in job https://hydra.nixos.org/build/233248522 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 8fc642301a75..fdda1b3836bb 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -222736,9 +222736,7 @@ self: {
+        ];
+        description = "Utility functions for working with optparse-applicative";
+        license = lib.licenses.agpl3Only;
+-       hydraPlatforms = lib.platforms.none;
+        maintainers = [ lib.maintainers.slotThe ];
+-       broken = true;
+      }) {};
+ 
+   "optparse-applicative-simple" = callPackage

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd-lib: fix restart/reloadTriggers when passing paths
-Date: Sun, 31 Mar 2024 12:10:35 +0000
-Message-ID: <298983.c2028684535@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 12:37:12 +0000
+Message-ID: <298983.c2028701697@nixpkgs.nixlore.dev>
 In-Reply-To: <298983@nixpkgs.nixlore.dev>
 References: <298983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298983#issuecomment-2028684535
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298983#issuecomment-2028701697
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm not entirely sure if there's cases where we have paths only available on the deployment target, or which contain secrets, so should not end up in the store.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1567
+This will always loop them through the store. I'd like to do a careful search before merging this.

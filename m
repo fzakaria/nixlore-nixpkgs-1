@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot_fts_xapian: 1.7.9 -> 1.7.10
-Date: Sun, 31 Mar 2024 15:23:23 +0000
-Message-ID: <300497.patch.e950fcdd8ecb@nixpkgs.nixlore.dev>
-In-Reply-To: <300497@nixpkgs.nixlore.dev>
-References: <300497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: use pkgs.autoAddDriverRunpath
+Date: Sun, 31 Mar 2024 15:24:27 +0000
+Message-ID: <300288.rc1545719014@nixpkgs.nixlore.dev>
+In-Reply-To: <300288.rc1545506585@nixpkgs.nixlore.dev>
+References: <300288@nixpkgs.nixlore.dev> <300288.rc1545506585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300497/commits/e950fcdd8ecba172861c560211866880ddd3ad38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300288#discussion_r1545719014
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+> @@ -12,6 +12,7 @@
+>  , MetalKit
+>  
+>  , config
+> +, autoAddDriverRunpath
 
-diff --git a/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix b/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix
-index f27f82aeff6a..87bdddc690b2 100644
---- a/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/fts_xapian/default.nix
-@@ -1,13 +1,13 @@
- { lib, stdenv, fetchFromGitHub, autoconf, automake, sqlite, pkg-config, dovecot, libtool, xapian, icu64 }:
- stdenv.mkDerivation rec {
-   pname = "dovecot-fts-xapian";
--  version = "1.7.9";
-+  version = "1.7.10";
- 
-   src = fetchFromGitHub {
-     owner = "grosjo";
-     repo = "fts-xapian";
-     rev = version;
--    sha256 = "sha256-8D2K0i6wJZfvhRIZKqGPS1tWzBOTPKzn1YMAhDIPkw0=";
-+    sha256 = "sha256-Gzr0365lY9wAvmXeVungD2z44WHC+AI0a1xLWy3mCK4=";
-   };
- 
-   buildInputs = [ dovecot xapian icu64 sqlite ];
+Shouldn't we move `[  autoAddDriverRunpath ]` out of the `with cudaPackages;` scope?

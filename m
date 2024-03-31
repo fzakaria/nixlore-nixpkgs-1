@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] RABBIT: init at 1.0.0
-Date: Sun, 31 Mar 2024 16:03:25 +0000
-Message-ID: <300209.rc1545725582@nixpkgs.nixlore.dev>
-In-Reply-To: <300209.rc1545612061@nixpkgs.nixlore.dev>
-References: <300209@nixpkgs.nixlore.dev> <300209.rc1545612061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: fix hash mismatch on case insensitive fs
+Date: Sun, 31 Mar 2024 16:06:08 +0000
+Message-ID: <300475.r1970318490@nixpkgs.nixlore.dev>
+In-Reply-To: <300475@nixpkgs.nixlore.dev>
+References: <300475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300209#discussion_r1545725582
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300475#pullrequestreview-1970318490
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rabbit/package.nix b/pkgs/by-name/ra/rabbit/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    repo = "RABBIT";
-> +    rev = version;
-> +    hash = "sha256-IRG3OcWutkZA4oegeEIDyaIadl3dLaMneqOt/H2/Il4=";
-> +  };
-> +
-> +  pythonRelaxDeps = true;
-> +
-> +  nativeBuildInputs = [
+Approved.
 
-Done, thank you, TIL !
+Smart!
+
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>

@@ -1,22 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update python packages
-Date: Sun, 31 Mar 2024 16:43:57 +0000
-Message-ID: <300481.rc1545733912@nixpkgs.nixlore.dev>
-In-Reply-To: <300481.rc1545701289@nixpkgs.nixlore.dev>
-References: <300481@nixpkgs.nixlore.dev> <300481.rc1545701289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv/check-meta: Fix performance regressions introduced in #294347
+Date: Sun, 31 Mar 2024 16:50:39 +0000
+Message-ID: <300177.c2028820821@nixpkgs.nixlore.dev>
+In-Reply-To: <300177@nixpkgs.nixlore.dev>
+References: <300177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300481#discussion_r1545733912
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300177#issuecomment-2028820821
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5842,6 +5844,7 @@ self: super: with self; {
->  
->    iso-639 = callPackage ../development/python-modules/iso-639 { };
->  
-> +
+There are plenty of performance issues that don't show up at all in ofborg because it evaluates the performance report with meta checking disabled.
 
-still an issue
+Also I'm not just concerned about wall time. I'm also concered about GC pressure, unnecessary memory accesses and the like.

@@ -1,19 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmenu: init at 1.2.0
-Date: Sun, 31 Mar 2024 16:26:20 +0000
-Message-ID: <300096.r1970322342@nixpkgs.nixlore.dev>
-In-Reply-To: <300096@nixpkgs.nixlore.dev>
-References: <300096@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Gnome Warp v0.6.2 Darwin
+Date: Sun, 31 Mar 2024 16:28:40 +0000
+Message-ID: <300505.c2028814882@nixpkgs.nixlore.dev>
+In-Reply-To: <300505@nixpkgs.nixlore.dev>
+References: <300505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300096#pullrequestreview-1970322342
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300505#issuecomment-2028814882
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+Why don't you ping @Atemu???

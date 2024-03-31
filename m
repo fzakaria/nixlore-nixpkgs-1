@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libtoxcore: 0.2.18 -> 0.2.19
-Date: Sun, 31 Mar 2024 22:11:07 +0000
-Message-ID: <299633.r1970494191@nixpkgs.nixlore.dev>
-In-Reply-To: <299633@nixpkgs.nixlore.dev>
-References: <299633@nixpkgs.nixlore.dev>
+Subject: Re: libva segmentation faults on wayland
+Date: Sun, 31 Mar 2024 22:38:12 +0000
+Message-ID: <299818.c2028935283@nixpkgs.nixlore.dev>
+In-Reply-To: <299818@nixpkgs.nixlore.dev>
+References: <299818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299633#pullrequestreview-1970494191
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299818#issuecomment-2028935283
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Probably just carbon copying from [the wiki](https://nixos.wiki/wiki/Accelerated_Video_Playback)

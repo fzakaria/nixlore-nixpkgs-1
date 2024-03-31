@@ -1,19 +1,27 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synology-drive-client: 3.3.0 -> 3.4.0
-Date: Sun, 31 Mar 2024 13:28:42 +0000
-Message-ID: <300102.r1970250407@nixpkgs.nixlore.dev>
-In-Reply-To: <300102@nixpkgs.nixlore.dev>
-References: <300102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] RABBIT: init at 1.0.0
+Date: Sun, 31 Mar 2024 13:30:37 +0000
+Message-ID: <300209.rc1545670789@nixpkgs.nixlore.dev>
+In-Reply-To: <300209.rc1545610574@nixpkgs.nixlore.dev>
+References: <300209@nixpkgs.nixlore.dev> <300209.rc1545610574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300102#pullrequestreview-1970250407
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300209#discussion_r1545670789
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ra/rabbit/package.nix b/pkgs/by-name/ra/rabbit/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    python3.pkgs.setuptools
+> +    python3.pkgs.wheel
+> +    python3.pkgs.pythonRelaxDepsHook
+> +  ];
+> +
+> +  propagatedBuildInputs = with python3.pkgs; [
 
-Built and ran fine for me on NixOS.
-
-Reviewed-by: ianmjones <ianmjones@users.noreply.github.com>
+Ho first time I see this. Curious to learn more about it!

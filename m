@@ -1,22 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colmap: use pkgs.autoAddDriverRunpath
-Date: Sun, 31 Mar 2024 14:51:22 +0000
-Message-ID: <300290.rc1545707928@nixpkgs.nixlore.dev>
-In-Reply-To: <300290.rc1545505746@nixpkgs.nixlore.dev>
-References: <300290@nixpkgs.nixlore.dev> <300290.rc1545505746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: use pkgs.autoAddDriverRunpath
+Date: Sun, 31 Mar 2024 14:52:05 +0000
+Message-ID: <300293.rc1545708515@nixpkgs.nixlore.dev>
+In-Reply-To: <300293.rc1545505561@nixpkgs.nixlore.dev>
+References: <300293@nixpkgs.nixlore.dev> <300293.rc1545505561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300290#discussion_r1545707928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300293#discussion_r1545708515
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/colmap/default.nix b/pkgs/applications/science/misc/colmap/default.nix
-> @@ -1,6 +1,6 @@
->  { mkDerivation, lib, fetchFromGitHub, cmake, boost179, ceres-solver, eigen,
->    freeimage, glog, libGLU, glew, qtbase,
-> -  config,
-> +  config, autoAddDriverRunpath,
+> diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+> @@ -33,10 +34,10 @@ stdenv.mkDerivation rec {
+>      autoreconfHook
+>      doxygen
+>      pkg-config
+> +    autoAddDriverRunpath
 
-done
+I wouldn't be opposed to it... lol

@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl-sdr: 0.8.0 -> 2.0.1
-Date: Sun, 31 Mar 2024 21:35:16 +0000
-Message-ID: <298367.c2028910728@nixpkgs.nixlore.dev>
-In-Reply-To: <298367@nixpkgs.nixlore.dev>
-References: <298367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: init at 3.8.3
+Date: Sun, 31 Mar 2024 21:51:34 +0000
+Message-ID: <298149.merged.1711921894@nixpkgs.nixlore.dev>
+In-Reply-To: <298149@nixpkgs.nixlore.dev>
+References: <298149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298367#issuecomment-2028910728
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298149
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This shouldn't be merged, the latest version is v0.9 not this one. https://github.com/librtlsdr/librtlsdr/releases/tag/v0.9.0
-
-v0.9 PR here: https://github.com/NixOS/nixpkgs/pull/300472
+Merged into master as 62d8cac6d3538aef2f7322e0f9a6713b994d8dcb.

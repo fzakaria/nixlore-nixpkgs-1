@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] haskellPackages: update stackage and hackage
-Date: Sun, 31 Mar 2024 10:20:47 +0000
-Message-ID: <296524.merged.1711880447@nixpkgs.nixlore.dev>
-In-Reply-To: <296524@nixpkgs.nixlore.dev>
-References: <296524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.paddlepaddle: mark as `sourceProvenance` `binaryNativeCode`
+Date: Sun, 31 Mar 2024 11:22:14 +0000
+Message-ID: <296529.c2028656003@nixpkgs.nixlore.dev>
+In-Reply-To: <296529@nixpkgs.nixlore.dev>
+References: <296529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296524
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296529#issuecomment-2028656003
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 158a3b07a2234861cac2c269b7a18d095feab78d.
+Im happy to remove it as well, i hoped they would maintain it better but it lools like its just not maintained, so good to drop.

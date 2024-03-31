@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka-bin: 29.0.2 -> 29.0.5
-Date: Sun, 31 Mar 2024 17:46:25 +0000
-Message-ID: <300453.merged.1711907185@nixpkgs.nixlore.dev>
-In-Reply-To: <300453@nixpkgs.nixlore.dev>
-References: <300453@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libarchive
+Date: Sun, 31 Mar 2024 17:46:55 +0000
+Message-ID: <300512.c2028841982@nixpkgs.nixlore.dev>
+In-Reply-To: <300512@nixpkgs.nixlore.dev>
+References: <300512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300453
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300512#issuecomment-2028841982
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a087411842ecba13607a43a29369d08916ae11f.
+A few more datapoints -- I recently saw libarchive testsuite failures on RHEL 8.9 (but not RHEL 8.6), and had written them off as RHEL bugs. 
+
+Given current circumstances, these failures deserve some additional investigation.

@@ -1,49 +1,65 @@
-From: "Alex James" <git@alextjam.es>
+From: "mukilan" <mukilan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo: avoid using system curl on darwin
-Date: Sun, 31 Mar 2024 17:59:19 +0000
-Message-ID: <300521.patch.153867a4e3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <300521@nixpkgs.nixlore.dev>
-References: <300521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidenv: fix NDK toolchains
+Date: Sun, 31 Mar 2024 18:00:15 +0000
+Message-ID: <300386.rc1545756185@nixpkgs.nixlore.dev>
+In-Reply-To: <300386.patch.521ab4f5449a@nixpkgs.nixlore.dev>
+References: <300386@nixpkgs.nixlore.dev> <300386.patch.521ab4f5449a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300521/commits/153867a4e3e5ab4aa9706f214e3baae773caa47b
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300386#discussion_r1545756185
+X-GitHub-Login: mukilan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modern versions of macOS link the system-provided curl library against
-the system-provided libressl library. On recent versions of macOS, the
-system libressl library reads from /private/etc/ssl/openssl.cnf. As this
-path is not included in the default Nix sandbox profile, applications
-that use the system curl library will report a permission error [1].
+> diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
+> @@ -58,6 +59,14 @@ deployAndroidPackage rec {
+> [...]
+>        wrapProgram "$(pwd)/$progname" --prefix PATH : "${runtime_paths}"
+>      done
+> +    # wrab executables in toolchains
+> +    find $out/libexec/android-sdk/ndk/${package.revision}/toolchains -type d -name bin | while read bindir; do
+> +      find $bindir -maxdepth 1 -type f -executable | while read progname; do
+> +        wrapProgram "$progname"\
+> +          --prefix PATH : "${runtime_paths}"\
+> +          --prefix LD_LIBRARY_PATH : ${lib_paths}
 
-This issue affects the bootstrap version of cargo and can be seen while
-building rustc for darwin with the sandbox enabled [2]. This change
-works around the sandbox failure by using install_name_tool to patch the
-cargo binary to use curl provided by Nix, which was the approach used in
-oxalica/rust-overlay [3].
+I tried something similar to this approach when I was looking into #298285, but that broke `aapt` because `libc++.so` fom nixpkgs is a linker script:
+```shell
+[nix-shell:~/dev/sandbox]$ cat shell.nix 
+with (import <nixpkgs> ) {
+  config = {
+    android_sdk.accept_license = true;
+    allowUnfree = true;
+  };
+};
+let
+  androidComposition = androidenv.composeAndroidPackages {
+    platformVersions = [ "34" ];
+    includeNDK = true;
+    ndkVersion = "26.1.10909125";
+    abiVersions = [ "x86_64" ];
+  };
+  androidSdk = androidComposition.androidsdk;
+in
+stdenv.mkDerivation rec {
+  name = "test-env";
 
-[1]: https://github.com/NixOS/nix/issues/9625
-[2]: https://gist.github.com/al3xtjames/06bf71ceffd745eef20be8ce03b982c5
-[3]: https://github.com/oxalica/rust-overlay/pull/149
----
- pkgs/development/compilers/rust/binary.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+  buildInputs = [
+    androidSdk
+  ];
 
-diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-index df3b8f729f7f..0a6343e9bd94 100644
---- a/pkgs/development/compilers/rust/binary.nix
-+++ b/pkgs/development/compilers/rust/binary.nix
-@@ -124,7 +124,10 @@ rec {
-       patchShebangs ./install.sh
-       ./install.sh --prefix=$out \
-         --components=cargo
--
-+    '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      install_name_tool -change "/usr/lib/libcurl.4.dylib" \
-+        "${curl.out}/lib/libcurl.4.dylib" "$out/bin/cargo"
-+    '' + ''
-       wrapProgram "$out/bin/cargo" \
-         --suffix PATH : "${rustc}/bin"
-     '';
+  ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
+  ANDROID_NDK_ROOT = "${ANDROID_SDK_ROOT}/ndk-bundle";
+  LD_LIBRARY_PATH = lib.makeLibraryPath ([ libcxx ]);
+}
+```
+```shell
+[nix-shell:~/dev/sandbox]$ $ANDROID_SDK_ROOT/build-tools/34.0.0/aapt
+/nix/store/52h1027gg0mbwyaba79rgzl98hb7jxyv-androidsdk/libexec/android-sdk/build-tools/34.0.0/aapt: error while loading shared libraries: /nix/store/zihlra5wv0jahps2dq0w4krbwy32zy04-libcxx-16.0.6/lib/libc++.so: file too short
+```
+```shell
+[nix-shell:~/dev/sandbox/]$ cat /nix/store/zihlra5wv0jahps2dq0w4krbwy32zy04-libcxx-16.0.6/lib/libc++.so
+INPUT(libc++.so.1 -lc++abi)
+```
+Disclaimer: I'm not sure if this is entirely equivalent to the change in the PR and I haven't had a chance to test this patch.

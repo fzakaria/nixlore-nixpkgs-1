@@ -1,85 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] malwoverview: init at 5.4.2
-Date: Sun, 31 Mar 2024 15:51:13 +0000
-Message-ID: <300501.patch.e70d52bacb61@nixpkgs.nixlore.dev>
-In-Reply-To: <300501@nixpkgs.nixlore.dev>
-References: <300501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update python packages
+Date: Sun, 31 Mar 2024 15:51:54 +0000
+Message-ID: <300481.rc1545723624@nixpkgs.nixlore.dev>
+In-Reply-To: <300481.rc1545700620@nixpkgs.nixlore.dev>
+References: <300481@nixpkgs.nixlore.dev> <300481.rc1545700620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300501/commits/e70d52bacb61d2124021203e1be8d1e93363c157
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300481#discussion_r1545723624
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool for threat hunting and gathering intel information from various sources
+> diff --git a/pkgs/development/python-modules/unstructured-client/default.nix b/pkgs/development/python-modules/unstructured-client/default.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    requests
+> +    six
+> +    typing-inspect
+> +    typing-extensions
+> +    urllib3
+> +  ];
+> +
+> +  # tests do network access
 
-https://github.com/alexandreborges/malwoverview
----
- pkgs/by-name/ma/malwoverview/package.nix | 57 ++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ma/malwoverview/package.nix
-
-diff --git a/pkgs/by-name/ma/malwoverview/package.nix b/pkgs/by-name/ma/malwoverview/package.nix
-new file mode 100644
-index 000000000000..db29831b4eec
---- /dev/null
-+++ b/pkgs/by-name/ma/malwoverview/package.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "malwoverview";
-+  version = "5.4.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "alexandreborges";
-+    repo = "malwoverview";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-WAlVEEukPOynCGpRdQu3wP+JZ1UKuSR6pH5ek81L73E=";
-+  };
-+
-+  pythonRemoveDeps = [
-+    "pathlib"
-+  ];
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  build-system  = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3.pkgs; [
-+    colorama
-+    configparser
-+    geocoder
-+    pefile
-+    polyswarm-api
-+    python-magic
-+    requests
-+    simplejson
-+    validators
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "malwoverview"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool for threat hunting and gathering intel information from various sources";
-+    homepage = "https://github.com/alexandreborges/malwoverview";
-+    changelog = "https://github.com/alexandreborges/malwoverview/releases/tag/v${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "malwoverview.py";
-+  };
-+}
+50% of the tests cases fail. I don't think it makes sense for the long term to keep disabling single tests, it will cause to much maintenance burden if they change tests.
+I've added a comment.

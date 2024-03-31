@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] luaPackages: update on 2024-04-12
-Date: Sun, 31 Mar 2024 10:06:22 +0000
-Message-ID: <294057.c2028624540@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 10:08:21 +0000
+Message-ID: <294057.c2028625120@nixpkgs.nixlore.dev>
 In-Reply-To: <294057@nixpkgs.nixlore.dev>
 References: <294057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294057#issuecomment-2028624540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294057#issuecomment-2028625120
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294057` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 294057` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   21 packages marked as broken and skipped:
 
@@ -38,13 +38,14 @@ Result of `nixpkgs-review pr 294057` run on aarch64-darwin [1](https://github.co
 - vimPlugins.stylish-nvim
 - vimPlugins.vim-xkbswitch
 
-  28 packages failed to build:
+  31 packages failed to build:
 
 - knot-resolver
 - knot-resolver.dev
 - lua51Packages.lua-rtoml
 - lua51Packages.luasql-sqlite3
 - lua51Packages.rocks-nvim
+- lua51Packages.sqlite
 - lua51Packages.toml-edit
 - luaPackages.lua-rtoml (lua52Packages.lua-rtoml)
 - luaPackages.luasql-sqlite3 (lua52Packages.luasql-sqlite3)
@@ -66,10 +67,12 @@ Result of `nixpkgs-review pr 294057` run on aarch64-darwin [1](https://github.co
 - luajitPackages.sqlite
 - luajitPackages.toml-edit
 - mudlet
+- neovide
 - openrussian-cli
 - vimPlugins.YouCompleteMe
+- vimPlugins.himalaya-vim
 
-  1973 packages built:
+  1970 packages built:
 
 - fennel-ls
 - fnlfmt
@@ -116,7 +119,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-darwin [1](https://github.co
 - lua51Packages.plenary-nvim
 - lua51Packages.rest-nvim
 - lua51Packages.rustaceanvim
-- lua51Packages.sqlite
 - lua51Packages.teal-language-server
 - lua51Packages.telescope-manix
 - lua51Packages.telescope-nvim
@@ -308,7 +310,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-darwin [1](https://github.co
 - lunarvim
 - mpvScripts.mpv-webm
 - nelua
-- neovide
 - neovim-qt
 - neovim-qt-unwrapped
 - neovim-unwrapped
@@ -746,7 +747,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-darwin [1](https://github.co
 - vimPlugins.hex-nvim
 - vimPlugins.hiPairs
 - vimPlugins.highlight-undo-nvim
-- vimPlugins.himalaya-vim
 - vimPlugins.hlint-refactor-vim
 - vimPlugins.hmts-nvim
 - vimPlugins.hologram-nvim

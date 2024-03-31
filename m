@@ -1,108 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.polyswarm-api: init at 3.5.2
-Date: Sun, 31 Mar 2024 15:51:12 +0000
-Message-ID: <300501.patch.f5d6efdd9e6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] malwoverview: init at 5.4.2
+Date: Sun, 31 Mar 2024 15:51:13 +0000
+Message-ID: <300501.patch.e70d52bacb61@nixpkgs.nixlore.dev>
 In-Reply-To: <300501@nixpkgs.nixlore.dev>
 References: <300501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300501/commits/f5d6efdd9e6d3eeddb71b1c72586e583f040e809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300501/commits/e70d52bacb61d2124021203e1be8d1e93363c157
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library to interface with the PolySwarm consumer APIs
+Tool for threat hunting and gathering intel information from various sources
 
-https://github.com/polyswarm/polyswarm-api
+https://github.com/alexandreborges/malwoverview
 ---
- .../python-modules/polyswarm-api/default.nix  | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/polyswarm-api/default.nix
+ pkgs/by-name/ma/malwoverview/package.nix | 57 ++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/ma/malwoverview/package.nix
 
-diff --git a/pkgs/development/python-modules/polyswarm-api/default.nix b/pkgs/development/python-modules/polyswarm-api/default.nix
+diff --git a/pkgs/by-name/ma/malwoverview/package.nix b/pkgs/by-name/ma/malwoverview/package.nix
 new file mode 100644
-index 000000000000..c9d851f49a6d
+index 000000000000..db29831b4eec
 --- /dev/null
-+++ b/pkgs/development/python-modules/polyswarm-api/default.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/by-name/ma/malwoverview/package.nix
+@@ -0,0 +1,57 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, future
-+, jsonschema
-+, pytestCheckHook
-+, python-dateutil
-+, pythonOlder
-+, pythonRelaxDepsHook
-+, requests
-+, responses
-+, setuptools
-+, vcrpy
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "polyswarm-api";
-+  version = "3.5.2";
++python3.pkgs.buildPythonApplication rec {
++  pname = "malwoverview";
++  version = "5.4.2";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.8";
-+
 +  src = fetchFromGitHub {
-+    owner = "polyswarm";
-+    repo = "polyswarm-api";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-GMLgph6mjDSDn2CCfeqcqFY2gjtziH4xVHJhYTGRYw8=";
++    owner = "alexandreborges";
++    repo = "malwoverview";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-WAlVEEukPOynCGpRdQu3wP+JZ1UKuSR6pH5ek81L73E=";
 +  };
 +
-+  pythonRelaxDeps = [
-+    "future"
++  pythonRemoveDeps = [
++    "pathlib"
 +  ];
 +
-+  nativeBuildInputs = [
++  nativeBuildInputs = with python3.pkgs; [
 +    pythonRelaxDepsHook
 +  ];
 +
-+  build-system = [
++  build-system  = with python3.pkgs; [
 +    setuptools
 +  ];
 +
-+  dependencies = [
-+    future
-+    jsonschema
-+    python-dateutil
++  dependencies = with python3.pkgs; [
++    colorama
++    configparser
++    geocoder
++    pefile
++    polyswarm-api
++    python-magic
 +    requests
++    simplejson
++    validators
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    responses
-+    vcrpy
-+  ];
++  # Project has no tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "polyswarm_api"
++    "malwoverview"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library to interface with the PolySwarm consumer APIs";
-+    homepage = "https://github.com/polyswarm/polyswarm-api";
-+    changelog = "https://github.com/polyswarm/polyswarm-api/releases/tag/${version}";
-+    license = licenses.mit;
++    description = "Tool for threat hunting and gathering intel information from various sources";
++    homepage = "https://github.com/alexandreborges/malwoverview";
++    changelog = "https://github.com/alexandreborges/malwoverview/releases/tag/v${version}";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ fab ];
++    mainProgram = "malwoverview.py";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a545aad6568e..a8a626417a17 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10068,6 +10068,8 @@ self: super: with self; {
- 
-   polygon3 = callPackage ../development/python-modules/polygon3 { };
- 
-+  polyswarm-api = callPackage ../development/python-modules/polyswarm-api { };
-+
-   pomegranate = callPackage ../development/python-modules/pomegranate { };
- 
-   pontos = callPackage ../development/python-modules/pontos { };

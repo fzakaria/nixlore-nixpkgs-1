@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql16JitPackages.plpgsql_check: 2.7.4 -> 2.7.5
-Date: Sun, 31 Mar 2024 02:18:03 +0000
-Message-ID: <300385.patch.ff2565ab8cf4@nixpkgs.nixlore.dev>
-In-Reply-To: <300385@nixpkgs.nixlore.dev>
-References: <300385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xivlauncher-rb: init at 1.0.8.2
+Date: Sun, 31 Mar 2024 02:21:18 +0000
+Message-ID: <300317.rc1545525975@nixpkgs.nixlore.dev>
+In-Reply-To: <300317.patch.0798bc54fa3c@nixpkgs.nixlore.dev>
+References: <300317@nixpkgs.nixlore.dev> <300317.patch.0798bc54fa3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300385/commits/ff2565ab8cf4d5b326e3cf0a1172182867c24798
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300317#discussion_r1545525975
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
+> @@ -1,19 +1,35 @@
+> [...]
+> +  };
+> +
+> +  source = if useRbPatchedLauncher then rankynbass else goatcorp;
+>  in
+>    buildDotnetModule rec {
+> -    pname = "XIVLauncher";
+> -    version = rev;
+> +    pname = "XIVLauncher${lib.optionalString useRbPatchedLauncher "-RB"}";
 
-diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-index ac6f0e948722..9b990d7048e7 100644
---- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-+++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "plpgsql-check";
--  version = "2.7.4";
-+  version = "2.7.5";
- 
-   src = fetchFromGitHub {
-     owner = "okbob";
-     repo = "plpgsql_check";
-     rev = "v${version}";
--    hash = "sha256-qPYH6i8XJZVH+5zM/gozf+0Kts/Tzv6fRWkayGEe+5U=";
-+    hash = "sha256-CD/G/wX6o+mC6gowlpFe1DdJWyh3cB9wxSsW2GXrENE=";
-   };
- 
-   buildInputs = [ postgresql ];
+let's not add additional uppercase letters to `pname`
+
+```suggestion
+    pname = "XIVLauncher${lib.optionalString useRbPatchedLauncher "-rb"}";
+```
+
+https://github.com/NixOS/nixpkgs/blob/37bcb7c95c7a82b298163e63318d71740830588e/pkgs/README.md?plain=1#L351

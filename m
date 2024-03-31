@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "willswats" <willswats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bacon: 2.15.0 -> 2.16.0
-Date: Sun, 31 Mar 2024 14:04:16 +0000
-Message-ID: <300337.r1970267844@nixpkgs.nixlore.dev>
-In-Reply-To: <300337@nixpkgs.nixlore.dev>
-References: <300337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix Hyprshade not having default shaders
+Date: Sun, 31 Mar 2024 14:05:07 +0000
+Message-ID: <300424.r1970271317@nixpkgs.nixlore.dev>
+In-Reply-To: <300424@nixpkgs.nixlore.dev>
+References: <300424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300337#pullrequestreview-1970267844
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300424#pullrequestreview-1970271317
+X-GitHub-Login: willswats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Sorry, I just realised that the systemd user service provided by `hyprshade install` cannot find the shaders when using `postInstall`, but changing it to `postFixup` fixes this, so perhaps change that. You can test this by using my fix for the systemd user service here #299984 and after following the [instructions for scheduling on Hyprshade's README](https://github.com/loqusion/hyprshade?tab=readme-ov-file#scheduling).

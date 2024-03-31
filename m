@@ -1,15 +1,15 @@
-From: "blinry" <blinry@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tic-80: init at 1.1.2837
-Date: Sun, 31 Mar 2024 14:29:39 +0000
-Message-ID: <291129.c2028773056@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 15:15:51 +0000
+Message-ID: <291129.c2028794621@nixpkgs.nixlore.dev>
 In-Reply-To: <291129@nixpkgs.nixlore.dev>
 References: <291129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291129#issuecomment-2028773056
-X-GitHub-Login: blinry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291129#issuecomment-2028794621
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, @Atemu! I addressed your suggestions in f4888704a46976af7d0bace73e791a77603616d4.
+Could you squash the fixups into the original commits?

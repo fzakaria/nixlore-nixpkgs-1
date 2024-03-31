@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.pythonImportsCheckHook: doesn't work with .pth files
-Date: Fri, 29 Mar 2024 17:54:25 +0000
-Message-ID: <289340.c2027548155@nixpkgs.nixlore.dev>
-In-Reply-To: <289340@nixpkgs.nixlore.dev>
-References: <289340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tailscale: add `state` option
+Date: Sun, 31 Mar 2024 22:12:32 +0000
+Message-ID: <289431.c2028929774@nixpkgs.nixlore.dev>
+In-Reply-To: <289431@nixpkgs.nixlore.dev>
+References: <289431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289340#issuecomment-2027548155
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289431#issuecomment-2028929774
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This is now redundant from: https://github.com/NixOS/nixpkgs/pull/291907
 
-https://discourse.nixos.org/t/nix-shell-buildpythonpackage-pyproject-toml-does-not-seem-to-give-editable-installation-correctly/31180/16
+Use this:
+
+```
+services.tailscale = {
+  enable = true;
+  extraDaemonFlags = [ "--state=mem:" ];
+};
+```

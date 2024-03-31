@@ -1,15 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/33] Merge branch 'master' into haskell-updates
-Date: Sun, 31 Mar 2024 10:23:17 +0000
-Message-ID: <300455.patch.7a87fbb0c330@nixpkgs.nixlore.dev>
-In-Reply-To: <300455@nixpkgs.nixlore.dev>
-References: <300455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetryPlugins.poeblix: renamed from poetryPlugins.poetry-plugin-poeblix
+Date: Sun, 31 Mar 2024 10:25:47 +0000
+Message-ID: <300432.rc1545597148@nixpkgs.nixlore.dev>
+In-Reply-To: <300432.patch.c9b3b7ed1a48@nixpkgs.nixlore.dev>
+References: <300432@nixpkgs.nixlore.dev> <300432.patch.c9b3b7ed1a48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455/commits/7a87fbb0c3303bf864238f4943e05f0a639a8396
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300432#discussion_r1545597148
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7a87fbb0c3303bf864238f4943e05f0a639a8396 is a merge and has no patch of its own.]
+> diff --git a/pkgs/tools/package-management/poetry/plugins/poeblix.nix b/pkgs/tools/package-management/poetry/plugins/poeblix.nix
+> @@ -16,20 +17,22 @@ buildPythonPackage rec {
+> [...]
+> -  doCheck = false;
+> +  buildInputs = [
+> +    poetry
+> +  ];
+> +
+>    pythonImportsCheck = ["poeblix"];
+>  
+> +  # Needs a working poetry with this plugin already installed
+
+But de do have a working poetry. The problem is rather pytest-pspec or so.

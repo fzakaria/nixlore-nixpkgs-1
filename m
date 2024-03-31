@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aprx: init at 2.9.1-unstable-2021-09-21
-Date: Sat, 30 Mar 2024 22:29:45 +0000
-Message-ID: <293890.merged.1711837785@nixpkgs.nixlore.dev>
-In-Reply-To: <293890@nixpkgs.nixlore.dev>
-References: <293890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix-agent2-plugin-postgresql: 6.0.25 -> 6.4.12
+Date: Sun, 31 Mar 2024 14:47:54 +0000
+Message-ID: <294036.c2028781149@nixpkgs.nixlore.dev>
+In-Reply-To: <294036@nixpkgs.nixlore.dev>
+References: <294036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293890
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294036#issuecomment-2028781149
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec81e8e3b4bd4ae524bb7e7764ced7dd121e29a3.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 294036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- zabbix-agent2-plugin-postgresql

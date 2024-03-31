@@ -1,19 +1,29 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyzbar: don't propagate library with dev dependencies
-Date: Sun, 31 Mar 2024 14:42:19 +0000
-Message-ID: <298681.r1970296657@nixpkgs.nixlore.dev>
-In-Reply-To: <298681@nixpkgs.nixlore.dev>
-References: <298681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] replace `libtiff_4_5` with `libtiff_and_tools`, update `hylafaxplus`
+Date: Sun, 31 Mar 2024 15:09:26 +0000
+Message-ID: <298561.c2028792285@nixpkgs.nixlore.dev>
+In-Reply-To: <298561@nixpkgs.nixlore.dev>
+References: <298561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298681#pullrequestreview-1970296657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298561#issuecomment-2028792285
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Thanks, Changes LGTM!
+Result of `nixpkgs-review pr 298561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: gador <gador@users.noreply.github.com>
+9 packages built:
+
+- gscan2pdf
+- gscan2pdf.man
+- hylafaxplus
+- libtiff_and_tools
+- libtiff_and_tools.bin
+- libtiff_and_tools.dev
+- libtiff_and_tools.dev_private
+- libtiff_and_tools.doc
+- libtiff_and_tools.man

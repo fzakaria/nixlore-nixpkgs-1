@@ -1,86 +1,104 @@
-From: "Jack Cummings" <jack@mudshark.org>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluespec: 2023.01 -> 2024.01
-Date: Sun, 31 Mar 2024 07:34:17 +0000
-Message-ID: <300434.patch.c96e875a521d@nixpkgs.nixlore.dev>
-In-Reply-To: <300434@nixpkgs.nixlore.dev>
-References: <300434@nixpkgs.nixlore.dev>
+Subject: web-eid-app: can not sign with Estonian ID card
+Date: Sun, 31 Mar 2024 07:37:00 +0000
+Message-ID: <300435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300434/commits/c96e875a521de6e8988695fd190a95ff75faeadd
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300435
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/bluespec/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+# Reproduce
 
-diff --git a/pkgs/development/compilers/bluespec/default.nix b/pkgs/development/compilers/bluespec/default.nix
-index 6776ad1ee673..edf0f03659b2 100644
---- a/pkgs/development/compilers/bluespec/default.nix
-+++ b/pkgs/development/compilers/bluespec/default.nix
-@@ -13,7 +13,7 @@
- , tcl
- , tk
- , xorg
--, yices
-+, yices # bsc uses a patched version of yices
- , zlib
- , ghc
- , gmp-static
-@@ -28,13 +28,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "bluespec";
--  version = "2023.01";
-+  version = "2024.01";
- 
-   src = fetchFromGitHub {
-     owner = "B-Lang-org";
-     repo = "bsc";
-     rev = version;
--    sha256 = "sha256-kFHQtRaQmZiHo+IQ+mwbW23i3kbdAh/XH0OE7P/ibd0=";
-+    sha256 = "sha256-yqmtydv94p7qhps0t4EdPaSZNh/9XCuUwOzLqz0gjxE=";
-   };
- 
-   yices-src = fetchurl {
-@@ -46,7 +46,8 @@ in stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "doc" ];
- 
--  # https://github.com/B-Lang-org/bsc/pull/278
-+  # https://github.com/B-Lang-org/bsc/pull/278 is still applicable, but will probably not be applied as such
-+  # there is work ongoing: https://github.com/B-Lang-org/bsc/issues/595 https://github.com/B-Lang-org/bsc/pull/600
-   patches = [ ./libstp_stub_makefile.patch ];
- 
-   postUnpack = ''
-@@ -67,6 +68,10 @@ in stdenv.mkDerivation rec {
- 
-     # allow running bsc to bootstrap
-     export LD_LIBRARY_PATH=$PWD/inst/lib/SAT
-+
-+    # use more cores for GHC building, 44 causes heap overflows in ghc, and
-+    # there is not much speedup after 8..
-+    if [[ $NIX_BUILD_CORES -gt 8 ]] ; then export GHCJOBS=8; else export GHCJOBS=$NIX_BUILD_CORES; fi
+## Install
+
+1. Install the `web-eid-app` package in NixOS
+
+   Insert in `configuration.nix`:
+
+   ```nix
+    packages = with pkgs; [
+      firefox-esr
+      web-eid-app
+      p11-kit
+      opensc
+      
+    ];
+   ```
+   and below:
+
+   ```nix
+   services.pcscd.enable = true;
+   programs.firefox.enable = true;
+   programs.firefox.package = pkgs.firefox-esr;
+   programs.firefox.nativeMessagingHosts.packages = [ pkgs.web-eid-app ];
+   programs.firefox.policies.SecurityDevices.p11-kit-proxy = "${pkgs.p11-kit}/lib/p11-kit-proxy.so";
+   # Authentification
+   environment.etc."pkcs11/modules/opensc-pkcs11".text = ''
+     module: ${pkgs.opensc}/lib/opensc-pkcs11.so
    '';
- 
-   buildInputs = yices.buildInputs ++ [
-@@ -96,7 +101,7 @@ in stdenv.mkDerivation rec {
-     "NO_DEPS_CHECKS=1" # skip the subrepo check (this deriviation uses yices-src instead of the subrepo)
-     "NOGIT=1" # https://github.com/B-Lang-org/bsc/issues/12
-     "LDCONFIG=ldconfig" # https://github.com/B-Lang-org/bsc/pull/43
--    "STP_STUB=1"
-+    "STP_STUB=1" # uses yices as a SMT solver and stub out STP
-   ];
- 
-   doCheck = true;
-@@ -106,7 +111,7 @@ in stdenv.mkDerivation rec {
-     verilog
-   ];
- 
--  checkTarget = "check-smoke";
-+  checkTarget = "check-smoke"; # this is the shortest check but "check-suite" tests much more
- 
-   installPhase = ''
-     mkdir -p $out
+   ```
+2. Enable logging (for testing only)
+
+   1. Enable logging:
+
+      ```sh
+      echo 'logging=true' > ~/.config/RIA/web-eid.conf
+      ```
+   2. Check success:
+
+      ```sh
+      web-eid
+      ```
+      A dialogue _About Web eID_ window appears. Click on `[Cancel]`.
+
+      ```sh
+      cat /.local/share/RIA/web-eid/web-eid.log
+      ```
+      You should see something like:
+
+      ```
+      2024-03-31T06:56:42.804Z INFO src/controller/controller.cpp:72:void Controller::run() - "web-eid" app "2.4.0+0" running in command-line mode
+      ```
+3. Install the browser extension within Firefox from
+   [Web eID – Get this Extension for Firefox (en-US)](https://addons.mozilla.org/en-US/firefox/addon/web-eid-webextension/)
+
+4. Link the `web-eid` manifest into the browser configuration
+
+   ```sh
+   mkdir -p ~/.mozilla/native-messaging-hosts/
+   cd ~/.mozilla/native-messaging-hosts/
+   ln -s "$(dirname $(dirname $(realpath $(which web-eid))))/share/web-eid/eu.webeid.json" .
+
+5. Check success
+
+   1. Enable logging: 
+   1. Insert Estionan ID card.
+   2. Check with DigiDoc that the card reader works and the ID card reader and
+      driver works. (Ok)
+   3. Goto <https://web-eid.eu/> and click on `[Authenticate]`.
+
+
+
+## Incorrect result
+
+
+Unfortunately, I get the following error page in the browser:
+
+```Authentication failed
+[Code]
+ERR_WEBEID_NATIVE_UNAVAILABLE
+[Message]
+a message from native application was expected, but native application closed connection
+```
+
+Furthermore, no log message in `/.local/share/RIA/web-eid/web-eid.log`.
+
+Help is welcome.
+
+I also filed a bug report upstream: https://github.com/web-eid/web-eid-app/issues/317
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300435

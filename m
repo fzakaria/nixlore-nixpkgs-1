@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] luaPackages: update on 2024-04-12
-Date: Sun, 31 Mar 2024 10:06:08 +0000
-Message-ID: <294057.c2028624460@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 10:06:22 +0000
+Message-ID: <294057.c2028624540@nixpkgs.nixlore.dev>
 In-Reply-To: <294057@nixpkgs.nixlore.dev>
 References: <294057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294057#issuecomment-2028624460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294057#issuecomment-2028624540
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 294057` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  18 packages marked as broken and skipped:
+  21 packages marked as broken and skipped:
 
 - lua52Packages.gitsigns-nvim
 - lua52Packages.telescope-manix
@@ -22,7 +22,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua53Packages.gitsigns-nvim
 - lua53Packages.telescope-manix
 - lua53Packages.telescope-nvim
-- lua54Packages.cqueues
 - lua54Packages.gitsigns-nvim
 - lua54Packages.http
 - lua54Packages.ldoc
@@ -33,23 +32,53 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua54Packages.sqlite
 - lua54Packages.telescope-manix
 - lua54Packages.telescope-nvim
-- lua54Packages.vstruct
+- luaPackages.gitsigns-nvim
+- luaPackages.telescope-manix
+- luaPackages.telescope-nvim
+- vimPlugins.stylish-nvim
+- vimPlugins.vim-xkbswitch
 
-  2039 packages built:
+  28 packages failed to build:
 
-- awesome
-- awesome.doc
+- knot-resolver
+- knot-resolver.dev
+- lua51Packages.lua-rtoml
+- lua51Packages.luasql-sqlite3
+- lua51Packages.rocks-nvim
+- lua51Packages.toml-edit
+- luaPackages.lua-rtoml (lua52Packages.lua-rtoml)
+- luaPackages.luasql-sqlite3 (lua52Packages.luasql-sqlite3)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.sqlite (lua52Packages.sqlite)
+- luaPackages.toml-edit (lua52Packages.toml-edit)
+- lua53Packages.lua-rtoml
+- lua53Packages.luasql-sqlite3
+- lua53Packages.rocks-nvim
+- lua53Packages.sqlite
+- lua53Packages.toml-edit
+- lua54Packages.lua-rtoml
+- lua54Packages.luasql-sqlite3
+- lua54Packages.rocks-nvim
+- lua54Packages.toml-edit
+- luajitPackages.lua-rtoml
+- luajitPackages.luasql-sqlite3
+- luajitPackages.rocks-nvim
+- luajitPackages.sqlite
+- luajitPackages.toml-edit
+- mudlet
+- openrussian-cli
+- vimPlugins.YouCompleteMe
+
+  1973 packages built:
+
 - fennel-ls
 - fnlfmt
 - gnvim
-- knot-resolver
-- knot-resolver.dev
 - lua51Packages.argparse
 - lua51Packages.busted
 - lua51Packages.cassowary
 - lua51Packages.cldr
 - lua51Packages.compat53
-- lua51Packages.cqueues
 - lua51Packages.cyan
 - lua51Packages.dkjson
 - lua51Packages.fennel
@@ -67,7 +96,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua51Packages.lua-resty-openidc
 - lua51Packages.lua-resty-openssl
 - lua51Packages.lua-resty-session
-- lua51Packages.lua-rtoml
 - lua51Packages.lua-term
 - lua51Packages.lua_cliargs
 - lua51Packages.luacheck
@@ -77,7 +105,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua51Packages.luadbi-sqlite3
 - lua51Packages.luarocks-build-rust-mlua
 - lua51Packages.luasnip
-- lua51Packages.luasql-sqlite3
 - lua51Packages.luasystem
 - lua51Packages.lush-nvim
 - lua51Packages.moonscript
@@ -88,7 +115,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua51Packages.penlight
 - lua51Packages.plenary-nvim
 - lua51Packages.rest-nvim
-- lua51Packages.rocks-nvim
 - lua51Packages.rustaceanvim
 - lua51Packages.sqlite
 - lua51Packages.teal-language-server
@@ -97,68 +123,58 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua51Packages.tiktoken_core
 - lua51Packages.tl
 - lua51Packages.toml
-- lua51Packages.toml-edit
-- lua51Packages.vstruct
 - lua51Packages.vusted
-- lua52Packages.argparse
-- lua52Packages.busted
-- lua52Packages.cassowary
-- lua52Packages.cldr
-- lua52Packages.compat53
-- lua52Packages.cqueues
-- lua52Packages.cyan
-- lua52Packages.dkjson
-- lua52Packages.fennel
-- lua52Packages.fluent
-- lua52Packages.fzy
-- lua52Packages.haskell-tools-nvim
-- lua52Packages.http
-- lua52Packages.jsregexp
-- lua52Packages.ldoc
-- lua52Packages.lua-curl
-- lua52Packages.lua-lsp
-- lua52Packages.lua-resty-http
-- lua52Packages.lua-resty-jwt
-- lua52Packages.lua-resty-openidc
-- lua52Packages.lua-resty-openssl
-- lua52Packages.lua-resty-session
-- lua52Packages.lua-rtoml
-- lua52Packages.lua-term
-- lua52Packages.lua_cliargs
-- lua52Packages.luacheck
-- lua52Packages.luadbi
-- lua52Packages.luadbi-mysql
-- lua52Packages.luadbi-postgresql
-- lua52Packages.luadbi-sqlite3
-- lua52Packages.luarocks-build-rust-mlua
-- lua52Packages.luasnip
-- lua52Packages.luasql-sqlite3
-- lua52Packages.luasystem
-- lua52Packages.lush-nvim
-- lua52Packages.moonscript
-- lua52Packages.mpack
-- lua52Packages.nui-nvim
-- lua52Packages.nvim-cmp
-- lua52Packages.nvim-nio
-- lua52Packages.penlight
-- lua52Packages.plenary-nvim
-- lua52Packages.rest-nvim
-- lua52Packages.rocks-nvim
-- lua52Packages.rustaceanvim
-- lua52Packages.sqlite
-- lua52Packages.teal-language-server
-- lua52Packages.tiktoken_core
-- lua52Packages.tl
-- lua52Packages.toml
-- lua52Packages.toml-edit
-- lua52Packages.vstruct
-- lua52Packages.vusted
+- luaPackages.argparse (lua52Packages.argparse)
+- luaPackages.busted (lua52Packages.busted)
+- luaPackages.cassowary (lua52Packages.cassowary)
+- luaPackages.cldr (lua52Packages.cldr)
+- luaPackages.compat53 (lua52Packages.compat53)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.dkjson (lua52Packages.dkjson)
+- luaPackages.fennel (lua52Packages.fennel)
+- luaPackages.fluent (lua52Packages.fluent)
+- luaPackages.fzy (lua52Packages.fzy)
+- luaPackages.haskell-tools-nvim (lua52Packages.haskell-tools-nvim)
+- luaPackages.http (lua52Packages.http)
+- luaPackages.jsregexp (lua52Packages.jsregexp)
+- luaPackages.ldoc (lua52Packages.ldoc)
+- luaPackages.lua-curl (lua52Packages.lua-curl)
+- luaPackages.lua-lsp (lua52Packages.lua-lsp)
+- luaPackages.lua-resty-http (lua52Packages.lua-resty-http)
+- luaPackages.lua-resty-jwt (lua52Packages.lua-resty-jwt)
+- luaPackages.lua-resty-openidc (lua52Packages.lua-resty-openidc)
+- luaPackages.lua-resty-openssl (lua52Packages.lua-resty-openssl)
+- luaPackages.lua-resty-session (lua52Packages.lua-resty-session)
+- luaPackages.lua-term (lua52Packages.lua-term)
+- luaPackages.lua_cliargs (lua52Packages.lua_cliargs)
+- luaPackages.luacheck (lua52Packages.luacheck)
+- luaPackages.luadbi (lua52Packages.luadbi)
+- luaPackages.luadbi-mysql (lua52Packages.luadbi-mysql)
+- luaPackages.luadbi-postgresql (lua52Packages.luadbi-postgresql)
+- luaPackages.luadbi-sqlite3 (lua52Packages.luadbi-sqlite3)
+- luaPackages.luarocks-build-rust-mlua (lua52Packages.luarocks-build-rust-mlua)
+- luaPackages.luasnip (lua52Packages.luasnip)
+- luaPackages.luasystem (lua52Packages.luasystem)
+- luaPackages.lush-nvim (lua52Packages.lush-nvim)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.mpack (lua52Packages.mpack)
+- luaPackages.nui-nvim (lua52Packages.nui-nvim)
+- luaPackages.nvim-cmp (lua52Packages.nvim-cmp)
+- luaPackages.nvim-nio (lua52Packages.nvim-nio)
+- luaPackages.penlight (lua52Packages.penlight)
+- luaPackages.plenary-nvim (lua52Packages.plenary-nvim)
+- luaPackages.rest-nvim (lua52Packages.rest-nvim)
+- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tiktoken_core (lua52Packages.tiktoken_core)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.toml (lua52Packages.toml)
+- luaPackages.vusted (lua52Packages.vusted)
 - lua53Packages.argparse
 - lua53Packages.busted
 - lua53Packages.cassowary
 - lua53Packages.cldr
 - lua53Packages.compat53
-- lua53Packages.cqueues
 - lua53Packages.cyan
 - lua53Packages.dkjson
 - lua53Packages.fennel
@@ -175,7 +191,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua53Packages.lua-resty-openidc
 - lua53Packages.lua-resty-openssl
 - lua53Packages.lua-resty-session
-- lua53Packages.lua-rtoml
 - lua53Packages.lua-term
 - lua53Packages.lua_cliargs
 - lua53Packages.luacheck
@@ -185,7 +200,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua53Packages.luadbi-sqlite3
 - lua53Packages.luarocks-build-rust-mlua
 - lua53Packages.luasnip
-- lua53Packages.luasql-sqlite3
 - lua53Packages.luasystem
 - lua53Packages.lush-nvim
 - lua53Packages.moonscript
@@ -196,15 +210,11 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua53Packages.penlight
 - lua53Packages.plenary-nvim
 - lua53Packages.rest-nvim
-- lua53Packages.rocks-nvim
 - lua53Packages.rustaceanvim
-- lua53Packages.sqlite
 - lua53Packages.teal-language-server
 - lua53Packages.tiktoken_core
 - lua53Packages.tl
 - lua53Packages.toml
-- lua53Packages.toml-edit
-- lua53Packages.vstruct
 - lua53Packages.vusted
 - lua54Packages.argparse
 - lua54Packages.busted
@@ -224,7 +234,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua54Packages.lua-resty-openidc
 - lua54Packages.lua-resty-openssl
 - lua54Packages.lua-resty-session
-- lua54Packages.lua-rtoml
 - lua54Packages.lua-term
 - lua54Packages.lua_cliargs
 - lua54Packages.luacheck
@@ -234,7 +243,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua54Packages.luadbi-sqlite3
 - lua54Packages.luarocks-build-rust-mlua
 - lua54Packages.luasnip
-- lua54Packages.luasql-sqlite3
 - lua54Packages.luasystem
 - lua54Packages.moonscript
 - lua54Packages.mpack
@@ -242,20 +250,17 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - lua54Packages.nvim-nio
 - lua54Packages.penlight
 - lua54Packages.rest-nvim
-- lua54Packages.rocks-nvim
 - lua54Packages.rustaceanvim
 - lua54Packages.teal-language-server
 - lua54Packages.tiktoken_core
 - lua54Packages.tl
 - lua54Packages.toml
-- lua54Packages.toml-edit
 - lua54Packages.vusted
 - luajitPackages.argparse
 - luajitPackages.busted
 - luajitPackages.cassowary
 - luajitPackages.cldr
 - luajitPackages.compat53
-- luajitPackages.cqueues
 - luajitPackages.cyan
 - luajitPackages.dkjson
 - luajitPackages.fennel
@@ -273,7 +278,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - luajitPackages.lua-resty-openidc
 - luajitPackages.lua-resty-openssl
 - luajitPackages.lua-resty-session
-- luajitPackages.lua-rtoml
 - luajitPackages.lua-term
 - luajitPackages.lua_cliargs
 - luajitPackages.luacheck
@@ -283,7 +287,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - luajitPackages.luadbi-sqlite3
 - luajitPackages.luarocks-build-rust-mlua
 - luajitPackages.luasnip
-- luajitPackages.luasql-sqlite3
 - luajitPackages.luasystem
 - luajitPackages.lush-nvim
 - luajitPackages.moonscript
@@ -294,34 +297,22 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - luajitPackages.penlight
 - luajitPackages.plenary-nvim
 - luajitPackages.rest-nvim
-- luajitPackages.rocks-nvim
 - luajitPackages.rustaceanvim
-- luajitPackages.sqlite
 - luajitPackages.teal-language-server
 - luajitPackages.telescope-manix
 - luajitPackages.telescope-nvim
 - luajitPackages.tiktoken_core
 - luajitPackages.tl
 - luajitPackages.toml
-- luajitPackages.toml-edit
-- luajitPackages.vstruct
 - luajitPackages.vusted
 - lunarvim
 - mpvScripts.mpv-webm
-- mudlet
 - nelua
 - neovide
-- neovim
 - neovim-qt
 - neovim-qt-unwrapped
-- neovim-remote
-- neovim-remote.dist
 - neovim-unwrapped
-- neovim-unwrapped.debug
 - nvimpager
-- openrussian-cli
-- path-of-building
-- prosody
 - rehex
 - sile
 - sile.dev
@@ -366,7 +357,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.Vundle-vim
 - vimPlugins.YUNOcommit-vim
 - vimPlugins.YankRing-vim
-- vimPlugins.YouCompleteMe
 - vimPlugins.a-vim
 - vimPlugins.ack-vim
 - vimPlugins.acp
@@ -415,7 +405,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.baleia-nvim
 - vimPlugins.bamboo-nvim
 - vimPlugins.barbar-nvim
-- vimPlugins.barbecue-nvim
 - vimPlugins.base16-nvim
 - vimPlugins.base16-vim
 - vimPlugins.base46
@@ -497,6 +486,7 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.cmp-snippy
 - vimPlugins.cmp-spell
 - vimPlugins.cmp-tabby
+- vimPlugins.cmp-tabnine
 - vimPlugins.cmp-tmux
 - vimPlugins.cmp-treesitter
 - vimPlugins.cmp-under-comparator
@@ -576,10 +566,12 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.committia-vim
 - vimPlugins.compe-conjure
 - vimPlugins.compe-latex-symbols
+- vimPlugins.compe-tabnine
 - vimPlugins.compe-zsh
 - vimPlugins.compiler-explorer-nvim
 - vimPlugins.completion-buffers
 - vimPlugins.completion-nvim
+- vimPlugins.completion-tabnine
 - vimPlugins.completion-treesitter
 - vimPlugins.concealedyank-vim
 - vimPlugins.conflict-marker-vim
@@ -626,7 +618,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.deoplete-greek
 - vimPlugins.deoplete-jedi
 - vimPlugins.deoplete-julia
-- vimPlugins.deoplete-khard
 - vimPlugins.deoplete-lsp
 - vimPlugins.deoplete-notmuch
 - vimPlugins.deoplete-nvim
@@ -672,12 +663,10 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.falcon
 - vimPlugins.far-vim
 - vimPlugins.fastfold
-- vimPlugins.fcitx-vim
 - vimPlugins.feline-nvim
 - vimPlugins.fennel-vim
 - vimPlugins.fern-vim
 - vimPlugins.ferret
-- vimPlugins.fidget-nvim
 - vimPlugins.file-line
 - vimPlugins.fileline-nvim
 - vimPlugins.firenvim
@@ -719,7 +708,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.git-worktree-nvim
 - vimPlugins.gitignore-vim
 - vimPlugins.gitlinker-nvim
-- vimPlugins.gitsigns-nvim
 - vimPlugins.gitv
 - vimPlugins.glance-nvim
 - vimPlugins.gleam-vim
@@ -750,7 +738,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.harpoon2
 - vimPlugins.haskell-scope-highlighting-nvim
 - vimPlugins.haskell-snippets-nvim
-- vimPlugins.haskell-tools-nvim
 - vimPlugins.haskell-vim
 - vimPlugins.haskell-with-unicode-vim
 - vimPlugins.hasksyn
@@ -774,7 +761,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.iceberg-vim
 - vimPlugins.idris-vim
 - vimPlugins.idris2-vim
-- vimPlugins.image-nvim
 - vimPlugins.impatient-nvim
 - vimPlugins.improved-search-nvim
 - vimPlugins.inc-rename-nvim
@@ -794,7 +780,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.iron-nvim
 - vimPlugins.is-vim
 - vimPlugins.jdaddy-vim
-- vimPlugins.jedi-vim
 - vimPlugins.jellybeans-nvim
 - vimPlugins.jellybeans-vim
 - vimPlugins.jinja-vim
@@ -856,9 +841,7 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.ltex_extra-nvim
 - vimPlugins.lualine-lsp-progress
 - vimPlugins.lualine-nvim
-- vimPlugins.luasnip
 - vimPlugins.luatab-nvim
-- vimPlugins.lush-nvim
 - vimPlugins.lushtags
 - vimPlugins.magma-nvim-goose
 - vimPlugins.mark-radar-nvim
@@ -988,7 +971,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.nordic-nvim
 - vimPlugins.notifier-nvim
 - vimPlugins.nterm-nvim
-- vimPlugins.nui-nvim
 - vimPlugins.null-ls-nvim
 - vimPlugins.numb-nvim
 - vimPlugins.nvchad
@@ -1002,7 +984,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.nvim-bqf
 - vimPlugins.nvim-bufdel
 - vimPlugins.nvim-cm-racer
-- vimPlugins.nvim-cmp
 - vimPlugins.nvim-code-action-menu
 - vimPlugins.nvim-cokeline
 - vimPlugins.nvim-colorizer-lua
@@ -1394,7 +1375,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.plantuml-previewer-vim
 - vimPlugins.plantuml-syntax
 - vimPlugins.playground
-- vimPlugins.plenary-nvim
 - vimPlugins.poimandres-nvim
 - vimPlugins.pony-vim-syntax
 - vimPlugins.popfix
@@ -1430,7 +1410,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.remember-nvim
 - vimPlugins.renamer-nvim
 - vimPlugins.replacer-nvim
-- vimPlugins.rest-nvim
 - vimPlugins.restore-view-vim
 - vimPlugins.riv-vim
 - vimPlugins.rnvimr
@@ -1442,7 +1421,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.rtorrent-syntax-file
 - vimPlugins.rust-tools-nvim
 - vimPlugins.rust-vim
-- vimPlugins.rustaceanvim
 - vimPlugins.sad-vim
 - vimPlugins.salt-vim
 - vimPlugins.samodostal-image-nvim
@@ -1498,13 +1476,11 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.statix
 - vimPlugins.statuscol-nvim
 - vimPlugins.styler-nvim
-- vimPlugins.stylish-nvim
 - vimPlugins.substitute-nvim
 - vimPlugins.substrata-nvim
 - vimPlugins.suda-vim
 - vimPlugins.supertab
 - vimPlugins.surround-nvim
-- vimPlugins.sved
 - vimPlugins.swayconfig-vim
 - vimPlugins.swift-vim
 - vimPlugins.switch-vim
@@ -1539,9 +1515,7 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.telescope-github-nvim
 - vimPlugins.telescope-live-grep-args-nvim
 - vimPlugins.telescope-lsp-handlers-nvim
-- vimPlugins.telescope-manix
 - vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
 - vimPlugins.telescope-project-nvim
 - vimPlugins.telescope-sg
 - vimPlugins.telescope-symbols-nvim
@@ -1599,7 +1573,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.unite-vim
 - vimPlugins.urlview-nvim
 - vimPlugins.utl-vim
-- vimPlugins.vCoolor-vim
 - vimPlugins.vader-vim
 - vimPlugins.venn-nvim
 - vimPlugins.verilog_systemverilog-vim
@@ -1970,7 +1943,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.vim-terraform-completion
 - vimPlugins.vim-test
 - vimPlugins.vim-textobj-comment
-- vimPlugins.vim-textobj-entire
 - vimPlugins.vim-textobj-function
 - vimPlugins.vim-textobj-haskell
 - vimPlugins.vim-textobj-multiblock
@@ -2011,7 +1983,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.vim-wordmotion
 - vimPlugins.vim-wordy
 - vimPlugins.vim-xdebug
-- vimPlugins.vim-xkbswitch
 - vimPlugins.vim-xtabline
 - vimPlugins.vim-yaml
 - vimPlugins.vim-yapf
@@ -2020,7 +1991,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.vim2nix
 - vimPlugins.vim9-stargate
 - vimPlugins.vim_current_word
-- vimPlugins.vimacs
 - vimPlugins.vimade
 - vimPlugins.vimagit
 - vimPlugins.vimelette
@@ -2028,7 +1998,6 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.vimoutliner
 - vimPlugins.vimpreviewpandoc
 - vimPlugins.vimproc-vim
-- vimPlugins.vimsence
 - vimPlugins.vimshell-vim
 - vimPlugins.vimspector
 - vimPlugins.vimtex
@@ -2075,4 +2044,3 @@ Result of `nixpkgs-review pr 294057` run on aarch64-linux [1](https://github.com
 - vimPlugins.zoomwintab-vim
 - vimPlugins.zoxide-vim
 - vimPluginsUpdater
-- vimacs

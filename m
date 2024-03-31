@@ -1,25 +1,101 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "jcumming" <jcumming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: in overlays, pull functions from `self`, not `super`
-Date: Sun, 31 Mar 2024 19:25:14 +0000
-Message-ID: <300416.r1970396029@nixpkgs.nixlore.dev>
-In-Reply-To: <300416@nixpkgs.nixlore.dev>
-References: <300416@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libarchive
+Date: Sun, 31 Mar 2024 19:25:47 +0000
+Message-ID: <300512.c2028883193@nixpkgs.nixlore.dev>
+In-Reply-To: <300512@nixpkgs.nixlore.dev>
+References: <300512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300416#pullrequestreview-1970396029
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300512#issuecomment-2028883193
+X-GitHub-Login: jcumming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I forced a build on a few of my various NixOS boxes using `nix repl`.
 
-Intuitively it makes sense that we'd want to pull functions from `self`/`final` rather than `super`/`prev`, however, I went down a rabbit hole trying to understand why one of the examples in the PR description fails, while the other doesn't, and I *think* I figured out why. It feels like a bug (or just a bad decision) to me, so I'm laying it out here to gather more feedback:
+```
+nix-repl> :lf github:jcumming/nixpkgs/jcumming-unstable                                    
+nix-repl> :b outputs.legacyPackages.x86_64-linux.libarchive.override {xarSupport = false;} 
+```
 
-The root of the issue seems to be that `overlays` [gets applied to every stdenv bootstrap stage](https://github.com/NixOS/nixpkgs/blob/c20f6e2799e52d389b6c2294c2b9d0f18f23839e/pkgs/stdenv/linux/default.nix#L209-L212) (and this feels wrong to me).
+note: will need to check this with xarSupport enabled... 
 
-Previous stdenv bootstrap stages don't use `fetchurl` specifically to avoid the dependency chain paradox, and instead use `fetchurlBoot`. However, since the first example (the one that fails) uses `super`/`prev`'s `fetchurl`, in early stdenv bootstrap stages this will hit a non-working `fetchurl`. There are other things going on in that code as well (for example [this line](https://github.com/NixOS/nixpkgs/blob/c20f6e2799e52d389b6c2294c2b9d0f18f23839e/pkgs/stdenv/linux/default.nix#L206)) which makes me unsure of this conclusion, though.
+Succeeds on a Intel Tiger Lake machine: 
 
-In any case, this could serve as an indicator that the recommendation to use `super`/`prev` only for the packages we wish to override is sound, but I also wonder whether we want to add any information to the manual at all regarding the dynamic between overlays, `self`/`final` and `super`/`prev` and stdenv bootstrapping stages.
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.83, NixOS, 24.05 (Uakari), 24.05.20240331.c075b50`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+```
 
-Reviewed-by: DanielSidhion <DanielSidhion@users.noreply.github.com>
+Succeeds on an Intel Nehalem machine:
+
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.202, NixOS, 24.05 (Uakari), 24.05.20240331.c075b50`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+```
+
+Succeeds on an Intel Alder Lake machine:
+
+```
+ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.68, NixOS, 24.05 (Uakari), 24.05.20240331.c075b50`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+```
+
+Succeeds on an Intel Haswell machine:
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.153, NixOS, 24.05 (Uakari), 24.05.20240331.c075b50`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+```
+
+Succeeds on a (really slow) AMD Jaguar machine:
+
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.152, NixOS, 24.05 (Uakari), 24.05.20240331.c075b50`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+```
+
+FAILS on A Hetzner VM (claims to be `AMD EPYC Processor`)
+
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.31, NixOS, 24.05 (Uakari), 24.05.20240331.c075b50`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+```
+
+```
+Totals:
+  Tests run:              597
+  Tests failed:             1
+  Assertions checked:30794387
+  Assertions failed:      202
+  Skips reported:         177
+
+Failing tests:
+  522: test_write_filter_zstd (202 failures)
+```
+
+Will continue to investigate!

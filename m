@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hennk" <hennk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.typeguard: 4.1.5 -> 4.2.1
-Date: Sun, 31 Mar 2024 12:20:14 +0000
-Message-ID: <300464.patch.eb5c20923858@nixpkgs.nixlore.dev>
-In-Reply-To: <300464@nixpkgs.nixlore.dev>
-References: <300464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetryPlugins.poeblix: renamed from poetryPlugins.poetry-plugin-poeblix
+Date: Sun, 31 Mar 2024 12:25:18 +0000
+Message-ID: <300432.rc1545642260@nixpkgs.nixlore.dev>
+In-Reply-To: <300432.rc1545597148@nixpkgs.nixlore.dev>
+References: <300432@nixpkgs.nixlore.dev> <300432.rc1545597148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300464/commits/eb5c209238589de1dd8e6da733ff1197ae0d6934
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300432#discussion_r1545642260
+X-GitHub-Login: hennk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/typeguard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/package-management/poetry/plugins/poeblix.nix b/pkgs/tools/package-management/poetry/plugins/poeblix.nix
+> @@ -16,20 +17,22 @@ buildPythonPackage rec {
+> [...]
+> -  doCheck = false;
+> +  buildInputs = [
+> +    poetry
+> +  ];
+> +
+>    pythonImportsCheck = ["poeblix"];
+>  
+> +  # Needs a working poetry with this plugin already installed
 
-diff --git a/pkgs/development/python-modules/typeguard/default.nix b/pkgs/development/python-modules/typeguard/default.nix
-index 84648b20c1e5..31fb7a3ff43d 100644
---- a/pkgs/development/python-modules/typeguard/default.nix
-+++ b/pkgs/development/python-modules/typeguard/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "typeguard";
--  version = "4.1.5";
-+  version = "4.2.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-6goRO7wRG8/8kHieuyFWJcljQR9wlqfpBi1ORjDBVf0=";
-+    hash = "sha256-xVahuVlIIwUQBwylP6A0H7CWRhG9BdWY2H+1IRXWX+4=";
-   };
- 
-   outputs = [
+You are right, pspec would be needed, also. But in a quick test locally, I bypassed pspec by executing pytest manually. And the tests start executing, but then fail, as they execute the plugin directly through poetry: https://github.com/spoorn/poeblix/blob/main/test/test_walkthrough.py#L10 , so they depend on having installed the plugin in poetry beforehand. This is also mentioned upstream at https://github.com/spoorn/poeblix/tree/main?tab=readme-ov-file#development
+
+That's what I was referring to with needing the plugin installed in a poetry installation.
+
+Apart from that, currently one of the tests, https://github.com/spoorn/poeblix/blob/main/test/test_walkthrough.py#L10 , fails with python 3.11 (in upstream, not related to nixpkgs).
+
+I deactivated the tests in the initial PR as some of the other packaged poetry plugins also have them deactivated (due to other reasons). But I understand that this is not optimal, and if you prefer not having more plugins added without proper tests, then it might be better to go ahead with the revert. Please let me know.
+
+Thank you for taking the time to look deeper into this.

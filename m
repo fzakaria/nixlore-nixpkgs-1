@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.29-15726-ebf48800e -> 0.0.31-16271-4ecf8ecd0
-Date: Sun, 31 Mar 2024 00:43:15 +0000
-Message-ID: <299971.c2028512660@nixpkgs.nixlore.dev>
-In-Reply-To: <299971@nixpkgs.nixlore.dev>
-References: <299971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitu: 0.8.0 -> 0.11.0
+Date: Sun, 31 Mar 2024 01:05:13 +0000
+Message-ID: <299604.c2028516653@nixpkgs.nixlore.dev>
+In-Reply-To: <299604@nixpkgs.nixlore.dev>
+References: <299604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299971#issuecomment-2028512660
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299604#issuecomment-2028516653
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Any holdups on this merge? I was gonna submit it myself but found this
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3724
+No holdups on my part, I've been using this derivation and it works fine for me. Just sometimes these updates are slow to find someone to merge it
+
+Only reason I did this PR manually, was r-ryantm seemed like it was lagging behind or something

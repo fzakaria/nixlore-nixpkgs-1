@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockutil: 3.0.2 -> 3.1.3 and refactor to build from source
-Date: Sat, 30 Mar 2024 16:59:53 +0000
-Message-ID: <293032.c2028287180@nixpkgs.nixlore.dev>
-In-Reply-To: <293032@nixpkgs.nixlore.dev>
-References: <293032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] redlib: init at 0.31.0
+Date: Sun, 31 Mar 2024 12:10:52 +0000
+Message-ID: <292645.c2028685074@nixpkgs.nixlore.dev>
+In-Reply-To: <292645@nixpkgs.nixlore.dev>
+References: <292645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293032#issuecomment-2028287180
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292645#issuecomment-2028685074
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1566
+The NixOS test in this pr somehow failed to test, if changing the package for the `libreddit` module even works (it does not). I've opened a follow up pr that changes the `libreddit` services so it does: #300463.

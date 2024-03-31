@@ -1,19 +1,17 @@
-From: "sudoforge" <sudoforge@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: trezor-suite fails to see device
-Date: Sun, 31 Mar 2024 22:13:28 +0000
-Message-ID: <281975.c2028929928@nixpkgs.nixlore.dev>
+Date: Sun, 31 Mar 2024 22:19:07 +0000
+Message-ID: <281975.c2028931094@nixpkgs.nixlore.dev>
 In-Reply-To: <281975@nixpkgs.nixlore.dev>
 References: <281975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281975#issuecomment-2028929928
-X-GitHub-Login: sudoforge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281975#issuecomment-2028931094
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can add that to #300561 but I'm not really sure how. Do we have a "installNotes" for meta or something?
+@sudoforge I'm kinda swamped today, please feel free to take it over, especially since the PR already merged. Your guess is right, there's not much we can do if the user only adds the package to their environment, without activating the actual nixos service and udev rules. I think some sort of notation, somewhere, though, makes sense.
 
-i'm not sure offhand where the appropriate place to put this is. i'd like to see the package handle installing and enabling the service, but that's probably not realistic (e.g. what if it's being installed with home-manager, etc). perhaps just writing it in `description` or `longDescription`? i've seen these sorts of notes in other packages, at least, so it's not strictly a bad idea.
-
-i can send a PR up later after noodling it a bit, if you haven't already gotten around to it.
+It's clear you tried to find the right path and it wasn't obvious; if we can make that better for others, even in a small way, its seems good.

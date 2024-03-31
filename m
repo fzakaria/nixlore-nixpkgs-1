@@ -1,22 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.fused-effects: jailbreak + unbreak dependents
-Date: Sun, 31 Mar 2024 09:42:06 +0000
-Message-ID: <297228.c2028618534@nixpkgs.nixlore.dev>
-In-Reply-To: <297228@nixpkgs.nixlore.dev>
-References: <297228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spark: 3.5.0->3.5.1
+Date: Sun, 31 Mar 2024 12:04:28 +0000
+Message-ID: <297234.c2028679875@nixpkgs.nixlore.dev>
+In-Reply-To: <297234@nixpkgs.nixlore.dev>
+References: <297234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297228#issuecomment-2028618534
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297234#issuecomment-2028679875
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (Also this probably should have targeted `haskell-updates`)
-
-Oh, damn. I really need to have a checklist for merges.
-
-
-> I mean if haskell-updates was merged more frequently, I’d certainly agree, but I see how that’s not possible.
-
-Well there have been times where I did more than one merge per week. We are just going through a rough patch.
+Thanks for merging. I had been added to NixOS/nixpkgs-maintainers a few months ago, but I did not get a notification for your PR. Maybe ofborg only tags maintainers for changes to packages, and not removals?

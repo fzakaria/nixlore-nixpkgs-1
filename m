@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aldente: 1.24.1 -> 1.27.3
-Date: Sun, 31 Mar 2024 17:01:41 +0000
-Message-ID: <296701.c2028823671@nixpkgs.nixlore.dev>
-In-Reply-To: <296701@nixpkgs.nixlore.dev>
-References: <296701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coconutbattery: 3.9.14 -> 3.9.17
+Date: Sun, 31 Mar 2024 17:01:42 +0000
+Message-ID: <296708.c2028823676@nixpkgs.nixlore.dev>
+In-Reply-To: <296708@nixpkgs.nixlore.dev>
+References: <296708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296701#issuecomment-2028823671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296708#issuecomment-2028823676
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

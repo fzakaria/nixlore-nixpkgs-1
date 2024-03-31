@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trippy: 0.9.0 -> 0.10.0
-Date: Sun, 31 Mar 2024 15:07:29 +0000
-Message-ID: <300494.patch.b40afca06241@nixpkgs.nixlore.dev>
-In-Reply-To: <300494@nixpkgs.nixlore.dev>
-References: <300494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.22.10 -> 1.23.1
+Date: Sun, 31 Mar 2024 15:10:30 +0000
+Message-ID: <300489.r1970309729@nixpkgs.nixlore.dev>
+In-Reply-To: <300489@nixpkgs.nixlore.dev>
+References: <300489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300494/commits/b40afca062415dbaf4440cea4794dad47a26719a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300489#pullrequestreview-1970309729
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/trippy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/tools/networking/trippy/default.nix b/pkgs/tools/networking/trippy/default.nix
-index 933150aebb9f..e45122d53de0 100644
---- a/pkgs/tools/networking/trippy/default.nix
-+++ b/pkgs/tools/networking/trippy/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "trippy";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "fujiapple852";
-     repo = "trippy";
-     rev = version;
--    hash = "sha256-Q5WPpCm1RNLlNX8G1U160O2wJz+y+KMScApjx6gIBCg=";
-+    hash = "sha256-IKGtnWRjrVof+2cq41TPfjhFrkn10yhY6j63dYwTzPA=";
-   };
- 
--  cargoHash = "sha256-brvfAZZ3L0loZQowcRfkS7o7ZYQB9hr5o1rgMSWaljU=";
-+  cargoHash = "sha256-OCbrg1uSot0uNFx7uSlN5Bh6bl34ng9xO6lo9wks6nY=";
- 
-   meta = with lib; {
-     description = "A network diagnostic tool";
+Hello!
+
+Please take a quick look at the [commit conventions]. In this case, the commit (and PR) should be titled, I believe, `moon: 1.22.10 -> 1.23.1`.
+
+Also, the build fails, looks like it needs some async recursion changes in Rust 1.77, so this PR will need to be rebased after #298340 lands.
+
+Otherwise, diff LGTM.
+
+[commit conventions]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions

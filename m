@@ -1,57 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] betterbird: 115.4.2-bb17 -> 115.6.0-bb21
-Date: Sun, 31 Mar 2024 13:32:13 +0000
-Message-ID: <300477.patch.9abcad159c99@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] betterbird-unwrapped: use settings provided by buildMozillaMach
+Date: Sun, 31 Mar 2024 13:32:14 +0000
+Message-ID: <300477.patch.1e14fb6e4768@nixpkgs.nixlore.dev>
 In-Reply-To: <300477@nixpkgs.nixlore.dev>
 References: <300477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300477/commits/9abcad159c99031499b83a431f03d860c4f3b4cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300477/commits/1e14fb6e4768cf4e2c0714c5f32ed919f1ae7ce2
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 410543a974cbdefe8f6f5d572f1999f7430bd112)
+(cherry picked from commit a36cdcf8d26cde4d364e4a2feae29b0296d92e80)
 ---
- .../networking/mailreaders/betterbird/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/mailreaders/betterbird/default.nix           | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/mailreaders/betterbird/default.nix b/pkgs/applications/networking/mailreaders/betterbird/default.nix
-index 7febb62a0f39..3e9ebbceed75 100644
+index 3e9ebbceed75..6ca7c348969f 100644
 --- a/pkgs/applications/networking/mailreaders/betterbird/default.nix
 +++ b/pkgs/applications/networking/mailreaders/betterbird/default.nix
-@@ -12,13 +12,13 @@
- let
-   thunderbird-unwrapped = thunderbirdPackages.thunderbird-115;
+@@ -44,6 +44,7 @@ in ((buildMozillaMach {
  
--  version = "115.4.2";
-+  version = "115.6.0";
-   majVer = lib.versions.major version;
+   applicationName = "Betterbird";
+   binaryName = "betterbird";
++  branding = "comm/mail/branding/betterbird";
+   inherit (thunderbird-unwrapped) application extraPatches;
  
-   betterbird-patches = fetchFromGitHub {
-     owner = "Betterbird";
-     repo = "thunderbird-patches";
--    rev = "${version}-bb17";
-+    rev = "${version}-bb21-correct-series-take2";
-     postFetch = ''
-       echo "Retrieving external patches"
- 
-@@ -36,7 +36,7 @@ let
-       . ./external.sh
-       rm external.sh
-     '';
--    hash = "sha256-hfM1VzYD0TsjZik0MLXBAkD5ecyvbg7jn2pKdrzMEfo=";
-+    hash = "sha256-YERSRyLfFTexvAYmP9qG6joQkK5fSIvU4pNLhCyIbOY=";
-   };
- in ((buildMozillaMach {
-   pname = "betterbird";
-@@ -49,7 +49,7 @@ in ((buildMozillaMach {
    src = fetchurl {
-     # https://download.cdn.mozilla.net/pub/thunderbird/releases/
-     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--    hash = "sha256-PAjj7FvIA7uB0yngkL4KYKZoYU1CF2qQTF5+sG2VLtI=";
-+    hash = "sha256-Oxz5drDQ9IJVpgP4/+jiQ5Ds1b0oX8TRD+SOG6JRN0Q=";
-   };
+@@ -92,11 +93,6 @@ in ((buildMozillaMach {
+     libdbusmenu-gtk3
+   ];
  
-   extraPostPatch = thunderbird-unwrapped.extraPostPatch or "" + /* bash */ ''
+-  extraConfigureFlags = [
+-    "--enable-application=comm/mail"
+-    "--with-branding=comm/mail/branding/betterbird"
+-  ];
+-
+   meta = with lib; {
+     description = "Betterbird is a fine-tuned version of Mozilla Thunderbird, Thunderbird on steroids, if you will";
+     homepage = "https://www.betterbird.eu/";

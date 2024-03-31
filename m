@@ -1,24 +1,17 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xivlauncher: Fix GameMode not being detected
-Date: Sun, 31 Mar 2024 10:26:43 +0000
-Message-ID: <299304.c2028629183@nixpkgs.nixlore.dev>
-In-Reply-To: <299304@nixpkgs.nixlore.dev>
-References: <299304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vale-style-{microsoft,google,write-good,proselint,joblint,alex,readability}: init at various
+Date: Sun, 31 Mar 2024 17:20:04 +0000
+Message-ID: <299481.c2028831412@nixpkgs.nixlore.dev>
+In-Reply-To: <299481@nixpkgs.nixlore.dev>
+References: <299481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299304#issuecomment-2028629183
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299481#issuecomment-2028831412
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> observation: enabling this flag without gamemode running system-wide causes a substantial amount of logspam when viewing the settings page, if you have the launcher's gamemode option enabled, along the lines of:
-> 
-> ```
-> GameMode ERROR: D-Bus error: Could not call method 'RegisterGame' on 'com.feralinteractive.GameMode': The name com.feralinteractive.GameMode was not provided by any .service files
-> gamemodeauto: D-Bus error: Could not call method 'RegisterGame' on 'com.feralinteractive.GameMode': The name com.feralinteractive.GameMode was not provided by any .service files
-> GameMode ERROR: D-Bus error: Could not call method 'UnregisterGame' on 'com.feralinteractive.GameMode': The name com.feralinteractive.GameMode was not provided by any .service files
-> gamemodeauto: D-Bus error: Could not call method 'UnregisterGame' on 'com.feralinteractive.GameMode': The name com.feralinteractive.GameMode was not provided by any .service files
-> ```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This was one of my concerns, enabling GameMode in the package without it being enabled system-wide has some bad effects (see https://github.com/NixOS/nixpkgs/pull/299304#issuecomment-2027503619).
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1569

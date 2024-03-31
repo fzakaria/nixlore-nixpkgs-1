@@ -1,55 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bun: 1.0.35 -> 1.0.36
-Date: Sun, 31 Mar 2024 15:40:45 +0000
-Message-ID: <300499.patch.33f2f671bb4f@nixpkgs.nixlore.dev>
-In-Reply-To: <300499@nixpkgs.nixlore.dev>
-References: <300499@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mattermost:_9.5.2_=E2=86=92_9.5.3?=
+Date: Sun, 31 Mar 2024 15:42:42 +0000
+Message-ID: <300342.merged.1711899762@nixpkgs.nixlore.dev>
+In-Reply-To: <300342@nixpkgs.nixlore.dev>
+References: <300342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300499/commits/33f2f671bb4fcd406eb579dcb451b9003b41cdc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300342
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/bun/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index dc7003376813..dc91e8c6939b 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -12,7 +12,7 @@
- }:
- 
- stdenvNoCC.mkDerivation rec {
--  version = "1.0.35";
-+  version = "1.0.36";
-   pname = "bun";
- 
-   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-@@ -51,19 +51,19 @@ stdenvNoCC.mkDerivation rec {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
--        hash = "sha256-QuCd2l5PNz2pJzKrzy5Zvd9MbAsTu9HzdBulyBvSUok=";
-+        hash = "sha256-NYsCwYdYL8cw5uPaViCA+fcaP1znNzvRCJuhnFixx84=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
--        hash = "sha256-rxXkCViPgJiSNhlaNQMGcurONhXXK7shrLD0Zk1pLmw=";
-+        hash = "sha256-ztRE4MxrAkSvORTGU5veDj5qhchYbsY4BxP6duZLeoQ=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64.zip";
--        hash = "sha256-eS9s6acf1AxzFkeb/RskuJ1pXdiv52WpP7cEKTEXPEo=";
-+        hash = "sha256-p8YqXW1iShvTX2bB0UrD9yh5PMpcaoiUJ5ZfCrEZmsI=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
--        hash = "sha256-I7fqIhMs/2N9pcxJf5ED4p0kq+rQPnfYGOciAd+6mXU=";
-+        hash = "sha256-+AR0EYOVOgvElDzQjCtlCg5oZFBtLfdEmrL1jFWDAfQ=";
-       };
-     };
-     updateScript = writeShellScript "update-bun" ''
+Merged into master as 4bdb5ab7754cb44d1781deaee277568cdbff9ee1.

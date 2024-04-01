@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_request:_duplicity_0.8.23_=E2=86=92_2.2.2?=
-Date: Mon, 01 Apr 2024 19:58:03 +0000
-Message-ID: <286749.closed.1712001483@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 19:58:04 +0000
+Message-ID: <286749.closed.1712001484@nixpkgs.nixlore.dev>
 In-Reply-To: <286749@nixpkgs.nixlore.dev>
 References: <286749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

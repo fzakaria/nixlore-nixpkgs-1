@@ -1,15 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ucx: use pkgs.autoAddDriverRunpath
-Date: Mon, 01 Apr 2024 21:38:19 +0000
-Message-ID: <300293.merged.1712007499@nixpkgs.nixlore.dev>
-In-Reply-To: <300293@nixpkgs.nixlore.dev>
-References: <300293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] expat: apply patch for CVE-2023-52425
+Date: Mon, 01 Apr 2024 21:48:15 +0000
+Message-ID: <300500.r1972186379@nixpkgs.nixlore.dev>
+In-Reply-To: <300500@nixpkgs.nixlore.dev>
+References: <300500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300293
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300500#pullrequestreview-1972186379
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b1d5260c4400530ad39005bcea76e932e4cf3a3.
+Approved.
+
+Patch checks out for me.
+
+Built `expat.tests` on macos 12 x86_64 & nixos x86_64. Built `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants on nixos x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

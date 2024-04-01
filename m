@@ -1,22 +1,19 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "tjkirch" <tjkirch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libfprint*: update to 1.94.7
-Date: Sun, 31 Mar 2024 23:24:59 +0000
-Message-ID: <299624.rc1545863113@nixpkgs.nixlore.dev>
-In-Reply-To: <299624.rc1545770089@nixpkgs.nixlore.dev>
-References: <299624@nixpkgs.nixlore.dev> <299624.rc1545770089@nixpkgs.nixlore.dev>
+Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
+Date: Mon, 01 Apr 2024 00:34:02 +0000
+Message-ID: <300055.c2028970414@nixpkgs.nixlore.dev>
+In-Reply-To: <300055@nixpkgs.nixlore.dev>
+References: <300055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299624#discussion_r1545863113
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2028970414
+X-GitHub-Login: tjkirch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix b/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix
-> @@ -25,6 +25,7 @@ stdenv.mkDerivation {
->    '';
->  
->    passthru.driverPath = "/lib/libfprint-2/tod-1";
-> +  passthru.needsLibfprint_1_90 = true;  # https://gitlab.freedesktop.org/libfprint/libfprint/-/issues/484
+> I did some research and ran a few commands to downgrade xz
 
-Pushed. Given that `vfs0900` is both the only driver that didn't have this pinned, and is the only non-proprietary driver that we package, I'm less concerned about collecting bug reports for the rest. I'm not going to hold my breath for them to receive updates. And I suppose maintainers (or adventurous users) of the individual drivers may come along and check— I think that the attribute being visible in the module's `defaultText` will go some way towards piquing their interest/raising awareness.
+I'm new to Nix/NixOS, but wouldn't this just install another version of xz, and not change the version used by other programs?
+
+I wish there were a clear, official set of instructions on how to move your entire system to an older xz.

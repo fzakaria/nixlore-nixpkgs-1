@@ -1,30 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u001-font: add mirror
-Date: Mon, 01 Apr 2024 14:02:57 +0000
-Message-ID: <300678.rc1546364355@nixpkgs.nixlore.dev>
-In-Reply-To: <300678.patch.fe13f29a5654@nixpkgs.nixlore.dev>
-References: <300678@nixpkgs.nixlore.dev> <300678.patch.fe13f29a5654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.continue.continue: 0.8.12 -> 0.8.22
+Date: Mon, 01 Apr 2024 14:04:38 +0000
+Message-ID: <300661.merged.1711980278@nixpkgs.nixlore.dev>
+In-Reply-To: <300661@nixpkgs.nixlore.dev>
+References: <300661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300678#discussion_r1546364355
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300661
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/u001/default.nix b/pkgs/data/fonts/u001/default.nix
-> @@ -5,8 +5,11 @@ stdenvNoCC.mkDerivation rec {
->    version = "unstable-2016-08-01"; # date in the zip file, actual creation date unknown
->  
->    src = fetchzip {
-> -    url = "https://fontlibrary.org/assets/downloads/u001/3ea00b3c0c8fa6ce4373e5766fafd651/u001.zip";
-> -    sha256 = "sha256-7H32pfr0g68XP5B48VUY99e6fbd7rhH6fEnCKNXWEkU=";
-> +    urls = [
-> +      "https://fontlibrary.org/assets/downloads/u001/3ea00b3c0c8fa6ce4373e5766fafd651/u001.zip"
-> +      "https://toastal.in.th/u001/u001.zip"
-
-You could use the wayback machine as a fallback mirror:
-
-```suggestion
-      "https://web.archive.org/web/20220830085803/https://fontlibrary.org/assets/downloads/u001/3ea00b3c0c8fa6ce4373e5766fafd651/u001.zip"
-```
+Merged into master as 25024a5886bc505cd0b6ae617b54017189bdec7e.

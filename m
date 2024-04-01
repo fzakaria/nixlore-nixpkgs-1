@@ -1,31 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flye: init at 2.9.3
-Date: Mon, 01 Apr 2024 01:50:44 +0000
-Message-ID: <299431.rc1545889796@nixpkgs.nixlore.dev>
-In-Reply-To: <299431.patch.a238397911a7@nixpkgs.nixlore.dev>
-References: <299431@nixpkgs.nixlore.dev> <299431.patch.a238397911a7@nixpkgs.nixlore.dev>
+Subject: Re: Utility suggestion: fetchPatchFromGitHub
+Date: Mon, 01 Apr 2024 03:38:33 +0000
+Message-ID: <299393.c2029103844@nixpkgs.nixlore.dev>
+In-Reply-To: <299393@nixpkgs.nixlore.dev>
+References: <299393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299431#discussion_r1545889796
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299393#issuecomment-2029103844
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flye/package.nix b/pkgs/by-name/fl/flye/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    zlib
-> +    curl
-> +    libdeflate
-> +  ];
-> +
-> +  patches = [ ./aarch64-fix.patch ];
-> +
-> +  preConfigure = ''
-
-```suggestion
-  postPatch = ''
-```
-
-tiny nit
+I'd recommend we not waste time bikeshedding about a function name when it's debatable if it's even useful to have.

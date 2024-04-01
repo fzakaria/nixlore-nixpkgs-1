@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.greatfet: 2019.5.1.dev0 -> 2021.2.1
-Date: Mon, 01 Apr 2024 16:50:47 +0000
-Message-ID: <297997.r1971698903@nixpkgs.nixlore.dev>
-In-Reply-To: <297997@nixpkgs.nixlore.dev>
-References: <297997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Brave: add arm64 support
+Date: Mon, 01 Apr 2024 18:06:20 +0000
+Message-ID: <298042.c2030267897@nixpkgs.nixlore.dev>
+In-Reply-To: <298042@nixpkgs.nixlore.dev>
+References: <298042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297997#pullrequestreview-1971698903
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#issuecomment-2030267897
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-No, please test the package before approval: https://github.com/NixOS/nixpkgs/pull/280931#issuecomment-1902250067
+Delete the gibberish in the commit message.

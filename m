@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: remove mdDoc from `nixos/modules`
-Date: Mon, 01 Apr 2024 21:46:35 +0000
-Message-ID: <300745.closed.1712007995@nixpkgs.nixlore.dev>
-In-Reply-To: <300745@nixpkgs.nixlore.dev>
-References: <300745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: unstable-2024-03-18 -> unstable-2024-03-30
+Date: Mon, 01 Apr 2024 21:48:40 +0000
+Message-ID: <300780.c2030622823@nixpkgs.nixlore.dev>
+In-Reply-To: <300780@nixpkgs.nixlore.dev>
+References: <300780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300745
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300780#issuecomment-2030622823
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

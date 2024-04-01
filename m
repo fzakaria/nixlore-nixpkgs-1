@@ -1,19 +1,27 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sunshine: init
-Date: Mon, 01 Apr 2024 18:56:12 +0000
-Message-ID: <294641.c2030358663@nixpkgs.nixlore.dev>
-In-Reply-To: <294641@nixpkgs.nixlore.dev>
-References: <294641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _64gram: init at 1.1.15
+Date: Mon, 01 Apr 2024 23:38:17 +0000
+Message-ID: <294909.rc1546967339@nixpkgs.nixlore.dev>
+In-Reply-To: <294909.rc1546572901@nixpkgs.nixlore.dev>
+References: <294909@nixpkgs.nixlore.dev> <294909.rc1546572901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-2030358663
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294909#discussion_r1546967339
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tymscar wondering if it's something with startup order -- can you try just restarting the service as
- `systemctl restart sunshine --user`
-after you're completely in your desktop after a fresh boot and see if that makes a difference?
+> diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "An unofficial Telegram Desktop providing Windows 64bit build and extra features";
+> +    license = licenses.gpl3Only;
+> +    platforms = platforms.all;
+> +    homepage = "https://github.com/TDesktop-x64/tdesktop";
+> +    changelog = "https://github.com/TDesktop-x64/tdesktop/releases/tag/v${version}";
+> +    maintainers = with maintainers; [ clot27 ];
 
-also, do you have `hardware.nvidia.modesetting` enabled? https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=nvidia.modesetting might also be worth a shot.
+And mark as broken on darwin since it doesn't build there.

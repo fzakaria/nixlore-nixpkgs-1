@@ -1,20 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tmpm697" <tmpm697@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offat: init at 0.16.0
-Date: Mon, 01 Apr 2024 19:09:01 +0000
-Message-ID: <300765.c2030378004@nixpkgs.nixlore.dev>
-In-Reply-To: <300765@nixpkgs.nixlore.dev>
-References: <300765@nixpkgs.nixlore.dev>
+Subject: Package request: persisted.nvim
+Date: Mon, 01 Apr 2024 19:09:13 +0000
+Message-ID: <300766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300765#issuecomment-2030378004
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300766
+X-GitHub-Login: tmpm697
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300765` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+**Metadata**
 
-- offat
-- offat.dist
+* homepage URL: https://github.com/olimorris/persisted.nvim
+* source URL: https://github.com/olimorris/persisted.nvim
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300766

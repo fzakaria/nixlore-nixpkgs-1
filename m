@@ -1,15 +1,31 @@
-From: "liarokapisv" <liarokapisv@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] juce: enable extras (includes Projucer)
-Date: Sun, 31 Mar 2024 09:43:27 +0000
-Message-ID: <288898.c2028618932@nixpkgs.nixlore.dev>
-In-Reply-To: <288898@nixpkgs.nixlore.dev>
-References: <288898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainbowcrack: init at 1.8
+Date: Mon, 01 Apr 2024 06:27:04 +0000
+Message-ID: <288895.rc1546008599@nixpkgs.nixlore.dev>
+In-Reply-To: <288895.patch.b1f384c6f7b1@nixpkgs.nixlore.dev>
+References: <288895@nixpkgs.nixlore.dev> <288895.patch.b1f384c6f7b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288898#issuecomment-2028618932
-X-GitHub-Login: liarokapisv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288895#discussion_r1546008599
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was actually referring to [multi-output derivations](https://nixos.org/manual/nix/stable/language/derivations.html#attr-outputs)  but having a juce-tools package or similar like debian does would not be out of the question.
+> diff --git a/pkgs/by-name/ra/rainbowcrack/package.nix b/pkgs/by-name/ra/rainbowcrack/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    rev = "kali/${version}";
+> +    hash = "sha256-y6jdFVQSO80YLLOitPAY8TVMUsi58B6+3bFoncwr+Qo=";
+> +  };
+> +
+> +  buildInputs = [ alglib ];
+> +
+> +  installPhase = ''
+> +    runHook preinstall
+
+```suggestion
+    runHook preInstall
+```
+
+those are case sensitive

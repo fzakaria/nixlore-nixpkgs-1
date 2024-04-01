@@ -1,15 +1,15 @@
-From: "budimanjojo" <budimanjojo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qmk: 1.1.2 -> 1.1.5
-Date: Mon, 01 Apr 2024 15:36:50 +0000
-Message-ID: <299692.c2029996266@nixpkgs.nixlore.dev>
-In-Reply-To: <299692@nixpkgs.nixlore.dev>
-References: <299692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] railway-travel: init at 2.4.0
+Date: Mon, 01 Apr 2024 15:39:49 +0000
+Message-ID: <299999.c2030009862@nixpkgs.nixlore.dev>
+In-Reply-To: <299999@nixpkgs.nixlore.dev>
+References: <299999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299692#issuecomment-2029996266
-X-GitHub-Login: budimanjojo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299999#issuecomment-2030009862
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@babariviere hello, all the checks passed, can this be merged now? thanks before!
+I'm not a big fan of the list formatting in the file either, but it turns out to be stable under `nixfmt-rfc-style`...

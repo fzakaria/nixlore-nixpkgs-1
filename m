@@ -1,46 +1,31 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "Tony Zorman" <soliditsallgood@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.kmonad: unbreak
-Date: Mon, 01 Apr 2024 17:50:24 +0000
-Message-ID: <300746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages: add slotThe as maintainer for kmonad
+Date: Mon, 01 Apr 2024 17:50:25 +0000
+Message-ID: <300746.patch.02c86f89ca09@nixpkgs.nixlore.dev>
+In-Reply-To: <300746@nixpkgs.nixlore.dev>
+References: <300746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300746/commits/02c86f89ca09348d1f5a6454f1affc6fed760f00
 X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I also—in a separate commit—added myself as a maintainer. I have a commit bit for both the GitHub repository and Hackage, so should be able to react quickly to a breakage.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-    ``` console
-    $ nix-build ./ -A haskellPackages.kmonad
-    /nix/store/sg9dnfhkyzcjzxg9mi3cb9xwzdpxnyc8-kmonad-0.4.2
-    ```
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I have a commit bit for the repo + Hackage, so can react quickly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/300746
-base-commit: a4b8f2e73235f0cf9eb5269506a49deab1bf6442
+ .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 51eb135398b4..221062282a98 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -365,6 +365,7 @@ package-maintainers:
+     - X11
+     - X11-xft
+     - html-parse-util
++    - kmonad
+     - optparse-applicative-cmdline-util
+     - xmonad
+     - xmonad-contrib

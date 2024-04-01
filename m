@@ -1,15 +1,23 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.kmonad: unbreak
-Date: Mon, 01 Apr 2024 18:08:16 +0000
-Message-ID: <300746.c2030270682@nixpkgs.nixlore.dev>
-In-Reply-To: <300746@nixpkgs.nixlore.dev>
-References: <300746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iscc: init at 6.2.2
+Date: Mon, 01 Apr 2024 18:08:21 +0000
+Message-ID: <300740.rc1546661573@nixpkgs.nixlore.dev>
+In-Reply-To: <300740.patch.69051936b2c1@nixpkgs.nixlore.dev>
+References: <300740@nixpkgs.nixlore.dev> <300740.patch.69051936b2c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300746#issuecomment-2030270682
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300740#discussion_r1546661573
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I understand this correctly, this is a user facing executable. You might consider enabling separate bin outputs and doing something like `pkgs.kmonad = haskellPackages.kmonad.bin`?
+> diff --git a/pkgs/by-name/is/iscc/package.nix b/pkgs/by-name/is/iscc/package.nix
+> @@ -0,0 +1,58 @@
+> +{ stdenv
+> +, fetchurl
+> +, innoextract
+> +, runtimeShell
+> +, wineWow64Packages
+
+Does it break with default version (wineWowPackages)? (If so, maybe add a comment?)

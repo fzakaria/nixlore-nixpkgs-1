@@ -1,56 +1,33 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] man-pages: 6.05.01 -> 6.7
-Date: Mon, 01 Apr 2024 22:02:03 +0000
-Message-ID: <300797.patch.3cf7d830e227@nixpkgs.nixlore.dev>
-In-Reply-To: <300797@nixpkgs.nixlore.dev>
-References: <300797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.1.29 -> 0.1.30
+Date: Mon, 01 Apr 2024 22:04:09 +0000
+Message-ID: <300567.rc1546899963@nixpkgs.nixlore.dev>
+In-Reply-To: <300567.rc1546072691@nixpkgs.nixlore.dev>
+References: <300567@nixpkgs.nixlore.dev> <300567.rc1546072691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300797/commits/3cf7d830e2274557450f8f3a43687785d9b234ac
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300567#discussion_r1546899963
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/documentation/man-pages/default.nix | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/tools/misc/ollama/default.nix b/pkgs/tools/misc/ollama/default.nix
+> @@ -133,31 +133,24 @@ goBuild ((lib.optionalAttrs enableRocm {
+> [...]
+>    patches = [
+> -    # remove uses of `git` in the `go generate` script
+> +    # disable uses of `git` in the `go generate` script, since nix removes the git directory
+>      # instead use `patch` where necessary
+>      ./remove-git.patch
+> -    # replace a hardcoded use of `g++` with `$CXX`
+> -    ./replace-gcc.patch
+> +    ./cmake-include.patch
 
-diff --git a/pkgs/data/documentation/man-pages/default.nix b/pkgs/data/documentation/man-pages/default.nix
-index 7befda407d48..deb6a4005f66 100644
---- a/pkgs/data/documentation/man-pages/default.nix
-+++ b/pkgs/data/documentation/man-pages/default.nix
-@@ -2,26 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "man-pages";
--  version = "6.05.01";
-+  version = "6.7";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/docs/man-pages/${pname}-${version}.tar.xz";
--    sha256 = "sha256-uWq2tEpojJHRtXLlL+zlGeHP0rtMM/5wFPw/0e8/nK4=";
-+    hash = "sha256-gkA61LwXqtuST2hji3nWkwssvVUVMSSKepaId52077I=";
-   };
- 
--  makeFlags = [ "prefix=$(out)" ];
-+  makeFlags = [
-+    # Clobber /usr/bin/env with the one in PATH.
-+    "SHELL=env"
-+    "prefix=${placeholder "out"}"
-+  ];
- 
-   dontBuild = true;
- 
--  postInstall = ''
--    # conflict with shadow-utils
--    rm $out/share/man/man5/passwd.5 \
--       $out/share/man/man3/getspnam.3
--
--    # The manpath executable looks up manpages from PATH. And this package won't
--    # appear in PATH unless it has a /bin folder
--    mkdir -p $out/bin
--  '';
-   outputDocdev = "out";
- 
-   enableParallelInstalling = true;
+I've realized that if I changed where `disable-git.patch` inserts the `return`, `cmake-include.patch` can be removed entirely.
+
+`disable-git.patch` will probably be necessary for as long as ollama's build script (`go generate ./...`) is used, as opposed to using a completely custom build process in nix.
+
+Everything using `preparePatch` should just be kept in sync with the contents of `ollama/llm/patches/`, to replicate the behavior disabled by `disable-git.patch`, but without relying on `git`.
+
+Thank you for your thorough feedback, I do appreciate it! I'm not sure if my changes were sufficient, so any further suggestions are also helpful.

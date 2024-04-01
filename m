@@ -1,49 +1,54 @@
-From: "gungun974" <gungun974@users.noreply.github.com>
+From: "Gungun974" <xfelix974@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-matchtag: init at 2022-06-24
-Date: Mon, 01 Apr 2024 07:50:59 +0000
-Message-ID: <300636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-matchtag: init at 2022-06-24
+Date: Mon, 01 Apr 2024 07:51:00 +0000
+Message-ID: <300636.patch.1f7af9aada94@nixpkgs.nixlore.dev>
+In-Reply-To: <300636@nixpkgs.nixlore.dev>
+References: <300636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300636/commits/1f7af9aada9410833a5af5e6b80f4f3c9b881aad
 X-GitHub-Login: gungun974
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add vim plugin [vim-matchtag](https://github.com/leafOfTree/vim-matchtag).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300636
-base-commit: e4f8408450ee1deeed77bd89d404f68514006e42
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 380a689d3a44..fa0870a5d8f2 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -14018,6 +14018,18 @@ final: prev:
+     meta.homepage = "https://github.com/mzlogin/vim-markdown-toc/";
+   };
+ 
++  vim-matchtag = buildVimPlugin {
++    pname = "vim-matchtag";
++    version = "2022-06-24";
++    src = fetchFromGitHub {
++      owner = "leafOfTree";
++      repo = "vim-matchtag";
++      rev = "54357c00979e07d86aa12b383ddd1d6a7fbda2c2";
++      sha256 = "01ar9qma2glb6wyhpafnwpf1f63v9i417hx1dzck1gi4fcz1pfqa";
++    };
++    meta.homepage = "https://github.com/leafOfTree/vim-matchtag/";
++  };
++
+   vim-matchup = buildVimPlugin {
+     pname = "vim-matchup";
+     version = "2024-02-24";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index a63adaaea340..a995be89d4bc 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1181,6 +1181,7 @@ https://github.com/Yilin-Yang/vim-markbar/,,
+ https://github.com/preservim/vim-markdown/,,
+ https://github.com/euclio/vim-markdown-composer/,,
+ https://github.com/mzlogin/vim-markdown-toc/,,
++https://github.com/leafOfTree/vim-matchtag/,HEAD,
+ https://github.com/andymass/vim-matchup/,,
+ https://github.com/aquach/vim-mediawiki-editor/,HEAD,
+ https://github.com/samoshkin/vim-mergetool/,,

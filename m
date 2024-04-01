@@ -1,23 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] musescore: set meta.platforms, fix typo
-Date: Mon, 01 Apr 2024 09:08:06 +0000
-Message-ID: <300553.r1970950433@nixpkgs.nixlore.dev>
-In-Reply-To: <300553@nixpkgs.nixlore.dev>
-References: <300553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xz-sourceEquivalence: init
+Date: Mon, 01 Apr 2024 09:57:30 +0000
+Message-ID: <300542.rc1546174736@nixpkgs.nixlore.dev>
+In-Reply-To: <300542.rc1545960284@nixpkgs.nixlore.dev>
+References: <300542@nixpkgs.nixlore.dev> <300542.rc1545960284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300553#pullrequestreview-1970950433
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300542#discussion_r1546174736
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fixes! TBH it would be nice to split this into commits:
+> diff --git a/pkgs/build-support/testers/sourceEquivalence/tester.nix b/pkgs/build-support/testers/sourceEquivalence/tester.nix
+> @@ -0,0 +1,14 @@
+> [...]
+> +}:
+> +
+> +runCommand testName {
+> +} ''
+> +  touch "$out"
+> +  mkdir -p tested/
+> +  tar xvf ${src} -C tested/ &>/dev/null
+> +  diff --brief --recursive --new-file --unified ${gitSource} tested/xz-5.6.1
 
-```
-musescore: remove unused `fetchpatch`
-musescore: fix typo in Darwin `postInstall`
-musescore: set meta.platforms
-```
-
-And actually the later seems unnecessary to me, as this is pretty much the default, especially for GUI packages. Even if it would have been necessary, perhaps `platforms.unix` is better.
+I thought that it being a WIP would make it clear it's a WIP.

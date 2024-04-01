@@ -1,15 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "andersrh" <andersrh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nfsd: settings for /etc/nfs.conf
-Date: Mon, 01 Apr 2024 16:15:10 +0000
-Message-ID: <298068.merged.1711988110@nixpkgs.nixlore.dev>
-In-Reply-To: <298068@nixpkgs.nixlore.dev>
-References: <298068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] github-desktop 3.3.6 -> 3.3.12
+Date: Mon, 01 Apr 2024 18:16:20 +0000
+Message-ID: <298087.c2030283287@nixpkgs.nixlore.dev>
+In-Reply-To: <298087@nixpkgs.nixlore.dev>
+References: <298087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298068
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298087#issuecomment-2030283287
+X-GitHub-Login: andersrh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4719710f097f80338274abbb011a8c6223478d8.
+> I pushed some changes, I hope it's easy to understand what I did. Feel free to test the PR as soon as you have the chance so I can merge it. I tested it myself, works fine.
+
+Hi. yes I checked your changes and I understand it :-) thank you so much.
+
+I can confirm that it's also working for me on Fedora.

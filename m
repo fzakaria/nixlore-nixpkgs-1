@@ -1,54 +1,51 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome.mutter: Add upstream-patch for wayland window-resizing issue
-Date: Mon, 01 Apr 2024 07:46:03 +0000
-Message-ID: <300634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome.mutter: Add upstream-patch for wayland window-resizing issue
+Date: Mon, 01 Apr 2024 07:46:04 +0000
+Message-ID: <300634.patch.3e7cacf8c134@nixpkgs.nixlore.dev>
+In-Reply-To: <300634@nixpkgs.nixlore.dev>
+References: <300634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300634/commits/3e7cacf8c134fbec5c151a862f64fab0a556f914
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes issue that maximized windows are resized/moved after unlock (gdm)/suspend/dock/undock
+Fixes issue that maximized windows are resized/moved after unlock
+(gdm)/suspend/dock/undock
 
 Upstream issue: https://gitlab.gnome.org/GNOME/mutter/-/issues/1627
 Upstream MR: https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3601
-
-Should be included in v46-release
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome/core/mutter/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300634
-base-commit: e7de14ea98fe984aa73a5a6b2f540ca817471106
+diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
+index 570d954766a0..cc4b6b66a258 100644
+--- a/pkgs/desktops/gnome/core/mutter/default.nix
++++ b/pkgs/desktops/gnome/core/mutter/default.nix
+@@ -63,6 +63,7 @@
+ , graphene
+ , wayland
+ , wayland-protocols
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -76,6 +77,15 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-UcMyS4qXX5luWsaTqzhWPElubxQubNM1e0lQ0lAzSHQ=";
+   };
+ 
++  patches = [
++    # Workaround until v46.0 (merged) for https://gitlab.gnome.org/GNOME/mutter/-/issues/1627
++    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/3601
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/35335e65af75a58c8ca7f2bb3a325884155b34b1.patch";
++      hash = "sha256-PWQpGPdrVRyu2X/+QyFk0LfxIR3tm/UKgebeIOkZT1c=";
++    })
++  ];
++
+   mesonFlags = [
+     "-Degl_device=true"
+     "-Dinstalled_tests=false" # TODO: enable these

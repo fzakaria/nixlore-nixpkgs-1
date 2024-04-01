@@ -1,19 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
-Date: Mon, 01 Apr 2024 16:14:54 +0000
-Message-ID: <300051.c2030078101@nixpkgs.nixlore.dev>
-In-Reply-To: <300051@nixpkgs.nixlore.dev>
-References: <300051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libtoxcore: 0.2.18 -> 0.2.19
+Date: Mon, 01 Apr 2024 16:41:48 +0000
+Message-ID: <299633.r1971683937@nixpkgs.nixlore.dev>
+In-Reply-To: <299633@nixpkgs.nixlore.dev>
+References: <299633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#issuecomment-2030078101
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299633#pullrequestreview-1971683937
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small observation: You might need to patch part of VDHCoApp code if it is built for darwin, this line specifically:
-
-https://github.com/aclap-dev/vdhcoapp/blob/0b40d3e101c429fdae4e02ba1f593c2416b51eff/app/src/native-autoinstall.js#L34
-
-Now, I only see `obb` as a package that contains it, but it is marked as broken. You could limit the platforms to only Linux for the moment.
+Why has `meta.platforms` been removed? There is now the label `8.has: clean-up`, Hydra won't build this on aarch64-linux.

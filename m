@@ -1,19 +1,31 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/28] Add network library
-Date: Mon, 01 Apr 2024 18:23:56 +0000
-Message-ID: <299409.rc1546676995@nixpkgs.nixlore.dev>
-In-Reply-To: <299409.patch.e1f9b0114eaf@nixpkgs.nixlore.dev>
-References: <299409@nixpkgs.nixlore.dev> <299409.patch.e1f9b0114eaf@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 18:25:10 +0000
+Message-ID: <299409.rc1546679977@nixpkgs.nixlore.dev>
+In-Reply-To: <299409.patch.c27b3d670716@nixpkgs.nixlore.dev>
+References: <299409@nixpkgs.nixlore.dev> <299409.patch.c27b3d670716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409#discussion_r1546676995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409#discussion_r1546679977
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/test-with-nix.nix b/lib/tests/test-with-nix.nix
+> diff --git a/lib/network/internal.nix b/lib/network/internal.nix
+> @@ -0,0 +1,203 @@
+> [...]
+> +      ```
+> +
+> +      # Arguments
+> +
+> +      - [address] An IPv4 address.
+> +      - [prefixLength] A prefix length.
+> +    */
+> +    _makeIPv4 = address: prefixLength: {
 
-Not a big fan of the reformat, but now is actually a pretty good time to get one in, you/others care to do so. "Now" being more _before_ than _after_ a release branch-off.
+This seems a bit more descriptive, but also drop the suffix to be consistent with the other functions.
 
-Could you do the reformat in a separate commit and perhaps make it the first one?
+```suggestion
+    _parse = address: prefixLength: {
+```

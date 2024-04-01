@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cariddi: 1.3.2 -> 1.3.3
-Date: Mon, 01 Apr 2024 13:07:50 +0000
-Message-ID: <300685.patch.24fca30f79c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cariddi: refactor
+Date: Mon, 01 Apr 2024 13:07:51 +0000
+Message-ID: <300685.patch.9f0338a909c9@nixpkgs.nixlore.dev>
 In-Reply-To: <300685@nixpkgs.nixlore.dev>
 References: <300685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300685/commits/24fca30f79c4f8c8170f0faa749629499879a2d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300685/commits/9f0338a909c90f9363822bf3a3e24d8bff17beb8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/cariddi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/cariddi/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/cariddi/default.nix b/pkgs/tools/security/cariddi/default.nix
-index 76a81a85431e..6f628cfbeea0 100644
+index 6f628cfbeea0..7773e66a8e6b 100644
 --- a/pkgs/tools/security/cariddi/default.nix
 +++ b/pkgs/tools/security/cariddi/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "cariddi";
--  version = "1.3.2";
-+  version = "1.3.3";
+@@ -9,19 +9,24 @@ buildGoModule rec {
  
    src = fetchFromGitHub {
      owner = "edoardottt";
-     repo = pname;
+-    repo = pname;
++    repo = "cariddi";
      rev = "refs/tags/v${version}";
--    hash = "sha256-oM4A4chSBTiCMr3bW0AvjAFlyuqvKKKY2Ji4PYRsUqA=";
-+    hash = "sha256-nApgsvHSMWmgJWyvdtBdrGt9v8YSwWiGnmrDS8vVvDw=";
+     hash = "sha256-nApgsvHSMWmgJWyvdtBdrGt9v8YSwWiGnmrDS8vVvDw=";
    };
  
--  vendorHash = "sha256-EeoJssX/OkIJKltANfvMirvDVmVVIe9hDj+rThKpd10=";
-+  vendorHash = "sha256-GgJyYDnlaFybf3Gu1gVcA12HkA0yUIjYEFj0G83GVGQ=";
+   vendorHash = "sha256-GgJyYDnlaFybf3Gu1gVcA12HkA0yUIjYEFj0G83GVGQ=";
  
++  ldflags = [
++    "-w"
++    "-s"
++  ];
++
    meta = with lib; {
      description = "Crawler for URLs and endpoints";
+-    mainProgram = "cariddi";
+     homepage = "https://github.com/edoardottt/cariddi";
+     changelog = "https://github.com/edoardottt/cariddi/releases/tag/v${version}";
+     license = with licenses; [ gpl3Plus ];
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "cariddi";
+   };
+ }

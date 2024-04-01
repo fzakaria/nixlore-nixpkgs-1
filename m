@@ -1,15 +1,19 @@
-From: "deemp" <deemp@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] refactor: simplify overriding submodule name
-Date: Mon, 01 Apr 2024 14:01:54 +0000
-Message-ID: <294015.closed.1711980114@nixpkgs.nixlore.dev>
-In-Reply-To: <294015@nixpkgs.nixlore.dev>
-References: <294015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] postgresql: more cleanup
+Date: Mon, 01 Apr 2024 23:33:23 +0000
+Message-ID: <293996.r1972343987@nixpkgs.nixlore.dev>
+In-Reply-To: <293996@nixpkgs.nixlore.dev>
+References: <293996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294015
-X-GitHub-Login: deemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293996#pullrequestreview-1972343987
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM. Great work, thanks a lot!
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

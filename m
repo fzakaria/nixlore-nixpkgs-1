@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aliza: init at 1.9.7
-Date: Sat, 30 Mar 2024 00:49:34 +0000
-Message-ID: <285657.rc1544983382@nixpkgs.nixlore.dev>
-In-Reply-To: <285657.rc1478610182@nixpkgs.nixlore.dev>
-References: <285657@nixpkgs.nixlore.dev> <285657.rc1478610182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] retdec: 3.2 -> 5.0
+Date: Mon, 01 Apr 2024 01:34:53 +0000
+Message-ID: <285950.rc1545885560@nixpkgs.nixlore.dev>
+In-Reply-To: <285950.patch.c099d6661bd6@nixpkgs.nixlore.dev>
+References: <285950@nixpkgs.nixlore.dev> <285950.patch.c099d6661bd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285657#discussion_r1544983382
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285950#discussion_r1545885560
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/medicine/aliza/default.nix b/pkgs/applications/science/medicine/aliza/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/development/tools/analysis/retdec/default.nix b/pkgs/development/tools/analysis/retdec/default.nix
+> @@ -159,64 +160,66 @@ in stdenv.mkDerivation rec {
 > [...]
-> +    qtbase
-> +  ];
+> +        --replace-fail '$'{GMOCK_MAIN_LIB} "GTest::gmock_main"
 > +
-> +  cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE:STRING=Release"
-> +    "-DALIZA_QT_VERSION:STRING=5"
-> +    "-DITK_DIR:STRING=${itk}"
-> +    "-DMDCM_USE_SYSTEM_ZLIB:BOOL=ON"
+> +      # without git history, there is no chance these tests will pass.
+> +      substituteInPlace tests/utils/version_tests.cpp \
+> +        --replace-quiet VersionTests DISABLED_VersionTests
+> +
+> +      substituteInPlace scripts/retdec-utils.py \
+> +        --replace-warn /usr/bin/time ${time} \
 
-... why not?
+any reason not to use `--replace-fail` here ?

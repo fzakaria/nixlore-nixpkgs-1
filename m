@@ -1,15 +1,27 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iscc: init at 6.2.2
-Date: Mon, 01 Apr 2024 17:30:07 +0000
-Message-ID: <300740.c2030209197@nixpkgs.nixlore.dev>
-In-Reply-To: <300740@nixpkgs.nixlore.dev>
-References: <300740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clpm: remove at 0.4.1
+Date: Mon, 01 Apr 2024 17:44:49 +0000
+Message-ID: <300732.rc1546639609@nixpkgs.nixlore.dev>
+In-Reply-To: <300732.patch.ab48a1b5953a@nixpkgs.nixlore.dev>
+References: <300732@nixpkgs.nixlore.dev> <300732.patch.ab48a1b5953a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300740#issuecomment-2030209197
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300732#discussion_r1546639609
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin
+> diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
+> @@ -19,11 +19,6 @@
+> [...]
+>  let
+>    versionMap = {
+> -    # Only kept around for BCLM. Remove once unneeded there.
+> -    "2.1.9" = {
+> -      sha256 = "189gjqzdz10xh3ybiy4ch1r98bsmkcb4hpnrmggd4y2g5kqnyx4y";
+> -    };
+> -
+>      "2.4.2" = {
+
+love it. Can also set coreCompression to `true` and markRegionGC to `true` in default args.

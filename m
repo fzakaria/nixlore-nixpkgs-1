@@ -1,23 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pwvucontrol: 0.2 -> 0.3.1
-Date: Mon, 01 Apr 2024 09:30:55 +0000
-Message-ID: <297581.r1970979238@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 14:52:52 +0000
+Message-ID: <297581.merged.1711983172@nixpkgs.nixlore.dev>
 In-Reply-To: <297581@nixpkgs.nixlore.dev>
 References: <297581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297581#pullrequestreview-1970979238
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297581
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, built and tested on linux-x86_64 in the following aspects:
-- playbacks
-- outputs
-- volume
-- integration with wireplumber-0.5.0 that is installed on my system
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into master as 897c8e597670a0ceaaea8171e7cd673c9775ecc0.

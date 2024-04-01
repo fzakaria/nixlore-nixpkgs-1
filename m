@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] badwolf: 1.2.2 -> 1.3.0
-Date: Mon, 01 Apr 2024 17:13:24 +0000
-Message-ID: <300739.rc1546609256@nixpkgs.nixlore.dev>
-In-Reply-To: <300739.patch.eb373d0539ab@nixpkgs.nixlore.dev>
-References: <300739@nixpkgs.nixlore.dev> <300739.patch.eb373d0539ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove `maintainers/scripts/mdize-module.sh`
+Date: Mon, 01 Apr 2024 17:17:00 +0000
+Message-ID: <300736.merged.1711991820@nixpkgs.nixlore.dev>
+In-Reply-To: <300736@nixpkgs.nixlore.dev>
+References: <300736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300739#discussion_r1546609256
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300736
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/badwolf/default.nix b/pkgs/applications/networking/browsers/badwolf/default.nix
-> @@ -1,39 +1,48 @@
-> [...]
-> -  version = "1.2.2";
-> +  version = "1.3.0";
->  
-> -  src = fetchgit {
-> -    url = "git://hacktivis.me/git/badwolf.git";
-> -    rev = "v${version}";
-> -    hash = "sha256-HfAsq6z+1kqMAsNxJjWJx9nd2cbv0XN4KRS8cYuhOsQ=";
-> +  src = fetchurl {
-
-Why switch from fetchgit to fetchurl?
+Merged into master as 8fd2fb6add0481a49cf54f5db41de3a6ea8e2359.

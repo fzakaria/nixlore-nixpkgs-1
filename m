@@ -1,16 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Fix `repl` with a relative flake path
-Date: Mon, 01 Apr 2024 18:52:50 +0000
-Message-ID: <300335.c2030354283@nixpkgs.nixlore.dev>
-In-Reply-To: <300335@nixpkgs.nixlore.dev>
-References: <300335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: use pkgs.autoAddDriverRunpath
+Date: Mon, 01 Apr 2024 18:53:52 +0000
+Message-ID: <300287.r1971914961@nixpkgs.nixlore.dev>
+In-Reply-To: <300287@nixpkgs.nixlore.dev>
+References: <300287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300335#issuecomment-2030354283
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300287#pullrequestreview-1971914961
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd prefer an extra test case, so that we don't lose coverage for absolute paths.
-It can be quite a bit shorter. It'd be ok to check that the config is loaded (e.g. the hostname), and then assume that the rest follows the already tested code path.
+Approved.
+
+LGTM, tested working same as before with AMD+Wayland -- don't have NVIDIA to test `cudaSupport` specifically though.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>

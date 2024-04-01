@@ -1,91 +1,134 @@
 From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sysdig: 0.35.3 -> 0.36.0
-Date: Mon, 01 Apr 2024 07:26:15 +0000
-Message-ID: <300630.patch.b6e65a161aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sysdig: fix formattig
+Date: Mon, 01 Apr 2024 07:26:16 +0000
+Message-ID: <300630.patch.50625bd0fb68@nixpkgs.nixlore.dev>
 In-Reply-To: <300630@nixpkgs.nixlore.dev>
 References: <300630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300630/commits/b6e65a161aeb63b48fca1752e5b53c2def379c06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300630/commits/50625bd0fb68aba3fc2187373ebba8eea2939562
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/sysdig/default.nix | 30 ++++++++++++++---------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ pkgs/os-specific/linux/sysdig/default.nix | 83 +++++++++++------------
+ 1 file changed, 41 insertions(+), 42 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-index 302404b38e12..97122a6388a3 100644
+index 97122a6388a3..08d11e3674ec 100644
 --- a/pkgs/os-specific/linux/sysdig/default.nix
 +++ b/pkgs/os-specific/linux/sysdig/default.nix
-@@ -4,35 +4,34 @@
- }:
+@@ -1,7 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, cmake, kernel, installShellFiles, pkg-config
+-, luajit, ncurses, perl, jsoncpp, openssl, curl, jq, gcc, elfutils, tbb, protobuf, grpc
+-, yaml-cpp, nlohmann_json, re2, zstd, uthash
+-}:
++, luajit, ncurses, perl, jsoncpp, openssl, curl, jq, gcc, elfutils, tbb
++, protobuf, grpc, yaml-cpp, nlohmann_json, re2, zstd, uthash }:
  
  let
--  # Compare with https://github.com/draios/sysdig/blob/0.35.1/cmake/modules/falcosecurity-libs.cmake
--  libsRev = "0.14.2";
--  libsHash = "sha256-sWrniRB/vQd1BZnsiz+wLHugrF3LhuAr9e9gDMavLoo=";
-+  # Compare with https://github.com/draios/sysdig/blob/0.36.0/cmake/modules/falcosecurity-libs.cmake
-+  libsRev = "0.15.1";
-+  libsHash = "sha256-CsKa5ybRj7Mjb71xNwd8FtDprOMfpJMrm3mvkeqZE3o=";
+   # Compare with https://github.com/draios/sysdig/blob/0.36.0/cmake/modules/falcosecurity-libs.cmake
+@@ -57,12 +56,14 @@ in stdenv.mkDerivation rec {
+   hardeningDisable = [ "pic" ];
  
--  # Compare with https://github.com/falcosecurity/libs/blob/0.14.2/cmake/modules/valijson.cmake
-+  # Compare with https://github.com/falcosecurity/libs/blob/0.15.1/cmake/modules/valijson.cmake
-   valijson = fetchFromGitHub {
-     owner = "tristanpenman";
-     repo = "valijson";
--    rev = "v0.6";
--    hash = "sha256-ZD19Q2MxMQd3yEKbY90GFCrerie5/jzgO8do4JQDoKM=";
-+    rev = "v1.0.2";
-+    hash = "sha256-wvFdjsDtKH7CpbEpQjzWtLC4RVOU9+D2rSK0Xo1cJqo=";
-   };
+   postUnpack = ''
+-    cp -r ${fetchFromGitHub {
+-      owner = "falcosecurity";
+-      repo = "libs";
+-      rev = libsRev;
+-      hash = libsHash;
+-    }} libs
++    cp -r ${
++      fetchFromGitHub {
++        owner = "falcosecurity";
++        repo = "libs";
++        rev = libsRev;
++        hash = libsHash;
++      }
++    } libs
+     chmod -R +w libs
  
--  # https://github.com/draios/sysdig/blob/0.35.1/cmake/modules/driver.cmake
-+  # https://github.com/draios/sysdig/blob/0.36.0/cmake/modules/driver.cmake
-   driver = fetchFromGitHub {
-     owner = "falcosecurity";
-     repo = "libs";
-     rev = "7.0.0+driver";
-     hash = "sha256-kXqvfM7HbGh2wEGaO4KBkFDW+m5gpOShJZKJLu9McKk=";
-   };
--in
--stdenv.mkDerivation rec {
-+in stdenv.mkDerivation rec {
-   pname = "sysdig";
--  version = "0.35.3";
-+  version = "0.36.0";
+     substituteInPlace libs/userspace/libscap/libscap.pc.in libs/userspace/libsinsp/libsinsp.pc.in \
+@@ -97,10 +98,10 @@ in stdenv.mkDerivation rec {
+   ] ++ lib.optional (kernel == null) "-DBUILD_DRIVER=OFF";
  
-   src = fetchFromGitHub {
-     owner = "draios";
-     repo = "sysdig";
-     rev = version;
--    hash = "sha256-wvCnWzQbkkM8qEG93li22P67WX1bGX9orTk+2vsBHZY=";
-+    hash = "sha256-EQnmtxByTsSawQPFmTe2pBMcv5rFaNtST+2KXZSFuoo=";
-   };
+   env.NIX_CFLAGS_COMPILE =
+-   # needed since luajit-2.1.0-beta3
+-   "-DluaL_reg=luaL_Reg -DluaL_getn(L,i)=((int)lua_objlen(L,i)) " +
+-   # fix compiler warnings been treated as errors
+-   "-Wno-error";
++    # needed since luajit-2.1.0-beta3
++    "-DluaL_reg=luaL_Reg -DluaL_getn(L,i)=((int)lua_objlen(L,i)) " +
++    # fix compiler warnings been treated as errors
++    "-Wno-error";
  
-   nativeBuildInputs = [ cmake perl installShellFiles pkg-config ];
-@@ -72,6 +71,13 @@ stdenv.mkDerivation rec {
+   preConfigure = ''
+     if ! grep -q "${libsRev}" cmake/modules/falcosecurity-libs.cmake; then
+@@ -113,38 +114,36 @@ in stdenv.mkDerivation rec {
+     export KERNELDIR="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   '';
  
-     cp -r ${driver} driver-src
-     chmod -R +w driver-src
-+
-+    # Hacky but needed until https://github.com/draios/sysdig/issues/2077 is resolved for kernel >= 6.8 as strlcpy got removed and build fails
-+    ${lib.optionalString
-+    (kernel != null && lib.versionAtLeast kernel.version "6.8") ''
-+      substituteInPlace libs/driver/ppm_events.c driver-src/driver/ppm_events.c --replace-fail "strlcpy" "strscpy"
-+    ''}
-+
-     cmakeFlagsArray+=(
-       "-DFALCOSECURITY_LIBS_SOURCE_DIR=$(pwd)/libs"
-       "-DDRIVER_SOURCE_DIR=$(pwd)/driver-src/driver"
-@@ -139,7 +145,7 @@ stdenv.mkDerivation rec {
+-  postInstall =
+-    ''
+-      # Fix the bash completion location
+-      installShellCompletion --bash $out/etc/bash_completion.d/sysdig
+-      rm $out/etc/bash_completion.d/sysdig
+-      rmdir $out/etc/bash_completion.d
+-      rmdir $out/etc
+-    ''
+-    + lib.optionalString (kernel != null) ''
+-      make install_driver
+-      kernel_dev=${kernel.dev}
+-      kernel_dev=''${kernel_dev#${builtins.storeDir}/}
+-      kernel_dev=''${kernel_dev%%-linux*dev*}
+-      if test -f "$out/lib/modules/${kernel.modDirVersion}/extra/scap.ko"; then
+-          sed -i "s#$kernel_dev#................................#g" $out/lib/modules/${kernel.modDirVersion}/extra/scap.ko
+-      else
+-          for i in $out/lib/modules/${kernel.modDirVersion}/{extra,updates}/scap.ko.xz; do
+-            if test -f "$i"; then
+-              xz -d $i
+-              sed -i "s#$kernel_dev#................................#g" ''${i%.xz}
+-              xz -9 ''${i%.xz}
+-            fi
+-          done
+-      fi
+-    '';
+-
++  postInstall = ''
++    # Fix the bash completion location
++    installShellCompletion --bash $out/etc/bash_completion.d/sysdig
++    rm $out/etc/bash_completion.d/sysdig
++    rmdir $out/etc/bash_completion.d
++    rmdir $out/etc
++  '' + lib.optionalString (kernel != null) ''
++    make install_driver
++    kernel_dev=${kernel.dev}
++    kernel_dev=''${kernel_dev#${builtins.storeDir}/}
++    kernel_dev=''${kernel_dev%%-linux*dev*}
++    if test -f "$out/lib/modules/${kernel.modDirVersion}/extra/scap.ko"; then
++        sed -i "s#$kernel_dev#................................#g" $out/lib/modules/${kernel.modDirVersion}/extra/scap.ko
++    else
++        for i in $out/lib/modules/${kernel.modDirVersion}/{extra,updates}/scap.ko.xz; do
++          if test -f "$i"; then
++            xz -d $i
++            sed -i "s#$kernel_dev#................................#g" ''${i%.xz}
++            xz -9 ''${i%.xz}
++          fi
++        done
++    fi
++  '';
+ 
+   meta = with lib; {
+-    description = "A tracepoint-based system tracing tool for Linux (with clients for other OSes)";
++    description =
++      "A tracepoint-based system tracing tool for Linux (with clients for other OSes)";
      license = with licenses; [ asl20 gpl2 mit ];
-     maintainers = [maintainers.raskin];
-     platforms = ["x86_64-linux"] ++ platforms.darwin;
--    broken = kernel != null && versionOlder kernel.version "4.14";
-+    broken = kernel != null && ((versionOlder kernel.version "4.14") || (kernel.isHardened && lib.lists.findSingle (x: x == kernel.version) false true [ "4.19" "5.4" "lqx" ]));
+-    maintainers = [maintainers.raskin];
+-    platforms = ["x86_64-linux"] ++ platforms.darwin;
++    maintainers = [ maintainers.raskin ];
++    platforms = [ "x86_64-linux" ] ++ platforms.darwin;
+     broken = kernel != null && ((versionOlder kernel.version "4.14") || (kernel.isHardened && lib.lists.findSingle (x: x == kernel.version) false true [ "4.19" "5.4" "lqx" ]));
      homepage = "https://sysdig.com/opensource/";
      downloadPage = "https://github.com/draios/sysdig/releases";
-   };

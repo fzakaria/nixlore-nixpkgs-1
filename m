@@ -1,44 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ockam: 0.118.0 -> 0.119.0
+Subject: [PATCH 1/1] lf: 31 -> 32
 Date: Mon, 01 Apr 2024 01:10:27 +0000
-Message-ID: <300590.patch.62e885a40134@nixpkgs.nixlore.dev>
-In-Reply-To: <300590@nixpkgs.nixlore.dev>
-References: <300590@nixpkgs.nixlore.dev>
+Message-ID: <300591.patch.ef1dba90995d@nixpkgs.nixlore.dev>
+In-Reply-To: <300591@nixpkgs.nixlore.dev>
+References: <300591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300590/commits/62e885a4013446453b10fd7780eba4337f6f42e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300591/commits/ef1dba90995d42ba90ea259b871eb6edfd5eb6e5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/ockam/default.nix | 6 +++---
+ pkgs/applications/file-managers/lf/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/ockam/default.nix b/pkgs/tools/networking/ockam/default.nix
-index 5596844451f4..002fc0c89977 100644
---- a/pkgs/tools/networking/ockam/default.nix
-+++ b/pkgs/tools/networking/ockam/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/applications/file-managers/lf/default.nix b/pkgs/applications/file-managers/lf/default.nix
+index 1f2b8b908928..20f91b9518a9 100644
+--- a/pkgs/applications/file-managers/lf/default.nix
++++ b/pkgs/applications/file-managers/lf/default.nix
+@@ -7,16 +7,16 @@
  
- let
-   pname = "ockam";
--  version = "0.118.0";
-+  version = "0.119.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage {
-     owner = "build-trust";
-     repo = pname;
-     rev = "ockam_v${version}";
--    sha256 = "sha256-cH32moDRBIl5zbXAQNbltwPGcfeNlCBAlAa/iL0gG7c=";
-+    hash = "sha256-gZBlh8Rg6lChcvTBRzPDIQk2wEJep/3Hei9xaIi8cZo=";
+ buildGoModule rec {
+   pname = "lf";
+-  version = "31";
++  version = "32";
+ 
+   src = fetchFromGitHub {
+     owner = "gokcehan";
+     repo = "lf";
+     rev = "r${version}";
+-    hash = "sha256-Tuk/4R/gGtSY+4M/+OhQCbhXftZGoxZ0SeLIwYjTLA4=";
++    hash = "sha256-rFK1M15NcshVY2vtXcMWZhB9Rd/DRC8JyKE5u4wjh2I=";
    };
  
--  cargoHash = "sha256-bgB1AYjDvpIsHKQUyRlPZHXKo3egmPdCBioCuDYPTaI=";
-+  cargoHash = "sha256-0WzX6WsgUWGsToIX3cbiax4crhTbYuWI6EIF2xQWTxU=";
-   nativeBuildInputs = [ git pkg-config ];
-   buildInputs = [ openssl dbus ]
-     ++ lib.optionals stdenv.isDarwin [ Security ];
+-  vendorHash = "sha256-PVvHrXfMN6ZSWqd5GJ08VaeKaHrFsz6FKdDoe0tk2BE=";
++  vendorHash = "sha256-r1Kq6CYGNbxTTue3sb3CKMsWZJDzX2dKX7QHQ73nZ8g=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

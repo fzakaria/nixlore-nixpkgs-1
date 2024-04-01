@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.testcontainers: 4.2.0 -> 4.3.0
-Date: Mon, 01 Apr 2024 12:10:26 +0000
-Message-ID: <300668.c2029662759@nixpkgs.nixlore.dev>
-In-Reply-To: <300668@nixpkgs.nixlore.dev>
-References: <300668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kwin & plasma-mobile: 6.0.3 -> 6.0.3.1
+Date: Mon, 01 Apr 2024 12:12:48 +0000
+Message-ID: <300667.merged.1711973568@nixpkgs.nixlore.dev>
+In-Reply-To: <300667@nixpkgs.nixlore.dev>
+References: <300667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300668#issuecomment-2029662759
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300667
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300668` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python311Packages.apache-beam
-- python311Packages.apache-beam.dist
-
-  4 packages built:
-
-- python311Packages.testcontainers
-- python311Packages.testcontainers.dist
-- python312Packages.testcontainers
-- python312Packages.testcontainers.dist
+Merged into master as 8503ed05855393bcd09ab638a96a116dbccaf786.

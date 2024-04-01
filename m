@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.jackalope: fixed build
-Date: Mon, 01 Apr 2024 21:37:29 +0000
-Message-ID: <300205.merged.1712007449@nixpkgs.nixlore.dev>
-In-Reply-To: <300205@nixpkgs.nixlore.dev>
-References: <300205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ucx: use pkgs.autoAddDriverRunpath
+Date: Mon, 01 Apr 2024 21:38:19 +0000
+Message-ID: <300293.merged.1712007499@nixpkgs.nixlore.dev>
+In-Reply-To: <300293@nixpkgs.nixlore.dev>
+References: <300293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300205
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300293
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as ecab842d557f84e30d873a353d9234dd2f7cdebf.
+Merged into master as 8b1d5260c4400530ad39005bcea76e932e4cf3a3.

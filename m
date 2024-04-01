@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-lib: fix restart/reloadTriggers when passing paths
-Date: Mon, 01 Apr 2024 15:22:30 +0000
-Message-ID: <298983.c2029943656@nixpkgs.nixlore.dev>
-In-Reply-To: <298983@nixpkgs.nixlore.dev>
-References: <298983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: Add localRootDir to ReadWritePaths
+Date: Mon, 01 Apr 2024 16:26:44 +0000
+Message-ID: <298892.r1971655704@nixpkgs.nixlore.dev>
+In-Reply-To: <298892@nixpkgs.nixlore.dev>
+References: <298892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298983#issuecomment-2029943656
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298892#pullrequestreview-1971655704
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with the argumentation. Please still add a little entry to the release notes, explaining the change, just in case someone was using this (wrongly).
+Approved.
+
+Reviewed-by: yrd <yrd@users.noreply.github.com>

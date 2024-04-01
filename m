@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irpf: 2023-1.5 -> 2024-1.0
-Date: Mon, 01 Apr 2024 02:44:09 +0000
-Message-ID: <297188.merged.1711939449@nixpkgs.nixlore.dev>
-In-Reply-To: <297188@nixpkgs.nixlore.dev>
-References: <297188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] st: 0.9 -> 0.9.1
+Date: Mon, 01 Apr 2024 08:06:12 +0000
+Message-ID: <297472.merged.1711958772@nixpkgs.nixlore.dev>
+In-Reply-To: <297472@nixpkgs.nixlore.dev>
+References: <297472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297188
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297472
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 292a4d8fa11907f90eb2e9730b8cf2414f03bf58.
+Merged into master as 9078780158b1a7364735c133eb8cb5d6276d7ccf.

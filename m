@@ -1,49 +1,195 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] local-ai: fix missing libs for piper backend
-Date: Mon, 01 Apr 2024 11:34:31 +0000
-Message-ID: <300665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] local-ai: fix missing libs for piper backend
+Date: Mon, 01 Apr 2024 11:34:32 +0000
+Message-ID: <300665.patch.72450f071cdf@nixpkgs.nixlore.dev>
+In-Reply-To: <300665@nixpkgs.nixlore.dev>
+References: <300665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300665/commits/72450f071cdf4854b3fe76c931ab66b7a3c636f3
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix missing libs for piper backend and added NixOS test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/local-ai/package.nix | 119 +++++++++++++++++++++++----
+ 1 file changed, 103 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300665
-base-commit: 8bea75f6bdceecb9a349e7425ae2ca5c91c01b9c
+diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
+index 7d469c290e28..f81a9649fd7d 100644
+--- a/pkgs/by-name/lo/local-ai/package.nix
++++ b/pkgs/by-name/lo/local-ai/package.nix
+@@ -47,6 +47,12 @@
+ , sonic
+ , spdlog
+ , fmt
++, espeak-ng
++, piper-tts
++
++  # tests
++, fetchzip
++, writeText
+ }:
+ let
+   BUILD_TYPE =
+@@ -148,6 +154,55 @@ let
+     '';
+   };
+ 
++  espeak-ng' = espeak-ng.overrideAttrs (self: {
++    name = "espeak-ng'";
++    inherit (go-piper) src;
++    sourceRoot = "source/espeak";
++    patches = [ ];
++    nativeBuildInputs = [ cmake ];
++    cmakeFlags = (self.cmakeFlags or [ ]) ++ [
++      # -DCMAKE_C_FLAGS="-D_FILE_OFFSET_BITS=64"
++      (lib.cmakeBool "BUILD_SHARED_LIBS" true)
++      (lib.cmakeBool "USE_ASYNC" false)
++      (lib.cmakeBool "USE_MBROLA" false)
++      (lib.cmakeBool "USE_LIBPCAUDIO" false)
++      (lib.cmakeBool "USE_KLATT" false)
++      (lib.cmakeBool "USE_SPEECHPLAYER" false)
++      (lib.cmakeBool "USE_LIBSONIC" false)
++      (lib.cmakeBool "CMAKE_POSITION_INDEPENDENT_CODE" true)
++    ];
++    preConfigure = null;
++    postInstall = null;
++  });
++
++  piper-phonemize = stdenv.mkDerivation {
++    name = "piper-phonemize";
++    inherit (go-piper) src;
++    sourceRoot = "source/piper-phonemize";
++    buildInputs = [ espeak-ng' onnxruntime ];
++    nativeBuildInputs = [ cmake pkg-config ];
++    cmakeFlags = [
++      (lib.cmakeFeature "ONNXRUNTIME_DIR" "${onnxruntime.dev}")
++      (lib.cmakeFeature "ESPEAK_NG_DIR" "${espeak-ng'}")
++    ];
++    passthru.espeak-ng = espeak-ng';
++  };
++
++  piper-tts' = (piper-tts.override { inherit piper-phonemize; }).overrideAttrs (self: {
++    name = "piper-tts'";
++    inherit (go-piper) src;
++    sourceRoot = "source/piper";
++    installPhase = null;
++    postInstall = ''
++      cp CMakeFiles/piper.dir/src/cpp/piper.cpp.o $out/piper.o
++      cd $out
++      mkdir bin lib
++      mv lib*so* lib/
++      mv piper piper_phonemize bin/
++      rm -rf cmake pkgconfig espeak-ng-data *.ort
++    '';
++  });
++
+   go-piper = stdenv.mkDerivation {
+     name = "go-piper";
+     src = fetchFromGitHub {
+@@ -157,25 +212,20 @@ let
+       hash = "sha256-Yv9LQkWwGpYdOS0FvtP0vZ0tRyBAx27sdmziBR4U4n8=";
+       fetchSubmodules = true;
+     };
+-    patchPhase = ''
++    postUnpack = ''
++      cp -r --no-preserve=mode ${piper-tts'}/* source
++    '';
++    postPatch = ''
+       sed -i Makefile \
+-        -e '/cd piper-phonemize/ s;cmake;cmake -DONNXRUNTIME_DIR=${onnxruntime.dev};' \
+-        -e '/CXXFLAGS *= / s;$; -DSPDLOG_FMT_EXTERNAL=1;' \
+-        -e '/cd piper\/build / s;cmake;cmake -DSPDLOG_DIR=${spdlog.src} -DFMT_DIR=${fmt};'
++        -e '/CXXFLAGS *= / s;$; -DSPDLOG_FMT_EXTERNAL=1;'
+     '';
+     buildFlags = [ "libpiper_binding.a" ];
+-    dontUseCmakeConfigure = true;
+-    nativeBuildInputs = [ cmake ];
+-    buildInputs = [ sonic spdlog onnxruntime ];
++    buildInputs = [ piper-tts' espeak-ng' piper-phonemize sonic fmt spdlog onnxruntime ];
+     installPhase = ''
+       cp -r --no-preserve=mode $src $out
+-      tar cf - *.a \
+-        espeak/ei/lib \
+-        piper/src/cpp \
+-        piper-phonemize/pi/lib \
+-        piper-phonemize/pi/include \
+-        piper-phonemize/pi/share \
+-        | tar xf - -C $out
++      mkdir -p $out/piper-phonemize/pi
++      cp -r --no-preserve=mode ${piper-phonemize}/share $out/piper-phonemize/pi
++      cp *.a $out
+     '';
+   };
+ 
+@@ -418,6 +468,8 @@ let
+       --prefix LD_LIBRARY_PATH : "${clblast}/lib:${ocl-icd}/lib" \
+     '' + lib.optionalString with_openblas ''
+       --prefix LD_LIBRARY_PATH : "${openblas}/lib" \
++    '' + lib.optionalString with_tts ''
++      --prefix LD_LIBRARY_PATH : "${piper-phonemize}/lib" \
+     '' + ''
+       --prefix PATH : "${ffmpeg}/bin"
+     '';
+@@ -425,7 +477,8 @@ let
+     passthru.local-packages = {
+       inherit
+         go-tiny-dream go-rwkv go-bert go-llama-ggml gpt4all go-piper
+-        llama-cpp-grpc whisper-cpp go-tiny-dream-ncnn;
++        llama-cpp-grpc whisper-cpp go-tiny-dream-ncnn espeak-ng' piper-phonemize
++        piper-tts';
+     };
+ 
+     passthru.features = {
+@@ -448,7 +501,7 @@ let
+           nodes.machine = {
+             systemd.services.local-ai = {
+               wantedBy = [ "multi-user.target" ];
+-              serviceConfig.ExecStart = "${self}/bin/local-ai --localai-config-dir . --address :${port}";
++              serviceConfig.ExecStart = "${self}/bin/local-ai --debug --localai-config-dir . --address :${port}";
+             };
+           };
+           testScript = ''
+@@ -456,6 +509,40 @@ let
+             machine.succeed("curl -f http://localhost:${port}/readyz")
+           '';
+         };
++    }
++    // lib.optionalAttrs with_tts {
++      # https://localai.io/features/text-to-audio/#piper
++      tts =
++        let
++          port = "8080";
++          voice-en-us = fetchzip {
++            url = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-danny-low.tar.gz";
++            hash = "sha256-5wf+6H5HeQY0qgdqnAG1vSqtjIFM9lXH53OgouuPm0M=";
++            stripRoot = false;
++          };
++        in
++        testers.runNixOSTest {
++          name = pname + "-tts";
++          nodes.machine = {
++            systemd.services.local-ai = {
++              wantedBy = [ "multi-user.target" ];
++              serviceConfig.ExecStart = "${self}/bin/local-ai --debug --models-path ${voice-en-us} --localai-config-dir . --address :${port}";
++            };
++          };
++          testScript =
++            let
++              request = {
++                model = "en-us-danny-low.onnx";
++                backend = "piper";
++                input = "Hello";
++              };
++            in
++            ''
++              machine.wait_for_open_port(${port})
++              machine.succeed("curl -f http://localhost:${port}/readyz")
++              machine.succeed("curl -f http://localhost:${port}/tts --json @${writeText "request.json" (builtins.toJSON request)} --output out.wav")
++            '';
++        };
+     };
+ 
+     meta = with lib; {

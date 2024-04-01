@@ -1,29 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-openssl: init at 1.2.0
-Date: Mon, 01 Apr 2024 20:03:38 +0000
-Message-ID: <299626.rc1546791910@nixpkgs.nixlore.dev>
-In-Reply-To: <299626.patch.c29744a0fe39@nixpkgs.nixlore.dev>
-References: <299626@nixpkgs.nixlore.dev> <299626.patch.c29744a0fe39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.threadpoolctl: 3.3.0 -> 3.4.0
+Date: Mon, 01 Apr 2024 20:04:00 +0000
+Message-ID: <300000.merged.1712001840@nixpkgs.nixlore.dev>
+In-Reply-To: <300000@nixpkgs.nixlore.dev>
+References: <300000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299626#discussion_r1546791910
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300000
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tp/tpm2-openssl/package.nix b/pkgs/by-name/tp/tpm2-openssl/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    tpm2-tss
-> +  ];
-> +
-> +  preConfigurePhases = [
-> +    "setConfigureFlags"
-> +  ];
-> +
-> +  setConfigureFlags = ''
-
-```suggestion
-  env.setConfigureFlags = ''
-```
+Merged into master as b399a09e3b4dc7ef23505513d39dd2c0dcf6b842.

@@ -1,37 +1,58 @@
-From: "v411e" <v411e@users.noreply.github.com>
+From: "eopb" <eopb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kopia-ui
-Date: Mon, 01 Apr 2024 14:19:26 +0000
-Message-ID: <300702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-information: init at 0.4.2
+Date: Mon, 01 Apr 2024 14:24:31 +0000
+Message-ID: <300703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300702
-X-GitHub-Login: v411e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300703
+X-GitHub-Login: eopb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-[Kopia](https://kopia.io/) is a backup-tool and the CLI already has a [package in nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/backup/kopia/default.nix#L27) where it is described as
+Added new package [`cargo-information`](https://github.com/hi-rustin/cargo-information).
+`cargo-information` is a tool for rust developers conveniently prints details about rust packages.
 
-> "Cross-platform backup tool with fast, incremental backups, client-side end-to-end encryption, compression and data deduplication"
+## Things done
 
-[Kopia has two variants](https://kopia.io/docs/installation/#two-variants-of-kopia) and the GUI-version is currently missing in nixpkgs.
+Tested on NixOS:
 
+```
+nixpkgs on  init-cargo-information [+] took 11s
+❯ : nix run .#cargo-information -- info redact
+    Updating crates.io index
+redact #secret #logging #pii #password #no_std
+A simple library for keeping secrets out of logs.
+version: 0.1.9
+license: MIT/Apache-2.0
+rust-version: 1.65
+documentation: https://docs.rs/redact/
+repository: https://github.com/eopb/redact
+features:
+  default = [std]
+  std     = []
+  fake    = [dep:fake, dep:rand]
+  serde   = [dep:serde]
+  zeroize = [dep:zeroize]
+dependencies:
+  fake@2.5
+  rand@0.8
+  serde@1.0
+  zeroize@1.7
+owners:
+  eopb (Ethan Brierley)
+```
 
-**Metadata**
-
-* homepage URL: https://kopia.io/
-* source URL: https://github.com/kopia/kopia/releases
-* license: asl20
-* platforms: linux, darwin
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/300702
+GitHub: https://github.com/NixOS/nixpkgs/pull/300703
+base-commit: fc9891b6d4d2276254599bfbb83f5b03b02f036c

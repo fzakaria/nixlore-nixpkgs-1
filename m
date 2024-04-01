@@ -1,44 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "t4sm5n" <t4sm5n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.django_5: disable failing test
-Date: Mon, 01 Apr 2024 19:09:26 +0000
-Message-ID: <300767.patch.dc9aaedc9982@nixpkgs.nixlore.dev>
-In-Reply-To: <300767@nixpkgs.nixlore.dev>
-References: <300767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.k--kato.intellij-idea-keybindings: init at 1.7.0
+Date: Mon, 01 Apr 2024 19:09:52 +0000
+Message-ID: <300768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300767/commits/dc9aaedc99828d95bb287d08763f004f449c01d9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300768
+X-GitHub-Login: t4sm5n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the revert of xz 5.4.6 (down from 5.6.0) this test started failing
-on aarch64-linux on Python 3.12.
----
- pkgs/development/python-modules/django/5.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index 2fe896e3bd3d..d359df1c9a45 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
-+, pythonAtLeast
- , pythonOlder
- , substituteAll
- 
-@@ -75,6 +76,11 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace tests/utils_tests/test_autoreload.py \
-       --replace "/usr/bin/python" "${python.interpreter}"
-+  '' + lib.optionalString (pythonAtLeast "3.12" && stdenv.hostPlatform.system == "aarch64-linux") ''
-+    # Test regression after xz was reverted from 5.6.0 to 5.4.6
-+    # https://hydra.nixos.org/build/254532197
-+    substituteInPlace tests/view_tests/tests/test_debug.py \
-+      --replace-fail "test_files" "dont_test_files"
-   '';
- 
-   nativeBuildInputs = [
+Add the [`k--kato.intellij-idea-keybindings`](https://marketplace.visualstudio.com/items?itemName=k--kato.intellij-idea-keybindings) extension for VS Code.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300768
+base-commit: 288f6637a3444a73bba0ed5fda2fab85f1aab1db

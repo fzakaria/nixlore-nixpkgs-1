@@ -1,71 +1,40 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests/machinectl: add import-tar test
-Date: Mon, 01 Apr 2024 15:59:46 +0000
-Message-ID: <300728.patch.20e50bbb9263@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/test/machinectl: set stateVersion
+Date: Mon, 01 Apr 2024 15:59:47 +0000
+Message-ID: <300728.patch.ff16d4597f7d@nixpkgs.nixlore.dev>
 In-Reply-To: <300728@nixpkgs.nixlore.dev>
 References: <300728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300728/commits/20e50bbb9263092b383fa1ee8e4f856e6b90ebd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300728/commits/ff16d4597f7d74a1c16f10b680124d25189d41f2
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/systemd-machinectl.nix | 29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ nixos/tests/systemd-machinectl.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
-index ba37045b1b0e..78c1e6af42ce 100644
+index 78c1e6af42ce..9d761c6d4d8b 100644
 --- a/nixos/tests/systemd-machinectl.nix
 +++ b/nixos/tests/systemd-machinectl.nix
-@@ -25,6 +25,25 @@ let
-   containerName = "container";
-   containerRoot = "/var/lib/machines/${containerName}";
+@@ -1,7 +1,7 @@
+ import ./make-test-python.nix ({ pkgs, ... }:
+ let
  
-+  containerTarball = pkgs.callPackage ../lib/make-system-tarball.nix {
-+    storeContents = [
-+      {
-+        object = containerSystem;
-+        symlink = "/nix/var/nix/profiles/system";
-+      }
-+    ];
+-  container = {
++  container = { config, ... }: {
+     # We re-use the NixOS container option ...
+     boot.isContainer = true;
+     # ... and revert unwanted defaults
+@@ -15,6 +15,8 @@ let
+     boot.loader.initScript.enable = true;
+ 
+     imports = [ ../modules/profiles/minimal.nix ];
 +
-+    contents = [
-+      {
-+        source = containerSystem + "/etc/os-release";
-+        target = "/etc/os-release";
-+      }
-+      {
-+        source = containerSystem + "/init";
-+        target = "/sbin/init";
-+      }
-+    ];
-+  };
- in
- {
-   name = "systemd-machinectl";
-@@ -40,7 +59,7 @@ in
-     # auto-start container
-     systemd.targets.machines.wants = [ "systemd-nspawn@${containerName}.service" ];
++    system.stateVersion = config.system.nixos.version;
+   };
  
--    virtualisation.additionalPaths = [ containerSystem ];
-+    virtualisation.additionalPaths = [ containerSystem containerTarball ];
- 
-     systemd.tmpfiles.rules = [
-       "d /var/lib/machines/shared-decl 0755 root root - -"
-@@ -144,5 +163,13 @@ in
-     # Show to to delete the container
-     machine.succeed("chattr -i ${containerRoot}/var/empty");
-     machine.succeed("rm -rf ${containerRoot}");
-+
-+    # Test import tarball, start, stop and remove
-+    machine.succeed("machinectl import-tar ${containerTarball}/tarball/*.tar* ${containerName}");
-+    machine.succeed("machinectl start ${containerName}");
-+    machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
-+    machine.succeed("machinectl stop ${containerName}");
-+    machine.wait_until_succeeds("test $(systemctl is-active systemd-nspawn@${containerName}) = inactive");
-+    machine.succeed("machinectl remove ${containerName}");
-   '';
- })
+   containerSystem = (import ../lib/eval-config.nix {

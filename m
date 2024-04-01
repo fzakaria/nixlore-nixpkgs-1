@@ -1,48 +1,89 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] coolercontrol.coolercontrold: Hardcode a shell
-Date: Mon, 01 Apr 2024 14:37:02 +0000
-Message-ID: <300711.patch.bbc0a5ee5270@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/coolercontrol: Add support for Nvidia hardware
+Date: Mon, 01 Apr 2024 14:37:03 +0000
+Message-ID: <300711.patch.29ef3d58b59e@nixpkgs.nixlore.dev>
 In-Reply-To: <300711@nixpkgs.nixlore.dev>
 References: <300711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300711/commits/bbc0a5ee52707169d9ffb9f6eb840c4a9c426e1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300711/commits/29ef3d58b59eb6edec31999d3acf4b07787d32ca
 X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So we don't need to add bash to the service's PATH
 ---
- pkgs/applications/system/coolercontrol/coolercontrold.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/programs/coolercontrol.nix | 54 +++++++++++++++++-------
+ 1 file changed, 38 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/applications/system/coolercontrol/coolercontrold.nix b/pkgs/applications/system/coolercontrol/coolercontrold.nix
-index 609cf6d789aa..96ca8613de25 100644
---- a/pkgs/applications/system/coolercontrol/coolercontrold.nix
-+++ b/pkgs/applications/system/coolercontrol/coolercontrold.nix
-@@ -2,6 +2,7 @@
- , buildNpmPackage
- , testers
- , coolercontrol
-+, runtimeShell
- }:
- 
- { version
-@@ -16,11 +17,15 @@ rustPlatform.buildRustPackage {
- 
-   cargoHash = "sha256-qXZ/LXbKkLvnEQibGyMvkkYhz2eEGUHsYxVF3EbCpFc=";
- 
--  # copy the frontend static resources to a directory for embedding
-   postPatch = ''
-+    # copy the frontend static resources to a directory for embedding
-     mkdir -p ui-build
-     cp -R ${coolercontrol.coolercontrol-ui-data}/* ui-build/
-     substituteInPlace build.rs --replace '"./resources/app"' '"./ui-build"'
+diff --git a/nixos/modules/programs/coolercontrol.nix b/nixos/modules/programs/coolercontrol.nix
+index 6e7299ad16b7..c2b77ffd800f 100644
+--- a/nixos/modules/programs/coolercontrol.nix
++++ b/nixos/modules/programs/coolercontrol.nix
+@@ -10,28 +10,50 @@ in
+ {
+   ##### interface
+   options = {
+-    programs.coolercontrol.enable = lib.mkEnableOption (lib.mdDoc "CoolerControl GUI & its background services");
++    programs.coolercontrol = {
++      enable = lib.mkEnableOption (lib.mdDoc "CoolerControl GUI & its background services");
 +
-+    # Hardcode a shell
-+    substituteInPlace src/repositories/utils.rs \
-+      --replace-fail 'Command::new("sh")' 'Command::new("${runtimeShell}")'
-   '';
++      nvidiaSupport = lib.mkOption {
++        type = lib.types.bool;
++        default = lib.elem "nvidia" config.services.xserver.videoDrivers;
++        defaultText = lib.literalExpression "lib.elem \"nvidia\" config.services.xserver.videoDrivers";
++        description = lib.mdDoc ''
++          Enable support for Nvidia GPUs.
++        '';
++      };
++    };
+   };
  
-   postInstall = ''
+   ##### implementation
+-  config = lib.mkIf cfg.enable {
+-    environment.systemPackages = with pkgs.coolercontrol; [
+-      coolercontrol-gui
+-    ];
+-
+-    systemd = {
+-      packages = with pkgs.coolercontrol; [
+-        coolercontrol-liqctld
+-        coolercontrold
++  config = lib.mkIf cfg.enable (lib.mkMerge [
++    # Common
++    ({
++      environment.systemPackages = with pkgs.coolercontrol; [
++        coolercontrol-gui
+       ];
+ 
+-      # https://github.com/NixOS/nixpkgs/issues/81138
+-      services = {
+-        coolercontrol-liqctld.wantedBy = [ "multi-user.target" ];
+-        coolercontrold.wantedBy = [ "multi-user.target" ];
++      systemd = {
++        packages = with pkgs.coolercontrol; [
++          coolercontrol-liqctld
++          coolercontrold
++        ];
++
++        # https://github.com/NixOS/nixpkgs/issues/81138
++        services = {
++          coolercontrol-liqctld.wantedBy = [ "multi-user.target" ];
++          coolercontrold.wantedBy = [ "multi-user.target" ];
++        };
+       };
+-    };
+-  };
++    })
++
++    # Nvidia support
++    (lib.mkIf cfg.nvidiaSupport {
++      systemd.services.coolercontrold.path = with config.boot.kernelPackages; [
++        nvidia_x11 # nvidia-smi
++        nvidia_x11.settings # nvidia-settings
++      ];
++    })
++  ]);
+ 
+   meta.maintainers = with lib.maintainers; [ OPNA2608 codifryed ];
+ }

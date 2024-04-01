@@ -1,17 +1,35 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vale-style-{microsoft,google,write-good,proselint,joblint,alex,readability}: init at various
-Date: Mon, 01 Apr 2024 17:54:30 +0000
-Message-ID: <299481.c2030246260@nixpkgs.nixlore.dev>
-In-Reply-To: <299481@nixpkgs.nixlore.dev>
-References: <299481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] Add network library
+Date: Mon, 01 Apr 2024 18:04:41 +0000
+Message-ID: <299409.c2030264876@nixpkgs.nixlore.dev>
+In-Reply-To: <299409@nixpkgs.nixlore.dev>
+References: <299409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299481#issuecomment-2030246260
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409#issuecomment-2030264876
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was thinking that maybe we could group the styles in a `valeStyles`: [marsam@c33908c](https://github.com/marsam/nixpkgs/commit/c33908c1fd6dfa0e95efedb5b54f422141651ac0) (basic implementation) What do you think?
+> @djacu in your previous PR you included a `subnetMaskToBitMask` function which was very useful to me - any chance of including that functionality here?
+> 
+> for example...
+> 
+> ```nix
+> let
+>   droplet = ...; # JSON information from my vps provider
+> in
+> {
+>   networking.interfaces.eth0.ipv4 = {
+>     addresses = [
+>       {
+>         address = droplet.public.ipv4.ip_address;
+>         prefixLength = with net.ipv4; subnetMaskToBitMask (cidrToIpAddress droplet.public.ipv4.netmask);
+>       }
+>     ];
+>   };
+> }
+> ```
 
-Thanks @marsam, looks like a nice idea! Can you add the remaining styles of this PR and open a PR with your suggestion? I'm happy to review. :)
+@aanderse yes! The plan is incrementally add many of the features in the previous PR and some new ones I found while looking at other implementations.

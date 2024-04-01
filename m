@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pybibget: init at 0.1.0
-Date: Mon, 01 Apr 2024 13:20:58 +0000
-Message-ID: <300039.rc1546327052@nixpkgs.nixlore.dev>
-In-Reply-To: <300039@nixpkgs.nixlore.dev>
-References: <300039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (pkgsStatic.perl): Patch Perl to avoid duplicate symbols with musl
+Date: Mon, 01 Apr 2024 13:29:18 +0000
+Message-ID: <299623.rc1546333963@nixpkgs.nixlore.dev>
+In-Reply-To: <299623.rc1542219863@nixpkgs.nixlore.dev>
+References: <299623@nixpkgs.nixlore.dev> <299623.rc1542219863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300039#discussion_r1546327052
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299623#discussion_r1546333963
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybibget/default.nix b/pkgs/development/python-modules/pybibget/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +, numpy
-> +, networkx
-> +, pytestCheckHook
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "pybibget";
-> +  version = "0.1.0";
+> diff --git a/pkgs/development/interpreters/perl/intepreter.nix b/pkgs/development/interpreters/perl/intepreter.nix
+> @@ -110,7 +113,7 @@ stdenv.mkDerivation (rec {
+>      ++ lib.optional stdenv.isSunOS "-Dcc=gcc"
+>      ++ lib.optional enableThreading "-Dusethreads"
+>      ++ lib.optional (!enableCrypt) "-A clear:d_crypt_r"
+> -    ++ lib.optional stdenv.hostPlatform.isStatic "--all-static"
+> +    ++ lib.optionals stdenv.hostPlatform.isStatic [ "--all-static" "-Uusedl" ]
 
-Please add `pyproject = true` here
+It seems to disable loading extensions at run-time and requires a rebuild. Should be fine for nixpkgs.
+
+Documented here:
+
+https://github.com/Perl/perl5/blob/a2ad59817f19c5189b436c656571b506a386d267/INSTALL#L613-L620

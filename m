@@ -1,37 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hyprshade: Default shaders not found
-Date: Mon, 01 Apr 2024 12:41:44 +0000
-Message-ID: <300676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-directory-connector: 2024.3.1 -> 2024.3.2
+Date: Mon, 01 Apr 2024 12:43:36 +0000
+Message-ID: <300563.merged.1711975416@nixpkgs.nixlore.dev>
+In-Reply-To: <300563@nixpkgs.nixlore.dev>
+References: <300563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300676
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300563
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Shaders from [upstream](https://github.com/loqusion/hyprshade/tree/main/shaders) aren't found by hyprshade
-
-### Steps to reproduce
-
-```fish
-hyprshade ls --long
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.22, NixOS, 24.05 (Uakari), 24.05.20240325.57e6b3a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/161i7cxz0w0raqmrj88z86cj66babp9z-source`
-
-## Notify maintainers
-@willswats
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/300676
+Merged into master as 3772198c70accd7c556faf6cf016bde35d21bb7c.

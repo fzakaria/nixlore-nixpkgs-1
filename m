@@ -1,19 +1,17 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sysdig: 0.35.3 -> 0.36.0
-Date: Mon, 01 Apr 2024 08:03:07 +0000
-Message-ID: <300630.r1970835601@nixpkgs.nixlore.dev>
-In-Reply-To: <300630@nixpkgs.nixlore.dev>
-References: <300630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-directory-connector: 2024.3.1 -> 2024.3.2
+Date: Mon, 01 Apr 2024 08:04:27 +0000
+Message-ID: <300563.r1970846577@nixpkgs.nixlore.dev>
+In-Reply-To: <300563@nixpkgs.nixlore.dev>
+References: <300563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300630#pullrequestreview-1970835601
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300563#pullrequestreview-1970846577
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, but I am not a maintainer of this package.
-
-Reviewed-by: jfly <jfly@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

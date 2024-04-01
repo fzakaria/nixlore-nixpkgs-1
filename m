@@ -1,64 +1,49 @@
-From: "tuomasmakinen" <28858039+tuomasmakinen@users.noreply.github.com>
+From: "hojerst" <hojerst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.k--kato.intellij-idea-keybindings: init at 1.7.0
-Date: Mon, 01 Apr 2024 19:09:53 +0000
-Message-ID: <300768.patch.57142a23e778@nixpkgs.nixlore.dev>
-In-Reply-To: <300768@nixpkgs.nixlore.dev>
-References: <300768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vendir: fix version number in binary
+Date: Mon, 01 Apr 2024 19:13:52 +0000
+Message-ID: <300769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300768/commits/57142a23e778426016667b554a2e98639cf3ce92
-X-GitHub-Login: t4sm5n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300769
+X-GitHub-Login: hojerst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                 |  6 ++++++
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 2 files changed, 23 insertions(+)
+this is needed, so `minimumRequiredVersion` of vendir.yml works as expected.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 35e38ddeabc4..15c52e209e32 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19488,6 +19488,12 @@
-       fingerprint = "6866 981C 4992 4D64 D154  E1AC 19E5 A2D8 B1E4 3F19";
-     }];
-   };
-+  t4sm5n = {
-+    email = "t4sm5n@gmail.com";
-+    github = "t4sm5n";
-+    githubId = 28858039;
-+    name = "Tuomas Mäkinen";
-+  };
-   tadeokondrak = {
-     email = "me@tadeo.ca";
-     github = "tadeokondrak";
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index bbbd5b5dfd3b..707ada7735b6 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2352,6 +2352,23 @@ let
-         };
-       };
- 
-+      k--kato.intellij-idea-keybindings = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "intellij-idea-keybindings";
-+          publisher = "k--kato";
-+          version = "1.7.0";
-+          hash = "sha256-mIcSZANZlj5iO2oLiJBUHn08rXVhu/9SKsRhlu/hcvI=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/k--kato.intellij-idea-keybindings/changelog";
-+          description = "Visual Studio Code extension for IntelliJ IDEA keybindings";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=k--kato.intellij-idea-keybindings";
-+          homepage = "https://github.com/kasecato/vscode-intellij-idea-keybindings";
-+          license = lib.licenses.mit;
-+          maintainers = [ lib.maintainers.t4sm5n ];
-+        };
-+      };
-+
-       kahole.magit = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "magit";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300769
+base-commit: 028c8cd0b48f856a4dfdf0496df8030be8139257

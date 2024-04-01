@@ -1,51 +1,58 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssh: disable support for DSA keys by default
-Date: Mon, 01 Apr 2024 15:08:09 +0000
-Message-ID: <300716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssh: disable support for DSA keys by default
+Date: Mon, 01 Apr 2024 15:08:10 +0000
+Message-ID: <300716.patch.6ee4b8c8bf81@nixpkgs.nixlore.dev>
+In-Reply-To: <300716@nixpkgs.nixlore.dev>
+References: <300716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300716/commits/6ee4b8c8bf815567f7d0fa131576d2b8c0a18167
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+DSA signature is being deprecated by upstream as noted in the 9.7
+release notes: https://www.openssh.com/txt/release-9.7
 
-DSA signature is being deprecated by upstream as noted in the 9.7 release notes: https://www.openssh.com/txt/release-9.7
-
-An attribute is added to allow users to restore support while it is still possible.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+An attribute is added to allow users to restore support while it is
+still possible.
 ---
+ nixos/doc/manual/release-notes/rl-2405.section.md | 3 +++
+ pkgs/tools/networking/openssh/common.nix          | 2 ++
+ 2 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300716
-base-commit: f19889c893c89e3097f8e22398a2551403106aef
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 763cb1df3202..727daf4f8d59 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -201,6 +201,9 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+   "mysecret"` becomes `services.aria2.rpcSecretFile = "/path/to/secret_file"`
+   where the file `secret_file` contains the string `mysecret`.
+ 
++- `openssh`, `openssh_hpn` and `openssh_gssapi` are now compiled without support for the DSA signature algorithm as it is being deprecated upstream. Users still relying on DSA keys should consider upgrading
++  to another signature algorithm. It is however possible, for the time being, to restore the DSA keys support using `override` to set `dsaKeysSupport = true`.
++
+ - `buildGoModule` now throws error when `vendorHash` is not specified. `vendorSha256`, deprecated in Nixpkgs 23.11, is now ignored and is no longer a `vendorHash` alias.
+ 
+ - Invidious has changed its default database username from `kemal` to `invidious`. Setups involving an externally provisioned database (i.e. `services.invidious.database.createLocally == false`) should adjust their configuration accordingly. The old `kemal` user will not be removed automatically even when the database is provisioned automatically.(https://github.com/NixOS/nixpkgs/pull/265857)
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index 5bae2050fbfc..dc43f6dd36b8 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -30,6 +30,7 @@
+ , nixosTests
+ , withFIDO ? stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isMusl
+ , withPAM ? stdenv.hostPlatform.isLinux
++, dsaKeysSupport ? false
+ , linkOpenssl ? true
+ }:
+ 
+@@ -84,6 +85,7 @@ stdenv.mkDerivation {
+     "--with-libedit=yes"
+     "--disable-strip"
+     (lib.withFeature withPAM "pam")
++    (lib.enableFeature dsaKeysSupport "dsa-keys")
+   ] ++ lib.optional (etcDir != null) "--sysconfdir=${etcDir}"
+     ++ lib.optional withFIDO "--with-security-key-builtin=yes"
+     ++ lib.optional withKerberos (assert libkrb5 != null; "--with-kerberos5=${libkrb5}")

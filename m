@@ -1,32 +1,22 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/redmine: Add test case for SQLite backend
-Date: Mon, 01 Apr 2024 22:24:04 +0000
-Message-ID: <300805.patch.7245e78e2da3@nixpkgs.nixlore.dev>
-In-Reply-To: <300805@nixpkgs.nixlore.dev>
-References: <300805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ml-dtypes: 0.3.2 -> 0.4.0
+Date: Mon, 01 Apr 2024 22:24:13 +0000
+Message-ID: <300752.rc1546917224@nixpkgs.nixlore.dev>
+In-Reply-To: <300752.rc1546886784@nixpkgs.nixlore.dev>
+References: <300752@nixpkgs.nixlore.dev> <300752.rc1546886784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300805/commits/7245e78e2da39e3195d77f53ad84d16353300a4a
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300752#discussion_r1546917224
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggested-by: Zebreus <lennart@zebre.us>
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- nixos/tests/redmine.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+> @@ -31,6 +31,7 @@ buildPythonPackage rec {
+>        --replace "numpy~=1.21.2" "numpy" \
+>        --replace "numpy~=1.23.3" "numpy" \
+>        --replace "numpy~=1.26.0" "numpy" \
+> +      --replace "numpy==2.0.0rc1" "numpy" \
 
-diff --git a/nixos/tests/redmine.nix b/nixos/tests/redmine.nix
-index 621b3e6a36ee..16fb2e2c64a6 100644
---- a/nixos/tests/redmine.nix
-+++ b/nixos/tests/redmine.nix
-@@ -39,6 +39,7 @@ let
-     meta.maintainers = [ maintainers.aanderse ];
-   };
- in {
-+  sqlite3 = redmineTest { name = "sqlite3"; type = "sqlite3"; };
-   mysql = redmineTest { name = "mysql"; type = "mysql2"; };
-   pgsql = redmineTest { name = "pgsql"; type = "postgresql"; };
- }
+Doesn't work here unfortunately...

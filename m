@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.continue.continue: 0.8.12 -> 0.8.22
-Date: Mon, 01 Apr 2024 14:04:38 +0000
-Message-ID: <300661.merged.1711980278@nixpkgs.nixlore.dev>
-In-Reply-To: <300661@nixpkgs.nixlore.dev>
-References: <300661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnugrep: disable tests on riscv64
+Date: Mon, 01 Apr 2024 14:14:27 +0000
+Message-ID: <300621.c2029824861@nixpkgs.nixlore.dev>
+In-Reply-To: <300621@nixpkgs.nixlore.dev>
+References: <300621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300661
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300621#issuecomment-2029824861
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25024a5886bc505cd0b6ae617b54017189bdec7e.
+Please adhere to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions). Both the PR and the commit should have a `gnugrep: ` prefix.

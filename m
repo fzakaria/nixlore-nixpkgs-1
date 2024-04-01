@@ -1,15 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: railway-travel,diebahn: double package.
-Date: Mon, 01 Apr 2024 15:49:42 +0000
-Message-ID: <300651.c2030034682@nixpkgs.nixlore.dev>
-In-Reply-To: <300651@nixpkgs.nixlore.dev>
-References: <300651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u001-font: add mirror
+Date: Mon, 01 Apr 2024 15:52:31 +0000
+Message-ID: <300678.rc1546484305@nixpkgs.nixlore.dev>
+In-Reply-To: <300678.rc1546364355@nixpkgs.nixlore.dev>
+References: <300678@nixpkgs.nixlore.dev> <300678.rc1546364355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300651#issuecomment-2030034682
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300678#discussion_r1546484305
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can if you think it helps people find the package in the future.
+> diff --git a/pkgs/data/fonts/u001/default.nix b/pkgs/data/fonts/u001/default.nix
+> @@ -5,8 +5,11 @@ stdenvNoCC.mkDerivation rec {
+>    version = "unstable-2016-08-01"; # date in the zip file, actual creation date unknown
+>  
+>    src = fetchzip {
+> -    url = "https://fontlibrary.org/assets/downloads/u001/3ea00b3c0c8fa6ce4373e5766fafd651/u001.zip";
+> -    sha256 = "sha256-7H32pfr0g68XP5B48VUY99e6fbd7rhH6fEnCKNXWEkU=";
+> +    urls = [
+> +      "https://fontlibrary.org/assets/downloads/u001/3ea00b3c0c8fa6ce4373e5766fafd651/u001.zip"
+> +      "https://toastal.in.th/u001/u001.zip"
+
+That’s actually a good idea.

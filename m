@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: 4.15.2 -> 4.15.6
-Date: Mon, 01 Apr 2024 21:08:28 +0000
-Message-ID: <299083.closed.1712005708@nixpkgs.nixlore.dev>
-In-Reply-To: <299083@nixpkgs.nixlore.dev>
-References: <299083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bee: 1.18.2 -> 2.0.0
+Date: Mon, 01 Apr 2024 21:59:13 +0000
+Message-ID: <299178.merged.1712008753@nixpkgs.nixlore.dev>
+In-Reply-To: <299178@nixpkgs.nixlore.dev>
+References: <299178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299083
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299178
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 6e7dd3090607a5e1f369628a3d1aa51c91f9a5dd.

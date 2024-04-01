@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Linux kernels 2024-04-01
-Date: Mon, 01 Apr 2024 07:59:06 +0000
-Message-ID: <300639.c2029346614@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 07:59:50 +0000
+Message-ID: <300639.r1970841516@nixpkgs.nixlore.dev>
 In-Reply-To: <300639@nixpkgs.nixlore.dev>
 References: <300639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300639#issuecomment-2029346614
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300639#pullrequestreview-1970841516
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg test kernel-generic.linux_testing
+Approved.
+
+Diff LGTM
+
+Reviewed-by: K900 <K900@users.noreply.github.com>

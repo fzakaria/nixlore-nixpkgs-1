@@ -1,15 +1,17 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.universalmotif: fix build
-Date: Mon, 01 Apr 2024 11:26:52 +0000
-Message-ID: <300557.merged.1711970812@nixpkgs.nixlore.dev>
-In-Reply-To: <300557@nixpkgs.nixlore.dev>
-References: <300557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.continue.continue: 0.8.12 -> 0.8.22
+Date: Mon, 01 Apr 2024 11:30:25 +0000
+Message-ID: <300661.r1971112303@nixpkgs.nixlore.dev>
+In-Reply-To: <300661@nixpkgs.nixlore.dev>
+References: <300661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300557
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300661#pullrequestreview-1971112303
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 837141880888aebf0035858091047b8638c07ab4.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

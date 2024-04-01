@@ -1,52 +1,73 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lexical: init at 0.5.2
-Date: Mon, 01 Apr 2024 22:18:37 +0000
-Message-ID: <300802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lexical: init at 0.5.2
+Date: Mon, 01 Apr 2024 22:18:38 +0000
+Message-ID: <300802.patch.086be0c0aebf@nixpkgs.nixlore.dev>
+In-Reply-To: <300802@nixpkgs.nixlore.dev>
+References: <300802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300802/commits/086be0c0aebf76c4a9b705e2bff8aac2b8ae2d01
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the [lexical](https://github.com/lexical-lsp/lexical) Elixir language server.
-
-Note: I have no experience in packaging things for this language.
-I use the [project's own flake](https://github.com/lexical-lsp/lexical/blob/main/nix/lexical.nix) as a starting point.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/le/lexical/package.nix | 48 +++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/le/lexical/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300802
-base-commit: d4b40706f6b0c2d64b8e2401fb34784d9ea5aeb7
+diff --git a/pkgs/by-name/le/lexical/package.nix b/pkgs/by-name/le/lexical/package.nix
+new file mode 100644
+index 000000000000..d7f9f46ee76b
+--- /dev/null
++++ b/pkgs/by-name/le/lexical/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  beamPackages,
++  fetchFromGitHub,
++  writeScript,
++  elixir,
++}:
++
++beamPackages.mixRelease rec {
++  pname = "lexical";
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "lexical-lsp";
++    repo = "lexical";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-HWqwJ7PAz80bm6YeDG84hLWPE11n06K98GOyeDQWZWU=";
++  };
++
++  mixFodDeps = beamPackages.fetchMixDeps {
++    inherit pname version src;
++
++    hash = "sha256-G0mT+rvXZWLJIMfrhxq3TXt26wDImayu44wGEYJ+3CE=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mix do compile --no-deps-check, package --path "$out"
++
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    substituteInPlace "$out/bin/start_lexical.sh" --replace 'elixir_command=' 'elixir_command="${elixir}/bin/"'
++    mv "$out/bin" "$out/libexec"
++    makeWrapper "$out/libexec/start_lexical.sh" "$out/bin/lexical" --set RELEASE_COOKIE lexical
++  '';
++
++  meta = with lib; {
++    description = "Lexical is a next-generation elixir language server";
++    homepage = "https://github.com/lexical-lsp/lexical";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ GaetanLepage ];
++    mainProgram = "lexical";
++    platforms = beamPackages.erlang.meta.platforms;
++  };
++}

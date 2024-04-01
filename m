@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "500InternalError" <500InternalError@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pydantic-yaml-0: 0.11.2 -> 1.3.0
-Date: Mon, 01 Apr 2024 02:52:28 +0000
-Message-ID: <300602.patch.358e570f4efd@nixpkgs.nixlore.dev>
-In-Reply-To: <300602@nixpkgs.nixlore.dev>
-References: <300602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Asusctl 5.0.10
+Date: Mon, 01 Apr 2024 03:22:36 +0000
+Message-ID: <300594.closed.1711941756@nixpkgs.nixlore.dev>
+In-Reply-To: <300594@nixpkgs.nixlore.dev>
+References: <300594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300602/commits/358e570f4efdff39446b1cbbb8183b6797cae51e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300594
+X-GitHub-Login: 500InternalError
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydantic-yaml-0/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pydantic-yaml-0/default.nix b/pkgs/development/python-modules/pydantic-yaml-0/default.nix
-index 57a4f72ba1f9..4d7233d94b49 100644
---- a/pkgs/development/python-modules/pydantic-yaml-0/default.nix
-+++ b/pkgs/development/python-modules/pydantic-yaml-0/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydantic_yaml-0";
--  version = "0.11.2";
-+  version = "1.3.0";
- 
-   pyproject = true;
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "NowanIlfideme";
-     repo = "pydantic-yaml";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AeUyVav0/k4Fz69Qizn4hcJKoi/CDR9eUan/nJhWsDY=";
-+    hash = "sha256-Kv1nLR91iwShmCgduXA07+a+2EP1nnvaC7fBAn/ufEM=";
-   };
- 
-   postPatch = ''
+Closed without merging.

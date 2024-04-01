@@ -1,17 +1,20 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smenu: 1.3.0 -> 1.4.0
-Date: Mon, 01 Apr 2024 15:09:30 +0000
-Message-ID: <300715.r1971440249@nixpkgs.nixlore.dev>
-In-Reply-To: <300715@nixpkgs.nixlore.dev>
-References: <300715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] libarchive: pull the fix for a suspicious commit
+Date: Mon, 01 Apr 2024 15:11:59 +0000
+Message-ID: <300717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300715#pullrequestreview-1971440249
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300717
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-23.11`, triggered by a label in #300114.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300717
+base-commit: 4bfc90c33b83279758bd61364363a6a817b5c387

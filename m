@@ -1,21 +1,31 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-openssl: init at 1.2.0
-Date: Mon, 01 Apr 2024 20:11:08 +0000
-Message-ID: <299626.r1972025370@nixpkgs.nixlore.dev>
-In-Reply-To: <299626@nixpkgs.nixlore.dev>
-References: <299626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: CUDA reformat with `nixfmt-rfc-style`
+Date: Mon, 01 Apr 2024 20:14:06 +0000
+Message-ID: <299578.rc1546800797@nixpkgs.nixlore.dev>
+In-Reply-To: <299578.rc1546658749@nixpkgs.nixlore.dev>
+References: <299578@nixpkgs.nixlore.dev> <299578.rc1546658749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299626#pullrequestreview-1972025370
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578#discussion_r1546800797
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+> @@ -0,0 +1,50 @@
+> [...]
+> +          # Format paths related to the Nixpkgs CUDA ecosystem.
+> +          NIX_FMT_PATHS_CUDA: |
+> +            pkgs/development/cuda-modules
+> +            pkgs/test/cuda
+> +            pkgs/top-level/cuda-packages.nix
+> +        # Iterate over all environment variables beginning with NIX_FMT_PATHS_.
+> +        run: |
+> +          for env_var in "${!NIX_FMT_PATHS_@}"; do
 
-I tested it out and it does indeed work as expected.
+Jeah sure, this `diffing` thing is only a CI issue, I would not go into `pre-commits`, they serve another matter, despite beeeing overlapping.
 
-I have a few suggestions and comments.
+Since this is nixpkgs, the best would be at the end to have with the efforts @infinisil did, a tool which people can just run inside nixpkgs. e.g. `nix run .#format main...mybranch` or `nix shell .#ci-format --command tools/format-all.sh main...mybranch`. And as a bonus that will straight run inside CI  :).
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+@ConnorBaker : I am totally with you, formatting and having CI/Tooling working for such a big OSS project should be key and nobody wants to fight with stupidities as whitespace changes... (-> blame the tool, not the people) =)

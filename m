@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-io: 0.13.36 -> 0.14.6
-Date: Sat, 30 Mar 2024 10:39:06 +0000
-Message-ID: <282395.closed.1711795146@nixpkgs.nixlore.dev>
-In-Reply-To: <282395@nixpkgs.nixlore.dev>
-References: <282395@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsStatic.libjpeg_turbo
+Date: Mon, 01 Apr 2024 14:42:13 +0000
+Message-ID: <282158.c2029866519@nixpkgs.nixlore.dev>
+In-Reply-To: <282158@nixpkgs.nixlore.dev>
+References: <282158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282395
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282158#issuecomment-2029866519
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in #285624.

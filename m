@@ -1,17 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
-Date: Mon, 01 Apr 2024 05:26:37 +0000
-Message-ID: <300402.c2029182978@nixpkgs.nixlore.dev>
-In-Reply-To: <300402@nixpkgs.nixlore.dev>
-References: <300402@nixpkgs.nixlore.dev>
+Subject: Re: Deepin not launching programs
+Date: Mon, 01 Apr 2024 05:35:55 +0000
+Message-ID: <300256.c2029192649@nixpkgs.nixlore.dev>
+In-Reply-To: <300256@nixpkgs.nixlore.dev>
+References: <300256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#issuecomment-2029182978
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300256#issuecomment-2029192649
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dfhack now works properly with DF 50.
+I can't reproduce this issue, but I've encountered similar problems before, it should fixed in https://github.com/linuxdeepin/dde-application-manager/pull/165
 
-![Screenshot_20240331_223139](https://github.com/NixOS/nixpkgs/assets/369111/7fb099c8-cde4-47ee-bc50-09ab5f167e68)
+`dde-application-manager` will launch the application through systemd，and systemd will search for executable files in `ExecSearchPath` instead of `PATH`. So `dde-application-manager` will listen to the systemd environment variable and synchronize `PATH` to `ExecSearchPath`
+
+You should check the `systemd` environment variables and logs to confirm that the PATH is set correctly

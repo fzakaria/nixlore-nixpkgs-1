@@ -1,31 +1,48 @@
 From: "Talleyrand-34" <talleyrand-34@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/quark: added talleyrand34 as maintainer
-Date: Mon, 01 Apr 2024 11:21:40 +0000
-Message-ID: <300662.patch.78d36d97f1d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] maintainers: fix talleyrand34 list order
+Date: Mon, 01 Apr 2024 11:21:41 +0000
+Message-ID: <300662.patch.3c431846ecff@nixpkgs.nixlore.dev>
 In-Reply-To: <300662@nixpkgs.nixlore.dev>
 References: <300662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300662/commits/78d36d97f1d8159d5f6c15de0018a88aaeb503fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300662/commits/3c431846ecfff68eebeb5ef8eb50273e75a9ed26
 X-GitHub-Login: Talleyrand-34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/quark.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ maintainers/maintainer-list.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/misc/quark.nix b/nixos/modules/services/misc/quark.nix
-index d77490d9d3c8..1125be85dc65 100644
---- a/nixos/modules/services/misc/quark.nix
-+++ b/nixos/modules/services/misc/quark.nix
-@@ -93,4 +93,8 @@ in
-     networking.firewall.allowedTCPPorts =
-       lib.optional (cfg.enable && cfg.openFirewall) cfg.port;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f9650d545379..1725137eae9d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19267,19 +19267,18 @@
+     githubId = 870673;
+     name = "Takuo Yonezawa";
    };
-+
-+  meta = {
-+    maintainers = with lib.maintainers; [ talleyrand34 ];
+-  talleyrand34 = {
+-    email = "talleyrand-34@tutanota.com";
+-    github = "Talleyrand-34";
+-    githubId = 119809076;
+-    name = "Talleyrand Dantes";
+-
+-  };
+   talkara = {
+     email = "taito.horiuchi@relexsolutions.com";
+     github = "talkara";
+     githubId = 51232929;
+     name = "Taito Horiuchi";
+   };
++  talleyrand34 = {
++    email = "talleyrand-34@tutanota.com";
++    github = "Talleyrand-34";
++    githubId = 119809076;
++    name = "Talleyrand Dantes";
 +  };
- }
+   talyz = {
+     email = "kim.lindberger@gmail.com";
+     matrix = "@talyz:matrix.org";

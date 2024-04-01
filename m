@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nikitabobko" <nikitabobko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreth: 0.13.1 -> 0.13.2
-Date: Sun, 31 Mar 2024 22:27:08 +0000
-Message-ID: <299059.merged.1711924028@nixpkgs.nixlore.dev>
-In-Reply-To: <299059@nixpkgs.nixlore.dev>
-References: <299059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerospace: init at 0.9.0-beta
+Date: Mon, 01 Apr 2024 10:44:31 +0000
+Message-ID: <299099.c2029566383@nixpkgs.nixlore.dev>
+In-Reply-To: <299099@nixpkgs.nixlore.dev>
+References: <299099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299059
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299099#issuecomment-2029566383
+X-GitHub-Login: nikitabobko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fa254e139383f5582ff22f708effe17c1af09c0.
+> I opted to pull from built binaries as the build process is a complex one with some swift dependencies that I couldn't work through after a full days effort
+
+Feel free to describe problems you faced in a new issue https://github.com/nikitabobko/AeroSpace/issues/new The process of building shouldn't be complex. GH actions builds AeroSpace without any problems https://github.com/nikitabobko/AeroSpace/actions/runs/8502224571
+
+But besides the issues with the build setup, building the binary in nix has other flaws. I sign the binary with my private key which is needed to retain macOS accessibility permission across updates (unsigned binaries will re-request the accessibility permission on every update)

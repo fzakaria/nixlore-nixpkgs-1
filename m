@@ -1,50 +1,282 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/test/machinectl: Add import-tar test
-Date: Mon, 01 Apr 2024 15:59:44 +0000
-Message-ID: <300728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/tests/machinectl: auto-format test
+Date: Mon, 01 Apr 2024 15:59:45 +0000
+Message-ID: <300728.patch.aefaae0c9d96@nixpkgs.nixlore.dev>
+In-Reply-To: <300728@nixpkgs.nixlore.dev>
+References: <300728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300728/commits/aefaae0c9d96d723a6d5da6336054e0112271756
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add machinectl import-tar test.
-I also auto-formated the test, so please review second commit.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/systemd-machinectl.nix | 221 ++++++++++++++---------------
+ 1 file changed, 110 insertions(+), 111 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300728
-base-commit: 4c147d4246aa82bd105bd805a6209e4a5071dd32
+diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
+index 02b4d9c590b5..ba37045b1b0e 100644
+--- a/nixos/tests/systemd-machinectl.nix
++++ b/nixos/tests/systemd-machinectl.nix
+@@ -1,149 +1,148 @@
+ import ./make-test-python.nix ({ pkgs, ... }:
+-  let
++let
+ 
+-    container = {
+-      # We re-use the NixOS container option ...
+-      boot.isContainer = true;
+-      # ... and revert unwanted defaults
+-      networking.useHostResolvConf = false;
++  container = {
++    # We re-use the NixOS container option ...
++    boot.isContainer = true;
++    # ... and revert unwanted defaults
++    networking.useHostResolvConf = false;
+ 
+-      # use networkd to obtain systemd network setup
+-      networking.useNetworkd = true;
+-      networking.useDHCP = false;
++    # use networkd to obtain systemd network setup
++    networking.useNetworkd = true;
++    networking.useDHCP = false;
+ 
+-      # systemd-nspawn expects /sbin/init
+-      boot.loader.initScript.enable = true;
++    # systemd-nspawn expects /sbin/init
++    boot.loader.initScript.enable = true;
+ 
+-      imports = [ ../modules/profiles/minimal.nix ];
+-    };
++    imports = [ ../modules/profiles/minimal.nix ];
++  };
+ 
+-    containerSystem = (import ../lib/eval-config.nix {
+-      inherit (pkgs) system;
+-      modules = [ container ];
+-    }).config.system.build.toplevel;
++  containerSystem = (import ../lib/eval-config.nix {
++    inherit (pkgs) system;
++    modules = [ container ];
++  }).config.system.build.toplevel;
+ 
+-    containerName = "container";
+-    containerRoot = "/var/lib/machines/${containerName}";
++  containerName = "container";
++  containerRoot = "/var/lib/machines/${containerName}";
+ 
+-  in
+-  {
+-    name = "systemd-machinectl";
++in
++{
++  name = "systemd-machinectl";
+ 
+-    nodes.machine = { lib, ... }: {
+-      # use networkd to obtain systemd network setup
+-      networking.useNetworkd = true;
+-      networking.useDHCP = false;
++  nodes.machine = { lib, ... }: {
++    # use networkd to obtain systemd network setup
++    networking.useNetworkd = true;
++    networking.useDHCP = false;
+ 
+-      # do not try to access cache.nixos.org
+-      nix.settings.substituters = lib.mkForce [ ];
++    # do not try to access cache.nixos.org
++    nix.settings.substituters = lib.mkForce [ ];
+ 
+-      # auto-start container
+-      systemd.targets.machines.wants = [ "systemd-nspawn@${containerName}.service" ];
++    # auto-start container
++    systemd.targets.machines.wants = [ "systemd-nspawn@${containerName}.service" ];
+ 
+-      virtualisation.additionalPaths = [ containerSystem ];
++    virtualisation.additionalPaths = [ containerSystem ];
+ 
+-      systemd.tmpfiles.rules = [
+-        "d /var/lib/machines/shared-decl 0755 root root - -"
+-      ];
+-      systemd.nspawn.shared-decl = {
+-        execConfig = {
+-          Boot = false;
+-          Parameters = "${containerSystem}/init";
+-        };
+-        filesConfig = {
+-          BindReadOnly = "/nix/store";
+-        };
++    systemd.tmpfiles.rules = [
++      "d /var/lib/machines/shared-decl 0755 root root - -"
++    ];
++    systemd.nspawn.shared-decl = {
++      execConfig = {
++        Boot = false;
++        Parameters = "${containerSystem}/init";
+       };
+-
+-      systemd.services."systemd-nspawn@${containerName}" = {
+-        serviceConfig.Environment = [
+-          # Disable tmpfs for /tmp
+-          "SYSTEMD_NSPAWN_TMPFS_TMP=0"
+-        ];
+-        overrideStrategy = "asDropin";
++      filesConfig = {
++        BindReadOnly = "/nix/store";
+       };
++    };
+ 
+-      # open DHCP for container
+-      networking.firewall.extraCommands = ''
+-        ${pkgs.iptables}/bin/iptables -A nixos-fw -i ve-+ -p udp -m udp --dport 67 -j nixos-fw-accept
+-      '';
++    systemd.services."systemd-nspawn@${containerName}" = {
++      serviceConfig.Environment = [
++        # Disable tmpfs for /tmp
++        "SYSTEMD_NSPAWN_TMPFS_TMP=0"
++      ];
++      overrideStrategy = "asDropin";
+     };
+ 
+-    testScript = ''
+-      start_all()
+-      machine.wait_for_unit("default.target");
++    # open DHCP for container
++    networking.firewall.extraCommands = ''
++      ${pkgs.iptables}/bin/iptables -A nixos-fw -i ve-+ -p udp -m udp --dport 67 -j nixos-fw-accept
++    '';
++  };
++
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("default.target");
+ 
+-      # Test machinectl start stop of shared-decl
+-      machine.succeed("machinectl start shared-decl");
+-      machine.wait_until_succeeds("systemctl -M shared-decl is-active default.target");
+-      machine.succeed("machinectl stop shared-decl");
++    # Test machinectl start stop of shared-decl
++    machine.succeed("machinectl start shared-decl");
++    machine.wait_until_succeeds("systemctl -M shared-decl is-active default.target");
++    machine.succeed("machinectl stop shared-decl");
+ 
+-      # create containers root
+-      machine.succeed("mkdir -p ${containerRoot}");
++    # create containers root
++    machine.succeed("mkdir -p ${containerRoot}");
+ 
+-      # start container with shared nix store by using same arguments as for systemd-nspawn@.service
+-      machine.succeed("systemd-run systemd-nspawn --machine=${containerName} --network-veth -U --bind-ro=/nix/store ${containerSystem}/init")
+-      machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
++    # start container with shared nix store by using same arguments as for systemd-nspawn@.service
++    machine.succeed("systemd-run systemd-nspawn --machine=${containerName} --network-veth -U --bind-ro=/nix/store ${containerSystem}/init")
++    machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
+ 
+-      # Test machinectl stop
+-      machine.succeed("machinectl stop ${containerName}");
++    # Test machinectl stop
++    machine.succeed("machinectl stop ${containerName}");
+ 
+-      # Install container
+-      # Workaround for nixos-install
+-      machine.succeed("chmod o+rx /var/lib/machines");
+-      machine.succeed("nixos-install --root ${containerRoot} --system ${containerSystem} --no-channel-copy --no-root-passwd");
++    # Install container
++    # Workaround for nixos-install
++    machine.succeed("chmod o+rx /var/lib/machines");
++    machine.succeed("nixos-install --root ${containerRoot} --system ${containerSystem} --no-channel-copy --no-root-passwd");
+ 
+-      # Allow systemd-nspawn to apply user namespace on immutable files
+-      machine.succeed("chattr -i ${containerRoot}/var/empty");
++    # Allow systemd-nspawn to apply user namespace on immutable files
++    machine.succeed("chattr -i ${containerRoot}/var/empty");
+ 
+-      # Test machinectl start
+-      machine.succeed("machinectl start ${containerName}");
+-      machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
++    # Test machinectl start
++    machine.succeed("machinectl start ${containerName}");
++    machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
+ 
+-      # Test nss_mymachines without nscd
+-      machine.succeed('LD_LIBRARY_PATH="/run/current-system/sw/lib" getent -s hosts:mymachines hosts ${containerName}');
++    # Test nss_mymachines without nscd
++    machine.succeed('LD_LIBRARY_PATH="/run/current-system/sw/lib" getent -s hosts:mymachines hosts ${containerName}');
+ 
+-      # Test nss_mymachines via nscd
+-      machine.succeed("getent hosts ${containerName}");
++    # Test nss_mymachines via nscd
++    machine.succeed("getent hosts ${containerName}");
+ 
+-      # Test systemd-nspawn network configuration to container
+-      machine.succeed("networkctl --json=short status ve-${containerName} | ${pkgs.jq}/bin/jq -e '.OperationalState == \"routable\"'");
++    # Test systemd-nspawn network configuration to container
++    machine.succeed("networkctl --json=short status ve-${containerName} | ${pkgs.jq}/bin/jq -e '.OperationalState == \"routable\"'");
+ 
+-      # Test systemd-nspawn network configuration to host
+-      machine.succeed("machinectl shell ${containerName} /run/current-system/sw/bin/networkctl --json=short status host0 | ${pkgs.jq}/bin/jq -r '.OperationalState == \"routable\"'");
++    # Test systemd-nspawn network configuration to host
++    machine.succeed("machinectl shell ${containerName} /run/current-system/sw/bin/networkctl --json=short status host0 | ${pkgs.jq}/bin/jq -r '.OperationalState == \"routable\"'");
+ 
+-      # Test systemd-nspawn network configuration
+-      machine.succeed("ping -n -c 1 ${containerName}");
++    # Test systemd-nspawn network configuration
++    machine.succeed("ping -n -c 1 ${containerName}");
+ 
+-      # Test systemd-nspawn uses a user namespace
+-      machine.succeed("test $(machinectl status ${containerName} | grep 'UID Shift: ' | wc -l) = 1")
++    # Test systemd-nspawn uses a user namespace
++    machine.succeed("test $(machinectl status ${containerName} | grep 'UID Shift: ' | wc -l) = 1")
+ 
+-      # Test systemd-nspawn reboot
+-      machine.succeed("machinectl shell ${containerName} /run/current-system/sw/bin/reboot");
+-      machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
++    # Test systemd-nspawn reboot
++    machine.succeed("machinectl shell ${containerName} /run/current-system/sw/bin/reboot");
++    machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
+ 
+-      # Test machinectl reboot
+-      machine.succeed("machinectl reboot ${containerName}");
+-      machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
++    # Test machinectl reboot
++    machine.succeed("machinectl reboot ${containerName}");
++    machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");
+ 
+-      # Restart machine
+-      machine.shutdown()
+-      machine.start()
+-      machine.wait_for_unit("default.target");
++    # Restart machine
++    machine.shutdown()
++    machine.start()
++    machine.wait_for_unit("default.target");
+ 
+-      # Test auto-start
+-      machine.succeed("machinectl show ${containerName}")
++    # Test auto-start
++    machine.succeed("machinectl show ${containerName}")
+ 
+-      # Test machinectl stop
+-      machine.succeed("machinectl stop ${containerName}");
+-      machine.wait_until_succeeds("test $(systemctl is-active systemd-nspawn@${containerName}) = inactive");
++    # Test machinectl stop
++    machine.succeed("machinectl stop ${containerName}");
++    machine.wait_until_succeeds("test $(systemctl is-active systemd-nspawn@${containerName}) = inactive");
+ 
+-      # Test tmpfs for /tmp
+-      machine.fail("mountpoint /tmp");
++    # Test tmpfs for /tmp
++    machine.fail("mountpoint /tmp");
+ 
+-      # Show to to delete the container
+-      machine.succeed("chattr -i ${containerRoot}/var/empty");
+-      machine.succeed("rm -rf ${containerRoot}");
+-    '';
+-  }
+-)
++    # Show to to delete the container
++    machine.succeed("chattr -i ${containerRoot}/var/empty");
++    machine.succeed("rm -rf ${containerRoot}");
++  '';
++})

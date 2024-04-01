@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootRaspberryPi: embiggen, again
-Date: Mon, 01 Apr 2024 08:23:22 +0000
-Message-ID: <300644.c2029387304@nixpkgs.nixlore.dev>
-In-Reply-To: <300644@nixpkgs.nixlore.dev>
-References: <300644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: 0.20.1-unstable-2024-03-08 -> 0.20.1-unstable-2024-03-31
+Date: Mon, 01 Apr 2024 08:25:30 +0000
+Message-ID: <300643.c2029393728@nixpkgs.nixlore.dev>
+In-Reply-To: <300643@nixpkgs.nixlore.dev>
+References: <300643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300644#issuecomment-2029387304
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300643#issuecomment-2029393728
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior art: https://github.com/NixOS/nixpkgs/pull/174762
+Result of `nixpkgs-review pr 300643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- invidious

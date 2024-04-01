@@ -1,27 +1,15 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] duplicity: 0.8.23 -> 2.2.3
-Date: Mon, 01 Apr 2024 17:46:15 +0000
-Message-ID: <299405.rc1546640811@nixpkgs.nixlore.dev>
-In-Reply-To: <299405.rc1544569226@nixpkgs.nixlore.dev>
-References: <299405@nixpkgs.nixlore.dev> <299405.rc1544569226@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 17:46:28 +0000
+Message-ID: <299405.c2030235600@nixpkgs.nixlore.dev>
+In-Reply-To: <299405@nixpkgs.nixlore.dev>
+References: <299405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299405#discussion_r1546640811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299405#issuecomment-2030235600
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
-> @@ -11,40 +11,51 @@
-> [...]
-> +      testing/unit/test_globmatch.py \
-> +      --replace-fail /var/log /test/log
-> +    substituteInPlace \
-> +      testing/unit/test_selection.py \
-> +      --replace-fail /usr/bin /dev
-> +    # don't use /tmp/ in tests
-> +    substituteInPlace \
-> +      duplicity/backends/_testbackend.py \
-
-changed
+@ofborg build duplicity

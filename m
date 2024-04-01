@@ -1,27 +1,21 @@
 From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
-Date: Mon, 01 Apr 2024 19:04:42 +0000
-Message-ID: <296718.rc1546727693@nixpkgs.nixlore.dev>
-In-Reply-To: <296718.rc1545653327@nixpkgs.nixlore.dev>
-References: <296718@nixpkgs.nixlore.dev> <296718.rc1545653327@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 19:15:14 +0000
+Message-ID: <296718.c2030388203@nixpkgs.nixlore.dev>
+In-Reply-To: <296718@nixpkgs.nixlore.dev>
+References: <296718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#discussion_r1546727693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#issuecomment-2030388203
 X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/mautrix-meta.nix b/nixos/modules/services/matrix/mautrix-meta.nix
-> @@ -0,0 +1,489 @@
-> [...]
-> +                > '${settingsFile cfg}.tmp'
-> +              mv '${settingsFile cfg}.tmp' '${settingsFile cfg}'
-> +            fi
-> +
-> +            umask $old_umask
-> +          ''; #+ lib.optionalString config.services.matrix-synapse.enable ''
-> +          #   chown mautrix-meta:matrix-synapse '${cfg.registrationFile}'
-> +          # '';
+@kevincox Thank you very much for all of the suggestions. It's been very helpful and I am now very happy with the module. It was my intention from the beginning to allow multiple instances, since the bridge supports facebook and instagram, I just didn't know how to approach that and needed those few pushes.
 
-So there was actually a bug, since the group was created only if synapse is active, but it was used every time. I fixed this by including the group every time, even when synapse is deactivated. And synapse user is included in the service only if synapse is enabled.
+I tested last version via the tests included and also with synapse and conduit servers locally with logging in to instagram to make sure there are no issues on bridge <-> instagram side. Everything seems to be working.
+
+I'd be willing to also include a test with conduit, although I thought that if these tests are going to be ran on hydra, it's going to take up time unnecesarily. And also most of the use cases for this module were exhausted by using synapse only.
+
+Marking this PR as ready for review.

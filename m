@@ -1,17 +1,31 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubpm: 1.7.3 -> 1.10.0
-Date: Mon, 01 Apr 2024 01:44:26 +0000
-Message-ID: <299440.c2029014680@nixpkgs.nixlore.dev>
-In-Reply-To: <299440@nixpkgs.nixlore.dev>
-References: <299440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flye: init at 2.9.3
+Date: Mon, 01 Apr 2024 01:50:44 +0000
+Message-ID: <299431.rc1545889796@nixpkgs.nixlore.dev>
+In-Reply-To: <299431.patch.a238397911a7@nixpkgs.nixlore.dev>
+References: <299431@nixpkgs.nixlore.dev> <299431.patch.a238397911a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299440#issuecomment-2029014680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299431#discussion_r1545889796
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see darwin build failing and it was failing at https://github.com/NixOS/nixpkgs/pull/224593
+> diff --git a/pkgs/by-name/fl/flye/package.nix b/pkgs/by-name/fl/flye/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    zlib
+> +    curl
+> +    libdeflate
+> +  ];
+> +
+> +  patches = [ ./aarch64-fix.patch ];
+> +
+> +  preConfigure = ''
 
-should mark as broken on darwin ?
+```suggestion
+  postPatch = ''
+```
+
+tiny nit

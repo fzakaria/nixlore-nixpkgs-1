@@ -1,51 +1,57 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cilium-cli: 0.16.3 -> 0.16.4
-Date: Mon, 01 Apr 2024 18:31:26 +0000
-Message-ID: <300754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cilium-cli: 0.16.3 -> 0.16.4
+Date: Mon, 01 Apr 2024 18:31:27 +0000
+Message-ID: <300754.patch.83ea7cf15be9@nixpkgs.nixlore.dev>
+In-Reply-To: <300754@nixpkgs.nixlore.dev>
+References: <300754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300754/commits/83ea7cf15be9cbe76dbc5235091d82b6fce3bc16
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cilium-cli: 0.16.3 -> 0.16.4
-
 Release: https://github.com/cilium/cilium-cli/releases/tag/v0.16.4
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Add superherointj as maintainer
 ---
+ .../networking/cluster/cilium/default.nix             | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300754
-base-commit: a5fcefa1ad17dec365e51cd9b10f2a0ccd57bdb0
+diff --git a/pkgs/applications/networking/cluster/cilium/default.nix b/pkgs/applications/networking/cluster/cilium/default.nix
+index c9052133e5d9..5502c5c582f1 100644
+--- a/pkgs/applications/networking/cluster/cilium/default.nix
++++ b/pkgs/applications/networking/cluster/cilium/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "cilium-cli";
+-  version = "0.16.3";
++  version = "0.16.4";
+ 
+   src = fetchFromGitHub {
+     owner = "cilium";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-WD0CUPl9Qkalhog2IbefMkiLiVZFW59X21sYH4hUqZs=";
++    hash = "sha256-fhTjYhRCtJu18AGYF6hiTdRMEdlNO+DmDwh2hZBXzPk=";
+   };
+ 
+   vendorHash = null;
+@@ -37,11 +37,12 @@ buildGoModule rec {
+       --zsh <($out/bin/cilium completion zsh)
+   '';
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/cilium/cilium-cli/releases/tag/v${version}";
+     description = "CLI to install, manage & troubleshoot Kubernetes clusters running Cilium";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     homepage = "https://www.cilium.io/";
+-    maintainers = with maintainers; [ humancalico bryanasdev000 qjoly ];
++    maintainers = with lib.maintainers; [ bryanasdev000 humancalico qjoly superherointj ];
+     mainProgram = "cilium";
+   };
+ }

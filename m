@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo: 1.21.7-0 -> 1.21.8-0
-Date: Mon, 01 Apr 2024 10:02:09 +0000
-Message-ID: <298502.c2029514543@nixpkgs.nixlore.dev>
-In-Reply-To: <298502@nixpkgs.nixlore.dev>
-References: <298502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: add and enable passkeys build option
+Date: Mon, 01 Apr 2024 10:20:18 +0000
+Message-ID: <298463.c2029536617@nixpkgs.nixlore.dev>
+In-Reply-To: <298463@nixpkgs.nixlore.dev>
+References: <298463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298502#issuecomment-2029514543
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298463#issuecomment-2029536617
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-298502-to-release-23.11 origin/release-23.11
-cd .worktree/backport-298502-to-release-23.11
-git switch --create backport-298502-to-release-23.11
-git cherry-pick -x 26e5b1cbebf40f79afbb0182f026d800fbefa4d5
-```
+https://discourse.nixos.org/t/prs-ready-for-review/1016/120

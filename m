@@ -1,8 +1,8 @@
 From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: kopia-ui
-Date: Mon, 01 Apr 2024 19:27:16 +0000
-Message-ID: <300702.closed.1711999636@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 19:27:37 +0000
+Message-ID: <300702.reopened.1711999657@nixpkgs.nixlore.dev>
 In-Reply-To: <300702@nixpkgs.nixlore.dev>
 References: <300702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

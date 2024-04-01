@@ -1,22 +1,27 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libfprint*: update to 1.94.7
-Date: Mon, 01 Apr 2024 18:06:32 +0000
-Message-ID: <299624.rc1546660000@nixpkgs.nixlore.dev>
-In-Reply-To: <299624.rc1545770089@nixpkgs.nixlore.dev>
-References: <299624@nixpkgs.nixlore.dev> <299624.rc1545770089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: CUDA reformat with `nixfmt-rfc-style`
+Date: Mon, 01 Apr 2024 18:08:02 +0000
+Message-ID: <299578.rc1546661303@nixpkgs.nixlore.dev>
+In-Reply-To: <299578.rc1546658749@nixpkgs.nixlore.dev>
+References: <299578@nixpkgs.nixlore.dev> <299578.rc1546658749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299624#discussion_r1546660000
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578#discussion_r1546661303
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix b/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix
-> @@ -25,6 +25,7 @@ stdenv.mkDerivation {
->    '';
->  
->    passthru.driverPath = "/lib/libfprint-2/tod-1";
-> +  passthru.needsLibfprint_1_90 = true;  # https://gitlab.freedesktop.org/libfprint/libfprint/-/issues/484
+> diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+> @@ -0,0 +1,50 @@
+> [...]
+> +          # Format paths related to the Nixpkgs CUDA ecosystem.
+> +          NIX_FMT_PATHS_CUDA: |
+> +            pkgs/development/cuda-modules
+> +            pkgs/test/cuda
+> +            pkgs/top-level/cuda-packages.nix
+> +        # Iterate over all environment variables beginning with NIX_FMT_PATHS_.
+> +        run: |
+> +          for env_var in "${!NIX_FMT_PATHS_@}"; do
 
-That would have to go purely in the module, so either a second attribute would have to be added, or the attribute would have to accept more states than just present/missing (e.g. present, missing, and "unknown"). That, plus the logic in the NixOS module would have to be made more complicated, to handle this additional condition. This isn't a stopper of course, but it's something to think about.
+Basically we only run `nix run nixfmt#check main...PR-123` or something

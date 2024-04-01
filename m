@@ -1,35 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_taskwarrior_2.6.2_=E2=86=92_3.0.0?=
-Date: Mon, 01 Apr 2024 12:52:46 +0000
-Message-ID: <300679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sickgear: 3.30.15 -> 3.30.16
+Date: Mon, 01 Apr 2024 12:52:55 +0000
+Message-ID: <300628.r1971203108@nixpkgs.nixlore.dev>
+In-Reply-To: <300628@nixpkgs.nixlore.dev>
+References: <300628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300679
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300628#pullrequestreview-1971203108
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: taskwarrior
-- Latest released version: 3.0.0
-- Current version on the unstable channel: 2.6.2
-- Current version on the stable/release channel: 2.6.2
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Approved.
 
-**Notify maintainers**
-
-@marcweber @oxalica
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/300679
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

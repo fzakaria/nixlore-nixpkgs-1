@@ -1,27 +1,32 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ilovethensa" <ilovethensa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] badwolf: 1.2.2 -> 1.3.0
-Date: Mon, 01 Apr 2024 17:22:27 +0000
-Message-ID: <300739.rc1546617746@nixpkgs.nixlore.dev>
-In-Reply-To: <300739.rc1546609256@nixpkgs.nixlore.dev>
-References: <300739@nixpkgs.nixlore.dev> <300739.rc1546609256@nixpkgs.nixlore.dev>
+Subject: Package request: pyWhat
+Date: Mon, 01 Apr 2024 17:29:35 +0000
+Message-ID: <300743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300739#discussion_r1546617746
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300743
+X-GitHub-Login: ilovethensa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/badwolf/default.nix b/pkgs/applications/networking/browsers/badwolf/default.nix
-> @@ -1,39 +1,48 @@
-> [...]
-> -  version = "1.2.2";
-> +  version = "1.3.0";
->  
-> -  src = fetchgit {
-> -    url = "git://hacktivis.me/git/badwolf.git";
-> -    rev = "v${version}";
-> -    hash = "sha256-HfAsq6z+1kqMAsNxJjWJx9nd2cbv0XN4KRS8cYuhOsQ=";
-> +  src = fetchurl {
+**Project description**
 
-I'll try it.
+🐸 Identify anything. pyWhat easily lets you identify emails, IP addresses, and more. Feed it a .pcap file or some text and it'll tell you what it is! 🧙‍♀️ 
+
+**Metadata**
+
+* homepage URL: https://github.com/bee-san/pyWhat
+* source URL: https://github.com/bee-san/pyWhat
+* license: MIT
+* platforms: Linux, Darwin, Unix, Windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300743

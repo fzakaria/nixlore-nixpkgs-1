@@ -1,22 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] FreeBSD: Rework scope + building libc
-Date: Mon, 01 Apr 2024 20:08:01 +0000
-Message-ID: <298849.rc1546795373@nixpkgs.nixlore.dev>
-In-Reply-To: <298849.rc1546358080@nixpkgs.nixlore.dev>
-References: <298849@nixpkgs.nixlore.dev> <298849.rc1546358080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.jishaku: patch hardcoded /bin/bash default to /bin/sh
+Date: Mon, 01 Apr 2024 20:13:21 +0000
+Message-ID: <298617.merged.1712002401@nixpkgs.nixlore.dev>
+In-Reply-To: <298617@nixpkgs.nixlore.dev>
+References: <298617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298849#discussion_r1546795373
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298617
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/setup-hook.sh b/pkgs/os-specific/bsd/setup-hook.sh
-> @@ -49,7 +49,6 @@ addMakeFlags() {
->    makeFlags="LIBDIR=${!outputLib}/lib $makeFlags"
->    makeFlags="SHLIBDIR=${!outputLib}/lib $makeFlags"
->    makeFlags="SHAREDIR=${!outputLib}/share $makeFlags"
-> -  makeFlags="MANDIR=${!outputMan}/share/man $makeFlags"
-
-hmmm - this seems to be an @artemist commit, https://github.com/rhelmot/nixpkgs/commit/3e2e56f462fc048e63f5d201f0b882536618adba. Files from it might be missing from this PR...
+Merged into master as ab2ef75bc47c2a9c96f941f25a081fee812044d5.

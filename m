@@ -1,19 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lf: 31 -> 32
-Date: Mon, 01 Apr 2024 22:57:20 +0000
-Message-ID: <300591.c2030727682@nixpkgs.nixlore.dev>
-In-Reply-To: <300591@nixpkgs.nixlore.dev>
-References: <300591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-blosc2: 2.13.2 -> 2.14.3
+Date: Mon, 01 Apr 2024 23:03:05 +0000
+Message-ID: <300710.r1972303944@nixpkgs.nixlore.dev>
+In-Reply-To: <300710@nixpkgs.nixlore.dev>
+References: <300710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300591#issuecomment-2030727682
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300710#pullrequestreview-1972303944
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300591` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64. Built `pkgsStatic`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants successfully.
 
-- lf
+Reviewed-by: risicle <risicle@users.noreply.github.com>

@@ -1,36 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.fastapi-sso: refactor
-Date: Mon, 01 Apr 2024 18:43:04 +0000
-Message-ID: <300760.patch.d9e1aa9a7e2f@nixpkgs.nixlore.dev>
-In-Reply-To: <300760@nixpkgs.nixlore.dev>
-References: <300760@nixpkgs.nixlore.dev>
+Subject: Re: Improve the default Firefox installation in Gnome ISO to ease nixos new users.
+Date: Mon, 01 Apr 2024 18:43:25 +0000
+Message-ID: <300577.c2030339102@nixpkgs.nixlore.dev>
+In-Reply-To: <300577@nixpkgs.nixlore.dev>
+References: <300577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300760/commits/d9e1aa9a7e2fb935d6412fa91e41e38e805306a2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300577#issuecomment-2030339102
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastapi-sso/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+By the way, if you know how to make these two extension work in firefox :
+- https://addons.mozilla.org/fr/firefox/addon/gnome-shell-integration
+- https://addons.mozilla.org/fr/firefox/addon/gsconnect
 
-diff --git a/pkgs/development/python-modules/fastapi-sso/default.nix b/pkgs/development/python-modules/fastapi-sso/default.nix
-index ac02d25151f8..e2e61ecd1781 100644
---- a/pkgs/development/python-modules/fastapi-sso/default.nix
-+++ b/pkgs/development/python-modules/fastapi-sso/default.nix
-@@ -32,11 +32,11 @@ buildPythonPackage rec {
-     sed -i "/--cov/d" pyproject.toml
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     fastapi
-     httpx
-     oauthlib
+with firefox installed this way
+```
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.username = {
+    isNormalUser = true;
+    description = "Username";
+    extraGroups = [ "networkmanager" "wheel" ];
+    packages = with pkgs; [
+      firefox
+    #  thunderbird
+    ];
+  };
+```
+then it's great and it could replace my suggestion. It certainly should be written somewhere in some documentation (the official one for example) but I really could not find it.

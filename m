@@ -1,17 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sn-pro: init at 1.1.0
-Date: Mon, 01 Apr 2024 00:53:04 +0000
-Message-ID: <290744.r1970521675@nixpkgs.nixlore.dev>
-In-Reply-To: <290744@nixpkgs.nixlore.dev>
-References: <290744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-beta.6.4.1
+Date: Mon, 01 Apr 2024 17:13:30 +0000
+Message-ID: <290598.c2030180146@nixpkgs.nixlore.dev>
+In-Reply-To: <290598@nixpkgs.nixlore.dev>
+References: <290598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290744#pullrequestreview-1970521675
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290598#issuecomment-2030180146
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>
+Don't override it. Just wait for https://github.com/NixOS/nixpkgs/pull/291339

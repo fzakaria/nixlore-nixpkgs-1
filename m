@@ -1,47 +1,49 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] nixos/lib: remove mdDoc in nixos/lib/testing/testScript.nix
-Date: Mon, 01 Apr 2024 16:56:38 +0000
-Message-ID: <300738.patch.e01aa78693c6@nixpkgs.nixlore.dev>
-In-Reply-To: <300738@nixpkgs.nixlore.dev>
-References: <300738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.frozendict: 2.4.0 -> 2.4.1
+Date: Mon, 01 Apr 2024 16:58:58 +0000
+Message-ID: <300708.c2030157777@nixpkgs.nixlore.dev>
+In-Reply-To: <300708@nixpkgs.nixlore.dev>
+References: <300708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300738/commits/e01aa78693c6b9788702e0e5680c53be556a5ad8
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300708#issuecomment-2030157777
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/testing/testScript.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 300708` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/lib/testing/testScript.nix b/nixos/lib/testing/testScript.nix
-index 5c36d754d79d..09964777bd92 100644
---- a/nixos/lib/testing/testScript.nix
-+++ b/nixos/lib/testing/testScript.nix
-@@ -1,13 +1,13 @@
- testModuleArgs@{ config, lib, hostPkgs, nodes, moduleType, ... }:
- let
--  inherit (lib) mkOption types mdDoc;
-+  inherit (lib) mkOption types;
-   inherit (types) either str functionTo;
- in
- {
-   options = {
-     testScript = mkOption {
-       type = either str (functionTo str);
--      description = mdDoc ''
-+      description = ''
-         A series of python declarations and statements that you write to perform
-         the test.
-       '';
-@@ -25,7 +25,7 @@ in
-     };
-     withoutTestScriptReferences = mkOption {
-       type = moduleType;
--      description = mdDoc ''
-+      description = ''
-         A parallel universe where the testScript is invalid and has no references.
-       '';
-       internal = true;
+  4 packages marked as broken and skipped:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+
+  24 packages built:
+
+- markdown-anki-decks
+- markdown-anki-decks.dist
+- octoprint
+- octoprint.dist
+- opshin
+- opshin.dist
+- python311Packages.frozendict
+- python311Packages.frozendict.dist
+- python311Packages.genanki
+- python311Packages.genanki.dist
+- python311Packages.pluthon
+- python311Packages.pluthon.dist
+- python311Packages.pycardano
+- python311Packages.pycardano.dist
+- python311Packages.uplc
+- python311Packages.uplc.dist
+- python311Packages.yfinance
+- python311Packages.yfinance.dist
+- python312Packages.frozendict
+- python312Packages.frozendict.dist
+- python312Packages.genanki
+- python312Packages.genanki.dist
+- python312Packages.yfinance
+- python312Packages.yfinance.dist

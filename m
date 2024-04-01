@@ -1,17 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dropbear: fix pkgsStatic build
-Date: Mon, 01 Apr 2024 15:27:07 +0000
-Message-ID: <293263.r1971491179@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 15:43:00 +0000
+Message-ID: <293263.r1971527606@nixpkgs.nixlore.dev>
 In-Reply-To: <293263@nixpkgs.nixlore.dev>
 References: <293263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293263#pullrequestreview-1971491179
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293263#pullrequestreview-1971527606
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+# 🚀 🕳️ 🐻 
+Ship it.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

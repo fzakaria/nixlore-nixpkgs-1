@@ -1,47 +1,24 @@
-From: "theotheroracle" <theotheroracle@users.noreply.github.com>
+From: "ChocolateLoverRaj" <ChocolateLoverRaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: gnugrep-3.11-riscv64-linux
-Date: Mon, 01 Apr 2024 05:15:03 +0000
-Message-ID: <300618@nixpkgs.nixlore.dev>
+Subject: Package request: ipu6-softisp (jwrdegoede's open source ipu6 camera stack)
+Date: Mon, 01 Apr 2024 05:21:49 +0000
+Message-ID: <300619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300618
-X-GitHub-Login: theotheroracle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300619
+X-GitHub-Login: ChocolateLoverRaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+**Project description**
+Enables using ipu6 webcams. Intel's proprietary ipu6 drivers don't work on my device, but the open source one does. Currently it's only installable on Fedora 39 unfortunately.
 
-Steps to reproduce the behavior:
-1. build  gnugrep-3.11-riscv64-linux
+**Metadata**
 
-### Build log
-
-[gnugrep-log.txt](https://github.com/NixOS/nixpkgs/files/14819554/gnugrep-log.txt)
-
-### Additional context
-
-stack-overflow-test failed
-
-### Notify maintainers
-
-@dasJ
-@m00wl
-@figsoda
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-hive@sol ~> nix-shell -p nix-info --run "nix-info -m"
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.6, NixOS, 24.05 (Uakari), 24.05.20240226.13aff9b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.3`
- - nixpkgs: `/nix/store/1gpgihsi21bni03hy6i5ccw9lfrhnbqi-source`
-```
+* homepage URL: https://hansdegoede.livejournal.com/27909.html
+* source URL: https://copr.fedorainfracloud.org/coprs/jwrdegoede/ipu6-softisp/ (I'm not sure where the source code is)
+* license: unknown
+* platforms: linux
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -50,4 +27,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/300618
+GitHub: https://github.com/NixOS/nixpkgs/issues/300619

@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnugrep: disable tests on riscv64
-Date: Mon, 01 Apr 2024 14:14:27 +0000
-Message-ID: <300621.c2029824861@nixpkgs.nixlore.dev>
-In-Reply-To: <300621@nixpkgs.nixlore.dev>
-References: <300621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] etcd: fix update script
+Date: Mon, 01 Apr 2024 14:14:54 +0000
+Message-ID: <300699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300621#issuecomment-2029824861
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300699
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please adhere to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions). Both the PR and the commit should have a `gnugrep: ` prefix.
+etcd: fix update script
+
+Will fix: https://r.ryantm.com/log/etcd/2024-03-26.log
+
+(previous version works locally but not when called from a different directory)
+
+CC @SuperSandro2000 @endocrimes @offlinehacker
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300699
+base-commit: d10eea2199ad812fe8f9da439cafdb8cd0f0d51e

@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tic-80: init at 1.1.2837
-Date: Sun, 31 Mar 2024 20:23:14 +0000
-Message-ID: <291129.r1970402280@nixpkgs.nixlore.dev>
-In-Reply-To: <291129@nixpkgs.nixlore.dev>
-References: <291129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/tests: drop LegacyStartCommand
+Date: Mon, 01 Apr 2024 01:43:44 +0000
+Message-ID: <291544.c2029014337@nixpkgs.nixlore.dev>
+In-Reply-To: <291544@nixpkgs.nixlore.dev>
+References: <291544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291129#pullrequestreview-1970402280
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291544#issuecomment-2029014337
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Not exactly sure why but this change broke some of clevis tests (like `installer.clevisBcachefs`), the second VM is not booting correctly.

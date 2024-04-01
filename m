@@ -1,19 +1,27 @@
 From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
-Date: Mon, 01 Apr 2024 15:51:57 +0000
-Message-ID: <296718.r1971418392@nixpkgs.nixlore.dev>
-In-Reply-To: <296718@nixpkgs.nixlore.dev>
-References: <296718@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 15:52:16 +0000
+Message-ID: <296718.rc1546483784@nixpkgs.nixlore.dev>
+In-Reply-To: <296718.rc1541087251@nixpkgs.nixlore.dev>
+References: <296718@nixpkgs.nixlore.dev> <296718.rc1541087251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#pullrequestreview-1971418392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#discussion_r1546483784
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/matrix/mautrix-meta.nix b/nixos/modules/services/matrix/mautrix-meta.nix
+> @@ -0,0 +1,210 @@
+> [...]
+> +
+> +        umask 0177
+> +        ${pkgs.yq}/bin/yq -s '.[0].appservice.as_token = .[1].as_token
+> +          | .[0].appservice.hs_token = .[1].hs_token
+> +          | .[0]' '${settingsFile}' '${registrationFile}' \
+> +          > '${settingsFile}.tmp'
+> +        mv '${settingsFile}.tmp' '${settingsFile}'
+> +        umask $old_umask
 
-I think this is good. I've even been able to switch to the generated registration (with the automatic hookup)
-
-Reviewed-by: kevincox <kevincox@users.noreply.github.com>
+This looks good.

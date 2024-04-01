@@ -1,22 +1,20 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libfprint*: update to 1.94.7
-Date: Mon, 01 Apr 2024 09:40:09 +0000
-Message-ID: <299624.rc1546162874@nixpkgs.nixlore.dev>
-In-Reply-To: <299624.rc1545770089@nixpkgs.nixlore.dev>
-References: <299624@nixpkgs.nixlore.dev> <299624.rc1545770089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
+Date: Mon, 01 Apr 2024 10:10:45 +0000
+Message-ID: <300051.c2029525278@nixpkgs.nixlore.dev>
+In-Reply-To: <300051@nixpkgs.nixlore.dev>
+References: <300051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299624#discussion_r1546162874
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#issuecomment-2029525278
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix b/pkgs/development/libraries/libfprint-2-tod1-goodix/default.nix
-> @@ -25,6 +25,7 @@ stdenv.mkDerivation {
->    '';
->  
->    passthru.driverPath = "/lib/libfprint-2/tod-1";
-> +  passthru.needsLibfprint_1_90 = true;  # https://gitlab.freedesktop.org/libfprint/libfprint/-/issues/484
+Not sure if you had noticed, but I don't think that my manifest topic has been addressed. 
+https://github.com/NixOS/nixpkgs/pull/300051#discussion_r1545344144
+If we need to fix that for chrome or so idk, but at least Firefox should be worth as there is an option for that on nixos.
 
-How about guarding it by a [`stateVersion`](https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion) check? I believe that is how the postgresql module handles possibly incompatible version upgrades.
+Also the newly added commits are not kind of worth keeping. 
+Instead of merging you should also consider rebasing.

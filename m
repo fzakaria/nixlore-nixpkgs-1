@@ -1,31 +1,52 @@
-From: "Yuchen He" <yuchenhe126@gmail.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] diebahn: add an alias for railway-travel
-Date: Mon, 01 Apr 2024 16:05:57 +0000
-Message-ID: <300729.patch.f1ea26a7e38c@nixpkgs.nixlore.dev>
-In-Reply-To: <300729@nixpkgs.nixlore.dev>
-References: <300729@nixpkgs.nixlore.dev>
+Subject: bibata-cursors: add option to select single cursors
+Date: Mon, 01 Apr 2024 16:08:07 +0000
+Message-ID: <300730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300729/commits/f1ea26a7e38ce1c70a539b2cfcfbf7b4fb7ef396
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300730
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Yuchen He <yuchenhe126@gmail.com>
----
- pkgs/top-level/aliases.nix | 1 +
- 1 file changed, 1 insertion(+)
+### Describe the bug
+Thank you for updating `bibata-cursors` in #261532. Is it possible to add the option of only selecting certain cursors to be installed like e.g. with `nerdfonts` (the cursors are quite sizeable)?
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1f1869f1a901..d13da6315485 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1040,6 +1040,7 @@ mapAliases ({
-   ### R ###
- 
-   radare2-cutter = cutter; # Added 2021-03-30
-+  railway-travel = diebahn; # Added 2024-04-01
-   rambox-pro = rambox; # Added 2022-12-12
-   rarian = throw "rarian has been removed as unused"; # Added 2023-07-05
-   rccl = throw "'rccl' has been replaced with 'rocmPackages.rccl'"; # Added 2023-10-08
+Right now i am using an overlay but i guess this isn't the best way to do it and is at risk of breaking with every update:
+```
+      (final: prev: {
+        bibata-cursors =
+          prev.bibata-cursors.overrideAttrs
+          {
+            buildPhase = ''
+              runHook preBuild
+              ctgen build.toml -p x11 -d $bitmaps/Bibata-Modern-Amber -n 'Bibata-Modern-Amber' -c 'Yellowish and rounded edge bibata cursors.'
+              runHook postBuild
+            '';
+          };
+      })
+```
+### Notify maintainers
+@eclairevoyant @AdsonCicilioti
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.2, NixOS, 24.05 (Uakari), 24.05pre604424.d8fe5e6c92d0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300730

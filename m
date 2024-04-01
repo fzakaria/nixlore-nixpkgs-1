@@ -1,29 +1,23 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bluetooth.nix: "attribute 'formats' missing"
-Date: Mon, 01 Apr 2024 09:09:46 +0000
-Message-ID: <300647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fx: 32.0.0 -> 34.0.0
+Date: Mon, 01 Apr 2024 09:17:05 +0000
+Message-ID: <300646.r1970963006@nixpkgs.nixlore.dev>
+In-Reply-To: <300646@nixpkgs.nixlore.dev>
+References: <300646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300647
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300646#pullrequestreview-1970963006
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/50b366d82b163af0eaf4c8968fea329e90633b6a/nixos/modules/services/hardware/bluetooth.nix#L12
+Approved.
 
-This line fails for me with "error: attribute 'formats' missing" when rebuilding my system.
+Result of `nixpkgs-review pr 300646` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
----
+  1 package built:
 
-I am in the process of transforming my system config to flakes and right now my rebuild fails because of the above line with above error.
-I don't know how to investigate this, can someone have a look?
+- fx
 
----
-
-Pinging committers of the "formats" stuff as well as the bluetooth stuff:
-
-@benaryorg @peterhoeg @h7x4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/300647
+Reviewed-by: SebTM <SebTM@users.noreply.github.com>

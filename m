@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sysdig: 0.35.3 -> 0.36.0
-Date: Mon, 01 Apr 2024 10:36:20 +0000
-Message-ID: <300630.rc1546199864@nixpkgs.nixlore.dev>
-In-Reply-To: <300630.patch.1a92639f290e@nixpkgs.nixlore.dev>
-References: <300630@nixpkgs.nixlore.dev> <300630.patch.1a92639f290e@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 10:38:18 +0000
+Message-ID: <300630.rc1546201394@nixpkgs.nixlore.dev>
+In-Reply-To: <300630.rc1546199864@nixpkgs.nixlore.dev>
+References: <300630@nixpkgs.nixlore.dev> <300630.rc1546199864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300630#discussion_r1546199864
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300630#discussion_r1546201394
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = [ "x86_64-linux" ] ++ platforms.darwin;
 > +    broken = kernel != null && ((versionOlder kernel.version "4.14") || kernel.isHardened || kernel.isZen);
 
-Disabled non-standard kernel configuration for now, since they cause too much trouble.
-If someone feels strongly about supporting them, I would expect them also to step up and help maintaining them.
+Fine for me as well, did it with minimal-broken in mind but I don't use them/necessarily have time to maintain them ;)

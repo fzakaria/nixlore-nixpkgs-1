@@ -1,17 +1,27 @@
-From: "gungun974" <gungun974@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-matchtag: init at 2022-06-24
-Date: Mon, 01 Apr 2024 07:54:40 +0000
-Message-ID: <300636.c2029340509@nixpkgs.nixlore.dev>
-In-Reply-To: <300636@nixpkgs.nixlore.dev>
-References: <300636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sysdig: 0.35.3 -> 0.36.0
+Date: Mon, 01 Apr 2024 07:55:34 +0000
+Message-ID: <300630.rc1546067960@nixpkgs.nixlore.dev>
+In-Reply-To: <300630.patch.1a92639f290e@nixpkgs.nixlore.dev>
+References: <300630@nixpkgs.nixlore.dev> <300630.patch.1a92639f290e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300636#issuecomment-2029340509
-X-GitHub-Login: gungun974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300630#discussion_r1546067960
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if I should really do "nix-shell -p vimPluginsUpdater --run vim-plugins-updater" because its update all vim Plugins.
+> diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+> @@ -4,35 +4,34 @@
+> [...]
+> -    rev = "v0.6";
+> -    hash = "sha256-ZD19Q2MxMQd3yEKbY90GFCrerie5/jzgO8do4JQDoKM=";
+> +    rev = "v1.0.2";
+> +    hash = "sha256-wvFdjsDtKH7CpbEpQjzWtLC4RVOU9+D2rSK0Xo1cJqo=";
+>    };
+>  
+> -  # https://github.com/draios/sysdig/blob/0.35.1/cmake/modules/driver.cmake
+> +  # https://github.com/draios/sysdig/blob/0.36.0/cmake/modules/driver.cmake
 
-(Also I do two times the update command since when I used the add command, it didn't regnerate genereated.nix)
+I don't understand why this comment changed, but the block of code it's commenting did not.

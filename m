@@ -1,55 +1,50 @@
-From: "Maxime Brunet" <max@brnt.mx>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutagen: add shell completions
-Date: Mon, 01 Apr 2024 19:46:29 +0000
-Message-ID: <300772.patch.fcd692ed4a67@nixpkgs.nixlore.dev>
-In-Reply-To: <300772@nixpkgs.nixlore.dev>
-References: <300772@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.enhanced-osk: hardcoded path to `/usr/share`
+Date: Mon, 01 Apr 2024 19:49:27 +0000
+Message-ID: <300773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300772/commits/fcd692ed4a67f479151c74721adf2670c6143030
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300773
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mutagen/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+### Describe the bug
+The `gnomeExtensions.enhanced-osk` package hardcodes the path `/usr/share/gnome-shell/gnome-shell-osk-layouts.gresource`, rendering the extension unusable on NixOS.
 
-diff --git a/pkgs/tools/misc/mutagen/default.nix b/pkgs/tools/misc/mutagen/default.nix
-index 5cfdff54a708..f759620d63fd 100644
---- a/pkgs/tools/misc/mutagen/default.nix
-+++ b/pkgs/tools/misc/mutagen/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, fetchzip }:
-+{ lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
- 
- buildGoModule rec {
-   pname = "mutagen";
-@@ -24,6 +24,8 @@ buildGoModule rec {
-     hash = "sha256-RFB1/gzLjs9w8mebEd4M9Ldv3BrLIj2RsN/QAIJi45E=";
-   };
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-   doCheck = false;
- 
-   subPackages = [ "cmd/mutagen" "cmd/mutagen-agent" ];
-@@ -33,6 +35,17 @@ buildGoModule rec {
-   postInstall = ''
-     install -d $out/libexec
-     ln -s ${agents}/mutagen-agents.tar.gz $out/libexec/
-+
-+    $out/bin/mutagen generate \
-+      --bash-completion-script mutagen.bash \
-+      --fish-completion-script mutagen.fish \
-+      --zsh-completion-script mutagen.zsh
-+
-+    installShellCompletion \
-+      --cmd mutagen \
-+      --bash mutagen.bash \
-+      --fish mutagen.fish \
-+      --zsh mutagen.zsh
-   '';
- 
-   meta = with lib; {
+### Steps To Reproduce
+1. Set up GNOME
+2. Add the package to `environment.systemPackages`
+3. Attempt to enable the shell extension in the GNOME extensions GUI
+
+### Expected behavior
+The extension starts successfully, grabbing the mentioned file from the nix store.
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/28735087/0d2b0056-3f25-4d30-839b-fe170510af4b)
+
+### Notify maintainers
+
+@piegamesde
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.23, NixOS, 24.05 (Uakari), 24.05.20240329.d8fe5e6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/cb1gs888vfqxawvc65q1dk6jzbayh3wz-source`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300773

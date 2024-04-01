@@ -1,23 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iscc: init at 6.2.2
-Date: Mon, 01 Apr 2024 18:08:21 +0000
-Message-ID: <300740.rc1546661573@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 18:09:40 +0000
+Message-ID: <300740.rc1546662699@nixpkgs.nixlore.dev>
 In-Reply-To: <300740.patch.69051936b2c1@nixpkgs.nixlore.dev>
 References: <300740@nixpkgs.nixlore.dev> <300740.patch.69051936b2c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300740#discussion_r1546661573
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300740#discussion_r1546662699
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/is/iscc/package.nix b/pkgs/by-name/is/iscc/package.nix
 > @@ -0,0 +1,58 @@
-> +{ stdenv
-> +, fetchurl
-> +, innoextract
-> +, runtimeShell
-> +, wineWow64Packages
+> [...]
+> +  };
+> +  nativeBuildInputs = [
+> +    innoextract
+> +    wineWow64Packages.stable
+> +  ];
+> +  unpackPhase = ''
+> +    innoextract $src
+> +  '';
 
-Does it break with default version (wineWowPackages)? (If so, maybe add a comment?)
+```suggestion
+  unpackCmd = ''
+    innoextract $curSrc
+  '';
+```

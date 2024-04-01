@@ -1,51 +1,91 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sysdig: 0.35.3 -> 0.36.0
-Date: Mon, 01 Apr 2024 07:26:14 +0000
-Message-ID: <300630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sysdig: 0.35.3 -> 0.36.0
+Date: Mon, 01 Apr 2024 07:26:15 +0000
+Message-ID: <300630.patch.b6e65a161aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <300630@nixpkgs.nixlore.dev>
+References: <300630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300630/commits/b6e65a161aeb63b48fca1752e5b53c2def379c06
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated sysdig to latest release v0.36.0 and fixed issue with 6.8-kernel (https://github.com/draios/sysdig/issues/2077)
-Fixed file-formatting
-Mark broken packages as broken
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/sysdig/default.nix | 30 ++++++++++++++---------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300630
-base-commit: f6957593d4ca06677afb3cd0ddd6866b574a7431
+diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+index 302404b38e12..97122a6388a3 100644
+--- a/pkgs/os-specific/linux/sysdig/default.nix
++++ b/pkgs/os-specific/linux/sysdig/default.nix
+@@ -4,35 +4,34 @@
+ }:
+ 
+ let
+-  # Compare with https://github.com/draios/sysdig/blob/0.35.1/cmake/modules/falcosecurity-libs.cmake
+-  libsRev = "0.14.2";
+-  libsHash = "sha256-sWrniRB/vQd1BZnsiz+wLHugrF3LhuAr9e9gDMavLoo=";
++  # Compare with https://github.com/draios/sysdig/blob/0.36.0/cmake/modules/falcosecurity-libs.cmake
++  libsRev = "0.15.1";
++  libsHash = "sha256-CsKa5ybRj7Mjb71xNwd8FtDprOMfpJMrm3mvkeqZE3o=";
+ 
+-  # Compare with https://github.com/falcosecurity/libs/blob/0.14.2/cmake/modules/valijson.cmake
++  # Compare with https://github.com/falcosecurity/libs/blob/0.15.1/cmake/modules/valijson.cmake
+   valijson = fetchFromGitHub {
+     owner = "tristanpenman";
+     repo = "valijson";
+-    rev = "v0.6";
+-    hash = "sha256-ZD19Q2MxMQd3yEKbY90GFCrerie5/jzgO8do4JQDoKM=";
++    rev = "v1.0.2";
++    hash = "sha256-wvFdjsDtKH7CpbEpQjzWtLC4RVOU9+D2rSK0Xo1cJqo=";
+   };
+ 
+-  # https://github.com/draios/sysdig/blob/0.35.1/cmake/modules/driver.cmake
++  # https://github.com/draios/sysdig/blob/0.36.0/cmake/modules/driver.cmake
+   driver = fetchFromGitHub {
+     owner = "falcosecurity";
+     repo = "libs";
+     rev = "7.0.0+driver";
+     hash = "sha256-kXqvfM7HbGh2wEGaO4KBkFDW+m5gpOShJZKJLu9McKk=";
+   };
+-in
+-stdenv.mkDerivation rec {
++in stdenv.mkDerivation rec {
+   pname = "sysdig";
+-  version = "0.35.3";
++  version = "0.36.0";
+ 
+   src = fetchFromGitHub {
+     owner = "draios";
+     repo = "sysdig";
+     rev = version;
+-    hash = "sha256-wvCnWzQbkkM8qEG93li22P67WX1bGX9orTk+2vsBHZY=";
++    hash = "sha256-EQnmtxByTsSawQPFmTe2pBMcv5rFaNtST+2KXZSFuoo=";
+   };
+ 
+   nativeBuildInputs = [ cmake perl installShellFiles pkg-config ];
+@@ -72,6 +71,13 @@ stdenv.mkDerivation rec {
+ 
+     cp -r ${driver} driver-src
+     chmod -R +w driver-src
++
++    # Hacky but needed until https://github.com/draios/sysdig/issues/2077 is resolved for kernel >= 6.8 as strlcpy got removed and build fails
++    ${lib.optionalString
++    (kernel != null && lib.versionAtLeast kernel.version "6.8") ''
++      substituteInPlace libs/driver/ppm_events.c driver-src/driver/ppm_events.c --replace-fail "strlcpy" "strscpy"
++    ''}
++
+     cmakeFlagsArray+=(
+       "-DFALCOSECURITY_LIBS_SOURCE_DIR=$(pwd)/libs"
+       "-DDRIVER_SOURCE_DIR=$(pwd)/driver-src/driver"
+@@ -139,7 +145,7 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ asl20 gpl2 mit ];
+     maintainers = [maintainers.raskin];
+     platforms = ["x86_64-linux"] ++ platforms.darwin;
+-    broken = kernel != null && versionOlder kernel.version "4.14";
++    broken = kernel != null && ((versionOlder kernel.version "4.14") || (kernel.isHardened && lib.lists.findSingle (x: x == kernel.version) false true [ "4.19" "5.4" "lqx" ]));
+     homepage = "https://sysdig.com/opensource/";
+     downloadPage = "https://github.com/draios/sysdig/releases";
+   };

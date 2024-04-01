@@ -1,62 +1,90 @@
-From: "K900" <me@0upti.me>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubootRaspberryPi: embiggen, again
-Date: Mon, 01 Apr 2024 08:19:56 +0000
-Message-ID: <300644.patch.e781bae4a48d@nixpkgs.nixlore.dev>
-In-Reply-To: <300644@nixpkgs.nixlore.dev>
-References: <300644@nixpkgs.nixlore.dev>
+Subject: Re: Improve the default Firefox installation in Gnome ISO to ease nixos new users.
+Date: Mon, 01 Apr 2024 08:21:21 +0000
+Message-ID: <300577.c2029374154@nixpkgs.nixlore.dev>
+In-Reply-To: <300577@nixpkgs.nixlore.dev>
+References: <300577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300644/commits/e781bae4a48d218c06bc2a49b51a065971d51e4f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300577#issuecomment-2029374154
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our kernels are bigger than 64M now, so give it another 16M.
-Also, stop updating the comment, it's not worth it.
----
- ...configs-rpi-allow-for-bigger-kernels.patch | 24 ++++---------------
- 1 file changed, 4 insertions(+), 20 deletions(-)
+The question isn't about "home-manager", I don't even know what it is yet. It is about the difference between "default installation in NixOS Gnome ISO" and documentation from [nixos.wiki](https://nixos.wiki/wiki/Firefox#Installation).
 
-diff --git a/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch b/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch
-index b90cc6ef0781..65497a6d4f06 100644
---- a/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch
-+++ b/pkgs/misc/uboot/0001-configs-rpi-allow-for-bigger-kernels.patch
-@@ -2,22 +2,6 @@ diff --git a/board/raspberrypi/rpi/rpi.env b/board/raspberrypi/rpi/rpi.env
- index 30228285ed..0327ef74fa 100644
- --- a/board/raspberrypi/rpi/rpi.env
- +++ b/board/raspberrypi/rpi/rpi.env
--@@ -55,11 +55,11 @@ dfu_alt_info+=zImage fat 0 1
--  * more than ~700M away from the start of the kernel image but this number can
--  * be larger OR smaller depending on e.g. the 'vmalloc=xxxM' command line
--  * parameter given to the kernel. So reserving memory from low to high
--- * satisfies this constraint again. Reserving 1M at 0x02600000-0x02700000 for
--- * the DTB leaves rest of the free RAM to the initrd starting at 0x02700000.
--+ * satisfies this constraint again. Reserving 1M at 0x04700000-0x04800000 for
--+ * the DTB leaves rest of the free RAM to the initrd starting at 0x04800000.
--  * Even with the smallest possible CPU-GPU memory split of the CPU getting
--- * only 64M, the remaining 25M starting at 0x02700000 should allow quite
--- * large initrds before they start colliding with U-Boot.
--+ * only 64M, the remaining 8M starting at 0x04800000 should allow reasonably
--+ * sized initrds before they start colliding with U-Boot.
--  */
-- #ifdef CONFIG_ARM64
-- fdt_high=ffffffffffffffff
- @@ -69,9 +69,9 @@ fdt_high=ffffffff
-  initrd_high=ffffffff
-  #endif
-@@ -26,10 +10,10 @@ index 30228285ed..0327ef74fa 100644
- -pxefile_addr_r=0x02500000
- -fdt_addr_r=0x02600000
- -ramdisk_addr_r=0x02700000
--+scriptaddr=0x04500000
--+pxefile_addr_r=0x04600000
--+fdt_addr_r=0x04700000
--+ramdisk_addr_r=0x04800000
-++scriptaddr=0x05500000
-++pxefile_addr_r=0x05600000
-++fdt_addr_r=0x05700000
-++ramdisk_addr_r=0x05800000
-  
-  boot_targets=mmc usb pxe dhcp
- 
+The question is too reduce confusion for new comers (like me). It tooks me a huge amount time (that most people won't accept to spend) just to have a firefox working with the [Gnome extensions](https://addons.mozilla.org/fr/firefox/addon/gnome-shell-integration/) which is a very basic expectation for someone using Gnome I believe.
+As a new comer, I thought the best way to install Firefox is the "by default" one and then I try to make extension working. 
+
+I found some answers in forum and blog (not in the documentation, except something about [the fact it doesn't work](https://nixos.wiki/wiki/Firefox#nativeMessagingHosts_doesn.27t_work)) mentioning to enable things like `nativeMessagingHosts`, `browserpass` etc but even when I found the correct thing to add : 
+```
+   nativeMessagingHosts.packages = with pkgs; [
+     browserpass
+   ];
+```
+it was not working because I needed to add first `programs.firefox.enable = true` and still it was not working because I needed to comment `# firefox` in the "default" installation configuration.nix file : 
+
+```
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.username = {
+    isNormalUser = true;
+    description = "Username";
+    extraGroups = [ "networkmanager" "wheel" ];
+    packages = with pkgs; [
+    #  firefox
+    #  thunderbird
+    ];
+  };
+```
+
+Only then I could start using my OS the way I wanted with extension I'm used too in other OS with Gnome.
+
+So to have firefox working with basic need for Gnome user after installation of Gnome ISO, not only, I needed to find out what to add : 
+```
+programs.firefox = {
+   enable = true;
+   package = pkgs.firefox;
+   nativeMessagingHosts.packages = with pkgs; [
+     browserpass
+   ];
+ };
+```
+but I had to guess I needed to comment what was "by default".
+
+This is anything but newcomer friendly.
+
+So if as you say @alyraffauf both option between 
+```
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.username = {
+    isNormalUser = true;
+    description = "Username";
+    extraGroups = [ "networkmanager" "wheel" ];
+    packages = with pkgs; [
+      firefox
+    #  thunderbird
+    ];
+  };
+```
+and
+```
+  # Define a user account. Don't forget to set a password with ‘passwd’.
+  users.users.username = {
+    isNormalUser = true;
+    description = "Username";
+    extraGroups = [ "networkmanager" "wheel" ];
+    packages = with pkgs; [
+    #  thunderbird
+    ];
+  };
+programs.firefox = {
+   enable = true;
+   package = pkgs.firefox;
+   nativeMessagingHosts.packages = with pkgs; [
+     browserpass
+   ];
+ };
+```
+are valid options then the "by default" option should be the second one, reducing the learning curve and making it easy for new comers.
+Veterans have knowledge and are able to change quickly the default to their configuration needs and can choose to install firefox an other way that the one given by https://nixos.wiki/wiki/Firefox#Installation

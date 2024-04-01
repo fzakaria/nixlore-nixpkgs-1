@@ -1,19 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
-Date: Mon, 01 Apr 2024 11:50:26 +0000
-Message-ID: <300055.c2029639889@nixpkgs.nixlore.dev>
-In-Reply-To: <300055@nixpkgs.nixlore.dev>
-References: <300055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pybibget: init at 0.1.0
+Date: Mon, 01 Apr 2024 13:18:18 +0000
+Message-ID: <300039.c2029747122@nixpkgs.nixlore.dev>
+In-Reply-To: <300039@nixpkgs.nixlore.dev>
+References: <300039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2029639889
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300039#issuecomment-2029747122
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My guess for why there isn't a simple way to downgrade is because the packages have to be rebuilt to depend on the older version.
+Hi, If your PR is ready for review, please squash the commit into the standard format: for each package, write `foo: init at 1.0.0`, and `maintainers: add foo`.
 
-![image](https://github.com/NixOS/nixpkgs/assets/17243347/d836c3d4-583f-40d2-8d5b-b34a2c932296)
-
-As you can see from the PR mentioned above where xz got downgraded it's over 5k rebuilds - so yeah that's not doable (and thing might break on the way) for the normal-user. 🙏🏻
+If you don't know how to write a commit message, you can find some examples in the same file or other similar commit logs. Hope this helps you!

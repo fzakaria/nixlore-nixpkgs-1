@@ -1,52 +1,124 @@
-From: "Talleyrand-34" <Talleyrand-34@users.noreply.github.com>
+From: "Talleyrand-34" <talleyrand-34@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Quark
-Date: Mon, 01 Apr 2024 11:21:37 +0000
-Message-ID: <300662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/quark: init module
+Date: Mon, 01 Apr 2024 11:21:38 +0000
+Message-ID: <300662.patch.b6a5b0b54e12@nixpkgs.nixlore.dev>
+In-Reply-To: <300662@nixpkgs.nixlore.dev>
+References: <300662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300662/commits/b6a5b0b54e12bdbf5943b148323af20f11840e6d
 X-GitHub-Login: Talleyrand-34
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Created module for quark
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Right now there is no options to deploy quark automatically
+so i wrote this package to autmatiacally deploy a simple webserver
+with nginx as  an option for webserver
 ---
+ nixos/modules/services/misc/quark.nix | 96 +++++++++++++++++++++++++++
+ 1 file changed, 96 insertions(+)
+ create mode 100644 nixos/modules/services/misc/quark.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-### For the reviewer
-First time doing a PR in nixpkgs, I am not sure what i have missed. Please give me feedback if you see any errors to correct
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300662
-base-commit: 07512215ac3313f69817029a857a036dc0a5e3a3
+diff --git a/nixos/modules/services/misc/quark.nix b/nixos/modules/services/misc/quark.nix
+new file mode 100644
+index 000000000000..d77490d9d3c8
+--- /dev/null
++++ b/nixos/modules/services/misc/quark.nix
+@@ -0,0 +1,96 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.quark;
++
++in
++
++{
++  options.services.quark = {
++    enable = mkEnableOption (lib.mdDoc "Enable quark webserver");
++
++    port = mkOption {
++      type = types.port;
++      default = 80;
++      description = lib.mdDoc "Port to run webserver";
++    };
++
++    dir = mkOption {
++      type = types.path;
++      default = /var/www/html;
++      description = lib.mdDoc "Directory to serve files";
++    };
++    host = mkOption {
++      type = types.str;
++      default = "localhost";
++      description = lib.mdDoc ''
++        Domain name/ip for the service
++      '';
++    };
++    systemdServiceName = mkOption {
++      type = types.str;
++      default = "quark";
++      description = lib.mdDoc ''
++        Name for the systemd service
++      '';
++    };
++    openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Open the default ports in the firewall for the media server. The
++          HTTP/HTTPS ports can be changed in the Web UI, so this option should
++          only be used if they are unchanged.
++        '';
++      };
++    nginx = {
++      enable = lib.mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Whether to configure nginx as a reverse proxy for quark.
++
++          It serves it under the domain specified in {option}`services.invidious
++          Further configuration can be done through {option}`services.nginx.virt
++          which can also be used to disable AMCE and TLS.
++      '';
++      };
++      url= lib.mkOption {
++        type = types.str;
++        default = "localhost";
++        description = ''
++        Domain name/ip for nginx to find quark, if port has not been changed it is localhost
++        (port 80) but if the port is modified or the ip is not localhost you should
++        change this
++        '';
++      };
++    };
++  };
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.quark ];
++    systemd.packages = [ pkgs.quark ];
++
++    systemd.services.${cfg.systemdServiceName} = {
++      description = "Quark Webserver";
++      after = [ "network-online.target" ];
++      wants = [ "network-online.target" ];
++      wantedBy = [ "network-online.target" ];
++      serviceConfig = {
++        ExecStart = "${pkgs.quark}/bin/quark -p ${toString cfg.port} -d ${cfg.dir} -h ${cfg.host}";
++      };
++    };
++    services.nginx = {
++      enable = cfg.nginx.enable;
++      virtualHosts.${cfg.nginx.url} = {
++        locations."/".proxyPass = "http://${cfg.host}:${toString cfg.port}";
++        enableACME = lib.mkDefault true;
++        forceSSL = lib.mkDefault true;
++      };
++
++  };
++    networking.firewall.allowedTCPPorts =
++      lib.optional (cfg.enable && cfg.openFirewall) cfg.port;
++  };
++}

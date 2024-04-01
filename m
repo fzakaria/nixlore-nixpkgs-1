@@ -1,15 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "andersrh" <andersrh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: anki-bin: Qt fatal: Cannot mix incompatible Qt library (6.6.2) with this library (6.6.1)
-Date: Sun, 31 Mar 2024 22:58:35 +0000
-Message-ID: <298187.closed.1711925915@nixpkgs.nixlore.dev>
-In-Reply-To: <298187@nixpkgs.nixlore.dev>
-References: <298187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] github-desktop 3.3.6 -> 3.3.12
+Date: Mon, 01 Apr 2024 09:54:01 +0000
+Message-ID: <298087.c2029505215@nixpkgs.nixlore.dev>
+In-Reply-To: <298087@nixpkgs.nixlore.dev>
+References: <298087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298187
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298087#issuecomment-2029505215
+X-GitHub-Login: andersrh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> > > Do you mind adding all the missing phase hooks within this PR ?
+> > 
+> > 
+> > you mean testing scripts ?
+> 
+> No, the `runHook preUnpack`, `runHook postUnpack`, `runHook preInstall`, `runHook postInstall`.
+
+unfortunately I'm not skilled enough with Nix yet to make those changes.

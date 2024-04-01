@@ -1,74 +1,40 @@
-From: "georgewhewell" <georgerw@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runpodctl: init at 1.14.4
-Date: Mon, 01 Apr 2024 21:31:20 +0000
-Message-ID: <300790.patch.daa4e17814bb@nixpkgs.nixlore.dev>
-In-Reply-To: <300790@nixpkgs.nixlore.dev>
-References: <300790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: remove mdDoc from `nixos/modules`
+Date: Mon, 01 Apr 2024 21:31:32 +0000
+Message-ID: <300745.c2030592839@nixpkgs.nixlore.dev>
+In-Reply-To: <300745@nixpkgs.nixlore.dev>
+References: <300745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300790/commits/daa4e17814bb665af128e98429559f628d20ece5
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300745#issuecomment-2030592839
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/by-name/ru/runpodctl/package.nix
+Did you do that with just `sed`?
+Because you have trunks that
+- drop newlines in `inherit (lib)` that should stay
+- add a comma between the most right key of `inherit`s and the semicolon (`;`)
+- change e.g. 
+	```nix
+	enable = mkEnableOption (
+	  lib.mdDoc ''
+	    lorem ipsum
+	  ''
+	);
+	```
+	
+	into
+	
+	```nix
+	enable = mkEnableOption ( ''
+	    lorem ipsum
+	  ''
+	);
+	```
+- replace `mkEnableOption (mdDoc "lorem ipsum");` with `mkEnableOption ( "lorem ipsum");` 
+- and likely other formatting related issues
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
-
-Update pkgs/by-name/ru/runpodctl/package.nix
-
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
-
-fix: runpodctl license
-
-Update pkgs/by-name/ru/runpodctl/package.nix
-
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
-
-Update pkgs/by-name/ru/runpodctl/package.nix
-
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
----
- pkgs/by-name/ru/runpodctl/package.nix | 32 +++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ru/runpodctl/package.nix
-
-diff --git a/pkgs/by-name/ru/runpodctl/package.nix b/pkgs/by-name/ru/runpodctl/package.nix
-new file mode 100644
-index 000000000000..729193992cae
---- /dev/null
-+++ b/pkgs/by-name/ru/runpodctl/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "runpodctl";
-+  version = "1.14.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "runpod";
-+    repo = "runpodctl";
-+    rev = "v${version}";
-+    hash = "sha256-QU2gujECzT5mPkZi6siMO7IZRXNZHS0TchYxnG4Snj8=";
-+  };
-+
-+  vendorHash = "sha256-8/OrM8zrisAfZdeo6FGP6+quKMwjxel1BaRIY+yJq5E=";
-+
-+  postInstall = ''
-+    rm $out/bin/docs # remove the docs binary
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/runpod/runpodctl";
-+    description = "CLI tool to automate / manage GPU pods for runpod.io";
-+    changelog = "https://github.com/runpod/runpodctl/raw/v${version}/CHANGELOG.md";
-+    license = licenses.gpl3;
-+    maintainers = [ maintainers.georgewhewell ];
-+    mainProgram = "runpodctl";
-+  };
-+}
+How about deferring this until `nixfmt` (RFC 166) has been run tree-wide?
+Or how about a more sophisticated script, if you believe this is worth the effort?

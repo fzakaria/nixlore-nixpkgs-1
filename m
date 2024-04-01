@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pure-protobuf: 2.3.0 -> 3.0.1
-Date: Sun, 31 Mar 2024 22:56:27 +0000
-Message-ID: <294655.merged.1711925787@nixpkgs.nixlore.dev>
-In-Reply-To: <294655@nixpkgs.nixlore.dev>
-References: <294655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: actually fix longstanding bug in lua envHook causing relative module imports to stop working
+Date: Mon, 01 Apr 2024 14:30:14 +0000
+Message-ID: <295012.c2029848247@nixpkgs.nixlore.dev>
+In-Reply-To: <295012@nixpkgs.nixlore.dev>
+References: <295012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294655
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295012#issuecomment-2029848247
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9b9bc99d480634c4e6b42cf70315553a4bd69c3.
+It looks like this regressed again on staging-next somehow (2f73b699a30bd1f976d55ee2c22176de288a9486).
+
+`knot-resolver` tests are not able to find `http.request` lua module, so its build fails. Could you maybe take a look?

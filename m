@@ -1,15 +1,21 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "thegleich" <thegleich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.infercnv: fixed build
-Date: Mon, 01 Apr 2024 22:12:19 +0000
-Message-ID: <300536.c2030661084@nixpkgs.nixlore.dev>
-In-Reply-To: <300536@nixpkgs.nixlore.dev>
-References: <300536@nixpkgs.nixlore.dev>
+Subject: Re: Deepin not launching programs
+Date: Mon, 01 Apr 2024 22:19:16 +0000
+Message-ID: <300256.c2030671835@nixpkgs.nixlore.dev>
+In-Reply-To: <300256@nixpkgs.nixlore.dev>
+References: <300256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300536#issuecomment-2030661084
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300256#issuecomment-2030671835
+X-GitHub-Login: thegleich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's because one of it's dependencies is pulling in `findpython` and `findpython::find_python_cmd` is being executed. The correct fix is probably to patch `findpython` to fallback to python3 when not found in the environment.
+Thanks for the assist. Managed to pinpoint the problem.
+
+The problem was indeed in ```ExecSearchPath```, specifically I had paths such as ```/home/g//.nix-profile/bin``` (notice the double-slash).
+
+This double-slash was a product of having an extra slash in ```users.users.$user.home``` directory variable. 
+I specified the home directory (wrongly) as ```/home/user/``` instead of ```/home/user```. 
+This caused ```PATH``` to contain paths with double-slashes which when passed to systemd through ```ExecSearchPath``` fail parsing and process never gets launched.

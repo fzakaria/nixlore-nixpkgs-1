@@ -1,29 +1,16 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "lonyelon" <lonyelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rtl8852au: init at 70bdde2
-Date: Mon, 01 Apr 2024 01:39:28 +0000
-Message-ID: <279702.rc1545886674@nixpkgs.nixlore.dev>
-In-Reply-To: <279702.patch.ac7cf005910f@nixpkgs.nixlore.dev>
-References: <279702@nixpkgs.nixlore.dev> <279702.patch.ac7cf005910f@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 09:14:27 +0000
+Message-ID: <279702.c2029457293@nixpkgs.nixlore.dev>
+In-Reply-To: <279702@nixpkgs.nixlore.dev>
+References: <279702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279702#discussion_r1545886674
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279702#issuecomment-2029457293
+X-GitHub-Login: lonyelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rtl8852au/default.nix b/pkgs/os-specific/linux/rtl8852au/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [ bc nukeReferences ] ++ kernel.moduleBuildDependencies;
-> +  hardeningDisable = [ "pic" "format" ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace ./Makefile \
-> +      --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
-
-`--replace` is deprecated,
-
-https://nixos.org/manual/nixpkgs/unstable/#fun-substitute-replace-fail
+I changed every '--replace' with '--replace-fail' as asked by @kirillrdy. I also detected an unnecessary replace thanks to it.
+All is fixed now.

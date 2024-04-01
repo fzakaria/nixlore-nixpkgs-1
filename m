@@ -1,21 +1,21 @@
-From: "shwewo" <shwewo@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: chromium-gost
-Date: Mon, 01 Apr 2024 12:48:14 +0000
-Message-ID: <298621.c2029705939@nixpkgs.nixlore.dev>
-In-Reply-To: <298621@nixpkgs.nixlore.dev>
-References: <298621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scion: use buildGo121Module
+Date: Mon, 01 Apr 2024 13:24:33 +0000
+Message-ID: <298593.rc1546329890@nixpkgs.nixlore.dev>
+In-Reply-To: <298593.rc1546081348@nixpkgs.nixlore.dev>
+References: <298593@nixpkgs.nixlore.dev> <298593.rc1546081348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298621#issuecomment-2029705939
-X-GitHub-Login: shwewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298593#discussion_r1546329890
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created a simple flake for it: https://github.com/shwewo/chromium-gost-nix
+> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+> @@ -1,5 +1,5 @@
+>  { lib
+> -, buildGoModule
+> +, buildGo121Module
 
-you can run it with `nix run github:shwewo/chromium-gost-nix`
-
-It works as expected:
-![image](https://github.com/NixOS/nixpkgs/assets/146880775/dc0e142a-363a-467c-8ffa-3f6ce45d61e1)
-![image](https://github.com/NixOS/nixpkgs/assets/146880775/851bc9a3-48ca-493e-9539-78d2dada10ed)
+@kirillrdy scion is no longer using buildGoModule121, this was only temporary. The issue was fixed upstream.

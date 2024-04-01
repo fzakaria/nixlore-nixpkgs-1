@@ -1,27 +1,22 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.11.61 -> 1.11.63
-Date: Mon, 01 Apr 2024 10:58:25 +0000
-Message-ID: <299820.r1971077740@nixpkgs.nixlore.dev>
-In-Reply-To: <299820@nixpkgs.nixlore.dev>
-References: <299820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 8.6.0 -> 8.7.1
+Date: Mon, 01 Apr 2024 11:09:25 +0000
+Message-ID: <299580.rc1546221426@nixpkgs.nixlore.dev>
+In-Reply-To: <299580.rc1546058252@nixpkgs.nixlore.dev>
+References: <299580@nixpkgs.nixlore.dev> <299580.rc1546058252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299820#pullrequestreview-1971077740
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299580#discussion_r1546221426
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -196,6 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        # nginx-http3 = useThisCurl nixosTests.nginx-http3;
+>        nginx-http3 = nixosTests.nginx-http3;
+>        pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+> +    } // lib.optionalAttrs (!stdenv.isDarwin && !stdenv.isx86_64) {
 
-LGTM 👍🏻
-
-Result of `nixpkgs-review pr 299820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- element-desktop
-- element-desktop-wayland
-- element-web (element-web-unwrapped)
-
-Reviewed-by: SebTM <SebTM@users.noreply.github.com>
+Boolean algebra is not easy :smile: .

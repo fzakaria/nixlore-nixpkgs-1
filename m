@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.publicsuffixlist: 0.10.0.20240312 -> 0.10.0.20240328
-Date: Mon, 01 Apr 2024 21:14:54 +0000
-Message-ID: <300260.merged.1712006094@nixpkgs.nixlore.dev>
-In-Reply-To: <300260@nixpkgs.nixlore.dev>
-References: <300260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cjdns: prefer 'install' over 'chmod'
+Date: Mon, 01 Apr 2024 21:15:21 +0000
+Message-ID: <300519.rc1546854660@nixpkgs.nixlore.dev>
+In-Reply-To: <300519.rc1546279843@nixpkgs.nixlore.dev>
+References: <300519@nixpkgs.nixlore.dev> <300519.rc1546279843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300260
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300519#discussion_r1546854660
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61778c1157a1def6217a05334049d9b3e11b47e0.
+> diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
+> @@ -247,11 +247,8 @@ in
+>              ${pkg}/bin/makekeys | { read private ipv6 public; }
+>  
+>              umask 0077
+
+fixed

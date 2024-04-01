@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.57.1 -> 1.57.2
-Date: Mon, 01 Apr 2024 14:32:27 +0000
-Message-ID: <300412.merged.1711981947@nixpkgs.nixlore.dev>
-In-Reply-To: <300412@nixpkgs.nixlore.dev>
-References: <300412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add meta.repository (fixed)
+Date: Mon, 01 Apr 2024 14:50:04 +0000
+Message-ID: <300313.rc1546408904@nixpkgs.nixlore.dev>
+In-Reply-To: <300313.rc1545491269@nixpkgs.nixlore.dev>
+References: <300313@nixpkgs.nixlore.dev> <300313.rc1545491269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300412
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313#discussion_r1546408904
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c12a42ee66a156dc1181948c31a02b6cdc81ab3.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -453,7 +453,32 @@ let
+> [...]
+> +          if lib.length list == 1
+> +          then
+> +            lib.elemAt list 0
+> +          else
+> +            list;
+> +      in
+> +        unlist (getHomePages (getSrcs attrs));
+> +    } // {
+
+👍

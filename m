@@ -1,40 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stats: 2.10.5 -> 2.10.6
-Date: Mon, 01 Apr 2024 19:57:34 +0000
-Message-ID: <300777.patch.488dde508be9@nixpkgs.nixlore.dev>
-In-Reply-To: <300777@nixpkgs.nixlore.dev>
-References: <300777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfs=5Funstable:_2.2.3-unstable-2024-03-21_?= =?utf-8?q?=E2=86=92_2.2.3-unstable-2024-03-30?=
+Date: Mon, 01 Apr 2024 20:00:28 +0000
+Message-ID: <300655.merged.1712001628@nixpkgs.nixlore.dev>
+In-Reply-To: <300655@nixpkgs.nixlore.dev>
+References: <300655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300777/commits/488dde508be995b3e61bc57f734474534edfeb9a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300655
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/exelban/stats/compare/v2.10.5...v2.10.6
-
-Changelog: https://github.com/exelban/stats/releases/tag/v2.10.6
-(cherry picked from commit 1524ca45646f105484c31e8c1fea5c6e3804caf0)
----
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 76bc6b84735b..5cc91cde455d 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.10.5";
-+  version = "2.10.6";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-IBliS0RSWlCSLYeSHTapW9B2mPJtZqL7k8jskpXy1F4=";
-+    hash = "sha256-5FjxEBZ+HbiWVR/8DBfVPeWACRwrw+Kcn1jld/CR+Ck=";
-   };
-   sourceRoot = ".";
- 
+Merged into master as f16ab18e2a534b1a8f88dcc8d91b2dce341d1ba1.

@@ -1,33 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numba: unbreak cuda
-Date: Mon, 01 Apr 2024 04:48:39 +0000
-Message-ID: <295653.c2029152827@nixpkgs.nixlore.dev>
-In-Reply-To: <295653@nixpkgs.nixlore.dev>
-References: <295653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castopod: 1.6.4 -> 1.10.5
+Date: Mon, 01 Apr 2024 05:04:04 +0000
+Message-ID: <295799.c2029164067@nixpkgs.nixlore.dev>
+In-Reply-To: <295799@nixpkgs.nixlore.dev>
+References: <295799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295653#issuecomment-2029152827
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295799#issuecomment-2029164067
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds, runs, and works for me.
-
-Running `nixpkgs-review` now.
-
-EDIT: `nixpkgs-review` went fine (no unexpected breakages), but I GC'ed my stores while I was working on something else and forgot to grab it :'(
-
-```console
-./result/bin/numba-cuda-detect 
-Found 1 CUDA devices
-id 0    b'NVIDIA GeForce RTX 4090'                              [SUPPORTED]
-                      Compute Capability: 8.9
-                           PCI Device ID: 0
-                              PCI Bus ID: 1
-                                    UUID: GPU-ca874d65-71c7-ddce-a6e4-2f9f1079af48
-                                Watchdog: Disabled
-             FP32/FP64 Performance Ratio: 64
-Summary:
-	1/1 devices are supported
-```
+Hello, this PR breaks S3 setups as stated here : https://code.castopod.org/adaures/castopod/-/releases/v1.9.0. May be we should add a warning in the release notes (their are some less important migration steps one might want to do). This is done in https://github.com/NixOS/nixpkgs/pull/292835 (that is waiting for a review for a bunch of time now ^^)

@@ -1,21 +1,17 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
-Date: Mon, 01 Apr 2024 19:15:14 +0000
-Message-ID: <296718.c2030388203@nixpkgs.nixlore.dev>
-In-Reply-To: <296718@nixpkgs.nixlore.dev>
-References: <296718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_{3,20}: update patch versions
+Date: Mon, 01 Apr 2024 20:05:51 +0000
+Message-ID: <296709.c2030469767@nixpkgs.nixlore.dev>
+In-Reply-To: <296709@nixpkgs.nixlore.dev>
+References: <296709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#issuecomment-2030388203
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296709#issuecomment-2030469767
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kevincox Thank you very much for all of the suggestions. It's been very helpful and I am now very happy with the module. It was my intention from the beginning to allow multiple instances, since the bridge supports facebook and instagram, I just didn't know how to approach that and needed those few pushes.
+2.17 doesn't look good, it contains a backport for https://github.com/NixOS/nix/commit/8aaa8749789aceff0b11d97d19ef290e8c26fe9f, but not for the follow-up fix (https://github.com/NixOS/nix/pull/9867).
 
-I tested last version via the tests included and also with synapse and conduit servers locally with logging in to instagram to make sure there are no issues on bridge <-> instagram side. Everything seems to be working.
-
-I'd be willing to also include a test with conduit, although I thought that if these tests are going to be ran on hydra, it's going to take up time unnecesarily. And also most of the use cases for this module were exhausted by using synapse only.
-
-Marking this PR as ready for review.
+cc @NixOS/nix-team

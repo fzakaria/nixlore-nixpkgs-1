@@ -1,98 +1,73 @@
 From: "Zebreus" <lennart@zebre.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python-exiv2: init at 0.16.3
-Date: Mon, 01 Apr 2024 17:59:05 +0000
-Message-ID: <300749.patch.946357b866c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] photini: init at 2025.5.0
+Date: Mon, 01 Apr 2024 17:59:06 +0000
+Message-ID: <300749.patch.55fcb611f471@nixpkgs.nixlore.dev>
 In-Reply-To: <300749@nixpkgs.nixlore.dev>
 References: <300749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300749/commits/946357b866c031ab5e1b377147bd0532e64b9b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300749/commits/55fcb611f471f8f1dd387edb688ec04b9b1d46f2
 X-GitHub-Login: zebreus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/exiv2/default.nix          | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  8 +++-
- 2 files changed, 53 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/python-modules/exiv2/default.nix
+ pkgs/by-name/ph/photini/package.nix | 48 +++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/ph/photini/package.nix
 
-diff --git a/pkgs/development/python-modules/exiv2/default.nix b/pkgs/development/python-modules/exiv2/default.nix
+diff --git a/pkgs/by-name/ph/photini/package.nix b/pkgs/by-name/ph/photini/package.nix
 new file mode 100644
-index 000000000000..01869fb29248
+index 000000000000..732c835edfbe
 --- /dev/null
-+++ b/pkgs/development/python-modules/exiv2/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/ph/photini/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
-+  pkg-config,
-+  exiv2,
-+  python3Packages,
 +  fetchFromGitHub,
++  python3Packages,
 +  gitUpdater,
 +}:
-+python3Packages.buildPythonPackage rec {
-+  pname = "exiv2";
-+  version = "0.16.3";
++
++python3Packages.buildPythonApplication rec {
++  pname = "photini";
++  version = "2024.5.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "jim-easterbrook";
-+    repo = "python-exiv2";
++    repo = "Photini";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-DX0pg80fOSkWqrIvcye0btZGglnizzM9ZEuVEpnEJKQ=";
++    hash = "sha256-iTaFyQpC585QPInLvFzgk65+Znvb1kTTsrzEQvy1quY=";
 +  };
 +
-+  build-system = with python3Packages; [
-+    setuptools
-+    toml
-+  ];
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ exiv2 ];
-+
-+  pythonImportsCheck = [ "exiv2" ];
-+  nativeCheckInputs = with python3Packages; [ unittestCheckHook ];
-+  unittestFlagsArray = [
-+    "-s"
-+    "tests"
-+    "-v"
++  build-system = with python3Packages; [ setuptools-scm ];
++  dependencies = with python3Packages; [
++    pyqt6
++    pyqt6-webengine
++    cachetools
++    appdirs
++    chardet
++    exiv2
++    filetype
++    requests
++    requests-oauthlib
++    requests-toolbelt
++    pyenchant
++    gpxpy
++    keyring
++    pillow
 +  ];
 +
 +  passthru.updateScript = gitUpdater { };
 +
 +  meta = {
-+    description = "Low level Python interface to the Exiv2 C++ library";
-+    homepage = "https://github.com/jim-easterbrook/python-exiv2";
-+    changelog = "https://python-exiv2.readthedocs.io/en/release-${version}/misc/changelog.html";
++    homepage = "https://github.com/jim-easterbrook/Photini";
++    changelog = "https://photini.readthedocs.io/en/release-${version}/misc/changelog.html";
++    description = "An easy to use digital photograph metadata (Exif, IPTC, XMP) editing application";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ zebreus ];
++    mainProgram = "photini";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39101401e482..062e7c107d06 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3992,6 +3992,10 @@ self: super: with self; {
- 
-   exifread = callPackage ../development/python-modules/exifread { };
- 
-+  exiv2 = callPackage ../development/python-modules/exiv2 {
-+    inherit (pkgs) exiv2;
-+  };
-+
-   expandvars = callPackage ../development/python-modules/expandvars { };
- 
-   expects = callPackage ../development/python-modules/expects { };
-@@ -10600,7 +10604,9 @@ self: super: with self; {
- 
-   py3buddy = toPythonModule (callPackage ../development/python-modules/py3buddy { });
- 
--  py3exiv2 = callPackage ../development/python-modules/py3exiv2 { };
-+  py3exiv2 = callPackage ../development/python-modules/py3exiv2 {
-+    inherit (pkgs) exiv2;
-+  };
- 
-   py3langid = callPackage ../development/python-modules/py3langid { };
- 

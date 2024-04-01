@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "A1ca7raz" <A1ca7raz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: JanAI
-Date: Sun, 31 Mar 2024 16:04:35 +0000
-Message-ID: <292319.closed.1711901075@nixpkgs.nixlore.dev>
-In-Reply-To: <292319@nixpkgs.nixlore.dev>
-References: <292319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: allow server read hostname from environment
+Date: Mon, 01 Apr 2024 14:45:43 +0000
+Message-ID: <292114.closed.1711982743@nixpkgs.nixlore.dev>
+In-Reply-To: <292114@nixpkgs.nixlore.dev>
+References: <292114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292319
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292114
+X-GitHub-Login: A1ca7raz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

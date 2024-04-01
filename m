@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "v411e" <v411e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.kombu: 5.3.5 -> 5.3.7
-Date: Mon, 01 Apr 2024 14:18:18 +0000
-Message-ID: <300701.patch.ef4b9f5a704f@nixpkgs.nixlore.dev>
-In-Reply-To: <300701@nixpkgs.nixlore.dev>
-References: <300701@nixpkgs.nixlore.dev>
+Subject: Package request: kopia-ui
+Date: Mon, 01 Apr 2024 14:19:26 +0000
+Message-ID: <300702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300701/commits/ef4b9f5a704ffc92a8fc683da3dca5199bdf3e0f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300702
+X-GitHub-Login: v411e
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kombu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/kombu/default.nix b/pkgs/development/python-modules/kombu/default.nix
-index 1651d25c69ea..ead5f8804cda 100644
---- a/pkgs/development/python-modules/kombu/default.nix
-+++ b/pkgs/development/python-modules/kombu/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "kombu";
--  version = "5.3.5";
-+  version = "5.3.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MORw8aa0nHDcb20Tw+TMTheKpsRpzra81VZFOF/IS5M=";
-+    hash = "sha256-ARxM2aNVwUod6NNdJXMUodJFbVK3FAOIVhrKw88al78=";
-   };
- 
-   propagatedBuildInputs = [
+[Kopia](https://kopia.io/) is a backup-tool and the CLI already has a [package in nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/backup/kopia/default.nix#L27) where it is described as
+
+> "Cross-platform backup tool with fast, incremental backups, client-side end-to-end encryption, compression and data deduplication"
+
+[Kopia has two variants](https://kopia.io/docs/installation/#two-variants-of-kopia) and the GUI-version is currently missing in nixpkgs.
+
+
+**Metadata**
+
+* homepage URL: https://kopia.io/
+* source URL: https://github.com/kopia/kopia/releases
+* license: asl20
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300702

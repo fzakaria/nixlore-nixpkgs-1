@@ -1,82 +1,49 @@
-From: "deemp" <deemp@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib: support alternative type names
-Date: Mon, 01 Apr 2024 11:31:39 +0000
-Message-ID: <300664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] local-ai: fix missing libs for piper backend
+Date: Mon, 01 Apr 2024 11:34:31 +0000
+Message-ID: <300665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300664
-X-GitHub-Login: deemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300665
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-I can't set descriptive names for `submodule`-s and see these names in docs.
+Fix missing libs for piper backend and added NixOS test.
 
-### Steps To Reproduce
+## Things done
 
-- Build docs
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  ```
-  nix build github:deemp/nix2workflows/f9294924c7a0d071579bee5af881059aa2208932#example.x86_64-linux.internal.config.modules-docs.markdown -o result.md
-  ```
-- Open `result.md`
-
-- See there `null or (submodule)`
-
-- See there `workflows.<name>`
-
-### Expected behavior
-
-I can set a descriptive type name and path segment name in the code and get that name in the docs.
-
-### Additional context
-
-Currently, in `submoduleWith`,  a `name` isn't a parameter ([link](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L770)) and it's used in a couple of places ([1](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L774), [2](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L777), [3](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L799)).
-
-The `submoduleWith` is used inside the definition of `submoduleWith` ([1](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L793), [2](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L800)). Hence, it's hard to correctly override `name` in all places.
-
-The `"submoduleWith"` string occurs in erros inside `submoduleWith` ([link](https://github.com/NixOS/nixpkgs/blob/f6957593d4ca06677afb3cd0ddd6866b574a7431/lib/types.nix#L817)).
-
-Additionally, I see the "submodule" string is used:
-
-- in `modules.nix`
-
-  https://github.com/NixOS/nixpkgs/blob/af105fd3758230351db538ade56e862ac947f849/lib/modules.nix#L650
-
-- in a `nixos-option.cc`
-
-  https://github.com/NixOS/nixpkgs/blob/af105fd3758230351db538ade56e862ac947f849/pkgs/tools/nix/nixos-option/nixos-option.cc#L274
-
-### Possible solution
-
-- Add a `stableName` attribute to option types.
-  - The `stableName` is a stable type name.
-  - The `name` is a pretty type name.
-  - The `name` should default to `stableName`.
-
-### Notify maintainers
-
-@infinisil
-@roberth
-
-### Metadata
-```console
-[user@system:~]$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.2.0-39-generic, Ubuntu, 22.04.4 LTS (Jammy Jellyfish), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.4`
- - nixpkgs: `not found`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/300664
+GitHub: https://github.com/NixOS/nixpkgs/pull/300665
+base-commit: 8bea75f6bdceecb9a349e7425ae2ca5c91c01b9c

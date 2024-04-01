@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-container: 2.44.0 -> 2.45.0
-Date: Mon, 01 Apr 2024 18:26:25 +0000
-Message-ID: <300658.r1971874115@nixpkgs.nixlore.dev>
-In-Reply-To: <300658@nixpkgs.nixlore.dev>
-References: <300658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.mutter: Add upstream-patch for wayland window-resizing issue
+Date: Mon, 01 Apr 2024 18:28:11 +0000
+Message-ID: <300634.c2030303129@nixpkgs.nixlore.dev>
+In-Reply-To: <300634@nixpkgs.nixlore.dev>
+References: <300634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300658#pullrequestreview-1971874115
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300634#issuecomment-2030303129
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+The patch seems safe to apply to 45, but I'm not sure I'm super keen on landing this as we're aiming to ship 46 hopefully soon.

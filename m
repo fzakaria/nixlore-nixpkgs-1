@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.5 -> 0.11.8
-Date: Mon, 01 Apr 2024 09:07:40 +0000
-Message-ID: <300511.merged.1711962460@nixpkgs.nixlore.dev>
-In-Reply-To: <300511@nixpkgs.nixlore.dev>
-References: <300511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] musescore: set meta.platforms, fix typo
+Date: Mon, 01 Apr 2024 09:08:06 +0000
+Message-ID: <300553.r1970950433@nixpkgs.nixlore.dev>
+In-Reply-To: <300553@nixpkgs.nixlore.dev>
+References: <300553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300511
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300553#pullrequestreview-1970950433
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e0b2b88cbf7d1572348a18aa0b298d9aba5ef79.
+Thanks for the fixes! TBH it would be nice to split this into commits:
+
+```
+musescore: remove unused `fetchpatch`
+musescore: fix typo in Darwin `postInstall`
+musescore: set meta.platforms
+```
+
+And actually the later seems unnecessary to me, as this is pretty much the default, especially for GUI packages. Even if it would have been necessary, perhaps `platforms.unix` is better.

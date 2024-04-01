@@ -1,33 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] Add network library
-Date: Mon, 01 Apr 2024 17:12:26 +0000
-Message-ID: <299409.c2030178505@nixpkgs.nixlore.dev>
-In-Reply-To: <299409@nixpkgs.nixlore.dev>
-References: <299409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] duplicity: 0.8.23 -> 2.2.3
+Date: Mon, 01 Apr 2024 17:46:15 +0000
+Message-ID: <299405.rc1546640811@nixpkgs.nixlore.dev>
+In-Reply-To: <299405.rc1544569226@nixpkgs.nixlore.dev>
+References: <299405@nixpkgs.nixlore.dev> <299405.rc1544569226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299409#issuecomment-2030178505
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299405#discussion_r1546640811
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@djacu in your previous PR you included a `subnetMaskToBitMask` function which was very useful to me - any chance of including that functionality here?
+> diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
+> @@ -11,40 +11,51 @@
+> [...]
+> +      testing/unit/test_globmatch.py \
+> +      --replace-fail /var/log /test/log
+> +    substituteInPlace \
+> +      testing/unit/test_selection.py \
+> +      --replace-fail /usr/bin /dev
+> +    # don't use /tmp/ in tests
+> +    substituteInPlace \
+> +      duplicity/backends/_testbackend.py \
 
-
-for example...
-```nix
-let
-  droplet = ...; # JSON information from my vps provider
-in
-{
-  networking.interfaces.eth0.ipv4 = {
-    addresses = [
-      {
-        address = droplet.public.ipv4.ip_address;
-        prefixLength = with net.ipv4; subnetMaskToBitMask (cidrToIpAddress droplet.public.ipv4.netmask);
-      }
-    ];
-  };
-}
-```
+changed

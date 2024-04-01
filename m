@@ -1,15 +1,35 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kopia: 0.16.0 -> 0.16.1
-Date: Mon, 01 Apr 2024 12:52:00 +0000
-Message-ID: <300638.merged.1711975920@nixpkgs.nixlore.dev>
-In-Reply-To: <300638@nixpkgs.nixlore.dev>
-References: <300638@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_taskwarrior_2.6.2_=E2=86=92_3.0.0?=
+Date: Mon, 01 Apr 2024 12:52:46 +0000
+Message-ID: <300679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300638
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300679
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ddb9b8732b1b36ca77a85442b4751474837c15b.
+- Package name: taskwarrior
+- Latest released version: 3.0.0
+- Current version on the unstable channel: 2.6.2
+- Current version on the stable/release channel: 2.6.2
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@marcweber @oxalica
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300679

@@ -1,57 +1,75 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] darwin bootstrapTools cleanup
-Date: Mon, 01 Apr 2024 22:29:00 +0000
-Message-ID: <300806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] freshBootstrapTools.{build,test}: fix as script. test all executables
+Date: Mon, 01 Apr 2024 22:29:01 +0000
+Message-ID: <300806.patch.72870b3293a3@nixpkgs.nixlore.dev>
+In-Reply-To: <300806@nixpkgs.nixlore.dev>
+References: <300806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300806/commits/72870b3293a3c8a92dbba5a244470566fbc06539
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+as is a wrapper around clang and the path to bash and clang need to be
+updated when unpacked
 
-started out aiming to use zstd,gzip rather than xz to compress the bootstrap tools but nix only seems to support nar or nar.xz files so kept xz. however, found an issue with `as` script that is fixed (seems like as isn't used in bootstrap anyway).
-
-- fix `as` which is a wrapper script around clang. needs shebang patched as well as the path to clang
-- run all executables in bin in test
-- add unpack/lib and allow exes with libs to use generic gnutar and xz without overrides
-- update the checks so exes in unpack/bin check that a corresponding lib exists in unpack/lib
-- organize the copying of libs, bins better
-
-testing: used tools to build stdenv for aarch64 / x64 darwin
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+run all executables in bin get run in the test
 ---
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix | 34 +++++++++++++--------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300806
-base-commit: bc736298ed2538529792621eff30085c1599d824
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index 836a938b84ae..3476748a8fd2 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -77,6 +77,9 @@ rec {
+           updateInstallName "$lib"
+         done
+ 
++        # as is a wrapper around clang. need to replace the nuked store paths
++        sed -i 's|/.*/bin/|'"$out"'/bin/|' $out/bin/as
++
+         # Provide a gunzip script.
+         cat > $out/bin/gunzip <<EOF
+         #!$out/bin/sh
+@@ -339,19 +342,26 @@ rec {
+ 
+     # Create a pure environment where we use just what's in the bootstrap tools.
+     buildCommand = ''
++      mkdir -p $out/bin
++
++      for exe in $tools/bin/*; do
++        [[ $exe =~ bunzip2|codesign.*|false|install_name_tool|ld|lipo|pbzx|ranlib|rewrite-tbd|sigtool ]] && continue
++        $exe --version > /dev/null || { echo $exe failed >&2; exit 1; }
++      done
+ 
+-      ls -l
+-      mkdir $out
+-      mkdir $out/bin
+-      sed --version
+-      find --version
+-      diff --version
+-      patch --version
+-      make --version
+-      awk --version
+-      grep --version
+-      clang --version
+-      xz --version
++      # run all exes that don't take a --version flag
++      bunzip2 -h
++      codesign --help
++      codesign_allocate -i $tools/bin/true -r -o true
++      false || (($? == 1))
++      install_name_tool -id true true
++      ld -v
++      lipo -info true
++      pbzx -v
++      # ranlib gets tested bulding hello
++      rewrite-tbd </dev/null
++      sigtool -h
++      rm true
+ 
+       # The grep will return a nonzero exit code if there is no match, and we want to assert that we have
+       # an SSL-capable curl

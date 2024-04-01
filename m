@@ -1,52 +1,70 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ffmpeg: add amf support
-Date: Mon, 01 Apr 2024 19:04:46 +0000
-Message-ID: <300764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] amdenc: init at 1.0-1787253
+Date: Mon, 01 Apr 2024 19:04:47 +0000
+Message-ID: <300764.patch.63827efb6c92@nixpkgs.nixlore.dev>
+In-Reply-To: <300764@nixpkgs.nixlore.dev>
+References: <300764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300764/commits/63827efb6c924cb184b0db7b92e42f3d24b22429
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-I tested that this builds, but I do not have a machine with an AMD GPU to test this on.
-
-**Edit:** now that i include the amf driver in this pr ot would fix #204502
-
-Closes #204502
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/am/amdenc/package.nix | 45 ++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/am/amdenc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300764
-base-commit: cff6995a9e0c1cca584c37d79a414dc0b7593ce1
+diff --git a/pkgs/by-name/am/amdenc/package.nix b/pkgs/by-name/am/amdenc/package.nix
+new file mode 100644
+index 000000000000..4887dc53000d
+--- /dev/null
++++ b/pkgs/by-name/am/amdenc/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  dpkg,
++  autoPatchelfHook,
++}:
++
++let
++  amdgpuVersion = "6.1.3";
++  ubuntuVersion = "22.04";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "amdenc";
++  version = "1.0-1787253";
++
++  src = fetchurl {
++    url = "https://repo.radeon.com/amdgpu/${amdgpuVersion}/ubuntu/pool/proprietary/liba/libamdenc-amdgpu-pro/libamdenc-amdgpu-pro_${finalAttrs.version}.${ubuntuVersion}_amd64.deb";
++    hash = "sha256-RSkWQ3g++uKVrk5J9R8WA6qL0f+B2z8/mlflQ/cQZcg=";
++  };
++
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++  ];
++
++  buildInputs = [ stdenv.cc.cc.lib ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 opt/amdgpu-pro/lib/x86_64-linux-gnu/* -t $out/lib
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "AMD Encode Core Library";
++    homepage = "https://www.amd.com/en/support/download/drivers.html";
++    license = lib.licenses.unfree;
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    maintainers = with lib.maintainers; [ jopejoe1 ];
++  };
++})

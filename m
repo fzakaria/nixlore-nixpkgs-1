@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.36.140 -> 4.37.94
-Date: Mon, 01 Apr 2024 23:49:15 +0000
-Message-ID: <300814.merged.1712015355@nixpkgs.nixlore.dev>
-In-Reply-To: <300814@nixpkgs.nixlore.dev>
-References: <300814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: Use valid runstatedir for Darwin
+Date: Mon, 01 Apr 2024 23:51:26 +0000
+Message-ID: <300580.c2030808834@nixpkgs.nixlore.dev>
+In-Reply-To: <300580@nixpkgs.nixlore.dev>
+References: <300580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300814
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300580#issuecomment-2030808834
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55a068bf311963a41793ebc4b02763bc054811e9.
+The PR does not pass the CI check. I'd suggest having a (shallow) clone of Nixpkgs, applying the patch of this PR and trying `nix-build -A virt-manager`.

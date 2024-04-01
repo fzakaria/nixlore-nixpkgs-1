@@ -1,13 +1,13 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: CUDA reformat with `nixfmt-rfc-style`
-Date: Mon, 01 Apr 2024 18:08:02 +0000
-Message-ID: <299578.rc1546661303@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 18:11:15 +0000
+Message-ID: <299578.rc1546664086@nixpkgs.nixlore.dev>
 In-Reply-To: <299578.rc1546658749@nixpkgs.nixlore.dev>
 References: <299578@nixpkgs.nixlore.dev> <299578.rc1546658749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578#discussion_r1546661303
-X-GitHub-Login: gabyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578#discussion_r1546664086
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +        run: |
 > +          for env_var in "${!NIX_FMT_PATHS_@}"; do
 
-Basically we only run `nix run nixfmt#check main...PR-123` or something
+That would be great functionality to have (I advocated for a GitHub action which does exactly that, maintained by the community), but I think it's outside the scope of this PR -- I want the files I'm working with most waking moments of my life to be formatted.
+
+To be clear, I do think we should have a utility which allows people to do that, but that gets much closer to what `pre-commit` and friends do. I don't want this PR to turn into an RFC proposing such a workflow, which is why I'm content with a simple bash `for` loop.
+
+Does that make sense @gabyx?

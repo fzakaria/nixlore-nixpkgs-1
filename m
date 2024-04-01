@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_{3,20}: update patch versions
-Date: Mon, 01 Apr 2024 20:05:51 +0000
-Message-ID: <296709.c2030469767@nixpkgs.nixlore.dev>
-In-Reply-To: <296709@nixpkgs.nixlore.dev>
-References: <296709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
+Date: Mon, 01 Apr 2024 21:01:01 +0000
+Message-ID: <296718.rc1546841167@nixpkgs.nixlore.dev>
+In-Reply-To: <296718.rc1545653327@nixpkgs.nixlore.dev>
+References: <296718@nixpkgs.nixlore.dev> <296718.rc1545653327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296709#issuecomment-2030469767
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#discussion_r1546841167
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.17 doesn't look good, it contains a backport for https://github.com/NixOS/nix/commit/8aaa8749789aceff0b11d97d19ef290e8c26fe9f, but not for the follow-up fix (https://github.com/NixOS/nix/pull/9867).
+> diff --git a/nixos/modules/services/matrix/mautrix-meta.nix b/nixos/modules/services/matrix/mautrix-meta.nix
+> @@ -0,0 +1,489 @@
+> [...]
+> +                > '${settingsFile cfg}.tmp'
+> +              mv '${settingsFile cfg}.tmp' '${settingsFile cfg}'
+> +            fi
+> +
+> +            umask $old_umask
+> +          ''; #+ lib.optionalString config.services.matrix-synapse.enable ''
+> +          #   chown mautrix-meta:matrix-synapse '${cfg.registrationFile}'
+> +          # '';
 
-cc @NixOS/nix-team
+That makes sense. Even if the user isn't registering synapse they will likely want to access this file by some service. So always having the group sounds good.

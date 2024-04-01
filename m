@@ -1,15 +1,15 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl: 3.8.3 -> 3.8.4 (to fix expired certificate in tests)
-Date: Mon, 01 Apr 2024 21:59:10 +0000
-Message-ID: <300792.c2030638828@nixpkgs.nixlore.dev>
-In-Reply-To: <300792@nixpkgs.nixlore.dev>
-References: <300792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxgw-neoxihei: 1.120.1 -> 1.120.2
+Date: Mon, 01 Apr 2024 21:59:36 +0000
+Message-ID: <300697.merged.1712008776@nixpkgs.nixlore.dev>
+In-Reply-To: <300697@nixpkgs.nixlore.dev>
+References: <300697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300792#issuecomment-2030638828
-X-GitHub-Login: reedriley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300697
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Apologies, it looks like this doesn't build - but hopefully it'll be a useful starting point for someone else.  I don't have time to fix it myself at the moment sadly...)
+Merged into master as 8bb85e47ed622955f7047d755f99192aefd93a35.

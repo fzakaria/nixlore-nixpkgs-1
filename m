@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiviewer-for-f1: 1.26.6 -> 1.28.3
-Date: Thu, 07 Mar 2024 11:12:44 +0000
-Message-ID: <264574.closed.1709809964@nixpkgs.nixlore.dev>
-In-Reply-To: <264574@nixpkgs.nixlore.dev>
-References: <264574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.yesoreyeram-infinity-datasource: init at 2.0.0
+Date: Mon, 01 Apr 2024 18:25:55 +0000
+Message-ID: <264566.c2030298589@nixpkgs.nixlore.dev>
+In-Reply-To: <264566@nixpkgs.nixlore.dev>
+References: <264566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264574
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264566#issuecomment-2030298589
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As it's hard to find reviewers, I ended up maintaining the `grafana` plugins I used over outside of `nixpkgs`: https://git.sr.ht/~pamplemousse/nix-utils/tree/main/item/pkgs/servers/monitoring/grafana/plugins .

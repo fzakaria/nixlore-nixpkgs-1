@@ -1,31 +1,19 @@
-From: "HannesGitH" <HannesGitH@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
-Date: Mon, 01 Apr 2024 11:44:17 +0000
-Message-ID: <300051.rc1546243652@nixpkgs.nixlore.dev>
-In-Reply-To: <300051.rc1545268506@nixpkgs.nixlore.dev>
-References: <300051@nixpkgs.nixlore.dev> <300051.rc1545268506@nixpkgs.nixlore.dev>
+Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
+Date: Mon, 01 Apr 2024 11:50:26 +0000
+Message-ID: <300055.c2029639889@nixpkgs.nixlore.dev>
+In-Reply-To: <300055@nixpkgs.nixlore.dev>
+References: <300055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#discussion_r1546243652
-X-GitHub-Login: HannesGitH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2029639889
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vd/vdhcoapp/package.nix b/pkgs/by-name/vd/vdhcoapp/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    mkdir -p $out/opt/vdhcoapp
-> +
-> +    cp -r . "$out/opt/vdhcoapp"
-> +
-> +    makeWrapper ${nodejs}/bin/node $out/bin/vdhcoapp \
-> +      --add-flags $out/opt/vdhcoapp/src/main.js
-> +    runHook postInstall
-> +  '';
+> My guess for why there isn't a simple way to downgrade is because the packages have to be rebuilt to depend on the older version.
 
-> so we might want to patch the file to write to `$out`
+![image](https://github.com/NixOS/nixpkgs/assets/17243347/d836c3d4-583f-40d2-8d5b-b34a2c932296)
 
-this would still not move them to the correct `$HOME`, right? as `$out` is `/nix/store/bla..` ?
-
-is there a nice way to access the correct user home from within the derivation (e.g. given as input / `mkOption`), that would be my ansatz
+As you can see from the PR mentioned above where xz got downgraded it's over 5k rebuilds - so yeah that's not doable (and thing might break on the way) for the normal-user. 🙏🏻

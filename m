@@ -1,23 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: use buildGo121Module
-Date: Mon, 01 Apr 2024 08:14:31 +0000
-Message-ID: <298593.rc1546081348@nixpkgs.nixlore.dev>
-In-Reply-To: <298593.patch.100f2cc57bde@nixpkgs.nixlore.dev>
-References: <298593@nixpkgs.nixlore.dev> <298593.patch.100f2cc57bde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: 0.6.4 -> 0.8.0
+Date: Mon, 01 Apr 2024 09:13:52 +0000
+Message-ID: <298589.c2029456502@nixpkgs.nixlore.dev>
+In-Reply-To: <298589@nixpkgs.nixlore.dev>
+References: <298589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298593#discussion_r1546081348
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298589#issuecomment-2029456502
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
-> @@ -1,5 +1,5 @@
->  { lib
-> -, buildGoModule
-> +, buildGo121Module
+@happysalada This does not build for me or [for Hydra](https://hydra.nixos.org/eval/1805313?filter=quickwit&compare=1805302&full=#tabs-errors):
 
-this should be done in all-packages.nix
-
-https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults
+```
+error: A hash was specified for chitchat-0.8.0, but there is no corresponding git dependency.
+```

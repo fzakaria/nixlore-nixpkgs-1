@@ -1,40 +1,23 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: remove mdDoc from `nixos/modules`
-Date: Mon, 01 Apr 2024 21:31:32 +0000
-Message-ID: <300745.c2030592839@nixpkgs.nixlore.dev>
-In-Reply-To: <300745@nixpkgs.nixlore.dev>
-References: <300745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.velbus-aio: 2023.12.0 -> 2024.4.0
+Date: Mon, 01 Apr 2024 21:34:43 +0000
+Message-ID: <300789.c2030598921@nixpkgs.nixlore.dev>
+In-Reply-To: <300789@nixpkgs.nixlore.dev>
+References: <300789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300745#issuecomment-2030592839
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300789#issuecomment-2030598921
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you do that with just `sed`?
-Because you have trunks that
-- drop newlines in `inherit (lib)` that should stay
-- add a comma between the most right key of `inherit`s and the semicolon (`;`)
-- change e.g. 
-	```nix
-	enable = mkEnableOption (
-	  lib.mdDoc ''
-	    lorem ipsum
-	  ''
-	);
-	```
-	
-	into
-	
-	```nix
-	enable = mkEnableOption ( ''
-	    lorem ipsum
-	  ''
-	);
-	```
-- replace `mkEnableOption (mdDoc "lorem ipsum");` with `mkEnableOption ( "lorem ipsum");` 
-- and likely other formatting related issues
+Result of `nixpkgs-review pr 300789` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-How about deferring this until `nixfmt` (RFC 166) has been run tree-wide?
-Or how about a more sophisticated script, if you believe this is worth the effort?
+  5 packages built:
+
+- home-assistant-component-tests.velbus
+- python311Packages.velbus-aio
+- python311Packages.velbus-aio.dist
+- python312Packages.velbus-aio
+- python312Packages.velbus-aio.dist

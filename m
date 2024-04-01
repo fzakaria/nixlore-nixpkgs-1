@@ -1,21 +1,42 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg: 2024.03.19 -> 2024.03.25
-Date: Mon, 01 Apr 2024 16:15:24 +0000
-Message-ID: <300574.c2030079295@nixpkgs.nixlore.dev>
-In-Reply-To: <300574@nixpkgs.nixlore.dev>
-References: <300574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clpm: remove at 0.4.1
+Date: Mon, 01 Apr 2024 16:20:19 +0000
+Message-ID: <300732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300574#issuecomment-2030079295
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300732
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that our current vcpkg version (currently in master) will attempt to install a compromised version of `xz` but will fail. This update don't fix the problem yet, as vcpkg hasn't published a new tag with the downgrade.
+## Description of changes
 
-More about the issue: microsoft/vcpkg#37893 
+[It doesn't build](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.clpm.x86_64-linux), there hasn't been a release in two years, and attempting to upgrade to the most recent tag (`v0.4.2-rc.2`) reveals that it immediately returns exit code 1 without output.
 
-PR that fixed the issue (not released in a tag yet): microsoft/vcpkg#37841
+## Things done
 
-I think we should merge that update since installing the compromised version will fail, but keep a close eye to merge the next tag as soon as published.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300732
+base-commit: a3eaa2051d725196d424f49a5494db440aa62366

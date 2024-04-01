@@ -1,15 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: Fix `repl` with a relative flake path
-Date: Mon, 01 Apr 2024 20:31:23 +0000
-Message-ID: <300335.c2030505937@nixpkgs.nixlore.dev>
-In-Reply-To: <300335@nixpkgs.nixlore.dev>
-References: <300335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages_{5,6}.miopen: fix test builds by linking gtest
+Date: Mon, 01 Apr 2024 20:39:43 +0000
+Message-ID: <300079.r1972080890@nixpkgs.nixlore.dev>
+In-Reply-To: <300079@nixpkgs.nixlore.dev>
+References: <300079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300335#issuecomment-2030505937
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300079#pullrequestreview-1972080890
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth Done, and red-greened test.
+Approved.
+
+Reviewed-by: mschwaig <mschwaig@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "reedriley" <reedriley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] badwolf: 1.2.2 -> 1.3.0
-Date: Mon, 01 Apr 2024 21:54:54 +0000
-Message-ID: <300739.merged.1712008494@nixpkgs.nixlore.dev>
-In-Reply-To: <300739@nixpkgs.nixlore.dev>
-References: <300739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl: 3.8.3 -> 3.8.4 (to fix expired certificate in tests)
+Date: Mon, 01 Apr 2024 21:59:10 +0000
+Message-ID: <300792.c2030638828@nixpkgs.nixlore.dev>
+In-Reply-To: <300792@nixpkgs.nixlore.dev>
+References: <300792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300739
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300792#issuecomment-2030638828
+X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc24012401375770ef9ea4420727c6b087f0cd0b.
+(Apologies, it looks like this doesn't build - but hopefully it'll be a useful starting point for someone else.  I don't have time to fix it myself at the moment sadly...)

@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab: add option sidekiq.concurrency
-Date: Sat, 30 Mar 2024 13:04:57 +0000
-Message-ID: <269226.closed.1711803897@nixpkgs.nixlore.dev>
-In-Reply-To: <269226@nixpkgs.nixlore.dev>
-References: <269226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badwolf: 1.2.2 -> 1.3.0
+Date: Mon, 01 Apr 2024 15:49:46 +0000
+Message-ID: <269354.c2030034832@nixpkgs.nixlore.dev>
+In-Reply-To: <269354@nixpkgs.nixlore.dev>
+References: <269354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269226
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269354#issuecomment-2030034832
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, do you still want to work on this?

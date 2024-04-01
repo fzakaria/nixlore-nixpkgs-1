@@ -1,35 +1,33 @@
-From: "Stefan Hojer" <mail@stefanhojer.de>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vendir: fix version number in binary
-Date: Mon, 01 Apr 2024 19:13:53 +0000
-Message-ID: <300769.patch.50af023d028f@nixpkgs.nixlore.dev>
-In-Reply-To: <300769@nixpkgs.nixlore.dev>
-References: <300769@nixpkgs.nixlore.dev>
+Subject: Re: replaceStdenv ignores all stdenvAdapters and stdenv overrides
+Date: Mon, 01 Apr 2024 19:14:08 +0000
+Message-ID: <300579.c2030386621@nixpkgs.nixlore.dev>
+In-Reply-To: <300579@nixpkgs.nixlore.dev>
+References: <300579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300769/commits/50af023d028f15a3010742b263af89d83ad46b65
-X-GitHub-Login: hojerst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300579#issuecomment-2030386621
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is needed, so `minimumRequiredVersion` of vendir.yml works as
-expected.
----
- pkgs/development/tools/vendir/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+I actually just realized that `ccacheStdenv` seems to ignore `stdenvAdapters` already, even without using it in `replaceStdenv`.
 
-diff --git a/pkgs/development/tools/vendir/default.nix b/pkgs/development/tools/vendir/default.nix
-index d7be7022a9d8..8d3a0668cf33 100644
---- a/pkgs/development/tools/vendir/default.nix
-+++ b/pkgs/development/tools/vendir/default.nix
-@@ -15,6 +15,10 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/vendir" ];
- 
-+  ldflags = [
-+    "-X carvel.dev/vendir/pkg/vendir/version.Version=${version}"
-+  ];
-+
-   meta = with lib; {
-     description = "CLI tool to vendor portions of git repos, github releases, helm charts, docker image contents, etc. declaratively";
-     mainProgram = "vendir";
+For example, if you try to do this, it doesn't change the linker to `mold` as expected:
+
+```nix
+stdenv = stdenvAdapters.useMoldLinker ccacheStdenv;
+```
+
+However, if you write it this way, it does work as expected:
+
+```nix
+stdenv = ccacheStdenv.override {
+  stdenv = stdenvAdapters.useMoldLinker stdenv;
+};
+````
+
+I think the original issue still stands however, and perhaps a fix for the `ccacheStdenv` would need to be addressed separately. Or maybe there is a common underlying cause.
+
+Anyway, I hope someone with more understanding of the `stdenv` override machinery has some ideas about this.

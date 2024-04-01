@@ -1,19 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki-bin: 23.12.1 -> 24.04
-Date: Mon, 01 Apr 2024 17:11:33 +0000
-Message-ID: <300726.c2030177148@nixpkgs.nixlore.dev>
-In-Reply-To: <300726@nixpkgs.nixlore.dev>
-References: <300726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] badwolf: 1.2.2 -> 1.3.0
+Date: Mon, 01 Apr 2024 17:13:24 +0000
+Message-ID: <300739.rc1546609256@nixpkgs.nixlore.dev>
+In-Reply-To: <300739.patch.eb373d0539ab@nixpkgs.nixlore.dev>
+References: <300739@nixpkgs.nixlore.dev> <300739.patch.eb373d0539ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300726#issuecomment-2030177148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300739#discussion_r1546609256
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300726` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/browsers/badwolf/default.nix b/pkgs/applications/networking/browsers/badwolf/default.nix
+> @@ -1,39 +1,48 @@
+> [...]
+> -  version = "1.2.2";
+> +  version = "1.3.0";
+>  
+> -  src = fetchgit {
+> -    url = "git://hacktivis.me/git/badwolf.git";
+> -    rev = "v${version}";
+> -    hash = "sha256-HfAsq6z+1kqMAsNxJjWJx9nd2cbv0XN4KRS8cYuhOsQ=";
+> +  src = fetchurl {
 
-  1 package built:
-
-- anki-bin
+Why switch from fetchgit to fetchurl?

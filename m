@@ -1,43 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.zeroconf: 0.131.0 -> 0.132.0
-Date: Mon, 01 Apr 2024 21:38:25 +0000
-Message-ID: <300791.patch.4a6f2f67c178@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.zeroconf: refactor
+Date: Mon, 01 Apr 2024 21:38:26 +0000
+Message-ID: <300791.patch.31d44d160ebd@nixpkgs.nixlore.dev>
 In-Reply-To: <300791@nixpkgs.nixlore.dev>
 References: <300791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300791/commits/4a6f2f67c1789a42118b33831bf4ff6fd04be403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300791/commits/31d44d160ebdc934f53e89e3257ffadf4b7c3f42
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jstasiak/python-zeroconf/compare/refs/tags/0.131.0...0.132.0
-
-Changelog: https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.132.0
 ---
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zeroconf/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index c721259efa43..5cbf9f9f8164 100644
+index 5cbf9f9f8164..a65afbbd3ffe 100644
 --- a/pkgs/development/python-modules/zeroconf/default.nix
 +++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -14,7 +14,7 @@
- 
+@@ -15,9 +15,9 @@
  buildPythonPackage rec {
    pname = "zeroconf";
--  version = "0.131.0";
-+  version = "0.132.0";
-   format = "pyproject";
+   version = "0.132.0";
+-  format = "pyproject";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "jstasiak";
-     repo = "python-zeroconf";
-     rev = "refs/tags/${version}";
--    hash = "sha256-l+uz+wj+tgptxEjEN8ZlmxH8I4Nhrg8qAY3yCcOgBfE=";
-+    hash = "sha256-eHB+SkJU5aTQPF7QqRhYHMBJgN7EYZkwtk7gjxWxIno=";
-   };
+@@ -28,16 +28,16 @@ buildPythonPackage rec {
  
    postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "Cython>=3.0.5" "Cython"
++      --replace-fail "Cython>=3.0.8" "Cython"
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cython_3
+     poetry-core
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     ifaddr
+   ] ++ lib.optionals (pythonOlder "3.11") [
+     async-timeout
+@@ -70,9 +70,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/python-zeroconf/python-zeroconf/releases/tag/${version}";
+     description = "Python implementation of multicast DNS service discovery";
+     homepage = "https://github.com/python-zeroconf/python-zeroconf";
++    changelog = "https://github.com/python-zeroconf/python-zeroconf/releases/tag/${version}";
+     license = licenses.lgpl21Only;
+     maintainers = with maintainers; [ abbradar ];
+   };

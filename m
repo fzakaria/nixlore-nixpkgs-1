@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] doc: remove references to mdDoc in the manual
-Date: Mon, 01 Apr 2024 17:05:58 +0000
-Message-ID: <300738.c2030168703@nixpkgs.nixlore.dev>
-In-Reply-To: <300738@nixpkgs.nixlore.dev>
-References: <300738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iscc: init at 6.2.2
+Date: Mon, 01 Apr 2024 17:06:04 +0000
+Message-ID: <300740.c2030168928@nixpkgs.nixlore.dev>
+In-Reply-To: <300740@nixpkgs.nixlore.dev>
+References: <300740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300738#issuecomment-2030168703
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300740#issuecomment-2030168928
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm, I meant to separate `nixos/lib` changes into a separate PR. Oh well, it didn't make this one too much bigger.
+@wegank @bjornfor

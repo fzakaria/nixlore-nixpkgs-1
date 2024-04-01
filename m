@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixVersions.nix_2_{3,20}: update patch versions
-Date: Mon, 01 Apr 2024 16:36:14 +0000
-Message-ID: <296709.c2030121364@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 16:56:05 +0000
+Message-ID: <296709.c2030153600@nixpkgs.nixlore.dev>
 In-Reply-To: <296709@nixpkgs.nixlore.dev>
 References: <296709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296709#issuecomment-2030121364
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296709#issuecomment-2030153600
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same here, trying to do it today though.
+Should I update this PR and add https://github.com/NixOS/nix/releases/tag/2.19.4?
+
+EDIT: Never mind, it [doesn't build](https://gist.github.com/PerchunPak/976b0c66ccd159a4a5ba43005ad89726). Leaving this on maintainers.

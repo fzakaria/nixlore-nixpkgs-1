@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.6.0 -> 2.7.2
-Date: Mon, 01 Apr 2024 23:04:52 +0000
-Message-ID: <299355.merged.1712012692@nixpkgs.nixlore.dev>
-In-Reply-To: <299355@nixpkgs.nixlore.dev>
-References: <299355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdiff3: mark as supported on darwin
+Date: Mon, 01 Apr 2024 23:55:04 +0000
+Message-ID: <299553.merged.1712015704@nixpkgs.nixlore.dev>
+In-Reply-To: <299553@nixpkgs.nixlore.dev>
+References: <299553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299355
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299553
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f12b90055055283df428b71c8616bf57cf5dd150.
+Merged into master as abe7e2fa5790f00a9fb21cae5df932a6506b2e83.

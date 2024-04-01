@@ -1,17 +1,17 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpig: init at 1.6
-Date: Mon, 01 Apr 2024 05:20:33 +0000
-Message-ID: <300555.rc1545970973@nixpkgs.nixlore.dev>
-In-Reply-To: <300555.patch.7583ec12b017@nixpkgs.nixlore.dev>
-References: <300555@nixpkgs.nixlore.dev> <300555.patch.7583ec12b017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
+Date: Mon, 01 Apr 2024 05:26:37 +0000
+Message-ID: <300402.c2029182978@nixpkgs.nixlore.dev>
+In-Reply-To: <300402@nixpkgs.nixlore.dev>
+References: <300402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300555#discussion_r1545970973
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#issuecomment-2029182978
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dh/dhcpig/package.nix b/pkgs/by-name/dh/dhcpig/package.nix
+dfhack now works properly with DF 50.
 
-Commit message still needs cleanup.
+![Screenshot_20240331_223139](https://github.com/NixOS/nixpkgs/assets/369111/7fb099c8-cde4-47ee-bc50-09ab5f167e68)

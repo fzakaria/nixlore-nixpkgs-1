@@ -1,36 +1,25 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-toml: exclude gotoml-test-encoder package
-Date: Mon, 01 Apr 2024 15:34:06 +0000
-Message-ID: <300721.patch.2c10fcd44f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <300721@nixpkgs.nixlore.dev>
-References: <300721@nixpkgs.nixlore.dev>
+Subject: Re: lib: make option types overridable
+Date: Mon, 01 Apr 2024 15:37:31 +0000
+Message-ID: <300672.c2029997265@nixpkgs.nixlore.dev>
+In-Reply-To: <300672@nixpkgs.nixlore.dev>
+References: <300672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300721/commits/2c10fcd44f4f7cb42ed6ddd145b8fec4fbf88580
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300672#issuecomment-2029997265
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gotoml-test-encoder` is only used for development
----
- pkgs/development/tools/go-toml/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Thoughts:
+- Constructing an option in one go, without overriding, is a bit more efficient than overriding, because you don't have to construct the wrong thing first.
+  - Not much of a problem for parameterless types that would be constructed anyway, such as `types.str`.
+- A `.override` attr on options adds a small cost to *all* types, but is probably significant at NixOS scale, considering that `submodule` etc construct many types.
+  - `lib.overrideOptionType t` does not suffer from this, unlike `t.override`.
+- I feel ambivalent towards the flattening of lists, but maybe I can convince myself.
+  - It makes the type not compose with itself, which is not great, but `listOf (listOf x)` is already an antipattern for data modeling reasons. Surely the inner list should be named, and therefore be `listOf (submodule m)` where `m` has a `listOf x` option.
+  - If `l` is a recursively flattened list, `length l` must evaluate all the item values. This is probably insignificant, unlike the analogous phenomenon in attrsets, where `attrNames` actually contains useful information, for which it is useful to have quick and recursive access.
+- `substSubmodules` is not a great interface. Maybe we should have something more general; something datatype-generic¹, and something that can handle the transmission of "out of band" data up the tree, where `config` or simply the "value" or output of a type is "in band", and `options` (including documentation) and [`checks`](https://github.com/NixOS/nixpkgs/pull/97023) are the only examples I currently know that are "out of band". (I have not tested this design question, but it is somewhat relevant.)
 
-diff --git a/pkgs/development/tools/go-toml/default.nix b/pkgs/development/tools/go-toml/default.nix
-index fa36ca7eee1a..a6f75db9426e 100644
---- a/pkgs/development/tools/go-toml/default.nix
-+++ b/pkgs/development/tools/go-toml/default.nix
-@@ -13,7 +13,11 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-4t/ft3XTfc7yrsFVMSfjdCur8QULho3NI2ym6gqjexI=";
- 
--  excludedPackages = [ "cmd/gotoml-test-decoder" "cmd/tomltestgen" ];
-+  excludedPackages = [
-+    "cmd/gotoml-test-decoder"
-+    "cmd/gotoml-test-encoder"
-+    "cmd/tomltestgen"
-+  ];
- 
-   ldflags = [ "-s" "-w" ];
- 
+¹: e.g. https://maxhallinan.com/posts/2019/09/17/what-is-datatype-generic-programming/

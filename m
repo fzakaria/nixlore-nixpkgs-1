@@ -1,17 +1,15 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: add and enable passkeys build option
-Date: Mon, 01 Apr 2024 10:35:18 +0000
-Message-ID: <298463.r1971050727@nixpkgs.nixlore.dev>
-In-Reply-To: <298463@nixpkgs.nixlore.dev>
-References: <298463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] github-desktop 3.3.6 -> 3.3.12
+Date: Mon, 01 Apr 2024 11:28:17 +0000
+Message-ID: <298087.c2029616111@nixpkgs.nixlore.dev>
+In-Reply-To: <298087@nixpkgs.nixlore.dev>
+References: <298087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298463#pullrequestreview-1971050727
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298087#issuecomment-2029616111
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>
+I pushed some changes, I hope it's easy to understand what I did. Feel free to test the PR as soon as you have the chance so I can merge it. I tested it myself, works fine.

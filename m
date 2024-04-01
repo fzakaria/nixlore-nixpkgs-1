@@ -1,89 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "liperium" <liperium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/coolercontrol: Add support for Nvidia hardware
-Date: Mon, 01 Apr 2024 14:37:03 +0000
-Message-ID: <300711.patch.29ef3d58b59e@nixpkgs.nixlore.dev>
-In-Reply-To: <300711@nixpkgs.nixlore.dev>
-References: <300711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] godot_4: change package naming
+Date: Mon, 01 Apr 2024 14:37:29 +0000
+Message-ID: <300712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300711/commits/29ef3d58b59eb6edec31999d3acf4b07787d32ca
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300712
+X-GitHub-Login: liperium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/coolercontrol.nix | 54 +++++++++++++++++-------
- 1 file changed, 38 insertions(+), 16 deletions(-)
+Change the package naming scheme to reflect the hierarchical approach from godot3 to have multiple derivatives (godot3-mono/headless).
 
-diff --git a/nixos/modules/programs/coolercontrol.nix b/nixos/modules/programs/coolercontrol.nix
-index 6e7299ad16b7..c2b77ffd800f 100644
---- a/nixos/modules/programs/coolercontrol.nix
-+++ b/nixos/modules/programs/coolercontrol.nix
-@@ -10,28 +10,50 @@ in
- {
-   ##### interface
-   options = {
--    programs.coolercontrol.enable = lib.mkEnableOption (lib.mdDoc "CoolerControl GUI & its background services");
-+    programs.coolercontrol = {
-+      enable = lib.mkEnableOption (lib.mdDoc "CoolerControl GUI & its background services");
-+
-+      nvidiaSupport = lib.mkOption {
-+        type = lib.types.bool;
-+        default = lib.elem "nvidia" config.services.xserver.videoDrivers;
-+        defaultText = lib.literalExpression "lib.elem \"nvidia\" config.services.xserver.videoDrivers";
-+        description = lib.mdDoc ''
-+          Enable support for Nvidia GPUs.
-+        '';
-+      };
-+    };
-   };
- 
-   ##### implementation
--  config = lib.mkIf cfg.enable {
--    environment.systemPackages = with pkgs.coolercontrol; [
--      coolercontrol-gui
--    ];
--
--    systemd = {
--      packages = with pkgs.coolercontrol; [
--        coolercontrol-liqctld
--        coolercontrold
-+  config = lib.mkIf cfg.enable (lib.mkMerge [
-+    # Common
-+    ({
-+      environment.systemPackages = with pkgs.coolercontrol; [
-+        coolercontrol-gui
-       ];
- 
--      # https://github.com/NixOS/nixpkgs/issues/81138
--      services = {
--        coolercontrol-liqctld.wantedBy = [ "multi-user.target" ];
--        coolercontrold.wantedBy = [ "multi-user.target" ];
-+      systemd = {
-+        packages = with pkgs.coolercontrol; [
-+          coolercontrol-liqctld
-+          coolercontrold
-+        ];
-+
-+        # https://github.com/NixOS/nixpkgs/issues/81138
-+        services = {
-+          coolercontrol-liqctld.wantedBy = [ "multi-user.target" ];
-+          coolercontrold.wantedBy = [ "multi-user.target" ];
-+        };
-       };
--    };
--  };
-+    })
-+
-+    # Nvidia support
-+    (lib.mkIf cfg.nvidiaSupport {
-+      systemd.services.coolercontrold.path = with config.boot.kernelPackages; [
-+        nvidia_x11 # nvidia-smi
-+        nvidia_x11.settings # nvidia-settings
-+      ];
-+    })
-+  ]);
- 
-   meta.maintainers = with lib.maintainers; [ OPNA2608 codifryed ];
- }
+This is simply to make the packages for godot4 have the same naming scheme as godot3 packages. @ilikefrogs101 is making a godot4-mono build, it would be nice if it would show nicely under nixpkgs search.
+
+Old PR (I used gits branches incorrectly) : [https://github.com/NixOS/nixpkgs/pull/264283](https://github.com/NixOS/nixpkgs/pull/264283)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300712
+base-commit: 1c12a42ee66a156dc1181948c31a02b6cdc81ab3

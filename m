@@ -1,17 +1,15 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
-Date: Mon, 01 Apr 2024 11:16:13 +0000
-Message-ID: <300051.c2029603251@nixpkgs.nixlore.dev>
-In-Reply-To: <300051@nixpkgs.nixlore.dev>
-References: <300051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.rmsb: fixed build
+Date: Mon, 01 Apr 2024 11:25:45 +0000
+Message-ID: <299975.merged.1711970745@nixpkgs.nixlore.dev>
+In-Reply-To: <299975@nixpkgs.nixlore.dev>
+References: <299975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#issuecomment-2029603251
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299975
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> wdym, i should squash the commits into a single one, i.e. not worth keeping in git history, or i should revert/reset them, i.e. not worth keeping the contents of 'em?
-
-I would squash the commits together. So keeping a commit that you fixed manifest install is possibly nice for in-between longer reviews, but it's nice to clean up before merging
+Merged into r-updates as d404edc2c66eb78ef14c4bdf2f716c3657e269d1.

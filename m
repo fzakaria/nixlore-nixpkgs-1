@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-container: 2.44.0 -> 2.45.0
-Date: Mon, 01 Apr 2024 10:35:09 +0000
-Message-ID: <300658.patch.6740627dc2a6@nixpkgs.nixlore.dev>
-In-Reply-To: <300658@nixpkgs.nixlore.dev>
-References: <300658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sysdig: 0.35.3 -> 0.36.0
+Date: Mon, 01 Apr 2024 10:36:20 +0000
+Message-ID: <300630.rc1546199864@nixpkgs.nixlore.dev>
+In-Reply-To: <300630.patch.1a92639f290e@nixpkgs.nixlore.dev>
+References: <300630@nixpkgs.nixlore.dev> <300630.patch.1a92639f290e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300658/commits/6740627dc2a6a72b9d03297308dd25a03f9a48fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300630#discussion_r1546199864
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-container/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
+> @@ -107,39 +114,37 @@ stdenv.mkDerivation rec {
+> [...]
+> +      "A tracepoint-based system tracing tool for Linux (with clients for other OSes)";
+>      license = with licenses; [ asl20 gpl2 mit ];
+> -    maintainers = [maintainers.raskin];
+> -    platforms = ["x86_64-linux"] ++ platforms.darwin;
+> -    broken = kernel != null && versionOlder kernel.version "4.14";
+> +    maintainers = [ maintainers.raskin ];
+> +    platforms = [ "x86_64-linux" ] ++ platforms.darwin;
+> +    broken = kernel != null && ((versionOlder kernel.version "4.14") || kernel.isHardened || kernel.isZen);
 
-diff --git a/pkgs/development/python-modules/google-cloud-container/default.nix b/pkgs/development/python-modules/google-cloud-container/default.nix
-index 0125fbe66c12..5283cb448d26 100644
---- a/pkgs/development/python-modules/google-cloud-container/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-container/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-container";
--  version = "2.44.0";
-+  version = "2.45.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-heNvRcepXqayn/impyP5h4L+eOJjGV1hMrZyg96aZKU=";
-+    hash = "sha256-8vaSLR+cIKohDpbC679cKydLsnBKhewtTpdBDymxjss=";
-   };
- 
-   build-system = [
+Disabled non-standard kernel configuration for now, since they cause too much trouble.
+If someone feels strongly about supporting them, I would expect them also to step up and help maintaining them.

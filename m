@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: guest additions resize & clipboard fixes
-Date: Sun, 31 Mar 2024 15:14:57 +0000
-Message-ID: <290122.c2028794339@nixpkgs.nixlore.dev>
-In-Reply-To: <290122@nixpkgs.nixlore.dev>
-References: <290122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ophcrack-cli: init at 3.8.0
+Date: Mon, 01 Apr 2024 01:04:27 +0000
+Message-ID: <290113.rc1545878489@nixpkgs.nixlore.dev>
+In-Reply-To: <290113.patch.0fee8b9f9f6f@nixpkgs.nixlore.dev>
+References: <290113@nixpkgs.nixlore.dev> <290113.patch.0fee8b9f9f6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290122#issuecomment-2028794339
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290113#discussion_r1545878489
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/op/ophcrack-cli/package.nix b/pkgs/by-name/op/ophcrack-cli/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    url = "https://sourceforge.net/projects/ophcrack/files/ophcrack/3.8.0/ophcrack-3.8.0.tar.bz2";
+> +    hash = "sha256-BIpt9XmDo6WjGsfE7BLfFqpJ5lKilnbZPU75WdUK7uA=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    autoreconfHook
+> +    libtool
+> +    libsForQt5.wrapQtAppsHook
 
-https://discourse.nixos.org/t/install-unstable-virtualbox-7-0-14/42502/1
+is this necessary, given `"--disable-gui"` ?

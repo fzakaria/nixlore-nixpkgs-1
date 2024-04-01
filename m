@@ -1,12 +1,12 @@
 From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
-Date: Mon, 01 Apr 2024 11:41:16 +0000
-Message-ID: <300051.rc1546241784@nixpkgs.nixlore.dev>
+Date: Mon, 01 Apr 2024 11:44:17 +0000
+Message-ID: <300051.rc1546243652@nixpkgs.nixlore.dev>
 In-Reply-To: <300051.rc1545268506@nixpkgs.nixlore.dev>
 References: <300051@nixpkgs.nixlore.dev> <300051.rc1545268506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#discussion_r1546241784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#discussion_r1546243652
 X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    runHook postInstall
 > +  '';
 
+> so we might want to patch the file to write to `$out`
 
-> Instead of patching we could also let it write to `$HOME` and move the manifest afterwards to some place, where it would be picked up by the `nativeMessagingHosts` option(s) (hint: idk how that is done for chrome/chromium, but there is an [option](https://search.nixos.org/options?channel=unstable&show=programs.firefox.nativeMessagingHosts.packages&from=0&size=50&sort=relevance&type=packages&query=programs.firefox.nativeMessagingHosts.packages) for at least firefox in nixpkgs and there is also [one in home-manager](https://home-manager-options.extranix.com/?query=programs.firefox.nativeMessagingHosts&release=master), and it would be cool to support those for a good user experience) .
+this would still not move them to the correct `$HOME`, right? as `$out` is `/nix/store/bla..` ?
 
-might be kind of a newbee question, but is there a way i could write to those options via my derivation or is the user supposed to do something in the lines of 
-```nix
-programs.firefox.nativeMassagingHosts = [ "${pkgs.vdhcoapp}/host"]
-```
-(provided i/this derivation moved the manifest there)
+is there a nice way to access the correct user home from within the derivation (e.g. given as input / `mkOption`), that would be my ansatz

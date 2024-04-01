@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "jab" <jab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: add __structuredAttrs support to setup hooks
-Date: Mon, 01 Apr 2024 13:39:32 +0000
-Message-ID: <299622.c2029775507@nixpkgs.nixlore.dev>
-In-Reply-To: <299622@nixpkgs.nixlore.dev>
-References: <299622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bidict: overwrite bundled pytest.ini
+Date: Mon, 01 Apr 2024 14:04:37 +0000
+Message-ID: <300044.c2029810532@nixpkgs.nixlore.dev>
+In-Reply-To: <300044@nixpkgs.nixlore.dev>
+References: <300044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622#issuecomment-2029775507
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300044#issuecomment-2029810532
+X-GitHub-Login: jab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg build on x86_64-darwin failed because of "No space left on device".
+All checks passed and I think this is ready to merge, but I don't have permission to merge it.

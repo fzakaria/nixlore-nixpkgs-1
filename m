@@ -1,27 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
-Date: Tue, 02 Apr 2024 09:05:31 +0000
-Message-ID: <300402.rc1547453210@nixpkgs.nixlore.dev>
-In-Reply-To: <300402.rc1546993345@nixpkgs.nixlore.dev>
-References: <300402@nixpkgs.nixlore.dev> <300402.rc1546993345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aranym: init at 1.1.0
+Date: Tue, 02 Apr 2024 10:07:38 +0000
+Message-ID: <300370.c2031596258@nixpkgs.nixlore.dev>
+In-Reply-To: <300370@nixpkgs.nixlore.dev>
+References: <300370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#discussion_r1547453210
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300370#issuecomment-2031596258
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in b/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in
-> @@ -30,16 +38,19 @@ forcecopy_path() {
-> [...]
-> -for i in data/init/* data/!(init|index|announcement) raw; do
-> -  update_path "$i"
-> +for path in libfmod_plugin.so libsdl_mixer_plugin.so data/init/* data/!(init|index|announcement) raw libs dwarfort; do
-> +  if [ -e "$path" ]; then
-> +    update_path "$path"
-> +  else
-> +    cleanup_path "$path"
-> +  fi
+Result of `nixpkgs-review pr 300370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Still getting this with just `nix-build -A dwarf-fortress`.
+  1 package built:
+
+- aranym

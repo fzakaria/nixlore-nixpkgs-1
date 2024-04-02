@@ -1,15 +1,15 @@
-From: "cmspam" <cmspam@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xray: 1.8.7 -> 1.8.9
-Date: Tue, 02 Apr 2024 15:34:14 +0000
-Message-ID: <297439.closed.1712072054@nixpkgs.nixlore.dev>
-In-Reply-To: <297439@nixpkgs.nixlore.dev>
-References: <297439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.optparse-applicative-cmdline-util: unbreak
+Date: Tue, 02 Apr 2024 20:47:22 +0000
+Message-ID: <297239.c2033071996@nixpkgs.nixlore.dev>
+In-Reply-To: <297239@nixpkgs.nixlore.dev>
+References: <297239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297439
-X-GitHub-Login: cmspam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297239#issuecomment-2033071996
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you!

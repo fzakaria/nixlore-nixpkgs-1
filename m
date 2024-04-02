@@ -1,51 +1,92 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/monado: install monado-vulkan-layers
-Date: Tue, 02 Apr 2024 20:37:33 +0000
-Message-ID: <301044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monado-vulkan-layers: init at 0-unstable-2024-02-21
+Date: Tue, 02 Apr 2024 20:37:34 +0000
+Message-ID: <301044.patch.dcebda8c1535@nixpkgs.nixlore.dev>
+In-Reply-To: <301044@nixpkgs.nixlore.dev>
+References: <301044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301044/commits/dcebda8c153510bfb94a15a26b98254efd887320
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 
-Derivation by @PassiveLemon
-
-This should allow Monado to work on NVIDIA systems
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: PassiveLemon <lemonl3mn@protonmail.com>
 ---
+ .../absolute-layer-path.patch                 | 12 +++++
+ .../mo/monado-vulkan-layers/package.nix       | 44 +++++++++++++++++++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/mo/monado-vulkan-layers/absolute-layer-path.patch
+ create mode 100644 pkgs/by-name/mo/monado-vulkan-layers/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301044
-base-commit: db11f9893411e97f64874db114ecdd7047db8746
+diff --git a/pkgs/by-name/mo/monado-vulkan-layers/absolute-layer-path.patch b/pkgs/by-name/mo/monado-vulkan-layers/absolute-layer-path.patch
+new file mode 100644
+index 000000000000..60784fc7ec9d
+--- /dev/null
++++ b/pkgs/by-name/mo/monado-vulkan-layers/absolute-layer-path.patch
+@@ -0,0 +1,12 @@
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index d9a1b56..9a07e69 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -41,6 +41,7 @@ generate_vulkan_api_layer_manifest_at_install(
++ 	RELATIVE_LAYER_DIR ${LAYER_INSTALLDIR}
++ 	DESTINATION ${CMAKE_INSTALL_DATADIR}/vulkan/implicit_layer.d
++ 	COMPONENT vulkan_layer
+++	ABSOLUTE_LAYER_PATH
++ 	)
++ 
++ set(CPACK_COMPONENT_vulkan_layer_DISPLAY_NAME "Timeline Semaphore Vulkan Implicit Layer")
+diff --git a/pkgs/by-name/mo/monado-vulkan-layers/package.nix b/pkgs/by-name/mo/monado-vulkan-layers/package.nix
+new file mode 100644
+index 000000000000..820a07d5d9b2
+--- /dev/null
++++ b/pkgs/by-name/mo/monado-vulkan-layers/package.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  cmake,
++  vulkan-headers,
++  vulkan-loader,
++}:
++stdenv.mkDerivation {
++  pname = "monado-vulkan-layers";
++  version = "0-unstable-2024-02-21";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "monado";
++    repo = "utilities/vulkan-layers";
++    rev = "ae43cdcbd25c56e3481bbc8a0ce2bfcebba9f7c2";
++    sha256 = "sha256-QabYVKcenW+LQ+QSjUoQOLOQAVHdjE0YXd+1WsdzNPc=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    vulkan-headers
++    vulkan-loader
++  ];
++
++  patches = [
++    ./absolute-layer-path.patch
++  ];
++
++  meta = with lib; {
++    description = "Vulkan Layers for Monado";
++    homepage = "https://gitlab.freedesktop.org/monado/utilities/vulkan-layers";
++    platforms = platforms.linux;
++    license = licenses.boost;
++    maintainers = with maintainers; [
++      Scrumplex
++      passivelemon
++    ];
++  };
++}

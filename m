@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: Rename nixfmt to nixfmt-classic
-Date: Tue, 02 Apr 2024 18:47:13 +0000
-Message-ID: <300468.merged.1712083633@nixpkgs.nixlore.dev>
-In-Reply-To: <300468@nixpkgs.nixlore.dev>
-References: <300468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmenu: init at 1.2.0
+Date: Tue, 02 Apr 2024 18:57:07 +0000
+Message-ID: <300096.r1974687153@nixpkgs.nixlore.dev>
+In-Reply-To: <300096@nixpkgs.nixlore.dev>
+References: <300096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300468
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300096#pullrequestreview-1974687153
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af69be669f0257e734c3fb97828910f69fcb45a1.
+Approved.
+
+Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>

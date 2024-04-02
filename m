@@ -1,52 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.zha-quirks: 0.0.112 -> 0.0.113
-Date: Tue, 02 Apr 2024 18:18:49 +0000
-Message-ID: <301016.patch.baaffd3855c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.bellows: refactor
+Date: Tue, 02 Apr 2024 18:18:50 +0000
+Message-ID: <301016.patch.39f4b94e8de2@nixpkgs.nixlore.dev>
 In-Reply-To: <301016@nixpkgs.nixlore.dev>
 References: <301016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301016/commits/baaffd3855c7c68e03c048b029af9b9aa0998e2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301016/commits/39f4b94e8de2fb3b5abec00bc4f062e5ef6a8072
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zha-device-handlers/compare/refs/tags/0.0.112...0.0.113
-
-Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.113
 ---
- .../python-modules/zha-quirks/default.nix          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/bellows/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index f7e7c7f4f26a..7652eee0350c 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -11,29 +11,29 @@
- 
- buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "0.0.112";
-+  version = "0.0.113";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.12";
- 
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wI7mpX6oFV/RrxH/UP1X9Odago0CxJ5dhjKAsDS+Sq4=";
-+    hash = "sha256-Th0JF7sauDhFIZH7BY4STgJZ2o+zqQmtUqNLNeaB6As=";
-   };
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index 344e14a30f0c..8c1502a8e1c5 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, async-timeout
+ , buildPythonPackage
+ , click
+ , click-log
+@@ -30,21 +31,23 @@ buildPythonPackage rec {
  
    postPatch = ''
      substituteInPlace pyproject.toml \
--      --replace ', "setuptools-git-versioning<2"' "" \
+-      --replace '"setuptools-git-versioning<2"' "" \
 -      --replace 'dynamic = ["version"]' 'version = "${version}"'
-+      --replace-fail ', "setuptools-git-versioning<2"' "" \
++      --replace-fail '"setuptools-git-versioning<2"' "" \
 +      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
    '';
  
@@ -57,6 +43,26 @@ index f7e7c7f4f26a..7652eee0350c 100644
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     aiohttp
+     click
+     click-log
+     pure-pcapy3
+     pyserial-asyncio
+     voluptuous
      zigpy
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    async-timeout
    ];
+ 
+   nativeCheckInputs = [
+@@ -59,10 +62,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Python module to implement EZSP for EmberZNet devices";
+-    mainProgram = "bellows";
+     homepage = "https://github.com/zigpy/bellows";
+     changelog = "https://github.com/zigpy/bellows/releases/tag/${version}";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ mvnetbiz ];
++    mainProgram = "bellows";
+   };
+ }

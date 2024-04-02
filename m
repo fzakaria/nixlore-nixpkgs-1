@@ -1,15 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.35.1 -> 1.35.3
-Date: Tue, 02 Apr 2024 15:34:45 +0000
-Message-ID: <300137.merged.1712072085@nixpkgs.nixlore.dev>
-In-Reply-To: <300137@nixpkgs.nixlore.dev>
-References: <300137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3.pkgs.waitress-django/cudaPackages.saxpy/doc/test-runner: Use lib.fileset
+Date: Tue, 02 Apr 2024 15:45:34 +0000
+Message-ID: <300428.rc1548137370@nixpkgs.nixlore.dev>
+In-Reply-To: <300428.rc1546223493@nixpkgs.nixlore.dev>
+References: <300428@nixpkgs.nixlore.dev> <300428.rc1546223493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300137
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300428#discussion_r1548137370
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5e0acaf3e75e2c1eb88e1bb728651d6c573665b.
+> diff --git a/doc/default.nix b/doc/default.nix
+> @@ -99,7 +99,10 @@ in pkgs.stdenv.mkDerivation {
+>      nixos-render-docs
+>    ];
+>  
+> -  src = ./.;
+> +  src = pkgs.lib.fileset.toSource {
+> +    root = ./.;
+> +    fileset = pkgs.lib.fileset.difference ./. (pkgs.lib.fileset.unions [ ./common.nix ./default.nix ./shell.nix ]);
+
+As mentioned earlier, I'd really recommend explicitly selecting the files to include:
+
+```suggestion
+    fileset = pkgs.lib.fileset.unions [ ... ];
+```
+
+That's going to be much more resilient.

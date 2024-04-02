@@ -1,17 +1,17 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmenu: init at 1.2.0
-Date: Tue, 02 Apr 2024 18:57:07 +0000
-Message-ID: <300096.r1974687153@nixpkgs.nixlore.dev>
-In-Reply-To: <300096@nixpkgs.nixlore.dev>
-References: <300096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Rename nixfmt to nixfmt-classic
+Date: Tue, 02 Apr 2024 19:30:13 +0000
+Message-ID: <300468.c2032948613@nixpkgs.nixlore.dev>
+In-Reply-To: <300468@nixpkgs.nixlore.dev>
+References: <300468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300096#pullrequestreview-1974687153
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300468#issuecomment-2032948613
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+https://discourse.nixos.org/t/formatting-team-meeting-2024-04-02/42658/1

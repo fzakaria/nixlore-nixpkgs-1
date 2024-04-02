@@ -1,27 +1,29 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.stack-data: 0.2.0 -> 0.6.3
-Date: Tue, 02 Apr 2024 09:59:30 +0000
-Message-ID: <300816.rc1547536879@nixpkgs.nixlore.dev>
-In-Reply-To: <300816.rc1547499063@nixpkgs.nixlore.dev>
-References: <300816@nixpkgs.nixlore.dev> <300816.rc1547499063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] buildah: 1.32.2 -> 1.32.3
+Date: Tue, 02 Apr 2024 10:00:13 +0000
+Message-ID: <300783.r1973246163@nixpkgs.nixlore.dev>
+In-Reply-To: <300783@nixpkgs.nixlore.dev>
+References: <300783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300816#discussion_r1547536879
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300783#pullrequestreview-1973246163
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stack-data/default.nix b/pkgs/development/python-modules/stack-data/default.nix
-> @@ -1,55 +1,43 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    python3.pkgs.setuptools
-> +    python3.pkgs.setuptools-scm
-> +    python3.pkgs.wheel
-> +  ];
-> +
-> +  nativeCheckInputs = with pythonPackages; [
-> +    cython_3
+Approved.
 
-I've checked and it's only a build requirement for tests :)
+A quick functional test shows no issue.
+
+Result of `nixpkgs-review pr 300783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- buildah
+- buildah-unwrapped
+- buildah-unwrapped.man
+- buildah.man
+- krunvm
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: CUDA reformat with `nixfmt-rfc-style`
-Date: Tue, 02 Apr 2024 18:57:36 +0000
-Message-ID: <299578.merged.1712084256@nixpkgs.nixlore.dev>
-In-Reply-To: <299578@nixpkgs.nixlore.dev>
-References: <299578@nixpkgs.nixlore.dev>
+Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
+Date: Tue, 02 Apr 2024 19:07:38 +0000
+Message-ID: <300055.c2032851603@nixpkgs.nixlore.dev>
+In-Reply-To: <300055@nixpkgs.nixlore.dev>
+References: <300055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2032851603
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 073542a19ee96339fd3e96f21fd43ba94e7625fc.
+> Yes. Being handled in #300028
+
+To track the progress of #300028 after merge, visit the PR-tracking site created by @alyssais: https://nixpk.gs/pr-tracker.html?pr=300028.

@@ -1,17 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.awkward: 2.6.2 -> 2.6.3
-Date: Tue, 02 Apr 2024 21:26:58 +0000
-Message-ID: <300810.r1975060457@nixpkgs.nixlore.dev>
-In-Reply-To: <300810@nixpkgs.nixlore.dev>
-References: <300810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auditBlasHook: remove
+Date: Tue, 02 Apr 2024 21:27:06 +0000
+Message-ID: <301011.c2033128842@nixpkgs.nixlore.dev>
+In-Reply-To: <301011@nixpkgs.nixlore.dev>
+References: <301011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300810#pullrequestreview-1975060457
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301011#issuecomment-2033128842
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Or should we fix it instead? Is this hook even useful?
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+# 🤷🏻‍♂️ 
+Not having any users in four-ish years is a pretty good indication that we can live without it, and it'll always be in the source history if someone figures out how to make it useful (ideally, with docs and worked examples in the nixpkgs tree.)
+
+I'm not the one to do that work, though; I'm just the janitor in this PR.

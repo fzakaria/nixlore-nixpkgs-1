@@ -1,49 +1,50 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnf4: 4.19.0 -> 4.19.2
-Date: Tue, 02 Apr 2024 13:47:53 +0000
-Message-ID: <300957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnf4: 4.19.0 -> 4.19.2
+Date: Tue, 02 Apr 2024 13:47:54 +0000
+Message-ID: <300957.patch.0a7ea2e4620b@nixpkgs.nixlore.dev>
+In-Reply-To: <300957@nixpkgs.nixlore.dev>
+References: <300957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300957/commits/0a7ea2e4620bfc89fa66fe927b199dc0ddaec131
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `dnf4` to `v4.19.2`. See the [full changelog since `v4.19.0`](https://github.com/rpm-software-management/dnf/compare/4.19.0...4.19.2).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/dnf4/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300957
-base-commit: e5bc1430ead85d08977c30837f3d458ec4c8969b
+diff --git a/pkgs/development/python-modules/dnf4/default.nix b/pkgs/development/python-modules/dnf4/default.nix
+index c9b7e5113b8c..c05d003be299 100644
+--- a/pkgs/development/python-modules/dnf4/default.nix
++++ b/pkgs/development/python-modules/dnf4/default.nix
+@@ -16,7 +16,7 @@ in
+ 
+ buildPythonPackage rec {
+   pname = "dnf4";
+-  version = "4.19.0";
++  version = "4.19.2";
+   format = "other";
+ 
+   outputs = [ "out" "man" "py" ];
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "rpm-software-management";
+     repo = "dnf";
+     rev = version;
+-    hash = "sha256-LY2D3A3la58/8V2zKqPZWbR5iAMkrsG36gP8EvwANaA=";
++    hash = "sha256-2voBauWXPoHWBt58vZfgpO1oWBDDZ+DvWN6jb5qOzFg=";
+   };
+ 
+   patches = [
+@@ -79,7 +79,8 @@ buildPythonPackage rec {
+     ln -s dnf-${pyMajor} $out/bin/yum
+ 
+     mkdir -p $out/share/bash-completion/completions
+-    mv $out/etc/bash_completion.d/dnf $out/share/bash-completion/completions/dnf
++    mv $out/etc/bash_completion.d/dnf-3 $out/share/bash-completion/completions/dnf4
++    ln -s $out/share/bash-completion/completions/dnf4 $out/share/bash-completion/completions/dnf
+     rm -r $out/etc/bash_completion.d
+   '';
+ 

@@ -1,47 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python312Packages.zigpy: 0.63.4 -> 0.63.5, python312Packages.zha-quirks: 0.0.112 -> 0.0.113, python311Packages.zha: init at 0.0.5
-Date: Tue, 02 Apr 2024 18:18:46 +0000
-Message-ID: <301016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python312Packages.zigpy: 0.63.4 -> 0.63.5
+Date: Tue, 02 Apr 2024 18:18:47 +0000
+Message-ID: <301016.patch.6c096a6701d0@nixpkgs.nixlore.dev>
+In-Reply-To: <301016@nixpkgs.nixlore.dev>
+References: <301016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301016/commits/6c096a6701d0105dc3d0d8594df3411b789d1816
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/zigpy/zigpy/releases/tag/0.63.5
 ---
+ .../python-modules/zigpy/default.nix          | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301016
-base-commit: 754246cdc8911227d12b6039c9e5faeaa9afc575
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index 2b7060ddc223..d0c10530f0d9 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -7,6 +7,7 @@
+ , cryptography
+ , freezegun
+ , fetchFromGitHub
++, jsonschema
+ , pycryptodome
+ , pyserial-asyncio
+ , pytest-asyncio
+@@ -19,7 +20,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zigpy";
+-  version = "0.63.4";
++  version = "0.63.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -28,24 +29,25 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zigpy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0wenUUkhgodsBID+ZT9JRoJeGDTqAChAIpj+9/Q3FMM=";
++    hash = "sha256-iZxHXxheyoA5vo0Pxojs7QE8rSyTpsYpJ6/OzDSZJ20=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace '"setuptools-git-versioning<2"' "" \
+-      --replace 'dynamic = ["version"]' 'version = "${version}"'
++      --replace-fail '"setuptools-git-versioning<2"' "" \
++      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     aiosqlite
+     crccheck
+     cryptography
++    jsonschema
+     pyserial-asyncio
+     pycryptodome
+     voluptuous
+@@ -66,6 +68,11 @@ buildPythonPackage rec {
+     "test_periodic_scan_priority"
+   ];
+ 
++  disabledTestPaths = [
++    # Tests require network access
++    "tests/ota/test_ota_providers.py"
++  ];
++
+   pythonImportsCheck = [
+     "zigpy.application"
+     "zigpy.config"

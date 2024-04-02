@@ -1,13 +1,13 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Avoid top-level `with ...;` in `nixos/doc/`
-Date: Tue, 02 Apr 2024 00:13:59 +0000
-Message-ID: <299650.rc1546990327@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 00:16:31 +0000
+Message-ID: <299650.rc1546991691@nixpkgs.nixlore.dev>
 In-Reply-To: <299650.rc1546986554@nixpkgs.nixlore.dev>
 References: <299650@nixpkgs.nixlore.dev> <299650.rc1546986554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1546990327
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1546991691
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >                  outPath = guard "\${${wholeName}}";
 > -                drvPath = guard drvPath;
 
-Ah, it all makes sense now. I didn't understand that line when I first read it in the description.
+that is a bug to be *fixed*, not removed. the code was there for a reason!

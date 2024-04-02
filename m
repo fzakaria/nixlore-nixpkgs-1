@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libtoxcore: 0.2.18 -> 0.2.19
-Date: Tue, 02 Apr 2024 09:41:10 +0000
-Message-ID: <299633.c2031537177@nixpkgs.nixlore.dev>
-In-Reply-To: <299633@nixpkgs.nixlore.dev>
-References: <299633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_28: 1.28.7+k3s1 -> 1.28.8+k3s1
+Date: Tue, 02 Apr 2024 09:50:24 +0000
+Message-ID: <300042.r1973222647@nixpkgs.nixlore.dev>
+In-Reply-To: <300042@nixpkgs.nixlore.dev>
+References: <300042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299633#issuecomment-2031537177
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300042#pullrequestreview-1973222647
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why has `meta.platforms` been removed? There is now the label `8.has: clean-up`, Hydra won't build this on aarch64-linux.
+Approved.
 
-I removed it because hydra will build toxic thus implicitly build libtoxcore.
+Reviewed-by: yajo <yajo@users.noreply.github.com>

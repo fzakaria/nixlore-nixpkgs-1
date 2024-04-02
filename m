@@ -1,31 +1,26 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libhugetlbfs: add homepage and changelog
-Date: Tue, 02 Apr 2024 14:18:05 +0000
-Message-ID: <300968.patch.ef5436732875@nixpkgs.nixlore.dev>
-In-Reply-To: <300968@nixpkgs.nixlore.dev>
-References: <300968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.google-cloud-bigquery: 3.19.0 -> 3.20.1
+Date: Tue, 02 Apr 2024 14:19:21 +0000
+Message-ID: <300914.c2032174287@nixpkgs.nixlore.dev>
+In-Reply-To: <300914@nixpkgs.nixlore.dev>
+References: <300914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300968/commits/ef54367328756a4d05205869e3e2989589078a5c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300914#issuecomment-2032174287
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libhugetlbfs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 300914` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libhugetlbfs/default.nix b/pkgs/development/libraries/libhugetlbfs/default.nix
-index 9151751b2379..bcc676b1b040 100644
---- a/pkgs/development/libraries/libhugetlbfs/default.nix
-+++ b/pkgs/development/libraries/libhugetlbfs/default.nix
-@@ -38,6 +38,8 @@ stdenv.mkDerivation rec {
-   installTargets = [ "install" "install-docs" ];
- 
-   meta = with lib; {
-+    homepage = "https://github.com/libhugetlbfs/libhugetlbfs";
-+    changelog = "https://github.com/libhugetlbfs/libhugetlbfs/blob/${version}/NEWS";
-     description = "library and utilities for Linux hugepages";
-     maintainers = with maintainers; [ qyliss ];
-     license = licenses.lgpl21Plus;
+  8 packages built:
+
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.google-cloud-bigquery
+- python312Packages.google-cloud-bigquery.dist

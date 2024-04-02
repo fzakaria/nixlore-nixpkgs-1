@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_28: 1.28.7+k3s1 -> 1.28.8+k3s1
-Date: Tue, 02 Apr 2024 11:49:06 +0000
-Message-ID: <300042.merged.1712058546@nixpkgs.nixlore.dev>
-In-Reply-To: <300042@nixpkgs.nixlore.dev>
-References: <300042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-autoinherit: init at 0.1.3
+Date: Tue, 02 Apr 2024 12:04:16 +0000
+Message-ID: <299925.rc1547738123@nixpkgs.nixlore.dev>
+In-Reply-To: <299925.rc1547664746@nixpkgs.nixlore.dev>
+References: <299925@nixpkgs.nixlore.dev> <299925.rc1547664746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300042
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299925#discussion_r1547738123
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e7f8e9601054654b16fb3d707e515111ed01f72.
+> diff --git a/pkgs/by-name/ca/cargo-autoinherit/package.nix b/pkgs/by-name/ca/cargo-autoinherit/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-BuZDCd4SwSYg5eKV61L3RpPVmq5NZDAOc9zOz5QiSNI=";
+> +  };
+> +
+> +  cargoHash = "sha256-9hhrVkC1xB2E/vatkiM4PIJyXq+0GDoqlgXZXc8WehU=";
+> +
+> +  meta = with lib; {
+> +    description = "(Auto)DRY for your Rust dependencies";
+
+Description of the repository doesn't always make sense as well 🙃

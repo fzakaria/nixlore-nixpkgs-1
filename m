@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offat: init at 0.16.0
-Date: Tue, 02 Apr 2024 06:50:29 +0000
-Message-ID: <300765.merged.1712040629@nixpkgs.nixlore.dev>
-In-Reply-To: <300765@nixpkgs.nixlore.dev>
-References: <300765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stem: init at 1.8.2
+Date: Tue, 02 Apr 2024 06:51:04 +0000
+Message-ID: <300570.rc1547231926@nixpkgs.nixlore.dev>
+In-Reply-To: <300570.rc1545944551@nixpkgs.nixlore.dev>
+References: <300570@nixpkgs.nixlore.dev> <300570.rc1545944551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300765
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300570#discussion_r1547231926
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85f22fecc2a0ef013cef7aeb3ebd80a7af0f8ab6.
+> diff --git a/pkgs/by-name/st/stem/package.nix b/pkgs/by-name/st/stem/package.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, fetchurl
+> +, python3
+> +}:
+> +
+> +python3.pkgs.buildPythonPackage rec {
+
+may i ask how were you intending to test this library ?

@@ -1,27 +1,27 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "eopb" <eopb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runpodctl: init at 1.14.4
-Date: Tue, 02 Apr 2024 07:43:18 +0000
-Message-ID: <300790.rc1547317438@nixpkgs.nixlore.dev>
-In-Reply-To: <300790.rc1547004787@nixpkgs.nixlore.dev>
-References: <300790@nixpkgs.nixlore.dev> <300790.rc1547004787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-information: init at 0.4.2
+Date: Tue, 02 Apr 2024 07:43:23 +0000
+Message-ID: <300703.rc1547317699@nixpkgs.nixlore.dev>
+In-Reply-To: <300703.rc1547113267@nixpkgs.nixlore.dev>
+References: <300703@nixpkgs.nixlore.dev> <300703.rc1547113267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300790#discussion_r1547317438
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300703#discussion_r1547317699
+X-GitHub-Login: eopb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/runpodctl/package.nix b/pkgs/by-name/ru/runpodctl/package.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/by-name/ca/cargo-information/package.nix b/pkgs/by-name/ca/cargo-information/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
+> +  ];
 > +
-> +  postInstall = ''
-> +    rm $out/bin/docs # remove the docs binary
-> +    mv $out/bin/cli $out/bin/runpodctl
-> +  '';
+> +  buildInputs = [
+> +    openssl
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    darwin.apple_sdk.frameworks.Security
+> +  ];
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/runpod/runpodctl/";
 
-i can link to https://docs.runpod.io/references/runpodctl/ but not sure how likely the url is to stay the same, github less likely to change?
+https://github.com/NixOS/nixpkgs/compare/0feae8bf3ccc1945d85f6a7d688242161ed6fd7a..fba585953a0b8211c5ae81fd6ed777ab81d2a335

@@ -1,30 +1,50 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "not-leader" <not-leader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeClosure: add `paths` pre-instantiation filtering and sorting
-Date: Tue, 02 Apr 2024 11:33:09 +0000
-Message-ID: <300722.c2031770769@nixpkgs.nixlore.dev>
-In-Reply-To: <300722@nixpkgs.nixlore.dev>
-References: <300722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dolphin-emu-primehack: 1.0.6a -> 1.0.7a
+Date: Tue, 02 Apr 2024 11:34:43 +0000
+Message-ID: <300928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300722#issuecomment-2031770769
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300928
+X-GitHub-Login: not-leader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Regarding the https://github.com/NixOS/nixpkgs/pull/178717#discussion_r1527165574 about manual string interpolation, the paths will eventually go through string interpolation before
-> 
-> I guess the question I rather wanted to ask is (I'm not particularly familiar with lazy languages, this is probably very basic): does `sort` limit parallelism in any way? The worst case I imagine is when builds are scheduled e.g. two at a time and have to complete before `sort` decides which elements to compare next
+## Description of changes
+Changelog: [https://github.com/shiiion/dolphin/releases/tag/1.0.7a](https://github.com/shiiion/dolphin/releases/tag/1.0.7a)
+Replaces dolphin-emu-primehack package with an override for dolphin-emu
+Updates dolphin-emu-primehack
 
-AFAIK, evaluation is independent from realization (build) as long as "import from derivation" (IFD) is not used.
+## Things done
 
-For example, if we would like to build `apptainer.tests.image-hello-cowsay`, Nix will first evaluate `apptainer.tests.image-hello-cowsay` and all its dependencies, including `apptainer`, `qemu`, and `writeClosure [ hello cowsay]` (which involves tde evaluation of `hello` and `cowsay`). Whenever the built-in function `derivation` is called (by `stdenv.mkDerivation`), a store derivation (`/nix/store/*.drv`) is instantaneously written to the Nix Store.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-After all the evaluation is finished, Nix reads the store derivation of `apptainer.tests.image-hello-cowsay`, and resolve all its build-time closure, and starts to realize them.
+---
 
-The only read/write things evaluation can affect, when IFD is not involved, is
-1. The instantiation of store derivations.
-2. The built-in fetchers.
-3. The built-in file writers.
+Add a :+1: [reaction] to [pull requests you find important].
 
-Those are unfortunately done sequentially, as Nix evaluation doesn't seem to support paralellism. That's probably why built-in fetchers are not used often in Nixpkgs.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300928
+base-commit: 3c2fdd0a4e6396fc310a6e86faa24d1043a8486a

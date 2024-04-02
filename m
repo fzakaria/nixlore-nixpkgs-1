@@ -1,17 +1,19 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "alex-tee" <alex-tee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zrythm: 1.0.0-beta.4.9.1 -> 1.0.0-beta.6.4.1
-Date: Tue, 02 Apr 2024 02:15:51 +0000
-Message-ID: <290598.c2030953897@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 03:08:42 +0000
+Message-ID: <290598.c2030993915@nixpkgs.nixlore.dev>
 In-Reply-To: <290598@nixpkgs.nixlore.dev>
 References: <290598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290598#issuecomment-2030953897
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290598#issuecomment-2030993915
+X-GitHub-Login: alex-tee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release should be soon, hopefully in the next few months. There are only 9 issues left on the v1.rc milestone according to the [zrythm gitlab](https://gitlab.zrythm.org/zrythm/zrythm/-/issues/?sort=created_date&state=opened&milestone_title=v1.rc&first_page_size=100). Developing a DAW solo takes a lot of time I guess.
+Yes v1 RC should be out soon. I don't plan to use any unreleased libadwaita/gtk API anymore for v1 so the latest stable releases should be OK.
 
-cc @alex-tee
+Just a nitpick: can you please fetch the source tarball from https://www.zrythm.org/releases/ instead of gitlab? Our Gitlab instance is really only meant to be used for development, not distribution. I want to avoid unnecessary traffic to it.
+
+Also FYI json-glib and libaudec are no longer used so they can be removed from the dependencies.

@@ -1,25 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.m3u8: 4.0.0 -> 4.1.0
-Date: Tue, 02 Apr 2024 07:56:35 +0000
-Message-ID: <300857.c2031322848@nixpkgs.nixlore.dev>
-In-Reply-To: <300857@nixpkgs.nixlore.dev>
-References: <300857@nixpkgs.nixlore.dev>
+Subject: Package request: dmenu-extended
+Date: Tue, 02 Apr 2024 07:59:20 +0000
+Message-ID: <300892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300857#issuecomment-2031322848
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300892
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  7 packages built:
+It's a python package that extends dmenu so it can find files on PC and more
 
-- python311Packages.m3u8
-- python311Packages.m3u8.dist
-- python312Packages.m3u8
-- python312Packages.m3u8.dist
-- qarte
-- twitch-dl
-- twitch-dl.dist
+**Metadata**
+
+* homepage URL: https://github.com/MarkHedleyJones/dmenu-extended
+* source URL: https://github.com/MarkHedleyJones/dmenu-extended
+* license: MIT
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300892

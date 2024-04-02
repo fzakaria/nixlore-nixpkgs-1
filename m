@@ -1,36 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: Expose the unpatched kernel
-Date: Tue, 02 Apr 2024 17:16:35 +0000
-Message-ID: <299736.r1974463440@nixpkgs.nixlore.dev>
-In-Reply-To: <299736@nixpkgs.nixlore.dev>
-References: <299736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
+Date: Tue, 02 Apr 2024 17:17:48 +0000
+Message-ID: <299579.rc1548276174@nixpkgs.nixlore.dev>
+In-Reply-To: <299579.rc1546848392@nixpkgs.nixlore.dev>
+References: <299579@nixpkgs.nixlore.dev> <299579.rc1546848392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299736#pullrequestreview-1974463440
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579#discussion_r1548276174
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a bit hacky. Thinking about this a bit more, I think this would be a better solution:
+> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +, withLibsecret ? true
+> +, libadwaita
+> +, exempi
+> +, cargo
+> +, rustPlatform
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
-```diff
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 93f892bd28c1..f39ade5e2f91 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -807,6 +807,9 @@ let
- 
-     in warnDeprecation opt //
-       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-+        # The merged value before applying the options `apply` function to it.
-+        # In general though, `apply` should not be used, it's an anti-pattern.
-+        beforeApply = res.mergedValue;
-         inherit (res.defsFinal') highestPrio;
-         definitions = map (def: def.value) res.defsFinal;
-         files = map (def: def.file) res.defsFinal;
-```
+> Sorry, it is the first one I package for nixpkgs so I don't know everything. I don't understand the purpose of using "finalAttrs" here rather than "rec" ?
 
-With this, you could do `options.boot.kernelPackages.beforeApply` to get the value before `apply` was called. This would work for all options like that.
+To make overriding easier, see https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-1979152319
 
-Would you be willing to make that change to the module system? Other than the above, you'll need to add a test for it in [`lib/tests/module.sh`](https://github.com/NixOS/nixpkgs/blob/8d5a3b099241f8fce1c66f0f1e1e11e30cf1a8cc/lib/tests/modules.sh).
+> And more, how to pass the attribute "src" to mkDerivation (finalAttrs: { … }) ?
+
+Use `finalAttrs.src`, for example: `"${finalAttrs.src}/.../..."`

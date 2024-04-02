@@ -1,37 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
-Date: Tue, 02 Apr 2024 05:28:35 +0000
-Message-ID: <300402.rc1547158542@nixpkgs.nixlore.dev>
-In-Reply-To: <300402.rc1546993345@nixpkgs.nixlore.dev>
-References: <300402@nixpkgs.nixlore.dev> <300402.rc1546993345@nixpkgs.nixlore.dev>
+Subject: Re: Bluetooth-related kernel null pointer dereference
+Date: Tue, 02 Apr 2024 05:29:51 +0000
+Message-ID: <300547.c2031111541@nixpkgs.nixlore.dev>
+In-Reply-To: <300547@nixpkgs.nixlore.dev>
+References: <300547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#discussion_r1547158542
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300547#issuecomment-2031111541
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in b/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in
-> @@ -30,16 +38,19 @@ forcecopy_path() {
-> [...]
-> -for i in data/init/* data/!(init|index|announcement) raw; do
-> -  update_path "$i"
-> +for path in libfmod_plugin.so libsdl_mixer_plugin.so data/init/* data/!(init|index|announcement) raw libs dwarfort; do
-> +  if [ -e "$path" ]; then
-> +    update_path "$path"
-> +  else
-> +    cleanup_path "$path"
-> +  fi
+Patch is picked into 6.8.3: https://lore.kernel.org/stable/5400491d-e467-8a12-d7fb-6581efe86e1b@w6rz.net/T/#m168c890079426e833288a9f022868683a414d20c
 
-What derivation are you building? I think I see what the issue is (in wrapper/default.nix)
-
-```
-  '' + forEach settings' (file: kv: ''              
-    file=data/init/${lib.escapeShellArg file}.txt
-    if [ -f "$file" ]; then # added
-      cp ${baseEnv}/"$file" "$out/$file"
-    fi     # added
-```
-
-But I'm curious where this is from (it's not the runtime of the wrapper, it's the build time...)
+So give it a few days.

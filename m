@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
-Date: Tue, 02 Apr 2024 10:06:52 +0000
-Message-ID: <292472.rc1547547950@nixpkgs.nixlore.dev>
-In-Reply-To: <292472.rc1543886199@nixpkgs.nixlore.dev>
-References: <292472@nixpkgs.nixlore.dev> <292472.rc1543886199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsis: 3.06.1 -> 3.10
+Date: Tue, 02 Apr 2024 12:12:56 +0000
+Message-ID: <292161.c2031880015@nixpkgs.nixlore.dev>
+In-Reply-To: <292161@nixpkgs.nixlore.dev>
+References: <292161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1547547950
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292161#issuecomment-2031880015
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
-
-yeah the changes there should be identical and disappear once #296500 is merged and I can rebase this pr.
+Note: Latest release is 3.10 per changelog: https://nsis.sourceforge.io/Docs/AppendixF.html#v3.10

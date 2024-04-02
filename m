@@ -1,15 +1,28 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
-Date: Mon, 01 Apr 2024 21:02:09 +0000
-Message-ID: <296718.c2030548489@nixpkgs.nixlore.dev>
-In-Reply-To: <296718@nixpkgs.nixlore.dev>
-References: <296718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
+Date: Tue, 02 Apr 2024 08:36:12 +0000
+Message-ID: <296679.c2031403082@nixpkgs.nixlore.dev>
+In-Reply-To: <296679@nixpkgs.nixlore.dev>
+References: <296679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#issuecomment-2030548489
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#issuecomment-2031403082
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all of the work improving it. I think it looks great! I can merge this whenever you think this is ready. I don't expect many more reviewers to stop by, and we can always make changes in a followup if needed.
+I've updated my "suggestion" branch:
+
+https://github.com/Ramblurr/nixpkgs/commit/207e32fc11d150badfe7fd1c0ddc7fdf74dd522c
+
+* Added working nixos module test (which passes)
+    * I just hardcoded a pre-generated config yaml, which is sufficient for the test to pass.
+* Added a `ocis.md` module documentation
+* Added the systemd hardening settings
+
+
+Edit:
+
+* Added lib.mdDoc docstrings
+* mentioned extra config files like `proxy.yaml` in cfg.configDir docstring

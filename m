@@ -1,27 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-autoinherit: init at 0.1.3
-Date: Tue, 02 Apr 2024 11:33:55 +0000
-Message-ID: <299925.rc1547689343@nixpkgs.nixlore.dev>
-In-Reply-To: <299925.rc1547669981@nixpkgs.nixlore.dev>
-References: <299925@nixpkgs.nixlore.dev> <299925.rc1547669981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_28: 1.28.7+k3s1 -> 1.28.8+k3s1
+Date: Tue, 02 Apr 2024 11:49:00 +0000
+Message-ID: <300042.r1973538512@nixpkgs.nixlore.dev>
+In-Reply-To: <300042@nixpkgs.nixlore.dev>
+References: <300042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299925#discussion_r1547689343
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300042#pullrequestreview-1973538512
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-autoinherit/package.nix b/pkgs/by-name/ca/cargo-autoinherit/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "cargo-autoinherit";
-> +  version = "0.1.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mainmatter";
-> +    repo = pname;
+Approved.
 
-Why?
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

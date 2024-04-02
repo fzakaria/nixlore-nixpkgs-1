@@ -1,19 +1,17 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: diffutils-3.10-riscv64-linux on qemu
-Date: Tue, 02 Apr 2024 14:04:01 +0000
-Message-ID: <300550.c2032136788@nixpkgs.nixlore.dev>
-In-Reply-To: <300550@nixpkgs.nixlore.dev>
-References: <300550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] samba: 4.19.5 -> 4.20.0, ldb: 2.8.0 -> 2.9.0
+Date: Tue, 02 Apr 2024 14:31:22 +0000
+Message-ID: <300156.r1974019451@nixpkgs.nixlore.dev>
+In-Reply-To: <300156@nixpkgs.nixlore.dev>
+References: <300156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300550#issuecomment-2032136788
-X-GitHub-Login: AlexandreTunstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300156#pullrequestreview-1974019451
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have successfully reproduced the issue by emulating RISC-V on an x86 machine.
+Approved.
 
-So this could be caused by a QEMU bug.
-
-I suggest you update the title to make it clear that it only happens with binfmt emulation.
+Reviewed-by: wegank <wegank@users.noreply.github.com>

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "theotheroracle" <theotheroracle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gitlab: Add option sidekiq.concurrency, nixosTests.gitlab: Set sidekiq.concurrency
-Date: Tue, 02 Apr 2024 05:30:43 +0000
-Message-ID: <300229.c2031112492@nixpkgs.nixlore.dev>
-In-Reply-To: <300229@nixpkgs.nixlore.dev>
-References: <300229@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: diffutils-3.10-riscv64-linux on qemu
+Date: Tue, 02 Apr 2024 05:55:22 +0000
+Message-ID: <300550.c2031133246@nixpkgs.nixlore.dev>
+In-Reply-To: <300550@nixpkgs.nixlore.dev>
+References: <300550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300229#issuecomment-2031112492
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300550#issuecomment-2031133246
+X-GitHub-Login: theotheroracle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #300871
+I ran that command on a seperate x86 machine and recieved the same build failure

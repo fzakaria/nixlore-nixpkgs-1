@@ -1,19 +1,24 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] floorp: 11.10.5 -> 11.11.2
-Date: Tue, 02 Apr 2024 17:14:38 +0000
-Message-ID: <300926.r1974460076@nixpkgs.nixlore.dev>
-In-Reply-To: <300926@nixpkgs.nixlore.dev>
-References: <300926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] substitute{,All,AllFiles}: move to `pkgs/by-name`.
+Date: Tue, 02 Apr 2024 17:18:18 +0000
+Message-ID: <301002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300926#pullrequestreview-1974460076
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301002
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Did my usual smoketesting; LGTM.
+RFC 140 will eventually move everything, but it's nice to move things that can be moved. 
 
-Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
+## Things done
+
+- [x] `nixpkgs-review rev HEAD` (did no rebuilds).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301002
+base-commit: 8d5a3b099241f8fce1c66f0f1e1e11e30cf1a8cc

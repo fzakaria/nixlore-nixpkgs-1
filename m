@@ -1,76 +1,107 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.unearth: 0.14.0 -> 0.15.1
-Date: Tue, 02 Apr 2024 13:41:03 +0000
-Message-ID: <300953.patch.6c5a089eb9d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pdm: 2.12.4 -> 2.13.2
+Date: Tue, 02 Apr 2024 13:41:04 +0000
+Message-ID: <300953.patch.a579808735ce@nixpkgs.nixlore.dev>
 In-Reply-To: <300953@nixpkgs.nixlore.dev>
 References: <300953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300953/commits/6c5a089eb9d7e7a8df2622f1e94d936c2cc1f988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300953/commits/a579808735ce2c37c6297505db5f62b9e76d8bff
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/frostming/unearth/releases/tag/0.15.1
+Changelog: https://github.com/pdm-project/pdm/releases/tag/2.13.2
 ---
- .../python-modules/unearth/default.nix          | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/tools/package-management/pdm/default.nix | 30 +++++++++++--------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
-index 60307ca4051d..0527e90f2636 100644
---- a/pkgs/development/python-modules/unearth/default.nix
-+++ b/pkgs/development/python-modules/unearth/default.nix
-@@ -2,12 +2,12 @@
- , buildPythonPackage
+diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
+index 88ed0768b1d8..f22e33f7706f 100644
+--- a/pkgs/tools/package-management/pdm/default.nix
++++ b/pkgs/tools/package-management/pdm/default.nix
+@@ -1,8 +1,6 @@
+ { lib
+-, stdenv
+ , python3
+ , fetchFromGitHub
+-, fetchpatch
  , fetchPypi
- , pythonOlder
--, cached-property
- , packaging
- , pdm-backend
--, requests
-+, httpx
- , flask
- , pytest-httpserver
-+, pytest-mock
- , pytestCheckHook
- , requests-wsgi-adapter
- , trustme
-@@ -15,23 +15,23 @@
- 
- buildPythonPackage rec {
-   pname = "unearth";
--  version = "0.14.0";
--  format = "pyproject";
-+  version = "0.15.1";
-+  pyproject = true;
+ , nix-update-script
+ , runtimeShell
+@@ -35,41 +33,46 @@ in
+ with python.pkgs;
+ buildPythonApplication rec {
+   pname = "pdm";
+-  version = "2.12.4";
++  version = "2.13.2";
+   pyproject = true;
  
    disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-883fuUrA+GX7z5ZCMVVu9xgwEDecALASBVF6UMeKGG0=";
-+    hash = "sha256-hj3rMznA1lpb4NCtLGfUbV9XSnmOdO8FUr8R0pijCrs=";
+-    hash = "sha256-0Eh3Ni+Vz5/8HSw4uFH2k3BuSSiEDkiYauV22tV0FJY=";
++    hash = "sha256-4oK/HK8KCD/A+16JrW9518V5/1LHu1juhYfqPVu54Uo=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     pdm-backend
+   nativeBuildInputs = [
+-    pdm-backend
+     installShellFiles
    ];
  
 -  propagatedBuildInputs = [
++  build-system = [
++    pdm-backend
++  ];
++
 +  dependencies = [
-     packaging
--    requests
+     blinker
+-    certifi
+-    cachecontrol
+     dep-logic
++    filelock
+     findpython
++    hishel
 +    httpx
+     installer
++    msgpack
+     packaging
++    pbs-installer
+     platformdirs
+     pyproject-hooks
+     python-dotenv
+-    requests-toolbelt
+     resolvelib
+     rich
+     shellingham
+     tomlkit
+     unearth
+     virtualenv
+-  ]
+-  ++ cachecontrol.optional-dependencies.filecache
++  ] ++ httpx.optional-dependencies.socks
++  ++ pbs-installer.optional-dependencies.install
+   ++ lib.optionals (pythonOlder "3.11") [
+     tomli
+   ]
+@@ -100,7 +103,6 @@ buildPythonApplication rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mock
+-    pytest-rerunfailures
+     pytest-xdist
+     pytest-httpserver
+   ] ++ lib.optional stdenv.isLinux first;
+@@ -120,7 +122,9 @@ buildPythonApplication rec {
+     "test_convert_setup_py_project"
+     # pythonfinder isn't aware of nix's python infrastructure
+     "test_use_wrapper_python"
+-    "test_use_invalid_wrapper_python"
++
++    # touches the network
++    "test_find_candidates_from_find_links"
    ];
  
    __darwinAllowLocalNetworking = true;
-@@ -39,6 +39,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     flask
-     pytest-httpserver
-+    pytest-mock
-     pytestCheckHook
-     requests-wsgi-adapter
-     trustme

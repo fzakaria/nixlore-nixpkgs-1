@@ -1,83 +1,51 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libressl: 3.8.3 -> 3.8.4 (to fix expired certificate in tests)
-Date: Tue, 02 Apr 2024 08:35:15 +0000
-Message-ID: <300792.c2031401251@nixpkgs.nixlore.dev>
-In-Reply-To: <300792@nixpkgs.nixlore.dev>
-References: <300792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bambu-studio: move LICENSE.txt
+Date: Tue, 02 Apr 2024 08:36:01 +0000
+Message-ID: <300901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300792#issuecomment-2031401251
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300901
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300792` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package blacklisted:
+bambu-studio as well as orca-slicer have a LICENSE.txt file in their $out folder.
+Since both files are conflicting with each other, it's currently not possible to install orca-slicer and bambu-studio at the same time (Nix build error).
+To my understanding, the LICENSE.txt file int the $out folder serves is not being used anywhere / servers no purpose. Removing it from the output allows bambu-studio and orca-slicer to be installed at the same time, without any build errors.
 
-- tests.nixos-functions.nixos-test
+## Things done
 
-  7 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- linuxPackages_4_19_hardened.prl-tools (linuxKernel.packages.linux_4_19_hardened.prl-tools)
-- linuxPackages_5_4_hardened.prl-tools (linuxKernel.packages.linux_5_4_hardened.prl-tools)
-- linuxPackages_lqx.prl-tools (linuxKernel.packages.linux_lqx.prl-tools)
-- python311Packages.mirakuru
-- python311Packages.mirakuru.dist
-- python311Packages.pytest-postgresql
-- python311Packages.pytest-postgresql.dist
+---
 
-  51 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- acme-client
-- catgirl
-- compactor
-- disnix
-- disnixos
-- dydisnix
-- dysnomia
-- geomyidae
-- gmid
-- hydra_unstable
-- kamid
-- libressl (libressl_3_8)
-- libressl.bin (libressl_3_8.bin)
-- libressl.dev (libressl_3_8.dev)
-- libressl.man (libressl_3_8.man)
-- netcat (libressl.nc ,netcat.bin ,netcat.dev ,netcat.man ,netcat.nc)
-- linuxKernel.packages.linux_4_19.prl-tools
-- linuxKernel.packages.linux_5_10.prl-tools
-- linuxPackages_5_10_hardened.prl-tools (linuxKernel.packages.linux_5_10_hardened.prl-tools)
-- linuxKernel.packages.linux_5_15.prl-tools
-- linuxPackages_5_15_hardened.prl-tools (linuxKernel.packages.linux_5_15_hardened.prl-tools)
-- linuxKernel.packages.linux_5_4.prl-tools
-- linuxKernel.packages.linux_6_1.prl-tools
-- linuxPackages_6_1_hardened.prl-tools (linuxKernel.packages.linux_6_1_hardened.prl-tools)
-- linuxPackages.prl-tools (linuxKernel.packages.linux_6_6.prl-tools)
-- linuxPackages_hardened.prl-tools (linuxPackages_6_6_hardened.prl-tools)
-- linuxKernel.packages.linux_6_7.prl-tools
-- linuxPackages_6_7_hardened.prl-tools (linuxKernel.packages.linux_6_7_hardened.prl-tools)
-- linuxPackages_latest.prl-tools (linuxKernel.packages.linux_6_8.prl-tools)
-- linuxPackages_latest-libre.prl-tools (linuxKernel.packages.linux_latest_libre.prl-tools)
-- linuxPackages-libre.prl-tools (linuxKernel.packages.linux_libre.prl-tools)
-- linuxPackages_xanmod.prl-tools (linuxKernel.packages.linux_xanmod.prl-tools)
-- linuxPackages_xanmod_latest.prl-tools (linuxKernel.packages.linux_xanmod_latest.prl-tools ,linuxPackages_xanmod_stable.prl-tools)
-- linuxPackages_zen.prl-tools (linuxKernel.packages.linux_zen.prl-tools)
-- litterbox
-- mydumper
-- mydumper.doc
-- mydumper.man
-- notemap
-- openntpd (openntpd_nixos)
-- opensmtpd
-- pounce
-- restream
-- sacc
-- telescope
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- tinystatus
-- twa
-- waynergy
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300901
+base-commit: ee457b8b080168886039694a61ce098750fb1b79

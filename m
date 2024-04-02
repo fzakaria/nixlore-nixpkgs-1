@@ -1,15 +1,27 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "genevieve-me" <genevieve-me@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.optparse-applicative-cmdline-util: unbreak
-Date: Tue, 02 Apr 2024 20:47:29 +0000
-Message-ID: <297239.merged.1712090849@nixpkgs.nixlore.dev>
-In-Reply-To: <297239@nixpkgs.nixlore.dev>
-References: <297239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ada-url: init at 2.7.7
+Date: Tue, 02 Apr 2024 23:21:28 +0000
+Message-ID: <297294.rc1548734089@nixpkgs.nixlore.dev>
+In-Reply-To: <297294.rc1540518726@nixpkgs.nixlore.dev>
+References: <297294@nixpkgs.nixlore.dev> <297294.rc1540518726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297239
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297294#discussion_r1548734089
+X-GitHub-Login: genevieve-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as af997fc9f8ace0ba3b3874ecbdbea7038cc5e9f2.
+> diff --git a/pkgs/by-name/ad/ada-url/package.nix b/pkgs/by-name/ad/ada-url/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  cpm-cmake,
+> +  simdjson,
+> +  cmake,
+> +  cxxopts,
+> +}:
+
+Hi, thanks for the review! This is all formatted with `nixfmt-rfc-style` in nixpkgs, I was under the impression that was what I should use?

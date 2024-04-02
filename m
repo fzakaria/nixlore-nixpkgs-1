@@ -1,15 +1,15 @@
-From: "alexeyabel" <alexeyabel@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix run nixpkgs#kmail fails to launch -- The Email program encountered a fatal error and will terminate now. The error was: Unable to obtain agent type ''.
-Date: Sun, 31 Mar 2024 13:52:07 +0000
-Message-ID: <266565.c2028751781@nixpkgs.nixlore.dev>
-In-Reply-To: <266565@nixpkgs.nixlore.dev>
-References: <266565@nixpkgs.nixlore.dev>
+Subject: Re: systemd-stage-1/plymouth: Password prompt takes a long time to appear
+Date: Tue, 02 Apr 2024 07:38:59 +0000
+Message-ID: <266804.c2031287635@nixpkgs.nixlore.dev>
+In-Reply-To: <266804@nixpkgs.nixlore.dev>
+References: <266804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266565#issuecomment-2028751781
-X-GitHub-Login: alexeyabel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266804#issuecomment-2031287635
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The OP neither mentions Plasma 6 nor a specific version of KMail. My error occurs with the current stable version, i.e. 23.11. Therefore, I assume(d) that this is the correct issue.
+Yea, plymouth deliberately refuses to use  simpledrm devices. You can use `plymouth.use-simpledrm` to override this, but I *think* this has the drawback that once `amdgpu` (or your equivalent) loads, the splash dies and never recovers. I'm not sure that's how that's working though.

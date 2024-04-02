@@ -1,29 +1,15 @@
-From: "loicreynier" <loicreynier@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-notify: init at 0-unstable-2024-03-19
-Date: Tue, 02 Apr 2024 20:12:57 +0000
-Message-ID: <299557.rc1548552427@nixpkgs.nixlore.dev>
-In-Reply-To: <299557.rc1548337752@nixpkgs.nixlore.dev>
-References: <299557@nixpkgs.nixlore.dev> <299557.rc1548337752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
+Date: Tue, 02 Apr 2024 21:50:16 +0000
+Message-ID: <299812.c2033165612@nixpkgs.nixlore.dev>
+In-Reply-To: <299812@nixpkgs.nixlore.dev>
+References: <299812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299557#discussion_r1548552427
-X-GitHub-Login: loicreynier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#issuecomment-2033165612
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-notify/package.nix b/pkgs/by-name/gh/gh-notify/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  ];
-> +
-> +  installPhase = ''
-> +    install -D -m755 "gh-notify" "$out/bin/gh-notify"
-> +  '';
-> +
-> +  postInstall = ''
-> +    wrapProgram "$out/bin/gh-notify" --prefix PATH : "${lib.makeBinPath [ fzf python3 ]}"
-
-All the other already packaged `gh` extensions are Go modules which import the core `gh` module so they are working as standalone commands.
-
-I think it would indeed be nice to package `gh-notify` as a standalone command for consistency. We should then also do the same for the recently packaged `gh-f`.
+Thank you for opening a PR. I think it would be sufficient to add `dbus` to `environment.systempackages` in this PR. Currently it only gets included as a `systemd.package`, which still lacks basic dbus cli commands in the current system path. `dbus` is included as a `builtIpnut` in the `dbus-broker` package as well, so the bloat is present already anyway.

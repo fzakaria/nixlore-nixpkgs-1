@@ -1,17 +1,26 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sbomnix: 1.4.5 -> 1.6.1
-Date: Tue, 02 Apr 2024 07:36:59 +0000
-Message-ID: <299429.c2031282783@nixpkgs.nixlore.dev>
-In-Reply-To: <299429@nixpkgs.nixlore.dev>
-References: <299429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.axis: format with nixfmt
+Date: Tue, 02 Apr 2024 07:38:43 +0000
+Message-ID: <299324.c2031287186@nixpkgs.nixlore.dev>
+In-Reply-To: <299324@nixpkgs.nixlore.dev>
+References: <299324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429#issuecomment-2031282783
-X-GitHub-Login: henrirosten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299324#issuecomment-2031287186
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a version that uses `pyrate-limiter`, `requests-ratelimiter`, and `reuse` versions from nixpkgs. Squashed commits.
+Result of `nixpkgs-review pr 299324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@06kellyjac: if possible, please re-review.
+  1 package failed to build:
+
+- home-assistant-component-tests.axis
+
+  4 packages built:
+
+- python311Packages.axis
+- python311Packages.axis.dist
+- python312Packages.axis
+- python312Packages.axis.dist

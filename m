@@ -1,22 +1,19 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "rafameou" <rafameou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: move LICENSE.txt
-Date: Tue, 02 Apr 2024 11:31:11 +0000
-Message-ID: <300901.c2031766930@nixpkgs.nixlore.dev>
-In-Reply-To: <300901@nixpkgs.nixlore.dev>
-References: <300901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-pipewire-idle-inhibit: 0.5.0 -> 0.5.1
+Date: Tue, 02 Apr 2024 11:32:59 +0000
+Message-ID: <300882.c2031770130@nixpkgs.nixlore.dev>
+In-Reply-To: <300882@nixpkgs.nixlore.dev>
+References: <300882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300901#issuecomment-2031766930
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300882#issuecomment-2031770130
+X-GitHub-Login: rafameou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 300882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- bambu-studio
-- bambu-studio.debug
-- orca-slicer
-- orca-slicer.debug
+- wayland-pipewire-idle-inhibit

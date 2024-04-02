@@ -1,28 +1,23 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
-Date: Tue, 02 Apr 2024 08:36:12 +0000
-Message-ID: <296679.c2031403082@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 10:57:26 +0000
+Message-ID: <296679.c2031698178@nixpkgs.nixlore.dev>
 In-Reply-To: <296679@nixpkgs.nixlore.dev>
 References: <296679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#issuecomment-2031403082
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#issuecomment-2031698178
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated my "suggestion" branch:
+Alright!
 
-https://github.com/Ramblurr/nixpkgs/commit/207e32fc11d150badfe7fd1c0ddc7fdf74dd522c
+@Ramblurr did a bang up job, I adopted your changes pretty much verbatim. Great work! I added you as co-author to module commit, since you already did most of the work there :)
 
-* Added working nixos module test (which passes)
-    * I just hardcoded a pre-generated config yaml, which is sufficient for the test to pass.
-* Added a `ocis.md` module documentation
-* Added the systemd hardening settings
+Couldn't quickly find email for @danth , but happy to have it, please let me know if you want.
 
+Also made some tiny changes to docstring and added list of services and their ports to `ocis.md`.
 
-Edit:
-
-* Added lib.mdDoc docstrings
-* mentioned extra config files like `proxy.yaml` in cfg.configDir docstring
+I think this looks good, feel free to take a look.

@@ -1,47 +1,60 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnat13: fix build on x86_64-darwin
-Date: Tue, 02 Apr 2024 08:13:11 +0000
-Message-ID: <300894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnat13: fix build on x86_64-darwin
+Date: Tue, 02 Apr 2024 08:13:12 +0000
+Message-ID: <300894.patch.d3985f53bb14@nixpkgs.nixlore.dev>
+In-Reply-To: <300894@nixpkgs.nixlore.dev>
+References: <300894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300894/commits/d3985f53bb1466e6dc191fbd9ae48d36a732706b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/gcc/patches/default.nix          |  5 ++++-
+ .../gnat-darwin-dylib-install-name-13.patch    | 18 ++++++++++++++++++
+ 2 files changed, 22 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/gcc/patches/gnat-darwin-dylib-install-name-13.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300894
-base-commit: 1f8a8a5acb3b2307b56695c991d00093e673f511
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 9cb2f701df57..8f0c8f6d288c 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -128,7 +128,10 @@ in
+ ++ optional (atLeast12 && stdenv.isDarwin && langAda) ./ada-cctools-as-detection-configure.patch
+ 
+ # Use absolute path in GNAT dylib install names on Darwin
+-++ optional (atLeast12 && stdenv.isDarwin && langAda) ./gnat-darwin-dylib-install-name.patch
++++ optionals (stdenv.isDarwin && langAda) ({
++  "13" = [ ./gnat-darwin-dylib-install-name-13.patch ];
++  "12" = [ ./gnat-darwin-dylib-install-name.patch ];
++}.${majorVersion} or [])
+ 
+ # We only apply this patch when building a native toolchain for aarch64-darwin, as it breaks building
+ # a foreign one: https://github.com/iains/gcc-12-branch/issues/18
+diff --git a/pkgs/development/compilers/gcc/patches/gnat-darwin-dylib-install-name-13.patch b/pkgs/development/compilers/gcc/patches/gnat-darwin-dylib-install-name-13.patch
+new file mode 100644
+index 000000000000..19c405d1226d
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/gnat-darwin-dylib-install-name-13.patch
+@@ -0,0 +1,18 @@
++--- a/gcc/ada/gcc-interface/Makefile.in
+++++ b/gcc/ada/gcc-interface/Makefile.in
++@@ -788,13 +788,13 @@ gnatlib-shared-darwin:
++ 		-o libgnat$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		$(GNATRTL_NONTASKING_OBJS) $(LIBGNAT_OBJS) \
++ 		$(SO_OPTS) \
++-		-Wl,-install_name,@rpath/libgnat$(hyphen)$(LIBRARY_VERSION)$(soext) \
+++		-Wl,-install_name,$(ADA_RTL_DSO_DIR)/libgnat$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		$(MISCLIB)
++ 	cd $(RTSDIR); $(GCC_FOR_ADA_RTS) -dynamiclib $(PICFLAG_FOR_TARGET) \
++ 		-o libgnarl$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		$(GNATRTL_TASKING_OBJS) \
++ 		$(SO_OPTS) \
++-		-Wl,-install_name,@rpath/libgnarl$(hyphen)$(LIBRARY_VERSION)$(soext) \
+++		-Wl,-install_name,$(ADA_RTL_DSO_DIR)/libgnarl$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		$(THREADSLIB) -Wl,libgnat$(hyphen)$(LIBRARY_VERSION)$(soext)
++ 	cd $(RTSDIR); $(LN_S) libgnat$(hyphen)$(LIBRARY_VERSION)$(soext) \
++ 		libgnat$(soext)

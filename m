@@ -1,27 +1,19 @@
-From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
-Date: Tue, 02 Apr 2024 15:52:30 +0000
-Message-ID: <299579.rc1548148007@nixpkgs.nixlore.dev>
-In-Reply-To: <299579.rc1545473773@nixpkgs.nixlore.dev>
-References: <299579@nixpkgs.nixlore.dev> <299579.rc1545473773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: migrate trivial files to doc-comment format
+Date: Tue, 02 Apr 2024 16:05:43 +0000
+Message-ID: <299986.c2032462190@nixpkgs.nixlore.dev>
+In-Reply-To: <299986@nixpkgs.nixlore.dev>
+References: <299986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579#discussion_r1548148007
-X-GitHub-Login: Jo-Blade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299986#issuecomment-2032462190
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +
-> +  postFixup = ''
-> +    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-> +    moveToOutput "share/doc" "$devdoc"
-> +  '';
-> +
-> +  passthru = {
-> +    updateScript = gnome.updateScript {
+> Reading through the types.nix file. I just notice how bad the module system types are documented. This could be something very impactful to document!
 
-ok I removed it with latest commit.
+`lib.types` are decently documented, just in the NixOS manual: https://nixos.org/manual/nixos/stable/#sec-option-types
+
+It would be great to move the doc source into doc comments!

@@ -1,15 +1,29 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librsvg: 2.57.1 -> 2.57.2
-Date: Tue, 02 Apr 2024 15:52:37 +0000
-Message-ID: <296252.c2032434861@nixpkgs.nixlore.dev>
-In-Reply-To: <296252@nixpkgs.nixlore.dev>
-References: <296252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] walker: init at 0.0.68
+Date: Tue, 02 Apr 2024 16:04:18 +0000
+Message-ID: <296165.rc1548165353@nixpkgs.nixlore.dev>
+In-Reply-To: <296165.patch.b1d099549760@nixpkgs.nixlore.dev>
+References: <296165@nixpkgs.nixlore.dev> <296165.patch.b1d099549760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296252#issuecomment-2032434861
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296165#discussion_r1548165353
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure how I missed the actual diff, but we landed 2.57.92 (i.e. beta for 2.58) and not 2.57.2 :woman_facepalming:
+> diff --git a/pkgs/by-name/wa/walker/package.nix b/pkgs/by-name/wa/walker/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-zDntJ695k8dbwyFXbg9PapWD335MHrWbep1xxzXNIL4=";
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    gobject-introspection
+> +    wrapGAppsHook
+
+```suggestion
+    wrapGAppsHook4
+```

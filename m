@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli: 1.3.5 -> 1.3.6
-Date: Tue, 02 Apr 2024 15:42:04 +0000
-Message-ID: <300978.closed.1712072524@nixpkgs.nixlore.dev>
-In-Reply-To: <300978@nixpkgs.nixlore.dev>
-References: <300978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-vanity-keygen: 0.0.7 -> 0.0.8
+Date: Tue, 02 Apr 2024 15:44:28 +0000
+Message-ID: <300975.r1974235267@nixpkgs.nixlore.dev>
+In-Reply-To: <300975@nixpkgs.nixlore.dev>
+References: <300975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300978
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300975#pullrequestreview-1974235267
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: arikgrahl <arikgrahl@users.noreply.github.com>

@@ -1,15 +1,22 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-server: 1.3.5 -> 1.3.6
-Date: Tue, 02 Apr 2024 23:35:06 +0000
-Message-ID: <300976.merged.1712100906@nixpkgs.nixlore.dev>
-In-Reply-To: <300976@nixpkgs.nixlore.dev>
-References: <300976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxed-rs: 0.3.0 -> 0.3.1
+Date: Tue, 02 Apr 2024 23:45:35 +0000
+Message-ID: <300753.c2033290342@nixpkgs.nixlore.dev>
+In-Reply-To: <300753@nixpkgs.nixlore.dev>
+References: <300753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300976
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300753#issuecomment-2033290342
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f587c5e436a32848cb0a02fb967240de83203bc1.
+Result of `nixpkgs-review pr 300753` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- tailor-gui
+- tuxedo-rs
+
+Runs fine, LGTM

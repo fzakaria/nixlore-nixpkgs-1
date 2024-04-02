@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ode: 0.16.4 -> 0.16.5
-Date: Mon, 01 Apr 2024 23:54:43 +0000
-Message-ID: <299784.merged.1712015683@nixpkgs.nixlore.dev>
-In-Reply-To: <299784@nixpkgs.nixlore.dev>
-References: <299784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Avoid top-level `with ...;` in `nixos/doc/`
+Date: Tue, 02 Apr 2024 00:07:12 +0000
+Message-ID: <299650.rc1546986554@nixpkgs.nixlore.dev>
+In-Reply-To: <299650.patch.58f791c7652b@nixpkgs.nixlore.dev>
+References: <299650@nixpkgs.nixlore.dev> <299650.patch.58f791c7652b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299784
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1546986554
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7104ed6a1d0ab2760bd274c3b7e7ba31b857029b.
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -51,12 +76,11 @@ let
+> [...]
+>                wholeName = "${namePrefix}.${name}";
+> -              guard = lib.warn "Attempt to evaluate package ${wholeName} in option documentation; this is not supported and will eventually be an error. Use `mkPackageOption{,MD}` or `literalExpression` instead.";
+> +              guard = warn "Attempt to evaluate package ${wholeName} in option documentation; this is not supported and will eventually be an error. Use `mkPackageOption{,MD}` or `literalExpression` instead.";
+>              in if isAttrs value then
+>                scrubDerivations wholeName value
+>                // optionalAttrs (isDerivation value) {
+>                  outPath = guard "\${${wholeName}}";
+> -                drvPath = guard drvPath;
+
+Why was this line removed?

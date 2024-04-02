@@ -1,15 +1,19 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.nanobind: init at 1.9.0
-Date: Tue, 02 Apr 2024 11:04:18 +0000
-Message-ID: <286125.c2031711348@nixpkgs.nixlore.dev>
-In-Reply-To: <286125@nixpkgs.nixlore.dev>
-References: <286125@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 13:36:00 +0000
+Message-ID: <286125.rc1547900188@nixpkgs.nixlore.dev>
+In-Reply-To: <286125.patch.b556b8b378c6@nixpkgs.nixlore.dev>
+References: <286125@nixpkgs.nixlore.dev> <286125.patch.b556b8b378c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#issuecomment-2031711348
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#discussion_r1547900188
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we can merge now. Pinging you, @NickCao, as you have previously merged similar contributions by me.
+> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
+> @@ -0,0 +1,53 @@
+> +{ lib, buildPythonPackage, pythonOlder, fetchFromGitHub, cmake, eigen, ninja
+
+Please format with `nixfmt-rfc-style`

@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible: 2.16.4 -> 2.16.5
-Date: Tue, 02 Apr 2024 15:55:08 +0000
-Message-ID: <300992.patch.9861c2cde6b6@nixpkgs.nixlore.dev>
-In-Reply-To: <300992@nixpkgs.nixlore.dev>
-References: <300992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.neo4j: 5.18.0 -> 5.19.0
+Date: Tue, 02 Apr 2024 15:55:34 +0000
+Message-ID: <300973.c2032440851@nixpkgs.nixlore.dev>
+In-Reply-To: <300973@nixpkgs.nixlore.dev>
+References: <300973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300992/commits/9861c2cde6b6f641f3ddb35905693ad856868098
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300973#issuecomment-2032440851
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index 57d1a6b7ebf1..d4f275184bab 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -29,11 +29,11 @@
- 
- buildPythonPackage rec {
-   pname = "ansible-core";
--  version = "2.16.4";
-+  version = "2.16.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LNIIsJFZSMiL/60zHl0HCXtu3KGHLLUzdeUbZxnmoGA=";
-+    hash = "sha256-zdKbDsPyDDVlc1Wi9qnB0M8RMdqZzJpKNAGAGwqzbW0=";
-   };
- 
-   # ansible_connection is already wrapped, so don't pass it through
+Duplicate of #300988

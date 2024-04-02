@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jitsi-meet: allow to customize jitsi auth
-Date: Fri, 29 Mar 2024 21:29:12 +0000
-Message-ID: <277387.merged.1711747752@nixpkgs.nixlore.dev>
-In-Reply-To: <277387@nixpkgs.nixlore.dev>
-References: <277387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-signal: add module
+Date: Tue, 02 Apr 2024 19:00:29 +0000
+Message-ID: <277368.rc1548426330@nixpkgs.nixlore.dev>
+In-Reply-To: <277368.rc1437797934@nixpkgs.nixlore.dev>
+References: <277368@nixpkgs.nixlore.dev> <277368.rc1437797934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277387
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277368#discussion_r1548426330
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 387ef8710bf6ec095dea0829462f3d76a8a7f31f.
+> diff --git a/nixos/modules/services/matrix/mautrix-signal.nix b/nixos/modules/services/matrix/mautrix-signal.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +        umask $old_umask
+> +      '';
+> +
+> +      serviceConfig = {
+> +        User = "mautrix-signal";
+> +        Group = "mautrix-signal";
+> +        EnvironmentFile = cfg.environmentFile;
+> +        StateDirectory = baseNameOf dataDir;
+
+no systemd expects only a path relative to /var/lib.

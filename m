@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
-Date: Tue, 02 Apr 2024 18:09:42 +0000
-Message-ID: <299812.r1974577732@nixpkgs.nixlore.dev>
-In-Reply-To: <299812@nixpkgs.nixlore.dev>
-References: <299812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bidict: overwrite bundled pytest.ini
+Date: Tue, 02 Apr 2024 18:37:04 +0000
+Message-ID: <300044.merged.1712083024@nixpkgs.nixlore.dev>
+In-Reply-To: <300044@nixpkgs.nixlore.dev>
+References: <300044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#pullrequestreview-1974577732
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300044
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff lgtm, but needing wider discussion to ensure that we do not miss some important issues
+Merged into master as 49c65248fd9ffbbf83053266ff859dc3f5f524f2.

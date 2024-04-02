@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bidict: overwrite bundled pytest.ini
-Date: Tue, 02 Apr 2024 11:23:48 +0000
-Message-ID: <300044.rc1547673646@nixpkgs.nixlore.dev>
-In-Reply-To: <300044.patch.ba4f6569d258@nixpkgs.nixlore.dev>
-References: <300044@nixpkgs.nixlore.dev> <300044.patch.ba4f6569d258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-autoinherit: init at 0.1.3
+Date: Tue, 02 Apr 2024 11:33:44 +0000
+Message-ID: <299925.rc1547689073@nixpkgs.nixlore.dev>
+In-Reply-To: <299925.rc1547664746@nixpkgs.nixlore.dev>
+References: <299925@nixpkgs.nixlore.dev> <299925.rc1547664746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300044#discussion_r1547673646
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299925#discussion_r1547689073
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/bidict/default.nix b/pkgs/development/python-modules/bidict/default.nix
-> @@ -36,12 +36,11 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/ca/cargo-autoinherit/package.nix b/pkgs/by-name/ca/cargo-autoinherit/package.nix
+> @@ -0,0 +1,25 @@
 > [...]
-> -    # options to run additional integration tests that are overkill for our purposes.
-> -    "-c"
-> -    "/dev/null"
-> -  ];
-> +  # Overwrite the bundled pytest.ini, which adds options to run additional integration
-> +  # tests that are overkill for our purposes.
-> +  preBuild = ''
-> +    echo > pytest.ini
+> +    rev = "v${version}";
+> +    hash = "sha256-BuZDCd4SwSYg5eKV61L3RpPVmq5NZDAOc9zOz5QiSNI=";
+> +  };
+> +
+> +  cargoHash = "sha256-9hhrVkC1xB2E/vatkiM4PIJyXq+0GDoqlgXZXc8WehU=";
+> +
+> +  meta = with lib; {
+> +    description = "(Auto)DRY for your Rust dependencies";
 
-```suggestion
-  preCheck = ''
-    rm pytest.ini
-```
+Its the description of the repository :shrug:

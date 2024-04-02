@@ -1,201 +1,251 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lxd-ui: move to standalone by-name and format
-Date: Tue, 02 Apr 2024 04:00:09 +0000
-Message-ID: <300862.patch.91a3a6a29b68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lxd-unwrapped: move to by-name and format
+Date: Tue, 02 Apr 2024 04:00:10 +0000
+Message-ID: <300862.patch.5ebdf63b8639@nixpkgs.nixlore.dev>
 In-Reply-To: <300862@nixpkgs.nixlore.dev>
 References: <300862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300862/commits/91a3a6a29b689d447ed05f4bcde028593e94af0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300862/commits/5ebdf63b8639187a63389e8c02986a6b0fbd8189
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/lxd.nix |  2 +-
- pkgs/by-name/lx/lxd-ui/package.nix   | 71 ++++++++++++++++++++++++++++
- pkgs/tools/admin/lxd/default.nix     |  1 -
- pkgs/tools/admin/lxd/ui.nix          | 70 ---------------------------
- 4 files changed, 72 insertions(+), 72 deletions(-)
- create mode 100644 pkgs/by-name/lx/lxd-ui/package.nix
- delete mode 100644 pkgs/tools/admin/lxd/ui.nix
+ pkgs/by-name/lx/lxd-unwrapped/package.nix | 110 ++++++++++++++++++++++
+ pkgs/tools/admin/lxd/default.nix          |  93 ------------------
+ pkgs/top-level/all-packages.nix           |   3 -
+ 3 files changed, 110 insertions(+), 96 deletions(-)
+ create mode 100644 pkgs/by-name/lx/lxd-unwrapped/package.nix
+ delete mode 100644 pkgs/tools/admin/lxd/default.nix
 
-diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
-index e0d61b175494..48d7af434eec 100644
---- a/nixos/modules/virtualisation/lxd.nix
-+++ b/nixos/modules/virtualisation/lxd.nix
-@@ -139,7 +139,7 @@ in {
-       ui = {
-         enable = lib.mkEnableOption (lib.mdDoc "(experimental) LXD UI");
- 
--        package = lib.mkPackageOption pkgs [ "lxd-unwrapped" "ui" ] { };
-+        package = lib.mkPackageOption pkgs [ "lxd-ui" ] { };
-       };
-     };
-   };
-diff --git a/pkgs/by-name/lx/lxd-ui/package.nix b/pkgs/by-name/lx/lxd-ui/package.nix
+diff --git a/pkgs/by-name/lx/lxd-unwrapped/package.nix b/pkgs/by-name/lx/lxd-unwrapped/package.nix
 new file mode 100644
-index 000000000000..817636666275
+index 000000000000..1471f623307b
 --- /dev/null
-+++ b/pkgs/by-name/lx/lxd-ui/package.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/by-name/lx/lxd-unwrapped/package.nix
+@@ -0,0 +1,110 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchYarnDeps,
-+  nodejs,
-+  prefetch-yarn-deps,
-+  yarn,
++  hwdata,
++  pkg-config,
++  lxc,
++  buildGo122Module,
++  fetchurl,
++  acl,
++  libcap,
++  dqlite,
++  raft-canonical,
++  sqlite,
++  udev,
++  installShellFiles,
 +  nixosTests,
++  gitUpdater,
++  callPackage,
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "lxd-ui";
-+  version = "0.7";
++buildGo122Module rec {
++  pname = "lxd-unwrapped";
++  version = "5.21.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "canonical";
-+    repo = "lxd-ui";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-DJLkXZpParmEYHbTpl6KFC9l9y5DqzUTrC0pb2dJXI4=";
++  src = fetchurl {
++    url = "https://github.com/canonical/lxd/releases/download/lxd-${version}/lxd-${version}.tar.gz";
++    hash = "sha256-vnh+8Jm4Olg+VdAPpGboLSbChdnwsU84IgyzGe4ltg8=";
 +  };
 +
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = "${src}/yarn.lock";
-+    hash = "sha256-ckTWE/czzvxbGOF8fsJ3W1sal7+NaHquoSjZSPjkGj4=";
-+  };
++  vendorHash = null;
 +
-+  nativeBuildInputs = [
-+    nodejs
-+    prefetch-yarn-deps
-+    yarn
++  postPatch = ''
++    substituteInPlace shared/usbid/load.go \
++      --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
++  '';
++
++  excludedPackages = [
++    "test"
++    "lxd/db/generate"
++    "lxd-agent"
++    "lxd-migrate"
 +  ];
 +
-+  configurePhase = ''
-+    runHook preConfigure
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
++  buildInputs = [
++    lxc
++    acl
++    libcap
++    dqlite.dev
++    raft-canonical.dev
++    sqlite
++    udev.dev
++  ];
 +
-+    export HOME=$(mktemp -d)
-+    yarn config --offline set yarn-offline-mirror "$offlineCache"
-+    fixup-yarn-lock yarn.lock
-+    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
-+    patchShebangs node_modules
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++  tags = [ "libsqlite3" ];
 +
-+    runHook postConfigure
++  preBuild = ''
++    # required for go-dqlite. See: https://github.com/canonical/lxd/pull/8939
++    export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
 +  '';
 +
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    yarn --offline build
-+
-+    runHook postBuild
++  # build static binaries: https://github.com/canonical/lxd/blob/6fd175c45e65cd475d198db69d6528e489733e19/Makefile#L43-L51
++  postBuild = ''
++    make lxd-agent lxd-migrate
 +  '';
 +
-+  installPhase = ''
-+    runHook preInstall
++  preCheck =
++    let
++      skippedTests = [
++        "TestValidateConfig"
++        "TestConvertNetworkConfig"
++        "TestConvertStorageConfig"
++        "TestSnapshotCommon"
++        "TestContainerTestSuite"
++      ];
++    in
++    ''
++      # Disable tests requiring local operations
++      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
++    '';
 +
-+    cp -r build/ui/ $out
-+
-+    runHook postInstall
++  postInstall = ''
++    installShellCompletion --bash --name lxd ./scripts/bash/lxd-client
 +  '';
 +
-+  passthru.tests.default = nixosTests.lxd.ui;
++  passthru.tests.lxd = nixosTests.lxd;
++  passthru.tests.lxd-to-incus = nixosTests.incus.lxd-to-incus;
++  passthru.updateScript = gitUpdater {
++    url = "https://github.com/canonical/lxd.git";
++    rev-prefix = "lxd-";
++  };
 +
-+  meta = {
-+    description = "Web user interface for LXD";
-+    homepage = "https://github.com/canonical/lxd-ui";
-+    license = lib.licenses.gpl3;
-+    maintainers = lib.teams.lxc.members;
-+    platforms = lib.platforms.linux;
++  meta = with lib; {
++    description = "Daemon based on liblxc offering a REST API to manage containers";
++    homepage = "https://ubuntu.com/lxd";
++    changelog = "https://github.com/canonical/lxd/releases/tag/lxd-${version}";
++    license = with licenses; [
++      asl20
++      agpl3Plus
++    ];
++    maintainers = teams.lxc.members;
++    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index d66fd7cb3a45..1ac34c7a1be9 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -77,7 +77,6 @@ buildGoModule rec {
- 
-   passthru.tests.lxd = nixosTests.lxd;
-   passthru.tests.lxd-to-incus = nixosTests.incus.lxd-to-incus;
--  passthru.ui = callPackage ./ui.nix { };
-   passthru.updateScript = gitUpdater {
-     url = "https://github.com/canonical/lxd.git";
-     rev-prefix = "lxd-";
-diff --git a/pkgs/tools/admin/lxd/ui.nix b/pkgs/tools/admin/lxd/ui.nix
 deleted file mode 100644
-index 138e99d26890..000000000000
---- a/pkgs/tools/admin/lxd/ui.nix
+index 1ac34c7a1be9..000000000000
+--- a/pkgs/tools/admin/lxd/default.nix
 +++ /dev/null
-@@ -1,70 +0,0 @@
+@@ -1,93 +0,0 @@
 -{ lib
--, stdenv
--, fetchFromGitHub
--, fetchYarnDeps
--, nodejs
--, prefetch-yarn-deps
--, yarn
+-, hwdata
+-, pkg-config
+-, lxc
+-, buildGoModule
+-, fetchurl
+-, acl
+-, libcap
+-, dqlite
+-, raft-canonical
+-, sqlite
+-, udev
+-, installShellFiles
 -, nixosTests
+-, gitUpdater
+-, callPackage
 -}:
 -
--stdenv.mkDerivation rec {
--  pname = "lxd-ui";
--  version = "0.7";
+-buildGoModule rec {
+-  pname = "lxd-unwrapped";
+-  version = "5.21.0";
 -
--  src = fetchFromGitHub {
--    owner = "canonical";
--    repo = "lxd-ui";
--    rev = "refs/tags/${version}";
--    hash = "sha256-DJLkXZpParmEYHbTpl6KFC9l9y5DqzUTrC0pb2dJXI4=";
+-  src = fetchurl {
+-    url = "https://github.com/canonical/lxd/releases/download/lxd-${version}/lxd-${version}.tar.gz";
+-    hash = "sha256-vnh+8Jm4Olg+VdAPpGboLSbChdnwsU84IgyzGe4ltg8=";
 -  };
 -
--  offlineCache = fetchYarnDeps {
--    yarnLock = "${src}/yarn.lock";
--    hash = "sha256-ckTWE/czzvxbGOF8fsJ3W1sal7+NaHquoSjZSPjkGj4=";
--  };
+-  vendorHash = null;
 -
--  nativeBuildInputs = [
--    nodejs
--    prefetch-yarn-deps
--    yarn
+-  postPatch = ''
+-    substituteInPlace shared/usbid/load.go \
+-      --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
+-  '';
+-
+-  excludedPackages = [ "test" "lxd/db/generate" "lxd-agent" "lxd-migrate" ];
+-
+-  nativeBuildInputs = [ installShellFiles pkg-config ];
+-  buildInputs = [
+-    lxc
+-    acl
+-    libcap
+-    dqlite.dev
+-    raft-canonical.dev
+-    sqlite
+-    udev.dev
 -  ];
 -
--  configurePhase = ''
--    runHook preConfigure
+-  ldflags = [ "-s" "-w" ];
+-  tags = [ "libsqlite3" ];
 -
--    export HOME=$(mktemp -d)
--    yarn config --offline set yarn-offline-mirror "$offlineCache"
--    fixup-yarn-lock yarn.lock
--    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
--    patchShebangs node_modules
--
--    runHook postConfigure
+-  preBuild = ''
+-    # required for go-dqlite. See: https://github.com/canonical/lxd/pull/8939
+-    export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
 -  '';
 -
--  buildPhase = ''
--    runHook preBuild
--
--    yarn --offline build
--
--    runHook postBuild
+-  # build static binaries: https://github.com/canonical/lxd/blob/6fd175c45e65cd475d198db69d6528e489733e19/Makefile#L43-L51
+-  postBuild = ''
+-    make lxd-agent lxd-migrate
 -  '';
 -
--  installPhase = ''
--    runHook preInstall
+-  preCheck =
+-    let skippedTests = [
+-      "TestValidateConfig"
+-      "TestConvertNetworkConfig"
+-      "TestConvertStorageConfig"
+-      "TestSnapshotCommon"
+-      "TestContainerTestSuite"
+-    ]; in
+-    ''
+-      # Disable tests requiring local operations
+-      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
+-    '';
 -
--    cp -r build/ui/ $out
--
--    runHook postInstall
+-  postInstall = ''
+-    installShellCompletion --bash --name lxd ./scripts/bash/lxd-client
 -  '';
 -
--  passthru.tests.default = nixosTests.lxd.ui;
+-  passthru.tests.lxd = nixosTests.lxd;
+-  passthru.tests.lxd-to-incus = nixosTests.incus.lxd-to-incus;
+-  passthru.updateScript = gitUpdater {
+-    url = "https://github.com/canonical/lxd.git";
+-    rev-prefix = "lxd-";
+-  };
 -
--  meta = {
--    description = "Web user interface for LXD";
--    homepage = "https://github.com/canonical/lxd-ui";
--    license = lib.licenses.gpl3;
--    maintainers = lib.teams.lxc.members;
--    platforms = lib.platforms.linux;
+-  meta = with lib; {
+-    description = "Daemon based on liblxc offering a REST API to manage containers";
+-    homepage = "https://ubuntu.com/lxd";
+-    changelog = "https://github.com/canonical/lxd/releases/tag/lxd-${version}";
+-    license = with licenses; [ asl20 agpl3Plus ];
+-    maintainers = teams.lxc.members;
+-    platforms = platforms.linux;
 -  };
 -}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d977766a928a..85fbdd5ff5cf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10577,9 +10577,6 @@ with pkgs;
+   lxc = callPackage ../os-specific/linux/lxc {  };
+ 
+   lxd = callPackage ../tools/admin/lxd/wrapper.nix { };
+-  lxd-unwrapped = callPackage ../tools/admin/lxd {
+-    buildGoModule = buildGo122Module;
+-  };
+ 
+   lxd-image-server = callPackage ../tools/virtualization/lxd-image-server { };
+ 

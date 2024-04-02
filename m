@@ -1,37 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/redis: enable vmOverCommit by default as recommended by redis itself
-Date: Tue, 02 Apr 2024 21:56:25 +0000
-Message-ID: <301064.patch.5071c02bb071@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/redis: don't disable transparent hugepages
+Date: Tue, 02 Apr 2024 21:56:26 +0000
+Message-ID: <301064.patch.5f349abc7bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <301064@nixpkgs.nixlore.dev>
 References: <301064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301064/commits/5071c02bb071ca7fdd9080248902f43f1817a546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301064/commits/5f349abc7bb21ee5528acd27fc0667c9b3f7f813
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition.
-> Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328.
-> To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+Since https://github.com/redis/redis/pull/4001 included in 6.2.0
+transparent hugepages works when being set to madvise which is the NixOS
+and upstream recommended default.
 ---
- nixos/modules/services/databases/redis.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/databases/redis.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
-index 1da2fa9f1160..76a1c9b7fb66 100644
+index 76a1c9b7fb66..ad88a4f589a2 100644
 --- a/nixos/modules/services/databases/redis.nix
 +++ b/nixos/modules/services/databases/redis.nix
-@@ -57,9 +57,9 @@ in {
-       package = mkPackageOption pkgs "redis" { };
+@@ -312,10 +312,9 @@ in {
+       '';
+     }) enabledServers);
  
-       vmOverCommit = mkEnableOption ''
--        setting of vm.overcommit_memory to 1
-+        set `vm.overcommit_memory` sysctl to 1
-         (Suggested for Background Saving: <https://redis.io/docs/get-started/faq/>)
--      '';
-+      '' // { default = true; };
+-    boot.kernel.sysctl = mkMerge [
+-      { "vm.nr_hugepages" = "0"; }
+-      ( mkIf cfg.vmOverCommit { "vm.overcommit_memory" = "1"; } )
+-    ];
++    boot.kernel.sysctl = mkIf cfg.vmOverCommit {
++      "vm.overcommit_memory" = "1";
++    };
  
-       servers = mkOption {
-         type = with types; attrsOf (submodule ({ config, name, ... }: {
+     networking.firewall.allowedTCPPorts = concatMap (conf:
+       optional conf.openFirewall conf.port

@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg: add amf support
-Date: Tue, 02 Apr 2024 16:56:56 +0000
-Message-ID: <300764.c2032576791@nixpkgs.nixlore.dev>
-In-Reply-To: <300764@nixpkgs.nixlore.dev>
-References: <300764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.66.0 -> 0.66.1
+Date: Tue, 02 Apr 2024 16:59:54 +0000
+Message-ID: <300955.c2032583052@nixpkgs.nixlore.dev>
+In-Reply-To: <300955@nixpkgs.nixlore.dev>
+References: <300955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300764#issuecomment-2032576791
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300955#issuecomment-2032583052
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This clearly needs some work.
+0.67.0 has just been released, I'll do a PR for that instead shortly

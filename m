@@ -1,27 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add meta.repository field
-Date: Mon, 01 Apr 2024 17:26:52 +0000
-Message-ID: <294347.rc1546622375@nixpkgs.nixlore.dev>
-In-Reply-To: <294347.rc1546622058@nixpkgs.nixlore.dev>
-References: <294347@nixpkgs.nixlore.dev> <294347.rc1546622058@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: super-slicer-beta
+Date: Tue, 02 Apr 2024 14:05:20 +0000
+Message-ID: <294114.closed.1712066720@nixpkgs.nixlore.dev>
+In-Reply-To: <294114@nixpkgs.nixlore.dev>
+References: <294114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294347#discussion_r1546622375
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294114
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -444,7 +448,29 @@ let
-> [...]
-> +      # other attributes.
-> +      repository = let
-> +        getSrcs = attrs:
-> +          if attrs ? src
-> +          then
-> +            [ attrs.src ]
-> +          else
-> +            lib.filter (src: src ? meta.homepage) attrs.srcs;
-
-fixing this in the newest version
+Closed.

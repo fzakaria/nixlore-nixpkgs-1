@@ -1,17 +1,27 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gossip: init at 0.9
-Date: Tue, 02 Apr 2024 13:21:55 +0000
-Message-ID: <299712.c2032029905@nixpkgs.nixlore.dev>
-In-Reply-To: <299712@nixpkgs.nixlore.dev>
-References: <299712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-autoinherit: init at 0.1.3
+Date: Tue, 02 Apr 2024 14:25:03 +0000
+Message-ID: <299925.rc1547998614@nixpkgs.nixlore.dev>
+In-Reply-To: <299925.rc1547669981@nixpkgs.nixlore.dev>
+References: <299925@nixpkgs.nixlore.dev> <299925.rc1547669981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299712#issuecomment-2032029905
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299925#discussion_r1547998614
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please remove the ` on both sides of version number in the commit message.
+> diff --git a/pkgs/by-name/ca/cargo-autoinherit/package.nix b/pkgs/by-name/ca/cargo-autoinherit/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cargo-autoinherit";
+> +  version = "0.1.4";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mainmatter";
+> +    repo = pname;
 
-Done.
+ACK.

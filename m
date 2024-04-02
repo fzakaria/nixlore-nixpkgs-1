@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] colstr: init at 1.0.0
-Date: Tue, 02 Apr 2024 04:13:46 +0000
-Message-ID: <276491.rc1547112597@nixpkgs.nixlore.dev>
-In-Reply-To: <276491.patch.3522351939a8@nixpkgs.nixlore.dev>
-References: <276491@nixpkgs.nixlore.dev> <276491.patch.3522351939a8@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 16:09:37 +0000
+Message-ID: <276491.rc1548172138@nixpkgs.nixlore.dev>
+In-Reply-To: <276491.rc1547112597@nixpkgs.nixlore.dev>
+References: <276491@nixpkgs.nixlore.dev> <276491.rc1547112597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491#discussion_r1547112597
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276491#discussion_r1548172138
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ annaaurora ];
 > +    mainProgram = "colstr";
 
-```suggestion
-    mainProgram = "colstr";
-    platforms = platforms.unix;
-```
-
-It's not so nice to have `10.rebuild-darwin: 0` when the package builds fine there.
+how do we know it only works on unix?

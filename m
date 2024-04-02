@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.whirlpool-sixth-sense: 0.18.5 -> 0.18.6
-Date: Tue, 02 Apr 2024 07:28:21 +0000
-Message-ID: <298076.c2031262816@nixpkgs.nixlore.dev>
-In-Reply-To: <298076@nixpkgs.nixlore.dev>
-References: <298076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux/common-config: more tweaks, some repeated tweaks
+Date: Tue, 02 Apr 2024 07:49:39 +0000
+Message-ID: <298332.c2031309066@nixpkgs.nixlore.dev>
+In-Reply-To: <298332@nixpkgs.nixlore.dev>
+References: <298332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298076#issuecomment-2031262816
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298332#issuecomment-2031309066
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant-component-tests.whirlpool
-
-  4 packages built:
-
-- python311Packages.whirlpool-sixth-sense
-- python311Packages.whirlpool-sixth-sense.dist
-- python312Packages.whirlpool-sixth-sense
-- python312Packages.whirlpool-sixth-sense.dist
+@K900 Did this introduce NixOS's first support for SimpleDRM? Because that is the current suspect of https://github.com/NixOS/nixpkgs/issues/266804, but it couldn't be if it didn't exist months ago.

@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
-Date: Tue, 02 Apr 2024 00:52:32 +0000
-Message-ID: <299812.rc1547014058@nixpkgs.nixlore.dev>
-In-Reply-To: <299812.patch.72105a320511@nixpkgs.nixlore.dev>
-References: <299812@nixpkgs.nixlore.dev> <299812.patch.72105a320511@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 00:56:29 +0000
+Message-ID: <299812.rc1547019338@nixpkgs.nixlore.dev>
+In-Reply-To: <299812.rc1547014058@nixpkgs.nixlore.dev>
+References: <299812@nixpkgs.nixlore.dev> <299812.rc1547014058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#discussion_r1547014058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#discussion_r1547019338
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- The dbus default implementation is now dbus broker instead of the classic dbus deamon. This should result in better performance and reliability without any incompatibilities.
 
-Not without ANY imcompatibility.
-
-https://github.com/bus1/dbus-broker/wiki/Deviations
-
-(I suggest we attach this link for people to review)
+Also we should mention this option so that users can modify it according to their needs.

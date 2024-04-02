@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnquery: 10.8.4 -> 10.9.2
-Date: Tue, 02 Apr 2024 15:34:14 +0000
-Message-ID: <300047.merged.1712072054@nixpkgs.nixlore.dev>
-In-Reply-To: <300047@nixpkgs.nixlore.dev>
-References: <300047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
+Date: Tue, 02 Apr 2024 15:52:30 +0000
+Message-ID: <299579.rc1548148007@nixpkgs.nixlore.dev>
+In-Reply-To: <299579.rc1545473773@nixpkgs.nixlore.dev>
+References: <299579@nixpkgs.nixlore.dev> <299579.rc1545473773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300047
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579#discussion_r1548148007
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0e93ddef02747e55f083853f6cfa6700de20565.
+> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +
+> +  postFixup = ''
+> +    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+> +    moveToOutput "share/doc" "$devdoc"
+> +  '';
+> +
+> +  passthru = {
+> +    updateScript = gnome.updateScript {
+
+ok I removed it with latest commit.

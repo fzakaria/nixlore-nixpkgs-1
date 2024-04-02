@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
-Date: Tue, 02 Apr 2024 00:19:29 +0000
-Message-ID: <300402.rc1546993345@nixpkgs.nixlore.dev>
-In-Reply-To: <300402.patch.91899502a0d7@nixpkgs.nixlore.dev>
-References: <300402@nixpkgs.nixlore.dev> <300402.patch.91899502a0d7@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 00:19:57 +0000
+Message-ID: <300402.rc1546993532@nixpkgs.nixlore.dev>
+In-Reply-To: <300402.rc1546993345@nixpkgs.nixlore.dev>
+References: <300402@nixpkgs.nixlore.dev> <300402.rc1546993345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#discussion_r1546993345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#discussion_r1546993532
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,11 +25,11 @@ Content-Transfer-Encoding: 8bit
 > +  fi
 
 ```
-error: builder for '/nix/store/1hzq17s5wqdr843iwbpn861ndfvq48h9-dwarf-fortress-config.drv' failed with exit code 1;
-       last 1 log lines:
-       > cp: cannot stat '/nix/store/np8f97rfbgwg465kpk2277r3azshig18-dwarf-fortress-base-env-50.12/data/init/init.txt': No such file or directory
-       For full logs, run 'nix log /nix/store/1hzq17s5wqdr843iwbpn861ndfvq48h9-dwarf-fortress-config.drv'.
-error: 1 dependencies of derivation '/nix/store/nv9zlhlk5n30mnbrpaysy4jymj3y6p3k-dwarf-fortress-env-50.12.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/4hi7q2aicspyhyzm7pigd8yypgfzw8jb-dwarf-fortress-init.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/vx7mzqh435j9sfk583l45xkm7ybfr82w-dwarf-fortress-50.12.drv' failed to build
+$ ls /nix/store/np8f97rfbgwg465kpk2277r3azshig18-dwarf-fortress-base-env-50.12/data/init/*
+/nix/store/np8f97rfbgwg465kpk2277r3azshig18-dwarf-fortress-base-env-50.12/data/init/announcements.txt
+/nix/store/np8f97rfbgwg465kpk2277r3azshig18-dwarf-fortress-base-env-50.12/data/init/arena.txt
+/nix/store/np8f97rfbgwg465kpk2277r3azshig18-dwarf-fortress-base-env-50.12/data/init/colors.txt
+/nix/store/np8f97rfbgwg465kpk2277r3azshig18-dwarf-fortress-base-env-50.12/data/init/d_init_default.txt
+/nix/store/np8f97rfbgwg465kpk2277r3azshig18-dwarf-fortress-base-env-50.12/data/init/init_default.txt
+/nix/store/np8f97rfbgwg465kpk2277r3azshig18-dwarf-fortress-base-env-50.12/data/init/interface.txt
 ```

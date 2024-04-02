@@ -1,15 +1,27 @@
-From: "neodix42" <neodix42@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Can=E2=80=99t_neither_use_nor_compile_static_readline_libra?= =?utf-8?q?ry?=
-Date: Mon, 01 Apr 2024 19:06:49 +0000
-Message-ID: <288624.c2030374096@nixpkgs.nixlore.dev>
-In-Reply-To: <288624@nixpkgs.nixlore.dev>
-References: <288624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainbowcrack: init at 1.8
+Date: Tue, 02 Apr 2024 06:52:29 +0000
+Message-ID: <288895.rc1547233194@nixpkgs.nixlore.dev>
+In-Reply-To: <288895.rc1546017153@nixpkgs.nixlore.dev>
+References: <288895@nixpkgs.nixlore.dev> <288895.rc1546017153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288624#issuecomment-2030374096
-X-GitHub-Login: neodix42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288895#discussion_r1547233194
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will double check in return to you within few days. Thank you guys!
+> diff --git a/pkgs/by-name/ra/rainbowcrack/package.nix b/pkgs/by-name/ra/rainbowcrack/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "rainbowcrack";
+> +  version = "1.8-0kali1";
+> +
+> +  src = fetchFromGitLab {
+> +    group = "kalilinux";
+
+fetching from kali is fine, just need to leave a comment explaining why. because its unusual that why people ask

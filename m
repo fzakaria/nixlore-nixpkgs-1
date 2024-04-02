@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ophcrack-cli: init at 3.8.0
-Date: Tue, 02 Apr 2024 06:57:26 +0000
-Message-ID: <290113.rc1547241177@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 19:02:09 +0000
+Message-ID: <290113.rc1548429734@nixpkgs.nixlore.dev>
 In-Reply-To: <290113.rc1545878489@nixpkgs.nixlore.dev>
 References: <290113@nixpkgs.nixlore.dev> <290113.rc1545878489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290113#discussion_r1547241177
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290113#discussion_r1548429734
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    libtool
 > +    libsForQt5.wrapQtAppsHook
 
-this still not address, can build without qt5
+you are correct they are both not needed but then expat library is needed to build the package successfully.

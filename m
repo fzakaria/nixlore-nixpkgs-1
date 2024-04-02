@@ -1,51 +1,39 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "MayNiklas" <info@niklas-steffen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bambu-studio: move LICENSE.txt
-Date: Tue, 02 Apr 2024 08:36:01 +0000
-Message-ID: <300901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bambu-studio: move LICENSE.txt
+Date: Tue, 02 Apr 2024 08:36:02 +0000
+Message-ID: <300901.patch.b64bb8112960@nixpkgs.nixlore.dev>
+In-Reply-To: <300901@nixpkgs.nixlore.dev>
+References: <300901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300901/commits/b64bb81129608fad78cd65bc95b723636890ce41
 X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-bambu-studio as well as orca-slicer have a LICENSE.txt file in their $out folder.
-Since both files are conflicting with each other, it's currently not possible to install orca-slicer and bambu-studio at the same time (Nix build error).
-To my understanding, the LICENSE.txt file int the $out folder serves is not being used anywhere / servers no purpose. Removing it from the output allows bambu-studio and orca-slicer to be installed at the same time, without any build errors.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/bambu-studio/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300901
-base-commit: ee457b8b080168886039694a61ce098750fb1b79
+diff --git a/pkgs/applications/misc/bambu-studio/default.nix b/pkgs/applications/misc/bambu-studio/default.nix
+index f58283564c13..24055979702f 100644
+--- a/pkgs/applications/misc/bambu-studio/default.nix
++++ b/pkgs/applications/misc/bambu-studio/default.nix
+@@ -166,6 +166,16 @@ stdenv.mkDerivation rec {
+     )
+   '';
+ 
++  # needed to prevent collisions between the LICENSE.txt files of
++  # bambu-studio and orca-slicer.
++  postInstall = ''
++    mkdir -p $out/share/doc
++    mv $out/LICENSE.txt $out/share/doc/LICENSE.txt
++    if [ -f $out/README.md ]; then
++      mv $out/README.md $out/share/doc/README.md
++    fi
++  '';
++
+   meta = with lib; {
+     description = "PC Software for BambuLab's 3D printers";
+     homepage = "https://github.com/bambulab/BambuStudio";

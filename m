@@ -1,101 +1,91 @@
 From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.stack-data: 0.2.0 -> 0.6.3
-Date: Tue, 02 Apr 2024 09:00:20 +0000
-Message-ID: <300908.patch.9cb585ddf2bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.friendly-traceback: init at unstable-2022-11-28
+Date: Tue, 02 Apr 2024 09:00:21 +0000
+Message-ID: <300908.patch.0840f026dbfc@nixpkgs.nixlore.dev>
 In-Reply-To: <300908@nixpkgs.nixlore.dev>
 References: <300908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300908/commits/9cb585ddf2bf6adaf5b20dd9fe79efec296200ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300908/commits/0840f026dbfc57b317c06bc6e358d6fc29d1f9ed
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alexmojaki/stack_data/releases/tag/v0.3.0
-https://github.com/alexmojaki/stack_data/releases/tag/v0.4.0
-https://github.com/alexmojaki/stack_data/releases/tag/v0.5.0
-https://github.com/alexmojaki/stack_data/releases/tag/v0.6.0
-https://github.com/alexmojaki/stack_data/releases/tag/v0.6.3
 ---
- .../python-modules/stack-data/default.nix     | 34 +++++++++----------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+ .../friendly-traceback/default.nix            | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/friendly-traceback/default.nix
 
-diff --git a/pkgs/development/python-modules/stack-data/default.nix b/pkgs/development/python-modules/stack-data/default.nix
-index d6cbacf3abd0..a3fe6964f755 100644
---- a/pkgs/development/python-modules/stack-data/default.nix
-+++ b/pkgs/development/python-modules/stack-data/default.nix
-@@ -3,39 +3,33 @@
- , cython
- , executing
- , fetchFromGitHub
--, git
- , lib
- , littleutils
- , pure-eval
- , pygments
- , pytestCheckHook
- , setuptools-scm
--, toml
- , typeguard
+diff --git a/pkgs/development/python-modules/friendly-traceback/default.nix b/pkgs/development/python-modules/friendly-traceback/default.nix
+new file mode 100644
+index 000000000000..d4bb0aa3e6f3
+--- /dev/null
++++ b/pkgs/development/python-modules/friendly-traceback/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
 +, setuptools
 +, wheel
- }:
- 
- buildPythonPackage rec {
-   pname = "stack-data";
--  version = "0.2.0";
--  format = "setuptools";
-+  version = "0.6.3";
++, pytestCheckHook
++, asttokens
++, executing
++, pure-eval
++, six
++, stack-data
++}:
++
++buildPythonPackage rec {
++  pname = "friendly-traceback";
++  version = "unstable-2022-11-28";
 +  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "alexmojaki";
-     repo = "stack_data";
--    rev = "v${version}";
--    hash = "sha256-brXFrk1UU5hxCVeRvGK7wzRA0Hoj9fgqoxTIwInPrEc=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dmBhfCg60KX3gWp3k1CGRxW14z3BLlair0PjLW9HFYo=";
-   };
- 
--  nativeBuildInputs = [
--    git
++
++  src = fetchFromGitHub {
++    owner = "friendly-traceback";
++    repo = "friendly-traceback";
++    rev = "ac62c2e661310342e25f7c78d12749df483d2dbf";
++    hash = "sha256-X4Z1mOQWjliW9SsyFcmLicoGEey6lQ/CwHnoxrZrj9Y=";
++  };
++
 +  build-system = [
 +    setuptools
-     setuptools-scm
--    toml
--  ];
--
--  propagatedBuildInputs = [
--    asttokens
--    executing
--    pure-eval
 +    wheel
-   ];
- 
-   nativeCheckInputs = [
-@@ -46,9 +40,11 @@ buildPythonPackage rec {
-     typeguard
-   ];
- 
--  # https://github.com/alexmojaki/stack_data/issues/50
--  # incompatible with typeguard>=3
--  doCheck = false;
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
 +  dependencies = [
 +    asttokens
 +    executing
 +    pure-eval
++    six
++    stack-data
 +  ];
++
++  pythonImportsCheck = [ "friendly_traceback" ];
++
++  meta = {
++    description = "Friendlier Python tracebacks";
++    homepage = "https://github.com/friendly-traceback/friendly-traceback/tree/main";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ soyouzpanda ];
++    mainProgram = "friendly-traceback";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad629d03a366..fe412d21b2ab 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4472,6 +4472,8 @@ self: super: with self; {
  
-   disabledTests = [
-     # AssertionError
-@@ -63,7 +59,9 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Extract data from stack frames and tracebacks";
-     homepage = "https://github.com/alexmojaki/stack_data/";
-+    changelog = "https://github.com/alexmojaki/stack_data/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jluttine ];
-+    mainProgram = "stack-data";
-   };
- }
+   frida-python = callPackage ../development/python-modules/frida-python { };
+ 
++  friendly-traceback = callPackage ../development/python-modules/friendly-traceback { };
++
+   frigidaire = callPackage ../development/python-modules/frigidaire { };
+ 
+   frilouz = callPackage ../development/python-modules/frilouz { };

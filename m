@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: CUDA reformat with `nixfmt-rfc-style`
-Date: Tue, 02 Apr 2024 19:30:14 +0000
-Message-ID: <299578.c2032948653@nixpkgs.nixlore.dev>
-In-Reply-To: <299578@nixpkgs.nixlore.dev>
-References: <299578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 10.8.8 -> 10.8.9
+Date: Tue, 02 Apr 2024 20:04:35 +0000
+Message-ID: <299611.r1974924243@nixpkgs.nixlore.dev>
+In-Reply-To: <299611@nixpkgs.nixlore.dev>
+References: <299611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299578#issuecomment-2032948653
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299611#pullrequestreview-1974924243
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/formatting-team-meeting-2024-04-02/42658/1
+Reviewed-by: shyim <shyim@users.noreply.github.com>

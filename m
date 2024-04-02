@@ -1,35 +1,25 @@
-From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fantomas: 6.3.0 -> 6.3.1
-Date: Tue, 02 Apr 2024 13:30:30 +0000
-Message-ID: <300952.patch.b293924ce6d1@nixpkgs.nixlore.dev>
-In-Reply-To: <300952@nixpkgs.nixlore.dev>
-References: <300952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libint: 2.8.2 -> 2.9.0
+Date: Tue, 02 Apr 2024 13:31:46 +0000
+Message-ID: <300903.rc1547892797@nixpkgs.nixlore.dev>
+In-Reply-To: <300903.rc1547489131@nixpkgs.nixlore.dev>
+References: <300903@nixpkgs.nixlore.dev> <300903.rc1547489131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300952/commits/b293924ce6d180b6dbc9297369e2744b038be6f9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300903#discussion_r1547892797
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0e2fe683ffea5c45fd7e0a48f94f0d2a6dc0e478)
----
- pkgs/by-name/fa/fantomas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
+> @@ -139,7 +139,7 @@ let
+>          tests/eri/Makefile \
+>          tests/hartree-fock/Makefile \
+>          tests/unit/Makefile; do
+> -          substituteInPlace $f --replace "/bin/rm" "rm"
+> +          substituteInPlace $f --replace-warn "/bin/rm" "rm"
 
-diff --git a/pkgs/by-name/fa/fantomas/package.nix b/pkgs/by-name/fa/fantomas/package.nix
-index 622995eb81ef..b9b413be8ed6 100644
---- a/pkgs/by-name/fa/fantomas/package.nix
-+++ b/pkgs/by-name/fa/fantomas/package.nix
-@@ -2,9 +2,9 @@
- 
- buildDotnetGlobalTool {
-   pname = "fantomas";
--  version = "6.3.0";
-+  version = "6.3.1";
- 
--  nugetSha256 = "sha256-PWiyzkiDL8LBE/fwClS0d6PrE0D5pKYYZiMDZmyk9Y0=";
-+  nugetSha256 = "sha256-mPuY2OwVK6dLtI+L8SIK5i7545VQ0ChhUPdQwBlvcE4=";
- 
-   meta = with lib; {
-     description = "F# source code formatter";
+> A warning is fine for me, it will still be logged if some file misses the match and otherwise this is just a harmless normalisation. The introduction of `replace-warn` would be wild if it would be intended not to be used.
+
+There are always edge cases where a warning is better than a fail. I guess this is one of the edge cases where a warning instead of a fail is better.

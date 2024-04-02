@@ -1,12 +1,12 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mautrix-signal: add module
-Date: Tue, 02 Apr 2024 19:16:51 +0000
-Message-ID: <277368.rc1548464455@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 19:32:34 +0000
+Message-ID: <277368.rc1548508248@nixpkgs.nixlore.dev>
 In-Reply-To: <277368.rc1437795184@nixpkgs.nixlore.dev>
 References: <277368@nixpkgs.nixlore.dev> <277368.rc1437795184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277368#discussion_r1548464455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277368#discussion_r1548508248
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      { homeserver.domain = config.services.matrix-synapse.settings.server_name; }
 > +    ]);
 
-does this evaluate correctly if synapse is not enabled?
+I'm not sure mkDefaults works, when trying do deploy this I had a conflict over services.mautrix-signal.settings.appservice.database

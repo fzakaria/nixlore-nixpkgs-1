@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sbomnix: 1.4.5 -> 1.6.1
-Date: Tue, 02 Apr 2024 12:40:31 +0000
-Message-ID: <299429.rc1547804994@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 12:40:37 +0000
+Message-ID: <299429.rc1547805128@nixpkgs.nixlore.dev>
 In-Reply-To: <299429.patch.70cabcb4d5f8@nixpkgs.nixlore.dev>
 References: <299429@nixpkgs.nixlore.dev> <299429.patch.70cabcb4d5f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429#discussion_r1547804994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429#discussion_r1547805128
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,11 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +    ];
 > +
-> +    pythonImportsCheck = [ "dfdiskcache" ];
+> +    pythonImportsCheck = [ "simplesqlite" ];
 > +    doCheck = false;
 > +  };
 > +
 > +  # Required due to dfdiskcache (not available in nixpkgs)
-> +  simplesqlite = python.pkgs.buildPythonPackage rec {
+> +  sqliteschema = python.pkgs.buildPythonPackage rec {
 
 This is nixpkgs, so it needs to be added to the python package set (and needs `meta`).

@@ -1,100 +1,56 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] substitute: move to by-name
-Date: Tue, 02 Apr 2024 17:18:19 +0000
-Message-ID: <301002.patch.6b47ad4ab2dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] substituteAll: move to by-name
+Date: Tue, 02 Apr 2024 17:18:20 +0000
+Message-ID: <301002.patch.f7110f4567e2@nixpkgs.nixlore.dev>
 In-Reply-To: <301002@nixpkgs.nixlore.dev>
 References: <301002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301002/commits/6b47ad4ab2dc0090b22561875b077442073aea84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301002/commits/f7110f4567e22ed0519f682e9a7166de4217b28a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/substitute/substitute.nix | 58 --------------------
- pkgs/build-support/substitute/substitute.sh  | 24 --------
- pkgs/by-name/su/substitute/package.nix       | 58 ++++++++++++++++++++
- pkgs/by-name/su/substitute/substitute.sh     | 24 ++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 5 files changed, 82 insertions(+), 84 deletions(-)
- delete mode 100644 pkgs/build-support/substitute/substitute.nix
- delete mode 100644 pkgs/build-support/substitute/substitute.sh
- create mode 100644 pkgs/by-name/su/substitute/package.nix
- create mode 100644 pkgs/by-name/su/substitute/substitute.sh
+ .../substitute/substitute-all.nix             | 12 ------------
+ .../substitute/substitute-all.sh              | 19 -------------------
+ pkgs/by-name/su/substituteAll/package.nix     | 12 ++++++++++++
+ .../su/substituteAll/substitute-all.sh        | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 5 files changed, 31 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/build-support/substitute/substitute-all.nix
+ delete mode 100644 pkgs/build-support/substitute/substitute-all.sh
+ create mode 100644 pkgs/by-name/su/substituteAll/package.nix
+ create mode 100644 pkgs/by-name/su/substituteAll/substitute-all.sh
 
-diff --git a/pkgs/build-support/substitute/substitute.nix b/pkgs/build-support/substitute/substitute.nix
+diff --git a/pkgs/build-support/substitute/substitute-all.nix b/pkgs/build-support/substitute/substitute-all.nix
 deleted file mode 100644
-index 37233a306840..000000000000
---- a/pkgs/build-support/substitute/substitute.nix
+index 57b160bbe901..000000000000
+--- a/pkgs/build-support/substitute/substitute-all.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
--{ lib, stdenvNoCC }:
--/*
--This is a wrapper around `substitute` in the stdenv.
+@@ -1,12 +0,0 @@
+-{ stdenvNoCC }:
 -
--Attribute arguments:
--- `name` (optional): The name of the resulting derivation
--- `src`: The path to the file to substitute
--- `substitutions`: The list of substitution arguments to pass
--  See https://nixos.org/manual/nixpkgs/stable/#fun-substitute
--- `replacements`: Deprecated version of `substitutions`
--  that doesn't support spaces in arguments.
--
--Example:
--
--```nix
--{ substitute }:
--substitute {
--  src = ./greeting.txt;
--  substitutions = [
--    "--replace"
--    "world"
--    "paul"
--  ];
--}
--```
--
--See ../../test/substitute for tests
--*/
 -args:
 -
--let
--  name = if args ? name then args.name else baseNameOf (toString args.src);
--  deprecationReplacement = lib.pipe args.replacements [
--    lib.toList
--    (map (lib.splitString " "))
--    lib.concatLists
--    (lib.concatMapStringsSep " " lib.strings.escapeNixString)
--  ];
--  optionalDeprecationWarning =
--    # substitutions is only available starting 24.05.
--    # TODO: Remove support for replacements sometime after the next release
--    lib.warnIf (args ? replacements && lib.isInOldestRelease 2405) ''
--      pkgs.substitute: For "${name}", `replacements` is used, which is deprecated since it doesn't support arguments with spaces. Use `substitutions` instead:
--        substitutions = [ ${deprecationReplacement} ];'';
--in
--optionalDeprecationWarning
+-# see the substituteAll in the nixpkgs documentation for usage and constaints
 -stdenvNoCC.mkDerivation ({
--  inherit name;
--  builder = ./substitute.sh;
+-  name = if args ? name then args.name else baseNameOf (toString args.src);
+-  builder = ./substitute-all.sh;
 -  inherit (args) src;
 -  preferLocalBuild = true;
 -  allowSubstitutes = false;
--} // args // lib.optionalAttrs (args ? substitutions) {
--  substitutions =
--    assert lib.assertMsg (lib.isList args.substitutions) ''
--      pkgs.substitute: For "${name}", `substitutions` is passed, which is expected to be a list, but it's a ${builtins.typeOf args.substitutions} instead.'';
--    lib.escapeShellArgs args.substitutions;
--})
-diff --git a/pkgs/build-support/substitute/substitute.sh b/pkgs/build-support/substitute/substitute.sh
+-} // args)
+diff --git a/pkgs/build-support/substitute/substitute-all.sh b/pkgs/build-support/substitute/substitute-all.sh
 deleted file mode 100644
-index d50a82446639..000000000000
---- a/pkgs/build-support/substitute/substitute.sh
+index ec220481fcc0..000000000000
+--- a/pkgs/build-support/substitute/substitute-all.sh
 +++ /dev/null
-@@ -1,24 +0,0 @@
+@@ -1,19 +0,0 @@
 -source $stdenv/setup
+-
+-eval "$preInstall"
 -
 -args=
 -
@@ -104,91 +60,40 @@ index d50a82446639..000000000000
 -    mkdir -p $out/$dir
 -fi
 -
--substitutionsList=($replacements)
--
--if [[ -v substitutions ]]; then
--    eval "substitutionsList+=($substitutions)"
--fi
--
--substitute $src $target "${substitutionsList[@]}"
+-substituteAll $src $target
 -
 -if test -n "$isExecutable"; then
 -    chmod +x $target
 -fi
 -
 -eval "$postInstall"
--
-diff --git a/pkgs/by-name/su/substitute/package.nix b/pkgs/by-name/su/substitute/package.nix
+diff --git a/pkgs/by-name/su/substituteAll/package.nix b/pkgs/by-name/su/substituteAll/package.nix
 new file mode 100644
-index 000000000000..37233a306840
+index 000000000000..57b160bbe901
 --- /dev/null
-+++ b/pkgs/by-name/su/substitute/package.nix
-@@ -0,0 +1,58 @@
-+{ lib, stdenvNoCC }:
-+/*
-+This is a wrapper around `substitute` in the stdenv.
++++ b/pkgs/by-name/su/substituteAll/package.nix
+@@ -0,0 +1,12 @@
++{ stdenvNoCC }:
 +
-+Attribute arguments:
-+- `name` (optional): The name of the resulting derivation
-+- `src`: The path to the file to substitute
-+- `substitutions`: The list of substitution arguments to pass
-+  See https://nixos.org/manual/nixpkgs/stable/#fun-substitute
-+- `replacements`: Deprecated version of `substitutions`
-+  that doesn't support spaces in arguments.
-+
-+Example:
-+
-+```nix
-+{ substitute }:
-+substitute {
-+  src = ./greeting.txt;
-+  substitutions = [
-+    "--replace"
-+    "world"
-+    "paul"
-+  ];
-+}
-+```
-+
-+See ../../test/substitute for tests
-+*/
 +args:
 +
-+let
-+  name = if args ? name then args.name else baseNameOf (toString args.src);
-+  deprecationReplacement = lib.pipe args.replacements [
-+    lib.toList
-+    (map (lib.splitString " "))
-+    lib.concatLists
-+    (lib.concatMapStringsSep " " lib.strings.escapeNixString)
-+  ];
-+  optionalDeprecationWarning =
-+    # substitutions is only available starting 24.05.
-+    # TODO: Remove support for replacements sometime after the next release
-+    lib.warnIf (args ? replacements && lib.isInOldestRelease 2405) ''
-+      pkgs.substitute: For "${name}", `replacements` is used, which is deprecated since it doesn't support arguments with spaces. Use `substitutions` instead:
-+        substitutions = [ ${deprecationReplacement} ];'';
-+in
-+optionalDeprecationWarning
++# see the substituteAll in the nixpkgs documentation for usage and constaints
 +stdenvNoCC.mkDerivation ({
-+  inherit name;
-+  builder = ./substitute.sh;
++  name = if args ? name then args.name else baseNameOf (toString args.src);
++  builder = ./substitute-all.sh;
 +  inherit (args) src;
 +  preferLocalBuild = true;
 +  allowSubstitutes = false;
-+} // args // lib.optionalAttrs (args ? substitutions) {
-+  substitutions =
-+    assert lib.assertMsg (lib.isList args.substitutions) ''
-+      pkgs.substitute: For "${name}", `substitutions` is passed, which is expected to be a list, but it's a ${builtins.typeOf args.substitutions} instead.'';
-+    lib.escapeShellArgs args.substitutions;
-+})
-diff --git a/pkgs/by-name/su/substitute/substitute.sh b/pkgs/by-name/su/substitute/substitute.sh
++} // args)
+diff --git a/pkgs/by-name/su/substituteAll/substitute-all.sh b/pkgs/by-name/su/substituteAll/substitute-all.sh
 new file mode 100644
-index 000000000000..d50a82446639
+index 000000000000..ec220481fcc0
 --- /dev/null
-+++ b/pkgs/by-name/su/substitute/substitute.sh
-@@ -0,0 +1,24 @@
++++ b/pkgs/by-name/su/substituteAll/substitute-all.sh
+@@ -0,0 +1,19 @@
 +source $stdenv/setup
++
++eval "$preInstall"
 +
 +args=
 +
@@ -198,30 +103,23 @@ index 000000000000..d50a82446639
 +    mkdir -p $out/$dir
 +fi
 +
-+substitutionsList=($replacements)
-+
-+if [[ -v substitutions ]]; then
-+    eval "substitutionsList+=($substitutions)"
-+fi
-+
-+substitute $src $target "${substitutionsList[@]}"
++substituteAll $src $target
 +
 +if test -n "$isExecutable"; then
 +    chmod +x $target
 +fi
 +
 +eval "$postInstall"
-+
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be0057733ef2..36f785271db9 100644
+index 36f785271db9..2576a229bbfa 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -1373,8 +1373,6 @@ with pkgs;
  
    subnetcalc = callPackage ../tools/networking/subnetcalc { };
  
--  substitute = callPackage ../build-support/substitute/substitute.nix { };
+-  substituteAll = callPackage ../build-support/substitute/substitute-all.nix { };
 -
-   substituteAll = callPackage ../build-support/substitute/substitute-all.nix { };
- 
    substituteAllFiles = callPackage ../build-support/substitute-files/substitute-all-files.nix { };
+ 
+   replaceDependency = callPackage ../build-support/replace-dependency.nix { };

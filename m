@@ -1,23 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: 2.8.2 -> 2.9.0
-Date: Tue, 02 Apr 2024 09:27:47 +0000
-Message-ID: <300903.rc1547489131@nixpkgs.nixlore.dev>
-In-Reply-To: <300903.patch.7d4615df8195@nixpkgs.nixlore.dev>
-References: <300903@nixpkgs.nixlore.dev> <300903.patch.7d4615df8195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] witnessme: init at 0-unstable-2023-12-06
+Date: Tue, 02 Apr 2024 09:28:49 +0000
+Message-ID: <300909.c2031511030@nixpkgs.nixlore.dev>
+In-Reply-To: <300909@nixpkgs.nixlore.dev>
+References: <300909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300903#discussion_r1547489131
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300909#issuecomment-2031511030
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-> @@ -139,7 +139,7 @@ let
->          tests/eri/Makefile \
->          tests/hartree-fock/Makefile \
->          tests/unit/Makefile; do
-> -          substituteInPlace $f --replace "/bin/rm" "rm"
-> +          substituteInPlace $f --replace-warn "/bin/rm" "rm"
+Result of `nixpkgs-review pr 300909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-why not `--replace-fail` ?
+  2 packages failed to build:
+
+- python312Packages.imgcat
+- python312Packages.imgcat.dist
+
+  4 packages built:
+
+- python311Packages.imgcat
+- python311Packages.imgcat.dist
+- witnessme
+- witnessme.dist

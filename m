@@ -1,15 +1,17 @@
-From: "MarkoMin" <MarkoMin@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: 0.48.0 -> 0.51.0
-Date: Tue, 02 Apr 2024 14:30:04 +0000
-Message-ID: <279591.c2032200109@nixpkgs.nixlore.dev>
-In-Reply-To: <279591@nixpkgs.nixlore.dev>
-References: <279591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Tue, 02 Apr 2024 16:40:04 +0000
+Message-ID: <279789.c2032545580@nixpkgs.nixlore.dev>
+In-Reply-To: <279789@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279591#issuecomment-2032200109
-X-GitHub-Login: MarkoMin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2032545580
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I may figured it out. If that still fails I'll set doCheck to false and merge
+@meutraa thanks for the idea, I have added `hardware.display.edid.applyAtRuntime` and `hardware.display.edid.applyWithKernelParameters` to work around `drm.edid_firmware=` failures such as those happening right now.
+
+Works well enough as a fallback: https://github.com/nazarewk-iac/nix-configs/commit/b77e720d72ac1274e4ee274e4a04c5cfefb44a56

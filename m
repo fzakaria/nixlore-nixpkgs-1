@@ -1,17 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexical: init at 0.5.2
-Date: Tue, 02 Apr 2024 02:35:26 +0000
-Message-ID: <300802.r1972493074@nixpkgs.nixlore.dev>
-In-Reply-To: <300802@nixpkgs.nixlore.dev>
-References: <300802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ml-dtypes: 0.3.2 -> 0.4.0
+Date: Tue, 02 Apr 2024 02:41:28 +0000
+Message-ID: <300752.rc1547068061@nixpkgs.nixlore.dev>
+In-Reply-To: <300752.rc1546886784@nixpkgs.nixlore.dev>
+References: <300752@nixpkgs.nixlore.dev> <300752.rc1546886784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300802#pullrequestreview-1972493074
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300752#discussion_r1547068061
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+> @@ -31,6 +31,7 @@ buildPythonPackage rec {
+>        --replace "numpy~=1.21.2" "numpy" \
+>        --replace "numpy~=1.23.3" "numpy" \
+>        --replace "numpy~=1.26.0" "numpy" \
+> +      --replace "numpy==2.0.0rc1" "numpy" \
 
-I'd encourage you to use `nixfmt-rfc-style` to format this new package up front.
+this seems like a `pythonRelaxDepsHook` bug, no?

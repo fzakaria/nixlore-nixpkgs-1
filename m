@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add meta.repository (fixed)
-Date: Tue, 02 Apr 2024 20:34:54 +0000
-Message-ID: <300313.c2033044618@nixpkgs.nixlore.dev>
-In-Reply-To: <300313@nixpkgs.nixlore.dev>
-References: <300313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: Rename nixfmt to nixfmt-classic
+Date: Tue, 02 Apr 2024 20:36:20 +0000
+Message-ID: <300468.c2033046573@nixpkgs.nixlore.dev>
+In-Reply-To: <300468@nixpkgs.nixlore.dev>
+References: <300468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313#issuecomment-2033044618
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300468#issuecomment-2033046573
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be squashed a bit btw.
+> Is it OK to change the `override` interface?
+
+Oh, we glossed over that. I personally am a big proponent of keeping the `.override` interface stable. @dasJ would you be okay with reverting and doing it with `nixfmt = nixfmt-classic;` instead to fix that?

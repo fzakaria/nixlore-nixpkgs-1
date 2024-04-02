@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6: 6.6.3 -> 6.7.0
-Date: Tue, 02 Apr 2024 18:40:24 +0000
-Message-ID: <300933.c2032792401@nixpkgs.nixlore.dev>
-In-Reply-To: <300933@nixpkgs.nixlore.dev>
-References: <300933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: make packages configurable
+Date: Tue, 02 Apr 2024 18:40:31 +0000
+Message-ID: <300751.c2032792569@nixpkgs.nixlore.dev>
+In-Reply-To: <300751@nixpkgs.nixlore.dev>
+References: <300751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300933#issuecomment-2032792401
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300751#issuecomment-2032792569
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can reduce the churn on the patch files a lot by doing something like https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/os-specific/linux/systemd/default.nix#L205C8-L205C102
+Ideally I'd get rid of both, I didn't have enough time yesterday. The main issue is honestly that it makes `nil` struggle

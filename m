@@ -1,37 +1,32 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] yazi-unwrapped: remove `meta = with lib;`
-Date: Tue, 02 Apr 2024 21:50:55 +0000
-Message-ID: <301060.patch.251b7c94044b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] yazi-unwrapped: install desktop file and icon
+Date: Tue, 02 Apr 2024 21:50:56 +0000
+Message-ID: <301060.patch.753b87aa211c@nixpkgs.nixlore.dev>
 In-Reply-To: <301060@nixpkgs.nixlore.dev>
 References: <301060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301060/commits/251b7c94044bdda672cf3f9df74a68ae0e07f651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301060/commits/753b87aa211cb013e04b0e488f3638ae508483bb
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yazi-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-index 4db210ec697d..d77c67128042 100644
+index d77c67128042..9bf70a864538 100644
 --- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
 +++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-@@ -36,11 +36,11 @@ rustPlatform.buildRustPackage rec {
+@@ -32,6 +32,9 @@ rustPlatform.buildRustPackage rec {
+       --bash ./yazi-boot/completions/yazi.bash \
+       --fish ./yazi-boot/completions/yazi.fish \
+       --zsh  ./yazi-boot/completions/_yazi
++
++    install -Dm444 assets/yazi.desktop -t $out/share/applications
++    install -Dm444 assets/logo.png $out/share/pixmaps/yazi.png
+   '';
  
    passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Blazing fast terminal file manager written in Rust, based on async I/O";
-     homepage = "https://github.com/sxyazi/yazi";
--    license = licenses.mit;
--    maintainers = with maintainers; [ xyenon matthiasbeyer ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ xyenon matthiasbeyer ];
-     mainProgram = "yazi";
-   };
- }

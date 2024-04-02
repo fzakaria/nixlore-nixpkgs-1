@@ -1,27 +1,15 @@
-From: "RAVENz46" <RAVENz46@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coppwr: init at 1.5.1
-Date: Tue, 02 Apr 2024 12:21:30 +0000
-Message-ID: <300649.rc1547771542@nixpkgs.nixlore.dev>
-In-Reply-To: <300649.rc1547701233@nixpkgs.nixlore.dev>
-References: <300649@nixpkgs.nixlore.dev> <300649.rc1547701233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 1.151.1 -> 1.153.3
+Date: Tue, 02 Apr 2024 12:21:46 +0000
+Message-ID: <300911.merged.1712060506@nixpkgs.nixlore.dev>
+In-Reply-To: <300911@nixpkgs.nixlore.dev>
+References: <300911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300649#discussion_r1547771542
-X-GitHub-Login: RAVENz46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300911
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/coppwr/package.nix b/pkgs/by-name/co/coppwr/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +    mkdir -p $out/share/{applications,icons}
-> +    mkdir $out/metainfo
-> +
-> +    install -m 444 \
-> +        -D $src/assets/io.github.dimtpap.coppwr.desktop \
-> +        -t $out/share/applications
-> +    cp $src/assets/io.github.dimtpap.coppwr.metainfo.xml $out/metainfo/
-> +    cp $src/assets/icon/scalable.svg $out/share/icons/io.github.dimtpap.coppwr.svg
-
-Done
+Merged into master as 44b8be2966f207a7aee97340e82abcc4daafd3a9.

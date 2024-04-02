@@ -1,47 +1,40 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "LordGrimmauld" <soeren@benjos.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swaymux: 1.0 -> 1.1
-Date: Tue, 02 Apr 2024 19:31:55 +0000
-Message-ID: <301031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swaymux: 1.0 -> 1.1
+Date: Tue, 02 Apr 2024 19:31:56 +0000
+Message-ID: <301031.patch.d1704689fbcc@nixpkgs.nixlore.dev>
+In-Reply-To: <301031@nixpkgs.nixlore.dev>
+References: <301031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301031/commits/d1704689fbcc3faac9b7f0c5e0012e581c3a6b67
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/swaymux/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301031
-base-commit: 4de5a040c8fe5aef8fe297be001f48b47f8f62b0
+diff --git a/pkgs/by-name/sw/swaymux/package.nix b/pkgs/by-name/sw/swaymux/package.nix
+index eb2064e448a6..dfe928d84520 100644
+--- a/pkgs/by-name/sw/swaymux/package.nix
++++ b/pkgs/by-name/sw/swaymux/package.nix
+@@ -6,7 +6,7 @@
+ , stdenv
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.0";
++  version = "1.1";
+   pname = "swaymux";
+ 
+   src = fetchFromGitea {
+@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
+     domain = "git.grimmauld.de";
+     owner = "Grimmauld";
+     repo = "swaymux";
+-    hash = "sha256-M85pqfYnYeVPTZXKtjg/ks5LUl3u2onG9Nfn8Xs+BSA=";
++    hash = "sha256-OMJ9wKNuvD1Z9KV7Bp7aIA5gWbBl9PmTdGcGegE0vqM=";
+   };
+ 
+   buildInputs = [ qt6.qtwayland nlohmann_json qt6.qtbase];

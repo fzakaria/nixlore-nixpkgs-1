@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
-Date: Tue, 02 Apr 2024 18:11:16 +0000
-Message-ID: <296679.c2032727035@nixpkgs.nixlore.dev>
-In-Reply-To: <296679@nixpkgs.nixlore.dev>
-References: <296679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
+Date: Tue, 02 Apr 2024 18:55:40 +0000
+Message-ID: <296718.c2032828172@nixpkgs.nixlore.dev>
+In-Reply-To: <296718@nixpkgs.nixlore.dev>
+References: <296718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#issuecomment-2032727035
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#issuecomment-2032828172
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've deployed to my server, there were some issues related to permissions and default port change, but that was just because I had previous instance that handled users differently (DynamicUser was true), other than that it was fine.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1570
+So this is ready from my side.

@@ -1,19 +1,19 @@
-From: "mig4ng" <mig4ng@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevpn: 2.2.3 -> 2.2.4
-Date: Tue, 02 Apr 2024 13:59:39 +0000
-Message-ID: <300949.r1973926160@nixpkgs.nixlore.dev>
-In-Reply-To: <300949@nixpkgs.nixlore.dev>
-References: <300949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] athens: `0.13.1` -> `0.13.2`
+Date: Tue, 02 Apr 2024 14:01:18 +0000
+Message-ID: <300941.c2032128786@nixpkgs.nixlore.dev>
+In-Reply-To: <300941@nixpkgs.nixlore.dev>
+References: <300941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300949#pullrequestreview-1973926160
-X-GitHub-Login: mig4ng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300941#issuecomment-2032128786
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 300941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested and it's working
+  1 package built:
 
-Reviewed-by: mig4ng <mig4ng@users.noreply.github.com>
+- athens

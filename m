@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-menu: 0.1.2 -> 0.1.3
-Date: Tue, 02 Apr 2024 16:56:53 +0000
-Message-ID: <300999.patch.42103c56c36e@nixpkgs.nixlore.dev>
-In-Reply-To: <300999@nixpkgs.nixlore.dev>
-References: <300999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: add amf support
+Date: Tue, 02 Apr 2024 16:56:56 +0000
+Message-ID: <300764.c2032576791@nixpkgs.nixlore.dev>
+In-Reply-To: <300764@nixpkgs.nixlore.dev>
+References: <300764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300999/commits/42103c56c36e7d8942a665b079361b4dbe06724d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300764#issuecomment-2032576791
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nwg-menu/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/nwg-menu/default.nix b/pkgs/applications/misc/nwg-menu/default.nix
-index 179b4f71ae64..6733a5dac3f4 100644
---- a/pkgs/applications/misc/nwg-menu/default.nix
-+++ b/pkgs/applications/misc/nwg-menu/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "nwg-menu";
--  version = "0.1.2";
-+  version = "0.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-menu";
-     rev = "v${version}";
--    sha256 = "sha256-UFyC0gpKn0Ei5aOPC28iG4YI2BM5lrnl/J7RM4GjInc=";
-+    sha256 = "sha256-PMW5QUUZcdWNOMexJVy0hYXx+y2AopT3WL29iWb9MbM=";
-   };
- 
--  vendorHash = "sha256-/kqhZcIuoN/XA0i1ua3lzVGn4ghkekFYScL1o3kgBX4=";
-+  vendorHash = "sha256-PJvHDmyqE+eIELGRD8QHsZgZ7L0DKc2FYOvfvurzlhs=";
- 
-   doCheck = false;
- 
+This clearly needs some work.

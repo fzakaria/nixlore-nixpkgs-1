@@ -1,25 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libint: 2.8.2 -> 2.9.0
-Date: Tue, 02 Apr 2024 13:31:46 +0000
-Message-ID: <300903.rc1547892797@nixpkgs.nixlore.dev>
-In-Reply-To: <300903.rc1547489131@nixpkgs.nixlore.dev>
-References: <300903@nixpkgs.nixlore.dev> <300903.rc1547489131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd: Use @rhelmot's version infra
+Date: Tue, 02 Apr 2024 13:35:36 +0000
+Message-ID: <300707.c2032064849@nixpkgs.nixlore.dev>
+In-Reply-To: <300707@nixpkgs.nixlore.dev>
+References: <300707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300903#discussion_r1547892797
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300707#issuecomment-2032064849
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libint/default.nix b/pkgs/development/libraries/libint/default.nix
-> @@ -139,7 +139,7 @@ let
->          tests/eri/Makefile \
->          tests/hartree-fock/Makefile \
->          tests/unit/Makefile; do
-> -          substituteInPlace $f --replace "/bin/rm" "rm"
-> +          substituteInPlace $f --replace-warn "/bin/rm" "rm"
+@alyssais I don't think we should have Hydra package sets for everything, but I imagine it's just like how we have multiple `linuxPackages` package sets: sometimes one wants stable OS things, and sometimes someone wants bleeding edge.
 
-> A warning is fine for me, it will still be logged if some file misses the match and otherwise this is just a harmless normalisation. The introduction of `replace-warn` would be wild if it would be intended not to be used.
-
-There are always edge cases where a warning is better than a fail. I guess this is one of the edge cases where a warning instead of a fail is better.
+I imagine @rhelmot et al's plans, if this all gets going, will involve some upstream FreeBSD dev too, and they'll want to quickly try integrating the bleeding edge to make sure it still works, even if regular users are still encouraged to stick with a regular BSD release.

@@ -1,23 +1,22 @@
 From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] `buildDotnetModule`: fix handling `executables` with an empty list
-Date: Tue, 02 Apr 2024 13:48:29 +0000
-Message-ID: <295844.rc1547928618@nixpkgs.nixlore.dev>
-In-Reply-To: <295844.rc1547890449@nixpkgs.nixlore.dev>
-References: <295844@nixpkgs.nixlore.dev> <295844.rc1547890449@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 13:50:51 +0000
+Message-ID: <295844.rc1547932299@nixpkgs.nixlore.dev>
+In-Reply-To: <295844.rc1547889696@nixpkgs.nixlore.dev>
+References: <295844@nixpkgs.nixlore.dev> <295844.rc1547889696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295844#discussion_r1547928618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295844#discussion_r1547932299
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh b/pkgs/build-support/dotnet/build-dotnet-module/hooks/dotnet-fixup-hook.sh
-> @@ -30,7 +30,7 @@ wrapDotnetProgram() {
->  dotnetFixupHook() {
->      echo "Executing dotnetFixupPhase"
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -177,6 +177,8 @@ stdenvNoCC.mkDerivation (args // {
+>      "--prefix LD_LIBRARY_PATH : ${dotnet-sdk.icu}/lib"
+>    ];
 >  
-> -    if [ "${executables-}" ]; then
-> +    if [[ "$(declare -p executables)" =~ "declare -a" ]]; then
+> +  __structuredAttrs = true;
 
-Oh right, my bad, I misunderstood what this line did.
+I see, I thought we'd need to eval `$NIX_ATTRS_SH_FILE` for the vars to be available but the docs don't mention the default builders already do that for us.

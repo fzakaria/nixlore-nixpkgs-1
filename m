@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkg: 1.20.8 -> 1.21.0
-Date: Tue, 02 Apr 2024 14:11:42 +0000
-Message-ID: <300965.r1973962239@nixpkgs.nixlore.dev>
-In-Reply-To: <300965@nixpkgs.nixlore.dev>
-References: <300965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.colorcet: change to use pyproject
+Date: Tue, 02 Apr 2024 14:12:54 +0000
+Message-ID: <300924.merged.1712067174@nixpkgs.nixlore.dev>
+In-Reply-To: <300924@nixpkgs.nixlore.dev>
+References: <300924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300965#pullrequestreview-1973962239
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300924
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Merged into master as c3d7cefc8db2b5ce1e4b9bb83bf3831bffc14234.

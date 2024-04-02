@@ -1,15 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdnf: 0.73.0 -> 0.73.1
-Date: Tue, 02 Apr 2024 14:26:07 +0000
-Message-ID: <300969.c2032190591@nixpkgs.nixlore.dev>
-In-Reply-To: <300969@nixpkgs.nixlore.dev>
-References: <300969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper: unstable-2024-03-19 -> unstable-2024-03-25
+Date: Tue, 02 Apr 2024 14:28:00 +0000
+Message-ID: <300800.merged.1712068080@nixpkgs.nixlore.dev>
+In-Reply-To: <300800@nixpkgs.nixlore.dev>
+References: <300800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300969#issuecomment-2032190591
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300800
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as 230dd631f0f40370cdef4e73679002abdbdf8bf4.

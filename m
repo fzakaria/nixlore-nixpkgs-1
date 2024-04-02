@@ -1,34 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.Vpl: fix meta
-Date: Tue, 02 Apr 2024 05:26:34 +0000
-Message-ID: <300870.patch.3c336f30895e@nixpkgs.nixlore.dev>
-In-Reply-To: <300870@nixpkgs.nixlore.dev>
-References: <300870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland: 0.37.1 -> 0.38.0
+Date: Tue, 02 Apr 2024 05:29:18 +0000
+Message-ID: <300861.c2031111004@nixpkgs.nixlore.dev>
+In-Reply-To: <300861@nixpkgs.nixlore.dev>
+References: <300861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300870/commits/3c336f30895ef47d931fc799960a3d804108d75e
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300861#issuecomment-2031111004
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/Vpl/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/coq-modules/Vpl/default.nix b/pkgs/development/coq-modules/Vpl/default.nix
-index 8936ec61a2c8..6581a919b8df 100644
---- a/pkgs/development/coq-modules/Vpl/default.nix
-+++ b/pkgs/development/coq-modules/Vpl/default.nix
-@@ -11,7 +11,10 @@ mkCoqDerivation {
- 
-   sourceRoot = "source/coq";
- 
--  meta = coq.ocamlPackages.vpl-core.meta // {
-+  meta = {
-     description = "Coq interface to VPL abstract domain of convex polyhedra";
-+    homepage = "https://amarechal.gitlab.io/home/projects/vpl/";
-+    license = lib.licenses.lgpl3Only;
-+    maintainers = [ lib.maintainers.vbgl ];
-   };
- }
+The date change is also missing, and I can't push to the bot's branch.

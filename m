@@ -1,12 +1,12 @@
 From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Avoid top-level `with ...;` in `nixos/doc/`
-Date: Tue, 02 Apr 2024 00:19:07 +0000
-Message-ID: <299650.rc1546993134@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 00:22:05 +0000
+Message-ID: <299650.rc1546994653@nixpkgs.nixlore.dev>
 In-Reply-To: <299650.rc1546986554@nixpkgs.nixlore.dev>
 References: <299650@nixpkgs.nixlore.dev> <299650.rc1546986554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1546993134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1546994653
 X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >                  outPath = guard "\${${wholeName}}";
 > -                drvPath = guard drvPath;
 
-I was writing the suggestion! :) Couldn't suggest a fix here because GH doesn't like suggestion on removed lines. Here it is: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1546992510
+To answer the question here since it got asked here: this is not dead code because the purpose of the code is to ensure that it will not be used - hence the `lib.warn` line. It exists to let people know what to do in case they eventually hit this code by accident. If the code isn't ever evaluated, it's doing its job.

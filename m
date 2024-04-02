@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "lachrymaLF" <lachrymaLF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfabric: 1.20.1 -> 1.21.0
-Date: Tue, 02 Apr 2024 22:09:25 +0000
-Message-ID: <300160.merged.1712095765@nixpkgs.nixlore.dev>
-In-Reply-To: <300160@nixpkgs.nixlore.dev>
-References: <300160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydrapaper: init at 3.3.2
+Date: Tue, 02 Apr 2024 22:15:11 +0000
+Message-ID: <300104.rc1548681180@nixpkgs.nixlore.dev>
+In-Reply-To: <300104.rc1546410457@nixpkgs.nixlore.dev>
+References: <300104@nixpkgs.nixlore.dev> <300104.rc1546410457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300160
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300104#discussion_r1548681180
+X-GitHub-Login: lachrymaLF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f73602ac78ece8fec06430a932a28b6274e80cd7.
+> diff --git a/pkgs/by-name/hy/hydrapaper/package.nix b/pkgs/by-name/hy/hydrapaper/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    blueprint-compiler
+> +    gobject-introspection
+> +    meson
+> +    pandoc
+> +    ninja
+> +    glib
+> +    pkg-config
+> +    dbus
+
+Indeed, thank you.

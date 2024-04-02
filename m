@@ -1,69 +1,40 @@
-From: "AlexandreTunstall" <AlexandreTunstall@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: Fix building with clang
-Date: Tue, 02 Apr 2024 20:30:09 +0000
-Message-ID: <300836.c2033037167@nixpkgs.nixlore.dev>
-In-Reply-To: <300836@nixpkgs.nixlore.dev>
-References: <300836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages.sqlite: fix build
+Date: Tue, 02 Apr 2024 20:31:29 +0000
+Message-ID: <301036.c2033039528@nixpkgs.nixlore.dev>
+In-Reply-To: <301036@nixpkgs.nixlore.dev>
+References: <301036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300836#issuecomment-2033037167
-X-GitHub-Login: AlexandreTunstall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301036#issuecomment-2033039528
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a go at setting the Make variables, but I couldn't get it to work.
+Result of `nixpkgs-review pr 301036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LLD gives a mysterious "error: attempted static link of dynamic object" error when trying to link a relocatable object.
+  3 packages marked as broken and skipped:
 
-Patch (applied on top of this PR's branch)
+- lua53Packages.ljsyscall
+- lua54Packages.ljsyscall
+- lua54Packages.sqlite
 
-```patch
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index 8a6c4632e425..12bcec1e9da8 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
-       url = "https://git.alpinelinux.org/aports/plain/main/busybox/0002-nslookup-sanitize-all-printed-strings-with-printable.patch?id=ed92963eb55bbc8d938097b9ccb3e221a94653f4";
-       sha256 = "sha256-vl1wPbsHtXY9naajjnTicQ7Uj3N+EQ8pRNnrdsiow+w=";
-     })
--  ] ++ lib.optional (!stdenv.cc.isGNU) ./replace-gcc-with-cc.patch;
-+  ];
- 
-   separateDebugInfo = true;
- 
-@@ -83,7 +83,7 @@ stdenv.mkDerivation rec {
- 
-   configurePhase = ''
-     export KCONFIG_NOTIMESTAMP=1
--    make ${if enableMinimal then "allnoconfig" else "defconfig"}
-+    make $makeFlags ${if enableMinimal then "allnoconfig" else "defconfig"}
- 
-     ${configParser}
- 
-@@ -129,16 +129,21 @@ stdenv.mkDerivation rec {
-     ${libcConfig}
-     EOF
- 
--    make oldconfig
-+    make $makeFlags oldconfig
- 
-     runHook postConfigure
-   '';
- 
-   postConfigure = lib.optionalString (useMusl && stdenv.hostPlatform.libc != "musl") ''
--    makeFlagsArray+=("CC=${stdenv.cc.targetPrefix}cc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
-+    makeFlagsArray+=("-isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
-   '';
- 
--  makeFlags = [ "SKIP_STRIP=y" ];
-+  makeFlags = [
-+    "SKIP_STRIP=y"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "HOSTCC=${buildPackages.stdenv.cc.targetPrefix}cc"
-+    "HOSTCXX=${buildPackages.stdenv.cc.targetPrefix}c++"
-+  ];
- 
-   postInstall = ''
-     sed -e '
-```
+  16 packages built:
+
+- lua51Packages.ldbus
+- lua51Packages.ljsyscall
+- lua51Packages.luv
+- lua51Packages.sqlite
+- lua52Packages.ldbus
+- lua52Packages.ljsyscall
+- lua52Packages.luv
+- lua52Packages.sqlite
+- lua53Packages.ldbus
+- lua53Packages.luv
+- lua53Packages.sqlite
+- lua54Packages.ldbus
+- lua54Packages.luv
+- luajitPackages.ldbus
+- luajitPackages.luv
+- luajitPackages.sqlite

@@ -1,17 +1,15 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
-Date: Tue, 02 Apr 2024 17:18:16 +0000
-Message-ID: <296679.r1974467657@nixpkgs.nixlore.dev>
-In-Reply-To: <296679@nixpkgs.nixlore.dev>
-References: <296679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mautrix-meta: init at 0.2.0
+Date: Tue, 02 Apr 2024 17:25:03 +0000
+Message-ID: <296718.c2032627869@nixpkgs.nixlore.dev>
+In-Reply-To: <296718@nixpkgs.nixlore.dev>
+References: <296718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679#pullrequestreview-1974467657
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296718#issuecomment-2032627869
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ramblurr <Ramblurr@users.noreply.github.com>
+I noticed I forgot some `mkDefault`s in the configuration for facebook and instagram instances. So added these

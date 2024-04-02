@@ -1,17 +1,20 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: 1.29.2+k3s1 -> 1.29.3+k3s1
-Date: Tue, 02 Apr 2024 08:07:36 +0000
-Message-ID: <300873.r1972964861@nixpkgs.nixlore.dev>
-In-Reply-To: <300873@nixpkgs.nixlore.dev>
-References: <300873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update: 1.3.0 -> 1.3.1
+Date: Tue, 02 Apr 2024 08:09:24 +0000
+Message-ID: <300891.c2031348086@nixpkgs.nixlore.dev>
+In-Reply-To: <300891@nixpkgs.nixlore.dev>
+References: <300891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300873#pullrequestreview-1972964861
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300891#issuecomment-2031348086
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 300891` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: yajo <yajo@users.noreply.github.com>
+  2 packages built:
+
+- nix-update
+- nix-update.dist

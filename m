@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bidict: overwrite bundled pytest.ini
-Date: Tue, 02 Apr 2024 04:44:29 +0000
-Message-ID: <300044.c2031074906@nixpkgs.nixlore.dev>
-In-Reply-To: <300044@nixpkgs.nixlore.dev>
-References: <300044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] (pkgsStatic.perl): Patch Perl to avoid duplicate symbols with musl
+Date: Tue, 02 Apr 2024 06:32:30 +0000
+Message-ID: <299623.c2031179385@nixpkgs.nixlore.dev>
+In-Reply-To: <299623@nixpkgs.nixlore.dev>
+References: <299623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300044#issuecomment-2031074906
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299623#issuecomment-2031179385
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> I'm getting the segfault error when running perl -V
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3738
+Confirmed - same thing here. `perl -v` works fine, but `perl -V` segfaults.

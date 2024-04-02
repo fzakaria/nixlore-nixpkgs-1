@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6: 6.6.3 -> 6.7.0
-Date: Tue, 02 Apr 2024 12:17:23 +0000
-Message-ID: <300933.c2031889164@nixpkgs.nixlore.dev>
-In-Reply-To: <300933@nixpkgs.nixlore.dev>
-References: <300933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coppwr: init at 1.5.1
+Date: Tue, 02 Apr 2024 12:19:23 +0000
+Message-ID: <300649.rc1547758277@nixpkgs.nixlore.dev>
+In-Reply-To: <300649.rc1547701233@nixpkgs.nixlore.dev>
+References: <300649@nixpkgs.nixlore.dev> <300649.rc1547701233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300933#issuecomment-2031889164
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300649#discussion_r1547758277
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qt6.full
+> diff --git a/pkgs/by-name/co/coppwr/package.nix b/pkgs/by-name/co/coppwr/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    mkdir -p $out/share/{applications,icons}
+> +    mkdir $out/metainfo
+> +
+> +    install -m 444 \
+> +        -D $src/assets/io.github.dimtpap.coppwr.desktop \
+> +        -t $out/share/applications
+> +    cp $src/assets/io.github.dimtpap.coppwr.metainfo.xml $out/metainfo/
+> +    cp $src/assets/icon/scalable.svg $out/share/icons/io.github.dimtpap.coppwr.svg
+
+In addition, where install can be used, try to use install instead of cp

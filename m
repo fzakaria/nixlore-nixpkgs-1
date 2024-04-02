@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: introduce types.hexStr
-Date: Tue, 02 Apr 2024 20:40:31 +0000
-Message-ID: <301039.c2033052337@nixpkgs.nixlore.dev>
-In-Reply-To: <301039@nixpkgs.nixlore.dev>
-References: <301039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages: update interval, gappalib & vcfloat
+Date: Tue, 02 Apr 2024 20:41:02 +0000
+Message-ID: <300709.merged.1712090462@nixpkgs.nixlore.dev>
+In-Reply-To: <300709@nixpkgs.nixlore.dev>
+References: <300709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301039#issuecomment-2033052337
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300709
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil I added tests and updated the docs, as requested.
+Merged into master as e976fa8f49c35cf28496301a1ef2aa23ad576b56.

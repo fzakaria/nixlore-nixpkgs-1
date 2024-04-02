@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/castopod: updated nixos test and module
-Date: Mon, 01 Apr 2024 18:27:49 +0000
-Message-ID: <292835.merged.1711996069@nixpkgs.nixlore.dev>
-In-Reply-To: <292835@nixpkgs.nixlore.dev>
-References: <292835@nixpkgs.nixlore.dev>
+Subject: Re: Steam fails to launch and causes the user environment to become unresponsive.
+Date: Tue, 02 Apr 2024 18:06:28 +0000
+Message-ID: <292690.c2032718812@nixpkgs.nixlore.dev>
+In-Reply-To: <292690@nixpkgs.nixlore.dev>
+References: <292690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292835
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292690#issuecomment-2032718812
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5fcefa1ad17dec365e51cd9b10f2a0ccd57bdb0.
+This happens to me when I click on "Library" sometimes. I found a workaround to open Steam and then open the game directly using app runner (wofi in my case).

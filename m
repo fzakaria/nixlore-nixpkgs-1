@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] confd-calico: 3.27.2 -> 3.27.3
-Date: Tue, 02 Apr 2024 01:25:39 +0000
-Message-ID: <300831.patch.228afdb9280d@nixpkgs.nixlore.dev>
-In-Reply-To: <300831@nixpkgs.nixlore.dev>
-References: <300831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] doc: remove references to mdDoc in the manual
+Date: Tue, 02 Apr 2024 01:31:05 +0000
+Message-ID: <300738.c2030913989@nixpkgs.nixlore.dev>
+In-Reply-To: <300738@nixpkgs.nixlore.dev>
+References: <300738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300831/commits/228afdb9280d776b802d91cdbf81a749ccf95a7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300738#issuecomment-2030913989
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/calico/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Given the very specific scope of this PR, I'm going ahead with a merge even though ideally the manual and `nixos/lib` changes should've been done in separate PRs.
 
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index 145c5d332e00..91f2b105decb 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -2,16 +2,16 @@
- 
- builtins.mapAttrs (pname: { doCheck ? true, mainProgram ? pname, subPackages }: buildGoModule rec {
-   inherit pname;
--  version = "3.27.2";
-+  version = "3.27.3";
- 
-   src = fetchFromGitHub {
-     owner = "projectcalico";
-     repo = "calico";
-     rev = "v${version}";
--    hash = "sha256-iVRK/5vjPnfJMULaufaOu8u09utSt3u85R4cIBl+yUI=";
-+    hash = "sha256-WZcQfZ5ocuimI5gtr5I5LjKxukK07au6iP9N2+vwN1M=";
-   };
- 
--  vendorHash = "sha256-h4qTtMG4Xi6YqLMMsXZRWVVdQ3U3VrFG6bV7YDwT5Zk=";
-+  vendorHash = "sha256-ptMec5gL6WTCG/2aHesU8fJwMzMnfuvEn9S68M5y4Eo=";
- 
-   inherit doCheck subPackages;
- 
+Thank you 🙇🏻‍♂️  I wish there was something in that `git push` workflow that caused me to halt a little more.

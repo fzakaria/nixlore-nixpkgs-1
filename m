@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virglrenderer with video hardware decoding
-Date: Tue, 02 Apr 2024 08:33:13 +0000
-Message-ID: <300897.c2031397388@nixpkgs.nixlore.dev>
-In-Reply-To: <300897@nixpkgs.nixlore.dev>
-References: <300897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lexical: init at 0.5.2
+Date: Tue, 02 Apr 2024 08:33:22 +0000
+Message-ID: <300802.c2031397630@nixpkgs.nixlore.dev>
+In-Reply-To: <300802@nixpkgs.nixlore.dev>
+References: <300802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300897#issuecomment-2031397388
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300802#issuecomment-2031397630
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds reasonable. How about something like this:
-- https://github.com/NixOS/nixpkgs/pull/300899
+Result of `nixpkgs-review pr 300802` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- lexical

@@ -1,101 +1,111 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.imgcat: init at 0.5.0
-Date: Tue, 02 Apr 2024 09:09:06 +0000
-Message-ID: <300909.patch.81569bb19eb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] witnessme: init at 0-unstable-2023-12-06
+Date: Tue, 02 Apr 2024 09:09:07 +0000
+Message-ID: <300909.patch.43ad1dc6edff@nixpkgs.nixlore.dev>
 In-Reply-To: <300909@nixpkgs.nixlore.dev>
 References: <300909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300909/commits/81569bb19eb2d1339fc38873626aba7f442d3aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300909/commits/43ad1dc6edff1abe58afc8fbfed001d6d9407061
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Imgcat in Python
+Web Inventory tool
 
-https://github.com/wookayin/python-imgcat
+https://github.com/byt3bl33d3r/WitnessMe
 ---
- .../python-modules/imgcat/default.nix         | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/imgcat/default.nix
+ pkgs/by-name/wi/witnessme/package.nix | 83 +++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/wi/witnessme/package.nix
 
-diff --git a/pkgs/development/python-modules/imgcat/default.nix b/pkgs/development/python-modules/imgcat/default.nix
+diff --git a/pkgs/by-name/wi/witnessme/package.nix b/pkgs/by-name/wi/witnessme/package.nix
 new file mode 100644
-index 000000000000..1d0c91e177c0
+index 000000000000..a19a387f3185
 --- /dev/null
-+++ b/pkgs/development/python-modules/imgcat/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/wi/witnessme/package.nix
+@@ -0,0 +1,83 @@
 +{ lib
-+, buildPythonPackage
 +, fetchFromGitHub
-+, matplotlib
-+, numpy
-+, pillow
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+, tensorflow
-+, torch
-+, torchvision
++, fetchpatch
++, python3
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "imgcat";
-+  version = "0.5.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "witnessme";
++  version = "0-unstable-2023-12-06";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.8";
-+
 +  src = fetchFromGitHub {
-+    owner = "wookayin";
-+    repo = "python-imgcat";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-LFXfCMWMdOjFYhXba9PCCIYnqR7gTRG63NAoC/nD2wk=";
++    owner = "byt3bl33d3r";
++    repo = "WitnessMe";
++    # https://github.com/byt3bl33d3r/WitnessMe/issues/47
++    rev = "16d4a377eba653315e827b0af686b948681be301";
++    hash = "sha256-CMbeGLwXqpeB31x1j8qU8Bbi3EHEmLokDtqbQER1gEA=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "'pytest-runner<5.0'" ""
-+  '';
++  patches = [
++    # Switch to poetry-core, https://github.com/byt3bl33d3r/WitnessMe/pull/48
++    (fetchpatch {
++      name = "switch-poetry-core.patch";
++      url = "https://github.com/byt3bl33d3r/WitnessMe/commit/147ce9fc7c9ac84712aa1ba2f7073bc2f29c8afe.patch";
++      hash = "sha256-ZcIt/ueLgVlZePgxYljRFtvF5t2zlB80HsNyjheCnxI=";
++    })
++  ];
 +
-+  build-system = [
++  pythonRelaxDeps = true;
++
++  nativeBuildInputs = with python3.pkgs; [
++    pythonRelaxDepsHook
++  ];
++
++  build-system = with python3.pkgs; [
++    poetry-core
++  ];
++
++  dependencies = with python3.pkgs; [
++    aiodns
++    aiofiles
++    aiosqlite
++    fastapi
++    imgcat
++    jinja2
++    lxml
++    prompt-toolkit
++    pydantic
++    pyppeteer
++    python-multipart
++    pyyaml
++    terminaltables
++    uvicorn
++    xmltodict
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    httpx
++    pytest-asyncio
++    pytestCheckHook
 +    setuptools
 +  ];
 +
-+  nativeCheckInputs = [
-+    matplotlib
-+    numpy
-+    pillow
-+    pytestCheckHook
-+    tensorflow
-+    torch
-+    torchvision
++  pythonImportsCheck = [
++    "witnessme"
 +  ];
 +
-+  pythonImportsCheck = [
-+    "imgcat"
++  disabledTestPaths = [
++    # Tests require network access
++    "tests/test_api.py"
++    "tests/test_grab.py"
++    "tests/test_scan.py"
++    "tests/test_target_parsing.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Imgcat in Python";
-+    homepage = "https://github.com/wookayin/python-imgcat";
-+    changelog = "https://github.com/wookayin/python-imgcat/releases/tag/v${version}";
-+    license = licenses.mit;
++    description = "Web Inventory tool";
++    homepage = "https://github.com/byt3bl33d3r/WitnessMe";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ fab ];
++    mainProgram = "witnessme";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad629d03a366..5813700344d5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5637,6 +5637,8 @@ self: super: with self; {
- 
-   img2pdf = callPackage ../development/python-modules/img2pdf { };
- 
-+  imgcat = callPackage ../development/python-modules/imgcat { };
-+
-   imgdiff = callPackage ../development/python-modules/imgdiff { };
- 
-   imgsize = callPackage ../development/python-modules/imgsize { };

@@ -1,69 +1,115 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Janik H." <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: introduce types.hexStr
-Date: Tue, 02 Apr 2024 20:12:39 +0000
-Message-ID: <301039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: introduce types.hex
+Date: Tue, 02 Apr 2024 20:12:40 +0000
+Message-ID: <301039.patch.a8eb148ac044@nixpkgs.nixlore.dev>
+In-Reply-To: <301039@nixpkgs.nixlore.dev>
+References: <301039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301039/commits/a8eb148ac044f57e69680d1be915a627f5483265
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This change introduces lib.types.hex, I thought that it's a common enough numer that it's worth the change.
-I decided against adding it to other lib functions like lib.types.number, so the interface keeps stable.
-
-not quite sure if there is anything else that needs to be done before this can get merged, or if there are any tests for lib.types I should be aware of.
-
-I also tested if everything is working with the small repl example below
-```nix
-nix-repl> pkgs = import ./. { }
-
-nix-repl> lib = pkgs.lib                                                                                                                                                                                            
-                                                                                                                                                                                                                    
-nix-repl> (lib.evalModules { modules = [ { options = { test = lib.mkOption { default = "a"; type = lib.types.hex; }; }; config = { }; } ]; }).config                                                                
-{                                                                                                                                                                                                                   
-  test = "a";                                                                                                                                                                                                       
-}                                                                                                                                                                                                                   
-                                                                                                                                                                                                                    
-nix-repl> (lib.evalModules { modules = [ { options = { test = lib.mkOption { default = ""; type = lib.types.hex; }; }; config = { }; } ]; }).config                                                                 
-{                                                                                                                                                                                                                   
-  test = «error: A definition for option `test' is not of type `hexadecimal number'. Definition values:                                                                                                             
-- In `<unknown-file>': ""»;                                                                                                                                                                                         
-}
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change introduces lib.types.hex, I thought that it's a common
+enough numer that it's worth the change.
+I decided against adding it to other lib functions like
+lib.types.number, so the interface keeps stable.
 ---
+ lib/tests/modules.sh                                 | 5 +++++
+ lib/tests/modules/declare-hex-value.nix              | 9 +++++++++
+ lib/tests/modules/define-value-is-hex.nix            | 3 +++
+ lib/tests/modules/define-value-not-hex.nix           | 3 +++
+ lib/types.nix                                        | 8 ++++++++
+ nixos/doc/manual/development/option-types.section.md | 6 ++++++
+ 6 files changed, 34 insertions(+)
+ create mode 100644 lib/tests/modules/declare-hex-value.nix
+ create mode 100644 lib/tests/modules/define-value-is-hex.nix
+ create mode 100644 lib/tests/modules/define-value-not-hex.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301039
-base-commit: c7f760c54be997fbcdde96b0384327af847489c5
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index b3bbdf9485ac..e543f57bb010 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -143,6 +143,11 @@ checkConfigError 'A definition for option .* is not of type.*positive integer.*.
+ checkConfigOutput '^42$' config.value ./declare-int-between-value.nix ./define-value-int-positive.nix
+ checkConfigError 'A definition for option .* is not of type.*between.*-21 and 43.*inclusive.*. Definition values:\n\s*- In .*: -23' config.value ./declare-int-between-value.nix ./define-value-int-negative.nix
+ 
++# Check hex string type
++# types.hexStr
++checkConfigOutput '^"64075c"$' config.value ./declare-hex-value.nix ./define-value-is-hex.nix
++checkConfigError 'A definition for option .* is not of type.*hexadecimal value represented as string.*. Definition values:\n\s*- In .*: "notAhex"' config.value ./declare-hex-value.nix ./define-value-not-hex.nix
++
+ # Check either types
+ # types.either
+ checkConfigOutput '^42$' config.value ./declare-either.nix ./define-value-int-positive.nix
+diff --git a/lib/tests/modules/declare-hex-value.nix b/lib/tests/modules/declare-hex-value.nix
+new file mode 100644
+index 000000000000..0cf3569c6da2
+--- /dev/null
++++ b/lib/tests/modules/declare-hex-value.nix
+@@ -0,0 +1,9 @@
++{ lib, ... }:
++
++{
++  options = {
++    value = lib.mkOption {
++      type = lib.types.hexStr;
++    };
++  };
++}
+diff --git a/lib/tests/modules/define-value-is-hex.nix b/lib/tests/modules/define-value-is-hex.nix
+new file mode 100644
+index 000000000000..0e187e87c81d
+--- /dev/null
++++ b/lib/tests/modules/define-value-is-hex.nix
+@@ -0,0 +1,3 @@
++{
++  value = "64075c";
++}
+diff --git a/lib/tests/modules/define-value-not-hex.nix b/lib/tests/modules/define-value-not-hex.nix
+new file mode 100644
+index 000000000000..fc387a85eb40
+--- /dev/null
++++ b/lib/tests/modules/define-value-not-hex.nix
+@@ -0,0 +1,3 @@
++{
++  value = "notAhex";
++}
+diff --git a/lib/types.nix b/lib/types.nix
+index 12bf18633e3a..c7ba8e955678 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -373,6 +373,14 @@ rec {
+       merge = mergeEqualOption;
+     };
+ 
++    hexStr = mkOptionType {
++      name = "hexStr";
++      description = "hexadecimal value represented as string";
++      descriptionClass = "noun";
++      check = x: str.check x && builtins.match "[0-9a-f]+" x != null;
++      merge = mergeEqualOption;
++    };
++
+     number = either int float;
+ 
+     numbers = let
+diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+index 243039b01673..f6fd74dd9c01 100644
+--- a/nixos/doc/manual/development/option-types.section.md
++++ b/nixos/doc/manual/development/option-types.section.md
+@@ -202,6 +202,12 @@ merging is handled.
+ 
+ :   A string. Multiple definitions are concatenated with a colon `":"`.
+ 
++`types.hexStr`
++
++:   A hexadecimal value represented as string. The type only allows lowercase
++    values. The type also does not allow for hex prefixes like `0x` or `#`.
++
++
+ `types.strMatching`
+ 
+ :   A string matching a specific regular expression. Multiple

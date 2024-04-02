@@ -1,115 +1,47 @@
-From: "Adrian Gunnar Lauterer" <adrian@lauterer.it>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mricron: init at 1.0.20190902
-Date: Tue, 02 Apr 2024 19:30:45 +0000
-Message-ID: <301030.patch.d0f0a642eb84@nixpkgs.nixlore.dev>
-In-Reply-To: <301030@nixpkgs.nixlore.dev>
-References: <301030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swaymux: 1.0 -> 1.1
+Date: Tue, 02 Apr 2024 19:31:55 +0000
+Message-ID: <301031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301030/commits/d0f0a642eb84760615de57eb6148cb1cb4a76544
-X-GitHub-Login: adrlau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301031
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/by-name/mr/mricron/package.nix | 89 +++++++++++++++++++++++++++++
- 1 file changed, 89 insertions(+)
- create mode 100644 pkgs/by-name/mr/mricron/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/mr/mricron/package.nix b/pkgs/by-name/mr/mricron/package.nix
-new file mode 100644
-index 000000000000..d79f59bced84
---- /dev/null
-+++ b/pkgs/by-name/mr/mricron/package.nix
-@@ -0,0 +1,89 @@
-+{
-+  atk,
-+  autoPatchelfHook,
-+  cairo,
-+  copyDesktopItems,
-+  freetype,
-+  fontconfig,
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  gtk2,
-+  glib,
-+  gdk-pixbuf,
-+  makeWrapper,
-+  makeDesktopItem,
-+  pango,
-+  unzip,
-+  xorg,
-+  zlib,
-+}:
-+stdenv.mkDerivation rec {
-+
-+  pname = "mricron";
-+  version = "1.0.20190902";
-+  src = fetchurl {
-+    url = "https://github.com/neurolabusc/MRIcron/releases/download/v${version}/MRIcron_linux.zip";
-+    hash = "sha256-C155u9dvYEyWRfTv3KNQFI6aMWIAjgvdSIqMuYVIOQA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    copyDesktopItems
-+    makeWrapper
-+    unzip
-+  ];
-+
-+  buildInputs = [
-+    atk
-+    cairo
-+    freetype
-+    fontconfig
-+    gtk2
-+    glib
-+    gdk-pixbuf
-+    pango
-+    xorg.libX11
-+    zlib
-+  ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mkdir -p $out/share/icons/hicolor/256x256/apps
-+
-+    install -Dm777 ./MRIcron $out/bin/mricron
-+    install -Dm444 -t $out/share/icons/hicolor/scalable/apps/ ./Resources/mricron.svg
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      type = "Application";
-+      name = "mricron";
-+      desktopName = "MRIcron";
-+      comment = "Application to display NIfTI medical imaging data";
-+      exec = "mricron %U";
-+      icon = "mricron";
-+      categories = [
-+        "Graphics"
-+        "MedicalSoftware"
-+        "Science"
-+      ];
-+      terminal = false;
-+      keywords = [
-+        "medical"
-+        "imaging"
-+        "nifti"
-+      ];
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Application to display NIfTI medical imaging data";
-+    homepage = "https://people.cas.sc.edu/rorden/mricron/index.HTML";
-+    license = lib.licenses.bsd1;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ adriangl ];
-+    mainProgram = "mricron";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301031
+base-commit: 4de5a040c8fe5aef8fe297be001f48b47f8f62b0

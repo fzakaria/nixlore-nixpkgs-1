@@ -1,15 +1,23 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20240324094850 -> 20240402003241
+Subject: Re: [PATCH 0/2] python312Packages.django-model-utils: 4.4.0 -> 4.5.0
 Date: Tue, 02 Apr 2024 07:49:50 +0000
-Message-ID: <300845.merged.1712044190@nixpkgs.nixlore.dev>
-In-Reply-To: <300845@nixpkgs.nixlore.dev>
-References: <300845@nixpkgs.nixlore.dev>
+Message-ID: <300850.c2031309466@nixpkgs.nixlore.dev>
+In-Reply-To: <300850@nixpkgs.nixlore.dev>
+References: <300850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300845
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300850#issuecomment-2031309466
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4775f456190f41959c718820c9238ef91fb84dc3.
+Result of `nixpkgs-review pr 300850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- authentik
+- python311Packages.django-model-utils
+- python311Packages.django-model-utils.dist
+- python312Packages.django-model-utils
+- python312Packages.django-model-utils.dist

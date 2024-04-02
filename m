@@ -1,17 +1,15 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "danrabinowitz" <danrabinowitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-toolbox: move to `pkgs/by-name`
-Date: Tue, 02 Apr 2024 19:38:12 +0000
-Message-ID: <301026.r1974882803@nixpkgs.nixlore.dev>
-In-Reply-To: <301026@nixpkgs.nixlore.dev>
-References: <301026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: Use valid runstatedir for Darwin
+Date: Tue, 02 Apr 2024 19:39:20 +0000
+Message-ID: <300580.c2032965561@nixpkgs.nixlore.dev>
+In-Reply-To: <300580@nixpkgs.nixlore.dev>
+References: <300580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301026#pullrequestreview-1974882803
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300580#issuecomment-2032965561
+X-GitHub-Login: danrabinowitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Rucadi <Rucadi@users.noreply.github.com>
+@kirillrdy Updated. Thanks!

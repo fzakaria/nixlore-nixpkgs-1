@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GitHub labeler: add "6.topic: julia" configuration
-Date: Mon, 01 Apr 2024 23:56:47 +0000
-Message-ID: <295582.r1972370899@nixpkgs.nixlore.dev>
-In-Reply-To: <295582@nixpkgs.nixlore.dev>
-References: <295582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bcachefs: support unlock with clevis in systemd stage 1
+Date: Tue, 02 Apr 2024 03:42:23 +0000
+Message-ID: <295736.r1972549191@nixpkgs.nixlore.dev>
+In-Reply-To: <295736@nixpkgs.nixlore.dev>
+References: <295736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295582#pullrequestreview-1972370899
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295736#pullrequestreview-1972549191
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@JulienMalka 
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+> Some of clevis tests are broken currently so I was not able to add the tests so far.
+
+I think that's a blocker.

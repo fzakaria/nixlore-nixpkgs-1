@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubootNanoPCT6: init at 2024.01
-Date: Tue, 02 Apr 2024 17:23:53 +0000
-Message-ID: <299899.merged.1712078633@nixpkgs.nixlore.dev>
-In-Reply-To: <299899@nixpkgs.nixlore.dev>
-References: <299899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-openssl: init at 1.2.0
+Date: Tue, 02 Apr 2024 17:37:10 +0000
+Message-ID: <299626.rc1548300526@nixpkgs.nixlore.dev>
+In-Reply-To: <299626.rc1546796946@nixpkgs.nixlore.dev>
+References: <299626@nixpkgs.nixlore.dev> <299626.rc1546796946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299899
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299626#discussion_r1548300526
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcd67b74f14a823a61b90ac6678218c08075f39b.
+> diff --git a/pkgs/by-name/tp/tpm2-openssl/package.nix b/pkgs/by-name/tp/tpm2-openssl/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  passthru.updateScript = gitUpdater { };
+> +
+> +  meta = with lib; {
+> +    description = "OpenSSL Provider for TPM2 integration";
+> +    homepage = "https://github.com/tpm2-software/tpm2-openssl";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ stv0g ];
+> +    platforms = [ "x86_64-linux" "aarch64-linux" ];
+
+Thanks :) Fixed in c12cd7ea273caf8fe9a3daefe7e5babf27d18e9f

@@ -1,49 +1,118 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pagefind: 1.0.4 -> 1.1.0
-Date: Tue, 02 Apr 2024 23:37:14 +0000
-Message-ID: <301087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pagefind: 1.0.4 -> 1.1.0
+Date: Tue, 02 Apr 2024 23:37:15 +0000
+Message-ID: <301087.patch.466e57cb4764@nixpkgs.nixlore.dev>
+In-Reply-To: <301087@nixpkgs.nixlore.dev>
+References: <301087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301087/commits/466e57cb4764d0863202853ad7caa5f1a18c409e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/cloudcannon/pagefind/compare/refs/tags/v1.0.4...v1.1.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/pagefind/default.nix | 31 +++++++++++++++------
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301087
-base-commit: f587c5e436a32848cb0a02fb967240de83203bc1
+diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
+index 35fe84b22729..d1ae9f68270e 100644
+--- a/pkgs/applications/misc/pagefind/default.nix
++++ b/pkgs/applications/misc/pagefind/default.nix
+@@ -14,26 +14,26 @@
+ 
+ let
+ 
+-  wasm-bindgen-84 = wasm-bindgen-cli.override {
+-    version = "0.2.84";
+-    hash = "sha256-0rK+Yx4/Jy44Fw5VwJ3tG243ZsyOIBBehYU54XP/JGk=";
+-    cargoHash = "sha256-vcpxcRlW1OKoD64owFF6mkxSqmNrvY+y3Ckn5UwEQ50=";
++  wasm-bindgen-92 = wasm-bindgen-cli.override {
++    version = "0.2.92";
++    hash = "sha256-1VwY8vQy7soKEgbki4LD+v259751kKxSxmo/gqE6yV0=";
++    cargoHash = "sha256-aACJ+lYNEU8FFBs158G1/JG8sc6Rq080PeKCMnwdpH0=";
+   };
+ 
+ in
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "pagefind";
+-  version = "1.0.4";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudcannon";
+     repo = "pagefind";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-IN+l5Wq89tjppE0xCcvczQSkJc1CLymEFeieJhvQQ54=";
++    hash = "sha256-pcgcu9zylSTjj5rxNff+afFBWVpN5sGtlpadG1wb93M=";
+   };
+ 
+-  cargoHash = "sha256-T7DBuqfpqaEmu9iItnFYsJVnEFxG1r9uXEkfqJp1mD8=";
++  cargoHash = "sha256-E4gjG5GrVWkMKgjQiAvEiSy2/tx/yHKe+5isveMZ9tU=";
+ 
+   env.npmDeps_web_js = fetchNpmDeps {
+     name = "npm-deps-web-js";
+@@ -50,6 +50,11 @@ rustPlatform.buildRustPackage rec {
+     src = "${src}/pagefind_ui/modular";
+     hash = "sha256-O0RqZUsRFtByxMQdwNGNcN38Rh+sDqqNo9YlBcrnsF4=";
+   };
++  env.cargoDeps_web = rustPlatform.fetchCargoTarball {
++    name = "cargo-deps-web";
++    src = "${src}/pagefind_web/";
++    hash = "sha256-vDkVXyDePKgYTYE5ZTLLfOHwPYfgaqP9p5/fKCQQi0g=";
++  };
+ 
+   postPatch = ''
+     # Tricky way to run npmConfigHook multiple times
+@@ -60,6 +65,11 @@ rustPlatform.buildRustPackage rec {
+       npmRoot=pagefind_ui/default npmDeps=$npmDeps_ui_default npmConfigHook
+       npmRoot=pagefind_ui/modular npmDeps=$npmDeps_ui_modular npmConfigHook
+     )
++    (
++      cd pagefind_web
++      cargoDeps=$cargoDeps_web cargoSetupPostUnpackHook
++      cargoDeps=$cargoDeps_web cargoSetupPostPatchHook
++    )
+   '';
+ 
+   nativeBuildInputs = [
+@@ -68,7 +78,7 @@ rustPlatform.buildRustPackage rec {
+     nodejs
+     rustc
+     rustc.llvmPackages.lld
+-    wasm-bindgen-84
++    wasm-bindgen-92
+     wasm-pack
+   ];
+ 
+@@ -76,22 +86,27 @@ rustPlatform.buildRustPackage rec {
+   # based on "test-and-build" in https://github.com/CloudCannon/pagefind/blob/main/.github/workflows/release.yml
+   preBuild = ''
+     export HOME=$(mktemp -d)
++
++    echo entering pagefind_web_js...
+     (
+       cd pagefind_web_js
+       npm run build-coupled
+     )
+ 
++    echo entering pagefind_web...
+     (
+       cd pagefind_web
+       export RUSTFLAGS="-C linker=lld"
+       bash ./local_build.sh
+     )
+ 
++    echo entering pagefind_ui/default...
+     (
+       cd pagefind_ui/default
+       npm run build
+     )
+ 
++    echo entering pagefind_ui/modular...
+     (
+       cd pagefind_ui/modular
+       npm run build

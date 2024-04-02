@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.anywidget: 0.9.3 -> 0.9.4
-Date: Tue, 02 Apr 2024 02:53:58 +0000
-Message-ID: <300848.patch.96a3c24cc212@nixpkgs.nixlore.dev>
-In-Reply-To: <300848@nixpkgs.nixlore.dev>
-References: <300848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] microsoft-edge: fix screen sharing on wayland
+Date: Tue, 02 Apr 2024 02:54:10 +0000
+Message-ID: <300849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300848/commits/96a3c24cc2120d5ae6aca69da57c0b384c1a5857
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300849
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anywidget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #300331.
 
-diff --git a/pkgs/development/python-modules/anywidget/default.nix b/pkgs/development/python-modules/anywidget/default.nix
-index fa5a0aa10209..9d5a5bd5214e 100644
---- a/pkgs/development/python-modules/anywidget/default.nix
-+++ b/pkgs/development/python-modules/anywidget/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "anywidget";
--  version = "0.9.3";
-+  version = "0.9.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Coae8oretZHhb1c9i5x0Sm1nVruN89kRZSEMyeLibbg=";
-+    hash = "sha256-97nCw1PohHKW2DtY6RARk1/RlMsc1s5wajuhbY3pQxo=";
-   };
- 
-   # We do not need the jupyterlab build dependency, because we do not need to
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/300849
+base-commit: f729653271b1200b8eac7ed43363e1240c431011

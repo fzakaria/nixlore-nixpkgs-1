@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "loicreynier" <loicreynier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (pkgsStatic.perl): Patch Perl to avoid duplicate symbols with musl
-Date: Tue, 02 Apr 2024 06:32:30 +0000
-Message-ID: <299623.c2031179385@nixpkgs.nixlore.dev>
-In-Reply-To: <299623@nixpkgs.nixlore.dev>
-References: <299623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-notify: init at 0-unstable-2024-03-19
+Date: Tue, 02 Apr 2024 06:52:14 +0000
+Message-ID: <299557.c2031206030@nixpkgs.nixlore.dev>
+In-Reply-To: <299557@nixpkgs.nixlore.dev>
+References: <299557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299623#issuecomment-2031179385
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299557#issuecomment-2031206030
+X-GitHub-Login: loicreynier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm getting the segfault error when running perl -V
-
-Confirmed - same thing here. `perl -v` works fine, but `perl -V` segfaults.
+Thanks for the review @Aleksanaa, learned a lot

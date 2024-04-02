@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.jax: towards fixing dependencies
-Date: Tue, 02 Apr 2024 07:06:23 +0000
-Message-ID: <297146.c2031228083@nixpkgs.nixlore.dev>
-In-Reply-To: <297146@nixpkgs.nixlore.dev>
-References: <297146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] joshuto: 0.9.6 -> 0.9.8
+Date: Tue, 02 Apr 2024 10:59:53 +0000
+Message-ID: <297246.c2031703520@nixpkgs.nixlore.dev>
+In-Reply-To: <297246@nixpkgs.nixlore.dev>
+References: <297246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297146#issuecomment-2031228083
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297246#issuecomment-2031703520
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's already an upstream PR ([google-deepmind/distrax#270](https://github.com/google-deepmind/distrax/pull/270)) that (mostly) fixes the issue.
-
-Oh cool ! I hope it will be merged soon then.
+Doesn't build, reverting.

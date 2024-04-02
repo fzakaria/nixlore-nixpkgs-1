@@ -1,39 +1,60 @@
-From: "emilylange" <git@emilylange.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.forgejo: test /api/forgejo/v1/version
-Date: Tue, 02 Apr 2024 15:09:49 +0000
-Message-ID: <300981.patch.680bc07727cc@nixpkgs.nixlore.dev>
-In-Reply-To: <300981@nixpkgs.nixlore.dev>
-References: <300981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ml-dtypes: 0.3.2 -> 0.4.0
+Date: Tue, 02 Apr 2024 15:10:40 +0000
+Message-ID: <300752.c2032319337@nixpkgs.nixlore.dev>
+In-Reply-To: <300752@nixpkgs.nixlore.dev>
+References: <300752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300981/commits/680bc07727ccc10448e4f16c8b7e61cd41c475b0
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300752#issuecomment-2032319337
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We forgot to set two version related ldflags in our packaging and this
-should prevent this from going unnoticed again.
+Result of `nixpkgs-review pr 300752` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Further details are in dab7aa20ed898ed1264edbc7f1ae241427cc3ba6.
----
- nixos/tests/forgejo.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+  20 packages marked as broken and skipped:
 
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 6acd6acb50fa..b14df0a2c74f 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -108,6 +108,12 @@ let
- 
-         assert "BEGIN PGP PUBLIC KEY BLOCK" in server.succeed("curl http://localhost:3000/api/v1/signing-key.gpg")
- 
-+        api_version = json.loads(server.succeed("curl http://localhost:3000/api/forgejo/v1/version")).get("version")
-+        assert "development" != api_version and "-gitea-" in api_version, (
-+            "/api/forgejo/v1/version should not return 'development' "
-+            + f"but should contain a gitea compatibility version string. Got '{api_version}' instead."
-+        )
-+
-         server.succeed(
-             "curl --fail http://localhost:3000/user/sign_up | grep 'Registration is disabled. "
-             + "Please contact your site administrator.'"
+- libretranslate
+- libretranslate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- tts
+- tts.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+  2 packages failed to build:
+
+- python312Packages.jax
+- python312Packages.jax.dist
+
+  14 packages built:
+
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib-bin
+- python311Packages.jaxlib-bin.dist
+- python311Packages.ml-dtypes
+- python311Packages.ml-dtypes.dist
+- python311Packages.tensorstore
+- python311Packages.tensorstore.dist
+- python312Packages.jaxlib-bin
+- python312Packages.jaxlib-bin.dist
+- python312Packages.ml-dtypes
+- python312Packages.ml-dtypes.dist
+- python312Packages.tensorstore
+- python312Packages.tensorstore.dist

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mapcidr: 1.1.16 -> 1.1.34
-Date: Tue, 02 Apr 2024 13:28:33 +0000
-Message-ID: <300936.merged.1712064513@nixpkgs.nixlore.dev>
-In-Reply-To: <300936@nixpkgs.nixlore.dev>
-References: <300936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fantomas: 6.3.0 -> 6.3.1
+Date: Tue, 02 Apr 2024 13:29:47 +0000
+Message-ID: <300919.r1973827577@nixpkgs.nixlore.dev>
+In-Reply-To: <300919@nixpkgs.nixlore.dev>
+References: <300919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300919#pullrequestreview-1973827577
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd64cf831c13db30823b988494ba954c56488e7e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

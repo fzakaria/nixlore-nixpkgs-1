@@ -1,17 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Cloudef" <Cloudef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv: default fixupPhase bails if setuid files got installed
-Date: Tue, 02 Apr 2024 04:42:54 +0000
-Message-ID: <300635.c2031073804@nixpkgs.nixlore.dev>
-In-Reply-To: <300635@nixpkgs.nixlore.dev>
-References: <300635@nixpkgs.nixlore.dev>
+Subject: Re: Bluetooth is broken after update
+Date: Tue, 02 Apr 2024 04:46:52 +0000
+Message-ID: <300737.c2031076529@nixpkgs.nixlore.dev>
+In-Reply-To: <300737@nixpkgs.nixlore.dev>
+References: <300737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300635#issuecomment-2031073804
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300737#issuecomment-2031076529
+X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me copy from _stdenv_ chat:
-> With kernel ≥6.6 and glibc 2.39, lxc's install phase uses fchmodat2, which slips through https://github.com/NixOS/nix/blob/9b88e5284608116b7db0dbd3d5dd7a33b90d52d7/src/libstore/build/local-derivation-goal.cc#L1650-L1663. The fixupPhase then uses fchmodat, which fails.
-With older kernel or glibc, setting the suid bit fails in the install phase, which is not treated as fatal, and then the fixup phase does not try to set it again.
+Can confirm, seems to be that old bug has resurfaced?
+https://bugzilla.kernel.org/show_bug.cgi?id=215167
+Might be a regression in linux-firmware
+
+EDIT: to restore functionality of your bluetooth, you may have to powercycle your PSU, seems like in latest kernel/firmware there is some bug that completely bricks the bluetooth until you powercycle it
+
+EDIT2: new issue here https://bugzilla.kernel.org/show_bug.cgi?id=218416

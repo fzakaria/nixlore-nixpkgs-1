@@ -1,28 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wiremock: add passthru.tests.version, use stdenvNoCC
-Date: Tue, 02 Apr 2024 12:51:30 +0000
-Message-ID: <300932.rc1547821196@nixpkgs.nixlore.dev>
-In-Reply-To: <300932.patch.114975c18c7b@nixpkgs.nixlore.dev>
-References: <300932@nixpkgs.nixlore.dev> <300932.patch.114975c18c7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-04-02
+Date: Tue, 02 Apr 2024 12:53:34 +0000
+Message-ID: <300900.merged.1712062414@nixpkgs.nixlore.dev>
+In-Reply-To: <300900@nixpkgs.nixlore.dev>
+References: <300900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300932#discussion_r1547821196
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300900
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wiremock/package.nix b/pkgs/by-name/wi/wiremock/package.nix
-> @@ -15,25 +23,31 @@ stdenv.mkDerivation rec {
->  
->    installPhase = ''
->      mkdir -p "$out"/{share/wiremock,bin}
-> -    cp ${src} "$out/share/wiremock/wiremock.jar"
-> +    cp ${finalAttrs.src} "$out/share/wiremock/wiremock.jar"
->  
-> -    makeWrapper ${jre}/bin/java $out/bin/${pname} \
-> +    makeWrapper ${jre}/bin/java $out/bin/${finalAttrs.pname} \
-
-```suggestion
-    makeWrapper ${jre}/bin/java $out/bin/${finalAttrs.meta.mainProgram} \
-```
+Merged into master as ba7745c4dedffc049fda04d1dd1a074fc1e9df2d.

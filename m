@@ -1,83 +1,69 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.zigpy: 0.63.4 -> 0.63.5
-Date: Tue, 02 Apr 2024 18:18:47 +0000
-Message-ID: <301016.patch.6c096a6701d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.zigpy: refactor
+Date: Tue, 02 Apr 2024 18:18:48 +0000
+Message-ID: <301016.patch.ef4a1c701e8d@nixpkgs.nixlore.dev>
 In-Reply-To: <301016@nixpkgs.nixlore.dev>
 References: <301016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301016/commits/6c096a6701d0105dc3d0d8594df3411b789d1816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301016/commits/ef4a1c701e8de4a4ca0be1622a17c40d36b42bfd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zigpy/zigpy/releases/tag/0.63.5
 ---
- .../python-modules/zigpy/default.nix          | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/zigpy/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 2b7060ddc223..d0c10530f0d9 100644
+index d0c10530f0d9..0a32dea6649a 100644
 --- a/pkgs/development/python-modules/zigpy/default.nix
 +++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -7,6 +7,7 @@
+@@ -1,12 +1,15 @@
+ { lib
+ , aiohttp
+-, aiosqlite
+ , aioresponses
++, aiosqlite
++, async-timeout
++, attrs
+ , buildPythonPackage
+ , crccheck
  , cryptography
- , freezegun
+-, freezegun
  , fetchFromGitHub
-+, jsonschema
++, freezegun
++, importlib-resources
+ , jsonschema
  , pycryptodome
  , pyserial-asyncio
- , pytest-asyncio
-@@ -19,7 +20,7 @@
+@@ -15,6 +18,7 @@
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools
++, typing-extensions
+ , voluptuous
+ }:
  
- buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.63.4";
-+  version = "0.63.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,24 +29,25 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zigpy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-0wenUUkhgodsBID+ZT9JRoJeGDTqAChAIpj+9/Q3FMM=";
-+    hash = "sha256-iZxHXxheyoA5vo0Pxojs7QE8rSyTpsYpJ6/OzDSZJ20=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace '"setuptools-git-versioning<2"' "" \
--      --replace 'dynamic = ["version"]' 'version = "${version}"'
-+      --replace-fail '"setuptools-git-versioning<2"' "" \
-+      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
+@@ -43,14 +47,20 @@ buildPythonPackage rec {
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
+   dependencies = [
++    attrs
      aiohttp
      aiosqlite
      crccheck
      cryptography
-+    jsonschema
+     jsonschema
      pyserial-asyncio
++    typing-extensions
      pycryptodome
      voluptuous
-@@ -66,6 +68,11 @@ buildPythonPackage rec {
-     "test_periodic_scan_priority"
++  ] ++ lib.optionals (pythonOlder "3.9") [
++    importlib-resources
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    async-timeout
    ];
  
-+  disabledTestPaths = [
-+    # Tests require network access
-+    "tests/ota/test_ota_providers.py"
-+  ];
-+
-   pythonImportsCheck = [
-     "zigpy.application"
-     "zigpy.config"
+   nativeCheckInputs = [

@@ -1,55 +1,92 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] puddletag: fix for pyparsing 3.1.2
-Date: Tue, 02 Apr 2024 07:36:53 +0000
-Message-ID: <300887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] puddletag: fix for pyparsing 3.1.2
+Date: Tue, 02 Apr 2024 07:36:54 +0000
+Message-ID: <300887.patch.cf17476c02dd@nixpkgs.nixlore.dev>
+In-Reply-To: <300887@nixpkgs.nixlore.dev>
+References: <300887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300887/commits/cf17476c02dd792383b47ed0a426b21c23126f8f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Make it work with pyparsing 3.1.2 ref https://github.com/puddletag/puddletag/issues/884
-
-Also:
-
-1. do not double-wrap
-2. prep for qt6
-3. remove outdated comments
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/puddletag/default.nix | 35 ++++++++++---------
+ 1 file changed, 19 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300887
-base-commit: d4b40706f6b0c2d64b8e2401fb34784d9ea5aeb7
+diff --git a/pkgs/applications/audio/puddletag/default.nix b/pkgs/applications/audio/puddletag/default.nix
+index ddeee09d829d..3b6e215d2ffb 100644
+--- a/pkgs/applications/audio/puddletag/default.nix
++++ b/pkgs/applications/audio/puddletag/default.nix
+@@ -1,24 +1,12 @@
+ { lib
+ , fetchFromGitHub
++, fetchurl
+ , python3
++, qtbase
++, qtwayland
+ , wrapQtAppsHook
+ }:
+ 
+-# As of 2.1, puddletag has started pinning versions of all dependencies that it
+-# was built against which is an issue as the chances of us having the exact same
+-# versions in nixpkgs are slim to none.
+-#
+-# There is a difference between explicit and implicit version requirements and
+-# we should be able to safely ignore the latter. Therefore use requirements.in
+-# which contains just the explicit version dependencies instead of
+-# requirements.txt.
+-#
+-# Additionally, we do need to override some of the explicit requirements through
+-# `overrideVersions`. While we technically run the risk of breaking something by
+-# ignoring the pinned versions, it's just something we will have to accept
+-# unless we want to vendor those versions.
+-
+-
+ python3.pkgs.buildPythonApplication rec {
+   pname = "puddletag";
+   version = "2.3.0";
+@@ -31,6 +19,14 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-oScT8YcQoDf2qZ+J7xKm22Sbfym3tkVUrWT5D2LU5e8=";
+   };
+ 
++  patches = [
++    (fetchurl {
++      url = "https://github.com/puddletag/puddletag/commit/54074824adb05da42c03d7adfbba94d8e24982f0.patch";
++      hash = "sha256-DkgaFWgp2m2bRuhdXhHW+nxV/2GaCgeRNdwLMYAkcYQ=";
++      name = "fix_for_pyparsing_3_1_2.patch";
++    })
++  ];
++
+   pythonRelaxDeps = true;
+ 
+   pythonRemoveDeps = [
+@@ -43,6 +39,11 @@ python3.pkgs.buildPythonApplication rec {
+       --replace share/pixmaps share/icons
+   '';
+ 
++  buildInputs = [
++    qtbase
++    qtwayland
++  ];
++
+   nativeBuildInputs = [
+     python3.pkgs.pythonRelaxDepsHook
+     wrapQtAppsHook
+@@ -63,11 +64,13 @@ python3.pkgs.buildPythonApplication rec {
+   # the file should be executable but it isn't so our wrapper doesn't run
+   preFixup = ''
+     chmod 555 $out/bin/puddletag
+-    wrapQtApp $out/bin/puddletag
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+   '';
+ 
+   doCheck = false; # there are no tests
+ 
++  dontWrapQtApps = true; # to avoid double-wrapping
++
+   dontStrip = true; # we are not generating any binaries
+ 
+   meta = with lib; {

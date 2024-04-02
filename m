@@ -1,17 +1,19 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ngx is broken with uvicorn >0.25
-Date: Tue, 02 Apr 2024 03:13:13 +0000
-Message-ID: <298719.c2030997013@nixpkgs.nixlore.dev>
-In-Reply-To: <298719@nixpkgs.nixlore.dev>
-References: <298719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knossosnet: 1.0.0 -> 1.1.0
+Date: Tue, 02 Apr 2024 03:31:15 +0000
+Message-ID: <298778.c2031008622@nixpkgs.nixlore.dev>
+In-Reply-To: <298778@nixpkgs.nixlore.dev>
+References: <298778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298719#issuecomment-2030997013
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298778#issuecomment-2031008622
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it sounded like setting some environment variables also fixes this
+Result of `nixpkgs-review pr 298778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As best as I can tell, what happened is that Uvicorn now prefixes all requests made to Paperless with the `PAPERLESS_FORCE_SCRIPT_NAME` (previously, `/paperless/blahblah` would be rewritten to `/blahblah` but now it's not), this rewriting is now supposed to be done on Paperless's end (for spec reasons I guess). Which means that you can't fix this with an environment variable, and they are going to be pinning Uvicorn to 0.25 until they do a (potentially) sizeable rewrite.
+  1 package built:
+
+- knossosnet

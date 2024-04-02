@@ -1,30 +1,58 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvme-cli: remove unused input
-Date: Tue, 02 Apr 2024 14:13:59 +0000
-Message-ID: <300967.patch.eab4597d53e1@nixpkgs.nixlore.dev>
-In-Reply-To: <300967@nixpkgs.nixlore.dev>
-References: <300967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ml-dtypes: 0.3.2 -> 0.4.0
+Date: Tue, 02 Apr 2024 14:14:32 +0000
+Message-ID: <300752.c2032162107@nixpkgs.nixlore.dev>
+In-Reply-To: <300752@nixpkgs.nixlore.dev>
+References: <300752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300967/commits/eab4597d53e18728f20801813be7f49013fb16c2
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300752#issuecomment-2032162107
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvme-cli/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 300752` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
-index b7e94d3938aa..d909e331871b 100644
---- a/pkgs/os-specific/linux/nvme-cli/default.nix
-+++ b/pkgs/os-specific/linux/nvme-cli/default.nix
-@@ -4,7 +4,6 @@
- , libnvme
- , json_c
- , zlib
--, libhugetlbfs
- , python3Packages
- }:
- 
+  6 packages marked as broken and skipped:
+
+- libretranslate
+- libretranslate.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- tts
+- tts.dist
+
+  24 packages failed to build:
+
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib-bin
+- python311Packages.jaxlib-bin.dist
+- python311Packages.tensorflow-bin
+- python311Packages.tensorflow-bin.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python312Packages.jax
+- python312Packages.jax.dist
+- python312Packages.jaxlib-bin
+- python312Packages.jaxlib-bin.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+  4 packages built:
+
+- python311Packages.ml-dtypes
+- python311Packages.ml-dtypes.dist
+- python312Packages.ml-dtypes
+- python312Packages.ml-dtypes.dist

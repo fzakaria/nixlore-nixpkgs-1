@@ -1,50 +1,36 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bat: skip `file_with_invalid_utf8_filename` test
-Date: Tue, 02 Apr 2024 04:31:29 +0000
-Message-ID: <300864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bat: skip file_with_invalid_utf8_filename test
+Date: Tue, 02 Apr 2024 04:31:30 +0000
+Message-ID: <300864.patch.47d9ce462b04@nixpkgs.nixlore.dev>
+In-Reply-To: <300864@nixpkgs.nixlore.dev>
+References: <300864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300864/commits/47d9ce462b048f33db553f77ebfd2750c18a9d49
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This test tries to create a temporary file with a filename that contains invalid UTF-8 bytes, which may fail if `TMPDIR` is located on a filesystem that performs UTF-8 validation (such as ZFS with `utf8only=on`).
+This test tries to create a temporary file with a filename that contains
+invalid UTF-8 bytes, which may fail if TMPDIR is located on a filesystem
+that performs UTF-8 validation (such as ZFS with utf8only=on).
 
 Resolves https://github.com/NixOS/nixpkgs/issues/269631.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/bat/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/300864
-base-commit: 1ae6aeea7e88eab57da93502290db358dc312e02
+diff --git a/pkgs/by-name/ba/bat/package.nix b/pkgs/by-name/ba/bat/package.nix
+index 29de95279e28..3d91608c3246 100644
+--- a/pkgs/by-name/ba/bat/package.nix
++++ b/pkgs/by-name/ba/bat/package.nix
+@@ -52,6 +52,8 @@ rustPlatform.buildRustPackage rec {
+     "--skip=pager_more"
+     "--skip=pager_most"
+     "--skip=pager_overwrite"
++    # Fails if the filesystem performs UTF-8 validation (such as ZFS with utf8only=on)
++    "--skip=file_with_invalid_utf8_filename"
+   ];
+ 
+   doInstallCheck = true;

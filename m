@@ -1,33 +1,15 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdadm: update homepage
-Date: Tue, 02 Apr 2024 21:53:03 +0000
-Message-ID: <301063.patch.543d39e05790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdadm: update homepage
+Date: Tue, 02 Apr 2024 21:53:25 +0000
+Message-ID: <301063.c2033169169@nixpkgs.nixlore.dev>
 In-Reply-To: <301063@nixpkgs.nixlore.dev>
 References: <301063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301063/commits/543d39e0579075f1fa193b5c0353983b474bb73c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301063#issuecomment-2033169169
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neil Brown's website returns an internal error, and has been stating
-that he is no longer involved in maintaining mdadm: https://web.archive.org/web/20211120095829/http://neil.brown.name/blog/mdadm
----
- pkgs/os-specific/linux/mdadm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/mdadm/default.nix b/pkgs/os-specific/linux/mdadm/default.nix
-index 7f2195529c6c..14a3589aff33 100644
---- a/pkgs/os-specific/linux/mdadm/default.nix
-+++ b/pkgs/os-specific/linux/mdadm/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Programs for managing RAID arrays under Linux";
--    homepage = "http://neil.brown.name/blog/mdadm";
-+    homepage = "https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git";
-     license = licenses.gpl2;
-     mainProgram = "mdadm";
-     maintainers = with maintainers; [ ekleog ];
+@ofborg test installer.swraid

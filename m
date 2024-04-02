@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Avoid top-level `with ...;` in `nixos/doc/`
-Date: Tue, 02 Apr 2024 00:19:03 +0000
-Message-ID: <299650.rc1546993083@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 00:19:07 +0000
+Message-ID: <299650.rc1546993134@nixpkgs.nixlore.dev>
 In-Reply-To: <299650.rc1546986554@nixpkgs.nixlore.dev>
 References: <299650@nixpkgs.nixlore.dev> <299650.rc1546986554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1546993083
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1546993134
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >                  outPath = guard "\${${wholeName}}";
 > -                drvPath = guard drvPath;
 
-I'd be glad to, but I don't understand how it's a bug if the code wasn't ever evaluated in the first place. Doesn't that just meet the definition of dead code?
-
-Definitely this code meant to do something, and I'd be happy to help make it do whatever it was meant to do.
+I was writing the suggestion! :) Couldn't suggest a fix here because GH doesn't like suggestion on removed lines. Here it is: https://github.com/NixOS/nixpkgs/pull/299650#discussion_r1546992510

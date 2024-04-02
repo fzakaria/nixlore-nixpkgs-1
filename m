@@ -1,34 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
-Date: Tue, 02 Apr 2024 14:39:47 +0000
-Message-ID: <300402.rc1548025435@nixpkgs.nixlore.dev>
-In-Reply-To: <300402.rc1546993345@nixpkgs.nixlore.dev>
-References: <300402@nixpkgs.nixlore.dev> <300402.rc1546993345@nixpkgs.nixlore.dev>
+Subject: Re: jotta-cli: missing run_jottad command
+Date: Tue, 02 Apr 2024 14:46:35 +0000
+Message-ID: <300063.c2032248867@nixpkgs.nixlore.dev>
+In-Reply-To: <300063@nixpkgs.nixlore.dev>
+References: <300063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#discussion_r1548025435
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300063#issuecomment-2032248867
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in b/pkgs/games/dwarf-fortress/wrapper/dwarf-fortress-init.in
-> @@ -30,16 +38,19 @@ forcecopy_path() {
-> [...]
-> -for i in data/init/* data/!(init|index|announcement) raw; do
-> -  update_path "$i"
-> +for path in libfmod_plugin.so libsdl_mixer_plugin.so data/init/* data/!(init|index|announcement) raw libs dwarfort; do
-> +  if [ -e "$path" ]; then
-> +    update_path "$path"
-> +  else
-> +    cleanup_path "$path"
-> +  fi
+`run_jottad` is bundled with the AUR, Debian and RPM releases. Looks like it sets up a `systemd` service that runs `jottad`. For Nix, we should consider declaring a similar service in a NixOS or Home Manager module instead.
 
-The default:
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/300402
-
-1 package failed to build:
-dwarf-fortress
-```
+I can look into this, but should mention that I'm no longer using `jotta-cli`. Ideally, someone who needs and uses such a service should maintain it (and the package). So if anyone else wants to take a stab at this, please do :)

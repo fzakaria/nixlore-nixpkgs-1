@@ -1,15 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.anywidget: 0.9.3 -> 0.9.4
-Date: Tue, 02 Apr 2024 13:55:22 +0000
-Message-ID: <300795.merged.1712066122@nixpkgs.nixlore.dev>
-In-Reply-To: <300795@nixpkgs.nixlore.dev>
-References: <300795@nixpkgs.nixlore.dev>
+Subject: Re: `bruno` does not start correctly on nixos-23.11
+Date: Tue, 02 Apr 2024 13:56:38 +0000
+Message-ID: <300885.c2032115447@nixpkgs.nixlore.dev>
+In-Reply-To: <300885@nixpkgs.nixlore.dev>
+References: <300885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300795
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300885#issuecomment-2032115447
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 573b8f7856674932e698b1a20ee36e0879865cac.
+Does it replicate on unstable?
+```
+nix shell nixpkgs/nixos-unstable#bruno
+```
+
+My hypothesis is that's a issue with Electron

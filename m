@@ -1,35 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kid3: build with qt6 and KDE support
-Date: Tue, 02 Apr 2024 09:58:33 +0000
-Message-ID: <300720.rc1547535403@nixpkgs.nixlore.dev>
-In-Reply-To: <300720.rc1546663882@nixpkgs.nixlore.dev>
-References: <300720@nixpkgs.nixlore.dev> <300720.rc1546663882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.stack-data: 0.2.0 -> 0.6.3
+Date: Tue, 02 Apr 2024 09:59:30 +0000
+Message-ID: <300816.rc1547536879@nixpkgs.nixlore.dev>
+In-Reply-To: <300816.rc1547499063@nixpkgs.nixlore.dev>
+References: <300816@nixpkgs.nixlore.dev> <300816.rc1547499063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300720#discussion_r1547535403
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300816#discussion_r1547536879
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -32484,7 +32484,9 @@ with pkgs;
->  
->    khard = callPackage ../applications/misc/khard { };
->  
-> -  kid3 = libsForQt5.callPackage ../applications/audio/kid3 { };
-> +  kid3 = qt6Packages.callPackage ../applications/audio/kid3 { };
+> diff --git a/pkgs/development/python-modules/stack-data/default.nix b/pkgs/development/python-modules/stack-data/default.nix
+> @@ -1,55 +1,43 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    python3.pkgs.setuptools
+> +    python3.pkgs.setuptools-scm
+> +    python3.pkgs.wheel
+> +  ];
 > +
-> +  kid3-qt = qt6Packages.callPackage ../applications/audio/kid3 { withKDE = false; };
+> +  nativeCheckInputs = with pythonPackages; [
+> +    cython_3
 
-I get your point, it's just that the names typically show what is included in case of multiple variations and typically not what is *not* included.
-
-`kid3` also has a cli option, so if we wanted to make it *really* obvious, we could do 3:
-
-```
-kid3-cli
-kid3-kde
-kid3-qt
-```
-
-And then do `kid3 = kid3-kde`;
+I've checked and it's only a build requirement for tests :)

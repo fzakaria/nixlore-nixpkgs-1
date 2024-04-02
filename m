@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: support v29 binary option
-Date: Tue, 02 Apr 2024 11:09:08 +0000
-Message-ID: <296218.c2031721233@nixpkgs.nixlore.dev>
-In-Reply-To: <296218@nixpkgs.nixlore.dev>
-References: <296218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.57.1 -> 2.57.2
+Date: Tue, 02 Apr 2024 15:52:37 +0000
+Message-ID: <296252.c2032434861@nixpkgs.nixlore.dev>
+In-Reply-To: <296252@nixpkgs.nixlore.dev>
+References: <296252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296218#issuecomment-2031721233
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296252#issuecomment-2032434861
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-296218-to-release-23.11 origin/release-23.11
-cd .worktree/backport-296218-to-release-23.11
-git switch --create backport-296218-to-release-23.11
-git cherry-pick -x 9582ebf3c48c740544e42fceac71c2af10838a13
-```
+Not sure how I missed the actual diff, but we landed 2.57.92 (i.e. beta for 2.58) and not 2.57.2 :woman_facepalming:

@@ -1,36 +1,34 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Shekesh" <Shekesh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.ring-doorbell: refactor
-Date: Tue, 02 Apr 2024 15:26:24 +0000
-Message-ID: <300985.patch.3ac82e63a79f@nixpkgs.nixlore.dev>
-In-Reply-To: <300985@nixpkgs.nixlore.dev>
-References: <300985@nixpkgs.nixlore.dev>
+Subject: Package request: Corel AfterShot Pro
+Date: Tue, 02 Apr 2024 15:31:01 +0000
+Message-ID: <300986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300985/commits/3ac82e63a79f1accbc7104c42a821a19239817b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300986
+X-GitHub-Login: Shekesh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ring-doorbell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
-index 985c95b9f652..a52f6e0a9145 100644
---- a/pkgs/development/python-modules/ring-doorbell/default.nix
-+++ b/pkgs/development/python-modules/ring-doorbell/default.nix
-@@ -29,11 +29,11 @@ buildPythonPackage rec {
-     hash = "sha256-FUPXia4lCDJDbzEzuewa5ShiIm0EvOrDE8GGZxYWvhk=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     asyncclick
-     oauthlib
-     pytz
+Corel AfterShot Pro is a fast, flexible non-destructive photo editing and management software that offers RAW processing, photo management, and advanced editing capabilities. It's designed for photographers seeking a more streamlined and efficient way to edit their photos without compromising on quality.
+
+While Corel AfterShot Pro is proprietary software, having a Nix package would simplify the installation process for NixOS users significantly. It would provide an alternative to open-source and free software enthusiasts who need professional-grade photo editing tools but prefer to manage their software through Nix. 
+
+**Metadata**
+
+* homepage URL: [https://www.aftershotpro.com/en/free-trials/](https://www.aftershotpro.com/en/free-trials/)
+* source URL: closed source
+* license: proprietary software [EULA](https://www.corel.com/en/eula/)
+* platforms: linux (fedora, ubuntu), windows, macos
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/300986

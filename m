@@ -1,13 +1,13 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixosTests.networking: refactor and add NetworkManager support
-Date: Tue, 02 Apr 2024 00:12:15 +0000
-Message-ID: <292472.rc1546989126@nixpkgs.nixlore.dev>
+Date: Tue, 02 Apr 2024 00:21:03 +0000
+Message-ID: <292472.rc1546994061@nixpkgs.nixlore.dev>
 In-Reply-To: <292472.rc1545491376@nixpkgs.nixlore.dev>
 References: <292472@nixpkgs.nixlore.dev> <292472.rc1545491376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1546989126
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292472#discussion_r1546994061
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -        type = types.lines;
 > -        default = "";
 
-it would be possible to say, have extraConfig that gets smacked on the very end of the file, which is what `nix.settings` did, in spite of having structured config as the primary method, to allow for migration. Personally I am fine either way, the only real argument to not breaking it immediately and hard is to give time to migrate (especially for any downstream modules that need to be cross compatible across NixOS versions), but I don't think this is terrifically critical.
+Agreed + parsing a ini and converting it to nix is fairly trivial for any usecase where the config is more then like 5 lines, I basically automated that in https://github.com/Janik-Haag/nm2nix/pull/6

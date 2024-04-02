@@ -1,15 +1,15 @@
-From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swiftpm
-Date: Thu, 28 Mar 2024 14:13:57 +0000
-Message-ID: <273020.closed.1711635237@nixpkgs.nixlore.dev>
-In-Reply-To: <273020@nixpkgs.nixlore.dev>
-References: <273020@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Swift-MesonLSP
+Date: Tue, 02 Apr 2024 14:44:01 +0000
+Message-ID: <273008.c2032234780@nixpkgs.nixlore.dev>
+In-Reply-To: <273008@nixpkgs.nixlore.dev>
+References: <273008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273020
-X-GitHub-Login: itsvic-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273008#issuecomment-2032234780
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/JCWasmx86/mesonlsp has refactor this project from swift to c++. So the title of this issue should be updated, IMO.

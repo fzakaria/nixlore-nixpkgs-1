@@ -1,24 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "j4m3s-s" <j4m3s-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.2.1 -> 2.2.2
-Date: Tue, 02 Apr 2024 12:14:37 +0000
-Message-ID: <299607.c2031883313@nixpkgs.nixlore.dev>
-In-Reply-To: <299607@nixpkgs.nixlore.dev>
-References: <299607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oapi-codegen: 1.13.4 -> 2.1.0
+Date: Tue, 02 Apr 2024 12:15:59 +0000
+Message-ID: <299788.c2031885843@nixpkgs.nixlore.dev>
+In-Reply-To: <299788@nixpkgs.nixlore.dev>
+References: <299788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299607#issuecomment-2031883313
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299788#issuecomment-2031885843
+X-GitHub-Login: j4m3s-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm
+Result of `nixpkgs-review pr 299788` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Already failing 
+  1 package built:
 
-> Hm
-
-No worry, I was able to build it just fine (wasting a GWh of power).
-```
-/nix/store/k0dpadjad2p54h98rvl5lsxs62s2f3vg-python3.12-torch-2.2.2
-```
+- oapi-codegen

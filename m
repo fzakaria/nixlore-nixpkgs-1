@@ -1,52 +1,168 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.universal-silabs-flasher: refactor
-Date: Tue, 02 Apr 2024 18:18:51 +0000
-Message-ID: <301016.patch.7f45f5a989fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python311Packages.zha: init at 0.0.5
+Date: Tue, 02 Apr 2024 18:18:52 +0000
+Message-ID: <301016.patch.9428d721f612@nixpkgs.nixlore.dev>
 In-Reply-To: <301016@nixpkgs.nixlore.dev>
 References: <301016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301016/commits/7f45f5a989fb1e7ceff24d8742c5a78d89d4b6d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301016/commits/9428d721f6128ef34b3aade2d98a77c20d988f41
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix version (was not picked up proberly)
-  Unpacking to: unpacked/universal_silabs_flasher-0.0.1...OK
----
- .../universal-silabs-flasher/default.nix              | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Zigbee Home Automation
 
-diff --git a/pkgs/development/python-modules/universal-silabs-flasher/default.nix b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-index 8c73bc5205ef..bfc6bb97aab4 100644
---- a/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-+++ b/pkgs/development/python-modules/universal-silabs-flasher/default.nix
-@@ -6,7 +6,6 @@
- 
- # build-system
- , setuptools
--, setuptools-git-versioning
- 
- # dependencies
- , async-timeout
-@@ -37,10 +36,18 @@ buildPythonPackage rec {
-     hash = "sha256-VoO9B27CNY2Cnt/Q2HsU6DVYkukQMgbIHc6xqfN0P7w=";
-   };
- 
+https://github.com/zigpy/zha
+---
+ .../python-modules/zha/default.nix            | 126 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 128 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zha/default.nix
+
+diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
+new file mode 100644
+index 000000000000..6e749edb9f25
+--- /dev/null
++++ b/pkgs/development/python-modules/zha/default.nix
+@@ -0,0 +1,126 @@
++{ lib
++, awesomeversion
++, bellows
++, buildPythonPackage
++, fetchFromGitHub
++, pyserial
++, pyserial-asyncio
++, pyserial-asyncio-fast
++, pytest-asyncio
++, pytest-timeout
++, pytest-xdist
++, pytestCheckHook
++, python-slugify
++, pythonOlder
++, pythonRelaxDepsHook
++, setuptools
++, universal-silabs-flasher
++, wheel
++, zha-quirks
++, zigpy
++, zigpy-deconz
++, zigpy-xbee
++, zigpy-zigate
++, zigpy-znp
++}:
++
++buildPythonPackage rec {
++  pname = "zha";
++  version = "0.0.5";
++  pyproject = true;
++
++  disabled = pythonOlder "3.12";
++
++  src = fetchFromGitHub {
++    owner = "zigpy";
++    repo = "zha";
++    rev = "refs/tags/${version}";
++    hash = "sha256-47dlWMzY1vPmHIDCy8a0xzk2G+OPq6vEK5OpP1c8vw4=";
++  };
++
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
 +      --replace-fail '"setuptools-git-versioning<2"' "" \
 +      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
 +  '';
 +
-   nativeBuildInputs = [
-     pythonRelaxDepsHook
++  pythonRelaxDeps = [
++    "universal-silabs-flasher"
++    "zha-quirks"
++  ];
++
++
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
 +  ];
 +
 +  build-system = [
-     setuptools
--    setuptools-git-versioning
-   ];
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    awesomeversion
++    bellows
++    pyserial
++    pyserial-asyncio
++    pyserial-asyncio-fast
++    python-slugify
++    universal-silabs-flasher
++    zha-quirks
++    zigpy
++    zigpy-deconz
++    zigpy-xbee
++    zigpy-zigate
++    zigpy-znp
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-timeout
++    pytest-xdist
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "zha"
++  ];
++
++  disabledTests = [
++    # Tests are long-running and often keep hanging
++    "test_check_available_no_basic_cluster_handler"
++    "test_check_available_success"
++    "test_check_available_unsuccessful"
++    "test_device_counter_sensors"
++    "test_device_tracker"
++    "test_elec_measurement_sensor_polling"
++    "test_electrical_measurement_init"
++    "test_group_member_assume_state"
++    "test_light_refresh"
++    "test_light"
++    "test_light"
++    "test_light"
++    "test_pollers_skip"
++    "test_sinope_time"
++    "test_siren_timed_off"
++    "test_zha_group_light_entity"
++  ];
++
++  disabledTestPaths = [
++    "tests/test_cluster_handlers.py"
++  ];
++
++  pytestFlagsArray = [
++    "-v"
++    "--timeout=5"
++  ];
++
++  meta = with lib; {
++    description = "Zigbee Home Automation";
++    homepage = "https://github.com/zigpy/zha";
++    changelog = "https://github.com/zigpy/zha/releases/tag/${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad629d03a366..baef911091ed 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17068,6 +17068,8 @@ self: super: with self; {
  
-   pythonRelaxDeps = [
+   zfec = callPackage ../development/python-modules/zfec { };
+ 
++  zha = callPackage ../development/python-modules/zha { };
++
+   zha-quirks = callPackage ../development/python-modules/zha-quirks { };
+ 
+   ziafont = callPackage ../development/python-modules/ziafont { };

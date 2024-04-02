@@ -1,69 +1,35 @@
-From: "Yaya" <github@uwu.is>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/gitlab: Add option sidekiq.concurrency.
-Date: Tue, 02 Apr 2024 05:30:43 +0000
-Message-ID: <300871.patch.f1b40c5a8d6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/gitlab: reduce memory usage
+Date: Tue, 02 Apr 2024 05:30:44 +0000
+Message-ID: <300871.patch.968876b440ae@nixpkgs.nixlore.dev>
 In-Reply-To: <300871@nixpkgs.nixlore.dev>
 References: <300871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300871/commits/f1b40c5a8d6fe4803cfbfc78cb83614949bc590b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300871/commits/968876b440aef97ebd0ece876e0169bf8a7ede76
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds an option to configure the amount of threads to use
-with sidekiq-cluster. The GitLab default is currently set to 20 threads. In
-space constrained environments this may become a problem with running
-out of memory as a result.
-
-(cherry picked from commit d16896d829e4d55da74fa75def8d817fd464ec17)
+Co-Authored-By: Yaya <github@uwu.is>
+(cherry picked from commit 718026ea6d9a7fa7e17590204c71eb4bd162b5d2)
 ---
- nixos/modules/services/misc/gitlab.nix | 27 ++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ nixos/tests/gitlab.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 7cf8929c019e..aeae7b18515d 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -925,6 +925,16 @@ in {
-         '';
-       };
- 
-+      sidekiq.concurrency = mkOption {
-+        type = with types; nullOr int;
-+        default = null;
-+        description = lib.mdDoc ''
-+          How many processor threads to use for processing sidekiq background job queues. When null, the GitLab default is used.
+diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
+index c4d69a56c93a..52fe588930df 100644
+--- a/nixos/tests/gitlab.nix
++++ b/nixos/tests/gitlab.nix
+@@ -89,6 +89,10 @@ in {
+           dbFile = pkgs.writeText "dbsecret" "we2quaeZ";
+           jwsFile = pkgs.runCommand "oidcKeyBase" {} "${pkgs.openssl}/bin/openssl genrsa 2048 > $out";
+         };
 +
-+          See <https://docs.gitlab.com/ee/administration/sidekiq/extra_sidekiq_processes.html#manage-thread-counts-explicitly> for details.
-+        '';
-+      };
-+
-       sidekiq.memoryKiller.enable = mkOption {
-         type = types.bool;
-         default = true;
-@@ -1478,12 +1488,17 @@ in {
-         TimeoutSec = "infinity";
-         Restart = "always";
-         WorkingDirectory = "${cfg.packages.gitlab}/share/gitlab";
--        ExecStart = utils.escapeSystemdExecArgs [
--          "${cfg.packages.gitlab}/share/gitlab/bin/sidekiq-cluster"
--          "-e" "production"
--          "-r" "."
--          "*" # all queue groups
--        ];
-+        ExecStart = utils.escapeSystemdExecArgs (
-+          [
-+            "${cfg.packages.gitlab}/share/gitlab/bin/sidekiq-cluster"
-+            "*" # all queue groups
-+          ] ++ lib.optionals (cfg.sidekiq.concurrency != null) [
-+            "--concurrency" (toString cfg.sidekiq.concurrency)
-+          ] ++ [
-+            "--environment" "production"
-+            "--require" "."
-+          ]
-+        );
++        # reduce memory usage
++        sidekiq.concurrency = 1;
++        puma.workers = 2;
        };
      };
- 
+   };

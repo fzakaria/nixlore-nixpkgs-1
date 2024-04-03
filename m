@@ -1,127 +1,49 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fzf-make: migrate to by-name
-Date: Wed, 03 Apr 2024 16:07:53 +0000
-Message-ID: <301279.patch.504bba1876fe@nixpkgs.nixlore.dev>
-In-Reply-To: <301279@nixpkgs.nixlore.dev>
-References: <301279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azuredatastudio: 1.45.0 -> 1.48.0
+Date: Wed, 03 Apr 2024 16:10:53 +0000
+Message-ID: <301280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301279/commits/504bba1876fe1e3bfada7f8d3c16c352418527aa
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301280
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fz/fzf-make/package.nix          | 40 +++++++++++++++++++
- .../tools/misc/fzf-make/default.nix           | 40 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 40 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/by-name/fz/fzf-make/package.nix
- delete mode 100644 pkgs/development/tools/misc/fzf-make/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/fz/fzf-make/package.nix b/pkgs/by-name/fz/fzf-make/package.nix
-new file mode 100644
-index 000000000000..53ffebc544e5
---- /dev/null
-+++ b/pkgs/by-name/fz/fzf-make/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, makeBinaryWrapper
-+, runtimeShell
-+, bat
-+, gnugrep
-+, gnumake
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "fzf-make";
-+  version = "0.27.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "kyu08";
-+    repo = "fzf-make";
-+    rev = "v${version}";
-+    hash = "sha256-OgvPUk5q7DB9hakZzCUM2dlXMQzE/CGpg4pMDQCk7k0=";
-+  };
-+
-+  cargoHash = "sha256-MTOafmrlaW8WNUqsG2c/WnbG9ZKbq9zdou6buB4Qo/k=";
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/fzf-make \
-+      --set SHELL ${runtimeShell} \
-+      --suffix PATH : ${lib.makeBinPath [ bat gnugrep gnumake ]}
-+  '';
-+
-+  meta = with lib; {
-+    description = "Fuzzy finder for Makefile";
-+    homepage = "https://github.com/kyu08/fzf-make";
-+    changelog = "https://github.com/kyu08/fzf-make/releases/tag/${src.rev}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ figsoda sigmanificient ];
-+    mainProgram = "fzf-make";
-+  };
-+}
-diff --git a/pkgs/development/tools/misc/fzf-make/default.nix b/pkgs/development/tools/misc/fzf-make/default.nix
-deleted file mode 100644
-index 53ffebc544e5..000000000000
---- a/pkgs/development/tools/misc/fzf-make/default.nix
-+++ /dev/null
-@@ -1,40 +0,0 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, makeBinaryWrapper
--, runtimeShell
--, bat
--, gnugrep
--, gnumake
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "fzf-make";
--  version = "0.27.0";
--
--  src = fetchFromGitHub {
--    owner = "kyu08";
--    repo = "fzf-make";
--    rev = "v${version}";
--    hash = "sha256-OgvPUk5q7DB9hakZzCUM2dlXMQzE/CGpg4pMDQCk7k0=";
--  };
--
--  cargoHash = "sha256-MTOafmrlaW8WNUqsG2c/WnbG9ZKbq9zdou6buB4Qo/k=";
--
--  nativeBuildInputs = [ makeBinaryWrapper ];
--
--  postInstall = ''
--    wrapProgram $out/bin/fzf-make \
--      --set SHELL ${runtimeShell} \
--      --suffix PATH : ${lib.makeBinPath [ bat gnugrep gnumake ]}
--  '';
--
--  meta = with lib; {
--    description = "Fuzzy finder for Makefile";
--    homepage = "https://github.com/kyu08/fzf-make";
--    changelog = "https://github.com/kyu08/fzf-make/releases/tag/${src.rev}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ figsoda sigmanificient ];
--    mainProgram = "fzf-make";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2fb5c5e564cb..c64097d17946 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18931,8 +18931,6 @@ with pkgs;
- 
-   funzzy = callPackage ../development/tools/misc/funzzy { };
- 
--  fzf-make = callPackage ../development/tools/misc/fzf-make { };
--
-   gede = libsForQt5.callPackage ../development/tools/misc/gede { };
- 
-   gdbgui = python3Packages.callPackage ../development/tools/misc/gdbgui { };
+https://learn.microsoft.com/en-us/azure-data-studio/release-notes-azure-data-studio?view=sql-server-ver16#february-2024
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301280
+base-commit: 67e2bc037137e4fdcf6b3132a4f54c165726500b

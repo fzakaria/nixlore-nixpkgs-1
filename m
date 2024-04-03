@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20240328 -> 0.10.0.20240403
-Date: Wed, 03 Apr 2024 09:36:32 +0000
-Message-ID: <301185.r1976171682@nixpkgs.nixlore.dev>
-In-Reply-To: <301185@nixpkgs.nixlore.dev>
-References: <301185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ternimal: init at 0.1.0-unstable-2017-12-31
+Date: Wed, 03 Apr 2024 09:37:46 +0000
+Message-ID: <301145.c2034058811@nixpkgs.nixlore.dev>
+In-Reply-To: <301145@nixpkgs.nixlore.dev>
+References: <301145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301185#pullrequestreview-1976171682
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301145#issuecomment-2034058811
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #301165
+I'm fine with adding the package as long as it works with the latest version of rustc.
+
+(but I won't click the merge button until everyone agrees)

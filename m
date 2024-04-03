@@ -1,19 +1,22 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frr: use `elfutils` instead of abandoned `libelf`
-Date: Wed, 03 Apr 2024 19:42:08 +0000
-Message-ID: <301296.r1977801402@nixpkgs.nixlore.dev>
-In-Reply-To: <301296@nixpkgs.nixlore.dev>
-References: <301296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fyta-cli: init at 0.3.4
+Date: Wed, 03 Apr 2024 19:42:20 +0000
+Message-ID: <301334.c2035439385@nixpkgs.nixlore.dev>
+In-Reply-To: <301334@nixpkgs.nixlore.dev>
+References: <301334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301296#pullrequestreview-1977801402
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301334#issuecomment-2035439385
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 301334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, cross compilation for aarch64 still works.
+  4 packages built:
 
-Reviewed-by: thillux <thillux@users.noreply.github.com>
+- python311Packages.fyta-cli
+- python311Packages.fyta-cli.dist
+- python312Packages.fyta-cli
+- python312Packages.fyta-cli.dist

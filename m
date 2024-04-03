@@ -1,28 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildCrystalPackage: add copyShardDeps flag
-Date: Wed, 03 Apr 2024 17:11:08 +0000
-Message-ID: <289266.rc1550141190@nixpkgs.nixlore.dev>
-In-Reply-To: <289266.patch.f2b185f85801@nixpkgs.nixlore.dev>
-References: <289266@nixpkgs.nixlore.dev> <289266.patch.f2b185f85801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] prowler: 3.12.1 -> 3.13.0, python311Packages.msgraph-sdk: init at 1.1.0
+Date: Wed, 03 Apr 2024 18:27:19 +0000
+Message-ID: <289246.c2035306965@nixpkgs.nixlore.dev>
+In-Reply-To: <289246@nixpkgs.nixlore.dev>
+References: <289246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289266#discussion_r1550141190
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289246#issuecomment-2035306965
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/build-package.nix b/pkgs/development/compilers/crystal/build-package.nix
-> @@ -79,7 +82,8 @@ stdenv.mkDerivation (mkDerivationArgs // {
->        ++ lib.optional (lockFile != null) "cp ${lockFile} ./shard.lock"
->        ++ lib.optionals (shardsFile != null) [
->          "test -e lib || mkdir lib"
-> -        "for d in ${crystalLib}/*; do ln -s $d lib/; done"
-> +        (if !copyShardDeps then "for d in ${crystalLib}/*; do ln -s $d lib/; done"
-> +          else "for d in ${crystalLib}/*; do cp -r $d/ lib/; done; chmod -R +w lib/")
+Result of `nixpkgs-review pr 289246` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-        (if copyShardDeps then "for d in ${crystalLib}/*; do cp -r $d/ lib/; done; chmod -R +w lib/"
-          else "for d in ${crystalLib}/*; do ln -s $d lib/; done")
-```
-we can make this a bit more straight forward
+  6 packages built:
+
+- prowler
+- prowler.dist
+- python311Packages.msgraph-sdk
+- python311Packages.msgraph-sdk.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist

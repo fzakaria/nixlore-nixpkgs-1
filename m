@@ -1,52 +1,59 @@
-From: "mlyxshi" <mlyxshi@users.noreply.github.com>
+From: "mlyxshi" <mlyxdev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] add systemd-resolved when `boot.initrd.systemd.network` is enabled
-Date: Wed, 03 Apr 2024 03:33:54 +0000
-Message-ID: <301142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add systemd-resolved when `boot.initrd.systemd.network` is enabled
+Date: Wed, 03 Apr 2024 03:33:55 +0000
+Message-ID: <301142.patch.4841349d1259@nixpkgs.nixlore.dev>
+In-Reply-To: <301142@nixpkgs.nixlore.dev>
+References: <301142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301142/commits/4841349d1259e5d7f216ec122425002374d23135
 X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream systemd-resolved  part  in https://github.com/ElvishJerricco/stage1-tpm-tailscale.
-@ElvishJerricco
-
-#301333
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/networkd.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301142
-base-commit: e4f8408450ee1deeed77bd89d404f68514006e42
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 9b0d750d12ce..9e7368ec4f4f 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -2976,6 +2976,7 @@ let
+         "systemd-networkd.service"
+         "systemd-networkd.socket"
+         "systemd-network-generator.service"
++        "systemd-resolved.service"
+         "network-online.target"
+         "network-pre.target"
+         "network.target"
+@@ -2985,7 +2986,9 @@ let
+         "remote-fs.target"
+       ];
+       systemd.users.systemd-network = {};
++      systemd.users.systemd-resolve = {};
+       systemd.groups.systemd-network = {};
++      systemd.groups.systemd-resolve = {};
+ 
+       systemd.contents."/etc/systemd/networkd.conf" = renderConfig cfg.config;
+ 
+@@ -2995,6 +2998,10 @@ let
+       systemd.sockets.systemd-networkd = {
+         wantedBy = [ "initrd.target" ];
+       };
++      systemd.services.systemd-resolved = {
++        wantedBy = ["initrd.target"];
++        serviceConfig.ExecStartPre = "-+/bin/ln -s /run/systemd/resolve/resolv.conf /etc/resolv.conf";
++      };
+ 
+       systemd.services.systemd-network-generator.wantedBy = [ "sysinit.target" ];
+ 
+@@ -3002,6 +3009,7 @@ let
+         "${config.boot.initrd.systemd.package}/lib/systemd/systemd-networkd"
+         "${config.boot.initrd.systemd.package}/lib/systemd/systemd-networkd-wait-online"
+         "${config.boot.initrd.systemd.package}/lib/systemd/systemd-network-generator"
++        "${config.boot.initrd.systemd.package}/lib/systemd/systemd-resolved"
+       ];
+       kernelModules = [ "af_packet" ];
+ 

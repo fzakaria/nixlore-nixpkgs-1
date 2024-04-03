@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.hbenl.vscode-test-explorer: init at 2.21.1
-Date: Wed, 03 Apr 2024 14:47:03 +0000
-Message-ID: <298390.merged.1712155623@nixpkgs.nixlore.dev>
-In-Reply-To: <298390@nixpkgs.nixlore.dev>
-References: <298390@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jedi-language-server
+Date: Wed, 03 Apr 2024 17:54:37 +0000
+Message-ID: <298110.c2035243918@nixpkgs.nixlore.dev>
+In-Reply-To: <298110@nixpkgs.nixlore.dev>
+References: <298110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298390
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298110#issuecomment-2035243918
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 707f07ea12554462de3020afd96aaee6bda4e84c.
+Excuse me for not responding to this issue quickly, I was busy.. I understand you don't experience this issue anymore, you also mentioned that upstream in https://github.com/pappasam/jedi-language-server/issues/307 .. Please close the issue downstream as well :).

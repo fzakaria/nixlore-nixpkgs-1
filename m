@@ -1,17 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.cmp_yanky: init at 2023-11-16
-Date: Wed, 03 Apr 2024 13:20:06 +0000
-Message-ID: <301231.r1976794418@nixpkgs.nixlore.dev>
-In-Reply-To: <301231@nixpkgs.nixlore.dev>
-References: <301231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koji: init at 2.2.0
+Date: Wed, 03 Apr 2024 13:21:47 +0000
+Message-ID: <301090.rc1549733166@nixpkgs.nixlore.dev>
+In-Reply-To: <301090.patch.f9f1092c7393@nixpkgs.nixlore.dev>
+References: <301090@nixpkgs.nixlore.dev> <301090.patch.f9f1092c7393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301231#pullrequestreview-1976794418
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301090#discussion_r1549733166
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ko/koji/package.nix b/pkgs/by-name/ko/koji/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    perl
+> +    udev
+> +  ];
+> +
+> +  buildInputs = [
+> +    openssl
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+For smaller closure size:
+```suggestion
+    openssl.dev 
+```

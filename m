@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: goModules using go workspaces with Go >= 1.22
-Date: Tue, 02 Apr 2024 14:25:51 +0000
-Message-ID: <299096.c2032189990@nixpkgs.nixlore.dev>
-In-Reply-To: <299096@nixpkgs.nixlore.dev>
-References: <299096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatito: init at 0.1.1
+Date: Wed, 03 Apr 2024 06:38:17 +0000
+Message-ID: <299177.merged.1712126297@nixpkgs.nixlore.dev>
+In-Reply-To: <299177@nixpkgs.nixlore.dev>
+References: <299177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299096#issuecomment-2032189990
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299177
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My concern is that we're ignoring go.work despite the upstream projects clearly intending to build with Go workspaces by providing that file.
-
-I didn't take a look at the concrete example of `talosctl`, but I wouldn't assume that a `go.work` file suggest you to build binaries in workspace mode in any case. Usually it is used to simplify editor support (and committed for easier developer setup). I'm doing the same for the multi-module repos I'm maintaining.
+Merged into master as d9e67131c2f07c11d31fa02bc52b121fe85e5498.

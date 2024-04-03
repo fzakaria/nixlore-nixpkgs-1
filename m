@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "andsild" <andsild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsign: 0.9.0 -> 0.10.1
-Date: Wed, 03 Apr 2024 14:07:29 +0000
-Message-ID: <301116.merged.1712153249@nixpkgs.nixlore.dev>
-In-Reply-To: <301116@nixpkgs.nixlore.dev>
-References: <301116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] maintainers: remove andsild
+Date: Wed, 03 Apr 2024 14:07:47 +0000
+Message-ID: <301248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301116
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301248
+X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17fa952e41c70716af8414120ae9bb40aabc379b.
+## Description of changes
+Removing myself from maintainers list and in ansicolor package, since I am no longer active
+
+## Things done
+
+- [ :heavy_check_mark: ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301248
+base-commit: 17fa952e41c70716af8414120ae9bb40aabc379b

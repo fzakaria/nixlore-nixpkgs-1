@@ -1,12 +1,12 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] electron_27: 27.3.5 -> 27.3.9
-Date: Wed, 03 Apr 2024 19:11:52 +0000
-Message-ID: <301327.patch.322d7199715f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] electron_28: 28.2.6 -> 28.2.10
+Date: Wed, 03 Apr 2024 19:11:53 +0000
+Message-ID: <301327.patch.c42fcfe2a36a@nixpkgs.nixlore.dev>
 In-Reply-To: <301327@nixpkgs.nixlore.dev>
 References: <301327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301327/commits/322d7199715f9417f89d711ba3950ec924561c35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301327/commits/c42fcfe2a36ab33463d93801397b3fd88fd4e0f6
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,39 +17,39 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 153b9b6ff164..baf61d8b97fb 100644
+index baf61d8b97fb..07aaf9631cd9 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -895,10 +895,10 @@
+@@ -3,10 +3,10 @@
          "deps": {
              "src/electron": {
                  "fetcher": "fetchFromGitHub",
--                "hash": "sha256-cklX+avErA79ib94VIhKNSyEP2k7CxlvTDGRDdPXu/w=",
-+                "hash": "sha256-/Bd91mSKGqsEThDZKnQCBSy/eWW+MnPDsPML2WafhtI=",
+-                "hash": "sha256-jvrXVi/l7KBIoHYoWhFq4Kd3nZQ9XGoKjXAHdAj3yxM=",
++                "hash": "sha256-fu2/PUgZZR8OWtD04X31RaLHkhF5QeHvtdg1UX3SoBw=",
                  "owner": "electron",
                  "repo": "electron",
--                "rev": "v27.3.5"
-+                "rev": "v27.3.9"
+-                "rev": "v28.2.6"
++                "rev": "v28.2.10"
              },
              "src": {
                  "fetcher": "fetchFromGitiles",
-@@ -1765,7 +1765,7 @@
+@@ -873,7 +873,7 @@
                  "rev": "78d3966b3c331292ea29ec38661b25df0a245948"
              }
          },
--        "version": "27.3.5",
-+        "version": "27.3.9",
-         "modules": "118",
-         "chrome": "118.0.5993.159",
-         "node": "18.17.1",
-@@ -1780,8 +1780,8 @@
+-        "version": "28.2.6",
++        "version": "28.2.10",
+         "modules": "119",
+         "chrome": "120.0.6099.291",
+         "node": "18.18.2",
+@@ -888,8 +888,8 @@
                  }
              }
          },
--        "chromium_npm_hash": "sha256-5cjqpYB45nw2gop54VP+tL7/0w63nQGfQ4x6a6KS7XQ=",
--        "electron_yarn_hash": "1yq854829a4q0yqyjyn2lq4l3amsqdhfd7fjcnc3mz8l2ci3n964"
-+        "electron_yarn_hash": "1yq854829a4q0yqyjyn2lq4l3amsqdhfd7fjcnc3mz8l2ci3n964",
-+        "chromium_npm_hash": "sha256-5cjqpYB45nw2gop54VP+tL7/0w63nQGfQ4x6a6KS7XQ="
+-        "electron_yarn_hash": "117vxam1044yy2akwjfhvb5dpfnv667pwbg92ac43551xfn0slcg",
+-        "chromium_npm_hash": "sha256-zexxXAAJDnhMmh7HfBO1V1z1Yds06C3gSpXacsbjUb4="
++        "chromium_npm_hash": "sha256-zexxXAAJDnhMmh7HfBO1V1z1Yds06C3gSpXacsbjUb4=",
++        "electron_yarn_hash": "117vxam1044yy2akwjfhvb5dpfnv667pwbg92ac43551xfn0slcg"
      },
-     "29": {
+     "27": {
          "deps": {

@@ -1,17 +1,19 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensearch: 2.12.0 -> 2.13.0
-Date: Wed, 03 Apr 2024 07:18:21 +0000
-Message-ID: <301122.r1975761073@nixpkgs.nixlore.dev>
-In-Reply-To: <301122@nixpkgs.nixlore.dev>
-References: <301122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mkdocstrings: 0.24.1 -> 0.24.2
+Date: Wed, 03 Apr 2024 07:19:41 +0000
+Message-ID: <301138.r1975764013@nixpkgs.nixlore.dev>
+In-Reply-To: <301138@nixpkgs.nixlore.dev>
+References: <301138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301122#pullrequestreview-1975761073
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301138#pullrequestreview-1975764013
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

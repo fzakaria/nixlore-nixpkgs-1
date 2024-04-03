@@ -1,17 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: document fetchurl more completely, follow doc conventions
-Date: Wed, 03 Apr 2024 09:04:51 +0000
-Message-ID: <300429.r1976048415@nixpkgs.nixlore.dev>
-In-Reply-To: <300429@nixpkgs.nixlore.dev>
-References: <300429@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: diffutils-3.10-riscv64-linux on qemu
+Date: Wed, 03 Apr 2024 09:10:21 +0000
+Message-ID: <300550.closed.1712135421@nixpkgs.nixlore.dev>
+In-Reply-To: <300550@nixpkgs.nixlore.dev>
+References: <300550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300429#pullrequestreview-1976048415
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300550
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Really nice work!.
+Closed.

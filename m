@@ -1,17 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: pkgsMusl.jdk8
-Date: Wed, 03 Apr 2024 20:37:19 +0000
-Message-ID: <281618.c2035536286@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 21:31:46 +0000
+Message-ID: <281618.c2035631894@nixpkgs.nixlore.dev>
 In-Reply-To: <281618@nixpkgs.nixlore.dev>
 References: <281618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281618#issuecomment-2035536286
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281618#issuecomment-2035631894
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (I'm favoring you posting the PR, so you keep the credit for the fix. I have not tested. In case you are not interested in opening the PR. I may do it. But then, I need someone to review it.)
+After patch. Now errors with:
 
-Feel free to open the PR yourself - I am not actually using jdk.
+> /build/source/hotspot/agent/src/os/linux/proc_service.h:29:10: fatal error: thread_db.h: No such file or directory
+
+But then, there are more patches here:
+https://git.alpinelinux.org/aports/tree/community/openjdk8

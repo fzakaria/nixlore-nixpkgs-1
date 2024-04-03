@@ -1,19 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.edk2-pytool-library: 0.21.4 -> 0.21.5
-Date: Wed, 03 Apr 2024 07:21:57 +0000
-Message-ID: <301135.r1975768849@nixpkgs.nixlore.dev>
-In-Reply-To: <301135@nixpkgs.nixlore.dev>
-References: <301135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1121 -> 3.0.1122
+Date: Wed, 03 Apr 2024 07:22:55 +0000
+Message-ID: <301166.c2033747804@nixpkgs.nixlore.dev>
+In-Reply-To: <301166@nixpkgs.nixlore.dev>
+References: <301166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301135#pullrequestreview-1975768849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301166#issuecomment-2033747804
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 301166` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  4 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

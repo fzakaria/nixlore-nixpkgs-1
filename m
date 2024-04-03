@@ -1,15 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Strum355" <Strum355@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffutils: disable tests on riscv64
-Date: Wed, 03 Apr 2024 10:26:18 +0000
-Message-ID: <300571.c2034182436@nixpkgs.nixlore.dev>
-In-Reply-To: <300571@nixpkgs.nixlore.dev>
-References: <300571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sudo: update command options enum for newer sudo version
+Date: Wed, 03 Apr 2024 10:43:48 +0000
+Message-ID: <300993.c2034223608@nixpkgs.nixlore.dev>
+In-Reply-To: <300993@nixpkgs.nixlore.dev>
+References: <300993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300571#issuecomment-2034182436
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300993#issuecomment-2034223608
+X-GitHub-Login: Strum355
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My guess is that for now emulation is still the main way non-cross RISC-V packages are built, so I think this change makes sense. It should definitely be reverted at some point, and (#300621 as well)
+cc @nbraud  I see you were previously the listed maintainer for the `sudo` module, but the meta.maintainers value was lost in https://github.com/NixOS/nixpkgs/commit/57d41f97514d95fa6e4dcb73885e6af3a50209be
+cc @delroth as maintainer for `sudo` package, ofborg presumably didn't add you as reviewer as its just a comment change to the package

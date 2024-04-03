@@ -1,16 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "V3ntus" <V3ntus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/yazi: support plugins and flavors
-Date: Wed, 03 Apr 2024 14:36:59 +0000
-Message-ID: <295846.c2034806463@nixpkgs.nixlore.dev>
-In-Reply-To: <295846@nixpkgs.nixlore.dev>
-References: <295846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flutter: 3.19.0 -> 3.19.4
+Date: Wed, 03 Apr 2024 16:11:43 +0000
+Message-ID: <295730.c2035025413@nixpkgs.nixlore.dev>
+In-Reply-To: <295730@nixpkgs.nixlore.dev>
+References: <295730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295846#issuecomment-2034806463
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295730#issuecomment-2035025413
+X-GitHub-Login: V3ntus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would prefer to see plugin support in pkgs/by-name/ya/yazi/package.nix, modules should be kind of last resort IMO. The module could keep the extensions but the implementation should live in the wrapper. 
-It would makes the features accessible outside of nixos (includign home-manager)
+Posterity note (and maybe something to aid newbies like me). Since this PR has just been sitting for a while, I was able to grab this bumped version by adding in an overlay in my nixos config:
+```nix
+{
+  # ...
+  nixpkgs.overlays = [
+    (self: super: {
+      flutter = (import (builtins.fetchTarball {
+        url = "https://github.com/ethnh/nixpkgs/archive/ad91edc21794a630d72615799a0d51cae868e898.tar.gz";
+      }) {}).flutter;
+    })
+  ];
+}
+```

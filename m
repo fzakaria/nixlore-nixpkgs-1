@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpipe: 8.5 -> 8.6
-Date: Wed, 03 Apr 2024 08:04:17 +0000
-Message-ID: <301082.merged.1712131457@nixpkgs.nixlore.dev>
-In-Reply-To: <301082@nixpkgs.nixlore.dev>
-References: <301082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marimo: 0.3.5 -> 0.3.8
+Date: Wed, 03 Apr 2024 08:05:39 +0000
+Message-ID: <301073.merged.1712131539@nixpkgs.nixlore.dev>
+In-Reply-To: <301073@nixpkgs.nixlore.dev>
+References: <301073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301073
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea63a5b167cba218c95056cefcf49a05d195be70.
+Merged into master as 02ca195477451a4ea751016195ac00f5e0189e38.

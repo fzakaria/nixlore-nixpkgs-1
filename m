@@ -1,41 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestwaf: 0.4.17 -> 0.4.18
-Date: Wed, 03 Apr 2024 07:45:29 +0000
-Message-ID: <301171.patch.b385c0ea8ead@nixpkgs.nixlore.dev>
-In-Reply-To: <301171@nixpkgs.nixlore.dev>
-References: <301171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ternimal: init at 0.1.0-unstable-2017-12-31
+Date: Wed, 03 Apr 2024 07:47:31 +0000
+Message-ID: <301145.c2033796488@nixpkgs.nixlore.dev>
+In-Reply-To: <301145@nixpkgs.nixlore.dev>
+References: <301145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301171/commits/b385c0ea8ead5613694606de0755e39b051ae00f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301145#issuecomment-2033796488
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wallarm/gotestwaf/compare/refs/tags/v0.4.17...v0.4.18
+@Anomalocaridid I am not sure this project is a good fit to be added to nixpkgs
 
-Changelog: https://github.com/wallarm/gotestwaf/releases/tag/v0.4.18
----
- pkgs/tools/security/gotestwaf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+mainly because its just a few commits made 7 years ago
 
-diff --git a/pkgs/tools/security/gotestwaf/default.nix b/pkgs/tools/security/gotestwaf/default.nix
-index 6198fc58ad73..a8a759dd1c77 100644
---- a/pkgs/tools/security/gotestwaf/default.nix
-+++ b/pkgs/tools/security/gotestwaf/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gotestwaf";
--  version = "0.4.17";
-+  version = "0.4.18";
- 
-   src = fetchFromGitHub {
-     owner = "wallarm";
-     repo = "gotestwaf";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Ix2S+yJMAn7RCMuw5SkvnfVy7XH6yIuGwXP/EAnhyI0=";
-+    hash = "sha256-+AM+x/jKkoXLeWOhrCALhCDuoGCl5jt0BiCit885K7I=";
-   };
- 
-   vendorHash = null;
+but if its packaged and it works, maybe you can still share the derivation on https://discourse.nixos.org/

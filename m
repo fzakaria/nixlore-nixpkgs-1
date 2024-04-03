@@ -1,18 +1,18 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] perlPackages.Gtk3: fix build on Darwin
-Date: Wed, 03 Apr 2024 23:44:40 +0000
-Message-ID: <298454.c2035815583@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 23:48:03 +0000
+Message-ID: <298454.c2035817751@nixpkgs.nixlore.dev>
 In-Reply-To: <298454@nixpkgs.nixlore.dev>
 References: <298454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298454#issuecomment-2035815583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298454#issuecomment-2035817751
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298454` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 298454` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   8 packages marked as broken and skipped:
 

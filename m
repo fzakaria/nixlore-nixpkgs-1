@@ -1,19 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: add qtgraphicaleffects
-Date: Wed, 03 Apr 2024 16:35:02 +0000
-Message-ID: <300959.c2035074931@nixpkgs.nixlore.dev>
-In-Reply-To: <300959@nixpkgs.nixlore.dev>
-References: <300959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: 4.15.2 -> 4.16.0
+Date: Wed, 03 Apr 2024 16:36:14 +0000
+Message-ID: <300787.merged.1712162174@nixpkgs.nixlore.dev>
+In-Reply-To: <300787@nixpkgs.nixlore.dev>
+References: <300787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300959#issuecomment-2035074931
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300787
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does __not__ fix the issue.
-
-I tried Gnome and Qt (KDE)  and both still have the same issue described in #300937 
-
-I don't get any Qt or QML warnings with this PR anymore, but the underlying issue is not resolved. No suspicious log entries were found on my end either..
+Merged into master as 4a6435ec5512b27cfec124a2c371576a4f6c4bbd.

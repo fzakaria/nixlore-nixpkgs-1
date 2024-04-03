@@ -1,17 +1,32 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "squeed-lol" <squeed-lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sof-firmware: 2023.12.1 -> 2024.03
-Date: Wed, 03 Apr 2024 17:24:42 +0000
-Message-ID: <301101.r1977514037@nixpkgs.nixlore.dev>
-In-Reply-To: <301101@nixpkgs.nixlore.dev>
-References: <301101@nixpkgs.nixlore.dev>
+Subject: Package request: serve-d
+Date: Wed, 03 Apr 2024 17:29:54 +0000
+Message-ID: <301302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301101#pullrequestreview-1977514037
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301302
+X-GitHub-Login: squeed-lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: evenbrenden <evenbrenden@users.noreply.github.com>
+serve-d is an LSP (language server protocol) server for the D programming language 
+
+**Metadata**
+
+* homepage URL: https://github.com/Pure-D/serve-d
+* source URL: https://github.com/Pure-D/serve-d
+* license: MIT
+* platforms: unix, linux, macos, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301302

@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "YievCkim" <YievCkim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/terraria: prefer 'serviceConfig' over 'chmod/chgrp'
-Date: Wed, 03 Apr 2024 19:05:22 +0000
-Message-ID: <286356.merged.1712171122@nixpkgs.nixlore.dev>
-In-Reply-To: <286356@nixpkgs.nixlore.dev>
-References: <286356@nixpkgs.nixlore.dev>
+Subject: Re: localectl fails to find console keyboard definitions
+Date: Wed, 03 Apr 2024 20:43:40 +0000
+Message-ID: <286283.c2035549015@nixpkgs.nixlore.dev>
+In-Reply-To: <286283@nixpkgs.nixlore.dev>
+References: <286283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286356
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286283#issuecomment-2035549015
+X-GitHub-Login: YievCkim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a41e12cc9de23baf4c8ae8f6b22e659a2515f861.
+> This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> 
+> https://discourse.nixos.org/t/qwerty-fr-keyboard-layout/41212/1
+
+it's not about layout in xorg. We're talking about vconsole here

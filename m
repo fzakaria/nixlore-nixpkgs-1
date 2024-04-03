@@ -1,24 +1,24 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suricata: use `elfutils` instead of abandoned `libelf`
-Date: Wed, 03 Apr 2024 17:20:45 +0000
-Message-ID: <301286.rc1550160428@nixpkgs.nixlore.dev>
-In-Reply-To: <301286.patch.5d22fdc92991@nixpkgs.nixlore.dev>
-References: <301286@nixpkgs.nixlore.dev> <301286.patch.5d22fdc92991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.dploot: 2.7.0 -> 2.7.1
+Date: Wed, 03 Apr 2024 17:23:15 +0000
+Message-ID: <301293.c2035172809@nixpkgs.nixlore.dev>
+In-Reply-To: <301293@nixpkgs.nixlore.dev>
+References: <301293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301286#discussion_r1550160428
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301293#issuecomment-2035172809
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
-> @@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
->      jansson
->      libbpf
->      libcap_ng
-> -    libelf
-> +    elfutils
+Result of `nixpkgs-review pr 301293` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Can you move the entry up so that the alphabetical order is preserved?
-Please also align it with the input occurrences in the parameter attributes, basically between `makeWrapper` and `file`.
+  6 packages built:
+
+- netexec
+- netexec.dist
+- python311Packages.dploot
+- python311Packages.dploot.dist
+- python312Packages.dploot
+- python312Packages.dploot.dist

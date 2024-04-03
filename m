@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpig: init at 1.6
-Date: Wed, 03 Apr 2024 19:36:28 +0000
-Message-ID: <300555.rc1550342112@nixpkgs.nixlore.dev>
-In-Reply-To: <300555.patch.7583ec12b017@nixpkgs.nixlore.dev>
-References: <300555@nixpkgs.nixlore.dev> <300555.patch.7583ec12b017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/odoo: say what it is in the "enable" option
+Date: Wed, 03 Apr 2024 19:46:46 +0000
+Message-ID: <300529.c2035445952@nixpkgs.nixlore.dev>
+In-Reply-To: <300529@nixpkgs.nixlore.dev>
+References: <300529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300555#discussion_r1550342112
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300529#issuecomment-2035445952
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dh/dhcpig/package.nix b/pkgs/by-name/dh/dhcpig/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  ];
-> +
-> +  dependencies = with python3.pkgs; [
-> +    scapy
-> +  ];
-> +
-> +  installPhase = ''
-> +    instal -Dm755 pig.py $out/bin/dhcpig
-
-```suggestion
-    install -Dm755 pig.py $out/bin/dhcpig
-```
+Superseded by https://github.com/NixOS/nixpkgs/pull/301325.

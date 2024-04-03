@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdadm: update homepage
-Date: Wed, 03 Apr 2024 08:31:41 +0000
-Message-ID: <301063.rc1549244171@nixpkgs.nixlore.dev>
-In-Reply-To: <301063.patch.543d39e05790@nixpkgs.nixlore.dev>
-References: <301063@nixpkgs.nixlore.dev> <301063.patch.543d39e05790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.20.1 -> 1.20.3
+Date: Wed, 03 Apr 2024 08:33:10 +0000
+Message-ID: <301147.c2033911509@nixpkgs.nixlore.dev>
+In-Reply-To: <301147@nixpkgs.nixlore.dev>
+References: <301147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301063#discussion_r1549244171
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301147#issuecomment-2033911509
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/mdadm/default.nix b/pkgs/os-specific/linux/mdadm/default.nix
-> @@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
->  
->    meta = with lib; {
->      description = "Programs for managing RAID arrays under Linux";
-> -    homepage = "http://neil.brown.name/blog/mdadm";
-> +    homepage = "https://git.kernel.org/pub/scm/utils/mdadm/mdadm.git";
-
-https://raid.wiki.kernel.org/index.php/Linux_Raid
+Thank you!

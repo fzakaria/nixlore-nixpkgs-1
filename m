@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resvg: 0.40.0 -> 0.41.0
-Date: Wed, 03 Apr 2024 20:31:43 +0000
-Message-ID: <301346.patch.c20ec59d41a1@nixpkgs.nixlore.dev>
-In-Reply-To: <301346@nixpkgs.nixlore.dev>
-References: <301346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: change maintainer & move to by-name
+Date: Wed, 03 Apr 2024 20:32:15 +0000
+Message-ID: <301314.merged.1712176335@nixpkgs.nixlore.dev>
+In-Reply-To: <301314@nixpkgs.nixlore.dev>
+References: <301314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301346/commits/c20ec59d41a16bb730f4a26f41065918487768a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301314
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/resvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/graphics/resvg/default.nix b/pkgs/tools/graphics/resvg/default.nix
-index 199fff0d615e..75fa23a60641 100644
---- a/pkgs/tools/graphics/resvg/default.nix
-+++ b/pkgs/tools/graphics/resvg/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "resvg";
--  version = "0.40.0";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "RazrFalcon";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-M1log9JAgKB+S1jyieXNOhI8Wa0GwujbzyLJUd6b8VI=";
-+    hash = "sha256-plZiyEiBWeV2mwTsNK5Je8Axs/hcHH8aV2VpOix6QCY=";
-   };
- 
--  cargoHash = "sha256-KyiwupObxEVyDzwsQOKWw0+avhf96L83m7tiI6EK3/U=";
-+  cargoHash = "sha256-U7xzb9e9wh9XbLvlYQ0ofIjH8FuSzVcrXnrehQmZgww=";
- 
-   cargoBuildFlags = [
-     "--package=resvg"
+Merged into master as be807835faa06826a9af022044c68654d77c3bd5.

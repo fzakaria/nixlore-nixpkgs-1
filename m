@@ -1,80 +1,37 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] centerpiece: init at 1.0.0
-Date: Wed, 03 Apr 2024 19:17:52 +0000
-Message-ID: <301329.patch.bebb99589cb6@nixpkgs.nixlore.dev>
-In-Reply-To: <301329@nixpkgs.nixlore.dev>
-References: <301329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: 4.16.0 -> 4.16.1
+Date: Wed, 03 Apr 2024 19:19:47 +0000
+Message-ID: <301289.c2035403813@nixpkgs.nixlore.dev>
+In-Reply-To: <301289@nixpkgs.nixlore.dev>
+References: <301289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301329/commits/bebb99589cb668ca9a744ca2324f869396d9a758
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301289#issuecomment-2035403813
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/centerpiece/package.nix | 55 +++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/ce/centerpiece/package.nix
+Builds fine
+Result of `nixpkgs-review pr 301289` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ce/centerpiece/package.nix b/pkgs/by-name/ce/centerpiece/package.nix
-new file mode 100644
-index 000000000000..1cf866a45009
---- /dev/null
-+++ b/pkgs/by-name/ce/centerpiece/package.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, stdenv
-+, pkg-config
-+, dbus
-+, vulkan-loader
-+, libGL
-+, fetchFromGitHub
-+, rustPlatform
-+, libxkbcommon
-+, wayland
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "centerpiece";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "friedow";
-+    repo = "centerpiece";
-+    rev = "v${version}";
-+    hash = "sha256-I630XrmyRAjVxFvISo2eIUP3YmivZovnV89Xsx5OduY=";
-+  };
-+
-+  cargoHash = "sha256-yvvMe1zBUREqRzp/0zYsu7AoXS9Jqq67DY5uMParhEs=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    dbus
-+    libGL
-+    libxkbcommon
-+    vulkan-loader
-+    wayland
-+  ];
-+
-+  postFixup = lib.optional stdenv.isLinux ''
-+    rpath=$(patchelf --print-rpath $out/bin/centerpiece)
-+    patchelf --set-rpath "$rpath:${
-+      lib.makeLibraryPath [
-+        libGL
-+        libxkbcommon
-+        vulkan-loader
-+        wayland
-+      ]
-+    }" $out/bin/centerpiece
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/friedow/centerpiece";
-+    description = "Your trusty omnibox search";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ a-kenji ];
-+    platforms = platforms.linux;
-+    mainProgram = "centerpiece";
-+  };
-+}
+  1 package built:
+
+- telegram-desktop
+
+`$ /nix/store/v7gdmdc9yhx3ngh840xx5kr46840s73b-nix-2.18.2/bin/nix-shell --argstr system x86_64-linux --argstr nixpkgs-path /home/alex/.cache/nixpkgs-review/pr-301289-1/nixpkgs --argstr nixpkgs-config-path /tmp/tmp6n50pyl_.nix --argstr attrs-path /home/alex/.cache/nixpkgs-review/pr-301289-1/attrs.nix --nix-path nixpkgs=/home/alex/.cache/nixpkgs-review/pr-301289-1/nixpkgs nixpkgs-overlays=/tmp/tmpjv9j55fr /nix/store/fhkw3f0yq2cbp9cg5564gfwj1q9rwjha-nixpkgs-review-2.10.4/lib/python3.11/site-packages/nixpkgs_review/nix/review-shell.nix`
+
+But I could not run the binary :
+```
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+QPainter::begin: Paint device returned engine == 0, type: 2
+QWidget::render: Cannot render with an inactive painter
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 0, colorSpace QColorSpace(), profile  QSurfaceFormat::NoProfile)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 0, colorSpace QColorSpace(), profile  QSurfaceFormat::NoProfile)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 0, colorSpace QColorSpace(), profile  QSurfaceFormat::NoProfile)
+Could not initialize GLX
+Aborted: oops, process './results/telegram-desktop/bin/telegram-desktop' core dumped
+```

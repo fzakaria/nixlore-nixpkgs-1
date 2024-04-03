@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.16 -> 0.2.17
-Date: Wed, 03 Apr 2024 14:08:42 +0000
-Message-ID: <301110.merged.1712153322@nixpkgs.nixlore.dev>
-In-Reply-To: <301110@nixpkgs.nixlore.dev>
-References: <301110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/v2raya: fix nftables support
+Date: Wed, 03 Apr 2024 14:08:44 +0000
+Message-ID: <301084.r1976953244@nixpkgs.nixlore.dev>
+In-Reply-To: <301084@nixpkgs.nixlore.dev>
+References: <301084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301110
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301084#pullrequestreview-1976953244
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd6da9866f6e97030fe87b92f1741e721a1c9098.
+Approved.
+
+Tested
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

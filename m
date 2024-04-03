@@ -1,17 +1,15 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubergrunt: 0.14.2 -> 0.15.0
-Date: Wed, 03 Apr 2024 04:54:48 +0000
-Message-ID: <301119.r1975497015@nixpkgs.nixlore.dev>
-In-Reply-To: <301119@nixpkgs.nixlore.dev>
-References: <301119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdadm: Fix hardcoded directory
+Date: Wed, 03 Apr 2024 05:09:00 +0000
+Message-ID: <301081.c2033539744@nixpkgs.nixlore.dev>
+In-Reply-To: <301081@nixpkgs.nixlore.dev>
+References: <301081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301119#pullrequestreview-1975497015
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301081#issuecomment-2033539744
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: psibi <psibi@users.noreply.github.com>
+Nice! I think you should also submit this patch upstream, if you didn't plan to do so yet.

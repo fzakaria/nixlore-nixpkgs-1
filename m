@@ -1,23 +1,32 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/v2raya: fix nftables support
-Date: Wed, 03 Apr 2024 03:10:35 +0000
-Message-ID: <301084.rc1548853642@nixpkgs.nixlore.dev>
-In-Reply-To: <301084.patch.865f976ddd33@nixpkgs.nixlore.dev>
-References: <301084@nixpkgs.nixlore.dev> <301084.patch.865f976ddd33@nixpkgs.nixlore.dev>
+Subject: Package request: bizhawk
+Date: Wed, 03 Apr 2024 03:10:53 +0000
+Message-ID: <301131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301084#discussion_r1548853642
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301131
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/v2raya.nix b/nixos/modules/services/networking/v2raya.nix
-> @@ -42,7 +42,7 @@ with lib;
->          };
->  
->          wantedBy = [ "multi-user.target" ];
-> -        path = with pkgs; [ iptables bash iproute2 ]; # required by v2rayA TProxy functionality
-> +        path = with pkgs; [ iptables bash iproute2 ] ++ lib.optional nftablesEnabled nftables; # required by v2rayA TProxy functionality
+**Project description**
 
-The use of with here is not very good. ~~Also, should it be `optionals`?~~
+BizHawk is a multi-platform emulator with full rerecording support and [Lua scripting](https://tasvideos.org/Bizhawk/LuaFunctions). BizHawk focuses on core accuracy and power user tools while still being an easy-to-use emulator for casual gaming.
+
+**Metadata**
+
+* homepage URL: https://tasvideos.org/Bizhawk
+* source URL: https://github.com/TASEmulators/BizHawk
+* license: MIT
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301131

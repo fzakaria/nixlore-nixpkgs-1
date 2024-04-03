@@ -1,24 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensearch: 2.12.0 -> 2.13.0
-Date: Wed, 03 Apr 2024 08:45:45 +0000
-Message-ID: <301122.c2033940403@nixpkgs.nixlore.dev>
-In-Reply-To: <301122@nixpkgs.nixlore.dev>
-References: <301122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] xone: 0.3 -> 0.3-unstable-2024-03-16
+Date: Wed, 03 Apr 2024 08:49:53 +0000
+Message-ID: <301181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301122#issuecomment-2033940403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301181
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-23.11`, triggered by a label in #296470.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-301122-to-release-23.11 origin/release-23.11
-cd .worktree/backport-301122-to-release-23.11
-git switch --create backport-301122-to-release-23.11
-git cherry-pick -x bb2278e4a0955e17066c76c98fe64541904591c5
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301181
+base-commit: f8de91f6ad163406f09d715dee450e0e795d21ba

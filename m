@@ -1,19 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox does not use dbus notifications under wayland
-Date: Wed, 03 Apr 2024 22:11:00 +0000
-Message-ID: <301362.c2035689610@nixpkgs.nixlore.dev>
-In-Reply-To: <301362@nixpkgs.nixlore.dev>
-References: <301362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins.nvim-nio: init at 2024-04-02
+Date: Wed, 03 Apr 2024 22:11:49 +0000
+Message-ID: <301342.c2035690400@nixpkgs.nixlore.dev>
+In-Reply-To: <301342@nixpkgs.nixlore.dev>
+References: <301342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301362#issuecomment-2035689610
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301342#issuecomment-2035690400
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/NixOS/nixpkgs/assets/131599/0f39cb66-396c-431a-a5cc-ec402b063989)
-
-Sent from Firefox on Sway using Mako. Verified this is actually mako by calling `makoctl restore`. Works for me.
-
-https://github.com/NixOS/nixpkgs/issues/288236#issuecomment-1945206903
+```
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > /nix/store/v5lsd029lz5lfhamivbgqyp3zdv94ah2-stdenv-linux/setup: line 1580: nix_debug: command not found
+       For full logs, run 'nix log /nix/store/lf8ca33a14z41hn3rnsmydadfiwk2jx0-lua5.1-fzf-lua-0.0.1195-1-unstable-2024-04-03.drv'.
+```
+this fails because of a function used in the lua ecosystem not imported in this scenario. Cant have a look right now

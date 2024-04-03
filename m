@@ -1,33 +1,34 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] linux_6_8: 6.8.2 -> 6.8.3
-Date: Wed, 03 Apr 2024 14:59:50 +0000
-Message-ID: <301262.patch.63695ddf754d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linux_6_7: 6.7.11 -> 6.7.12
+Date: Wed, 03 Apr 2024 14:59:51 +0000
+Message-ID: <301262.patch.c653494ecde9@nixpkgs.nixlore.dev>
 In-Reply-To: <301262@nixpkgs.nixlore.dev>
 References: <301262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301262/commits/63695ddf754d7cd70acd226f87ab7f893c561c87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301262/commits/c653494ecde9a720a880e5aa88b17cd3dc7c3402
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b1a006e80e93486fed50c51ea5c212dfffd306fe)
+(cherry picked from commit 073a26ea454df46ae180207c752ef8c6f6e6ea85)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 57e5caa537eb..bf8af1030fd5 100644
+index bf8af1030fd5..b6517898a6c1 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -36,7 +36,7 @@
-         "hash": "sha256:0jhb175nlcncrp0y8md7p83yydlx6qqql6llav8djbv3f74rfr1c"
+@@ -32,8 +32,8 @@
+         "hash": "sha256:1fd824ia3ngy65c5qaaln7m66ca4p80bwlnvvk76pw4yrccx23r0"
+     },
+     "6.7": {
+-        "version": "6.7.11",
+-        "hash": "sha256:0jhb175nlcncrp0y8md7p83yydlx6qqql6llav8djbv3f74rfr1c"
++        "version": "6.7.12",
++        "hash": "sha256:113rf3jqfpf3wcv637zbq5ww2hpaaf23y6dsmkds01l8jkipjabc"
      },
      "6.8": {
--        "version": "6.8.2",
--        "hash": "sha256:013xs37cnan72baqvmn2qrcbs5bbcv1gaafrcx3a166gbgc25hws"
-+        "version": "6.8.3",
-+        "hash": "sha256:11n9jsjg1wgffchpl6frk26pk4jx2m9m0w8cmizrmvhla1nvaznv"
-     }
- }
+         "version": "6.8.3",

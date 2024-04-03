@@ -1,68 +1,50 @@
-From: "DS" <commits@sidhion.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-render-docs: make examples collapsible by default
-Date: Wed, 03 Apr 2024 04:48:53 +0000
-Message-ID: <301152.patch.2ce2079e4d82@nixpkgs.nixlore.dev>
-In-Reply-To: <301152@nixpkgs.nixlore.dev>
-References: <301152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord-screenaudio: 1.9.2 -> 1.10.1
+Date: Wed, 03 Apr 2024 04:50:58 +0000
+Message-ID: <301153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301152/commits/2ce2079e4d82c9456a05b6764a818d6461e3c0af
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301153
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/style.css                                    | 16 ++++++++++++++++
- .../src/nixos_render_docs/html.py                |  8 ++++----
- 2 files changed, 20 insertions(+), 4 deletions(-)
+This update fixes KF6 support in the program,
+which is good since we happen to have KF6 support in nixpkgs now!
 
-diff --git a/doc/style.css b/doc/style.css
-index fddf4f4823c7..38984169589f 100644
---- a/doc/style.css
-+++ b/doc/style.css
-@@ -347,6 +347,22 @@ div.appendix div.example {
-     margin-top: 1.5em;
- }
- 
-+div.book div.example details,
-+div.appendix div.example details {
-+    padding: 5px;
-+}
-+
-+div.book div.example details[open],
-+div.appendix div.example details[open] {
-+    border: 1px solid #aaa;
-+    border-radius: 4px;
-+}
-+
-+div.book div.example details>summary,
-+div.appendix div.example details>summary {
-+    cursor: pointer;
-+}
-+
- div.book br.example-break,
- div.appendix br.example-break {
-     display: none;
-diff --git a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
-index 2e43a6a2be87..1de511c7ce31 100644
---- a/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
-+++ b/pkgs/tools/nix/nixos-render-docs/src/nixos_render_docs/html.py
-@@ -219,13 +219,13 @@ class HTMLRenderer(Renderer):
-     def example_open(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-         if id := cast(str, token.attrs.get('id', '')):
-             id = f'id="{escape(id, True)}"' if id else ''
--        return f'<div class="example"><span {id} ></span>'
-+        return f'<div class="example"><span {id} ></span><details>'
-     def example_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
--        return '</div></div><br class="example-break" />'
-+        return '</div></details></div><br class="example-break" />'
-     def example_title_open(self, token: Token, tokens: Sequence[Token], i: int) -> str:
--        return '<p class="title"><strong>'
-+        return '<summary><span class="title"><strong>'
-     def example_title_close(self, token: Token, tokens: Sequence[Token], i: int) -> str:
--        return '</strong></p><div class="example-contents">'
-+        return '</strong></span></summary><div class="example-contents">'
-     def image(self, token: Token, tokens: Sequence[Token], i: int) -> str:
-         src = self._pull_image(cast(str, token.attrs['src']))
-         alt = f'alt="{escape(token.content, True)}"' if token.content else ""
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301153
+base-commit: 7d892036b0c3a1855ee0667020938f904ee68cf6

@@ -1,15 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: add passthru.updateScript
-Date: Wed, 03 Apr 2024 17:24:13 +0000
-Message-ID: <301297.c2035175069@nixpkgs.nixlore.dev>
-In-Reply-To: <301297@nixpkgs.nixlore.dev>
-References: <301297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 2023.12.1 -> 2024.03
+Date: Wed, 03 Apr 2024 17:24:42 +0000
+Message-ID: <301101.r1977514037@nixpkgs.nixlore.dev>
+In-Reply-To: <301101@nixpkgs.nixlore.dev>
+References: <301101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301297#issuecomment-2035175069
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301101#pullrequestreview-1977514037
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301297` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
+
+Reviewed-by: evenbrenden <evenbrenden@users.noreply.github.com>

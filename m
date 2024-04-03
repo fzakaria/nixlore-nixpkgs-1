@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_6_6.facetimehd: 0.6.8 -> 0.6.8.1
-Date: Wed, 03 Apr 2024 22:07:17 +0000
-Message-ID: <301370.patch.7f4dffbe5d92@nixpkgs.nixlore.dev>
-In-Reply-To: <301370@nixpkgs.nixlore.dev>
-References: <301370@nixpkgs.nixlore.dev>
+Subject: Re: firefox does not use dbus notifications under wayland
+Date: Wed, 03 Apr 2024 22:11:00 +0000
+Message-ID: <301362.c2035689610@nixpkgs.nixlore.dev>
+In-Reply-To: <301362@nixpkgs.nixlore.dev>
+References: <301362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301370/commits/7f4dffbe5d9206621c9498cd22461ce5f895b538
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301362#issuecomment-2035689610
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/facetimehd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+![image](https://github.com/NixOS/nixpkgs/assets/131599/0f39cb66-396c-431a-a5cc-ec402b063989)
 
-diff --git a/pkgs/os-specific/linux/facetimehd/default.nix b/pkgs/os-specific/linux/facetimehd/default.nix
-index 30d232f6eb88..ceba075758a6 100644
---- a/pkgs/os-specific/linux/facetimehd/default.nix
-+++ b/pkgs/os-specific/linux/facetimehd/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "facetimehd-${version}-${kernel.version}";
--  version = "0.6.8";
-+  version = "0.6.8.1";
- 
-   # Note: When updating this revision:
-   # 1. Also update pkgs/os-specific/linux/firmware/facetimehd-firmware/
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     owner = "patjak";
-     repo = "facetimehd";
-     rev = version;
--    sha256 = "sha256-Tze85Hx1YmStAKenmF/S1JuMDq5eVjBcs3LSWXjyE7w=";
-+    sha256 = "sha256-h5Erga2hlDIWdDKQbkmkLY1aNCibFM7SVSnxVcoToaM=";
-   };
- 
-   preConfigure = ''
+Sent from Firefox on Sway using Mako. Verified this is actually mako by calling `makoctl restore`. Works for me.
+
+https://github.com/NixOS/nixpkgs/issues/288236#issuecomment-1945206903

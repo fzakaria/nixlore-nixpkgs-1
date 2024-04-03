@@ -1,24 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stem: init at 1.8.2
-Date: Wed, 03 Apr 2024 01:13:40 +0000
-Message-ID: <300570.rc1548797410@nixpkgs.nixlore.dev>
-In-Reply-To: <300570.rc1545944551@nixpkgs.nixlore.dev>
-References: <300570@nixpkgs.nixlore.dev> <300570.rc1545944551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.5.11 -> 1.5.12
+Date: Wed, 03 Apr 2024 01:36:38 +0000
+Message-ID: <300964.r1975338592@nixpkgs.nixlore.dev>
+In-Reply-To: <300964@nixpkgs.nixlore.dev>
+References: <300964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300570#discussion_r1548797410
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300964#pullrequestreview-1975338592
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stem/package.nix b/pkgs/by-name/st/stem/package.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, fetchurl
-> +, python3
-> +}:
-> +
-> +python3.pkgs.buildPythonPackage rec {
+Approved.
 
-how is this library mean to be used ?
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

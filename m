@@ -1,42 +1,56 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] podofo: fix library path in pkg-config file
-Date: Wed, 03 Apr 2024 12:53:01 +0000
-Message-ID: <301232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podofo: fix library path in pkg-config file
+Date: Wed, 03 Apr 2024 12:53:02 +0000
+Message-ID: <301232.patch.bd9f1f215588@nixpkgs.nixlore.dev>
+In-Reply-To: <301232@nixpkgs.nixlore.dev>
+References: <301232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301232/commits/bd9f1f215588bb69755a4a283a3a0f9d0ba9de70
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The lib/ directory was being moved to the $lib output post-build without correcting the path in libpodofo.pc.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The lib/ directory was being moved to the $lib output post-build without
+correcting the path in libpodofo.pc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/301232
-base-commit: 43d1fa586514b1bd9a5d5758b1fe199a30a32757
+ pkgs/development/libraries/podofo/0.10.x.nix  | 4 ----
+ pkgs/development/libraries/podofo/default.nix | 9 +++++++--
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/podofo/0.10.x.nix b/pkgs/development/libraries/podofo/0.10.x.nix
+index 6c4356e9add9..93c989a9c1ec 100644
+--- a/pkgs/development/libraries/podofo/0.10.x.nix
++++ b/pkgs/development/libraries/podofo/0.10.x.nix
+@@ -53,10 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
+   ];
+ 
+-  postInstall = ''
+-    moveToOutput lib "$lib"
+-  '';
+-
+   meta = {
+     homepage = "https://github.com/podofo/podofo";
+     description = "A library to work with the PDF file format";
+diff --git a/pkgs/development/libraries/podofo/default.nix b/pkgs/development/libraries/podofo/default.nix
+index 1243763421c0..85651d225f42 100644
+--- a/pkgs/development/libraries/podofo/default.nix
++++ b/pkgs/development/libraries/podofo/default.nix
+@@ -24,8 +24,13 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
+   ];
+ 
+-  postInstall = ''
+-    moveToOutput lib "$lib"
++  postPatch = ''
++    # Use GNU directories to fix multiple outputs
++    failNoMatches='t yes; b no; :yes h; :no p; $ {x; /./{x;q}; q1}'
++    sed -ni src/podofo/CMakeLists.txt \
++        -e 's/LIBDIRNAME/CMAKE_INSTALL_LIBDIR/' -e "$failNoMatches"
++    sed -ni src/podofo/libpodofo.pc.in \
++        -e 's/^libdir=.*/libdir=@CMAKE_INSTALL_LIBDIR@/' -e "$failNoMatches"
+   '';
+ 
+   meta = with lib; {

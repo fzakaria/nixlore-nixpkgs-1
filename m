@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.dploot: 2.7.0 -> 2.7.1
-Date: Wed, 03 Apr 2024 17:23:15 +0000
-Message-ID: <301293.c2035172809@nixpkgs.nixlore.dev>
-In-Reply-To: <301293@nixpkgs.nixlore.dev>
-References: <301293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: add passthru.updateScript
+Date: Wed, 03 Apr 2024 17:24:13 +0000
+Message-ID: <301297.c2035175069@nixpkgs.nixlore.dev>
+In-Reply-To: <301297@nixpkgs.nixlore.dev>
+References: <301297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301293#issuecomment-2035172809
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301297#issuecomment-2035175069
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301293` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- netexec
-- netexec.dist
-- python311Packages.dploot
-- python311Packages.dploot.dist
-- python312Packages.dploot
-- python312Packages.dploot.dist
+Result of `nixpkgs-review pr 301297` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

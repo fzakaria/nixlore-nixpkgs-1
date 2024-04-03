@@ -1,17 +1,15 @@
-From: "LostAttractor" <LostAttractor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/v2raya: fix nftables support
-Date: Wed, 03 Apr 2024 08:11:00 +0000
-Message-ID: <301084.c2033858102@nixpkgs.nixlore.dev>
-In-Reply-To: <301084@nixpkgs.nixlore.dev>
-References: <301084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongoc: 1.26.1 -> 1.26.2
+Date: Wed, 03 Apr 2024 08:21:29 +0000
+Message-ID: <301109.merged.1712132489@nixpkgs.nixlore.dev>
+In-Reply-To: <301109@nixpkgs.nixlore.dev>
+References: <301109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301084#issuecomment-2033858102
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301109
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The logic of using iptables and nftables in this module is a bit confusing. Some parts are a choice between the two, but in other parts `nftables` is optionally added. Could you tidy it at the same time?
-
-It seems that v2raya cannot run without iptables as a dependency even when using nftables
+Merged into master as 91751ceb1af07a8e76118b329259ec2b8ed1c283.

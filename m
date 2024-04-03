@@ -1,44 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.mushroom: 3.5.2 -> 3.5.4
-Date: Wed, 03 Apr 2024 16:53:08 +0000
-Message-ID: <301294.patch.d51e9955dc95@nixpkgs.nixlore.dev>
-In-Reply-To: <301294@nixpkgs.nixlore.dev>
-References: <301294@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/gnome-remote-desktop:_add_package_to_envi?= =?utf-8?q?ronment.systemPackages=E2=80=A6?=
+Date: Wed, 03 Apr 2024 16:55:07 +0000
+Message-ID: <301246.rc1550113844@nixpkgs.nixlore.dev>
+In-Reply-To: <301246.rc1549953941@nixpkgs.nixlore.dev>
+References: <301246@nixpkgs.nixlore.dev> <301246.rc1549953941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301294/commits/d51e9955dc957f18feba9dff8d603aefeeab2db4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301246#discussion_r1550113844
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/piitaya/lovelace-mushroom/releases/tag/v3.5.3
-https://github.com/piitaya/lovelace-mushroom/releases/tag/v3.5.4
----
- .../custom-lovelace-modules/mushroom/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/desktops/gnome/gnome-remote-desktop.nix b/nixos/modules/services/desktops/gnome/gnome-remote-desktop.nix
+> @@ -26,8 +26,20 @@ with lib;
+> [...]
+> +    services.dbus.packages = [ pkgs.gnome.gnome-remote-desktop ];
+> +
+> +    environment.systemPackages = [ pkgs.gnome.gnome-remote-desktop ];
+>  
+>      systemd.packages = [ pkgs.gnome.gnome-remote-desktop ];
+>      systemd.tmpfiles.packages = [ pkgs.gnome.gnome-remote-desktop ];
+> +
+> +    users = {
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
-index ad89a24b6603..4b529d6e4016 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
-@@ -5,16 +5,16 @@
- 
- buildNpmPackage rec {
-   pname = "mushroom";
--  version = "3.5.2";
-+  version = "3.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "piitaya";
-     repo = "lovelace-mushroom";
-     rev = "v${version}";
--    hash = "sha256-mVodC7IEk1Y9ppMdDRXK/8cxQkW+uaC2RzQFnMwNvTQ=";
-+    hash = "sha256-ppEXgVrB7C5ZrNmYyXdrnQMbTNU5rTGherNlimMqImM=";
-   };
- 
--  npmDepsHash = "sha256-g8A8zm7GyASOpuoxuOYGcyUVa6RBc9LGoYLqcFcT64c=";
-+  npmDepsHash = "sha256-4B295Wc4tj+Rhse4521sCGNv/WMrNImxZwtTFkFp14c=";
- 
-   installPhase = ''
-     runHook preInstall
+I don't think that has any effect beyond being built with necessary support, same as homed support always being compiled in but not on by default - but I'd prefer if maybe someone who maintains systemd in nix could weigh in.
+
+Maybe for now it's enough to just add a comment in the module saying that the package provides a sysusers.d file we should switch to one day.

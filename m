@@ -1,19 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ockam: 0.118.0 -> 0.119.0
-Date: Wed, 03 Apr 2024 01:04:53 +0000
-Message-ID: <300590.c2033359418@nixpkgs.nixlore.dev>
-In-Reply-To: <300590@nixpkgs.nixlore.dev>
-References: <300590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stem: init at 1.8.2
+Date: Wed, 03 Apr 2024 01:05:22 +0000
+Message-ID: <300570.rc1548793474@nixpkgs.nixlore.dev>
+In-Reply-To: <300570.rc1545944551@nixpkgs.nixlore.dev>
+References: <300570@nixpkgs.nixlore.dev> <300570.rc1545944551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300590#issuecomment-2033359418
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300570#discussion_r1548793474
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/st/stem/package.nix b/pkgs/by-name/st/stem/package.nix
+> @@ -0,0 +1,26 @@
+> +{ lib
+> +, fetchurl
+> +, python3
+> +}:
+> +
+> +python3.pkgs.buildPythonPackage rec {
 
-  1 package failed to build:
-
-- ockam
+moved to pkgs/development/tools

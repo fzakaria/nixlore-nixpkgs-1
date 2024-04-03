@@ -1,54 +1,36 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages: make getOutput work again
-Date: Wed, 03 Apr 2024 08:42:22 +0000
-Message-ID: <301180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages: make getOutput work again
+Date: Wed, 03 Apr 2024 08:42:23 +0000
+Message-ID: <301180.patch.a2954dea377e@nixpkgs.nixlore.dev>
+In-Reply-To: <301180@nixpkgs.nixlore.dev>
+References: <301180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301180/commits/a2954dea377e749d9cff5f71f3815330a5907ee9
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet sure what the consequences are going to be, testing will show.
-
-## Description of changes
-
-Currently, `cudaPackages`' `manifest.nix` breaks `lib.getOutput`. Specifically the following lines resolve into the same store path (`"$out"`) repeated thrice (as discovered by @ConnorBaker):
-https://github.com/NixOS/nixpkgs/blob/f6ed1c3cb61f99478efa3e6f5ec8a8bc4d8ec6fe/pkgs/development/cuda-modules/saxpy/default.nix#L40-L42
-
-The change must've slipped through during the "cuda-modules"/jetson support refactoring.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/cuda-modules/generic-builders/manifest.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301180
-base-commit: a97567987b75aaf3cbc96b32c2ed669416c13838
+diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+index 73c34b0c86ee..737c7cdaaab0 100644
+--- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
++++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+@@ -308,13 +308,6 @@ backendStdenv.mkDerivation (finalAttrs: {
+   # Indeed, we want to do the opposite -- fat "out" outputs that contain all the other outputs.
+   propagatedBuildOutputs = false;
+ 
+-  # By default, if the dev output exists it just uses that.
+-  # However, because we disabled propagatedBuildOutputs, dev doesn't contain libraries or
+-  # anything of the sort. To remedy this, we set outputSpecified to true, and use
+-  # outputsToInstall, which tells Nix which outputs to use when the package name is used
+-  # unqualified (that is, without an explicit output).
+-  outputSpecified = true;
+-
+   meta = {
+     description = "${redistribRelease.name}. By downloading and using the packages you accept the terms and conditions of the ${finalAttrs.meta.license.shortName}";
+     sourceProvenance = [ sourceTypes.binaryNativeCode ];

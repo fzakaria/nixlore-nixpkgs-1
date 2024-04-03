@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-scripts: init at ${linuxHeaders.version}
-Date: Wed, 03 Apr 2024 15:16:39 +0000
-Message-ID: <301260.r1977158602@nixpkgs.nixlore.dev>
-In-Reply-To: <301260@nixpkgs.nixlore.dev>
-References: <301260@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ocamlPackages.eio_posix
+Date: Wed, 03 Apr 2024 15:20:54 +0000
+Message-ID: <301174.c2034909467@nixpkgs.nixlore.dev>
+In-Reply-To: <301174@nixpkgs.nixlore.dev>
+References: <301174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260#pullrequestreview-1977158602
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301174#issuecomment-2034909467
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@chewblacka if you submit a patch, I will review it, but I don’t own any Darwin hardware to test…

@@ -1,19 +1,17 @@
-From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.0.36 -> 1.1.0
-Date: Wed, 03 Apr 2024 12:55:16 +0000
-Message-ID: <300798.r1976719487@nixpkgs.nixlore.dev>
-In-Reply-To: <300798@nixpkgs.nixlore.dev>
-References: <300798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale-nginx-auth: 1.62.0 -> 1.62.1
+Date: Wed, 03 Apr 2024 13:08:42 +0000
+Message-ID: <301038.r1976756392@nixpkgs.nixlore.dev>
+In-Reply-To: <301038@nixpkgs.nixlore.dev>
+References: <301038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300798#pullrequestreview-1976719487
-X-GitHub-Login: thilobillerbeck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301038#pullrequestreview-1976756392
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Builds and runs on `x86_64-linux`
-
-One gripe I have is, that the title of this PR and its commit dont follow the commit naming scheme. Would be great if you can change it to: `bun: 1.0.36 -> 1.1.0` without the prefix
+Reviewed-by: phaer <phaer@users.noreply.github.com>

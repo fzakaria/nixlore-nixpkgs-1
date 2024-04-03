@@ -1,50 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] vimPlugins.nvim-nio: init at 2024-04-02
-Date: Wed, 03 Apr 2024 20:12:30 +0000
-Message-ID: <301342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] vimPlugins.nvim-nio: init at 2024-04-02
+Date: Wed, 03 Apr 2024 20:12:31 +0000
+Message-ID: <301342.patch.3591445929b4@nixpkgs.nixlore.dev>
+In-Reply-To: <301342@nixpkgs.nixlore.dev>
+References: <301342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301342/commits/3591445929b4b2c7315e5e897c5b60ba709635db
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Add vim plugin [nvim-nio](https://github.com/nvim-neotest/nvim-nio)
-- Add `vimPlugins.nvim-nio` dependency of `vimPlugins.neotest`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301342
-base-commit: bb8d71476e1b6142e3b6947e5231d14aec1169e1
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 3ebf04a01eda..bc8e8e3a88c3 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -17117,5 +17117,17 @@ final: prev:
+     meta.homepage = "https://github.com/jhradilek/vim-snippets/";
+   };
+ 
++  nvim-nio = buildVimPlugin {
++    pname = "nvim-nio";
++    version = "2024-04-02";
++    src = fetchFromGitHub {
++      owner = "nvim-neotest";
++      repo = "nvim-nio";
++      rev = "173f285eebb410199273fa178aa517fd2d7edd80";
++      sha256 = "sha256-bjYtZygrL05qB2dM7Q8lJor81VYO+u8/JWQqfZ19Wzk=";
++    };
++    meta.homepage = "https://github.com/nvim-neotest/nvim-nio/";
++  };
++
+ 
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 0d0e0492facc..ae13c6299be9 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -667,6 +667,7 @@ https://github.com/gpanders/nvim-moonwalk/,,
+ https://github.com/SmiteshP/nvim-navbuddy/,,
+ https://github.com/smiteshp/nvim-navic/,HEAD,
+ https://github.com/AckslD/nvim-neoclip.lua/,,
++https://github.com/nvim-neotest/nvim-nio/,HEAD,
+ https://github.com/yamatsum/nvim-nonicons/,,
+ https://github.com/rcarriga/nvim-notify/,,
+ https://github.com/LhKipp/nvim-nu/,HEAD,

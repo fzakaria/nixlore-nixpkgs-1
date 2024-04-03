@@ -1,93 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.lingva: init at 5.0.2
-Date: Wed, 03 Apr 2024 15:29:50 +0000
-Message-ID: <301269.patch.8611a6c2c168@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.holidays: 0.44 -> 0.46
+Date: Wed, 03 Apr 2024 15:29:51 +0000
+Message-ID: <301269.patch.c709c6033367@nixpkgs.nixlore.dev>
 In-Reply-To: <301269@nixpkgs.nixlore.dev>
 References: <301269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301269/commits/8611a6c2c168607b34fa9081b65f51436f6ba112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301269/commits/c709c6033367976ad961df084f381d788a41a815
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module with tools to extract translatable texts from your code
+Diff: https://github.com/vacanza/python-holidays/compare/refs/tags/v0.44...v0.46
 
-https://github.com/vacanza/lingva
+Changelog: https://github.com/vacanza/python-holidays/releases/tag/v0.46
 ---
- .../python-modules/lingva/default.nix         | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/lingva/default.nix
+ pkgs/development/python-modules/holidays/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lingva/default.nix b/pkgs/development/python-modules/lingva/default.nix
-new file mode 100644
-index 000000000000..85a20870a3b3
---- /dev/null
-+++ b/pkgs/development/python-modules/lingva/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, buildPythonPackage
-+, chameleon
-+, click
-+, fetchFromGitHub
-+, polib
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "lingva";
-+  version = "5.0.2";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "vacanza";
-+    repo = "lingva";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-kr64L/DtEWZu9z2p90QJHnb/6LygwZgxE+rARbo0NYI=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    chameleon
-+    click
-+    polib
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "lingva"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module with tools to extract translatable texts from your code";
-+    homepage = "https://github.com/vacanza/lingva";
-+    changelog = "https://github.com/vacanza/lingva/blob/${version}/changes.rst";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f9a87744e2d5..c421e4c78232 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6737,6 +6737,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
+index f3b77a83f97d..aa3734fb85d5 100644
+--- a/pkgs/development/python-modules/holidays/default.nix
++++ b/pkgs/development/python-modules/holidays/default.nix
+@@ -8,7 +8,7 @@
  
-   lingua = callPackage ../development/python-modules/lingua { };
+ # l10n
+ , polib
+-, lingua
++, lingva
+ , chameleon
  
-+  lingva = callPackage ../development/python-modules/lingva { };
-+
-   linien-client = callPackage ../development/python-modules/linien-client { };
+ # dependencies
+@@ -21,7 +21,7 @@
  
-   linien-common = callPackage ../development/python-modules/linien-common { };
+ buildPythonPackage rec {
+   pname = "holidays";
+-  version = "0.44";
++  version = "0.46";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -30,14 +30,14 @@ buildPythonPackage rec {
+     owner = "vacanza";
+     repo = "python-holidays";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-RwM4RtFIUSaM/e4kiHOMg97lZ4VknB1pOqGRuIe2ns8=";
++    hash = "sha256-v0tufmOtxUP5pTsNNJJ9fevCPnsa68e0mdDtKGXEgVs=";
+   };
+ 
+   build-system = [
+     setuptools
+ 
+     # l10n
+-    lingua
++    lingva
+     chameleon
+     polib
+   ];

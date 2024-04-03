@@ -1,15 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyduotecno: 2024.1.2 -> 2024.3.0
-Date: Wed, 03 Apr 2024 20:10:09 +0000
-Message-ID: <296758.closed.1712175009@nixpkgs.nixlore.dev>
-In-Reply-To: <296758@nixpkgs.nixlore.dev>
-References: <296758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.aiomisc: 17.5.2 -> 17.5.4
+Date: Wed, 03 Apr 2024 20:22:08 +0000
+Message-ID: <296726.c2035511267@nixpkgs.nixlore.dev>
+In-Reply-To: <296726@nixpkgs.nixlore.dev>
+References: <296726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296758
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296726#issuecomment-2035511267
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 296726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages built:
+
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.aiofile
+- python311Packages.aiofile.dist
+- python311Packages.aiomisc
+- python311Packages.aiomisc-pytest
+- python311Packages.aiomisc-pytest.dist
+- python311Packages.aiomisc.dist
+- python311Packages.aiormq
+- python311Packages.aiormq.dist
+- python311Packages.caio
+- python311Packages.caio.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiofile
+- python312Packages.aiofile.dist
+- python312Packages.aiomisc
+- python312Packages.aiomisc-pytest
+- python312Packages.aiomisc-pytest.dist
+- python312Packages.aiomisc.dist
+- python312Packages.aiormq
+- python312Packages.aiormq.dist
+- python312Packages.caio
+- python312Packages.caio.dist

@@ -1,36 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.neo4j: 5.18.0 -> 5.19.0
-Date: Wed, 03 Apr 2024 07:06:45 +0000
-Message-ID: <300988.c2033716533@nixpkgs.nixlore.dev>
-In-Reply-To: <300988@nixpkgs.nixlore.dev>
-References: <300988@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pulumi-resource-aws v6.28.1 (unstable)
+Date: Wed, 03 Apr 2024 07:06:53 +0000
+Message-ID: <300994.c2033716924@nixpkgs.nixlore.dev>
+In-Reply-To: <300994@nixpkgs.nixlore.dev>
+References: <300994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300988#issuecomment-2033716533
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300994#issuecomment-2033716924
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300988` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+An interesting thing:
+If I disconnect from my VPN, I'll get result like yours:
+```bash
+❯ nix-prefetch-url https://api.pulumi.com/releases/plugins/pulumi-resource-aws-v6.28.1-linux-amd64.tar.gz
+path is '/nix/store/5cvlrp9435p04ml8nqxzb3h2pn1vpfnr-pulumi-resource-aws-v6.28.1-linux-amd64.tar.gz'
+1ysm8sgjx74xlmsnbi8ygvncjy0vlqi8mj7z5h1pcpxln9xd5jv1
+```
 
-  18 packages built:
-
-- ad-miner
-- ad-miner.dist
-- autobloody
-- autobloody.dist
-- crackmapexec
-- crackmapexec.dist
-- knowsmore
-- knowsmore.dist
-- netexec
-- netexec.dist
-- python311Packages.llama-index-graph-stores-neo4j
-- python311Packages.llama-index-graph-stores-neo4j.dist
-- python311Packages.neo4j
-- python311Packages.neo4j.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.neo4j
-- python312Packages.neo4j.dist
+However, my VPN works on router level, not on NetworkManager

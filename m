@@ -1,36 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {nixos-container,lsb-release}: use `substitute` rather than `substituteAll`, fix cross-compilation
-Date: Wed, 03 Apr 2024 01:00:47 +0000
-Message-ID: <300322.c2033356590@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 01:07:01 +0000
+Message-ID: <300322.c2033360946@nixpkgs.nixlore.dev>
 In-Reply-To: <300322@nixpkgs.nixlore.dev>
 References: <300322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300322#issuecomment-2033356590
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300322#issuecomment-2033360946
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while `substituteAll` implementation may be terrible, the interface is much nicer than using `substitute`. couldn't substitueAll be re implemented so that the key / value pairs just passed to substitute using  the `--subst-var-by` flag? like:
+I've been cooking exactly that patch @a-n-n-a-l-e-e. My hope is that I'll get through enough of these `substituteAll` refactorings to get a sense of how often there's a defect embedded in them to recommend a secondary approach. So far, there's basically a defect per patch.
 
-```nix
-# some nix code 
-substituteAllish {
- src = ./the/file;
- substitutions = {
-   inherit coreutils;
-   stuff = someComputation;
-   etc.
- };
-};
-```
-```nix
-# substituteAllish mock implementation
-{ lib, src, substitutions):
-let
-subs =  lib.flatten ( map (pair:  [ "--subst-var-by" pair.name pair.value ]) (lib.attrsets.attrsToList substitutions ));
-in
-substitute { inherit src; substitutions = subs; etc. }
-```
-?
+Edit: made a PR with the cooked patch: https://github.com/NixOS/nixpkgs/pull/301350

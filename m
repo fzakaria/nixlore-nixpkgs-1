@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "MayNiklas" <MayNiklas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bambu-studio: move LICENSE.txt
-Date: Wed, 03 Apr 2024 08:57:29 +0000
-Message-ID: <300901.rc1549286083@nixpkgs.nixlore.dev>
-In-Reply-To: <300901.patch.b64bb8112960@nixpkgs.nixlore.dev>
-References: <300901@nixpkgs.nixlore.dev> <300901.patch.b64bb8112960@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 08:58:08 +0000
+Message-ID: <300901.rc1549287039@nixpkgs.nixlore.dev>
+In-Reply-To: <300901.rc1549286083@nixpkgs.nixlore.dev>
+References: <300901@nixpkgs.nixlore.dev> <300901.rc1549286083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300901#discussion_r1549286083
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300901#discussion_r1549287039
+X-GitHub-Login: MayNiklas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    mv $out/LICENSE.txt $out/share/doc/LICENSE.txt
 > +    if [ -f $out/README.md ]; then
 
-is there a situation when README.md not there ?
+> is there a situation when README.md not there ?
+> 
+> i only looked at babmu-studio
 
-i only looked at babmu-studio
+Yes: with orca-slicer.

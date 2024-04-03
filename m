@@ -1,44 +1,49 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.20.1 -> 1.20.3
-Date: Wed, 03 Apr 2024 04:06:21 +0000
-Message-ID: <301147.patch.deb0873db7ce@nixpkgs.nixlore.dev>
-In-Reply-To: <301147@nixpkgs.nixlore.dev>
-References: <301147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swiftc: pass -Xcc before -march
+Date: Wed, 03 Apr 2024 04:08:01 +0000
+Message-ID: <301103.rc1548886656@nixpkgs.nixlore.dev>
+In-Reply-To: <301103.patch.9fd2efac0823@nixpkgs.nixlore.dev>
+References: <301103@nixpkgs.nixlore.dev> <301103.patch.9fd2efac0823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301147/commits/deb0873db7ce9caf6d6fc7dfe3b046a94e1700ee
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301103#discussion_r1548886656
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/crate-ci/typos/compare/v1.20.1...v1.20.3
-Changelog: https://github.com/crate-ci/typos/blob/v1.20.3/CHANGELOG.md
----
- pkgs/development/tools/typos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
+> @@ -240,6 +240,11 @@ fi
+>  # -target, which also happens to work with Swift.
+>  if [[ -e $cc_wrapper/nix-support/add-local-cc-cflags-before.sh ]]; then
+>      source $cc_wrapper/nix-support/add-local-cc-cflags-before.sh
+> +    if [[ "${extraBefore[-1]}" =~ -march=.+ && "${extraBefore[-2]}" != "-Xcc" ]]; then
+> +        last="${extraBefore[-1]}"
+> +        extraBefore[-1]="-Xcc"
+> +        extraBefore+=($last)
+> +    fi
 
-diff --git a/pkgs/development/tools/typos/default.nix b/pkgs/development/tools/typos/default.nix
-index 68e7bf041016..5ab986d2dc0c 100644
---- a/pkgs/development/tools/typos/default.nix
-+++ b/pkgs/development/tools/typos/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.20.1";
-+  version = "1.20.3";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-X9m+2zJsHYbek/G9oyH3394/StolG3cDjVigTJZNzu0=";
-+    hash = "sha256-0z00e8lRDA/KdAPGAwOGlRXgpXkag4htZ+ykXEAmtJE=";
-   };
- 
--  cargoHash = "sha256-eCcuDfolsjv6Xt+sqo8VxWZhy5DLoukuI9rQiNXrUVs=";
-+  cargoHash = "sha256-8XWU7/z1LhfB5rp9LKqdaoaORF68ZI5Pl8zkrxKSQQE=";
- 
-   meta = with lib; {
-     description = "Source code spell checker";
+maybe extend the for loop below to handle `-march` anywhere in the array? still fragile if cc-wrapper adds more flags.
+```bash
+for ((i=0; i < ${#extraBefore[@]}; i++));do
+    case "${extraBefore[i]}" in
+    -target)
+        i=$((i + 1))
+        # On Darwin only, need to change 'aarch64' to 'arm64'.
+        extraBefore[i]="${extraBefore[i]/aarch64-apple-/arm64-apple-}"
+        # On Darwin, Swift requires the triple to be annotated with a version.
+        # TODO: Assumes macOS.
+        extraBefore[i]="${extraBefore[i]/-apple-darwin/-apple-macosx${MACOSX_DEPLOYMENT_TARGET:-11.0}}"
+        ;;
+    -march=*)
+        [[ i -gt 0 && ${extraBefore[i-1]} == -Xcc ]] && continue
+        extraBefore=(
+            "${extraBefore[@]:0:i}"
+            -Xcc
+            "${extraBefore[@]:i:${#extraBefore[@]}}"
+        )
+        i=$((i + 1))
+        ;;
+    esac
+done
+```

@@ -1,17 +1,29 @@
 From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tigerbeetle: 0.14.184 -> 0.15.3
-Date: Wed, 03 Apr 2024 03:06:07 +0000
-Message-ID: <297607.c2033447239@nixpkgs.nixlore.dev>
-In-Reply-To: <297607@nixpkgs.nixlore.dev>
-References: <297607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] doc: improve fetchers overview, deduplicate readme content, follow doc conventions
+Date: Wed, 03 Apr 2024 03:45:34 +0000
+Message-ID: <297654.rc1548872065@nixpkgs.nixlore.dev>
+In-Reply-To: <297654.rc1545793281@nixpkgs.nixlore.dev>
+References: <297654@nixpkgs.nixlore.dev> <297654.rc1545793281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297607#issuecomment-2033447239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#discussion_r1548872065
 X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @rhodee, thanks! This package initially included `aarch64-darwin`, but early on it failed to build on that platform, and [after some investigation](https://github.com/NixOS/nixpkgs/pull/278460#issuecomment-1900363234) I decided it wasn't worth it for me to try to fix it. I don't have an `aarch64-darwin` system to debug issues locally, so if things break again in the future, it'll be hard to fix the package, so I decided to drop that platform.
+> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+> @@ -1,66 +1,159 @@
+> [...]
+>  |-|-|-|-|-|
+>  | `builtins.fetch*` | evaluation time | store path | `/nix/store`, `~/.cache/nix` | `tarball-ttl` expires, cache miss in `~/.cache/nix`, output store object not in local store |
+>  | `pkgs.fetch*` | build time | derivation | `/nix/store`, substituters | output store object not available |
+>  
+> +:::{.tip}
+> +`pkgs.fetchFrom*` helpers retrieve _snapshots_ of version-controlled sources, as opposed to the entire version history, which is more efficient.
+> +:::
+> +
 
-Having said that, I'll definitely welcome anyone who wants to help maintain tigerbeetle on `aarch64-darwin`, I just ask that the person be responsive to fix any issues given that currently a new version of tigerbeetle comes out every ~week.
+I'll include `fetchgit` in the note. Regarding mirroring: I'll come back to this and update it with mirroring information as I make my way through documenting all the fetchers, because then I'll see which fetcher supports mirroring and which doesn't, whether there are any differences in support, and so on.
+
+It's likely this tip will go away once all fetchers are better documented, because by then I'll have a better idea of how to organise all this fetcher-agnostic content as well.

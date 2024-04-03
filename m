@@ -1,47 +1,15 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozillavpn: add qtwayland to build inputs
-Date: Wed, 03 Apr 2024 16:40:48 +0000
-Message-ID: <301290.patch.22143317c12b@nixpkgs.nixlore.dev>
-In-Reply-To: <301290@nixpkgs.nixlore.dev>
-References: <301290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _64gram: fix uppercase letter in pname
+Date: Wed, 03 Apr 2024 16:42:39 +0000
+Message-ID: <301275.merged.1712162559@nixpkgs.nixlore.dev>
+In-Reply-To: <301275@nixpkgs.nixlore.dev>
+References: <301275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301290/commits/22143317c12b6a8ea90d1f873b8c423dd40ed2cd
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301275
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the app not launching in a wayland environment.
-❯ mozillavpn
-Aborted (core dumped)
-
-~/.local/share/mozillavpn.log showed:
-Warning: Could not find the Qt platform plugin "wayland" in ""
-Error: This application failed to start because no Qt platform plugin could be initialized.
-Reinstalling the application may fix this problem.
-Available platform plugins are: linuxfb, minimal, eglfs, minimalegl, vkkhrdisplay, xcb, vnc, offscreen.
----
- pkgs/tools/networking/mozillavpn/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
-index 4974c873894c..49a3894cd49d 100644
---- a/pkgs/tools/networking/mozillavpn/default.nix
-+++ b/pkgs/tools/networking/mozillavpn/default.nix
-@@ -16,6 +16,7 @@
- , qtnetworkauth
- , qtsvg
- , qttools
-+, qtwayland
- , qtwebsockets
- , rustPlatform
- , rustc
-@@ -74,6 +75,7 @@ stdenv.mkDerivation {
-     qtbase
-     qtnetworkauth
-     qtsvg
-+    qtwayland
-     qtwebsockets
-   ];
-   nativeBuildInputs = [
+Merged into master as 75a18a64ed1f53647a429142d18ce54c8432cfa3.

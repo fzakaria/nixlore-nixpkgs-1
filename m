@@ -1,16 +1,15 @@
-From: "etrigan63" <etrigan63@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_wavebox_10.120.10-2_=E2=86=92_10.123.5-2-1?=
-Date: Mon, 01 Apr 2024 21:43:32 +0000
-Message-ID: <293162.c2030613532@nixpkgs.nixlore.dev>
-In-Reply-To: <293162@nixpkgs.nixlore.dev>
-References: <293162@nixpkgs.nixlore.dev>
+Subject: Re: Automatic `finalAttrs` pattern migration
+Date: Wed, 03 Apr 2024 09:34:51 +0000
+Message-ID: <293452.c2034049297@nixpkgs.nixlore.dev>
+In-Reply-To: <293452@nixpkgs.nixlore.dev>
+References: <293452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293162#issuecomment-2030613532
-X-GitHub-Login: etrigan63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-2034049297
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Super way behind.
-Version in nixpkgs no longer available.
+see also NixOS/rfcs#171: Default name of fetchFromGithub FOD to include revision

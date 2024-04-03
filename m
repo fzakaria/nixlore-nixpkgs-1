@@ -1,17 +1,29 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetrio-desktop: use nixpkgs electron
-Date: Wed, 03 Apr 2024 19:09:56 +0000
-Message-ID: <300166.r1977739948@nixpkgs.nixlore.dev>
-In-Reply-To: <300166@nixpkgs.nixlore.dev>
-References: <300166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhcpig: init at 1.6
+Date: Wed, 03 Apr 2024 19:36:28 +0000
+Message-ID: <300555.rc1550342112@nixpkgs.nixlore.dev>
+In-Reply-To: <300555.patch.7583ec12b017@nixpkgs.nixlore.dev>
+References: <300555@nixpkgs.nixlore.dev> <300555.patch.7583ec12b017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300166#pullrequestreview-1977739948
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300555#discussion_r1550342112
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/dh/dhcpig/package.nix b/pkgs/by-name/dh/dhcpig/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ];
+> +
+> +  dependencies = with python3.pkgs; [
+> +    scapy
+> +  ];
+> +
+> +  installPhase = ''
+> +    instal -Dm755 pig.py $out/bin/dhcpig
 
-Reviewed-by: wackbyte <wackbyte@users.noreply.github.com>
+```suggestion
+    install -Dm755 pig.py $out/bin/dhcpig
+```

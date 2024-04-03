@@ -1,23 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: add passthru.updateScript
-Date: Wed, 03 Apr 2024 19:25:49 +0000
-Message-ID: <301297.rc1550331621@nixpkgs.nixlore.dev>
-In-Reply-To: <301297.rc1550277171@nixpkgs.nixlore.dev>
-References: <301297@nixpkgs.nixlore.dev> <301297.rc1550277171@nixpkgs.nixlore.dev>
+Subject: Re: Package request: bauh
+Date: Wed, 03 Apr 2024 19:26:02 +0000
+Message-ID: <301309.c2035414672@nixpkgs.nixlore.dev>
+In-Reply-To: <301309@nixpkgs.nixlore.dev>
+References: <301309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301297#discussion_r1550331621
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301309#issuecomment-2035414672
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-> @@ -32,6 +33,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      runHook postInstall
->    '';
->  
-> +  passthru = {
-> +    updateScript = writeScript "raycast-update-script" ''
-
-If you say so, but what makes `writeShellApplication` better than `writeScript` in this scenario?
+I created a PR based on this package request: https://github.com/NixOS/nixpkgs/pull/30133.

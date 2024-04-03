@@ -1,18 +1,23 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: export minimum bash version for Nix
-Date: Wed, 03 Apr 2024 06:59:44 +0000
-Message-ID: <299490.c2033704442@nixpkgs.nixlore.dev>
-In-Reply-To: <299490@nixpkgs.nixlore.dev>
-References: <299490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsamplerate: 0.1.9 -> 0.2.2
+Date: Wed, 03 Apr 2024 07:19:19 +0000
+Message-ID: <299321.c2033740630@nixpkgs.nixlore.dev>
+In-Reply-To: <299321@nixpkgs.nixlore.dev>
+References: <299321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299490#issuecomment-2033704442
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299321#issuecomment-2033740630
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, the main issue I see with this is how to keep that variable in sync with the check that `setup.sh` does itself, otherwise you'd run the risk of a future change silently breaking this feature again if we forget that the value is defined in two places.
+Failing on Darwin.
 
-Erk, right :/
-Let's forget about it then
+```
+substitute(): ERROR: file 'examples/Makefile' does not exist
+/nix/store/9lr46hvnsgd3nl5inm5sinxn6xa34nk9-stdenv-darwin/setup: line 140: pop_var_context: head of shell_variables not a function context
+error: builder for '/nix/store/gcsm8x9hfyzrb9sphp6sqxsnakl4ls2p-libsamplerate-0.2.2.drv' failed with exit code 1;
+```
+
+Edit: Dropping the `substituteInPlace` seems to work fine, builds up to `libopenmpt`.

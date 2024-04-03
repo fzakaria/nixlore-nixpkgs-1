@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_6_7.facetimehd: 0.6.8 -> 0.6.8.1
-Date: Wed, 03 Apr 2024 13:57:54 +0000
-Message-ID: <301247.patch.96d4d87bb6cc@nixpkgs.nixlore.dev>
-In-Reply-To: <301247@nixpkgs.nixlore.dev>
-References: <301247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.edk2-pytool-library: 0.21.4 -> 0.21.5
+Date: Wed, 03 Apr 2024 13:59:03 +0000
+Message-ID: <301182.c2034699731@nixpkgs.nixlore.dev>
+In-Reply-To: <301182@nixpkgs.nixlore.dev>
+References: <301182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301247/commits/96d4d87bb6ccbbc510827bd020cdedcecf645bf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301182#issuecomment-2034699731
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/facetimehd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/facetimehd/default.nix b/pkgs/os-specific/linux/facetimehd/default.nix
-index 30d232f6eb88..ceba075758a6 100644
---- a/pkgs/os-specific/linux/facetimehd/default.nix
-+++ b/pkgs/os-specific/linux/facetimehd/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "facetimehd-${version}-${kernel.version}";
--  version = "0.6.8";
-+  version = "0.6.8.1";
- 
-   # Note: When updating this revision:
-   # 1. Also update pkgs/os-specific/linux/firmware/facetimehd-firmware/
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     owner = "patjak";
-     repo = "facetimehd";
-     rev = version;
--    sha256 = "sha256-Tze85Hx1YmStAKenmF/S1JuMDq5eVjBcs3LSWXjyE7w=";
-+    sha256 = "sha256-h5Erga2hlDIWdDKQbkmkLY1aNCibFM7SVSnxVcoToaM=";
-   };
- 
-   preConfigure = ''
+Duplicate of https://github.com/NixOS/nixpkgs/pull/301135

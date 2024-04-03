@@ -1,36 +1,130 @@
 From: "eriedaberrie" <eriedaberrie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add eriedaberrie
-Date: Wed, 03 Apr 2024 05:34:46 +0000
-Message-ID: <301155.patch.9a8c9a1ce198@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] syncyomi: init at 0.3.8
+Date: Wed, 03 Apr 2024 05:34:47 +0000
+Message-ID: <301155.patch.8495135925ef@nixpkgs.nixlore.dev>
 In-Reply-To: <301155@nixpkgs.nixlore.dev>
 References: <301155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301155/commits/9a8c9a1ce198e7d4cafc639147c5855a51a11f2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301155/commits/8495135925ef31db42a481ba9e5ecbf661373762
 X-GitHub-Login: eriedaberrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/sy/syncyomi/package.nix | 105 +++++++++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/sy/syncyomi/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 34181378687d..a617dc2fb6c8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5976,6 +5976,13 @@
-     githubId = 323436;
-     name = "Eric Yen";
-   };
-+  eriedaberrie = {
-+    email = "eriedaberrie@gmail.com";
-+    matrix = "@eriedaberrie:matrix.org";
-+    github = "eriedaberrie";
-+    githubId = 64395218;
-+    name = "eriedaberrie";
+diff --git a/pkgs/by-name/sy/syncyomi/package.nix b/pkgs/by-name/sy/syncyomi/package.nix
+new file mode 100644
+index 000000000000..5830a918050e
+--- /dev/null
++++ b/pkgs/by-name/sy/syncyomi/package.nix
+@@ -0,0 +1,105 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, buildGoModule
++, jq
++, moreutils
++, nodePackages
++, cacert
++, esbuild
++}:
++
++buildGoModule rec {
++  pname = "syncyomi";
++  version = "0.3.8";
++
++  src = fetchFromGitHub {
++    owner = "SyncYomi";
++    repo = "SyncYomi";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-wufdJkQCJD/D7kd1TSkEKRz+1Ov5lAQUsvwrCluoHIw=";
 +  };
-   erikarvstedt = {
-     email = "erik.arvstedt@gmail.com";
-     matrix = "@erikarvstedt:matrix.org";
++
++  vendorHash = "sha256-/rpT6SatIZ+GVzmVg6b8Zy32pGybprObotyvEgvdL2w=";
++
++  pnpmDeps = stdenvNoCC.mkDerivation {
++    pname = "${pname}-pnpm-deps";
++    inherit src version;
++    sourceRoot = "${src.name}/web";
++
++    nativeBuildInputs = [
++      jq
++      moreutils
++      nodePackages.pnpm
++      cacert
++    ];
++
++    installPhase = ''
++      runHook preInstall
++
++      export HOME=$(mktemp -d)
++      pnpm config set store-dir $out
++      pnpm install --frozen-lockfile --no-optional --ignore-script
++
++      rm -rf $out/v3/tmp
++      for f in $(find $out -name "*.json"); do
++        sed -i -E -e 's/"checkedAt":[0-9]+,//g' $f
++        jq --sort-keys . $f | sponge $f
++      done
++
++      runHook postInstall
++    '';
++
++    dontBuild = true;
++    dontFixup = true;
++    outputHashMode = "recursive";
++    outputHash = "sha256-YOmAgzs3tDvZLRgFLkj6CY88Fm5fxbpqCUhILc8n+6c=";
++  };
++
++  nativeBuildInputs = [
++    nodePackages.pnpm
++  ];
++
++  env.ESBUILD_BINARY_PATH = lib.getExe (esbuild.override {
++    buildGoModule = args: buildGoModule (args // rec {
++      version = "0.17.19";
++      src = fetchFromGitHub {
++        owner = "evanw";
++        repo = "esbuild";
++        rev = "v${version}";
++        hash = "sha256-PLC7OJLSOiDq4OjvrdfCawZPfbfuZix4Waopzrj8qsU=";
++      };
++      vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
++    });
++  });
++
++  postConfigure = ''
++    export HOME=$(mktemp -d)
++    pushd web
++
++    pnpm config set store-dir $pnpmDeps
++    pnpm install --offline --frozen-lockfile --no-optional --ignore-script
++    pnpm build
++
++    popd
++  '';
++
++  ldflags = [
++    "-s" "-w"
++    "-X main.version=v${version}"
++  ];
++
++  postInstall = lib.optionalString (!stdenvNoCC.isDarwin) ''
++    mv $out/bin/SyncYomi $out/bin/syncyomi
++  '';
++
++  meta = {
++    description = "An open-source project to synchronize Tachiyomi manga reading progress and library across multiple devices";
++    homepage = "https://github.com/SyncYomi/SyncYomi";
++    changelog = "https://github.com/SyncYomi/SyncYomi/releases/tag/v${version}";
++    license = lib.licenses.gpl2Only;
++    maintainers = with lib.maintainers; [ eriedaberrie ];
++    mainProgram = "syncyomi";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++}

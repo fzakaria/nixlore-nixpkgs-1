@@ -1,19 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blastem: init at 0.6.2-unstable-2024-03-31
-Date: Wed, 03 Apr 2024 18:19:59 +0000
-Message-ID: <301312.c2035293546@nixpkgs.nixlore.dev>
-In-Reply-To: <301312@nixpkgs.nixlore.dev>
-References: <301312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-nix-format.yml: pin nixpkgs (fix staging)
+Date: Wed, 03 Apr 2024 18:20:51 +0000
+Message-ID: <301310.rc1550248196@nixpkgs.nixlore.dev>
+In-Reply-To: <301310.rc1550238048@nixpkgs.nixlore.dev>
+References: <301310@nixpkgs.nixlore.dev> <301310.rc1550238048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301312#issuecomment-2035293546
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301310#discussion_r1550248196
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+> @@ -23,6 +23,9 @@ jobs:
+>          with:
+>            # explicitly enable sandbox
+>            extra_nix_config: sandbox = true
+> +          # fix a commit from nixpkgs-unstable to avoid e.g. building nixfmt
+> +          # from staging
+> +          nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/4b455dc2048f73a79eb3713f342369ff58f93e0b.tar.gz
 
-  1 package built:
-
-- blastem
+Aw, good catch:) No it wouldn't, and I guess you had a point with the two clicks 😆

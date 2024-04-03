@@ -1,12 +1,12 @@
-From: "Ben Lorenz" <bnlrnz@gmail.com>
+From: "Ben Lorenz" <ben.lorenz@bsi.bund.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] add bnlrnz
-Date: Wed, 03 Apr 2024 17:39:38 +0000
-Message-ID: <301305.patch.5b018c7efd0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] maintainers: add bnlrnz
+Date: Wed, 03 Apr 2024 17:39:39 +0000
+Message-ID: <301305.patch.b32dc59dc09a@nixpkgs.nixlore.dev>
 In-Reply-To: <301305@nixpkgs.nixlore.dev>
 References: <301305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301305/commits/5b018c7efd0e0cca1302b4804eaef9aebfd1656a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301305/commits/b32dc59dc09a516e41ced679e8336c43a5482f34
 X-GitHub-Login: bnlrnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

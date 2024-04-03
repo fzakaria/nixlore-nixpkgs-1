@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.yalexs: 3.0.0 -> 3.0.1
-Date: Wed, 03 Apr 2024 23:17:21 +0000
-Message-ID: <301139.c2035794841@nixpkgs.nixlore.dev>
-In-Reply-To: <301139@nixpkgs.nixlore.dev>
-References: <301139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janus-gateway: 1.2.1 -> 1.2.2
+Date: Wed, 03 Apr 2024 23:21:49 +0000
+Message-ID: <301092.merged.1712186509@nixpkgs.nixlore.dev>
+In-Reply-To: <301092@nixpkgs.nixlore.dev>
+References: <301092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301139#issuecomment-2035794841
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301092
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant-component-tests.august
-- python311Packages.yalexs
-- python311Packages.yalexs.dist
-- python312Packages.yalexs
-- python312Packages.yalexs.dist
+Merged into master as 46a34101d56d6d56c71ae23defbf490ed7e933e7.

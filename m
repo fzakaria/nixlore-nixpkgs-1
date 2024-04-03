@@ -1,77 +1,49 @@
-From: "Casey Link" <unnamedrambler@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/davis: remove patches that have been upstreamed
-Date: Wed, 03 Apr 2024 15:50:59 +0000
-Message-ID: <301274.patch.f47833f209a5@nixpkgs.nixlore.dev>
-In-Reply-To: <301274@nixpkgs.nixlore.dev>
-References: <301274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _64gram: fix uppercase letter in pname
+Date: Wed, 03 Apr 2024 15:53:06 +0000
+Message-ID: <301275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301274/commits/f47833f209a5b06eb5a2f326e6b9eb478737e266
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301275
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Our patchset is no longer required (see https://github.com/tchapi/davis/pull/156)
-* Though the upstream var names changed, so we had to update those too
-* These vars are managed by the nixos module and hence are not breaking
-  changes for users of the module.
-* Also removed need to specify postgres charset in non-standard way
-  (see https://github.com/tchapi/davis/issues/153)
+## Description of changes
 
-Release notes: https://github.com/tchapi/davis/releases/tag/v4.4.2
+`pname` should not contain uppercase letters, see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/web-apps/davis.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/davis.nix b/nixos/modules/services/web-apps/davis.nix
-index 325ede38d2a1..7e7f6b537974 100644
---- a/nixos/modules/services/web-apps/davis.nix
-+++ b/nixos/modules/services/web-apps/davis.nix
-@@ -315,10 +315,10 @@ in
-       services.davis.config =
-         {
-           APP_ENV = "prod";
--          CACHE_DIR = "${cfg.dataDir}/var/cache";
-+          APP_CACHE_DIR = "${cfg.dataDir}/var/cache";
-           # note: we do not need the log dir (we log to stdout/journald), by davis/symfony will try to create it, and the default value is one in the nix-store
-           #       so we set it to a path under dataDir to avoid something like: Unable to create the "logs" directory (/nix/store/5cfskz0ybbx37s1161gjn5klwb5si1zg-davis-4.4.1/var/log).
--          LOG_DIR = "${cfg.dataDir}/var/log";
-+          APP_LOG_DIR = "${cfg.dataDir}/var/log";
-           LOG_FILE_PATH = "/dev/stdout";
-           DATABASE_DRIVER = db.driver;
-           INVITE_FROM_ADDRESS = mail.inviteFromAddress;
-@@ -340,9 +340,9 @@ in
-                 else if
-                   pgsqlLocal
-                 # note: davis expects a non-standard postgres uri (due to the underlying doctrine library)
--                # specifically the charset query parameter, and the dummy hostname which is overriden by the host query parameter
-+                # specifically the dummy hostname which is overriden by the host query parameter
-                 then
--                  "postgres://${user}@localhost/${db.name}?host=/run/postgresql&charset=UTF-8"
-+                  "postgres://${user}@localhost/${db.name}?host=/run/postgresql"
-                 else if mysqlLocal then
-                   "mysql://${user}@localhost/${db.name}?socket=/run/mysqld/mysqld.sock"
-                 else
-@@ -378,8 +378,8 @@ in
-         '';
-         phpEnv = {
-           ENV_DIR = "${cfg.dataDir}";
--          CACHE_DIR = "${cfg.dataDir}/var/cache";
--          #LOG_DIR = "${cfg.dataDir}/var/log";
-+          APP_CACHE_DIR = "${cfg.dataDir}/var/cache";
-+          APP_LOG_DIR = "${cfg.dataDir}/var/log";
-         };
-         settings =
-           {
-@@ -447,8 +447,8 @@ in
-           RemainAfterExit = true;
-           Environment = [
-             "ENV_DIR=${cfg.dataDir}"
--            "CACHE_DIR=${cfg.dataDir}/var/cache"
--            "LOG_DIR=${cfg.dataDir}/var/log"
-+            "APP_CACHE_DIR=${cfg.dataDir}/var/cache"
-+            "APP_LOG_DIR=${cfg.dataDir}/var/log"
-           ];
-           EnvironmentFile = "${cfg.dataDir}/.env.local";
-         };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301275
+base-commit: 67e2bc037137e4fdcf6b3132a4f54c165726500b

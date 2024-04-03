@@ -1,17 +1,17 @@
 From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tpm2-openssl: init at 1.2.0
-Date: Wed, 03 Apr 2024 18:03:33 +0000
-Message-ID: <299626.c2035262669@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 18:03:45 +0000
+Message-ID: <299626.r1977597234@nixpkgs.nixlore.dev>
 In-Reply-To: <299626@nixpkgs.nixlore.dev>
 References: <299626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299626#issuecomment-2035262669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299626#pullrequestreview-1977597234
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #119942 and #293452 and [this tip on nix.dev](https://nix.dev/guides/best-practices#recursive-attribute-set-rec) suggest we're broadly abandoning `rec`, especially in this use case. I don't understand your rationale for recommending the other direction @thillux -- please say more.
+Approved.
 
-Fair, I informed myself about this (thanks @WilliButz). Never mind my comments :)
+Reviewed-by: thillux <thillux@users.noreply.github.com>

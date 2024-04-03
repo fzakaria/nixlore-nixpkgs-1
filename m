@@ -1,25 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: move LICENSE.txt
-Date: Wed, 03 Apr 2024 08:13:34 +0000
-Message-ID: <300901.rc1549214243@nixpkgs.nixlore.dev>
-In-Reply-To: <300901.rc1549176833@nixpkgs.nixlore.dev>
-References: <300901@nixpkgs.nixlore.dev> <300901.rc1549176833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ydiff: 1.2 -> 1.3
+Date: Wed, 03 Apr 2024 08:14:37 +0000
+Message-ID: <300939.c2033869754@nixpkgs.nixlore.dev>
+In-Reply-To: <300939@nixpkgs.nixlore.dev>
+References: <300939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300901#discussion_r1549214243
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300939#issuecomment-2033869754
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bambu-studio/default.nix b/pkgs/applications/misc/bambu-studio/default.nix
-> @@ -166,6 +166,12 @@ stdenv.mkDerivation rec {
->      )
->    '';
->  
-> +  # needed to prevent collisions between the LICENSE.txt files of
-> +  # bambu-studio and orca-sliver.
-> +  postInstall = ''
-> +    mv $out/LICENSE.txt $out/LICENSE-${finalAttrs.pname}.txt
-
-True. I fixed it in an edit
+@ofborg build patroni

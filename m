@@ -1,33 +1,18 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "andsild" <andsild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.radio-beam: Fix build
-Date: Wed, 03 Apr 2024 09:26:51 +0000
-Message-ID: <298610.c2034031804@nixpkgs.nixlore.dev>
-In-Reply-To: <298610@nixpkgs.nixlore.dev>
-References: <298610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] st: add updateScript
+Date: Wed, 03 Apr 2024 10:10:10 +0000
+Message-ID: <298793.c2034149485@nixpkgs.nixlore.dev>
+In-Reply-To: <298793@nixpkgs.nixlore.dev>
+References: <298793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298610#issuecomment-2034031804
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298793#issuecomment-2034149485
+X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 298610` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Hi @andsild are you still working on nixpkgs and maintaining this?
 
-  8 packages failed to build:
-
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.pvextractor
-- python311Packages.pvextractor.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-- python312Packages.spectral-cube
-- python312Packages.spectral-cube.dist
-
-  4 packages built:
-
-- python311Packages.radio-beam
-- python311Packages.radio-beam.dist
-- python312Packages.radio-beam
-- python312Packages.radio-beam.dist
+Hi, sorry for not replying, I have not checking my github notification for this repo. So I made this PR to remove myself:
+https://github.com/NixOS/nixpkgs/pull/301201

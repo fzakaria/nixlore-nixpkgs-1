@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotslash: 0.2.0 -> 0.3.0
-Date: Wed, 03 Apr 2024 10:04:44 +0000
-Message-ID: <301200.patch.7d6914b6f563@nixpkgs.nixlore.dev>
-In-Reply-To: <301200@nixpkgs.nixlore.dev>
-References: <301200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.google-ai-generativelanguage: 0.6.0 -> 0.6.1
+Date: Wed, 03 Apr 2024 10:05:27 +0000
+Message-ID: <301197.c2034140371@nixpkgs.nixlore.dev>
+In-Reply-To: <301197@nixpkgs.nixlore.dev>
+References: <301197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301200/commits/7d6914b6f563d1b22abc27680fb245389e17661f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301197#issuecomment-2034140371
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dotslash/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 301197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/do/dotslash/package.nix b/pkgs/by-name/do/dotslash/package.nix
-index 788d6ea17aa0..240cfe4717b4 100644
---- a/pkgs/by-name/do/dotslash/package.nix
-+++ b/pkgs/by-name/do/dotslash/package.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dotslash";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-4y4GH+YR6QpZj7gYycJcm7K5tE7dCvYm3UQuCKF3cfQ=";
-+    hash = "sha256-rgcvpr6/Xss4zDR7IRXL2THAtUQL6WE8Mv9XuM9unBI=";
-   };
- 
--  cargoHash = "sha256-L/ahRDLVOWsg7mHWlLYqP/+6zS9JwXGQXn66UsIIARk=";
-+  cargoHash = "sha256-WkC+8epqCJWIU1f5kCLsqgGiSvWZH1mbZabQUnGVwB4=";
-   doCheck = false; # http tests
- 
-   meta = with lib; {
+  21 packages built:
+
+- home-assistant-component-tests.google_generative_ai_conversation
+- python311Packages.google-ai-generativelanguage
+- python311Packages.google-ai-generativelanguage.dist
+- python311Packages.google-generativeai
+- python311Packages.google-generativeai.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python312Packages.google-ai-generativelanguage
+- python312Packages.google-ai-generativelanguage.dist
+- python312Packages.google-generativeai
+- python312Packages.google-generativeai.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist

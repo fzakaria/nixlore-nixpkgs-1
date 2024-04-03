@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "podocarp" <podocarp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trickle, nodePackages.pyright: add meta.mainProgram
-Date: Wed, 03 Apr 2024 12:06:01 +0000
-Message-ID: <299523.merged.1712145961@nixpkgs.nixlore.dev>
-In-Reply-To: <299523@nixpkgs.nixlore.dev>
-References: <299523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitea-actions-runner: add config to register task
+Date: Wed, 03 Apr 2024 12:33:23 +0000
+Message-ID: <299408.c2034484863@nixpkgs.nixlore.dev>
+In-Reply-To: <299408@nixpkgs.nixlore.dev>
+References: <299408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299523
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299408#issuecomment-2034484863
+X-GitHub-Login: podocarp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1dd8ea67a355410378f85eb3b0cd2ee3710d212a.
+@mweinelt this is a rather small change, mind if you take a quick look at it?

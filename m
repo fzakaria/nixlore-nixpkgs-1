@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networking.wireguard: generate leaner units
-Date: Wed, 03 Apr 2024 21:01:33 +0000
-Message-ID: <299339.c2035583951@nixpkgs.nixlore.dev>
-In-Reply-To: <299339@nixpkgs.nixlore.dev>
-References: <299339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
+Date: Wed, 03 Apr 2024 21:53:33 +0000
+Message-ID: <299309.c2035665522@nixpkgs.nixlore.dev>
+In-Reply-To: <299309@nixpkgs.nixlore.dev>
+References: <299309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299339#issuecomment-2035583951
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2035665522
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SEIAROTg since you've touched this recently
+The service config will have to be updated. Using `server.address` , the new and recommended way to set the listening address, crashes Authelia. This is because the [nix options explicitly declare](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/services/security/authelia.nix#L164) `server.host` and `server.port`, and declaring both is invalid.

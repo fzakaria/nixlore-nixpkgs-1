@@ -1,48 +1,29 @@
-From: "Luz" <luz666@daum.net>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librepcb: 1.0.0 -> 1.1.0
-Date: Wed, 03 Apr 2024 20:14:23 +0000
-Message-ID: <301343.patch.a772d1f6c1c3@nixpkgs.nixlore.dev>
-In-Reply-To: <301343@nixpkgs.nixlore.dev>
-References: <301343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bauh: init at 0.10.7
+Date: Wed, 03 Apr 2024 20:15:08 +0000
+Message-ID: <301331.rc1550396880@nixpkgs.nixlore.dev>
+In-Reply-To: <301331.patch.dbfc3602f503@nixpkgs.nixlore.dev>
+References: <301331@nixpkgs.nixlore.dev> <301331.patch.dbfc3602f503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301343/commits/a772d1f6c1c3179c4c98cf4a2e9cf3e44557cf28
-X-GitHub-Login: Luz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301331#discussion_r1550396880
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/librepcb/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/ba/bauh/package.nix b/pkgs/by-name/ba/bauh/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    pyqt5
+> +    requests
+> +  ];
+> +
+> +  meta = with lib; {
+> +    desscription = "GUI for managing your Linux applications. Supports AppImage, Debian and Arch packages (including AUR), Flatpak, Snap and native Web applications";
+> +    homepage = "https://github.com/vinifmor/bauh";
+> +    license = with licenses; [ zlib ];
 
-diff --git a/pkgs/applications/science/electronics/librepcb/default.nix b/pkgs/applications/science/electronics/librepcb/default.nix
-index dfd679d4d531..67bc014646e0 100644
---- a/pkgs/applications/science/electronics/librepcb/default.nix
-+++ b/pkgs/applications/science/electronics/librepcb/default.nix
-@@ -1,22 +1,21 @@
- { stdenv, lib, fetchFromGitHub
--, qtbase, qttools, qtquickcontrols2, opencascade-occt, libGLU, libSM, freeimage, cmake, wrapQtAppsHook
-+, qtbase, qttools, qtquickcontrols2, opencascade-occt, libGLU, cmake, wrapQtAppsHook
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "librepcb";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner  = pname;
-     repo   = pname;
-     rev    = version;
--    sha256 = "sha256-2o2Gue/RnDWxe8jk/Ehx9CM+B3ac5rEQn0H7yodUEZ8=";
-+    sha256 = "sha256-Vyp7asVqvKFkkEb67LXapMkT1AQSburN3+B2dXIPcEU=";
-     fetchSubmodules = true;
-   };
- 
-   nativeBuildInputs = [ cmake qttools wrapQtAppsHook qtquickcontrols2 opencascade-occt libGLU ];
-   buildInputs = [ qtbase ];
--  propagatedBuildInputs = [ libSM freeimage ];
- 
-   meta = with lib; {
-     description = "A free EDA software to develop printed circuit boards";
+```suggestion
+    license = licenses.zlib;
+```

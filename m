@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wackbyte" <wackbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiomisc: 17.5.2 -> 17.5.4
-Date: Wed, 03 Apr 2024 20:12:28 +0000
-Message-ID: <300365.r1977868845@nixpkgs.nixlore.dev>
-In-Reply-To: <300365@nixpkgs.nixlore.dev>
-References: <300365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tetrio-desktop: use nixpkgs electron
+Date: Wed, 03 Apr 2024 20:23:25 +0000
+Message-ID: <300166.r1977890078@nixpkgs.nixlore.dev>
+In-Reply-To: <300166@nixpkgs.nixlore.dev>
+References: <300166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300365#pullrequestreview-1977868845
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300166#pullrequestreview-1977890078
+X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #296726
+Approved.
+
+Reviewed-by: wackbyte <wackbyte@users.noreply.github.com>

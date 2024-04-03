@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "andsild" <andsild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.66.0 -> 1.67.0
-Date: Wed, 03 Apr 2024 14:08:16 +0000
-Message-ID: <301112.merged.1712153296@nixpkgs.nixlore.dev>
-In-Reply-To: <301112@nixpkgs.nixlore.dev>
-References: <301112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] st: remove andsild as maintainer
+Date: Wed, 03 Apr 2024 14:08:24 +0000
+Message-ID: <301201.c2034724822@nixpkgs.nixlore.dev>
+In-Reply-To: <301201@nixpkgs.nixlore.dev>
+References: <301201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301112
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301201#issuecomment-2034724822
+X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec32e0bd2b79ea1c6818da64538c053e0577a689.
+I haven't used Nix in a while, so I'll remove myself: https://github.com/NixOS/nixpkgs/pull/301248

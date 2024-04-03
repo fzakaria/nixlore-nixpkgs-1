@@ -1,17 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinymist: 0.11.1 -> 0.11.2
-Date: Wed, 03 Apr 2024 17:15:59 +0000
-Message-ID: <300279.r1977483888@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 17:25:49 +0000
+Message-ID: <300279.c2035178026@nixpkgs.nixlore.dev>
 In-Reply-To: <300279@nixpkgs.nixlore.dev>
 References: <300279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300279#pullrequestreview-1977483888
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300279#issuecomment-2035178026
+X-GitHub-Login: LamprosPitsillos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> * vscode-extensions.myriad-dreamin.tinymist
 
-@LamprosPitsillos Have you updated the corresponding VSCode extension? (look at the comment on top of line 16)
+No i didn't know the VScode plugin existed.
+I will try to as soon as the main package builds

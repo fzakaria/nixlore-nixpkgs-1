@@ -1,17 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config duplicates multiple same mounted drives causing error during system building
-Date: Wed, 03 Apr 2024 20:54:11 +0000
-Message-ID: <283889.c2035572181@nixpkgs.nixlore.dev>
-In-Reply-To: <283889@nixpkgs.nixlore.dev>
-References: <283889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
+Date: Wed, 03 Apr 2024 21:22:44 +0000
+Message-ID: <284010.c2035618903@nixpkgs.nixlore.dev>
+In-Reply-To: <284010@nixpkgs.nixlore.dev>
+References: <284010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283889#issuecomment-2035572181
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-2035618903
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if this is OK to do, but manually deleting the multiple entries in `hardware-configuration.nix` will let you run `nixos-install`.
-
-Yes, manual deletion will let you run the command, but I think it is better if this issue will be automatically managed to prevent the described scenario.
+@GaetanLepage did `nix-update` "helpfully" eat  my suggested changes or did you just not get to applying them yet?

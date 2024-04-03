@@ -1,102 +1,100 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.tabcmd: refactor
-Date: Wed, 03 Apr 2024 09:35:29 +0000
-Message-ID: <301192.patch.e774c5f8b84b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.tabcmd: use nixfmt
+Date: Wed, 03 Apr 2024 09:35:30 +0000
+Message-ID: <301192.patch.3d286c09f074@nixpkgs.nixlore.dev>
 In-Reply-To: <301192@nixpkgs.nixlore.dev>
 References: <301192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301192/commits/e774c5f8b84bc3adb2aea239ca1a370b9bd534bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301192/commits/3d286c09f074c8d25955d2f4b48619152c5bd93c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add missing input
-- add pythonImportsCheck
-- report argparse issue upstream
 ---
- .../python-modules/tabcmd/default.nix         | 27 ++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ .../python-modules/tabcmd/default.nix         | 59 +++++++++----------
+ 1 file changed, 27 insertions(+), 32 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tabcmd/default.nix b/pkgs/development/python-modules/tabcmd/default.nix
-index 2f7574a32f95..f6d1fe75bf0f 100644
+index f6d1fe75bf0f..956e71bff605 100644
 --- a/pkgs/development/python-modules/tabcmd/default.nix
 +++ b/pkgs/development/python-modules/tabcmd/default.nix
-@@ -7,11 +7,12 @@
- , ftfy
- , mock
- , pyinstaller-versionfile
-+, pytest-order
- , pytestCheckHook
- , python3
- , pythonOlder
+@@ -1,26 +1,27 @@
+-{ lib
+-, appdirs
+-, argparse
+-, buildPythonPackage
+-, doit
+-, fetchPypi
+-, ftfy
+-, mock
+-, pyinstaller-versionfile
+-, pytest-order
+-, pytestCheckHook
+-, python3
+-, pythonOlder
+-, pythonRelaxDepsHook
 -, requests
- , pythonRelaxDepsHook
-+, requests
- , setuptools
- , setuptools-scm
- , tableauserverclient
-@@ -34,6 +35,12 @@ buildPythonPackage rec {
-     hash = "sha256-f9zoYeb4RzcCtgcCYYvvuCuFrjqpP3Fhv38bUWH24+g=";
-   };
+-, setuptools
+-, setuptools-scm
+-, tableauserverclient
+-, types-appdirs
+-, types-mock
+-, types-requests
+-, types-setuptools
+-, urllib3
++{
++  lib,
++  appdirs,
++  argparse,
++  buildPythonPackage,
++  doit,
++  fetchPypi,
++  ftfy,
++  mock,
++  pyinstaller-versionfile,
++  pytest-order,
++  pytestCheckHook,
++  python3,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  requests,
++  setuptools,
++  setuptools-scm,
++  tableauserverclient,
++  types-appdirs,
++  types-mock,
++  types-requests,
++  types-setuptools,
++  urllib3,
+ }:
  
-+  prePatch = ''
-+    # Remove an unneeded dependency that can't be resolved
-+    # https://github.com/tableau/tabcmd/pull/282
-+    sed -i "/'argparse',/d" pyproject.toml
-+  '';
-+
-   pythonRelaxDeps = [
-     "tableauserverclient"
+ buildPythonPackage rec {
+@@ -46,13 +47,9 @@ buildPythonPackage rec {
      "urllib3"
-@@ -41,10 +48,13 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     pythonRelaxDepsHook
-+  ];
-+
-+  build-system = [
-     setuptools
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
+ 
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
      appdirs
-     argparse
-     doit
-@@ -62,14 +72,10 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     mock
-+    pytest-order
-     pytestCheckHook
-   ];
- 
--  # Remove an unneeded dependency that can't be resolved
--  prePatch = ''
--    sed -i "/'argparse',/d" pyproject.toml
--  '';
--
-   # Create a "tabcmd" executable
-   postInstall = ''
-     # Create a directory for our wrapped binary.
-@@ -87,13 +93,16 @@ buildPythonPackage rec {
+@@ -93,9 +90,7 @@ buildPythonPackage rec {
      chmod +x $out/bin/tabcmd
    '';
  
-+  pythonImportsCheck = [
-+    "tabcmd"
-+  ];
+-  pythonImportsCheck = [
+-    "tabcmd"
+-  ];
++  pythonImportsCheck = [ "tabcmd" ];
  
    meta = with lib; {
--    description = "A command line client for working with Tableau Server.";
--    mainProgram = "tabcmd";
-+    description = "A command line client for working with Tableau Server";
-     homepage = "https://github.com/tableau/tabcmd";
-     changelog = "https://github.com/tableau/tabcmd/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
-+    mainProgram = "tabcmd";
-   };
- }
+     description = "A command line client for working with Tableau Server";

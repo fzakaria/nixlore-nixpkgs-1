@@ -1,12 +1,12 @@
-From: "emilylange" <git@emilylange.de>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium: 123.0.6312.86 -> 123.0.6312.105
-Date: Wed, 03 Apr 2024 16:01:44 +0000
-Message-ID: <301277.patch.fd50e9893a41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ungoogled-chromium: 123.0.6312.86-1 -> 123.0.6312.105-1
+Date: Wed, 03 Apr 2024 16:01:45 +0000
+Message-ID: <301277.patch.05dd2c62ec95@nixpkgs.nixlore.dev>
 In-Reply-To: <301277@nixpkgs.nixlore.dev>
 References: <301277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301277/commits/fd50e9893a41a7b217315aec8781346eb096efc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301277/commits/05dd2c62ec955216958b4d190a3f37daab1a589e
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,15 +19,21 @@ This update includes 3 security fixes.
 CVEs:
 CVE-2024-3156 CVE-2024-3158 CVE-2024-3159
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 908442e2cb80..f6989b585f41 100644
+index f6989b585f41..d6f71c277692 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,9 +15,9 @@
+@@ -28,12 +28,12 @@
          version = "2024-02-19";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-ET/fAQCpCx1wadA52mcEA3lBlIZPIK/DX2r2vhGf79o=";
+-        rev = "123.0.6312.86-1";
++        hash = "sha256-81SoZBOAAV0cAVzz3yOzBstRW3vWjmkFoFNjYdPnme4=";
++        rev = "123.0.6312.105-1";
        };
      };
 -    hash = "sha256-b72MiRv4uxolKE92tK224FvyA56NM3FcCjijkc9m3ro=";
@@ -37,5 +43,4 @@ index 908442e2cb80..f6989b585f41 100644
 +    hash_deb_amd64 = "sha256-zmnBi4UBx52fQKHHJuUaCMuDJl7ntQzhG6h/yH7YPNU=";
 +    version = "123.0.6312.105";
    };
-   ungoogled-chromium = {
-     deps = {
+ }

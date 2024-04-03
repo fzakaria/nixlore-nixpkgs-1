@@ -1,54 +1,29 @@
-From: "nktrjsk" <nktrjsk@users.noreply.github.com>
+From: "greed42" <greed42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] customtkinter: init at 5.2.2
-Date: Wed, 03 Apr 2024 17:02:45 +0000
-Message-ID: <301295.c2035126518@nixpkgs.nixlore.dev>
-In-Reply-To: <301295@nixpkgs.nixlore.dev>
-References: <301295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-nats-exporter: Always update test certificates
+Date: Wed, 03 Apr 2024 17:05:37 +0000
+Message-ID: <301278.rc1550130225@nixpkgs.nixlore.dev>
+In-Reply-To: <301278.rc1550049207@nixpkgs.nixlore.dev>
+References: <301278@nixpkgs.nixlore.dev> <301278.rc1550049207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301295#issuecomment-2035126518
-X-GitHub-Login: nktrjsk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301278#discussion_r1550130225
+X-GitHub-Login: greed42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the output from `nix-build`:
+> diff --git a/pkgs/servers/monitoring/prometheus/nats-exporter.nix b/pkgs/servers/monitoring/prometheus/nats-exporter.nix
+> @@ -13,9 +13,22 @@ buildGoModule rec {
+> [...]
+> +    # Test certs checked in to src github have a short expiry; about
+> +    # a month. Regenerate the certs (with the provided script) so we
+> +    # can still run the checkPhase.
+> +    (
+> +        set -euo pipefail -x
+> +        cd ./test/certs
+> +        rm -f -- ca.pem client.key client.pem server.key server.pem
+> +        bash -euo pipefail -x ./generate-certs.sh
 
-```
-this derivation will be built:
-  /nix/store/sipxjdk2flkjrx55aakj6q5km3l9hvx0-python3.11-customtkinter-5.2.2.drv
-building '/nix/store/sipxjdk2flkjrx55aakj6q5km3l9hvx0-python3.11-customtkinter-5.2.2.drv'...
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Running phase: unpackPhase
-unpacking source archive /nix/store/z0n05wa3mlg4qap90p2f42myyxln38h9-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/test/unit_tests/test_ctk_toplevel.py
-Running phase: patchPhase
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: configurePhase
-no configure script, doing nothing
-Running phase: buildPhase
-no Makefile or custom buildPhase, doing nothing
-Running phase: installPhase
-Executing pypaInstallPhase
-/nix/store/k8if90zvnbyvkvsjssc00hglzqksghq0-pypa-install-hook/nix-support/setup-hook: line 8: pushd: dist: No such file or directory
-error: builder for '/nix/store/sipxjdk2flkjrx55aakj6q5km3l9hvx0-python3.11-customtkinter-5.2.2.drv' failed with exit code 1;
-       last 10 log lines:
-       > setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/test/unit_tests/test_ctk_toplevel.py
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > no Makefile or custom buildPhase, doing nothing
-       > Running phase: installPhase
-       > Executing pypaInstallPhase
-       > /nix/store/k8if90zvnbyvkvsjssc00hglzqksghq0-pypa-install-hook/nix-support/setup-hook: line 8: pushd: dist: No such file or directory
-```
+Well the `-x` is probably more personal preference, I'd much prefer all build steps have it....
+
+The others definitely can go upstream; https://github.com/nats-io/prometheus-nats-exporter/pull/286 for that.

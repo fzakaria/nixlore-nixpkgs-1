@@ -1,34 +1,38 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: blastem
-Date: Wed, 03 Apr 2024 03:10:58 +0000
-Message-ID: <301134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] primecount: 7.11 -> 7.12
+Date: Wed, 03 Apr 2024 03:10:59 +0000
+Message-ID: <301133.patch.9e975e4642af@nixpkgs.nixlore.dev>
+In-Reply-To: <301133@nixpkgs.nixlore.dev>
+References: <301133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301134
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301133/commits/9e975e4642aff4fd8c0a91897d17cbd5e17aba2c
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-BlastEm is an open source, highly accurate emulator for the Genesis/Megadrive.
-
-Nightly release should be packaged as stable is five years out of date.
-
-**Metadata**
-
-* homepage URL: https://www.retrodev.com/blastem/
-* source URL: https://www.retrodev.com/repos/blastem
-* license: GPLv3
-* platforms: unix
-
 ---
+ pkgs/by-name/pr/primecount/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/301134
+diff --git a/pkgs/by-name/pr/primecount/package.nix b/pkgs/by-name/pr/primecount/package.nix
+index 84b67e106ffd..e595091dc441 100644
+--- a/pkgs/by-name/pr/primecount/package.nix
++++ b/pkgs/by-name/pr/primecount/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "primecount";
+-  version = "7.11";
++  version = "7.12";
+ 
+   src = fetchFromGitHub {
+     owner = "kimwalisch";
+     repo = "primecount";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-rk2aN56gcrR7Rt3hIQun179YNWqnW/g6drB2ldBpoE4=";
++    hash = "sha256-GjLLJLGMzFAN75zFAwIfFvaTm8sSC0J20HtH8tn52h8=";
+   };
+ 
+   outputs = [ "out" "dev" "lib" "man" ];

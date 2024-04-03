@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.reptor: 0.16 -> 0.17
-Date: Wed, 03 Apr 2024 14:48:46 +0000
-Message-ID: <301219.r1977073833@nixpkgs.nixlore.dev>
-In-Reply-To: <301219@nixpkgs.nixlore.dev>
-References: <301219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-scripts: init at ${linuxHeaders.version}
+Date: Wed, 03 Apr 2024 14:48:58 +0000
+Message-ID: <301260.c2034833983@nixpkgs.nixlore.dev>
+In-Reply-To: <301260@nixpkgs.nixlore.dev>
+References: <301260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301219#pullrequestreview-1977073833
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260#issuecomment-2034833983
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+I'm not sure about packaging individual kernel scripts.  Isn't a Nix shell enough?  Would this be used anywhere in Nixpkgs?

@@ -1,29 +1,42 @@
-From: "greed42" <greed42@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-nats-exporter: Always update test certificates
-Date: Wed, 03 Apr 2024 17:05:37 +0000
-Message-ID: <301278.rc1550130225@nixpkgs.nixlore.dev>
-In-Reply-To: <301278.rc1550049207@nixpkgs.nixlore.dev>
-References: <301278@nixpkgs.nixlore.dev> <301278.rc1550049207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frr: use `elfutils` instead of abandoned `libelf`
+Date: Wed, 03 Apr 2024 17:07:25 +0000
+Message-ID: <301296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301278#discussion_r1550130225
-X-GitHub-Login: greed42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301296
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/prometheus/nats-exporter.nix b/pkgs/servers/monitoring/prometheus/nats-exporter.nix
-> @@ -13,9 +13,22 @@ buildGoModule rec {
-> [...]
-> +    # Test certs checked in to src github have a short expiry; about
-> +    # a month. Regenerate the certs (with the provided script) so we
-> +    # can still run the checkPhase.
-> +    (
-> +        set -euo pipefail -x
-> +        cd ./test/certs
-> +        rm -f -- ca.pem client.key client.pem server.key server.pem
-> +        bash -euo pipefail -x ./generate-certs.sh
+## Description of changes
 
-Well the `-x` is probably more personal preference, I'd much prefer all build steps have it....
+Switch from using unmaintained `libelf` to `elfutils` (https://github.com/NixOS/nixpkgs/issues/271473). The gating of the library follows https://github.com/NixOS/nixpkgs/pull/299250. As this tool is only built for Linux in Hydra, I did not test on MacOS.
 
-The others definitely can go upstream; https://github.com/nats-io/prometheus-nats-exporter/pull/286 for that.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301296
+base-commit: fd281bd6b7d3e32ddfa399853946f782553163b5

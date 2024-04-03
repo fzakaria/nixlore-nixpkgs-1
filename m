@@ -1,15 +1,15 @@
-From: "nyadiia" <nyadiia@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Mplab X IDE: init at 6.15
-Date: Wed, 03 Apr 2024 19:06:57 +0000
-Message-ID: <301317.c2035379329@nixpkgs.nixlore.dev>
-In-Reply-To: <301317@nixpkgs.nixlore.dev>
-References: <301317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] simple64: init at 2024.09.1; simple64-netplay-server: init at 2024.06.1
+Date: Wed, 03 Apr 2024 19:09:11 +0000
+Message-ID: <301287.c2035384138@nixpkgs.nixlore.dev>
+In-Reply-To: <301287@nixpkgs.nixlore.dev>
+References: <301287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301317#issuecomment-2035379329
-X-GitHub-Login: nyadiia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301287#issuecomment-2035384138
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-once this is merged remind me to close #291504
+Fixed the error relating to opening a ROM.

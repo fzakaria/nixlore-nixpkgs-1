@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ilya-epifanov" <ilya-epifanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis-bin: init at 5.0.0
-Date: Tue, 02 Apr 2024 21:23:36 +0000
-Message-ID: <296679.merged.1712093016@nixpkgs.nixlore.dev>
-In-Reply-To: <296679@nixpkgs.nixlore.dev>
-References: <296679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] onagre: 1.0.0-alpha.0 -> 1.1.0
+Date: Wed, 03 Apr 2024 07:16:41 +0000
+Message-ID: <296846.c2033735416@nixpkgs.nixlore.dev>
+In-Reply-To: <296846@nixpkgs.nixlore.dev>
+References: <296846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296679
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296846#issuecomment-2033735416
+X-GitHub-Login: ilya-epifanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4255ff98d13ac860580233f0c3be84ef260bdf0.
+@jfvillablanca please test again against the latest commit. It should work properly but if it isn't please guide me on how to correct that.

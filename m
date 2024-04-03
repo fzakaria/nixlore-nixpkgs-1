@@ -1,12 +1,12 @@
 From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] doc: improve fetchers overview, deduplicate readme content, follow doc conventions
-Date: Wed, 03 Apr 2024 04:00:24 +0000
-Message-ID: <297654.rc1548880281@nixpkgs.nixlore.dev>
-In-Reply-To: <297654.rc1545561098@nixpkgs.nixlore.dev>
-References: <297654@nixpkgs.nixlore.dev> <297654.rc1545561098@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 04:06:22 +0000
+Message-ID: <297654.rc1548885492@nixpkgs.nixlore.dev>
+In-Reply-To: <297654.rc1545559251@nixpkgs.nixlore.dev>
+References: <297654@nixpkgs.nixlore.dev> <297654.rc1545559251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#discussion_r1548880281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297654#discussion_r1548885492
 X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
 > @@ -70,28 +126,32 @@ fetchurl {
 > [...]
-> +- `http://` URLs are not secure to prefetch hashes.
-> +
-> +- Upstream hashes should be obtained via a secure protocol.
-> +
-> +- `https://` URLs are secure when using `nix-prefetch-*` or for upstream hashes.
-> +
-> +- `https://` URLs are secure relying on "trust on first use" *only if* you use one of the listed fake hashes.
-> +  If you use any other hash, `fetchurl` will pass `--insecure` to `curl` and may then degrade to HTTP in case of TLS certificate expiration.
+>  
+> -When building the recipe, you'll get an error message that you can use to determine the correct hash:
+> +When building the package, use the error message to determine the correct hash:
+>  
+>  ```shell
+>  $ nix-build
+> -(some output removed for clarity)
+> +...
 
-Added this information, I think it covers all audiences now.
+I decided to defer on this one since there is already a bunch of content (from previous PRs) where I used `(some output removed for clarity)` or `(output removed for clarity)`, there are also places in the manual where `...` is used, and other places where nothing is used.
+
+I'd like to make this part of the linting tool for docs content, which is in [the roadmap](https://discourse.nixos.org/t/a-roadmap-for-the-documentation-ecosystem/42328) for docs, so let's make this decision in the issue for the linting tool itself. And then we can apply it to all existing content to make things consistent at once.

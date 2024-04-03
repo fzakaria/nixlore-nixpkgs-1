@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] local-ai: fix missing libs for piper backend
-Date: Wed, 03 Apr 2024 21:08:01 +0000
-Message-ID: <300665.merged.1712178481@nixpkgs.nixlore.dev>
-In-Reply-To: <300665@nixpkgs.nixlore.dev>
-References: <300665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible: 2.16.4 -> 2.16.5
+Date: Wed, 03 Apr 2024 21:24:40 +0000
+Message-ID: <300992.r1978081027@nixpkgs.nixlore.dev>
+In-Reply-To: <300992@nixpkgs.nixlore.dev>
+References: <300992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300665
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300992#pullrequestreview-1978081027
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09f44f5d38815cd3b06b8915fe65cfa93367b435.
+Approved.
+
+Reviewed-by: mkg20001 <mkg20001@users.noreply.github.com>

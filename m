@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: 2.7.2 -> 2.7.3
-Date: Wed, 03 Apr 2024 13:02:41 +0000
-Message-ID: <299998.merged.1712149361@nixpkgs.nixlore.dev>
-In-Reply-To: <299998@nixpkgs.nixlore.dev>
-References: <299998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-openssl: init at 1.2.0
+Date: Wed, 03 Apr 2024 13:43:51 +0000
+Message-ID: <299626.c2034657145@nixpkgs.nixlore.dev>
+In-Reply-To: <299626@nixpkgs.nixlore.dev>
+References: <299626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299998
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299626#issuecomment-2034657145
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cdc1197ed6e6e8427789725b8ea11fd0ebb2d46.
+https://github.com/NixOS/nixpkgs/pull/119942 and https://github.com/NixOS/nixpkgs/issues/293452 and [this tip on nix.dev](https://nix.dev/guides/best-practices#recursive-attribute-set-rec) suggest we're broadly abandoning `rec`, especially in this use case. I don't understand your rationale for recommending the other direction @thillux -- please say more.

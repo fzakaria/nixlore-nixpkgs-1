@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rmenu: init at 1.2.0
-Date: Wed, 03 Apr 2024 15:06:05 +0000
-Message-ID: <300096.rc1549934288@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 15:47:09 +0000
+Message-ID: <300096.rc1550009344@nixpkgs.nixlore.dev>
 In-Reply-To: <300096.rc1549874574@nixpkgs.nixlore.dev>
 References: <300096@nixpkgs.nixlore.dev> <300096.rc1549874574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300096#discussion_r1549934288
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300096#discussion_r1550009344
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-`share/rmenu` would be better, but `etc/xdg/rmenu` is also not so bad
+Alright, tested the approach in share and works just as well. Considerign this might indeed be cleaner i'll keep it in share. Thank you again for the constructive review.

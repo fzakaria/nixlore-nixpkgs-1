@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotestwaf: 0.4.17 -> 0.4.18
-Date: Wed, 03 Apr 2024 10:14:19 +0000
-Message-ID: <301203.patch.6a11ba6a29a2@nixpkgs.nixlore.dev>
-In-Reply-To: <301203@nixpkgs.nixlore.dev>
-References: <301203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pinecone-client: 3.2.1 -> 3.2.2
+Date: Wed, 03 Apr 2024 10:15:49 +0000
+Message-ID: <301175.c2034160299@nixpkgs.nixlore.dev>
+In-Reply-To: <301175@nixpkgs.nixlore.dev>
+References: <301175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301203/commits/6a11ba6a29a2f37d4a07f8738eba04cd7a62f365
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301175#issuecomment-2034160299
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gotestwaf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 301175` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/gotestwaf/default.nix b/pkgs/tools/security/gotestwaf/default.nix
-index 6198fc58ad73..a8a759dd1c77 100644
---- a/pkgs/tools/security/gotestwaf/default.nix
-+++ b/pkgs/tools/security/gotestwaf/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "gotestwaf";
--  version = "0.4.17";
-+  version = "0.4.18";
- 
-   src = fetchFromGitHub {
-     owner = "wallarm";
-     repo = "gotestwaf";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Ix2S+yJMAn7RCMuw5SkvnfVy7XH6yIuGwXP/EAnhyI0=";
-+    hash = "sha256-+AM+x/jKkoXLeWOhrCALhCDuoGCl5jt0BiCit885K7I=";
-   };
- 
-   vendorHash = null;
+  2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  4 packages built:
+
+- python311Packages.pinecone-client
+- python311Packages.pinecone-client.dist
+- python312Packages.pinecone-client
+- python312Packages.pinecone-client.dist

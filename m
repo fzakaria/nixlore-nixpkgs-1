@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vale-style-{microsoft,google,write-good,proselint,joblint,alex,readability}: init at various
-Date: Wed, 03 Apr 2024 10:27:39 +0000
-Message-ID: <299481.c2034184869@nixpkgs.nixlore.dev>
-In-Reply-To: <299481@nixpkgs.nixlore.dev>
-References: <299481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trickle, nodePackages.pyright: add meta.mainProgram
+Date: Wed, 03 Apr 2024 12:06:01 +0000
+Message-ID: <299523.merged.1712145961@nixpkgs.nixlore.dev>
+In-Reply-To: <299523@nixpkgs.nixlore.dev>
+References: <299523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299481#issuecomment-2034184869
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299523
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen sorry for the delay. I created a PR with my approach https://github.com/NixOS/nixpkgs/pull/301204
+Merged into master as 1dd8ea67a355410378f85eb3b0cd2ee3710d212a.

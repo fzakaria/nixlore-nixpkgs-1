@@ -1,48 +1,58 @@
 From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/mbpfan: remove syslog.target
-Date: Wed, 03 Apr 2024 15:25:43 +0000
-Message-ID: <301267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/mbpfan: minor changes
+Date: Wed, 03 Apr 2024 15:25:44 +0000
+Message-ID: <301267.patch.bf57e97ef0f3@nixpkgs.nixlore.dev>
+In-Reply-To: <301267@nixpkgs.nixlore.dev>
+References: <301267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301267/commits/bf57e97ef0f358ae5cac88948c387b2cb03f5e74
 X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-#149721
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/mbpfan.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301267
-base-commit: 03a8f494df333933801dfe9d07412d602ecded24
+diff --git a/nixos/modules/services/misc/mbpfan.nix b/nixos/modules/services/misc/mbpfan.nix
+index ef56ea49d1a9..d51172a1b74f 100644
+--- a/nixos/modules/services/misc/mbpfan.nix
++++ b/nixos/modules/services/misc/mbpfan.nix
+@@ -4,14 +4,13 @@ with lib;
+ let
+   cfg = config.services.mbpfan;
+   verbose = optionalString cfg.verbose "v";
+-  settingsFormat = pkgs.formats.ini {};
+-  settingsFile = settingsFormat.generate "mbpfan.ini" cfg.settings;
++  format = pkgs.formats.ini {};
++  cfgfile = format.generate "mbpfan.ini" cfg.settings;
+ 
+ in {
+   options.services.mbpfan = {
+     enable = mkEnableOption (lib.mdDoc "mbpfan, fan controller daemon for Apple Macs and MacBooks");
+-
+-    package = mkPackageOption pkgs "mbpfan" { };
++    package = mkPackageOption pkgs "mbpfan" {};
+ 
+     verbose = mkOption {
+       type = types.bool;
+@@ -29,7 +28,7 @@ in {
+       default = {};
+       description = lib.mdDoc "INI configuration for Mbpfan.";
+       type = types.submodule {
+-        freeformType = settingsFormat.type;
++        freeformType = format.type;
+ 
+         options.general.low_temp = mkOption {
+           type = types.int;
+@@ -70,7 +69,7 @@ in {
+   config = mkIf cfg.enable {
+     boot.kernelModules = [ "coretemp" "applesmc" ];
+     environment.systemPackages = [ cfg.package ];
+-    environment.etc."mbpfan.conf".source = settingsFile;
++    environment.etc."mbpfan.conf".source = cfgfile;
+ 
+     systemd.services.mbpfan = {
+       description = "A fan manager daemon for MacBook Pro";

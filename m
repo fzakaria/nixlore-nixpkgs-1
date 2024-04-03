@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qolibri: 2.1.4 -> 2.1.5-unstable-2024-03-17
-Date: Wed, 03 Apr 2024 08:35:00 +0000
-Message-ID: <298756.r1976010789@nixpkgs.nixlore.dev>
-In-Reply-To: <298756@nixpkgs.nixlore.dev>
-References: <298756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] plemoljp, plemoljp-nf, plemoljp-hs: init at 1.7.1
+Date: Wed, 03 Apr 2024 08:50:25 +0000
+Message-ID: <298556.c2033951053@nixpkgs.nixlore.dev>
+In-Reply-To: <298556@nixpkgs.nixlore.dev>
+References: <298556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298756#pullrequestreview-1976010789
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298556#issuecomment-2033951053
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@kachick  greetings !
 
-Thank you !
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+can you split into one commit per each attribute ?

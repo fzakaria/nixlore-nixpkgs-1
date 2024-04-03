@@ -1,17 +1,17 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.composable_kernel: compress output
-Date: Wed, 03 Apr 2024 19:15:55 +0000
-Message-ID: <299589.c2035397441@nixpkgs.nixlore.dev>
-In-Reply-To: <299589@nixpkgs.nixlore.dev>
-References: <299589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/archisteamfarm: fix empty check for bots
+Date: Wed, 03 Apr 2024 19:21:11 +0000
+Message-ID: <299656.r1977762523@nixpkgs.nixlore.dev>
+In-Reply-To: <299656@nixpkgs.nixlore.dev>
+References: <299656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299589#issuecomment-2035397441
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299656#pullrequestreview-1977762523
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could also try dropping the gfx940 and gfx941 targets as suggested here [#298388 (comment)](https://github.com/NixOS/nixpkgs/pull/298388#issuecomment-2032791130) to see if that gets us below the size limit.
+Approved.
 
-I tried this as well now and it does not work either. It only gets us down to 3.1 GB.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/installer: spring cleaning
-Date: Wed, 03 Apr 2024 13:53:37 +0000
-Message-ID: <300757.c2034682080@nixpkgs.nixlore.dev>
-In-Reply-To: <300757@nixpkgs.nixlore.dev>
-References: <300757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale-nginx-auth: 1.62.0 -> 1.62.1
+Date: Wed, 03 Apr 2024 14:04:54 +0000
+Message-ID: <301038.r1976942225@nixpkgs.nixlore.dev>
+In-Reply-To: <301038@nixpkgs.nixlore.dev>
+References: <301038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300757#issuecomment-2034682080
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301038#pullrequestreview-1976942225
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finally, all the tests pass (yes, even the ones that didn't before).
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

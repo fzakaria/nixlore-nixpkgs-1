@@ -1,51 +1,97 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "Philipp Schuster" <phip1611@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-scripts: init at ${linuxHeaders.version}
-Date: Wed, 03 Apr 2024 14:39:32 +0000
-Message-ID: <301260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-packages: init at ${linuxHeaders.version}
+Date: Wed, 03 Apr 2024 14:39:33 +0000
+Message-ID: <301260.patch.185f7b4b15cc@nixpkgs.nixlore.dev>
+In-Reply-To: <301260@nixpkgs.nixlore.dev>
+References: <301260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260/commits/185f7b4b15ccd95667e66fdc71c7006beebb7e62
 X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Linux helper scripts live in the scripts/ directory of the Linux source tree. Only few of them are useful outside it, but extract-vmlinux  and extract-ikconfig are among them. They are independent of the Linux tree and are helpful for OS-space developers.
+This exports the standalone scripts from the Linux tree as usable
+package. For example, they are helpful for OS-space developers and
+virtualization engineers.
 
-## Description of changes
+For the beginning, this includes:
 
-Init `linux-scripts` (unversioned / transitively versioned by `linuxHeaders.version`).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`$ extract-vmlinux path/to/bzImage > vmlinux`
+`$ extract-ikconfig path/to/bzImage > .config`
 ---
+ pkgs/by-name/li/linux-scripts/package.nix | 64 +++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/li/linux-scripts/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301260
-base-commit: 4a5f70933fde466bb3bfb37846ee0642488513c9
+diff --git a/pkgs/by-name/li/linux-scripts/package.nix b/pkgs/by-name/li/linux-scripts/package.nix
+new file mode 100644
+index 000000000000..f317538be7e7
+--- /dev/null
++++ b/pkgs/by-name/li/linux-scripts/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, linuxHeaders # Linux source tree
++, makeWrapper
++, stdenvNoCC
++
++, binutils
++, coreutils
++, gnugrep
++
++  # decompressors for possible kernel image formats
++, bzip2
++, gzip
++, lz4
++, lzop
++, xz
++, zstd
++}:
++
++let
++  commonDeps = [
++    binutils
++    coreutils
++    gnugrep
++    gzip
++    xz
++    bzip2
++    lzop
++    lz4
++    zstd
++  ];
++
++  toWrapScriptLines = scriptName: ''
++    install -Dm 0755 scripts/${scriptName} $out/bin/${scriptName}
++    wrapProgram $out/bin/${scriptName} --prefix PATH : ${lib.makeBinPath commonDeps}
++  '';
++in
++stdenvNoCC.mkDerivation
++{
++  inherit (linuxHeaders) version;
++  pname = "linux-scripts";
++
++  # These scripts will rarely change and are usually not bound to a specific
++  # version of Linux. So it is okay to just use whatever Linux version comes
++  # from `linuxHeaders.
++  src = linuxHeaders.src;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    ${toWrapScriptLines "extract-ikconfig"}
++    ${toWrapScriptLines "extract-vmlinux"}
++  '';
++
++  meta = with lib; {
++    description = "Standalone scripts from <linux>/scripts";
++    homepage = "https://www.kernel.org/";
++    license = licenses.gpl2Only;
++    maintainers = [ maintainers.phip1611 ];
++    platforms = platforms.all;
++  };
++}

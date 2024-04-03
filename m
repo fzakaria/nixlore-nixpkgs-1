@@ -1,15 +1,15 @@
-From: "laengepl" <laengepl@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma6 system monitor fails to load sensors
-Date: Wed, 03 Apr 2024 22:39:48 +0000
-Message-ID: <297684.closed.1712183988@nixpkgs.nixlore.dev>
-In-Reply-To: <297684@nixpkgs.nixlore.dev>
-References: <297684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Brave: add arm64 support
+Date: Wed, 03 Apr 2024 23:59:06 +0000
+Message-ID: <298042.c2035825312@nixpkgs.nixlore.dev>
+In-Reply-To: <298042@nixpkgs.nixlore.dev>
+References: <298042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297684
-X-GitHub-Login: laengepl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#issuecomment-2035825312
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 298042` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)

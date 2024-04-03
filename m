@@ -1,13 +1,13 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Playwright: browser improvements, update
-Date: Wed, 03 Apr 2024 14:31:37 +0000
-Message-ID: <298944.rc1549873697@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 14:34:18 +0000
+Message-ID: <298944.rc1549878335@nixpkgs.nixlore.dev>
 In-Reply-To: <298944.rc1549867915@nixpkgs.nixlore.dev>
 References: <298944@nixpkgs.nixlore.dev> <298944.rc1549867915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#discussion_r1549873697
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298944#discussion_r1549878335
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_18"}:
 > +  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_14"}:
 
-Possible. That line is an effect of running `updateScript` on my host; which in turn runs `(cd "$playwright_test"; node2nix -i node-packages.json)`. I don't know more about that yet, I just ran the update script in order to get the latest version of the driver parts. We can split the update into a separate PR if easier to review?
+I got bitten by that in the past. Maybe we can ditch node2nix which I believe is dead, buildNpmPackage has been increasingly good and @lilyinstarlight has done amazing work.

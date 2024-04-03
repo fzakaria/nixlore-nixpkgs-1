@@ -1,67 +1,118 @@
-From: "nyadiia" <nyadiia@users.noreply.github.com>
+From: "Nathan Ringo" <nathan@remexre.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] Mplab X IDE: init at 6.15
-Date: Wed, 03 Apr 2024 18:30:14 +0000
-Message-ID: <301317@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] squashme, but got the start of mplab x
+Date: Wed, 03 Apr 2024 18:30:15 +0000
+Message-ID: <301317.patch.93030ee137ce@nixpkgs.nixlore.dev>
+In-Reply-To: <301317@nixpkgs.nixlore.dev>
+References: <301317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301317/commits/93030ee137ce8895d58dfe6473f37b9e930f6840
 X-GitHub-Login: nyadiia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This is an IDE for embedded devices and microcontrollers from the microchip brand. There are also the needed compilers in this.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/291504
-
-## Things done
-
-mplabx-ide appears to work on the systems that I've tested it with ( including a fresh VM running xfce ) but for some reason it breaks on some other systems, just showing a white box ( elements still work but aren't displayed ). I also need to test this with actual hardware to see if the udev rules need to be implemented. Only the XC16 compiler is working right now ( the others should work fine, just copy paste ).
-
-I would like to move this all into a module eventually so that the syntax looks something like
-```nix
-programs.mplabx = {
-  enable = true;
-  compilers = {
-    xc8.enable = false;
-    xc8.package = pkgs.microchip-xc8;
-    xc16.enable = true;
-    // ...
-  };
-}
-```
-but I am unsure of how to do this atm.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-  may have to squash commits
-
 ---
+ pkgs/applications/editors/mplab-x/default.nix | 79 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/applications/editors/mplab-x/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301317
-base-commit: 7a68b8b8fc1ec18d35c38a4a435e7d97318f8d9f
+diff --git a/pkgs/applications/editors/mplab-x/default.nix b/pkgs/applications/editors/mplab-x/default.nix
+new file mode 100644
+index 000000000000..608ff05dfa76
+--- /dev/null
++++ b/pkgs/applications/editors/mplab-x/default.nix
+@@ -0,0 +1,79 @@
++{ lib, stdenvNoCC, bubblewrap, buildFHSEnv, fakeroot, fetchurl, glibc, rsync }:
++
++let
++  fhsEnv = buildFHSEnv {
++    name = "mplab-x-build-fhs-env";
++    targetPkgs = pkgs: [ fakeroot glibc ];
++  };
++
++in stdenvNoCC.mkDerivation rec {
++  pname = "mplab-x";
++  version = "6.20";
++
++  src = fetchurl {
++    url =
++      "https://ww1.microchip.com/downloads/aemDocuments/documents/DEV/ProductDocuments/SoftwareTools/MPLABX-v${version}-linux-installer.tar";
++    hash = "sha256-zs77CsuKFUCGYwUiv4ZZLm8HZLskxm3zP8HoGMUHdWA=";
++
++    # The Microchip server requires this Referer to allow the download.
++    curlOptsList = [
++      "--referer"
++      "https://www.microchip.com/en-us/tools-resources/develop/mplab-x-ide"
++    ];
++  };
++
++  nativeBuildInputs = [ bubblewrap rsync ];
++
++  unpackPhase = ''
++    runHook preUnpack
++
++    tar xf $src MPLABX-v${version}-linux-installer.sh
++    sh MPLABX-v${version}-linux-installer.sh \
++      --tar xf ./MPLABX-v${version}-linux-installer.run
++
++    runHook postUnpack
++  '';
++  buildPhase = ''
++    runHook preBuild
++
++    rsync -a ${fhsEnv.fhsenv}/ chroot/
++    find chroot -type d -exec chmod 755 {} \;
++    echo "root:x:0:0:root:/root:/bin/bash" > chroot/etc/passwd
++    echo "root:x:0:root" > chroot/etc/group
++    mkdir -p chroot/tmp/home
++
++    bwrap \
++      --bind chroot / \
++      --ro-bind /nix /nix \
++      --ro-bind MPLABX-v${version}-linux-installer.run /installer \
++      --setenv HOME /tmp/home \
++      -- /bin/fakeroot /installer --mode unattended
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/etc $out/usr/share
++    cp -r chroot/etc/.mplab_ide $out/etc/
++    cp -r chroot/etc/udev $out/etc/
++    cp -r chroot/usr/share/applications chroot/usr/share/icons $out/usr/share/
++    cp -r chroot/opt $out/
++
++    runHook postInstall
++  '';
++
++  passthru = { inherit fhsEnv; };
++
++  meta = with lib; {
++    homepage =
++      "https://www.microchip.com/en-us/tools-resources/develop/mplab-x-ide";
++    description =
++      "An expandable, highly configurable software program that incorporates powerful tools to help you discover, configure, develop, debug and qualify embedded designs for most of Microchip's microcontrollers and digital signal controllers.";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ remexre ];
++    platforms = platforms.all;
++    # mainProgram = "nano";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e8a5bb73d67b..007572522de0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33642,6 +33642,8 @@ with pkgs;
+ 
+   mpc-qt = qt6Packages.callPackage ../applications/video/mpc-qt { };
+ 
++  mplab-x = callPackage ../applications/editors/mplab-x { };
++
+   mplayer = callPackage ../applications/video/mplayer ({
+     libdvdnav = libdvdnav_4_2_1;
+   } // (config.mplayer or {}));

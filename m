@@ -1,15 +1,37 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "computerscience-person" <computerscience-person@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.edk2-pytool-library: 0.21.4 -> 0.21.5
-Date: Wed, 03 Apr 2024 08:40:42 +0000
-Message-ID: <301135.merged.1712133642@nixpkgs.nixlore.dev>
-In-Reply-To: <301135@nixpkgs.nixlore.dev>
-References: <301135@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_uv_0.1.24_=E2=86=92_0.1.28?=
+Date: Wed, 03 Apr 2024 08:41:09 +0000
+Message-ID: <301179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301135
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301179
+X-GitHub-Login: computerscience-person
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f831d434b64a871612ceeb4522fe1de18008421.
+- Package name: uv
+- Latest released version: 0.1.28
+
+- Current version on the unstable channel: 0.1.24
+- Current version on the stable/release channel: None
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@marsam
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301179

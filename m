@@ -1,15 +1,15 @@
-From: "ok-nick" <ok-nick@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] c2patool: init at 0.8.2
-Date: Tue, 02 Apr 2024 04:53:43 +0000
-Message-ID: <292020.c2031081458@nixpkgs.nixlore.dev>
-In-Reply-To: <292020@nixpkgs.nixlore.dev>
-References: <292020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/sddm: allow running on wayland without xserver enabled
+Date: Wed, 03 Apr 2024 14:24:19 +0000
+Message-ID: <291913.c2034776843@nixpkgs.nixlore.dev>
+In-Reply-To: <291913@nixpkgs.nixlore.dev>
+References: <291913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292020#issuecomment-2031081458
-X-GitHub-Login: ok-nick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291913#issuecomment-2034776843
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tests try to send network requests to http://timestamp.digicert.com, which isn't allowed in a sandboxed build. I've disabled them for now.
+Are there any comments left or something I, @alois31 or @Shawn8901 missed? We want to merge this?

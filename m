@@ -1,59 +1,34 @@
-From: "mlyxshi" <mlyxdev@gmail.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add systemd-resolved when `boot.initrd.systemd.network` is enabled
-Date: Wed, 03 Apr 2024 03:33:55 +0000
-Message-ID: <301142.patch.4841349d1259@nixpkgs.nixlore.dev>
-In-Reply-To: <301142@nixpkgs.nixlore.dev>
-References: <301142@nixpkgs.nixlore.dev>
+Subject: Package request: simple64
+Date: Wed, 03 Apr 2024 03:36:42 +0000
+Message-ID: <301143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301142/commits/4841349d1259e5d7f216ec122425002374d23135
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301143
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/networkd.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+**Project description**
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 9b0d750d12ce..9e7368ec4f4f 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -2976,6 +2976,7 @@ let
-         "systemd-networkd.service"
-         "systemd-networkd.socket"
-         "systemd-network-generator.service"
-+        "systemd-resolved.service"
-         "network-online.target"
-         "network-pre.target"
-         "network.target"
-@@ -2985,7 +2986,9 @@ let
-         "remote-fs.target"
-       ];
-       systemd.users.systemd-network = {};
-+      systemd.users.systemd-resolve = {};
-       systemd.groups.systemd-network = {};
-+      systemd.groups.systemd-resolve = {};
- 
-       systemd.contents."/etc/systemd/networkd.conf" = renderConfig cfg.config;
- 
-@@ -2995,6 +2998,10 @@ let
-       systemd.sockets.systemd-networkd = {
-         wantedBy = [ "initrd.target" ];
-       };
-+      systemd.services.systemd-resolved = {
-+        wantedBy = ["initrd.target"];
-+        serviceConfig.ExecStartPre = "-+/bin/ln -s /run/systemd/resolve/resolv.conf /etc/resolv.conf";
-+      };
- 
-       systemd.services.systemd-network-generator.wantedBy = [ "sysinit.target" ];
- 
-@@ -3002,6 +3009,7 @@ let
-         "${config.boot.initrd.systemd.package}/lib/systemd/systemd-networkd"
-         "${config.boot.initrd.systemd.package}/lib/systemd/systemd-networkd-wait-online"
-         "${config.boot.initrd.systemd.package}/lib/systemd/systemd-network-generator"
-+        "${config.boot.initrd.systemd.package}/lib/systemd/systemd-resolved"
-       ];
-       kernelModules = [ "af_packet" ];
- 
+simple64 is an N64 emulator based on a heavily modified version of mupen64plus-core, and ParaLLEl RSP/RDP. It includes a GUI, netplay, automatic updater, controller configuration, and much more!
+
+GUI component: https://github.com/simple64/simple64-gui
+
+**Metadata**
+
+* homepage URL: https://simple64.github.io/
+* source URL: https://github.com/simple64/simple64
+* license: GPLv3
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301143

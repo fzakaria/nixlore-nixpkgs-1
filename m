@@ -1,17 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puddletag: fix for pyparsing 3.1.2
-Date: Wed, 03 Apr 2024 08:48:12 +0000
-Message-ID: <300887.c2033945876@nixpkgs.nixlore.dev>
-In-Reply-To: <300887@nixpkgs.nixlore.dev>
-References: <300887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pipenv-poetry-migrate: 0.5.4 -> 0.5.5
+Date: Wed, 03 Apr 2024 08:48:43 +0000
+Message-ID: <300725.merged.1712134123@nixpkgs.nixlore.dev>
+In-Reply-To: <300725@nixpkgs.nixlore.dev>
+References: <300725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300887#issuecomment-2033945876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300725
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The Nixpkgs manual (first link) actually says we should only activate `qtwayland` on Linux-based systems...
-
-Definitely, but it's OK for this package, where `meta.platforms` is set to `lib.platforms.linux`.
+Merged into master as 9c631d1dddafe8409aaba8bc9b3120677274ca68.

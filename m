@@ -1,34 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.publicsuffixlist: 0.10.0.20240328 -> 0.10.0.20240403
-Date: Wed, 03 Apr 2024 07:22:59 +0000
-Message-ID: <301165.c2033747911@nixpkgs.nixlore.dev>
-In-Reply-To: <301165@nixpkgs.nixlore.dev>
-References: <301165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] libopenmpt: 0.7.4 -> 0.7.6
+Date: Wed, 03 Apr 2024 07:34:01 +0000
+Message-ID: <301167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301165#issuecomment-2033747911
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301167
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301165` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `staging-23.11`, triggered by a label in #298295.
 
-  5 packages failed to build:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- parsedmarc (python311Packages.parsedmarc)
-- parsedmarc.dist (python311Packages.parsedmarc.dist)
-- pretalx
-- pretalx.dist
-- pretalx.static
-
-  8 packages built:
-
-- python311Packages.checkdmarc
-- python311Packages.checkdmarc.dist
-- python311Packages.publicsuffixlist
-- python311Packages.publicsuffixlist.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301167
+base-commit: 5c95d7828df8b6913e513da9726c84464e269047

@@ -1,39 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andsild" <andsild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.google-ai-generativelanguage: 0.6.0 -> 0.6.1
-Date: Wed, 03 Apr 2024 10:05:27 +0000
-Message-ID: <301197.c2034140371@nixpkgs.nixlore.dev>
-In-Reply-To: <301197@nixpkgs.nixlore.dev>
-References: <301197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] st: remove andsild as maintainer
+Date: Wed, 03 Apr 2024 10:09:38 +0000
+Message-ID: <301201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301197#issuecomment-2034140371
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301201
+X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301197` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
+Removing myself from maintainers list of st package, since I am no longer active
 
-  21 packages built:
+## Things done
 
-- home-assistant-component-tests.google_generative_ai_conversation
-- python311Packages.google-ai-generativelanguage
-- python311Packages.google-ai-generativelanguage.dist
-- python311Packages.google-generativeai
-- python311Packages.google-generativeai.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-vector-stores-google
-- python311Packages.llama-index-vector-stores-google.dist
-- python312Packages.google-ai-generativelanguage
-- python312Packages.google-ai-generativelanguage.dist
-- python312Packages.google-generativeai
-- python312Packages.google-generativeai.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
+- [ :heavy_check_mark: ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301201
+base-commit: 02f8d7e1446db7d0c6dcfcaee3262102877518d4

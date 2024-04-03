@@ -1,48 +1,15 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suricata: use elfutils instead of abandoned libelf
-Date: Wed, 03 Apr 2024 16:28:48 +0000
-Message-ID: <301286.patch.5d22fdc92991@nixpkgs.nixlore.dev>
-In-Reply-To: <301286@nixpkgs.nixlore.dev>
-References: <301286@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nix-format-unstable build can fail on GH checks
+Date: Wed, 03 Apr 2024 16:30:29 +0000
+Message-ID: <301268.c2035066485@nixpkgs.nixlore.dev>
+In-Reply-To: <301268@nixpkgs.nixlore.dev>
+References: <301268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301286/commits/5d22fdc929912d9a72eaa7fca4e3412e26c5f87b
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301268#issuecomment-2035066485
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ids/suricata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/ids/suricata/default.nix b/pkgs/applications/networking/ids/suricata/default.nix
-index efa946606c3e..5789e29263fc 100644
---- a/pkgs/applications/networking/ids/suricata/default.nix
-+++ b/pkgs/applications/networking/ids/suricata/default.nix
-@@ -5,12 +5,12 @@
- , llvm
- , pkg-config
- , makeWrapper
-+, elfutils
- , file
- , hyperscan
- , jansson
- , libbpf
- , libcap_ng
--, libelf
- , libevent
- , libmaxminddb
- , libnet
-@@ -50,10 +50,10 @@ stdenv.mkDerivation rec {
-   ;
- 
-   buildInputs = [
-+    elfutils
-     jansson
-     libbpf
-     libcap_ng
--    libelf
-     libevent
-     libmagic
-     libmaxminddb
+Yeah pinning it to a Nixpkgs commit sounds like a good idea. We're not ready for an official stable release, but once we are we could consider doing the release artifact thing instead.

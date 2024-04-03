@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pagefind: 1.0.4 -> 1.1.0
-Date: Wed, 03 Apr 2024 15:42:17 +0000
-Message-ID: <301087.merged.1712158937@nixpkgs.nixlore.dev>
-In-Reply-To: <301087@nixpkgs.nixlore.dev>
-References: <301087@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nix-format-unstable build can fail on GH checks
+Date: Wed, 03 Apr 2024 15:42:33 +0000
+Message-ID: <301268.c2034963068@nixpkgs.nixlore.dev>
+In-Reply-To: <301268@nixpkgs.nixlore.dev>
+References: <301268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301087
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301268#issuecomment-2034963068
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b3cf2940a1a3dbcd6cc30c761ecfdca6e15dd6.
+CC'ing a few more people who followed #299578. You might find this interesting or have ideas. I suspect adding more tooling or checks to Nixpkgs via workflows will run into similar issues!
+
+@SomeoneSerge @samuela @piegamesde @philiptaron @gabyx @dasJ

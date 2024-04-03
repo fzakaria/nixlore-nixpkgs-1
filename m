@@ -1,13 +1,13 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stdenv: add meta.repository (fixed)
-Date: Wed, 03 Apr 2024 18:38:48 +0000
-Message-ID: <300313.rc1550271704@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 18:41:34 +0000
+Message-ID: <300313.rc1550276387@nixpkgs.nixlore.dev>
 In-Reply-To: <300313.rc1550248041@nixpkgs.nixlore.dev>
 References: <300313@nixpkgs.nixlore.dev> <300313.rc1550248041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313#discussion_r1550271704
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313#discussion_r1550276387
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,8 +21,10 @@ Content-Transfer-Encoding: 8bit
 > +    # which doesn't eval on all platforms.
 > +    repository = [ ];
 
-> the eval for unsupported platforms shouldn't fail anymore.
+> > the eval for unsupported platforms shouldn't fail anymore.
+> 
+> i'm not sure what makes you think that? brscan4 still has a src that fails to eval on unsupported platforms..
 
-i'm not sure what makes you think that? brscan4 still has a src that fails to eval on unsupported platforms..
-
-i'm still going to change this, because i think making src eval on all platforms is a cleaner fix.
+```
+nix-instantiate -A brscan4 --show-trace --argstr system aarch64-linux
+```

@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programs/kde-pim: init
-Date: Wed, 03 Apr 2024 20:56:56 +0000
-Message-ID: <299599.c2035577372@nixpkgs.nixlore.dev>
-In-Reply-To: <299599@nixpkgs.nixlore.dev>
-References: <299599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
+Date: Wed, 03 Apr 2024 21:51:25 +0000
+Message-ID: <299579.rc1550555108@nixpkgs.nixlore.dev>
+In-Reply-To: <299579.rc1546848392@nixpkgs.nixlore.dev>
+References: <299579@nixpkgs.nixlore.dev> <299579.rc1546848392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299599#issuecomment-2035577372
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579#discussion_r1550555108
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It won't. I've added explicit options for kmail, kontact and mercuro in my latest push. I am not sure if that is the final design though.
+> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +, withLibsecret ? true
+> +, libadwaita
+> +, exempi
+> +, cargo
+> +, rustPlatform
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+Ok I've done the change today :)

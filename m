@@ -1,21 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Strum355" <Strum355@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qt6: 6.6.3 -> 6.7.0
-Date: Wed, 03 Apr 2024 16:37:58 +0000
-Message-ID: <300933.c2035080426@nixpkgs.nixlore.dev>
-In-Reply-To: <300933@nixpkgs.nixlore.dev>
-References: <300933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sudo: update command options enum for newer sudo version
+Date: Wed, 03 Apr 2024 16:52:17 +0000
+Message-ID: <300993.rc1550109585@nixpkgs.nixlore.dev>
+In-Reply-To: <300993.rc1549968226@nixpkgs.nixlore.dev>
+References: <300993@nixpkgs.nixlore.dev> <300993.rc1549968226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300933#issuecomment-2035080426
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300993#discussion_r1550109585
+X-GitHub-Login: Strum355
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> qtdeclarative-everywhere-src-6.7.0/src/qml/qml/qqmlglobal.cpp:616:24: error: aligned allocation function of type 'void *(std::size_t, std::align_val_t)' is only available on macOS 10.13 or newer
->                      ? operator new(metaType.sizeOf(), std::align_val_t(align))
->                        ^
-> ```
+> diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+> @@ -163,9 +163,9 @@ in
+>                  };
+>  
+>                  options = mkOption {
+> -                  type = with types; listOf (enum [ "NOPASSWD" "PASSWD" "NOEXEC" "EXEC" "SETENV" "NOSETENV" "LOG_INPUT" "NOLOG_INPUT" "LOG_OUTPUT" "NOLOG_OUTPUT" ]);
+> +                  type = with types; listOf (enum [ "NOPASSWD" "PASSWD" "NOEXEC" "EXEC" "SETENV" "NOSETENV" "LOG_INPUT" "NOLOG_INPUT" "LOG_OUTPUT" "NOLOG_OUTPUT" "MAIL" "NOMAIL" "FOLLOW" "NOFLLOW" "INTERCEPT" "NOINTERCEPT"]);
+>                    description = mdDoc ''
+> -                    Options for running the command. Refer to the [sudo manual](https://www.sudo.ws/man/1.7.10/sudoers.man.html).
+> +                    Options for running the command. Refer to the [sudo manual](https://www.sudo.ws/docs/man/1.9.15/sudoers.man/).
 
-@wegank would you like to also take a look at this? (Sorry for the trouble but I really don't have the bandwidth/intention to fix these darwin failures)
+yup thats a good change! I was originally looking at the grammar [here](https://www.sudo.ws/docs/man/1.9.15/sudoers.man/#User_specification), but thats a better link you have

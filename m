@@ -1,15 +1,17 @@
-From: "LDprg" <LDprg@users.noreply.github.com>
+From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
-Date: Wed, 03 Apr 2024 04:19:03 +0000
-Message-ID: <299812.c2033502129@nixpkgs.nixlore.dev>
-In-Reply-To: <299812@nixpkgs.nixlore.dev>
-References: <299812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.composable_kernel: compress output
+Date: Wed, 03 Apr 2024 04:55:44 +0000
+Message-ID: <299589.c2033528996@nixpkgs.nixlore.dev>
+In-Reply-To: <299589@nixpkgs.nixlore.dev>
+References: <299589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#issuecomment-2033502129
-X-GitHub-Login: LDprg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299589#issuecomment-2033528996
+X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am going to rebase correctly a bit later. The changes will be split up in 2 commits (one changing the default implementation and one for adding dbus tools to dbus-broker).
+> Do we even need the static library?
+
+It is intended to be consumed as a static library. Building it as a shared library needs patching. I've tried that in the past, and every time MIOpen would fail to find composable_kernel properly if I do that. I will try this again and see if the situation now improves.

@@ -1,32 +1,15 @@
-From: "Yuchen He" <yuchenhe126@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mumble: Add Yuchen He as package maintainer
-Date: Wed, 03 Apr 2024 11:15:15 +0000
-Message-ID: <301213.patch.4d86fa5350fd@nixpkgs.nixlore.dev>
-In-Reply-To: <301213@nixpkgs.nixlore.dev>
-References: <301213@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_uv_0.1.24_=E2=86=92_0.1.28?=
+Date: Wed, 03 Apr 2024 11:17:44 +0000
+Message-ID: <301179.c2034298145@nixpkgs.nixlore.dev>
+In-Reply-To: <301179@nixpkgs.nixlore.dev>
+References: <301179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301213/commits/4d86fa5350fdaa60924495e1e9931c92ad67eb00
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301179#issuecomment-2034298145
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Yuchen He <yuchenhe126@gmail.com>
----
- pkgs/applications/networking/mumble/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 1ba63841ce5f..0e7bc18c99c9 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -51,7 +51,7 @@ let
-       mainProgram = "mumble-server";
-       homepage = "https://mumble.info";
-       license = licenses.bsd3;
--      maintainers = with maintainers; [ infinisil felixsinger ];
-+      maintainers = with maintainers; [ infinisil felixsinger lilacious ];
-       platforms = platforms.linux;
-     };
-   });
+I think it requires rustc 1.77 https://github.com/NixOS/nixpkgs/pull/298340

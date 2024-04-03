@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mdadm: Fix hardcoded directory
-Date: Wed, 03 Apr 2024 05:21:48 +0000
-Message-ID: <301081.rc1548928155@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 05:24:48 +0000
+Message-ID: <301081.rc1548930293@nixpkgs.nixlore.dev>
 In-Reply-To: <301081.rc1548888280@nixpkgs.nixlore.dev>
 References: <301081@nixpkgs.nixlore.dev> <301081.rc1548888280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301081#discussion_r1548928155
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301081#discussion_r1548930293
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./no-self-references.patch
 
-We can't know _yet_ whether upstream will accept this change or a similar one.
+Fine, but still a comment should be explaining the reason of the patch, don't you think ?

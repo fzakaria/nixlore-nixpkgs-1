@@ -1,51 +1,107 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ebpf-exporter: init at 2.4.2 and add module
-Date: Wed, 03 Apr 2024 14:20:30 +0000
-Message-ID: <301253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ebpf-exporter: init at 2.4.2
+Date: Wed, 03 Apr 2024 14:20:31 +0000
+Message-ID: <301253.patch.61c3f916a719@nixpkgs.nixlore.dev>
+In-Reply-To: <301253@nixpkgs.nixlore.dev>
+References: <301253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301253/commits/61c3f916a7193922a92a2dc6431c61614fd12d19
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds https://github.com/cloudflare/ebpf_exporter at 2.4.1, tested with biolatency eBPF program from upstream.
-
-Also adds a module for the exporter.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pr/prometheus-ebpf-exporter/package.nix   | 82 +++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301253
-base-commit: 9e8b47aa74919a13a9aabfe4f02afa9fbaef1e6b
+diff --git a/pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix b/pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix
+new file mode 100644
+index 000000000000..02d934714c8b
+--- /dev/null
++++ b/pkgs/by-name/pr/prometheus-ebpf-exporter/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nixosTests,
++  pkgs,
++  libbpf,
++  libelf,
++  libsystemtap,
++  libz,
++}:
++
++let
++  version = "2.4.2";
++  tag = "v${version}";
++in
++buildGoModule.override
++  {
++    stdenv = pkgs.clangStdenv;
++  }
++  {
++    name = "ebpf_exporter";
++
++    src = fetchFromGitHub {
++      inherit tag;
++      owner = "cloudflare";
++      repo = "ebpf_exporter";
++      hash = "sha256-gXzaMx9Z6LzrlDaQnagQIi183uKhJvdYiolYb8P+MIs=";
++    };
++
++    vendorHash = "sha256-GhQvPp8baw2l91OUOg+/lrG27P/D4Uzng8XevJf8Pj4=";
++
++    postPatch = ''
++      substituteInPlace examples/Makefile \
++        --replace-fail "-Wall -Werror" ""
++    '';
++
++    buildInputs = [
++      libbpf
++      libelf
++      libsystemtap
++      libz
++    ];
++
++    CGO_LDFLAGS = "-l bpf";
++
++    hardeningDisable = [ "zerocallusedregs" ];
++
++    # Tests fail on trying to access cgroups.
++    doCheck = false;
++
++    ldflags = [
++      "-s"
++      "-w"
++      "-X github.com/prometheus/common/version.Version=${version}"
++      "-X github.com/prometheus/common/version.Revision=${tag}"
++      "-X github.com/prometheus/common/version.Branch=unknown"
++      "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
++      "-X github.com/prometheus/common/version.BuildDate=unknown"
++    ];
++
++    postBuild = ''
++      BUILD_LIBBPF=0 make examples
++    '';
++
++    postInstall = ''
++      mkdir -p $out/examples
++      mv examples/*.o examples/*.yaml $out/examples
++    '';
++
++    passthru.tests = { inherit (nixosTests.prometheus-exporters) ebpf; };
++
++    meta = {
++      description = "Prometheus exporter for custom eBPF metrics";
++      mainProgram = "ebpf_exporter";
++      homepage = "https://github.com/cloudflare/ebpf_exporter";
++      changelog = "https://github.com/cloudflare/ebpf_exporter/releases/tag/v${tag}";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ jpds ];
++      platforms = lib.platforms.linux;
++    };
++  }

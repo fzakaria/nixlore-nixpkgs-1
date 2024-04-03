@@ -1,49 +1,49 @@
-From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kstars: 3.6.9 -> 3.7.0 + fixing build failure
-Date: Wed, 03 Apr 2024 10:47:46 +0000
-Message-ID: <301210.patch.bc4802a7d67d@nixpkgs.nixlore.dev>
-In-Reply-To: <301210@nixpkgs.nixlore.dev>
-References: <301210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fuse2: add to top-level
+Date: Wed, 03 Apr 2024 10:49:44 +0000
+Message-ID: <301211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301210/commits/bc4802a7d67d5f5cb2bf4eee7f51601ecfc3f8c8
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301211
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/astronomy/kstars/default.nix             | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/astronomy/kstars/default.nix b/pkgs/applications/science/astronomy/kstars/default.nix
-index 5fcd8d95f194..863c5b70e021 100644
---- a/pkgs/applications/science/astronomy/kstars/default.nix
-+++ b/pkgs/applications/science/astronomy/kstars/default.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , mkDerivation
- , extra-cmake-modules
--, fetchFromGitHub
-+, fetchurl
- , kconfig
- , kdoctools
- , kguiaddons
-@@ -37,13 +37,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kstars";
--  version = "3.6.9";
-+  version = "3.7.0";
- 
--  src = fetchFromGitHub {
--    owner = "KDE";
--    repo = "kstars";
--    rev = "stable-${finalAttrs.version}";
--    hash = "sha256-28RRW+ncMiQcBb/lybEKTeV08ZkF3IqLkeTHNW5nhls=";
-+  src = fetchurl {
-+    url = "mirror://kde/stable/kstars/kstars-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-yvN1k0LqUi5Odb34Nk8UP5qoIbFUcvUiyESpoMKmuqg=";
-   };
- 
-   nativeBuildInputs = [
+It seems impossible to default `fuse` to `fuse3` (#150502) when there isn't a top-level `fuse2`. Hence this PR.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301211
+base-commit: 534e5cf4b3a01d42e96042da1f2842c5160c4b53

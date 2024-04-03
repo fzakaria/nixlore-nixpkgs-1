@@ -1,49 +1,86 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Rebecca Turner" <rbt@sent.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-gr: init at 1.0.3
-Date: Wed, 03 Apr 2024 22:17:20 +0000
-Message-ID: <301371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-gr: init at 1.0.3
+Date: Wed, 03 Apr 2024 22:17:21 +0000
+Message-ID: <301371.patch.1f0dcbf5fb55@nixpkgs.nixlore.dev>
+In-Reply-To: <301371@nixpkgs.nixlore.dev>
+References: <301371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301371/commits/1f0dcbf5fb553006a15da15c8d489b5ef66a2245
 X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [`git-gr`](https://github.com/9999years/git-gr), a Gerrit CLI client.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/git-gr/package.nix | 61 ++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/gi/git-gr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301371
-base-commit: f480f9d09e4b4cf87ee6151eba068197125714de
+diff --git a/pkgs/by-name/gi/git-gr/package.nix b/pkgs/by-name/gi/git-gr/package.nix
+new file mode 100644
+index 000000000000..4bb7e82d2002
+--- /dev/null
++++ b/pkgs/by-name/gi/git-gr/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  buildPackages,
++  fetchFromGitHub,
++  rustPlatform,
++  installShellFiles,
++  libiconv,
++  darwin,
++  nix-update-script,
++}:
++let
++  canRunGitGr = stdenv.hostPlatform.emulatorAvailable buildPackages;
++  gitGr = "${stdenv.hostPlatform.emulator buildPackages} $out/bin/git-gr";
++  pname = "git-gr";
++  version = "1.0.3";
++in
++rustPlatform.buildRustPackage {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "9999years";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-hvK4reFR60q9mw3EdNLav9VMr4H6Zabv1N1D/5AAKuQ=";
++  };
++
++  buildFeatures = [ "clap_mangen" ];
++
++  cargoHash = "sha256-efoRiPWugz955MflIS81Nie7Oq5Y4u5CI+/el8fJVl0=";
++
++  nativeBuildInputs =
++    [ installShellFiles ]
++    ++ lib.optionals stdenv.isDarwin [
++      libiconv
++      darwin.apple_sdk.frameworks.CoreServices
++    ];
++
++  postInstall = lib.optionalString canRunGitGr ''
++    manpages=$(mktemp -d)
++    ${gitGr} manpages "$manpages"
++    for manpage in "$manpages"/*; do
++      installManPage "$manpage"
++    done
++
++    installShellCompletion --cmd git-gr \
++      --bash <(${gitGr} completions bash) \
++      --fish <(${gitGr} completions fish) \
++      --zsh <(${gitGr} completions zsh)
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/9999years/git-gr";
++    description = "A Gerrit CLI client";
++    license = [ licenses.mit ];
++    maintainers = [ maintainers._9999years ];
++    mainProgram = "git-gr";
++  };
++
++  passthru.updateScript = nix-update-script { };
++}

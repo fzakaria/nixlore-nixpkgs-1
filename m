@@ -1,29 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Feature request: new meta attr for source code repository
-Date: Wed, 03 Apr 2024 18:00:09 +0000
-Message-ID: <293838.c2035256909@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 18:54:21 +0000
+Message-ID: <293838.c2035357333@nixpkgs.nixlore.dev>
 In-Reply-To: <293838@nixpkgs.nixlore.dev>
 References: <293838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293838#issuecomment-2035256909
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293838#issuecomment-2035357333
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> since there is no way to catch an abort
+> Aborts can be catched outside Nix.
 
-Aborts can be catched **outside** Nix.
+with great difficulty, yes.  instead of just doing `nix eval --json nixpkgs#somepackage.meta` to extract every metadata field at once, you instead need a seperate `nix eval` command for ever metadata field, increasing the number of required procs tenfold.
 
-> would require 1000s of PRs to make the field useful
+> treewide + shell scripts, like the by-name migration
 
-treewide + shell scripts, like the by-name migration
+link? i can't find any evidence of any sort of automatic by-name migration, and there are still a lot of packages using the category hierarchy.
 
-> makes it much more work if anyone wants to change the logic in the future
+that seems like it would encounter a ton of problems, from constant merge conflicts to unusual syntactic constructions.  this would almost certainly end up being more work than the runtime approach, which has already had most of the required work completed.
 
-the current logic is already complicated and based on leaps of faith.
-
-> maybe it would be better to instruct package maintainers to simply make their src eval on all platforms
-
-violating a series of suppositions like "don' try to build this outside that platform"? Nah.
+even if we did somehow manage that, requiring new packages to specify the field (meaning reviewers need to inform new contributors about it) would still be a lot of work in the future.

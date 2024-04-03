@@ -1,15 +1,15 @@
-From: "0xDubdub" <0xDubdub@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
-Date: Wed, 03 Apr 2024 18:49:33 +0000
-Message-ID: <300055.c2035349260@nixpkgs.nixlore.dev>
-In-Reply-To: <300055@nixpkgs.nixlore.dev>
-References: <300055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
+Date: Wed, 03 Apr 2024 19:04:52 +0000
+Message-ID: <299812.c2035375546@nixpkgs.nixlore.dev>
+In-Reply-To: <299812@nixpkgs.nixlore.dev>
+References: <299812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2035349260
-X-GitHub-Login: 0xDubdub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#issuecomment-2035375546
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@correabuscar xz 5.4.6 [has landed in unstable](https://nixpk.gs/pr-tracker.html?pr=300028), no need to build it manually.
+Converted to draft to avoid someone accidently merge it

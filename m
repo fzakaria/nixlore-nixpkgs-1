@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_solana-cli:_1.16.27_=E2=86=92_1.17.28?=
-Date: Wed, 03 Apr 2024 23:50:02 +0000
-Message-ID: <301355.c2035819103@nixpkgs.nixlore.dev>
-In-Reply-To: <301355@nixpkgs.nixlore.dev>
-References: <301355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepcb: 1.0.0 -> 1.1.0
+Date: Wed, 03 Apr 2024 23:50:31 +0000
+Message-ID: <301343.merged.1712188231@nixpkgs.nixlore.dev>
+In-Reply-To: <301343@nixpkgs.nixlore.dev>
+References: <301343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301355#issuecomment-2035819103
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301343
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aikooo7 I didn't see your suggestion ? Do you want to make a separate PR ? (I've merged so we at least have 1.17 in, I hope you don't mind).
+Merged into master as 8c1f22b6c0b9f5936af44e59a14c0e13a763678e.

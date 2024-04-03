@@ -1,51 +1,54 @@
-From: "Julia-Roman" <Julia-Roman@users.noreply.github.com>
+From: "0Supa" <supa.codes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] chatterino2: build with Qt6
-Date: Wed, 03 Apr 2024 17:18:11 +0000
-Message-ID: <301301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] chatterino2: build with Qt6
+Date: Wed, 03 Apr 2024 17:18:12 +0000
+Message-ID: <301301.patch.a986892985ff@nixpkgs.nixlore.dev>
+In-Reply-To: <301301@nixpkgs.nixlore.dev>
+References: <301301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301301/commits/a986892985ff9639224acdcaeb3453c9772343fd
 X-GitHub-Login: Julia-Roman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Build with Qt6 instead of Qt5, as per [upstream build instructions](https://github.com/Chatterino/chatterino2/blob/master/BUILDING_ON_LINUX.md).
-Add myself as a maintainer to the chatterino2 package.
-cc @rexim
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/chatterino2/default.nix  | 7 ++++---
+ pkgs/top-level/all-packages.nix                            | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301301
-base-commit: 2796277f0aea3a0d3dcc4d8e08180905aedfe2e4
+diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+index 19c91baf9a43..cb5ec32d8421 100644
+--- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
++++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, cmake, pkg-config, fetchFromGitHub, qtbase, qtsvg, qtmultimedia, qtimageformats, qttools, boost, openssl, wrapQtAppsHook, libsecret }:
++{ stdenv, lib, cmake, pkg-config, fetchFromGitHub, qt6, boost, openssl, libsecret }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "chatterino2";
+@@ -10,8 +10,9 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-CQviw5Fw6v5EwjCldAQoJfAIZMWKBfBzUIQZEgW34k0=";
+     fetchSubmodules = true;
+   };
+-  nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+-  buildInputs = [ qtbase qtsvg qtmultimedia qtimageformats qttools boost openssl libsecret ];
++  nativeBuildInputs = [ cmake pkg-config qt6.wrapQtAppsHook ];
++  buildInputs = [ qt6.qtbase qt6.qtsvg qt6.qtimageformats qt6.qttools qt6.qt5compat boost openssl libsecret ];
++  cmakeFlags = [ "-DBUILD_WITH_QT6=ON" ];
+   postInstall = lib.optionalString stdenv.isDarwin ''
+     mkdir -p "$out/Applications"
+     mv bin/chatterino.app "$out/Applications/"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9629737b55dc..ca6d5f8c3748 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35811,7 +35811,7 @@ with pkgs;
+     xwaylandSupport = false;
+   };
+ 
+-  chatterino2 = libsForQt5.callPackage ../applications/networking/instant-messengers/chatterino2 {
++  chatterino2 = qt6Packages.callPackage ../applications/networking/instant-messengers/chatterino2 {
+     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+   };
+ 

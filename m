@@ -1,71 +1,170 @@
-From: "Mathew Polzin" <mpolzin@workwithopal.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] electron: support v29 binary option (#296218)
-Date: Wed, 03 Apr 2024 18:43:46 +0000
-Message-ID: <301322.patch.655d592bb96a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] electron: small refactors
+Date: Wed, 03 Apr 2024 18:43:47 +0000
+Message-ID: <301322.patch.d90fd6cd4ace@nixpkgs.nixlore.dev>
 In-Reply-To: <301322@nixpkgs.nixlore.dev>
 References: <301322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301322/commits/655d592bb96ada8941df45e7c9047e2600552628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301322/commits/d90fd6cd4aceefb520ba4efed105fea9b748c313
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 428564f7529d94ca2dd2c505ce573699d3153916)
----
- .../tools/electron/binary/default.nix          | 18 ++++++++++++++++++
- pkgs/top-level/all-packages.nix                |  6 ++++--
- 2 files changed, 22 insertions(+), 2 deletions(-)
+- provide passthru.fetchedDeps for debugging
+- adapt gn args for latest electron versions
+- fix mechanism for applying patches for latest electron versions
 
-diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index eb4c354ba54a..a9fbf9d1de3d 100644
---- a/pkgs/development/tools/electron/binary/default.nix
-+++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -175,4 +175,22 @@ rec {
-     aarch64-darwin = "2fc319c53f6dc61e2e424d46712caead7022b5124c9674f3b15b45c556dd0623";
-     headers = "1pb8xhaarkmgss00ap4jbf693i03z4mwh5ilpkz6dsg1b9fka84q";
+(cherry picked from commit 9f26152cc3d7e90c7f2a5908de4d1aab069ed6ce)
+---
+ pkgs/development/tools/electron/common.nix    | 52 +++++++++++++------
+ .../tools/electron/disable-screen-ai.patch    | 16 ++++++
+ 2 files changed, 52 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/tools/electron/disable-screen-ai.patch
+
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index 55412ec1dc59..ea69c7ccfc16 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -22,6 +22,8 @@ let
+     opts = removeAttrs dep ["fetcher"];
+   in pkgs.${dep.fetcher} opts;
+ 
++  fetchedDeps = lib.mapAttrs (name: fetchdep) info.deps;
++
+ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+   packageName = "electron";
+   inherit (info) version;
+@@ -31,12 +33,15 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+   buildInputs = base.buildInputs ++ [ libnotify ];
+ 
+   electronOfflineCache = fetchYarnDeps {
+-    yarnLock = (fetchdep info.deps."src/electron") + "/yarn.lock";
++    yarnLock = fetchedDeps."src/electron" + "/yarn.lock";
+     sha256 = info.electron_yarn_hash;
    };
+-  npmDeps = fetchNpmDeps {
+-    src = fetchdep info.deps."src";
+-    sourceRoot = "source/third_party/node";
 +
-+  electron_28-bin = mkElectron "28.0.0" {
-+    armv7l-linux = "e41686b6ce7be7efb74d1f3fb4c912be31506b51770ceffa4e66b94164dac5b8";
-+    aarch64-linux = "32f9f7592359cf8b341946b41d758466533bd7a2bc0dc316072a3a1af4b92d84";
-+    x86_64-linux = "d66b6774b886bd57519d49b9eb8e6e745b523519414a8819f67aa19f76e2b53c";
-+    x86_64-darwin = "a5fdc70519b2c17a708920af2b998fc067ff0a18ba9f97d690cfab6bac23bd7a";
-+    aarch64-darwin = "d64947fee370a3b111f170399969977959848f2a2f544a1ae5dc081fc2df75cf";
-+    headers = "1lrwc03ffrf4bi2faampkx7yg0iqsrcp86znp9fw6ajwdwgqsc81";
-+  };
++  npmDeps = fetchNpmDeps rec {
++    src = fetchedDeps."src";
++    # Assume that the fetcher always unpack the source,
++    # based on update.py
++    sourceRoot = "${src.name}/third_party/node";
+     hash = info.chromium_npm_hash;
+   };
+ 
+@@ -47,6 +52,12 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+       name = "version.patch";
+       src = ./version.patch;
+       inherit (info) version;
++    }) ++ lib.optional (lib.versionAtLeast info.version "29")
++    (substituteAll {
++      # disable a component that requires CIPD blobs
++      name = "disable-screen-ai.patch";
++      src = ./disable-screen-ai.patch;
++      inherit (info) version;
+     })
+   ;
+ 
+@@ -55,9 +66,9 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+   '' + (
+     lib.concatStrings (lib.mapAttrsToList (path: dep: ''
+       mkdir -p ${builtins.dirOf path}
+-      cp -r ${fetchdep dep}/. ${path}
++      cp -r ${dep}/. ${path}
+       chmod u+w -R ${path}
+-    '') info.deps)
++    '') fetchedDeps)
+   ) + ''
+     sourceRoot=src
+     runHook postUnpack
+@@ -115,13 +126,14 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+       cd ..
+       PATH=$PATH:${lib.makeBinPath (with pkgsBuildHost; [ jq git ])}
+       config=src/electron/patches/config.json
+-      for key in $(jq -r "keys[]" $config)
++      for entry in $(cat $config | jq -c ".[]")
+       do
+-        value=$(jq -r ".\"$key\"" $config)
+-        for patch in $(cat $key/.patches)
++        patch_dir=$(echo $entry | jq -r ".patch_dir")
++        repo=$(echo $entry | jq -r ".repo")
++        for patch in $(cat $patch_dir/.patches)
+         do
+-          echo applying in $value: $patch
+-          git apply -p1 --directory=$value --exclude='src/third_party/blink/web_tests/*' $key/$patch
++          echo applying in $repo: $patch
++          git apply -p1 --directory=$repo --exclude='src/third_party/blink/web_tests/*' $patch_dir/$patch
+         done
+       done
+     )
+@@ -148,7 +160,6 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+     v8_promise_internal_field_count = 1;
+     v8_embedder_string = "-electron.0";
+     v8_enable_snapshot_native_code_counters = false;
+-    v8_scriptormodule_legacy_lifetime = true;
+     v8_enable_javascript_promise_hooks = true;
+     enable_cdm_host_verification = false;
+     proprietary_codecs = true;
+@@ -161,11 +172,20 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+     enable_cet_shadow_stack = false;
+     is_cfi = false;
+     use_qt = false;
+-
+-    enable_widevine = false;
+     use_perfetto_client_library = false;
+     enable_check_raw_ptr_fields = false;
+   } // lib.optionalAttrs (lib.versionAtLeast info.version "27")  {
++    v8_builtins_profiling_log_file = "";
++    enable_dangling_raw_ptr_checks = false;
++  } // lib.optionalAttrs (lib.versionAtLeast info.version "28") {
++    dawn_use_built_dxc = false;
++    v8_enable_private_mapping_fork_optimization = true;
++  } // lib.optionalAttrs (lib.versionAtLeast info.version "29") {
++    v8_expose_public_symbols = true;
++  } // {
 +
-+  electron_29-bin = mkElectron "29.1.4" {
-+    armv7l-linux = "12a7e6a8ef214d104ee72eb6636a055c9c6d41bcc58f31a8dc48b9bc8fd0fcb5";
-+    aarch64-linux = "0d41a51d45712d0312dd24d79a395e80280bd8365ebb8e46c252cadcb780354b";
-+    x86_64-linux = "83a37103b67378a9073898541cfc4af8b5de708da15135f060bf26993ab426b5";
-+    x86_64-darwin = "e7887396018840ca482eb481edbff2e9a5580998412ffd217f70fad02f23969d";
-+    aarch64-darwin = "7ad63253fd6de9dbb337efbf4a6d0161f0e4c5953243bec27de488db98ef8a6c";
-+    headers = "0plc831v1fva2yrwg1zal5n9wkgy0f6v1by6b3jh8wjgrsrkhk00";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0afc01f31c1..d07bd212ef9a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18505,7 +18505,9 @@ with pkgs;
-     electron_24-bin
-     electron_25-bin
-     electron_26-bin
--    electron_27-bin;
-+    electron_27-bin
-+    electron_28-bin
-+    electron_29-bin;
++    # other
++    enable_widevine = false;
+     override_electron_version = info.version;
+   };
  
-   electron_10 = electron_10-bin;
-   electron_11 = electron_11-bin;
-@@ -18526,7 +18528,7 @@ with pkgs;
-   electron_26 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_26 then electron-source.electron_26 else electron_26-bin;
-   electron_27 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_27 then electron-source.electron_27 else electron_27-bin;
-   electron_28 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_28 then electron-source.electron_28 else electron_28-bin;
--  electron_29 = electron-source.electron_29;
-+  electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
-   electron = electron_27;
+@@ -177,11 +197,11 @@ in (chromium.override { upstream-info = info.chromium; }).mkDerivation (base: {
+   requiredSystemFeatures = [ "big-parallel" ];
  
-   autobuild = callPackage ../development/tools/misc/autobuild { };
+   passthru = {
+-    inherit info;
++    inherit info fetchedDeps;
+     headers = stdenv.mkDerivation rec {
+       name = "node-v${info.node}-headers.tar.gz";
+       nativeBuildInputs = [ python3 ];
+-      src = fetchdep info.deps."src/third_party/electron_node";
++      src = fetchedDeps."src/third_party/electron_node";
+       buildPhase = ''
+         make tar-headers
+       '';
+diff --git a/pkgs/development/tools/electron/disable-screen-ai.patch b/pkgs/development/tools/electron/disable-screen-ai.patch
+new file mode 100644
+index 000000000000..0738942fded0
+--- /dev/null
++++ b/pkgs/development/tools/electron/disable-screen-ai.patch
+@@ -0,0 +1,16 @@
++--- a/chrome/test/BUILD.gn
+++++ b/chrome/test/BUILD.gn
++@@ -3114,13 +3114,6 @@ if (!is_android && !is_fuchsia) {
++         "//pdf/loader",
++       ]
++ 
++-      if (is_linux) {
++-        # Add a data dependency for pdf_extension_accessibility_test.cc to
++-        # notify testing builders that this test needs this library, which will
++-        # need to be downloaded from CIPD as defined in //DEPS.
++-        data_deps += [ "//third_party/screen-ai:screen_ai_linux" ]
++-      }
++-
++       if (enable_printing) {
++         sources += [ "../browser/pdf/pdf_extension_printing_test.cc" ]
++ 

@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bambu-studio: move LICENSE.txt
-Date: Wed, 03 Apr 2024 19:25:39 +0000
-Message-ID: <300901.merged.1712172339@nixpkgs.nixlore.dev>
-In-Reply-To: <300901@nixpkgs.nixlore.dev>
-References: <300901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: support nix flake check without --impure
+Date: Wed, 03 Apr 2024 19:32:30 +0000
+Message-ID: <300558.c2035424171@nixpkgs.nixlore.dev>
+In-Reply-To: <300558@nixpkgs.nixlore.dev>
+References: <300558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300901
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300558#issuecomment-2035424171
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f4462bb4d1d60505d0dffd9e0da494facdb77f.
+fixes #300339

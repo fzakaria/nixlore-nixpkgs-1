@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.edk2-pytool-library: 0.21.4 -> 0.21.5
-Date: Wed, 03 Apr 2024 03:13:18 +0000
-Message-ID: <301135.patch.b4945ec190b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.edk2-pytool-library: refactor
+Date: Wed, 03 Apr 2024 03:13:19 +0000
+Message-ID: <301135.patch.8a0bef622129@nixpkgs.nixlore.dev>
 In-Reply-To: <301135@nixpkgs.nixlore.dev>
 References: <301135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301135/commits/b4945ec190b15994815854ffbb36cb10779ea0c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301135/commits/8a0bef6221295f723cbccdac4535a477ec5df57a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/edk2-pytool-library/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/edk2-pytool-library/default.nix        | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/edk2-pytool-library/default.nix b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-index 9fb346b0f135..9bf7320f9ec1 100644
+index 9bf7320f9ec1..20e417950b12 100644
 --- a/pkgs/development/python-modules/edk2-pytool-library/default.nix
 +++ b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "edk2-pytool-library";
--  version = "0.21.4";
-+  version = "0.21.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "tianocore";
-     repo = "edk2-pytool-library";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LzIK4GGVWAp4JXlKE7Mo0cPIH2srnJIlu36bzovNkwE=";
-+    hash = "sha256-4Sb8Lu/nYUXgGt9gVv+j32cwW7TjXfH8z+fwzKaOeM8=";
+@@ -28,12 +28,12 @@ buildPythonPackage rec {
+     hash = "sha256-4Sb8Lu/nYUXgGt9gVv+j32cwW7TjXfH8z+fwzKaOeM8=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     pyasn1
+     pyasn1-modules
+     cryptography
+@@ -52,7 +52,9 @@ buildPythonPackage rec {
+     "test_basic_parse"
+   ];
+ 
+-  pythonImportsCheck = [ "edk2toollib" ];
++  pythonImportsCheck = [
++    "edk2toollib"
++  ];
+ 
+   meta = with lib; {
+     description = "Python library package that supports UEFI development";

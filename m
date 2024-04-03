@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rmenu: init at 1.2.0
-Date: Wed, 03 Apr 2024 15:55:11 +0000
-Message-ID: <300096.c2034993078@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 16:08:33 +0000
+Message-ID: <300096.c2035019485@nixpkgs.nixlore.dev>
 In-Reply-To: <300096@nixpkgs.nixlore.dev>
 References: <300096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300096#issuecomment-2034993078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300096#issuecomment-2035019485
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please place `preFixup` after `postInstall` to follow the order they are executed.
+Quick question: Where does this program find user configuration? The `XDG_CONFIG_DIRS` is typically `/etc/xdg:/home/aleksana/.nix-profile/etc/xdg:/nix/profile/etc/xdg:/home/aleksana/.local/state/nix/profile/etc/xdg:/etc/profiles/per-user/aleksana/etc/xdg:/nix/var/nix/profiles/default/etc/xdg:/run/current-system/sw/etc/xdg` on NixOS (with Home Manager)

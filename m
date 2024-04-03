@@ -1,49 +1,117 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpactor: change maintainer & move to by-name
-Date: Wed, 03 Apr 2024 18:03:41 +0000
-Message-ID: <301314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpactor: change maintainer & move to by-name
+Date: Wed, 03 Apr 2024 18:03:42 +0000
+Message-ID: <301314.patch.faaf19757973@nixpkgs.nixlore.dev>
+In-Reply-To: <301314@nixpkgs.nixlore.dev>
+References: <301314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301314/commits/faaf197579739319a9bb75927718cfc218118389
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Had contact with Ryantm on Matrix and he told me he doesn't have the bandwith to maintain, so it was ok for me to take over. Also moved the package to by-name.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ph/phpactor/package.nix        | 35 +++++++++++++++++++++
+ pkgs/development/tools/phpactor/default.nix | 35 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 35 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/ph/phpactor/package.nix
+ delete mode 100644 pkgs/development/tools/phpactor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301314
-base-commit: c841de7569eb84d531e7a52c8f34099d22cfe521
+diff --git a/pkgs/by-name/ph/phpactor/package.nix b/pkgs/by-name/ph/phpactor/package.nix
+new file mode 100644
+index 000000000000..80dc6f2e6f89
+--- /dev/null
++++ b/pkgs/by-name/ph/phpactor/package.nix
+@@ -0,0 +1,35 @@
++{ lib
++, fetchFromGitHub
++, installShellFiles
++, php
++}:
++
++php.buildComposerProject (finalAttrs: {
++  pname = "phpactor";
++  version = "2024.03.09.0";
++
++  src = fetchFromGitHub {
++    owner = "phpactor";
++    repo = "phpactor";
++    rev = finalAttrs.version;
++    hash = "sha256-1QPBq8S3mOkSackXyCuFdoxfAdUQaRuUfoOfKOGuiR0=";
++  };
++
++  vendorHash = "sha256-9YN+fy+AvNnF0Astrirpewjmh/bSINAhW9fLvN5HGGI=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd phpactor \
++      --bash <($out/bin/phpactor completion bash)
++  '';
++
++  meta = {
++    changelog = "https://github.com/phpactor/phpactor/releases/tag/${finalAttrs.version}";
++    description = "Mainly a PHP Language Server";
++    homepage = "https://github.com/phpactor/phpactor";
++    license = lib.licenses.mit;
++    mainProgram = "phpactor";
++    maintainers = [ lib.maintainers.patka ] ++ lib.teams.php.members;
++  };
++})
+diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
+deleted file mode 100644
+index 554c23507184..000000000000
+--- a/pkgs/development/tools/phpactor/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, installShellFiles
+-, php
+-}:
+-
+-php.buildComposerProject (finalAttrs: {
+-  pname = "phpactor";
+-  version = "2024.03.09.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "phpactor";
+-    repo = "phpactor";
+-    rev = finalAttrs.version;
+-    hash = "sha256-1QPBq8S3mOkSackXyCuFdoxfAdUQaRuUfoOfKOGuiR0=";
+-  };
+-
+-  vendorHash = "sha256-9YN+fy+AvNnF0Astrirpewjmh/bSINAhW9fLvN5HGGI=";
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  postInstall = ''
+-    installShellCompletion --cmd phpactor \
+-      --bash <($out/bin/phpactor completion bash)
+-  '';
+-
+-  meta = {
+-    changelog = "https://github.com/phpactor/phpactor/releases/tag/${finalAttrs.version}";
+-    description = "Mainly a PHP Language Server";
+-    homepage = "https://github.com/phpactor/phpactor";
+-    license = lib.licenses.mit;
+-    mainProgram = "phpactor";
+-    maintainers = [ lib.maintainers.ryantm ] ++ lib.teams.php.members;
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9629737b55dc..8b2358f9e072 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17592,8 +17592,6 @@ with pkgs;
+   php81Extensions = recurseIntoAttrs php81.extensions;
+   php81Packages = recurseIntoAttrs php81.packages;
+ 
+-  phpactor = callPackage ../development/tools/phpactor { };
+-
+   picoc = callPackage ../development/interpreters/picoc { };
+ 
+   picolisp = callPackage ../development/interpreters/picolisp { };

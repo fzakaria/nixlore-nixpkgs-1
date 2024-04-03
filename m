@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "jankrejci" <jankrejci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ebpf-exporter: init at 2.4.2 and add module
-Date: Wed, 03 Apr 2024 15:39:12 +0000
-Message-ID: <301253.c2034952257@nixpkgs.nixlore.dev>
-In-Reply-To: <301253@nixpkgs.nixlore.dev>
-References: <301253@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages.nvidia_x11
+Date: Wed, 03 Apr 2024 15:39:26 +0000
+Message-ID: <301221.c2034952681@nixpkgs.nixlore.dev>
+In-Reply-To: <301221@nixpkgs.nixlore.dev>
+References: <301221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301253#issuecomment-2034952257
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301221#issuecomment-2034952681
+X-GitHub-Login: jankrejci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Yes, I forgot, this is the other thing that needed to be fixed, but there is a pending PL for that. But still, it is needed to revert the upper-mentioned commit to installing `nixGLNvidia` successfully, as it complains that `bsdtar` is not available.

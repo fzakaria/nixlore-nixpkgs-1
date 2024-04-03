@@ -1,50 +1,68 @@
-From: "nktrjsk" <nktrjsk@users.noreply.github.com>
+From: =?utf-8?q?Nikita_Rja=C5=A1ko?= <github@nktrjsk.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] customtkinter: init at 5.2.2
-Date: Wed, 03 Apr 2024 16:58:57 +0000
-Message-ID: <301295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] customtkinter: init at 5.2.2
+Date: Wed, 03 Apr 2024 16:58:58 +0000
+Message-ID: <301295.patch.4a70edddd55a@nixpkgs.nixlore.dev>
+In-Reply-To: <301295@nixpkgs.nixlore.dev>
+References: <301295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301295/commits/4a70edddd55acd3695725c778d79237db56e0241
 X-GitHub-Login: nktrjsk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding new package for Python library "CustomTkinter", link to homepage: https://customtkinter.tomschimansky.com/
-The package won't compile, help needed
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/customtkinter/default.nix  | 42 +++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/customtkinter/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301295
-base-commit: 4dabe982b13632454d32709cc02e96bbdf6d3406
+diff --git a/pkgs/development/python-modules/customtkinter/default.nix b/pkgs/development/python-modules/customtkinter/default.nix
+new file mode 100644
+index 000000000000..23814473f01f
+--- /dev/null
++++ b/pkgs/development/python-modules/customtkinter/default.nix
+@@ -0,0 +1,42 @@
++with import <nixpkgs> {};
++# { lib
++# , buildPythonPackage
++# , fetchFromGithub
++# , pythonOlder
++# , darkdetect
++# , typing-extensions
++# , packaging
++# }:
++
++python3.pkgs.buildPythonPackage rec {
++  pname = "customtkinter";
++  version = "5.2.2";
++  format = "build";
++
++  disabled = python3.pkgs.pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "TomSchimansky";
++    repo = "CustomTkinter";
++    rev = "v" + version;
++    hash = "sha256-1g2wdXbUv5xNnpflFLXvU39s16kmwvuegKWd91E3qm4=";
++  };
++
++  propagatedBuildInputs = with python311Packages; [
++    darkdetect
++    typing-extensions
++    packaging
++  ];
++
++  pythonImportsCheck = [
++    "customtkinter"
++  ];
++
++  meta = with lib; {
++    description = "A modern and customizable python UI-library based on Tkinter: https://customtkinter.tomschimansky.com";
++    homepage = "https://customtkinter.tomschimansky.com/";
++    changelog = "https://github.com/TomSchimansky/CustomTkinter/blob/master/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ nktrjsk ];
++  };
++}
+\ No newline at end of file

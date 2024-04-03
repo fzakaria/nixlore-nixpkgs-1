@@ -1,114 +1,112 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] atf: init at 0.21-unstable-2021-09-01
-Date: Wed, 03 Apr 2024 21:10:58 +0000
-Message-ID: <301354.patch.0b0685ab4be2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] lutok: init at 0.4
+Date: Wed, 03 Apr 2024 21:10:59 +0000
+Message-ID: <301354.patch.7709e10c5f70@nixpkgs.nixlore.dev>
 In-Reply-To: <301354@nixpkgs.nixlore.dev>
 References: <301354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354/commits/0b0685ab4be2ac483bfe5715702d5101aaef13bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354/commits/7709e10c5f70d45cb4929aec92c0755470418738
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/at/atf/package.nix | 89 +++++++++++++++++++++++++++++++++
- 1 file changed, 89 insertions(+)
- create mode 100644 pkgs/by-name/at/atf/package.nix
+ pkgs/by-name/lu/lutok/package.nix | 87 +++++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lutok/package.nix
 
-diff --git a/pkgs/by-name/at/atf/package.nix b/pkgs/by-name/at/atf/package.nix
+diff --git a/pkgs/by-name/lu/lutok/package.nix b/pkgs/by-name/lu/lutok/package.nix
 new file mode 100644
-index 000000000000..a9810826dc89
+index 000000000000..a09724b5348f
 --- /dev/null
-+++ b/pkgs/by-name/at/atf/package.nix
-@@ -0,0 +1,89 @@
++++ b/pkgs/by-name/lu/lutok/package.nix
+@@ -0,0 +1,87 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  fetchpatch,
++  atf,
 +  autoreconfHook,
 +  kyua,
++  lua,
 +  pkg-config,
 +  gitUpdater,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "atf";
-+  version = "0.21-unstable-2021-09-01"; # Match the commit used in FreeBSD’s port.
++lib.fix (
++  drv:
++  let
++    # Avoid infinite recursions:
++    # - Lutok depends on ATF and Kyua for testing; but
++    # - ATF depends on Kyua for testing, and Kyua depends on Lutok as a build input.
++    # To break the cycle (ATF -> Kyua -> Lutok -> ATF and Kyua):
++    # - Build ATF without testing (avoiding the Kyua dependency); and
++    # - Build Kyua against a version of Lutok without testing (also avoiding the ATF and Kyua dependencies).
++    atf' = atf.overrideAttrs (_: {
++      doInstallCheck = false;
++    });
++    kyua' =
++      (kyua.override {
++        lutok = drv.overrideAttrs (_: {
++          doCheck = false;
++        });
++      }).overrideAttrs
++        (_: {
++          # Assume Kyua’s install check phase will run when Kyua is built. Don’t run it again
++          # while building Lutok because it can take four to five minutes to run.
++          doInstallCheck = false;
++        });
++  in
++  stdenv.mkDerivation (finalAttrs: {
++    pname = "lutok";
++    version = "0.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "freebsd";
-+    repo = "atf";
-+    rev = "55c21b2c5fb189bbdfccb2b297bfa89236502542";
-+    hash = "sha256-u0YBPcoIBvqBVaytaO9feBaRnQygtzEPGJV0ItI1Vco=";
-+  };
++    outputs = [
++      "out"
++      "dev"
++    ];
 +
-+  patches = [
-+    # Fixes use after free that causes failures in Kyua’s test suite.
-+    # https://github.com/freebsd/atf/pull/57
-+    # https://github.com/freebsd/kyua/issues/223
-+    (fetchpatch {
-+      name = "fix-use-after-free.patch";
-+      url = "https://github.com/freebsd/atf/commit/fb22f3837bcfdce5ce8b3c0e18af131bb6902a02.patch";
-+      hash = "sha256-p4L3sxSYfMSzwKrUDlEZpoJydbaK3Hcbvn90KlPHkic=";
-+    })
-+  ];
++    src = fetchFromGitHub {
++      owner = "freebsd";
++      repo = "lutok";
++      rev = "lutok-${finalAttrs.version}";
++      hash = "sha256-awAFxx9q8dZ6JO1/mShjhJnOPTLn1wCT4VrB4rlgWyg=";
++    };
 +
-+  postPatch =
-+    lib.optionalString finalAttrs.doInstallCheck ''
-+      # https://github.com/freebsd/atf/issues/61
-+      substituteInPlace atf-c/check_test.c \
-+        --replace-fail 'ATF_TP_ADD_TC(tp, build_cpp)' ""
-+      substituteInPlace atf-c++/check_test.cpp \
-+        --replace-fail 'ATF_ADD_TEST_CASE(tcs, build_cpp);' ""
-+      # Can’t find `c_helpers` in the work folder.
-+      substituteInPlace test-programs/Kyuafile \
-+        --replace-fail 'atf_test_program{name="srcdir_test"}' ""
-+    ''
-+    # These tests fail on Darwin.
-+    + lib.optionalString (finalAttrs.doInstallCheck && stdenv.isDarwin) ''
-+      substituteInPlace atf-c/detail/process_test.c \
-+        --replace-fail 'ATF_TP_ADD_TC(tp, status_coredump);' ""
-+    ''
-+    # This test fails on Linux.
-+    + lib.optionalString (finalAttrs.doInstallCheck && stdenv.isLinux) ''
-+      substituteInPlace atf-c/detail/fs_test.c \
-+        --replace-fail 'ATF_TP_ADD_TC(tp, eaccess);' ""
-+    '';
++    strictDeps = true;
 +
-+  strictDeps = true;
++    propagatedBuildInputs = [ lua ];
 +
-+  nativeBuildInputs = [ autoreconfHook ];
++    nativeBuildInputs = [
++      atf'
++      autoreconfHook
++      pkg-config
++    ];
 +
-+  enableParallelBuilding = true;
++    enableParallelBuilding = true;
 +
-+  makeFlags = [
-+    # ATF isn’t compatible with C++17, which is the default on current clang and GCC.
-+    "CXXFLAGS=-std=c++11"
-+  ];
++    makeFlags = [
++      # Lutok isn’t compatible with C++17, which is the default on current clang and GCC.
++      "CXXFLAGS=-std=c++11"
++    ];
 +
-+  doInstallCheck = true;
++    doCheck = true;
 +
-+  nativeInstallCheckInputs = [ kyua ];
++    checkInputs = [ atf' ];
++    nativeCheckInputs = [ kyua' ];
 +
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+    HOME=$TMPDIR PATH=$out/bin:$PATH kyua test
-+    runHook postInstallCheck
-+  '';
++    passthru.updateScript = gitUpdater { rev-prefix = "lutok-"; };
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "atf-"; };
++    __structuredAttrs = true;
 +
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Libraries to write tests in C, C++, and shell";
-+    homepage = "https://github.com/freebsd/atf/";
-+    license = lib.licenses.bsd3;
-+    mainProgram = "atf-sh";
-+    maintainers = with lib.maintainers; [ reckenrode ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
++    meta = {
++      description = "Libraries to write tests in C, C++, and shell";
++      homepage = "https://github.com/freebsd/lutok/";
++      license = lib.licenses.bsd3;
++      maintainers = with lib.maintainers; [ reckenrode ];
++      platforms = lib.platforms.unix;
++    };
++  })
++)

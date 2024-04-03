@@ -1,15 +1,17 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nzbget: add buffer overflow patch
-Date: Wed, 03 Apr 2024 08:03:11 +0000
-Message-ID: <298476.c2033834124@nixpkgs.nixlore.dev>
-In-Reply-To: <298476@nixpkgs.nixlore.dev>
-References: <298476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo,clippy,rustc,rustfmt: 1.76.0 -> 1.77.1
+Date: Wed, 03 Apr 2024 13:30:33 +0000
+Message-ID: <298340.r1976827004@nixpkgs.nixlore.dev>
+In-Reply-To: <298340@nixpkgs.nixlore.dev>
+References: <298340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298476#issuecomment-2033834124
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298340#pullrequestreview-1976827004
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :slightly_smiling_face:
+Approved.
+
+Reviewed-by: phaer <phaer@users.noreply.github.com>

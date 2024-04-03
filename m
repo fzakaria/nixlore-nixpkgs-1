@@ -1,39 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.publicsuffixlist: 0.10.0.20240328 -> 0.10.0.20240403
-Date: Wed, 03 Apr 2024 07:13:09 +0000
-Message-ID: <301165.patch.608eb37e511a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.publicsuffixlist: use nixfmt
+Date: Wed, 03 Apr 2024 07:13:10 +0000
+Message-ID: <301165.patch.e2bbbbf00735@nixpkgs.nixlore.dev>
 In-Reply-To: <301165@nixpkgs.nixlore.dev>
 References: <301165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301165/commits/608eb37e511a54ae8ab04e4db2e0eb6a343b89cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301165/commits/e2bbbbf00735566a57d915d87d1afd874a8413a6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../publicsuffixlist/default.nix              | 41 +++++++------------
+ 1 file changed, 15 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 9d53ed241ce4..349b9d5cade4 100644
+index 349b9d5cade4..d30f8f1bca69 100644
 --- a/pkgs/development/python-modules/publicsuffixlist/default.nix
 +++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -10,14 +10,14 @@
+@@ -1,11 +1,12 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, pandoc
+-, pytestCheckHook
+-, pythonOlder
+-, requests
+-, setuptools
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  pandoc,
++  pytestCheckHook,
++  pythonOlder,
++  requests,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "publicsuffixlist";
--  version = "0.10.0.20240328";
-+  version = "0.10.0.20240403";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-XArawQzC9J5ShtgCG02qf8RRxNTKJMn8aiclG+4CUKY=";
-+    hash = "sha256-DQgjgr35l5I33BWLaOQTUnQpFhBMXUB0Jx4jQXbeBZU=";
+@@ -20,30 +21,18 @@ buildPythonPackage rec {
+     hash = "sha256-DQgjgr35l5I33BWLaOQTUnQpFhBMXUB0Jx4jQXbeBZU=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   passthru.optional-dependencies = {
+-    update = [
+-      requests
+-    ];
+-    readme = [
+-      pandoc
+-    ];
++    update = [ requests ];
++    readme = [ pandoc ];
+   };
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  pythonImportsCheck = [
+-    "publicsuffixlist"
+-  ];
++  pythonImportsCheck = [ "publicsuffixlist" ];
+ 
+-  pytestFlagsArray = [
+-    "publicsuffixlist/test.py"
+-  ];
++  pytestFlagsArray = [ "publicsuffixlist/test.py" ];
+ 
+   meta = with lib; {
+     description = "Public Suffix List parser implementation";

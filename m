@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voidmap: init at 1.1.5-unstable-2023-09-13
-Date: Wed, 03 Apr 2024 12:17:04 +0000
-Message-ID: <300804.rc1549620181@nixpkgs.nixlore.dev>
-In-Reply-To: <300804@nixpkgs.nixlore.dev>
-References: <300804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parquet-tools: 0.2.14 -> 0.2.16
+Date: Wed, 03 Apr 2024 12:20:38 +0000
+Message-ID: <301034.c2034433799@nixpkgs.nixlore.dev>
+In-Reply-To: <301034@nixpkgs.nixlore.dev>
+References: <301034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300804#discussion_r1549620181
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301034#issuecomment-2034433799
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/voidmap/default.nix b/pkgs/applications/misc/voidmap/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "void";
-> +  version = "1.1.5-unstable-2023-09-13";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "void-rs";
-> +    repo = pname;
-
-```suggestion
-    repo = "void";
-```
+Thanks, updated! Now also with less disabled tests!

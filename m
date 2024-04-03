@@ -1,32 +1,17 @@
-From: "Vilsol" <Vilsol@users.noreply.github.com>
+From: "romatthe" <romatthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui_beta: 8.10.28-11 -> 8.10.28-21 + refactor
-Date: Tue, 02 Apr 2024 22:19:54 +0000
-Message-ID: <295926.c2033198434@nixpkgs.nixlore.dev>
-In-Reply-To: <295926@nixpkgs.nixlore.dev>
-References: <295926@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `linuxKernel.packages.linux_6_8.vhba`
+Date: Wed, 03 Apr 2024 00:55:22 +0000
+Message-ID: <295717.c2033352848@nixpkgs.nixlore.dev>
+In-Reply-To: <295717@nixpkgs.nixlore.dev>
+References: <295717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295926#issuecomment-2033198434
-X-GitHub-Login: Vilsol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295717#issuecomment-2033352848
+X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~@savannidgerinel I have a suspicion that the keyring helper still is used somewhere, as I am failing to build this beta release:~~
-```
-error: builder for '/nix/store/lbjn1mf9b2zav6299bd7swlvfw1cwzjw-ensure-all-wrappers-paths-exist.drv' failed with exit code 1;
-       last 4 log lines:
-       > Checking that Nix store paths of all wrapped programs exist... FAIL
-       > The path /nix/store/wmdwmcqs9hszjhaqkx5y5m9aapdkavsa-1password-8.10.28-21.BETA/share/1password/1Password-KeyringHelper does not exist!
-       > Please, check the value of `security.wrappers."1Password-KeyringHelper".source`.
-```
+Having this issue as well. I'm on the latest kernel on `23.11` (6.8.1). The VHBA module fails to build. The module update has landed in unstable but hasn't been backported to `23.11` yet. Since I need CDEmu for now, I'm forced to stick to 6.7 at the moment.
 
-My mistake. I am using programs from stable and the package from unstable. How can I solve this?
-
-```nix
-programs._1password-gui = {
-  enable = true;
-  package = unstable._1password-gui-beta.override {polkitPolicyOwners = ["vilsol"];};
-  polkitPolicyOwners = ["vilsol"];
-};
-```
+Not the end of the world, but slightly annoying that some kernel modules on stable are broken right now.

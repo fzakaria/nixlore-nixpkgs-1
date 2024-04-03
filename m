@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miriway: unstable-2024-03-15 -> unstable-2024-04-02
-Date: Wed, 03 Apr 2024 14:04:04 +0000
-Message-ID: <301056.merged.1712153044@nixpkgs.nixlore.dev>
-In-Reply-To: <301056@nixpkgs.nixlore.dev>
-References: <301056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mumble: Add Yuchen He as package maintainer
+Date: Wed, 03 Apr 2024 14:06:17 +0000
+Message-ID: <301213.c2034720304@nixpkgs.nixlore.dev>
+In-Reply-To: <301213@nixpkgs.nixlore.dev>
+References: <301213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301056
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301213#issuecomment-2034720304
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7625b48249a667a168bd21d5980aa1a8a574cf65.
+> The suggestion concerns the commit message, not the title of the PR.
+
+Right, please change the commit message.

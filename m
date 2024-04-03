@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
-Date: Wed, 03 Apr 2024 20:17:19 +0000
-Message-ID: <299812.c2035503325@nixpkgs.nixlore.dev>
-In-Reply-To: <299812@nixpkgs.nixlore.dev>
-References: <299812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] signal-desktop: 7.2.1 -> 7.3.1, signal-desktop (aarch64): 6.46.0 -> 7.3.0
+Date: Wed, 03 Apr 2024 20:35:10 +0000
+Message-ID: <300005.r1977918024@nixpkgs.nixlore.dev>
+In-Reply-To: <300005@nixpkgs.nixlore.dev>
+References: <300005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#issuecomment-2035503325
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300005#pullrequestreview-1977918024
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/would-it-be-feasible-to-make-dbus-broker-the-default-dbus-implementation/41760/19
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

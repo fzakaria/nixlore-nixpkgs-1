@@ -1,17 +1,28 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] rocmPackages: extend ISA compatibility
-Date: Wed, 03 Apr 2024 05:28:00 +0000
-Message-ID: <298388.c2033558931@nixpkgs.nixlore.dev>
-In-Reply-To: <298388@nixpkgs.nixlore.dev>
-References: <298388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: 0.7.4 -> 0.7.6
+Date: Wed, 03 Apr 2024 07:32:55 +0000
+Message-ID: <298295.c2033767908@nixpkgs.nixlore.dev>
+In-Reply-To: <298295@nixpkgs.nixlore.dev>
+References: <298295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298388#issuecomment-2033558931
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298295#issuecomment-2033767908
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are some dynamic checks in rocprim (at least in 5.5 and later). I added [a patch](https://salsa.debian.org/rocm-team/rocprim/-/blob/debian/5.7.1-2/debian/patches/arch-conversion-macro.patch) to allow users to opt-in at compile time to treating gfx1031 through gfx1036 as gfx1030; and gfx902, gfx909, and gfx90c as gfx900.
+(heavily scope-reduced review)
 
-Patch has been included. Thanks for the catch!
+Result of `nixpkgs-review pr 298295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- audacious
+- libopenmpt
+- libopenmpt.bin (libopenmpt.bin.bin ,libopenmpt.bin.dev)
+- libopenmpt.dev (libopenmpt.dev.bin ,libopenmpt.dev.dev)
+
+---
+
+Works fine. Darwin also builds, after fixing https://github.com/NixOS/nixpkgs/pull/299321#issuecomment-2033740630 .

@@ -1,15 +1,15 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "LDprg" <LDprg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.1242 -> 1.1.1248
-Date: Wed, 03 Apr 2024 04:10:51 +0000
-Message-ID: <300040.c2033493940@nixpkgs.nixlore.dev>
-In-Reply-To: <300040@nixpkgs.nixlore.dev>
-References: <300040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus: Switch default implementation to broker
+Date: Wed, 03 Apr 2024 04:19:03 +0000
+Message-ID: <299812.c2033502129@nixpkgs.nixlore.dev>
+In-Reply-To: <299812@nixpkgs.nixlore.dev>
+References: <299812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300040#issuecomment-2033493940
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299812#issuecomment-2033502129
+X-GitHub-Login: LDprg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I'll merge this, there's an actual fix in #299646 but that doesn't conflict with the update
+I am going to rebase correctly a bit later. The changes will be split up in 2 commits (one changing the default implementation and one for adding dbus tools to dbus-broker).

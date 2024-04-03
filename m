@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tests/installer: spring cleaning
-Date: Wed, 03 Apr 2024 13:35:55 +0000
-Message-ID: <300757.rc1549763994@nixpkgs.nixlore.dev>
-In-Reply-To: <300757.patch.15d95c7b7451@nixpkgs.nixlore.dev>
-References: <300757@nixpkgs.nixlore.dev> <300757.patch.15d95c7b7451@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 13:37:27 +0000
+Message-ID: <300757.rc1549767033@nixpkgs.nixlore.dev>
+In-Reply-To: <300757.rc1549763994@nixpkgs.nixlore.dev>
+References: <300757@nixpkgs.nixlore.dev> <300757.rc1549763994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300757#discussion_r1549763994
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300757#discussion_r1549767033
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        ${if cfg.useBootLoader then
 > +        ${if cfg.useBootLoader && cfg.useDefaultFilesystems then
 
-Why is it necessary?
+Because `systemImage` doesn't even eval with a `none` partition layout and an UEFI bootloader enabled.

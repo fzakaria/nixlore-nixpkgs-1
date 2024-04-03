@@ -1,35 +1,30 @@
 From: "0Supa" <supa.codes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] maintainers: add supa
-Date: Wed, 03 Apr 2024 17:18:13 +0000
-Message-ID: <301301.patch.279ba486a7f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] chatterino2: add supa as maintainer
+Date: Wed, 03 Apr 2024 17:18:14 +0000
+Message-ID: <301301.patch.756672d10647@nixpkgs.nixlore.dev>
 In-Reply-To: <301301@nixpkgs.nixlore.dev>
 References: <301301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301301/commits/279ba486a7f09f55d74e5748d649e4e56793d44c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301301/commits/756672d106479410e71e8f8db16f34d9d4804f71
 X-GitHub-Login: Julia-Roman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../networking/instant-messengers/chatterino2/default.nix       | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9f5eedb646c1..7c9fa817b58d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19061,6 +19061,12 @@
-     githubId = 1939855;
-     name = "Kimmo Suominen";
+diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+index cb5ec32d8421..8ad75c483737 100644
+--- a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
++++ b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+@@ -33,6 +33,6 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/Chatterino/chatterino2/blob/master/CHANGELOG.md";
+     license = licenses.mit;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ rexim ];
++    maintainers = with maintainers; [ rexim supa ];
    };
-+  supa = {
-+    email = "supa.codes@gmail.com";
-+    github = "0Supa";
-+    githubId = 36031171;
-+    name = "Supa";
-+  };
-   superbo = {
-     email = "supernbo@gmail.com";
-     github = "SuperBo";
+ }

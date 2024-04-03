@@ -1,95 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Pacakges.holidays: use nixfmt
-Date: Wed, 03 Apr 2024 15:29:52 +0000
-Message-ID: <301269.patch.9ddf34110a1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python311Packages.lingva: use nixfmt
+Date: Wed, 03 Apr 2024 15:29:53 +0000
+Message-ID: <301269.patch.f324f30d7c61@nixpkgs.nixlore.dev>
 In-Reply-To: <301269@nixpkgs.nixlore.dev>
 References: <301269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301269/commits/9ddf34110a1f0f32a2cf7991816825c4c3db6845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301269/commits/f324f30d7c618992da2d72009ef09bed6b2f85d7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/holidays/default.nix       | 50 +++++++------------
- 1 file changed, 18 insertions(+), 32 deletions(-)
+ .../python-modules/lingva/default.nix         | 31 ++++++++-----------
+ 1 file changed, 13 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
-index aa3734fb85d5..d194a28123f8 100644
---- a/pkgs/development/python-modules/holidays/default.nix
-+++ b/pkgs/development/python-modules/holidays/default.nix
-@@ -1,22 +1,15 @@
+diff --git a/pkgs/development/python-modules/lingva/default.nix b/pkgs/development/python-modules/lingva/default.nix
+index 85a20870a3b3..95bd168c39d0 100644
+--- a/pkgs/development/python-modules/lingva/default.nix
++++ b/pkgs/development/python-modules/lingva/default.nix
+@@ -1,12 +1,13 @@
 -{ lib
 -, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--
--# build-system
--, setuptools
--
--# l10n
--, polib
--, lingva
 -, chameleon
--
--# dependencies
--, python-dateutil
--
--# tests
--, importlib-metadata
+-, click
+-, fetchFromGitHub
+-, polib
 -, pytestCheckHook
+-, pythonOlder
+-, setuptools
 +{
 +  lib,
 +  buildPythonPackage,
 +  chameleon,
++  click,
 +  fetchFromGitHub,
-+  importlib-metadata,
-+  lingva,
 +  polib,
 +  pytestCheckHook,
-+  python-dateutil,
 +  pythonOlder,
 +  setuptools,
  }:
  
  buildPythonPackage rec {
-@@ -52,9 +45,7 @@ buildPythonPackage rec {
-     ./scripts/l10n/generate_mo_files.py
-   '';
+@@ -23,9 +24,7 @@ buildPythonPackage rec {
+     hash = "sha256-kr64L/DtEWZu9z2p90QJHnb/6LygwZgxE+rARbo0NYI=";
+   };
  
--  dependencies = [
--    python-dateutil
+-  build-system = [
+-    setuptools
 -  ];
-+  dependencies = [ python-dateutil ];
++  build-system = [ setuptools ];
  
-   doCheck = false;
- 
-@@ -64,21 +55,16 @@ buildPythonPackage rec {
-     pytestCheckHook
+   dependencies = [
+     chameleon
+@@ -33,13 +32,9 @@ buildPythonPackage rec {
+     polib
    ];
  
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
 -  pythonImportsCheck = [
--    "holidays"
+-    "lingva"
 -  ];
--
--  disabledTests = [
--    # Failure starting with 0.24
--    "test_l10n"
--  ];
-+  pythonImportsCheck = [ "holidays" ];
++  pythonImportsCheck = [ "lingva" ];
  
    meta = with lib; {
-     description = "Generate and work with holidays in Python";
-     homepage = "https://github.com/vacanza/python-holidays";
-     changelog = "https://github.com/vacanza/python-holidays/releases/tag/v${version}";
-     license = licenses.mit;
--    maintainers = with maintainers; [ fab jluttine ];
-+    maintainers = with maintainers; [
-+      fab
-+      jluttine
-+    ];
-   };
- }
--
+     description = "Module with tools to extract translatable texts from your code";

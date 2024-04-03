@@ -1,15 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuclei: 3.2.2 -> 3.2.3
-Date: Wed, 03 Apr 2024 23:39:50 +0000
-Message-ID: <301368.merged.1712187590@nixpkgs.nixlore.dev>
-In-Reply-To: <301368@nixpkgs.nixlore.dev>
-References: <301368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] replaceVars: init
+Date: Wed, 03 Apr 2024 23:41:06 +0000
+Message-ID: <301350.rc1550648649@nixpkgs.nixlore.dev>
+In-Reply-To: <301350.r1978299520@nixpkgs.nixlore.dev>
+References: <301350@nixpkgs.nixlore.dev> <301350.r1978299520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301368
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1550648649
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83d527a81a5e26b70f1ad87af94f129489539c81.
+> diff --git a/pkgs/build-support/substitute/substitute-attrs.nix b/pkgs/build-support/substitute/substitute-attrs.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  { substituteAttrs }:
+> +
+> +  substituteAttrs ./greeting.txt { world = "hello"; }
+> +  ```
+> +
+> +  See ../../test/substitute for tests
+> +*/
+> +srcOrAttrs: attrs:
+
+why two arguments rather than just an attribute set?
+
+```nix
+substituteAttrs { src = ./the/source; subAttrs = { a = xxx; b = zzz; }; };
+```

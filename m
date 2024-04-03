@@ -1,27 +1,23 @@
 From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rocmPackages_5.mivisionx: fix build
-Date: Wed, 03 Apr 2024 22:38:27 +0000
-Message-ID: <300257.c2035726288@nixpkgs.nixlore.dev>
-In-Reply-To: <300257@nixpkgs.nixlore.dev>
-References: <300257@nixpkgs.nixlore.dev>
+Date: Wed, 03 Apr 2024 22:39:24 +0000
+Message-ID: <300257.rc1550606149@nixpkgs.nixlore.dev>
+In-Reply-To: <300257.rc1549577917@nixpkgs.nixlore.dev>
+References: <300257@nixpkgs.nixlore.dev> <300257.rc1549577917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300257#issuecomment-2035726288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300257#discussion_r1550606149
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/rocm-modules/5/default.nix b/pkgs/development/rocm-modules/5/default.nix
+> @@ -318,6 +318,8 @@ in rec {
+>          rev = "640d7ee1917fcd3b6a5271aa6cf4576bccc7c5fb";
+>          sha256 = "sha256-T52whJ7nZi8jerJaZtYInC2YDN0QM+9tUDqiNr6IsNY=";
+>        };
+> +
+> +      patches = [ ./0001-Compile-transupp.c-as-part-of-the-library.patch ];
 
-  3 packages marked as broken and skipped:
-
-- rocmPackages.mivisionx
-- rocmPackages.mivisionx-cpu
-- rocmPackages.mivisionx-hip
-
-  3 packages built:
-
-- rocmPackages_5.mivisionx (rocmPackages_5.mivisionx-hip)
-- rocmPackages_5.mivisionx-cpu
-- rocmPackages_5.mivisionx-opencl
+i added a clarifying comment.

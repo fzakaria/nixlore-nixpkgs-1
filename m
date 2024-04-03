@@ -1,19 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nix-format-unstable build can fail on GH checks
-Date: Wed, 03 Apr 2024 17:45:46 +0000
-Message-ID: <301268.c2035214457@nixpkgs.nixlore.dev>
-In-Reply-To: <301268@nixpkgs.nixlore.dev>
-References: <301268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozillavpn: add qtwayland to build inputs
+Date: Wed, 03 Apr 2024 17:51:33 +0000
+Message-ID: <301290.r1977566372@nixpkgs.nixlore.dev>
+In-Reply-To: <301290@nixpkgs.nixlore.dev>
+References: <301290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301268#issuecomment-2035214457
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301290#pullrequestreview-1977566372
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > how about disabling the test in the meantime?
-> 
-> Takes the same number of LOC to set NIX_PATH 😆
+Approved.
 
-revert takes 2 clicks.
+I’m not opposed, although it would be better to address this for all Qt apps at once rather than piecemeal:
+
+- #269674
+
+Reviewed-by: andersk <andersk@users.noreply.github.com>

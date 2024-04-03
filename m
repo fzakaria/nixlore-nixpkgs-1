@@ -1,35 +1,31 @@
 From: "Anders Sildnes" <andsild@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers list: remove myself (andsild)
-Date: Wed, 03 Apr 2024 14:07:49 +0000
-Message-ID: <301248.patch.a6fb3940c71c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] maintainers: remove myself (andsild)
+Date: Wed, 03 Apr 2024 14:07:50 +0000
+Message-ID: <301248.patch.1369134c6ea2@nixpkgs.nixlore.dev>
 In-Reply-To: <301248@nixpkgs.nixlore.dev>
 References: <301248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301248/commits/a6fb3940c71c453de5a103f95cb18cd3b031a395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301248/commits/1369134c6ea24d3bba75ed6b9200f23c2fcf33ad
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/tools/vim-vint/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9f5eedb646c1..e760f9a9d006 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1237,12 +1237,6 @@
-     githubId = 29887;
-     name = "Andrew Smith";
+diff --git a/pkgs/development/tools/vim-vint/default.nix b/pkgs/development/tools/vim-vint/default.nix
+index d5f37bdb2bbc..6d377b00db39 100644
+--- a/pkgs/development/tools/vim-vint/default.nix
++++ b/pkgs/development/tools/vim-vint/default.nix
+@@ -28,7 +28,7 @@ buildPythonApplication rec {
+     homepage = "https://github.com/Kuniwak/vint";
+     license = licenses.mit;
+     mainProgram = "vint";
+-    maintainers = with maintainers; [ andsild ];
++    maintainers = with maintainers; [ ];
+     platforms = platforms.all;
    };
--  andsild = {
--    email = "andsild@gmail.com";
--    github = "andsild";
--    githubId = 3808928;
--    name = "Anders Sildnes";
--  };
-   andys8 = {
-     github = "andys8";
-     githubId = 13085980;
+ }

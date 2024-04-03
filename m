@@ -1,81 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raycast: add passthru.updateScript
-Date: Wed, 03 Apr 2024 17:09:07 +0000
-Message-ID: <301297.patch.36cac1a5f094@nixpkgs.nixlore.dev>
-In-Reply-To: <301297@nixpkgs.nixlore.dev>
-References: <301297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/gnome-remote-desktop:_add_package_to_envi?= =?utf-8?q?ronment.systemPackages=E2=80=A6?=
+Date: Wed, 03 Apr 2024 17:09:28 +0000
+Message-ID: <301246.merged.1712164168@nixpkgs.nixlore.dev>
+In-Reply-To: <301246@nixpkgs.nixlore.dev>
+References: <301246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301297/commits/36cac1a5f09457ce7c52c24bfe1dd96f962950ad
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301246
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/raycast/default.nix | 17 +++++++++++++++++
- pkgs/os-specific/darwin/raycast/update.sh   | 20 --------------------
- 2 files changed, 17 insertions(+), 20 deletions(-)
- delete mode 100755 pkgs/os-specific/darwin/raycast/update.sh
-
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index 59c60b320f68..e9d75a5ad144 100644
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -1,6 +1,10 @@
- { lib
- , stdenvNoCC
- , fetchurl
-+, writeShellApplication
-+, curl
-+, jq
-+, common-updater-scripts
- , undmg
- }:
- 
-@@ -32,6 +36,19 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru = {
-+    updateScript = writeShellApplication {
-+      name = "raycast-update-script";
-+      runtimeInputs = [ curl jq common-updater-scripts ];
-+      text = ''
-+        set -eo pipefail
-+        url=$(curl --silent "https://releases.raycast.com/releases/latest?build=universal")
-+        version=$(echo "$url" | jq -r '.version')
-+        update-source-version raycast "$version" --file=./pkgs/os-specific/darwin/raycast/default.nix
-+      '';
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Control your tools with a few keystrokes";
-     homepage = "https://raycast.app/";
-diff --git a/pkgs/os-specific/darwin/raycast/update.sh b/pkgs/os-specific/darwin/raycast/update.sh
-deleted file mode 100755
-index e33f8421597d..000000000000
---- a/pkgs/os-specific/darwin/raycast/update.sh
-+++ /dev/null
-@@ -1,20 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -I nixpkgs=../../../../. -i bash -p common-updater-scripts jq
--
--set -eo pipefail
--
--new_version=$(curl --silent https://releases.raycast.com/releases/latest?build=universal | jq -r '.version')
--old_version=$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./default.nix)
--
--if [[ $new_version == $old_version ]]; then
--    echo "Already up to date."
--    exit 0
--else
--    echo "raycast: $old_version -> $new_version"
--    sed -Ei.bak '/ *version = "/s/".+"/"'"$new_version"'"/' ./default.nix
--    rm ./default.nix.bak
--fi
--
--hash=$(nix --extra-experimental-features nix-command store prefetch-file --json --hash-type sha256 "https://releases.raycast.com/releases/$new_version/download?build=universal" | jq -r '.hash')
--sed -Ei.bak '/ *hash = /{N;N; s@("sha256-)[^;"]+@"'"$hash"'@}' ./default.nix
--rm ./default.nix.bak
+Merged into gnome-46 as 3923e7dfbde62ca3d9ee5169c2f3ffeceafa2761.

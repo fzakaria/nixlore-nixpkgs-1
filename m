@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 1.24.0 -> 1.25.0
-Date: Wed, 03 Apr 2024 12:30:11 +0000
-Message-ID: <301224.patch.bb75773397e9@nixpkgs.nixlore.dev>
-In-Reply-To: <301224@nixpkgs.nixlore.dev>
-References: <301224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nextcloud-client: 3.12.2 -> 3.12.3
+Date: Wed, 03 Apr 2024 12:33:45 +0000
+Message-ID: <301225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301224/commits/bb75773397e9c9a289f57a7c618ca05dd2b324c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301225
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goreleaser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #301061.
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index da0445730f0f..b405df915908 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -9,16 +9,16 @@
- }:
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "1.24.0";
-+  version = "1.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-oC35g9F9tsbpoccfh1bgLHveW4xAQ3cMnvdYiGoI8Ys=";
-+    hash = "sha256-1GQOnDwQkzoyLPehog32uwg6h2swBcbvxmZENaVaLCI=";
-   };
- 
--  vendorHash = "sha256-5M2OkmjQJM+n5Hr4nRGSFWSmNAj5vXJp/3aw6ppOXoI=";
-+  vendorHash = "sha256-vI/S4QtN72tmBVZ2PPcavotJBkl+bdXO9OFqlOGw1J8=";
- 
-   ldflags =
-     [ "-s" "-w" "-X main.version=${version}" "-X main.builtBy=nixpkgs" ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301225
+base-commit: 4d56ff08cf00686829f188d7fcc2f0ad4908c5bd

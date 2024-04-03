@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 3.12.2 -> 3.12.3
-Date: Wed, 03 Apr 2024 11:52:24 +0000
-Message-ID: <301061.merged.1712145144@nixpkgs.nixlore.dev>
-In-Reply-To: <301061@nixpkgs.nixlore.dev>
-References: <301061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.whenever: 0.5.0 -> 0.5.1
+Date: Wed, 03 Apr 2024 11:53:28 +0000
+Message-ID: <301140.merged.1712145208@nixpkgs.nixlore.dev>
+In-Reply-To: <301140@nixpkgs.nixlore.dev>
+References: <301140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301061
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301140
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c85836aa488911ce53910224bf5d49c5e80a5404.
+Merged into master as fe815a0af7db416c8232db99ac51401ac8b6a408.

@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
-Date: Wed, 03 Apr 2024 06:08:33 +0000
-Message-ID: <300402.c2033633940@nixpkgs.nixlore.dev>
-In-Reply-To: <300402@nixpkgs.nixlore.dev>
-References: <300402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] curl: apply patches for CVE-2024-2398 and CVE-2024-2004
+Date: Wed, 03 Apr 2024 06:14:34 +0000
+Message-ID: <300199.merged.1712124874@nixpkgs.nixlore.dev>
+In-Reply-To: <300199@nixpkgs.nixlore.dev>
+References: <300199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#issuecomment-2033633940
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300199
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've marked this as ready for review. It adds new functionality and could be used as a base to clean up this package a bit. The three-wrapper-deep style of this set of packages was originally very complex (but also exists for a reason, since we need to monkeypatch the expected binary MD5s in Therapist and dfhack, as well as create a game runtime directory that is symlinked into the store with directories for user data). Suggestions and further work on improving the style are welcome.
+Merged into staging-23.11 as bfa218548d257a6e5fc947bb6aae1d35179f2b2d.

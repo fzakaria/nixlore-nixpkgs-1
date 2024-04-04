@@ -1,27 +1,27 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] crabfit: init at unstable-2023-08-02
-Date: Thu, 04 Apr 2024 17:00:43 +0000
-Message-ID: <300917.rc1552089191@nixpkgs.nixlore.dev>
-In-Reply-To: <300917.rc1552063365@nixpkgs.nixlore.dev>
-References: <300917@nixpkgs.nixlore.dev> <300917.rc1552063365@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 17:01:18 +0000
+Message-ID: <300917.rc1552090736@nixpkgs.nixlore.dev>
+In-Reply-To: <300917.rc1552057800@nixpkgs.nixlore.dev>
+References: <300917@nixpkgs.nixlore.dev> <300917.rc1552057800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300917#discussion_r1552089191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300917#discussion_r1552090736
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crabfit-api/package.nix b/pkgs/by-name/cr/crabfit-api/package.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/by-name/cr/crabfit-frontend/package.nix b/pkgs/by-name/cr/crabfit-frontend/package.nix
+> @@ -0,0 +1,109 @@
 > [...]
-> +  patches = [ ./01-listening-address.patch ];
 > +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "google-cloud-0.2.1" = "sha256-3/sUeAXnpxO6kzx5+R7ukvMCEM001VoEPP6HmaRihHE=";
-> +    };
-> +  };
+> +  sourceRoot = "source/frontend";
+> +
+> +  patches = [
+> +    ./01-localfont.patch
+> +    ./02-standalone-app.patch
+> +    ./03-frontend-url.patch
+> +  ];
 
-For Rust stuff, if you need to update an outputHashes, you need the lockfile locally.
+:+1: every patch should have an issue / PR to upstream.

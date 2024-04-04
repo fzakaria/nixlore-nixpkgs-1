@@ -1,36 +1,47 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] crabfit: init at unstable-2023-08-02
-Date: Thu, 04 Apr 2024 16:45:18 +0000
-Message-ID: <300917.rc1552063365@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 16:49:48 +0000
+Message-ID: <300917.rc1552068686@nixpkgs.nixlore.dev>
 In-Reply-To: <300917.patch.96659af19707@nixpkgs.nixlore.dev>
 References: <300917@nixpkgs.nixlore.dev> <300917.patch.96659af19707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300917#discussion_r1552063365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300917#discussion_r1552068686
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crabfit-api/package.nix b/pkgs/by-name/cr/crabfit-api/package.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/nixos/modules/services/web-apps/crabfit.nix b/nixos/modules/services/web-apps/crabfit.nix
+> @@ -0,0 +1,171 @@
 > [...]
-> +  patches = [ ./01-listening-address.patch ];
+> +            frontend_url = cfg.frontend.host;
+> +          };
+> +        '';
 > +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "google-cloud-0.2.1" = "sha256-3/sUeAXnpxO6kzx5+R7ukvMCEM001VoEPP6HmaRihHE=";
-> +    };
-> +  };
+> +        description = ''
+> +          The patched frontend, using the correct urls for the API and frontend.
+> +        '';
+> +      };
 
-I'm not too familiar with cargo/rust, but why does using the upstream lockfile not work here?
+Why are you splitting this out into two options instead of doing something like:
 ```suggestion
-  cargoLock = {
-    lockFile = ${src}/Cargo.lock;
-    outputHashes = {
-      "google-cloud-0.2.1" = "sha256-3/sUeAXnpxO6kzx5+R7ukvMCEM001VoEPP6HmaRihHE=";
-    };
-  };
+      package = mkOption {
+        type = package;
+        default = cfg.package.override {
+          api_url = "https://${cfg.api.host}";
+          frontend_url = cfg.frontend.host;
+        };
+
+        defaultText = literalExpression ''
+          cfg.package.override {
+            api_url = "https://''${cfg.api.host}";
+            frontend_url = cfg.frontend.host;
+          };
+        '';
+
+        description = ''
+          The patched frontend, using the correct urls for the API and frontend.
+        '';
+      };
 ```
-since upstream has one https://github.com/GRA0007/crab.fit/blob/main/api/Cargo.lock

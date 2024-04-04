@@ -1,24 +1,23 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vimPlugins.nvim-nio: init at 2024-04-02
-Date: Thu, 04 Apr 2024 05:41:02 +0000
-Message-ID: <301342.c2036230924@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 05:49:02 +0000
+Message-ID: <301342.c2036238843@nixpkgs.nixlore.dev>
 In-Reply-To: <301342@nixpkgs.nixlore.dev>
 References: <301342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301342#issuecomment-2036230924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301342#issuecomment-2036238843
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 301342` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  89 packages built:
+  81 packages built:
 
 - vimPlugins.ChatGPT-nvim
 - vimPlugins.SchemaStore-nvim
-- vimPlugins.barbecue-nvim
 - vimPlugins.chadtree
 - vimPlugins.citruszest-nvim
 - vimPlugins.cmp-fuzzy-buffer
@@ -32,11 +31,9 @@ Result of `nixpkgs-review pr 301342` run on x86_64-linux [1](https://github.com/
 - vimPlugins.flatten-nvim
 - vimPlugins.fuzzy-nvim
 - vimPlugins.gbprod-nord
-- vimPlugins.gitsigns-nvim
 - vimPlugins.harpoon2
 - vimPlugins.haskell-scope-highlighting-nvim
 - vimPlugins.haskell-snippets-nvim
-- vimPlugins.image-nvim
 - vimPlugins.inc-rename-nvim
 - vimPlugins.iron-nvim
 - vimPlugins.lazy-lsp-nvim
@@ -46,12 +43,10 @@ Result of `nixpkgs-review pr 301342` run on x86_64-linux [1](https://github.com/
 - vimPlugins.litee-calltree-nvim
 - vimPlugins.lsp-format-nvim
 - vimPlugins.lsp-zero-nvim
-- vimPlugins.luasnip
 - vimPlugins.mason-lspconfig-nvim
 - vimPlugins.mini-nvim
 - vimPlugins.multicursors-nvim
 - vimPlugins.neorg
-- vimPlugins.neotest
 - vimPlugins.neotest-java
 - vimPlugins.night-owl-nvim
 - vimPlugins.nlsp-settings-nvim
@@ -60,7 +55,6 @@ Result of `nixpkgs-review pr 301342` run on x86_64-linux [1](https://github.com/
 - vimPlugins.nvim-lspconfig
 - vimPlugins.nvim-navbuddy
 - vimPlugins.nvim-navic
-- vimPlugins.nvim-nio
 - vimPlugins.nvim-treesitter
 - vimPlugins.nvim-treesitter-parsers.cuda
 - vimPlugins.nvim-treesitter-parsers.dtd
@@ -82,7 +76,6 @@ Result of `nixpkgs-review pr 301342` run on x86_64-linux [1](https://github.com/
 - vimPlugins.orgmode
 - vimPlugins.playground
 - vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
 - vimPlugins.roslyn-nvim
 - vimPlugins.ssr
 - vimPlugins.telescope-cheat-nvim
@@ -91,7 +84,6 @@ Result of `nixpkgs-review pr 301342` run on x86_64-linux [1](https://github.com/
 - vimPlugins.telescope-fzf-writer-nvim
 - vimPlugins.telescope-fzy-native-nvim
 - vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
 - vimPlugins.telescope-symbols-nvim
 - vimPlugins.telescope-undo-nvim
 - vimPlugins.telescope-vim-bookmarks-nvim

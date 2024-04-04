@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crabfit: init at unstable-2023-08-02
-Date: Thu, 04 Apr 2024 17:03:10 +0000
-Message-ID: <300917.rc1552094244@nixpkgs.nixlore.dev>
-In-Reply-To: <300917.patch.96659af19707@nixpkgs.nixlore.dev>
-References: <300917@nixpkgs.nixlore.dev> <300917.patch.96659af19707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: add amf support
+Date: Thu, 04 Apr 2024 17:03:56 +0000
+Message-ID: <300764.c2037737132@nixpkgs.nixlore.dev>
+In-Reply-To: <300764@nixpkgs.nixlore.dev>
+References: <300764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300917#discussion_r1552094244
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300764#issuecomment-2037737132
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/crabfit-frontend/package.nix b/pkgs/by-name/cr/crabfit-frontend/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir $out
-> +    cp -R .next/* $out
-> +    cp -R public $out/standalone/
-> +    cp -R .next/static $out/standalone/.next
-> +
-> +    ln -s /var/cache/crabfit $out/standalone/.next/cache
-
-Interesting! This piece of knowledge should be encoded in a Nix derivation hook for Next projects IMHO at some point.
+@Svenum could you also publish that as a draft PR? That way others can pick it up in case you hit a wall you're not able to penetrate.

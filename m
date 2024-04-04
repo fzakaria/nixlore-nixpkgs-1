@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
-Date: Thu, 04 Apr 2024 09:35:42 +0000
-Message-ID: <300055.c2036682163@nixpkgs.nixlore.dev>
-In-Reply-To: <300055@nixpkgs.nixlore.dev>
-References: <300055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add buildDubPackage and dub-to-nix for building dub based packages
+Date: Thu, 04 Apr 2024 09:52:57 +0000
+Message-ID: <299618.merged.1712224377@nixpkgs.nixlore.dev>
+In-Reply-To: <299618@nixpkgs.nixlore.dev>
+References: <299618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2036682163
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also feel that «how far to roll back/which fork to use» is a priori exactly the topic here…
+Merged into master as b136700c7d973be629fddcb14e9dfe61aafd9c49.

@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-media-driver 23.3.5 -> 23.4.3
-Date: Thu, 04 Apr 2024 12:19:08 +0000
-Message-ID: <301515.r1979709809@nixpkgs.nixlore.dev>
-In-Reply-To: <301515@nixpkgs.nixlore.dev>
-References: <301515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.python-lsp-server: 1.10.1 -> 1.11.0
+Date: Thu, 04 Apr 2024 12:26:53 +0000
+Message-ID: <301477.r1979733882@nixpkgs.nixlore.dev>
+In-Reply-To: <301477@nixpkgs.nixlore.dev>
+References: <301477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301515#pullrequestreview-1979709809
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301477#pullrequestreview-1979733882
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-We are only packaging the stable releases, not the tags which are latest.
+Change looks good to me.
 
-Can you update to https://github.com/intel/media-driver/releases/tag/intel-media-23.4.3 instead?
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

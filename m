@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.composable_kernel: compress output
-Date: Thu, 04 Apr 2024 22:19:35 +0000
-Message-ID: <299589.c2038342965@nixpkgs.nixlore.dev>
-In-Reply-To: <299589@nixpkgs.nixlore.dev>
-References: <299589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] wivrn: init at 0.15
+Date: Thu, 04 Apr 2024 23:15:28 +0000
+Message-ID: <299830.c2038426188@nixpkgs.nixlore.dev>
+In-Reply-To: <299830@nixpkgs.nixlore.dev>
+References: <299830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299589#issuecomment-2038342965
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#issuecomment-2038426188
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/trouble-patching-llvm-source-code-for-rocm/42772/1
+How would I use a package that isn't merged into nixpkgs yet but is in a different PR? I would like to install `monado-vulkan-layers` from https://github.com/NixOS/nixpkgs/pull/301044#issuecomment-2033106270 in the module

@@ -1,37 +1,15 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] avahi: apply patch for CVE-2023-38472
-Date: Thu, 04 Apr 2024 05:01:06 +0000
-Message-ID: <301438.patch.455d64e8c509@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] Merge release-23.11 into staging-next-23.11
+Date: Thu, 04 Apr 2024 05:01:07 +0000
+Message-ID: <301438.patch.5ed5fe7c0c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <301438@nixpkgs.nixlore.dev>
 References: <301438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301438/commits/455d64e8c50913bd7e2cb4e96a9a7f502d74579d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301438/commits/5ed5fe7c0c3f44126d9aeeef75a8138178af0b4e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e89c902564486dfe87f409b9b1ea727e45a7dbd0)
----
- pkgs/development/libraries/avahi/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index bcc1928d9249..df3d113dfd2c 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -65,6 +65,13 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/lathiat/avahi/commit/b448c9f771bada14ae8de175695a9729f8646797.patch";
-       sha256 = "sha256-/ZVhsBkf70vjDWWG5KXxvGXIpLOZUXdRkn3413iSlnI=";
-     })
-+    # CVE-2023-38472
-+    # https://github.com/lathiat/avahi/pull/490 merged Oct 19
-+    (fetchpatch {
-+      name = "CVE-2023-38472.patch";
-+      url = "https://github.com/lathiat/avahi/commit/b024ae5749f4aeba03478e6391687c3c9c8dee40.patch";
-+      sha256 = "sha256-FjR8fmhevgdxR9JQ5iBLFXK0ILp2OZQ8Oo9IKjefCqk=";
-+    })
-     # CVE-2023-38471
-     # https://github.com/lathiat/avahi/pull/494 merged Oct 24
-     (fetchpatch {
+[nixlore: commit 5ed5fe7c0c3f44126d9aeeef75a8138178af0b4e is a merge and has no patch of its own.]

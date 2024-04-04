@@ -1,63 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python311Packages.sievelib: refactor
-Date: Thu, 04 Apr 2024 06:40:23 +0000
-Message-ID: <301456.patch.9395f196fa6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nwg-menu: 0.1.2 -> 0.1.3
+Date: Thu, 04 Apr 2024 06:40:24 +0000
+Message-ID: <301456.patch.42103c56c36e@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/9395f196fa6ad5c5f7a01499d837455c570764ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/42103c56c36e7d8942a665b079361b4dbe06724d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sievelib/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/nwg-menu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sievelib/default.nix b/pkgs/development/python-modules/sievelib/default.nix
-index 039314ec3bfb..082aa5db01ca 100644
---- a/pkgs/development/python-modules/sievelib/default.nix
-+++ b/pkgs/development/python-modules/sievelib/default.nix
-@@ -3,6 +3,7 @@
- , fetchPypi
- , mock
- , pytestCheckHook
-+, pythonOlder
- , setuptools-scm
- }:
+diff --git a/pkgs/applications/misc/nwg-menu/default.nix b/pkgs/applications/misc/nwg-menu/default.nix
+index 179b4f71ae64..6733a5dac3f4 100644
+--- a/pkgs/applications/misc/nwg-menu/default.nix
++++ b/pkgs/applications/misc/nwg-menu/default.nix
+@@ -5,16 +5,16 @@
  
-@@ -11,12 +12,14 @@ buildPythonPackage rec {
-   version = "1.3.0";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "nwg-menu";
+-  version = "0.1.2";
++  version = "0.1.3";
  
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-MxPX8fP4Mkq2qOISnknXbuCN8NQ+L1UOaBuPEuP0TNE=";
+   src = fetchFromGitHub {
+     owner = "nwg-piotr";
+     repo = "nwg-menu";
+     rev = "v${version}";
+-    sha256 = "sha256-UFyC0gpKn0Ei5aOPC28iG4YI2BM5lrnl/J7RM4GjInc=";
++    sha256 = "sha256-PMW5QUUZcdWNOMexJVy0hYXx+y2AopT3WL29iWb9MbM=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools-scm
-   ];
+-  vendorHash = "sha256-/kqhZcIuoN/XA0i1ua3lzVGn4ghkekFYScL1o3kgBX4=";
++  vendorHash = "sha256-PJvHDmyqE+eIELGRD8QHsZgZ7L0DKc2FYOvfvurzlhs=";
  
-@@ -30,7 +33,7 @@ buildPythonPackage rec {
-   ];
+   doCheck = false;
  
-   meta = with lib; {
--    description = "Client-side Sieve and Managesieve library written in Python";
-+    description = "Client-side Sieve and Managesieve library";
-     longDescription = ''
-       A library written in Python that implements RFC 5228 (Sieve: An Email
-       Filtering Language) and RFC 5804 (ManageSieve: A Protocol for
-@@ -43,6 +46,7 @@ buildPythonPackage rec {
-        * Imap4flags (RFC 5232)
-     '';
-     homepage = "https://github.com/tonioo/sievelib";
-+    changelog = "https://github.com/tonioo/sievelib/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ leenaars ];
-   };

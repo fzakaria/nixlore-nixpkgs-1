@@ -1,58 +1,112 @@
-From: =?utf-8?q?Joaqu=C3=ADn_Tri=C3=B1anes?= <hi@joaquint.io>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] nushell: 0.91.0 -> 0.92.0
-Date: Thu, 04 Apr 2024 06:40:33 +0000
-Message-ID: <301456.patch.6c9370cae1ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python311Packages.pinecone-client: refactor
+Date: Thu, 04 Apr 2024 06:40:34 +0000
+Message-ID: <301456.patch.82c7d29a2f4f@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/6c9370cae1ffedc0c9615c4a0b4fec027c3f7631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/82c7d29a2f4f4640fd577fb33bd98451b1af4e9d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/nushell/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../pinecone-client/default.nix               | 47 +++++++++++--------
+ 1 file changed, 28 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 313bc865da28..527178304ef8 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/python-modules/pinecone-client/default.nix b/pkgs/development/python-modules/pinecone-client/default.nix
+index 83ff294afab6..b5c37e37ef58 100644
+--- a/pkgs/development/python-modules/pinecone-client/default.nix
++++ b/pkgs/development/python-modules/pinecone-client/default.nix
+@@ -1,52 +1,60 @@
+ { lib
+ , buildPythonPackage
++, dnspython
+ , fetchPypi
+-, setuptools
++, loguru
++, numpy
+ , poetry-core
++, python-dateutil
++, pythonOlder
+ , pythonRelaxDepsHook
+-, numpy
+ , pyyaml
+-, python-dateutil
+-, urllib3
+-, tqdm
+-, dnspython
+ , requests
++, setuptools
++, tqdm
+ , typing-extensions
+-, loguru
++, urllib3
  }:
++
+ buildPythonPackage rec {
+   pname = "pinecone-client";
+   version = "3.2.2";
+   pyproject = true;
  
- let
--  version = "0.91.0";
-+  version = "0.92.0";
- in
- 
- rustPlatform.buildRustPackage {
-@@ -35,10 +35,10 @@ rustPlatform.buildRustPackage {
-     owner = "nushell";
-     repo = "nushell";
-     rev = version;
--    hash = "sha256-X3D+JRvnk6HMKWJMTNR16Fmhu+gYd8Ip+7PZQoLIoEU=";
-+    hash = "sha256-k1YBKLRKqHIQ4k1tTtQ4OxJ+UFWrpGi3j/XoRTSJLIk=";
++  disabled = pythonOlder "3.8";
++
+   src = fetchPypi {
+     pname = "pinecone_client";
+     inherit version;
+     hash = "sha256-iHoSQF+QrBHDlkkPYF/EefMc8oI2EDTRrg/MwCrHW+4=";
    };
  
--  cargoHash = "sha256-Xj4P/qd4GvmhWGwGaPvY23cQwdjdf6cSb1xyRZLN0tQ=";
-+  cargoHash = "sha256-A+3ge+R0TZ4gRf4fZlFbIttb1IzFR2GfEo/2PmRZAyc=";
++  pythonRelaxDeps = [
++    "urllib3"
++  ];
++
+   nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
++  build-system = [
+     setuptools
+     poetry-core
+-    pythonRelaxDepsHook
+   ];
  
-   nativeBuildInputs = [ pkg-config ]
-     ++ lib.optionals (withDefaultFeatures && stdenv.isLinux) [ python3 ]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d03765c9b5c..9d42bc0901fe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -27950,7 +27950,7 @@ with pkgs;
-     inherit (darwin.apple_sdk_11_0.frameworks) AppKit Security;
+-  propagatedBuildInputs = [
++  dependencies = [
++    dnspython
++    loguru
+     numpy
+-    pyyaml
+     python-dateutil
+-    urllib3
+-    tqdm
+-    dnspython
++    pyyaml
+     requests
++    tqdm
+     typing-extensions
+-    loguru
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "urllib3"
++    urllib3
+   ];
+ 
++  # Tests require network access
+   doCheck = false;
+ 
+   pythonImportsCheck = [
+@@ -54,8 +62,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://www.pinecone.io/";
+     description = "The Pinecone python client";
++    homepage = "https://www.pinecone.io/";
++    changelog = "https://github.com/pinecone-io/pinecone-python-client/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ happysalada ];
    };
- 
--  nushellFull = nushell.override { additionalFeatures = p: p ++ ["dataframe" "extra"]; };
-+  nushellFull = nushell.override { additionalFeatures = p: p ++ ["dataframe"]; };
- 
-   nu_scripts = callPackage ../shells/nushell/nu_scripts { };
- 

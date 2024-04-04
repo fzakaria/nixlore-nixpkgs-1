@@ -1,23 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] treewide: replace dead & redirect urls with live ones
-Date: Thu, 04 Apr 2024 06:26:49 +0000
-Message-ID: <298443.rc1550998458@nixpkgs.nixlore.dev>
-In-Reply-To: <298443.patch.ac0b0a3ba550@nixpkgs.nixlore.dev>
-References: <298443@nixpkgs.nixlore.dev> <298443.patch.ac0b0a3ba550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] webex: 43.11.0.27795 -> 43.11.0.28947
+Date: Thu, 04 Apr 2024 07:48:40 +0000
+Message-ID: <298457.r1979002320@nixpkgs.nixlore.dev>
+In-Reply-To: <298457@nixpkgs.nixlore.dev>
+References: <298457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298443#discussion_r1550998458
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298457#pullrequestreview-1979002320
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/abiword/default.nix b/pkgs/applications/office/abiword/default.nix
-> @@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
->    meta = with lib; {
->      description = "Word processing program, similar to Microsoft Word";
->      mainProgram = "abiword";
-> -    homepage = "https://www.abisource.com/";
-> +    homepage = "http://www.nl.abisource.com/";
+Approved.
 
-Neither of those work for me?
+LGTM
+
+Reviewed-by: uvNikita <uvNikita@users.noreply.github.com>

@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/41] terraform-providers.aws: 5.41.0 -> 5.43.0
-Date: Thu, 04 Apr 2024 07:57:59 +0000
-Message-ID: <301471.patch.50a8c75539dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/41] terraform-providers.azurerm: 3.96.0 -> 3.97.1
+Date: Thu, 04 Apr 2024 07:58:00 +0000
+Message-ID: <301471.patch.eabfe402f7c5@nixpkgs.nixlore.dev>
 In-Reply-To: <301471@nixpkgs.nixlore.dev>
 References: <301471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301471/commits/50a8c75539dc6472f494ee0478cea9a74e38ab24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301471/commits/eabfe402f7c5936bc10c09067f2c76ebc4c1db75
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d90d048378fc..e45bfc3f6b47 100644
+index e45bfc3f6b47..2f605b8837e4 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -117,13 +117,13 @@
+@@ -135,11 +135,11 @@
      "vendorHash": null
    },
-   "aws": {
--    "hash": "sha256-+daAkFF6nSTe6yxOdW58BRzBYI4tUMhNoG6vnG1cXTA=",
-+    "hash": "sha256-YykNKCDFPQCtES2vAbCbqbHbkx1EmVM0bTEylr84bqs=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
+   "azurerm": {
+-    "hash": "sha256-5uA+P29yLCXyOB+98Nx9dPNKONmgDAkMEb8cNRB4MW8=",
++    "hash": "sha256-kJ6snlePBGRqE8mS95ROzskz+b4cnPLz/OO1Vk+i56Q=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
      "owner": "hashicorp",
-     "repo": "terraform-provider-aws",
--    "rev": "v5.41.0",
-+    "rev": "v5.43.0",
+     "repo": "terraform-provider-azurerm",
+-    "rev": "v3.96.0",
++    "rev": "v3.97.1",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-JmMp9AqjWZGVvCsCCTYl3o4BT9yxzA3A16ESrpciCLE="
-+    "vendorHash": "sha256-2KQEX1QwPrN32gFMKF7QPnisLdBC/bn74wX1f8uiC+0="
+     "vendorHash": null
    },
-   "azuread": {
-     "hash": "sha256-lumXl3orK5Jq5+qnRfiIA94NjK2bCjd3LhRzHmW1h8I=",

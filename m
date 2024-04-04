@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] resvg: 0.40.0 -> 0.41.0
-Date: Thu, 04 Apr 2024 06:41:11 +0000
-Message-ID: <301456.patch.c20ec59d41a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python312Packages.medpy: refactor
+Date: Thu, 04 Apr 2024 06:41:12 +0000
+Message-ID: <301456.patch.6fd31398c9c2@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/c20ec59d41a16bb730f4a26f41065918487768a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/6fd31398c9c28a1395acceb1135699d5b7b40e61
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/resvg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/medpy/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/resvg/default.nix b/pkgs/tools/graphics/resvg/default.nix
-index 199fff0d615e..75fa23a60641 100644
---- a/pkgs/tools/graphics/resvg/default.nix
-+++ b/pkgs/tools/graphics/resvg/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "resvg";
--  version = "0.40.0";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     owner = "RazrFalcon";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-M1log9JAgKB+S1jyieXNOhI8Wa0GwujbzyLJUd6b8VI=";
-+    hash = "sha256-plZiyEiBWeV2mwTsNK5Je8Axs/hcHH8aV2VpOix6QCY=";
+diff --git a/pkgs/development/python-modules/medpy/default.nix b/pkgs/development/python-modules/medpy/default.nix
+index e36896982c90..813b8ac71a52 100644
+--- a/pkgs/development/python-modules/medpy/default.nix
++++ b/pkgs/development/python-modules/medpy/default.nix
+@@ -24,11 +24,11 @@ buildPythonPackage rec {
+     hash = "sha256-kzOTYBcXAAEYoe/m/BjWNaQX4ljG17NxndevAt5KxjQ=";
    };
  
--  cargoHash = "sha256-KyiwupObxEVyDzwsQOKWw0+avhf96L83m7tiI6EK3/U=";
-+  cargoHash = "sha256-U7xzb9e9wh9XbLvlYQ0ofIjH8FuSzVcrXnrehQmZgww=";
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
  
-   cargoBuildFlags = [
-     "--package=resvg"
+-  propagatedBuildInputs = [
++  dependencies = [
+     boost
+     numpy
+     scipy
+@@ -38,6 +38,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     unittestCheckHook
+   ];
++
+   preCheck = ''
+     rm -r medpy/  # prevent importing from build directory at test time
+     rm -r tests/graphcut_  # SIGILL at test time

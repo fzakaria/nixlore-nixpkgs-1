@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Add `types.attrTag`
-Date: Thu, 04 Apr 2024 10:57:59 +0000
-Message-ID: <284551.rc1551456606@nixpkgs.nixlore.dev>
-In-Reply-To: <284551.rc1540185427@nixpkgs.nixlore.dev>
-References: <284551@nixpkgs.nixlore.dev> <284551.rc1540185427@nixpkgs.nixlore.dev>
+Subject: Re: Cache cross toolchains on aarch64-darwin
+Date: Thu, 04 Apr 2024 19:03:37 +0000
+Message-ID: <284465.c2037995335@nixpkgs.nixlore.dev>
+In-Reply-To: <284465@nixpkgs.nixlore.dev>
+References: <284465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284551#discussion_r1551456606
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284465#issuecomment-2037995335
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -614,6 +620,102 @@ rec {
-> [...]
-> +                      #        Fortunately, it's only used for error messages, where a "relative" location is kinda ok.
-> +                      #        It is also returned though, but use of the attribute seems rare?
-> +                      [tagName]
-> +                      [ (wrapOptionDecl a.tags.${tagName}) (wrapOptionDecl bOpt) ]
-> +                    // {
-> +                      # mergeOptionDecls is not idempotent in these attrs:
-> +                      declarations = a.tags.${tagName}.declarations ++ bOpt.declarations;
-> +                      declarationPositions = a.tags.${tagName}.declarations ++ bOpt.declarations;
-
-Fixed and red-greened.
+I agree with this, aarch64-darwin builders already are faster than x86_64-darwin on hydra.

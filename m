@@ -1,19 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airbuddy: 2.7.1 -> 2.7.2
-Date: Thu, 04 Apr 2024 16:34:49 +0000
-Message-ID: <301443.c2037681010@nixpkgs.nixlore.dev>
-In-Reply-To: <301443@nixpkgs.nixlore.dev>
-References: <301443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.15.1 -> 0.16.0
+Date: Thu, 04 Apr 2024 16:39:16 +0000
+Message-ID: <301510.r1980526794@nixpkgs.nixlore.dev>
+In-Reply-To: <301510@nixpkgs.nixlore.dev>
+References: <301510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301443#issuecomment-2037681010
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301510#pullrequestreview-1980526794
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @stepbrobd Anything we can do for this? For example, use URLs from web.archive.org?
+Approved.
 
-Indeed, seems like the the old URL scheme (`https://download.airbuddy.app/WebDownload/AirBuddy<optional version string>.dmg`) returns the latest build regardless of the version number. They've changed the artifact URL formatting to `https://su.airbuddy.app/<random string>/AirBuddy_v<version string>.dmg` according to [airbuddy's homebrew page](https://formulae.brew.sh/api/cask/airbuddy.json).
-
-Perhaps we can add a passthru update script to keep the package update-to-date based on homebrew API instead of using internet archive URLs?
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

@@ -1,112 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python311Packages.pinecone-client: refactor
-Date: Thu, 04 Apr 2024 06:40:34 +0000
-Message-ID: <301456.patch.82c7d29a2f4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] ockam: 0.118.0 -> 0.119.0
+Date: Thu, 04 Apr 2024 06:40:35 +0000
+Message-ID: <301456.patch.62e885a40134@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/82c7d29a2f4f4640fd577fb33bd98451b1af4e9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/62e885a4013446453b10fd7780eba4337f6f42e0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pinecone-client/default.nix               | 47 +++++++++++--------
- 1 file changed, 28 insertions(+), 19 deletions(-)
+ pkgs/tools/networking/ockam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pinecone-client/default.nix b/pkgs/development/python-modules/pinecone-client/default.nix
-index 83ff294afab6..b5c37e37ef58 100644
---- a/pkgs/development/python-modules/pinecone-client/default.nix
-+++ b/pkgs/development/python-modules/pinecone-client/default.nix
-@@ -1,52 +1,60 @@
- { lib
- , buildPythonPackage
-+, dnspython
- , fetchPypi
--, setuptools
-+, loguru
-+, numpy
- , poetry-core
-+, python-dateutil
-+, pythonOlder
- , pythonRelaxDepsHook
--, numpy
- , pyyaml
--, python-dateutil
--, urllib3
--, tqdm
--, dnspython
- , requests
-+, setuptools
-+, tqdm
- , typing-extensions
--, loguru
-+, urllib3
- }:
-+
- buildPythonPackage rec {
-   pname = "pinecone-client";
-   version = "3.2.2";
-   pyproject = true;
+diff --git a/pkgs/tools/networking/ockam/default.nix b/pkgs/tools/networking/ockam/default.nix
+index 5596844451f4..002fc0c89977 100644
+--- a/pkgs/tools/networking/ockam/default.nix
++++ b/pkgs/tools/networking/ockam/default.nix
+@@ -12,7 +12,7 @@
  
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchPypi {
-     pname = "pinecone_client";
-     inherit version;
-     hash = "sha256-iHoSQF+QrBHDlkkPYF/EefMc8oI2EDTRrg/MwCrHW+4=";
+ let
+   pname = "ockam";
+-  version = "0.118.0";
++  version = "0.119.0";
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version;
+@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage {
+     owner = "build-trust";
+     repo = pname;
+     rev = "ockam_v${version}";
+-    sha256 = "sha256-cH32moDRBIl5zbXAQNbltwPGcfeNlCBAlAa/iL0gG7c=";
++    hash = "sha256-gZBlh8Rg6lChcvTBRzPDIQk2wEJep/3Hei9xaIi8cZo=";
    };
  
-+  pythonRelaxDeps = [
-+    "urllib3"
-+  ];
-+
-   nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  build-system = [
-     setuptools
-     poetry-core
--    pythonRelaxDepsHook
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-+    dnspython
-+    loguru
-     numpy
--    pyyaml
-     python-dateutil
--    urllib3
--    tqdm
--    dnspython
-+    pyyaml
-     requests
-+    tqdm
-     typing-extensions
--    loguru
--  ];
--
--  pythonRelaxDeps = [
--    "urllib3"
-+    urllib3
-   ];
- 
-+  # Tests require network access
-   doCheck = false;
- 
-   pythonImportsCheck = [
-@@ -54,8 +62,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "https://www.pinecone.io/";
-     description = "The Pinecone python client";
-+    homepage = "https://www.pinecone.io/";
-+    changelog = "https://github.com/pinecone-io/pinecone-python-client/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ happysalada ];
-   };
+-  cargoHash = "sha256-bgB1AYjDvpIsHKQUyRlPZHXKo3egmPdCBioCuDYPTaI=";
++  cargoHash = "sha256-0WzX6WsgUWGsToIX3cbiax4crhTbYuWI6EIF2xQWTxU=";
+   nativeBuildInputs = [ git pkg-config ];
+   buildInputs = [ openssl dbus ]
+     ++ lib.optionals stdenv.isDarwin [ Security ];

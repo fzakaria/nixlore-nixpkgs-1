@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Lorenz Brun" <lorenz@brun.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] nixos/kernel: add hid_corsair to initrd modules
-Date: Thu, 04 Apr 2024 05:15:42 +0000
-Message-ID: <301441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kernel: add hid_corsair to initrd modules
+Date: Thu, 04 Apr 2024 05:15:43 +0000
+Message-ID: <301441.patch.4c22a3c859a8@nixpkgs.nixlore.dev>
+In-Reply-To: <301441@nixpkgs.nixlore.dev>
+References: <301441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301441/commits/4c22a3c859a89f325cb1217f5b7c42798c8da5bd
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #284149.
+Same as all the other HID drivers, otherwise Corsair keyboards do not
+work before the switch to stage2 without custom configuration.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b8b53fdf37710b1c1b58b9a17e2649355dbee938)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/301441
-base-commit: 62c8d691d53d7fd9cd32aa7e4908ff15696b05b7
+ nixos/modules/system/boot/kernel.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+index a46331ccd431..cab63032992b 100644
+--- a/nixos/modules/system/boot/kernel.nix
++++ b/nixos/modules/system/boot/kernel.nix
+@@ -292,6 +292,7 @@ in
+             "usbhid"
+             "hid_generic" "hid_lenovo" "hid_apple" "hid_roccat"
+             "hid_logitech_hidpp" "hid_logitech_dj" "hid_microsoft" "hid_cherry"
++            "hid_corsair"
+ 
+           ] ++ optionals pkgs.stdenv.hostPlatform.isx86 [
+             # Misc. x86 keyboard stuff.

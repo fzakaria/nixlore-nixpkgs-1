@@ -1,29 +1,25 @@
-From: "nokazn" <nokazn@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proto: init at 0.32.2
-Date: Thu, 04 Apr 2024 18:05:43 +0000
-Message-ID: <301492.rc1552195429@nixpkgs.nixlore.dev>
-In-Reply-To: <301492.rc1551892142@nixpkgs.nixlore.dev>
-References: <301492@nixpkgs.nixlore.dev> <301492.rc1551892142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] power-profiles-daemon: 0.20 -> 0.21
+Date: Thu, 04 Apr 2024 18:08:07 +0000
+Message-ID: <301466.c2037869052@nixpkgs.nixlore.dev>
+In-Reply-To: <301466@nixpkgs.nixlore.dev>
+References: <301466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301492#discussion_r1552195429
-X-GitHub-Login: nokazn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301466#issuecomment-2037869052
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      --set PROTO_LOOKUP_DIR $out/bin
-> +  '';
-> +
-> +  meta = {
-> +    description = "A pluggable multi-language version manager";
-> +    longDescription = ''
-> +      proto is a pluggable next-generation version manager for multiple programming languages. A unified toolchain.
-> +      If you use language runtimes installed by proto, you need to set `''${PROTO_HOME:-$HOME/.proto}/bin` to `PATH` in your shell startup files.
+I tested this via the NixOS test and on my live system. I did not stumbled upon any issues so far.
 
-> If this is mentioned somewhere in proto's own documentation, we should drop it here.
+Tested:
 
-Indeed this is documented in https://moonrepo.dev/docs/proto, so dropped the last line. https://github.com/NixOS/nixpkgs/pull/301492/commits/b42ac809231651028ac50ffb38d41857348b9ee1
+- Plasma 5 integration.
+- Waybar integration.
+- Bash completion.
+- Zsh completion.
+- man page.
+
+I'll refrain to merge this myself for a couple of days to leave time for more people to test it. This is not a security fix, there's no urge to merge the PR.

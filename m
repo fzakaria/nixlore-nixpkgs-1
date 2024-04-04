@@ -1,201 +1,51 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gpscorrelate: migrate to by-name
-Date: Thu, 04 Apr 2024 20:04:52 +0000
-Message-ID: <301632.patch.2c10be2751fe@nixpkgs.nixlore.dev>
-In-Reply-To: <301632@nixpkgs.nixlore.dev>
-References: <301632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.hass-nabucasa: 0.79.0 -> 0.80.0
+Date: Thu, 04 Apr 2024 20:09:45 +0000
+Message-ID: <301633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301632/commits/2c10be2751fec16d0c64cf1c8ac29afab11d62bc
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301633
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/gpscorrelate/default.nix             | 77 -------------------
- pkgs/by-name/gp/gpscorrelate/package.nix      | 77 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 77 insertions(+), 79 deletions(-)
- delete mode 100644 pkgs/applications/misc/gpscorrelate/default.nix
- create mode 100644 pkgs/by-name/gp/gpscorrelate/package.nix
+Diff: https://github.com/NabuCasa/hass-nabucasa/compare/refs/tags/0.79.0...0.80.0
 
-diff --git a/pkgs/applications/misc/gpscorrelate/default.nix b/pkgs/applications/misc/gpscorrelate/default.nix
-deleted file mode 100644
-index 6e029d411371..000000000000
---- a/pkgs/applications/misc/gpscorrelate/default.nix
-+++ /dev/null
-@@ -1,77 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, pkg-config
--, exiv2
--, libxml2
--, gtk3
--, libxslt
--, docbook_xsl
--, docbook_xml_dtd_42
--, desktop-file-utils
--, wrapGAppsHook
--, desktopToDarwinBundle
--}:
--
--stdenv.mkDerivation rec {
--  pname = "gpscorrelate";
--  version = "2.1";
--
--  src = fetchFromGitHub {
--    owner = "dfandrich";
--    repo = "gpscorrelate";
--    rev = version;
--    sha256 = "sha256-1t9XUY12hVaUNOg785dMJCiaMMCI2XCcif1DkKYXOoo=";
--  };
--
--  nativeBuildInputs = [
--    desktop-file-utils
--    docbook_xml_dtd_42
--    docbook_xsl
--    libxslt
--    pkg-config
--    wrapGAppsHook
--  ] ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
--
--  buildInputs = [
--    exiv2
--    gtk3
--    libxml2
--  ];
--
--  makeFlags = [
--    "prefix=${placeholder "out"}"
--    "CC=${stdenv.cc.targetPrefix}cc"
--    "CXX=${stdenv.cc.targetPrefix}c++"
--    "CFLAGS=-DENABLE_NLS"
--  ];
--
--  doCheck = true;
--
--  installTargets = [ "install" "install-po" "install-desktop-file" ];
--
--  meta = with lib; {
--    description = "A GPS photo correlation tool, to add EXIF geotags";
--
--    longDescription = ''
--      Digital cameras are cool.  So is GPS.  And, EXIF tags are really
--      cool too.
--
--      What happens when you merge the three?  You end up with a set of
--      photos taken with a digital camera that are "stamped" with the
--      location at which they were taken.
--
--      The EXIF standard defines a number of tags that are for use with GPS.
--
--      A variety of programs exist around the place to match GPS data
--      with digital camera photos, but most of them are Windows or
--      MacOS only.  Which doesn't really suit me that much. Also, each
--      one takes the GPS data in a different format.
--    '';
--
--    license = licenses.gpl2Plus;
--    homepage = "https://dfandrich.github.io/gpscorrelate/";
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ sikmir ];
--  };
--}
-diff --git a/pkgs/by-name/gp/gpscorrelate/package.nix b/pkgs/by-name/gp/gpscorrelate/package.nix
-new file mode 100644
-index 000000000000..6e029d411371
---- /dev/null
-+++ b/pkgs/by-name/gp/gpscorrelate/package.nix
-@@ -0,0 +1,77 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, exiv2
-+, libxml2
-+, gtk3
-+, libxslt
-+, docbook_xsl
-+, docbook_xml_dtd_42
-+, desktop-file-utils
-+, wrapGAppsHook
-+, desktopToDarwinBundle
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gpscorrelate";
-+  version = "2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "dfandrich";
-+    repo = "gpscorrelate";
-+    rev = version;
-+    sha256 = "sha256-1t9XUY12hVaUNOg785dMJCiaMMCI2XCcif1DkKYXOoo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    docbook_xml_dtd_42
-+    docbook_xsl
-+    libxslt
-+    pkg-config
-+    wrapGAppsHook
-+  ] ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
-+
-+  buildInputs = [
-+    exiv2
-+    gtk3
-+    libxml2
-+  ];
-+
-+  makeFlags = [
-+    "prefix=${placeholder "out"}"
-+    "CC=${stdenv.cc.targetPrefix}cc"
-+    "CXX=${stdenv.cc.targetPrefix}c++"
-+    "CFLAGS=-DENABLE_NLS"
-+  ];
-+
-+  doCheck = true;
-+
-+  installTargets = [ "install" "install-po" "install-desktop-file" ];
-+
-+  meta = with lib; {
-+    description = "A GPS photo correlation tool, to add EXIF geotags";
-+
-+    longDescription = ''
-+      Digital cameras are cool.  So is GPS.  And, EXIF tags are really
-+      cool too.
-+
-+      What happens when you merge the three?  You end up with a set of
-+      photos taken with a digital camera that are "stamped" with the
-+      location at which they were taken.
-+
-+      The EXIF standard defines a number of tags that are for use with GPS.
-+
-+      A variety of programs exist around the place to match GPS data
-+      with digital camera photos, but most of them are Windows or
-+      MacOS only.  Which doesn't really suit me that much. Also, each
-+      one takes the GPS data in a different format.
-+    '';
-+
-+    license = licenses.gpl2Plus;
-+    homepage = "https://dfandrich.github.io/gpscorrelate/";
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ sikmir ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d9fbfdaae592..d11285d5afcc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31717,8 +31717,6 @@ with pkgs;
-     withDoc = true;
-   };
- 
--  gpscorrelate = callPackage ../applications/misc/gpscorrelate { };
--
-   gpsd = callPackage ../servers/gpsd { };
- 
-   gpsprune = callPackage ../applications/misc/gpsprune { };
+Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.80.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301633
+base-commit: a95dd6aa934bcb1064b02cf1713d7b3ddaf74e56

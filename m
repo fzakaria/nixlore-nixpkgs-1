@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.extract-msg: 0.48.4 -> 0.48.5
-Date: Thu, 04 Apr 2024 13:38:59 +0000
-Message-ID: <301458.r1979938139@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 13:39:04 +0000
+Message-ID: <301458.merged.1712237944@nixpkgs.nixlore.dev>
 In-Reply-To: <301458@nixpkgs.nixlore.dev>
 References: <301458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301458#pullrequestreview-1979938139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301458
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 37e2f7c51ddfceadee003731ced7a002fb630d75.

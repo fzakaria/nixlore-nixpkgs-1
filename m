@@ -1,40 +1,15 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] systemd: 254.6 -> 254.10
-Date: Thu, 04 Apr 2024 05:00:45 +0000
-Message-ID: <301438.patch.20faeac24604@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] Merge pull request #297091 from ElvishJerricco/systemd-254.10-23.11
+Date: Thu, 04 Apr 2024 05:00:46 +0000
+Message-ID: <301438.patch.67ee144c658d@nixpkgs.nixlore.dev>
 In-Reply-To: <301438@nixpkgs.nixlore.dev>
 References: <301438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301438/commits/20faeac24604a6d5a2362e2eddfed12580368942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301438/commits/67ee144c658d9d0adb9d10ed854bc9a6be26734f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 0b5f57892592..9ef02fa397a5 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -159,7 +159,7 @@ assert !withPasswordQuality;
- let
-   wantCurl = withRemote || withImportd;
-   wantGcrypt = withResolved || withImportd;
--  version = "254.6";
-+  version = "254.10";
- 
-   # Bump this variable on every (major) version change. See below (in the meson options list) for why.
-   # command:
-@@ -176,7 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "systemd";
-     repo = "systemd-stable";
-     rev = "v${version}";
--    hash = "sha256-Ku24ecDeQt0t7A8/adR3Jm47QZ19+wdMPyJRzCxU4uU=";
-+    hash = "sha256-+8v1LLvXoK0tMOfB7m9+H+HIHpZuYrIyWwuz7rphbmA=";
-   };
- 
-   # On major changes, or when otherwise required, you *must* reformat the patches,
+[nixlore: commit 67ee144c658d9d0adb9d10ed854bc9a6be26734f is a merge and has no patch of its own.]

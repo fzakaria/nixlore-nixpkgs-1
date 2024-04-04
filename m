@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modsecurity_standalone: point to owasp-modsecurity
-Date: Thu, 04 Apr 2024 19:38:08 +0000
-Message-ID: <301050.c2038067335@nixpkgs.nixlore.dev>
-In-Reply-To: <301050@nixpkgs.nixlore.dev>
-References: <301050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] postgresql.pkgs.plv8: 3.1.5 -> 3.1.10
+Date: Thu, 04 Apr 2024 19:56:50 +0000
+Message-ID: <301015.merged.1712260610@nixpkgs.nixlore.dev>
+In-Reply-To: <301015@nixpkgs.nixlore.dev>
+References: <301015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301050#issuecomment-2038067335
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301015
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/121
+Merged into release-23.11 as bdd8e0eebd06adb78ad164f59b0369fbb78dc924.

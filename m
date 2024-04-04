@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] crabfit: init at unstable-2023-08-02
-Date: Thu, 04 Apr 2024 17:00:26 +0000
-Message-ID: <300917.rc1552088560@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 17:00:43 +0000
+Message-ID: <300917.rc1552089191@nixpkgs.nixlore.dev>
 In-Reply-To: <300917.rc1552063365@nixpkgs.nixlore.dev>
 References: <300917@nixpkgs.nixlore.dev> <300917.rc1552063365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300917#discussion_r1552088560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300917#discussion_r1552089191
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-Because it would be IFD.
+For Rust stuff, if you need to update an outputHashes, you need the lockfile locally.

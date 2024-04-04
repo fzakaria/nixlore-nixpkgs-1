@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systembus-notify: fix dbus connection failure
-Date: Wed, 03 Apr 2024 12:32:51 +0000
-Message-ID: <280054.c2034483841@nixpkgs.nixlore.dev>
-In-Reply-To: <280054@nixpkgs.nixlore.dev>
-References: <280054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] cudaPackages: enable cross-compilation (take two)
+Date: Thu, 04 Apr 2024 02:28:36 +0000
+Message-ID: <279952.c2036027363@nixpkgs.nixlore.dev>
+In-Reply-To: <279952@nixpkgs.nixlore.dev>
+References: <279952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280054#issuecomment-2034483841
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952#issuecomment-2036027363
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1571
+Closing as this PR is largely superseded by #301416.

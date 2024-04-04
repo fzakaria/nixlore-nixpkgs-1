@@ -1,34 +1,65 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] cudaPackages.setupCudaHook: fix error when reading empty marker
-Date: Thu, 04 Apr 2024 02:28:09 +0000
-Message-ID: <301416.patch.5ee7bfc443cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] cudaPackages.flags: add cmakeCudaArchitectures and cmakeCudaArchitecturesString
+Date: Thu, 04 Apr 2024 02:28:10 +0000
+Message-ID: <301416.patch.e77b24b15926@nixpkgs.nixlore.dev>
 In-Reply-To: <301416@nixpkgs.nixlore.dev>
 References: <301416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416/commits/5ee7bfc443cc021354e020a3a2dc352227500f0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416/commits/e77b24b15926bf690a6e69d2fb805edce0f4f4b1
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/cuda-modules/flags.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
-diff --git a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh b/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh
-index dad78cfebded..6e57c7b1072e 100644
---- a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh
-+++ b/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook.sh
-@@ -31,7 +31,10 @@ extendcudaHostPathsSeen() {
+diff --git a/pkgs/development/cuda-modules/flags.nix b/pkgs/development/cuda-modules/flags.nix
+index 3f5be88423b7..7bba27a2f3e3 100644
+--- a/pkgs/development/cuda-modules/flags.nix
++++ b/pkgs/development/cuda-modules/flags.nix
+@@ -211,6 +211,16 @@ let
+       # E.g. "-gencode=arch=compute_75,code=sm_75 ... -gencode=arch=compute_86,code=compute_86"
+       gencodeString = strings.concatStringsSep " " gencode;
  
-     # E.g. cuda_cudart-lib
-     local cudaOutputName
--    read -r cudaOutputName < "$markerPath"
-+    # Fail gracefully if the file is empty.
-+    # One reason the file may be empty: the package was built with strictDeps set, but the current build does not have
-+    # strictDeps set.
-+    read -r cudaOutputName < "$markerPath" || return 0
++      # cmakeCudaArchitectures :: List String
++      # A list of CUDA capabilities without dots, suitable for passing to CMake.
++      # E.g. [ "75" "86" ]
++      cmakeCudaArchitectures = lists.map dropDot cudaCapabilities;
++
++      # cmakeCudaArchitecturesString :: String
++      # A semicolon-separated string of CUDA capabilities without dots, suitable for passing to CMake.
++      # E.g. "75;86"
++      cmakeCudaArchitecturesString = strings.concatStringsSep ";" cmakeCudaArchitectures;
++
+       # Jetson devices cannot be targeted by the same binaries which target non-Jetson devices. While
+       # NVIDIA provides both `linux-aarch64` and `linux-sbsa` packages, which both target `aarch64`,
+       # they are built with different settings and cannot be mixed.
+@@ -274,6 +284,12 @@ assert
+       ];
+       gencodeString = "-gencode=arch=compute_75,code=sm_75 -gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_86,code=compute_86";
  
-     [[ -z "$cudaOutputName" ]] && return 0
++      cmakeCudaArchitectures = [
++        "75"
++        "86"
++      ];
++      cmakeCudaArchitecturesString = "75;86";
++
+       isJetsonBuild = false;
+     };
+     actual = formatCapabilities {
+@@ -343,6 +359,12 @@ assert
+       ];
+       gencodeString = "-gencode=arch=compute_62,code=sm_62 -gencode=arch=compute_72,code=sm_72 -gencode=arch=compute_72,code=compute_72";
  
++      cmakeCudaArchitectures = [
++        "62"
++        "72"
++      ];
++      cmakeCudaArchitecturesString = "62;72";
++
+       isJetsonBuild = true;
+     };
+     actual = formatCapabilities {

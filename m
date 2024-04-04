@@ -1,15 +1,32 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-meet-electron: 2023.11.3 -> 2024.3.0
-Date: Thu, 04 Apr 2024 18:49:57 +0000
-Message-ID: <301560.merged.1712256597@nixpkgs.nixlore.dev>
-In-Reply-To: <301560@nixpkgs.nixlore.dev>
-References: <301560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.py-serializable: 1.0.2 -> 1.0.3
+Date: Thu, 04 Apr 2024 18:53:13 +0000
+Message-ID: <301561.c2037976841@nixpkgs.nixlore.dev>
+In-Reply-To: <301561@nixpkgs.nixlore.dev>
+References: <301561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301560
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301561#issuecomment-2037976841
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f088beac1967868c3a10de09103111e02b2fe66f.
+Result of `nixpkgs-review pr 301561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- checkov
+- checkov.dist
+- cyclonedx-python
+- cyclonedx-python.dist
+- pip-audit
+- pip-audit.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
+- python311Packages.py-serializable
+- python311Packages.py-serializable.dist
+- python312Packages.cyclonedx-python-lib
+- python312Packages.cyclonedx-python-lib.dist
+- python312Packages.py-serializable
+- python312Packages.py-serializable.dist

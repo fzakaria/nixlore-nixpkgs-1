@@ -1,51 +1,104 @@
-From: "muggenhor" <muggenhor@users.noreply.github.com>
+From: "oluceps" <i@oluceps.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-23.11] factorio: 1.1.94 -> 1.1.104
-Date: Thu, 04 Apr 2024 21:04:18 +0000
-Message-ID: <301648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] factorio: 1.1.94 -> 1.1.100
+Date: Thu, 04 Apr 2024 21:04:19 +0000
+Message-ID: <301648.patch.5f18f5f73a2d@nixpkgs.nixlore.dev>
+In-Reply-To: <301648@nixpkgs.nixlore.dev>
+References: <301648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301648/commits/5f18f5f73a2da4101c81e97e774957e3b5a40240
 X-GitHub-Login: muggenhor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Version bumps from #274155, #280109 and #288989.
-
-Tested and verified that this successfully loads one of my saves.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit a8062bdf402fa4b3499da95c8e2d628c5899a874)
 ---
+ pkgs/games/factorio/versions.json | 48 +++++++++++++++----------------
+ 1 file changed, 24 insertions(+), 24 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301648
-base-commit: bdd8e0eebd06adb78ad164f59b0369fbb78dc924
+diff --git a/pkgs/games/factorio/versions.json b/pkgs/games/factorio/versions.json
+index d034e6eab15d..583d3ae3cbed 100644
+--- a/pkgs/games/factorio/versions.json
++++ b/pkgs/games/factorio/versions.json
+@@ -2,56 +2,56 @@
+   "x86_64-linux": {
+     "alpha": {
+       "experimental": {
+-        "name": "factorio_alpha_x64-1.1.94.tar.xz",
++        "name": "factorio_alpha_x64-1.1.101.tar.xz",
+         "needsAuth": true,
+-        "sha256": "06z3l828drnqv075qa3sg8l1877dlakqnppr79y031jlp8vg19pm",
++        "sha256": "07f8hcyf4hmf9lpa2ljm6ygpaaj2yd28da4krwa5yzjvqs88b4fq",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.94/alpha/linux64",
+-        "version": "1.1.94"
++        "url": "https://factorio.com/get-download/1.1.101/alpha/linux64",
++        "version": "1.1.101"
+       },
+       "stable": {
+-        "name": "factorio_alpha_x64-1.1.94.tar.xz",
++        "name": "factorio_alpha_x64-1.1.100.tar.xz",
+         "needsAuth": true,
+-        "sha256": "06z3l828drnqv075qa3sg8l1877dlakqnppr79y031jlp8vg19pm",
++        "sha256": "0ylr1x39x6x9d4zx5h0j4isgz5m56kznadf984bcvsl51plhh5wc",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.94/alpha/linux64",
+-        "version": "1.1.94"
++        "url": "https://factorio.com/get-download/1.1.100/alpha/linux64",
++        "version": "1.1.100"
+       }
+     },
+     "demo": {
+       "experimental": {
+-        "name": "factorio_demo_x64-1.1.94.tar.xz",
++        "name": "factorio_demo_x64-1.1.101.tar.xz",
+         "needsAuth": false,
+-        "sha256": "1z2l8xj3vvrd1m3q1rypczzqdzrmldmyipfg54qly8cfj3pxvk4w",
++        "sha256": "14cnz4y1iqjv8ks0w1k60qy1nqjn33wajwzdpnmxgcz01rzfqd8a",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.94/demo/linux64",
+-        "version": "1.1.94"
++        "url": "https://factorio.com/get-download/1.1.101/demo/linux64",
++        "version": "1.1.101"
+       },
+       "stable": {
+-        "name": "factorio_demo_x64-1.1.94.tar.xz",
++        "name": "factorio_demo_x64-1.1.100.tar.xz",
+         "needsAuth": false,
+-        "sha256": "1z2l8xj3vvrd1m3q1rypczzqdzrmldmyipfg54qly8cfj3pxvk4w",
++        "sha256": "08xrmik7z7p0pgrnscriqhssv2chrpp42gi2dw8fgjb4wf76wqc4",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.94/demo/linux64",
+-        "version": "1.1.94"
++        "url": "https://factorio.com/get-download/1.1.100/demo/linux64",
++        "version": "1.1.100"
+       }
+     },
+     "headless": {
+       "experimental": {
+-        "name": "factorio_headless_x64-1.1.94.tar.xz",
++        "name": "factorio_headless_x64-1.1.101.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0ajs883dnz2ak1mxqvsw6hmpahcxqq243ravp5gb3iyiaaprqa4n",
++        "sha256": "14l3cg8swl3l7lzp44j4zk9wldzf4g23vda67wyzfyx82pvad206",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.94/headless/linux64",
+-        "version": "1.1.94"
++        "url": "https://factorio.com/get-download/1.1.101/headless/linux64",
++        "version": "1.1.101"
+       },
+       "stable": {
+-        "name": "factorio_headless_x64-1.1.94.tar.xz",
++        "name": "factorio_headless_x64-1.1.100.tar.xz",
+         "needsAuth": false,
+-        "sha256": "0ajs883dnz2ak1mxqvsw6hmpahcxqq243ravp5gb3iyiaaprqa4n",
++        "sha256": "0d6qphx6kpdmvyf40j45ih2s8q48i28nac86pal4vvlkdwadsl4q",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/1.1.94/headless/linux64",
+-        "version": "1.1.94"
++        "url": "https://factorio.com/get-download/1.1.100/headless/linux64",
++        "version": "1.1.100"
+       }
+     }
+   }

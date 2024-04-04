@@ -1,74 +1,89 @@
-From: "devhell" <devhell@mailfresser.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] {lib}mediainfo{-gui}: 24.01{.1} -> 24.03
-Date: Thu, 04 Apr 2024 06:40:05 +0000
-Message-ID: <301456.patch.f4e420025a70@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python312Packages.geocoder: init at 1.38.1
+Date: Thu, 04 Apr 2024 06:40:06 +0000
+Message-ID: <301456.patch.7b760892d2f0@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/f4e420025a70ca1da675705c78d002b1c5c0873b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/7b760892d2f0d4a8083f173bd534fb54e7b78b32
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmediainfo/package.nix  | 4 ++--
- pkgs/by-name/me/mediainfo-gui/package.nix | 4 ++--
- pkgs/by-name/me/mediainfo/package.nix     | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+Geocoder is a simple and consistent
 
-diff --git a/pkgs/by-name/li/libmediainfo/package.nix b/pkgs/by-name/li/libmediainfo/package.nix
-index ee81e63ba5e4..c0abeb221ec8 100644
---- a/pkgs/by-name/li/libmediainfo/package.nix
-+++ b/pkgs/by-name/li/libmediainfo/package.nix
-@@ -2,11 +2,11 @@
+https://pypi.org/project/geocoder/
+---
+ .../python-modules/geocoder/default.nix       | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/geocoder/default.nix
+
+diff --git a/pkgs/development/python-modules/geocoder/default.nix b/pkgs/development/python-modules/geocoder/default.nix
+new file mode 100644
+index 000000000000..d3152b6a63c5
+--- /dev/null
++++ b/pkgs/development/python-modules/geocoder/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, click
++, fetchPypi
++, future
++, pythonOlder
++, ratelim
++, requests
++, setuptools
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "geocoder";
++  version = "1.38.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-yZJTdMlhV30K7kA7Ceb46hlx2RPwEfAMpwx2vq96d+c=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    click
++    future
++    ratelim
++    requests
++    six
++  ];
++
++  pythonImportsCheck = [
++    "geocoder"
++  ];
++
++  meta = with lib; {
++    description = "Module for geocoding";
++    homepage = "https://pypi.org/project/geocoder/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 541bc2d28fd1..a545aad6568e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4635,6 +4635,8 @@ self: super: with self; {
  
- stdenv.mkDerivation rec {
-   pname = "libmediainfo";
--  version = "24.01";
-+  version = "24.03";
+   geocachingapi = callPackage ../development/python-modules/geocachingapi { };
  
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.xz";
--    hash = "sha256-oC38Zon0hc7Ab6EqNBTDw6ooU7Td4YrqtLVKVsgxYlk=";
-+    hash = "sha256-zCu0TkB8iQq1ZpNMVnY5GFBatYwUE0tT8NHanuokLI0=";
-   };
++  geocoder = callPackage ../development/python-modules/geocoder { };
++
+   geographiclib = callPackage ../development/python-modules/geographiclib { };
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-diff --git a/pkgs/by-name/me/mediainfo-gui/package.nix b/pkgs/by-name/me/mediainfo-gui/package.nix
-index bbb4f6432fb4..a321db523179 100644
---- a/pkgs/by-name/me/mediainfo-gui/package.nix
-+++ b/pkgs/by-name/me/mediainfo-gui/package.nix
-@@ -6,11 +6,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mediainfo-gui";
--  version = "24.01.1";
-+  version = "24.03";
- 
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
--    hash = "sha256-MupkbVyGxj1UQY0QsnNiYKtD5Lcn+B6N1ez16bXj/TQ=";
-+    hash = "sha256-b/jx+i+FmhMJH3Wiz5E0hmRPbiWa0cJa+5qT5IRExWM=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-diff --git a/pkgs/by-name/me/mediainfo/package.nix b/pkgs/by-name/me/mediainfo/package.nix
-index 3891715e7b23..4fcaf4636d42 100644
---- a/pkgs/by-name/me/mediainfo/package.nix
-+++ b/pkgs/by-name/me/mediainfo/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mediainfo";
--  version = "24.01.1";
-+  version = "24.03";
- 
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
--    hash = "sha256-MupkbVyGxj1UQY0QsnNiYKtD5Lcn+B6N1ez16bXj/TQ=";
-+    hash = "sha256-b/jx+i+FmhMJH3Wiz5E0hmRPbiWa0cJa+5qT5IRExWM=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   geoip2 = callPackage ../development/python-modules/geoip2 { };

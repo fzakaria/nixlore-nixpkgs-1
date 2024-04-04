@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cemu: 2.0-73 -> 2.0-74
-Date: Thu, 04 Apr 2024 07:50:08 +0000
-Message-ID: <301470.patch.bc576f9c0ebd@nixpkgs.nixlore.dev>
-In-Reply-To: <301470@nixpkgs.nixlore.dev>
-References: <301470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] power-profiles-daemon: 0.20 -> 0.21
+Date: Thu, 04 Apr 2024 07:50:15 +0000
+Message-ID: <301466.rc1551104787@nixpkgs.nixlore.dev>
+In-Reply-To: <301466.patch.ba0f5fd90809@nixpkgs.nixlore.dev>
+References: <301466@nixpkgs.nixlore.dev> <301466.patch.ba0f5fd90809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301470/commits/bc576f9c0ebd397225ac312ab7f16856589a6c76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301466#discussion_r1551104787
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/cemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/power-profiles-daemon/default.nix b/pkgs/os-specific/linux/power-profiles-daemon/default.nix
+> @@ -53,12 +54,16 @@ stdenv.mkDerivation rec {
+>        pygobject3
+>        dbus-python
+>        python-dbusmock
+> +      pylint
 
-diff --git a/pkgs/applications/emulators/cemu/default.nix b/pkgs/applications/emulators/cemu/default.nix
-index 51454ea7ab16..2b3f5e28a8cf 100644
---- a/pkgs/applications/emulators/cemu/default.nix
-+++ b/pkgs/applications/emulators/cemu/default.nix
-@@ -46,13 +46,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "cemu";
--  version = "2.0-73";
-+  version = "2.0-74";
- 
-   src = fetchFromGitHub {
-     owner = "cemu-project";
-     repo = "Cemu";
-     rev = "v${version}";
--    hash = "sha256-uiAga19DTFMq4/7ndOafkY/QvSJhWDSMMg8RV+KxN+E=";
-+    hash = "sha256-taV2HEKRUQ7k5BpgA3nwVzX8qkTN02O9kqswjdCHod0=";
-   };
- 
-   patches = [
+We tend to skip linters since they are typically meant for development, run by CI and constantly evolving.
+
+**Edit**: will need to be disabled https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/compare/0.20...0.21#ca9bb7eff80503c97c83505e8acea4002fd87ac6_12_11

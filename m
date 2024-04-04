@@ -1,42 +1,251 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] semantic-release: 23.0.6 -> 23.0.7
-Date: Thu, 04 Apr 2024 06:40:15 +0000
-Message-ID: <301457.patch.0fddce3859c5@nixpkgs.nixlore.dev>
-In-Reply-To: <301457@nixpkgs.nixlore.dev>
-References: <301457@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] lxd-unwrapped: move to by-name and format
+Date: Thu, 04 Apr 2024 06:40:16 +0000
+Message-ID: <301456.patch.5ebdf63b8639@nixpkgs.nixlore.dev>
+In-Reply-To: <301456@nixpkgs.nixlore.dev>
+References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301457/commits/0fddce3859c5dfd7eb5c720503e38f4d4b35eb37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/5ebdf63b8639187a63389e8c02986a6b0fbd8189
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/semantic-release/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lx/lxd-unwrapped/package.nix | 110 ++++++++++++++++++++++
+ pkgs/tools/admin/lxd/default.nix          |  93 ------------------
+ pkgs/top-level/all-packages.nix           |   3 -
+ 3 files changed, 110 insertions(+), 96 deletions(-)
+ create mode 100644 pkgs/by-name/lx/lxd-unwrapped/package.nix
+ delete mode 100644 pkgs/tools/admin/lxd/default.nix
 
-diff --git a/pkgs/development/tools/semantic-release/default.nix b/pkgs/development/tools/semantic-release/default.nix
-index 9aa371c07e32..ba42839d55e8 100644
---- a/pkgs/development/tools/semantic-release/default.nix
-+++ b/pkgs/development/tools/semantic-release/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/lx/lxd-unwrapped/package.nix b/pkgs/by-name/lx/lxd-unwrapped/package.nix
+new file mode 100644
+index 000000000000..1471f623307b
+--- /dev/null
++++ b/pkgs/by-name/lx/lxd-unwrapped/package.nix
+@@ -0,0 +1,110 @@
++{
++  lib,
++  hwdata,
++  pkg-config,
++  lxc,
++  buildGo122Module,
++  fetchurl,
++  acl,
++  libcap,
++  dqlite,
++  raft-canonical,
++  sqlite,
++  udev,
++  installShellFiles,
++  nixosTests,
++  gitUpdater,
++  callPackage,
++}:
++
++buildGo122Module rec {
++  pname = "lxd-unwrapped";
++  version = "5.21.0";
++
++  src = fetchurl {
++    url = "https://github.com/canonical/lxd/releases/download/lxd-${version}/lxd-${version}.tar.gz";
++    hash = "sha256-vnh+8Jm4Olg+VdAPpGboLSbChdnwsU84IgyzGe4ltg8=";
++  };
++
++  vendorHash = null;
++
++  postPatch = ''
++    substituteInPlace shared/usbid/load.go \
++      --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
++  '';
++
++  excludedPackages = [
++    "test"
++    "lxd/db/generate"
++    "lxd-agent"
++    "lxd-migrate"
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
++  buildInputs = [
++    lxc
++    acl
++    libcap
++    dqlite.dev
++    raft-canonical.dev
++    sqlite
++    udev.dev
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++  tags = [ "libsqlite3" ];
++
++  preBuild = ''
++    # required for go-dqlite. See: https://github.com/canonical/lxd/pull/8939
++    export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
++  '';
++
++  # build static binaries: https://github.com/canonical/lxd/blob/6fd175c45e65cd475d198db69d6528e489733e19/Makefile#L43-L51
++  postBuild = ''
++    make lxd-agent lxd-migrate
++  '';
++
++  preCheck =
++    let
++      skippedTests = [
++        "TestValidateConfig"
++        "TestConvertNetworkConfig"
++        "TestConvertStorageConfig"
++        "TestSnapshotCommon"
++        "TestContainerTestSuite"
++      ];
++    in
++    ''
++      # Disable tests requiring local operations
++      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
++    '';
++
++  postInstall = ''
++    installShellCompletion --bash --name lxd ./scripts/bash/lxd-client
++  '';
++
++  passthru.tests.lxd = nixosTests.lxd;
++  passthru.tests.lxd-to-incus = nixosTests.incus.lxd-to-incus;
++  passthru.updateScript = gitUpdater {
++    url = "https://github.com/canonical/lxd.git";
++    rev-prefix = "lxd-";
++  };
++
++  meta = with lib; {
++    description = "Daemon based on liblxc offering a REST API to manage containers";
++    homepage = "https://ubuntu.com/lxd";
++    changelog = "https://github.com/canonical/lxd/releases/tag/lxd-${version}";
++    license = with licenses; [
++      asl20
++      agpl3Plus
++    ];
++    maintainers = teams.lxc.members;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
+deleted file mode 100644
+index 1ac34c7a1be9..000000000000
+--- a/pkgs/tools/admin/lxd/default.nix
++++ /dev/null
+@@ -1,93 +0,0 @@
+-{ lib
+-, hwdata
+-, pkg-config
+-, lxc
+-, buildGoModule
+-, fetchurl
+-, acl
+-, libcap
+-, dqlite
+-, raft-canonical
+-, sqlite
+-, udev
+-, installShellFiles
+-, nixosTests
+-, gitUpdater
+-, callPackage
+-}:
+-
+-buildGoModule rec {
+-  pname = "lxd-unwrapped";
+-  version = "5.21.0";
+-
+-  src = fetchurl {
+-    url = "https://github.com/canonical/lxd/releases/download/lxd-${version}/lxd-${version}.tar.gz";
+-    hash = "sha256-vnh+8Jm4Olg+VdAPpGboLSbChdnwsU84IgyzGe4ltg8=";
+-  };
+-
+-  vendorHash = null;
+-
+-  postPatch = ''
+-    substituteInPlace shared/usbid/load.go \
+-      --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
+-  '';
+-
+-  excludedPackages = [ "test" "lxd/db/generate" "lxd-agent" "lxd-migrate" ];
+-
+-  nativeBuildInputs = [ installShellFiles pkg-config ];
+-  buildInputs = [
+-    lxc
+-    acl
+-    libcap
+-    dqlite.dev
+-    raft-canonical.dev
+-    sqlite
+-    udev.dev
+-  ];
+-
+-  ldflags = [ "-s" "-w" ];
+-  tags = [ "libsqlite3" ];
+-
+-  preBuild = ''
+-    # required for go-dqlite. See: https://github.com/canonical/lxd/pull/8939
+-    export CGO_LDFLAGS_ALLOW="(-Wl,-wrap,pthread_create)|(-Wl,-z,now)"
+-  '';
+-
+-  # build static binaries: https://github.com/canonical/lxd/blob/6fd175c45e65cd475d198db69d6528e489733e19/Makefile#L43-L51
+-  postBuild = ''
+-    make lxd-agent lxd-migrate
+-  '';
+-
+-  preCheck =
+-    let skippedTests = [
+-      "TestValidateConfig"
+-      "TestConvertNetworkConfig"
+-      "TestConvertStorageConfig"
+-      "TestSnapshotCommon"
+-      "TestContainerTestSuite"
+-    ]; in
+-    ''
+-      # Disable tests requiring local operations
+-      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
+-    '';
+-
+-  postInstall = ''
+-    installShellCompletion --bash --name lxd ./scripts/bash/lxd-client
+-  '';
+-
+-  passthru.tests.lxd = nixosTests.lxd;
+-  passthru.tests.lxd-to-incus = nixosTests.incus.lxd-to-incus;
+-  passthru.updateScript = gitUpdater {
+-    url = "https://github.com/canonical/lxd.git";
+-    rev-prefix = "lxd-";
+-  };
+-
+-  meta = with lib; {
+-    description = "Daemon based on liblxc offering a REST API to manage containers";
+-    homepage = "https://ubuntu.com/lxd";
+-    changelog = "https://github.com/canonical/lxd/releases/tag/lxd-${version}";
+-    license = with licenses; [ asl20 agpl3Plus ];
+-    maintainers = teams.lxc.members;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d977766a928a..85fbdd5ff5cf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10577,9 +10577,6 @@ with pkgs;
+   lxc = callPackage ../os-specific/linux/lxc {  };
  
- buildNpmPackage rec {
-   pname = "semantic-release";
--  version = "23.0.6";
-+  version = "23.0.7";
+   lxd = callPackage ../tools/admin/lxd/wrapper.nix { };
+-  lxd-unwrapped = callPackage ../tools/admin/lxd {
+-    buildGoModule = buildGo122Module;
+-  };
  
-   src = fetchFromGitHub {
-     owner = "semantic-release";
-     repo = "semantic-release";
-     rev = "v${version}";
--    hash = "sha256-saWKx7OnKRT1zonaSRaLXUoL7XI6YaeKogdTuxDN6eo=";
-+    hash = "sha256-4NhTVp/E9yM7rtOQa03PMhQ/TfOL23XQiixXct9uies=";
-   };
- 
--  npmDepsHash = "sha256-OvH568kJP0tdK6y2TmMRAyVZ4LgY9+Y4AF39jXk4dq4=";
-+  npmDepsHash = "sha256-2Ne+jgCo7H0dgLSsStuMWqd1aplQClf3GbDYZhIy014=";
- 
-   dontNpmBuild = true;
+   lxd-image-server = callPackage ../tools/virtualization/lxd-image-server { };
  

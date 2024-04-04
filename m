@@ -1,40 +1,52 @@
-From: "Dawid" <nazgu1@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] airbuddy: 2.7.1 -> 2.7.2
-Date: Thu, 04 Apr 2024 05:44:25 +0000
-Message-ID: <301443.patch.1d457b815709@nixpkgs.nixlore.dev>
-In-Reply-To: <301443@nixpkgs.nixlore.dev>
-References: <301443@nixpkgs.nixlore.dev>
+Subject: Xonsh no longer start
+Date: Thu, 04 Apr 2024 05:49:35 +0000
+Message-ID: <301444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301443/commits/1d457b815709d42281068f83138f0aca4ce7ea7c
-X-GitHub-Login: nazgu1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301444
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As there is new version of AirBuddy binary I've updated it.
+### Describe the bug
+After a recent `nixos-unstable` update, xonsh is no longer able to launch.
+```
+Traceback (most recent call last):
+  File "/nix/store/ghr6zvrvjcww884wrcj0pimmpjs2kx61-xonsh-0.15.1/bin/xonsh", line 5, in <module>
+    from xonsh.main import main
+ModuleNotFoundError: No module named 'xonsh'
+```
+### Steps To Reproduce
+Launch `xonsh`
 
-Remark: download URL returns newest version regardless of the version provided in file name
+### Expected behavior
+Xonsh should start without issue
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+I've found a change of python env that reached `nixos-unstable` recently (https://github.com/NixOS/nixpkgs/pull/297628). Perhaps it is the change that breaks xonsh.
+
+### Notify maintainers
+@AndersonTorres
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.22-xanmod1, NixOS, 24.05 (Uakari), 24.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+
 ---
- pkgs/os-specific/darwin/airbuddy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/airbuddy/default.nix b/pkgs/os-specific/darwin/airbuddy/default.nix
-index 19c1ada4408a..e3ce05950f63 100644
---- a/pkgs/os-specific/darwin/airbuddy/default.nix
-+++ b/pkgs/os-specific/darwin/airbuddy/default.nix
-@@ -6,12 +6,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "airbuddy";
--  version = "2.7.1";
-+  version = "2.7.2";
- 
-   src = fetchurl {
-     name = "AirBuddy.dmg";
-     url = "https://download.airbuddy.app/WebDownload/AirBuddy_v${finalAttrs.version}.dmg";
--    hash = "sha256-z8iy3kIBO+1HDgmWxXmFHArLdw85CLNSMvMFZfEJAp0=";
-+    hash = "sha256-bsxVfWthmetF0gfMgsZRAfdNzhplU+NpK+Xtk5NFaeg=";
-   };
- 
-   dontPatch = true;
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301444

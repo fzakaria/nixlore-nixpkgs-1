@@ -1,15 +1,27 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devcontainer: init at 0.58.0
-Date: Thu, 04 Apr 2024 16:56:46 +0000
-Message-ID: <301313.c2037721446@nixpkgs.nixlore.dev>
-In-Reply-To: <301313@nixpkgs.nixlore.dev>
-References: <301313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] argocd: 2.9.8 -> 2.9.9
+Date: Thu, 04 Apr 2024 17:32:49 +0000
+Message-ID: <301068.r1980695495@nixpkgs.nixlore.dev>
+In-Reply-To: <301068@nixpkgs.nixlore.dev>
+References: <301068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301313#issuecomment-2037721446
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301068#pullrequestreview-1980695495
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to move from mkYarnPackage -> stdenv.mkDerivation, it simplifies the derivation and doesn't make ofborg checks fail.
+Approved.
+
+Changes looks good, only security fixes in the diff
+
+https://github.com/argoproj/argo-cd/compare/v2.9.8...v2.9.9
+
+Result of `nixpkgs-review pr 301068` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- argocd
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

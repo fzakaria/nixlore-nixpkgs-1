@@ -1,29 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.plotnine: 0.13.3 -> 0.13.4
-Date: Thu, 04 Apr 2024 10:08:49 +0000
-Message-ID: <301485.c2036756616@nixpkgs.nixlore.dev>
-In-Reply-To: <301485@nixpkgs.nixlore.dev>
-References: <301485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-dap-ui: add dependencies nvim-dap and nvim-nio
+Date: Thu, 04 Apr 2024 10:09:58 +0000
+Message-ID: <301478.rc1551387812@nixpkgs.nixlore.dev>
+In-Reply-To: <301478.patch.07fe7753b94d@nixpkgs.nixlore.dev>
+References: <301478@nixpkgs.nixlore.dev> <301478.patch.07fe7753b94d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301485#issuecomment-2036756616
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301478#discussion_r1551387812
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301485` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -997,6 +997,10 @@
+>      dependencies = with self; [ nvim-dap ];
+>    };
+>  
+> +  nvim-dap-ui = super.nvim-dap-ui.overrideAttrs {
+> +    dependencies = with self; [ nvim-dap nvim-nio ];
+> +  };
 
-  4 packages marked as broken and skipped:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-
-  4 packages built:
-
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+could you add at least an nvimRequireCheck if you cant run the testsuite please ?

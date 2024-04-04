@@ -1,17 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refind: fixing cross compiling
-Date: Thu, 04 Apr 2024 18:34:40 +0000
-Message-ID: <301598.r1980842175@nixpkgs.nixlore.dev>
-In-Reply-To: <301598@nixpkgs.nixlore.dev>
-References: <301598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Leave doc team and nixdoc maintainers
+Date: Thu, 04 Apr 2024 18:35:33 +0000
+Message-ID: <301612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301598#pullrequestreview-1980842175
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301612
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for all the fish :)
 
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301612
+base-commit: a2d38866bdaeb787a3f3c67dc7d5eafb281599a4

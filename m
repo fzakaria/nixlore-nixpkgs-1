@@ -1,40 +1,74 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python312Packages.dploot: 2.7.0 -> 2.7.1
-Date: Thu, 04 Apr 2024 06:40:47 +0000
-Message-ID: <301456.patch.0192867d5332@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python312Packages.dploot: use nixfmt
+Date: Thu, 04 Apr 2024 06:40:48 +0000
+Message-ID: <301456.patch.9f4df77db0b6@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/0192867d5332f7871b1bc0b006c81f99ad998ee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/9f4df77db0b6a3e9104c88b9441fc0cdd5349470
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zblurx/dploot/releases/tag/2.7.1
 ---
- pkgs/development/python-modules/dploot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/dploot/default.nix         | 33 ++++++++-----------
+ 1 file changed, 14 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dploot/default.nix b/pkgs/development/python-modules/dploot/default.nix
-index af9e3c9117d7..e0acc73b1771 100644
+index e0acc73b1771..d8afa8317043 100644
 --- a/pkgs/development/python-modules/dploot/default.nix
 +++ b/pkgs/development/python-modules/dploot/default.nix
-@@ -12,14 +12,14 @@
+@@ -1,13 +1,14 @@
+-{ lib
+-, buildPythonPackage
+-, cryptography
+-, fetchPypi
+-, impacket
+-, lxml
+-, poetry-core
+-, pyasn1
+-, pythonOlder
+-, pythonRelaxDepsHook
++{
++  lib,
++  buildPythonPackage,
++  cryptography,
++  fetchPypi,
++  impacket,
++  lxml,
++  poetry-core,
++  pyasn1,
++  pythonOlder,
++  pythonRelaxDepsHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "dploot";
--  version = "2.7.0";
-+  version = "2.7.1";
-   pyproject = true;
+@@ -28,13 +29,9 @@ buildPythonPackage rec {
+     "pyasn1"
+   ];
  
-   disabled = pythonOlder "3.7";
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-76+cTukQOXE8tjaBrWVJY56+zVO5yqB5BT9q7+TBpnA=";
-+    hash = "sha256-vNL5xrZkfYO11i8ERqD9637vrMb3Gkmo3RjvQ1ONXbY=";
-   };
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
  
-   pythonRelaxDeps = [
+   dependencies = [
+     impacket
+@@ -43,9 +40,7 @@ buildPythonPackage rec {
+     lxml
+   ];
+ 
+-  pythonImportsCheck = [
+-    "dploot"
+-  ];
++  pythonImportsCheck = [ "dploot" ];
+ 
+   # No tests
+   doCheck = false;

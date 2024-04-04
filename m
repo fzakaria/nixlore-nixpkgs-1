@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpoller: 2.10.0 -> 2.11.0
-Date: Thu, 04 Apr 2024 13:25:32 +0000
-Message-ID: <301429.merged.1712237132@nixpkgs.nixlore.dev>
-In-Reply-To: <301429@nixpkgs.nixlore.dev>
-References: <301429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] darwin.libiconv: 50 -> 99 and move to pkgs/by-name
+Date: Thu, 04 Apr 2024 13:25:33 +0000
+Message-ID: <301354.c2037220111@nixpkgs.nixlore.dev>
+In-Reply-To: <301354@nixpkgs.nixlore.dev>
+References: <301354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301429
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301354#issuecomment-2037220111
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c8a92ed3c6f9788a69a0f5314eff431aa7ab1aa.
+Building libgit2 and libarchive on macOS 10.13 fails because of kyua having a failing test:
+
+`utils/process/executor_pid_test:pid_wrap  ->  failed: Line 114: current != -1 no
+t met  [0.012s]`

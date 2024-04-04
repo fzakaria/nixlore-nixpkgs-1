@@ -1,33 +1,39 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] patch-nupkgs: patch executables only
-Date: Thu, 04 Apr 2024 13:29:08 +0000
-Message-ID: <301546.patch.ff5be75edeaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] patch-nupkgs: add references to dynamically loaded libs
+Date: Thu, 04 Apr 2024 13:29:09 +0000
+Message-ID: <301546.patch.9b13927fd0a6@nixpkgs.nixlore.dev>
 In-Reply-To: <301546@nixpkgs.nixlore.dev>
 References: <301546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301546/commits/ff5be75edeaf8cdf52d9d0feec9fc1ebda26ce58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301546/commits/9b13927fd0a6cb013a8f7ef81ab6b6357dfe8cca
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is what we do in buildDotnetModule. Eventually I'd like to use this
+script there as well.
 ---
- pkgs/development/compilers/dotnet/patch-nupkgs.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/dotnet/patch-nupkgs.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/compilers/dotnet/patch-nupkgs.nix b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
-index ff80eee54fd6..7f3f1d2643f4 100644
+index 7f3f1d2643f4..572211b1b378 100644
 --- a/pkgs/development/compilers/dotnet/patch-nupkgs.nix
 +++ b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
-@@ -44,7 +44,9 @@ in writeShellScriptBin "patch-nupkgs" ''
-     echo "Patching package $x"
-     pushd "$x"
-     for p in $(find -type f); do
--      if [[ "$p" != *.nix-patched ]] && isELF "$p"; then
-+      if [[ "$p" != *.nix-patched ]] \
-+        && isELF "$p" \
-+        && patchelf --print-interpreter "$p" &>/dev/null; then
-         tmp="$p".$$.nix-patched
-         # if this fails to copy then another process must have patched it
-         cp --reflink=auto "$p" "$tmp" || continue
+@@ -54,6 +54,14 @@ in writeShellScriptBin "patch-nupkgs" ''
+         patchelf \
+           --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
+           "$tmp" ||:
++        # This makes sure that if the binary requires some specific runtime dependencies, it can find it.
++        # This fixes dotnet-built binaries like crossgen2
++        patchelf \
++          --add-needed libicui18n.so \
++          --add-needed libicuuc.so \
++          --add-needed libz.so \
++          --add-needed libssl.so \
++          "$tmp"
+         patchelf \
+           --add-rpath "${binaryRPath}" \
+           "$tmp" ||:

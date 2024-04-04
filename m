@@ -1,39 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] prowler: refactor
-Date: Thu, 04 Apr 2024 06:40:55 +0000
-Message-ID: <301456.patch.fc9d76911a46@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python311Packages.msgraph-sdk: use nixfmt
+Date: Thu, 04 Apr 2024 06:40:56 +0000
+Message-ID: <301456.patch.57442397aab8@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/fc9d76911a46dded5c6d1f6f666cf22f03b44a6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/57442397aab8adf03d8e6ffd4e13d39bb3c8dff3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prowler/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/msgraph-sdk/default.nix    | 33 +++++++++----------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
-index 662249049aad..2c1f8a13aca5 100644
---- a/pkgs/by-name/pr/prowler/package.nix
-+++ b/pkgs/by-name/pr/prowler/package.nix
-@@ -28,11 +28,14 @@ python3.pkgs.buildPythonApplication rec {
-   ];
+diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
+index a3ad7b98b356..90ec95814a0e 100644
+--- a/pkgs/development/python-modules/msgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
+@@ -1,15 +1,16 @@
+-{ lib
+-, azure-identity
+-, buildPythonPackage
+-, fetchFromGitHub
+-, microsoft-kiota-abstractions
+-, microsoft-kiota-authentication-azure
+-, microsoft-kiota-http
+-, microsoft-kiota-serialization-json
+-, microsoft-kiota-serialization-text
+-, msgraph-core
+-, pythonOlder
+-, setuptools
++{
++  lib,
++  azure-identity,
++  buildPythonPackage,
++  fetchFromGitHub,
++  microsoft-kiota-abstractions,
++  microsoft-kiota-authentication-azure,
++  microsoft-kiota-http,
++  microsoft-kiota-serialization-json,
++  microsoft-kiota-serialization-text,
++  msgraph-core,
++  pythonOlder,
++  setuptools,
+ }:
  
-   nativeBuildInputs = with python3.pkgs; [
--    poetry-core
-     pythonRelaxDepsHook
-   ];
+ buildPythonPackage rec {
+@@ -26,9 +27,7 @@ buildPythonPackage rec {
+     hash = "sha256-fAchReqVhkVhT48UrTnBUQerHmgB7qxpey0xrgxIVDs=";
+   };
  
--  propagatedBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [
-+    poetry-core
-+  ];
-+
-+  dependencies = with python3.pkgs; [
-     alive-progress
-     awsipranges
+-  nativeBuildInputs = [
+-    setuptools
+-  ];
++  nativeBuildInputs = [ setuptools ];
+ 
+   propagatedBuildInputs = [
      azure-identity
+@@ -43,9 +42,7 @@ buildPythonPackage rec {
+   # Module doesn't have tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "msgraph"
+-  ];
++  pythonImportsCheck = [ "msgraph" ];
+ 
+   meta = with lib; {
+     description = "Microsoft Graph SDK for Python";

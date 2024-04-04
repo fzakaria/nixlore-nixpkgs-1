@@ -1,15 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: hoppscotch (self-hosted, not desktop electron app)
-Date: Wed, 03 Apr 2024 05:42:35 +0000
-Message-ID: <261872.c2033575589@nixpkgs.nixlore.dev>
-In-Reply-To: <261872@nixpkgs.nixlore.dev>
-References: <261872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release: block on `aarch64` on `*-darwin` channels
+Date: Thu, 04 Apr 2024 23:52:00 +0000
+Message-ID: <262038.c2038465558@nixpkgs.nixlore.dev>
+In-Reply-To: <262038@nixpkgs.nixlore.dev>
+References: <262038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261872#issuecomment-2033575589
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262038#issuecomment-2038465558
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's the desktop app; this issue specifically requests the self-hosted module.
+@ofborg eval

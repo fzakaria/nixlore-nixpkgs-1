@@ -1,23 +1,23 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] nagiosPlugins: init from pkgs/servers/monitoring/nagios/plugins
-Date: Thu, 04 Apr 2024 20:11:08 +0000
-Message-ID: <298757.r1981003813@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 21:05:16 +0000
+Message-ID: <298757.c2038218735@nixpkgs.nixlore.dev>
 In-Reply-To: <298757@nixpkgs.nixlore.dev>
 References: <298757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757#pullrequestreview-1981003813
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298757#issuecomment-2038218735
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much for this pull request and for having the courage to restructure stuff. I came across your PR while searching for existing work to update `check_systemd`.
+Hello @oxzi 
+Thank you very much for the review :)
 
-Your commit-by-commit breakdown was especially helpful in understanding your thought process. Thank you again for your hard work!
+I've corrected the incorrect licenses on the 3 packages.
 
-I left a few comments where I thought changes were needed, mostly related to an incorrectly converted license.
+For the `check_wmi_plus` plugin, since the Git repository is no longer updated and it's no longer possible to diff easily between 2 versions, I'm not very confident about updating this plugin (update, "audit" upstream code & test the package) based on a tar.gz file hosted on a rather obscure Wordpress site, on my side unfortunately.
 
-I only built check_systemd, as it was the check plugin I was looking for, and it worked as expected.
-
-To keep things simple, I would advise against bumping packages any further, unless the upstream has been locked, as I commented.
+I suggest that we update this plugin in another PR instead.
+What do you think?

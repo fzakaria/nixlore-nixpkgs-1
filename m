@@ -1,16 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cuda-modules: apply lessons learned from cross-compilation attempts
-Date: Thu, 04 Apr 2024 21:44:26 +0000
-Message-ID: <301416.c2038287031@nixpkgs.nixlore.dev>
-In-Reply-To: <301416@nixpkgs.nixlore.dev>
-References: <301416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv.darwin: bootstrap darwin using updated tools
+Date: Thu, 04 Apr 2024 22:04:45 +0000
+Message-ID: <301252.r1981273698@nixpkgs.nixlore.dev>
+In-Reply-To: <301252@nixpkgs.nixlore.dev>
+References: <301252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#issuecomment-2038287031
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301252#pullrequestreview-1981273698
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- I suggest that we leave the file moves (`setupCudaHook` -> `setupCuda`, `markFor...Hook` -> `markFor...`) for a separate PR, so that the current one can be reviewed properly
-- I suggest that `logFromSetupHook` be wrapped into a `makeSetupHook` and moved to `pkgs/by-name`
+Approved.
+
+Built successfully on x86_64-darwin and aarch64-darwin. lgtm
+
+Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>

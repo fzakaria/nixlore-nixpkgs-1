@@ -1,73 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nixos/vaultwarden: drop lib.mdDoc
-Date: Thu, 04 Apr 2024 06:39:48 +0000
-Message-ID: <301456.patch.4799ffc61db0@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python311Packages.aiomisc: 17.5.2 -> 17.5.4
+Date: Thu, 04 Apr 2024 06:39:49 +0000
+Message-ID: <301456.patch.f5010e8d04a5@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/4799ffc61db05b132c080c7bca99b1f9cb754713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/f5010e8d04a5479df73bffd482c22e1eecbbc715
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/security/vaultwarden/default.nix        | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/aiomisc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-index e925319374af..b2920931f9a9 100644
---- a/nixos/modules/services/security/vaultwarden/default.nix
-+++ b/nixos/modules/services/security/vaultwarden/default.nix
-@@ -37,12 +37,12 @@ in {
-   ];
+diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
+index 92e016c786b8..d9c41639f805 100644
+--- a/pkgs/development/python-modules/aiomisc/default.nix
++++ b/pkgs/development/python-modules/aiomisc/default.nix
+@@ -22,14 +22,14 @@
  
-   options.services.vaultwarden = {
--    enable = lib.mkEnableOption (lib.mdDoc "vaultwarden");
-+    enable = lib.mkEnableOption "vaultwarden";
+ buildPythonPackage rec {
+   pname = "aiomisc";
+-  version = "17.5.2";
++  version = "17.5.4";
+   pyproject = true;
  
-     dbBackend = lib.mkOption {
-       type = lib.types.enum [ "sqlite" "mysql" "postgresql" ];
-       default = "sqlite";
--      description = lib.mdDoc ''
-+      description = ''
-         Which database backend vaultwarden will be using.
-       '';
-     };
-@@ -50,7 +50,7 @@ in {
-     backupDir = lib.mkOption {
-       type = with lib.types; nullOr str;
-       default = null;
--      description = lib.mdDoc ''
-+      description = ''
-         The directory under which vaultwarden will backup its persistent data.
-       '';
-       example = "/var/backup/vaultwarden";
-@@ -99,7 +99,7 @@ in {
-           SMTP_FROM_NAME = "example.com Bitwarden server";
-         }
-       '';
--      description = lib.mdDoc ''
-+      description = ''
-         The configuration of vaultwarden is done through environment variables,
-         therefore it is recommended to use upper snake case (e.g. {env}`DISABLE_2FA_REMEMBER`).
+   disabled = pythonOlder "3.7";
  
-@@ -127,7 +127,7 @@ in {
-       type = with lib.types; nullOr path;
-       default = null;
-       example = "/var/lib/vaultwarden.env";
--      description = lib.mdDoc ''
-+      description = ''
-         Additional environment file as defined in {manpage}`systemd.exec(5)`.
- 
-         Secrets like {env}`ADMIN_TOKEN` and {env}`SMTP_PASSWORD`
-@@ -161,7 +161,7 @@ in {
-       type = lib.types.package;
-       default = pkgs.vaultwarden.webvault;
-       defaultText = lib.literalExpression "pkgs.vaultwarden.webvault";
--      description = lib.mdDoc "Web vault package to use.";
-+      description = "Web vault package to use.";
-     };
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-bpR9HsR/7qVaDcTsHXJypGDyS7/BE/CzFk6eNaQ/C8k=";
++    hash = "sha256-/2WEaM9ZM9dbMA73XADOE2u5r3SfMAyjH8isOsXaJhE=";
    };
  
+   nativeBuildInputs = [

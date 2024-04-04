@@ -1,15 +1,17 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 23.11.1.2711 -> 24.3.2.23
-Date: Thu, 04 Apr 2024 21:00:44 +0000
-Message-ID: <301642.c2038211489@nixpkgs.nixlore.dev>
-In-Reply-To: <301642@nixpkgs.nixlore.dev>
-References: <301642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyd: 1.7.5 -> 1.7.7
+Date: Thu, 04 Apr 2024 21:03:11 +0000
+Message-ID: <301629.r1981165901@nixpkgs.nixlore.dev>
+In-Reply-To: <301629@nixpkgs.nixlore.dev>
+References: <301629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301642#issuecomment-2038211489
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301629#pullrequestreview-1981165901
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build clickhouse
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

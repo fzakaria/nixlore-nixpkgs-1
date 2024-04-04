@@ -1,40 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] python312Packages.llama-index-agent-openai: 0.2.1 -> 0.2.2
-Date: Thu, 04 Apr 2024 21:04:13 +0000
-Message-ID: <301647.patch.b3d0930fe26a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] python312Packages.llama-index-agent-openai: format with nixfmt
+Date: Thu, 04 Apr 2024 21:04:14 +0000
+Message-ID: <301647.patch.6c688e659af1@nixpkgs.nixlore.dev>
 In-Reply-To: <301647@nixpkgs.nixlore.dev>
 References: <301647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301647/commits/b3d0930fe26a4a31b1975096248f337a6e704fcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301647/commits/6c688e659af13be3ac3c9bd73ed7859ec9d785d7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-agent-openai/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../llama-index-agent-openai/default.nix      | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llama-index-agent-openai/default.nix b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-index 35b473ad8ef6..791f91a28077 100644
+index 791f91a28077..1f8de109b1de 100644
 --- a/pkgs/development/python-modules/llama-index-agent-openai/default.nix
 +++ b/pkgs/development/python-modules/llama-index-agent-openai/default.nix
-@@ -10,7 +10,7 @@
+@@ -1,11 +1,12 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, llama-index-core
+-, llama-index-llms-openai
+-, poetry-core
+-, pythonOlder
+-, pythonRelaxDepsHook
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  llama-index-core,
++  llama-index-llms-openai,
++  poetry-core,
++  pythonOlder,
++  pythonRelaxDepsHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "llama-index-agent-openai";
--  version = "0.2.1";
-+  version = "0.2.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "llama_index_agent_openai";
-     inherit version;
--    hash = "sha256-ydCixD0vdSuA99PdflbhEsSd3b0Gl0lzFTz9uTdLYrQ=";
-+    hash = "sha256-EgY92TLHQBV5b5c5hsxS14P1H9o45OrXKlbQ/RlZJe4=";
+@@ -21,9 +22,7 @@ buildPythonPackage rec {
+     hash = "sha256-EgY92TLHQBV5b5c5hsxS14P1H9o45OrXKlbQ/RlZJe4=";
    };
  
-   pythonRelaxDeps = [
+-  pythonRelaxDeps = [
+-    "llama-index-llms-openai"
+-  ];
++  pythonRelaxDeps = [ "llama-index-llms-openai" ];
+ 
+   build-system = [
+     poetry-core
+@@ -35,9 +34,7 @@ buildPythonPackage rec {
+     llama-index-llms-openai
+   ];
+ 
+-  pythonImportsCheck = [
+-    "llama_index.agent.openai"
+-  ];
++  pythonImportsCheck = [ "llama_index.agent.openai" ];
+ 
+   meta = with lib; {
+     description = "LlamaIndex Agent Integration for OpenAI";

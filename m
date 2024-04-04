@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skeema: 1.11.1 -> 1.11.2
-Date: Thu, 04 Apr 2024 02:56:13 +0000
-Message-ID: <301421.patch.3247466f3251@nixpkgs.nixlore.dev>
-In-Reply-To: <301421@nixpkgs.nixlore.dev>
-References: <301421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fspy: mark insecure due to vendoring ancient Electron
+Date: Thu, 04 Apr 2024 03:03:58 +0000
+Message-ID: <301400.rc1550825835@nixpkgs.nixlore.dev>
+In-Reply-To: <301400.patch.533c81beee5c@nixpkgs.nixlore.dev>
+References: <301400@nixpkgs.nixlore.dev> <301400.patch.533c81beee5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301421/commits/3247466f3251bcee4e67b8959cd04f149155702b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301400#discussion_r1550825835
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/skeema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/fspy/default.nix b/pkgs/applications/misc/fspy/default.nix
+> @@ -19,6 +19,7 @@ in appimageTools.wrapType2 {
+>      description = "A cross platform app for quick and easy still image camera matching";
+>      license = licenses.gpl3;
+>      homepage = "https://fspy.io/";
+> +    knownVulnerabilities = [ "Vendors ancient Electron" ];
 
-diff --git a/pkgs/tools/system/skeema/default.nix b/pkgs/tools/system/skeema/default.nix
-index 38d6c4d1f75a..68d1a1c627b3 100644
---- a/pkgs/tools/system/skeema/default.nix
-+++ b/pkgs/tools/system/skeema/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "skeema";
--  version = "1.11.1";
-+  version = "1.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "skeema";
-     repo = "skeema";
-     rev = "v${version}";
--    hash = "sha256-S7eMqaz8BZ80AwIrVmX+rnEgIwEdy8q65FIy6Mac4CY=";
-+    hash = "sha256-rnoIuftPmx1Qbn2ifEBGz4RiA/lBVemjMjcPr9Woflc=";
-   };
- 
-   vendorHash = null;
+```suggestion
+    knownVulnerabilities = [ "Vendors Electron 8 (end-of-life)" ];
+```
+to give some clarity

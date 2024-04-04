@@ -1,32 +1,41 @@
-From: "Yuchen He" <yuchenhe126@gmail.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] mumble: Add Yuchen He as package maintainer
-Date: Thu, 04 Apr 2024 06:40:43 +0000
-Message-ID: <301456.patch.4d86fa5350fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] chromium: 123.0.6312.86 -> 123.0.6312.105
+Date: Thu, 04 Apr 2024 06:40:44 +0000
+Message-ID: <301456.patch.fd50e9893a41@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/4d86fa5350fdaa60924495e1e9931c92ad67eb00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/fd50e9893a41a7b217315aec8781346eb096efc8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Yuchen He <yuchenhe126@gmail.com>
----
- pkgs/applications/networking/mumble/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop.html
 
-diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-index 1ba63841ce5f..0e7bc18c99c9 100644
---- a/pkgs/applications/networking/mumble/default.nix
-+++ b/pkgs/applications/networking/mumble/default.nix
-@@ -51,7 +51,7 @@ let
-       mainProgram = "mumble-server";
-       homepage = "https://mumble.info";
-       license = licenses.bsd3;
--      maintainers = with maintainers; [ infinisil felixsinger ];
-+      maintainers = with maintainers; [ infinisil felixsinger lilacious ];
-       platforms = platforms.linux;
+This update includes 3 security fixes.
+
+CVEs:
+CVE-2024-3156 CVE-2024-3158 CVE-2024-3159
+---
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 908442e2cb80..f6989b585f41 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -15,9 +15,9 @@
+         version = "2024-02-19";
+       };
      };
-   });
+-    hash = "sha256-b72MiRv4uxolKE92tK224FvyA56NM3FcCjijkc9m3ro=";
+-    hash_deb_amd64 = "sha256-JsEJw8aEptesRiCtIrfHRQu1xq27TzHSmUr+dsvnV7o=";
+-    version = "123.0.6312.86";
++    hash = "sha256-C17TPDVFW3+cHO1tcEghjI6H59TVPm9hdCrF2s5NI68=";
++    hash_deb_amd64 = "sha256-zmnBi4UBx52fQKHHJuUaCMuDJl7ntQzhG6h/yH7YPNU=";
++    version = "123.0.6312.105";
+   };
+   ungoogled-chromium = {
+     deps = {

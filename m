@@ -1,24 +1,23 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_22: 1.22.1 -> 1.22.2
-Date: Thu, 04 Apr 2024 06:29:44 +0000
-Message-ID: <301373.r1978845817@nixpkgs.nixlore.dev>
-In-Reply-To: <301373@nixpkgs.nixlore.dev>
-References: <301373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] replaceVars: init
+Date: Thu, 04 Apr 2024 06:41:56 +0000
+Message-ID: <301350.rc1551014534@nixpkgs.nixlore.dev>
+In-Reply-To: <301350.r1978865301@nixpkgs.nixlore.dev>
+References: <301350@nixpkgs.nixlore.dev> <301350.r1978865301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301373#pullrequestreview-1978845817
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1551014534
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/substitute/substitute-attrs.nix b/pkgs/build-support/substitute/substitute-attrs.nix
+> @@ -0,0 +1,40 @@
+> +{ lib, substitute }:
+> +
+> +/*
+> +  This is a wrapper around `substitute` in the stdenv, designed to be as easy to use as
+> +  `substituteAll` but have fewer pitfalls.
 
-Built locally on Linux x86_64:
-
-```bash
-./result/bin/go version
-go version go1.22.2 linux/amd64
-```
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Good pitch, but this is reference documentation, so it'd be better to just tell the audience what it does. (no suggestion; details tbd?)

@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_xanmod_latest.facetimehd: 0.6.8 -> 0.6.8.1
-Date: Thu, 04 Apr 2024 01:03:23 +0000
-Message-ID: <301364.closed.1712192603@nixpkgs.nixlore.dev>
-In-Reply-To: <301364@nixpkgs.nixlore.dev>
-References: <301364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_6.facetimehd: 0.6.8 -> 0.6.8.1
+Date: Thu, 04 Apr 2024 01:03:24 +0000
+Message-ID: <301370.closed.1712192604@nixpkgs.nixlore.dev>
+In-Reply-To: <301370@nixpkgs.nixlore.dev>
+References: <301370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301370
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

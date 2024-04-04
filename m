@@ -1,15 +1,15 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkhash: init at 1.5
-Date: Thu, 04 Apr 2024 14:56:04 +0000
-Message-ID: <298192.c2037440331@nixpkgs.nixlore.dev>
-In-Reply-To: <298192@nixpkgs.nixlore.dev>
-References: <298192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kexec-tools: 2.0.26 -> 2.0.28
+Date: Thu, 04 Apr 2024 17:40:51 +0000
+Message-ID: <298217.c2037811283@nixpkgs.nixlore.dev>
+In-Reply-To: <298217@nixpkgs.nixlore.dev>
+References: <298217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298192#issuecomment-2037440331
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298217#issuecomment-2037811283
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000  could it be backported to 23.11?
+@OfBorg test kexec

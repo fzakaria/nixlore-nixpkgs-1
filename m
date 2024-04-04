@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] vimPlugins.nvim-nio: init at 2024-04-02
-Date: Thu, 04 Apr 2024 05:53:05 +0000
-Message-ID: <301342.c2036243341@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 05:55:34 +0000
+Message-ID: <301342.c2036246604@nixpkgs.nixlore.dev>
 In-Reply-To: <301342@nixpkgs.nixlore.dev>
 References: <301342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301342#issuecomment-2036243341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301342#issuecomment-2036246604
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301342` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 301342` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   81 packages built:
 

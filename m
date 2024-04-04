@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Joaqu=C3=ADn_Tri=C3=B1anes?= <hi@joaquint.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] linuxKernel.packages.linux_6_8.facetimehd: 0.6.8 -> 0.6.8.1
-Date: Thu, 04 Apr 2024 06:40:41 +0000
-Message-ID: <301456.patch.c944eceef450@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] nuShellPlugins: 0.91.0 -> 0.92.0
+Date: Thu, 04 Apr 2024 06:40:42 +0000
+Message-ID: <301456.patch.5b8e995ae752@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/c944eceef4504d473e5c75297866f860cad19619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/5b8e995ae752d69683c4f6e040a06532c08e23a0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/facetimehd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/nushell/plugins/formats.nix | 2 +-
+ pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
+ pkgs/shells/nushell/plugins/query.nix   | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/facetimehd/default.nix b/pkgs/os-specific/linux/facetimehd/default.nix
-index 30d232f6eb88..ceba075758a6 100644
---- a/pkgs/os-specific/linux/facetimehd/default.nix
-+++ b/pkgs/os-specific/linux/facetimehd/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
+index fad270fb8df5..d9c98ccb9d87 100644
+--- a/pkgs/shells/nushell/plugins/formats.nix
++++ b/pkgs/shells/nushell/plugins/formats.nix
+@@ -12,7 +12,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_formats";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-sEc+Oa2s8d3/9mye/9cHipjamPmLj6P38Jh24VrpfXM=";
++  cargoHash = "sha256-vl7tGXEFYc8ffS65SiQvUDkXLW4WhjHlb4tW2BSTWDU=";
  
- stdenv.mkDerivation rec {
-   name = "facetimehd-${version}-${kernel.version}";
--  version = "0.6.8";
-+  version = "0.6.8.1";
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     LIBCLANG_PATH = "${libclang.lib}/lib";
+diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
+index 8a11be39ef59..39f871244776 100644
+--- a/pkgs/shells/nushell/plugins/gstat.nix
++++ b/pkgs/shells/nushell/plugins/gstat.nix
+@@ -12,7 +12,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_gstat";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-wtw4S5fbZPh6OXmbbQu8oXpo0/rXWdOGHspx+z8Fjns=";
++  cargoHash = "sha256-n7oMaFUG5eCKFW3ZkeFzSbQ4at/BwxUQPLseeWvEGw4=";
  
-   # Note: When updating this revision:
-   # 1. Also update pkgs/os-specific/linux/firmware/facetimehd-firmware/
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     owner = "patjak";
-     repo = "facetimehd";
-     rev = version;
--    sha256 = "sha256-Tze85Hx1YmStAKenmF/S1JuMDq5eVjBcs3LSWXjyE7w=";
-+    sha256 = "sha256-h5Erga2hlDIWdDKQbkmkLY1aNCibFM7SVSnxVcoToaM=";
-   };
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     LIBCLANG_PATH = "${libclang.lib}/lib";
+diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
+index daee91a6e919..36e3e457108a 100644
+--- a/pkgs/shells/nushell/plugins/query.nix
++++ b/pkgs/shells/nushell/plugins/query.nix
+@@ -11,7 +11,7 @@
+ rustPlatform.buildRustPackage {
+   pname = "nushell_plugin_query";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-u6etPrtq/q37CvJ2rkoFvVDBgu/YyVugeGOJbeHcSek=";
++  cargoHash = "sha256-gKVJTGDpKS79TNJxk302h9K9oaTPE5GP0v+OPwpY9K4=";
  
-   preConfigure = ''
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     LIBCLANG_PATH = "${libclang.lib}/lib";

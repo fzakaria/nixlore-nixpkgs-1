@@ -1,35 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_foliate_3.1.0_=E2=86=92_3.1.1?=
-Date: Thu, 04 Apr 2024 00:45:34 +0000
-Message-ID: <301398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus.ui: 0.6 -> 0.7
+Date: Thu, 04 Apr 2024 00:49:09 +0000
+Message-ID: <301324.c2035883757@nixpkgs.nixlore.dev>
+In-Reply-To: <301324@nixpkgs.nixlore.dev>
+References: <301324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301398
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301324#issuecomment-2035883757
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: foliate
-- Latest released version: 3.11
-- Current version on the unstable channel: 3.1.0
-- Current version on the stable/release channel: 2.6.4
-- [ X ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@onny 
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/301398
+@ofborg test incus.ui

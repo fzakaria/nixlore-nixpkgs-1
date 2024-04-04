@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_6.facetimehd: 0.6.8 -> 0.6.8.1
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_1.facetimehd: 0.6.8 -> 0.6.8.1
 Date: Thu, 04 Apr 2024 01:03:24 +0000
-Message-ID: <301370.closed.1712192604@nixpkgs.nixlore.dev>
-In-Reply-To: <301370@nixpkgs.nixlore.dev>
-References: <301370@nixpkgs.nixlore.dev>
+Message-ID: <301389.closed.1712192604@nixpkgs.nixlore.dev>
+In-Reply-To: <301389@nixpkgs.nixlore.dev>
+References: <301389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301389
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

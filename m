@@ -1,35 +1,77 @@
 From: "nokazn" <41154684+nokazn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add nokazn
-Date: Thu, 04 Apr 2024 09:36:11 +0000
-Message-ID: <301492.patch.9d735480037e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] proto: init at 0.32.2
+Date: Thu, 04 Apr 2024 09:36:12 +0000
+Message-ID: <301492.patch.b42ac8092316@nixpkgs.nixlore.dev>
 In-Reply-To: <301492@nixpkgs.nixlore.dev>
 References: <301492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301492/commits/9d735480037ee45a1f64063dc872e7e44db2e910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301492/commits/b42ac809231651028ac50ffb38d41857348b9ee1
 X-GitHub-Login: nokazn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pr/proto/package.nix | 52 +++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/pr/proto/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 34181378687d..8cc1f251bb71 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14348,6 +14348,12 @@
-     githubId = 42322511;
-     name = "Patryk Kwiatek";
-   };
-+  nokazn = {
-+    email = "me@nokazn.me";
-+    github = "nokazn";
-+    githubId = 41154684;
-+    name = "nokazn";
+diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
+new file mode 100644
+index 000000000000..62ca8f2b025d
+--- /dev/null
++++ b/pkgs/by-name/pr/proto/package.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, darwin
++, libiconv
++, makeBinaryWrapper
++, pkg-config
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "proto";
++  version = "0.32.2";
++
++  src = fetchFromGitHub {
++    owner = "moonrepo";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-QxaVXggVfr3O26RwSuUx4qpabhWE9+ZFLKRin/ya2e4=";
 +  };
-   nomeata = {
-     email = "mail@joachim-breitner.de";
-     github = "nomeata";
++
++  cargoHash = "sha256-j5wXmlauhrUnUVTj/KyqDrf1y9bq3ZInREZXIUQImVE=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.SystemConfiguration
++    libiconv
++  ];
++  nativeBuildInputs = [ makeBinaryWrapper pkg-config ];
++
++  # Tests requires network access
++  doCheck = false;
++  cargoBuildFlags = [ "--bin proto" "--bin proto-shim" ];
++
++  postInstall = ''
++    # proto looks up a proto-shim executable file in $PROTO_LOOKUP_DIR
++    wrapProgram $out/bin/${pname} \
++      --set PROTO_LOOKUP_DIR $out/bin
++  '';
++
++  meta = {
++    description = "A pluggable multi-language version manager";
++    longDescription = ''
++      proto is a pluggable next-generation version manager for multiple programming languages. A unified toolchain.
++    '';
++    homepage = "https://moonrepo.dev/proto";
++    changelog = "https://github.com/moonrepo/proto/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nokazn ];
++    mainProgram = "proto";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++  };
++}

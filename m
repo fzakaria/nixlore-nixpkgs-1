@@ -1,45 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.py-serializable: refactor
-Date: Thu, 04 Apr 2024 14:29:51 +0000
-Message-ID: <301561.patch.b9c620dae5c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.py-serializable: format with nixfmt
+Date: Thu, 04 Apr 2024 14:29:52 +0000
+Message-ID: <301561.patch.f53d82884796@nixpkgs.nixlore.dev>
 In-Reply-To: <301561@nixpkgs.nixlore.dev>
 References: <301561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301561/commits/b9c620dae5c3452972a68844f3ca3202a85e5065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301561/commits/f53d828847965ee54f40bacb9237bd0e71c9878b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-serializable/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../py-serializable/default.nix               | 31 ++++++++-----------
+ 1 file changed, 13 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/development/python-modules/py-serializable/default.nix b/pkgs/development/python-modules/py-serializable/default.nix
-index afc959f67415..373f61abbbfe 100644
+index 373f61abbbfe..dd7b8dd4312d 100644
 --- a/pkgs/development/python-modules/py-serializable/default.nix
 +++ b/pkgs/development/python-modules/py-serializable/default.nix
-@@ -23,11 +23,11 @@ buildPythonPackage rec {
+@@ -1,12 +1,13 @@
+-{ lib
+-, buildPythonPackage
+-, defusedxml
+-, fetchFromGitHub
+-, lxml
+-, poetry-core
+-, pytestCheckHook
+-, pythonOlder
+-, xmldiff
++{
++  lib,
++  buildPythonPackage,
++  defusedxml,
++  fetchFromGitHub,
++  lxml,
++  poetry-core,
++  pytestCheckHook,
++  pythonOlder,
++  xmldiff,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,13 +24,9 @@ buildPythonPackage rec {
      hash = "sha256-oVjb7/9RWvQd5L6xQBrspfblPzMaRvnZHDuojTuq+zE=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
+-  dependencies = [
+-    defusedxml
+-  ];
++  dependencies = [ defusedxml ];
+ 
+   nativeCheckInputs = [
+     lxml
+@@ -37,9 +34,7 @@ buildPythonPackage rec {
+     xmldiff
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     defusedxml
-   ];
+-  pythonImportsCheck = [
+-    "serializable"
+-  ];
++  pythonImportsCheck = [ "serializable" ];
  
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "Pythonic library to aid with serialisation and deserialisation to/from JSON and XML";
-+    description = "Library to aid with serialisation and deserialisation to/from JSON and XML";
-     homepage = "https://github.com/madpah/serializable";
-     changelog = "https://github.com/madpah/serializable/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
+   disabledTests = [
+     # AssertionError: '<ns0[155 chars]itle>The Phoenix

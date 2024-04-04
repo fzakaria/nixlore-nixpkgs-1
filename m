@@ -1,26 +1,28 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] akkoma: 3.11.0 -> 3.12.1
-Date: Thu, 04 Apr 2024 14:26:34 +0000
-Message-ID: <300343.rc1551791960@nixpkgs.nixlore.dev>
-In-Reply-To: <300343.patch.d598b5d88da2@nixpkgs.nixlore.dev>
-References: <300343@nixpkgs.nixlore.dev> <300343.patch.d598b5d88da2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: in overlays, pull functions from `self`, not `super`
+Date: Thu, 04 Apr 2024 14:28:17 +0000
+Message-ID: <300416.rc1551794731@nixpkgs.nixlore.dev>
+In-Reply-To: <300416.patch.f4f6188db6c0@nixpkgs.nixlore.dev>
+References: <300416@nixpkgs.nixlore.dev> <300416.patch.f4f6188db6c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300343#discussion_r1551791960
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300416#discussion_r1551794731
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -366,6 +366,10 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->    - The `erlang_node_short_name`, `erlang_node_name`, `port` and `options` configuration parameters are gone, and have been replaced with an `environment` parameter.
->      Use the appropriate [environment variables](https://hexdocs.pm/livebook/readme.html#environment-variables) inside `environment` to configure the service instead.
->  
-> +- `akkoma` now requires setting the base URL for uploaded media (`settings."Pleroma.Upload".base_url`).
-> +  This is recommended to be a separate (sub)domain to the one Akkoma is hosted at.
-> +  See [here]() for more details.
+> diff --git a/doc/using/overlays.chapter.md b/doc/using/overlays.chapter.md
+> @@ -51,15 +51,15 @@ self: super:
+>    boost = super.boost.override {
+>      python = self.python3;
+>    };
+> -  rr = super.callPackage ./pkgs/rr {
+> +  rr = self.callPackage ./pkgs/rr {
+>      stdenv = self.stdenv_32bit;
+>    };
 
-The same is true for the proxy functionality (if used). I'd add something about that too.
+```suggestion
+```
 
-And you probably wanted to link to https://meta.akkoma.dev/t/akkoma-stable-2024-03-securer-i-barely-know-her/681#explicit-upload-and-media-proxy-domains-5 ? :)
+Let's avoid the `callPackage` example entirely for now, since it's a bit confusing (both `self.callPackage` and `super.callPackage` use dependencies from `self`).

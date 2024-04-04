@@ -1,45 +1,65 @@
 From: "Mathew Polzin" <matt.polzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] doc: update name of luarocks update package in codedoc
-Date: Thu, 04 Apr 2024 15:30:25 +0000
-Message-ID: <301580.patch.349f53a77c40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] luaPackages.pathlib-nvim: init at 2.2.0-1
+Date: Thu, 04 Apr 2024 15:30:26 +0000
+Message-ID: <301580.patch.fb8a433b0dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <301580@nixpkgs.nixlore.dev>
 References: <301580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301580/commits/349f53a77c40b6359c06b515acf98f72b5c720a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301580/commits/fb8a433b0dd16133b49ef1a9a41959be8e41c5a1
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/pluginupdate.py             | 2 +-
- pkgs/development/lua-modules/updater/updater.py | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
 
-diff --git a/maintainers/scripts/pluginupdate.py b/maintainers/scripts/pluginupdate.py
-index 056abda85bfd..239f529f9eaa 100644
---- a/maintainers/scripts/pluginupdate.py
-+++ b/maintainers/scripts/pluginupdate.py
-@@ -1,7 +1,7 @@
- # python library used to update plugins:
- # - pkgs/applications/editors/vim/plugins/update.py
- # - pkgs/applications/editors/kakoune/plugins/update.py
--# - maintainers/scripts/update-luarocks-packages
-+# - pkgs/development/lua-modules/updater/updater.py
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index ff5b81358500..a4e46e6991bc 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -107,6 +107,7 @@ nlua,,,,,,teto
+ nui.nvim,,,,,,mrcjkb
+ nvim-cmp,https://github.com/hrsh7th/nvim-cmp,,,,,
+ nvim-nio,,,,,,mrcjkb
++pathlib.nvim,,,,,,
+ penlight,https://github.com/lunarmodules/Penlight.git,,,,,alerque
+ plenary.nvim,https://github.com/nvim-lua/plenary.nvim.git,,,,5.1,
+ rapidjson,https://github.com/xpol/lua-rapidjson.git,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index dd7eed8dea8c..fc312a599bb3 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -3028,6 +3028,29 @@ buildLuarocksPackage {
+   };
+ }) {};
  
- # format:
- # $ nix run nixpkgs#black maintainers/scripts/pluginupdate.py
-diff --git a/pkgs/development/lua-modules/updater/updater.py b/pkgs/development/lua-modules/updater/updater.py
-index 3f1d27ab129f..407b4104b774 100755
---- a/pkgs/development/lua-modules/updater/updater.py
-+++ b/pkgs/development/lua-modules/updater/updater.py
-@@ -32,7 +32,7 @@ TMP_FILE = "$(mktemp)"
- GENERATED_NIXFILE = "pkgs/development/lua-modules/generated-packages.nix"
- 
- HEADER = """/* {GENERATED_NIXFILE} is an auto-generated file -- DO NOT EDIT!
--Regenerate it with: nix run nixpkgs#update-luarocks-packages
-+Regenerate it with: nix run nixpkgs#luarocks-packages-updater
- You can customize the generated packages in pkgs/development/lua-modules/overrides.nix
- */
- """.format(
++pathlib-nvim = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, lua, luaOlder, nvim-nio }:
++buildLuarocksPackage {
++  pname = "pathlib.nvim";
++  version = "2.2.0-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/pathlib.nvim-2.2.0-1.rockspec";
++    sha256 = "0zj3psdq06822y8vl117z3y7zlc6jxwqppbv9irgwzr60wdz517n";
++  }).outPath;
++  src = fetchzip {
++    url    = "https://github.com/pysan3/pathlib.nvim/archive/v2.2.0.zip";
++    sha256 = "1nyl3y0z2rrr35dyk2ypv8xjx43zamqxlpdq468iyyhfvkplz9yw";
++  };
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ lua nvim-nio ];
++
++  meta = {
++    homepage = "https://pysan3.github.io/pathlib.nvim/";
++    description = "OS Independent, ultimate solution to path handling in neovim.";
++    license.fullName = "MPL-2.0";
++  };
++}) {};
++
+ penlight = callPackage({ buildLuarocksPackage, fetchgit, lua, luaOlder, luafilesystem }:
+ buildLuarocksPackage {
+   pname = "penlight";

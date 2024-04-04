@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] cuda-modules: apply lessons learned from cross-compilation attempts
-Date: Thu, 04 Apr 2024 21:39:01 +0000
-Message-ID: <301416.rc1552484149@nixpkgs.nixlore.dev>
-In-Reply-To: <301416@nixpkgs.nixlore.dev>
-References: <301416@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 21:39:42 +0000
+Message-ID: <301416.rc1552485242@nixpkgs.nixlore.dev>
+In-Reply-To: <301416.rc1552484149@nixpkgs.nixlore.dev>
+References: <301416@nixpkgs.nixlore.dev> <301416.rc1552484149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#discussion_r1552484149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#discussion_r1552485242
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # This hook is meant only to add a stub file to the nix-support directory of the package including it in its
 > +    # nativeBuildInputs, so that the setup hook propagated by cuda_nvcc, setup-cuda, can detect it and add the
 
-Why would we ever put `markForCudaToolkitRoot` in propagated inputs?
+I misread, sorry

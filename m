@@ -1,53 +1,31 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] cuda-modules: update uses of substituteInPlace to --replace-fail to fix deprecation warning
-Date: Thu, 04 Apr 2024 02:28:04 +0000
-Message-ID: <301416.patch.d22f03ede96f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] cudaPackages.markForCudatoolkitRootHook: always set return explicitly
+Date: Thu, 04 Apr 2024 02:28:05 +0000
+Message-ID: <301416.patch.ad2a4e862cc7@nixpkgs.nixlore.dev>
 In-Reply-To: <301416@nixpkgs.nixlore.dev>
 References: <301416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416/commits/d22f03ede96f524c2215fb1a94970714123f39d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416/commits/ad2a4e862cc760386ed6f0b86dc0f2774114838d
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cuda-modules/cuda-library-samples/generic.nix           | 2 +-
- pkgs/development/cuda-modules/cuda/overrides.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook.sh  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/cuda-modules/cuda-library-samples/generic.nix b/pkgs/development/cuda-modules/cuda-library-samples/generic.nix
-index 4797871731b8..64131ab59b82 100644
---- a/pkgs/development/cuda-modules/cuda-library-samples/generic.nix
-+++ b/pkgs/development/cuda-modules/cuda-library-samples/generic.nix
-@@ -76,7 +76,7 @@ in
-       # CUTENSOR_ROOT is double escaped
-       postPatch = ''
-         substituteInPlace CMakeLists.txt \
--          --replace "\''${CUTENSOR_ROOT}/include" "${cutensor.dev}/include"
-+          --replace-fail "\''${CUTENSOR_ROOT}/include" "${cutensor.dev}/include"
-       '';
+diff --git a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook.sh b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook.sh
+index ba04c2e0806a..cea82d817a12 100644
+--- a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook.sh
++++ b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook.sh
+@@ -7,7 +7,7 @@ echo "Sourcing mark-for-cudatoolkit-root-hook" >&2
  
-       CUTENSOR_ROOT = cutensor;
-diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index 9a2360d7f7c1..c170e3d39c91 100644
---- a/pkgs/development/cuda-modules/cuda/overrides.nix
-+++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -134,13 +134,13 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
-         (oldAttrs.postPatch or "")
-         + ''
-           substituteInPlace bin/nvcc.profile \
--            --replace \
-+            --replace-fail \
-               '$(TOP)/lib' \
-               "''${!outputLib}/lib" \
--            --replace \
-+            --replace-fail \
-               '$(TOP)/$(_NVVM_BRANCH_)' \
-               "''${!outputBin}/nvvm" \
--            --replace \
-+            --replace-fail \
-               '$(TOP)/$(_TARGET_DIR_)/include' \
-               "''${!outputDev}/include"
+ markForCUDAToolkit_ROOT() {
+     mkdir -p "${prefix}/nix-support"
+-    [[ -f "${prefix}/nix-support/include-in-cudatoolkit-root" ]] && return
++    [[ -f "${prefix}/nix-support/include-in-cudatoolkit-root" ]] && return 0
+     echo "$pname-$output" > "${prefix}/nix-support/include-in-cudatoolkit-root"
+ }
  

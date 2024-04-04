@@ -1,29 +1,29 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proto: init at 0.32.2
-Date: Thu, 04 Apr 2024 10:07:57 +0000
-Message-ID: <301492.rc1551385573@nixpkgs.nixlore.dev>
-In-Reply-To: <301492.patch.b42ac8092316@nixpkgs.nixlore.dev>
-References: <301492@nixpkgs.nixlore.dev> <301492.patch.b42ac8092316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.plotnine: 0.13.3 -> 0.13.4
+Date: Thu, 04 Apr 2024 10:08:49 +0000
+Message-ID: <301485.c2036756616@nixpkgs.nixlore.dev>
+In-Reply-To: <301485@nixpkgs.nixlore.dev>
+References: <301485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301492#discussion_r1551385573
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301485#issuecomment-2036756616
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    longDescription = ''
-> +      proto is a pluggable next-generation version manager for multiple programming languages. A unified toolchain.
-> +      If you use language runtimes installed by proto, you need to set `''${PROTO_HOME:-$HOME/.proto}/bin` to `PATH` in your shell startup files.
-> +    '';
-> +    homepage = "https://moonrepo.dev/proto";
-> +    changelog = "https://github.com/moonrepo/proto/releases/tag/v${version}";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ nokazn ];
+Result of `nixpkgs-review pr 301485` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    maintainers = with lib.maintainers; [ nokazn ];
-```
+  4 packages marked as broken and skipped:
+
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+
+  4 packages built:
+
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist

@@ -1,54 +1,51 @@
-From: "Rutherther" <rutherther@proton.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: add libnotify runtime dependency
-Date: Thu, 04 Apr 2024 11:40:40 +0000
-Message-ID: <301522.patch.572436afc3ee@nixpkgs.nixlore.dev>
-In-Reply-To: <301522@nixpkgs.nixlore.dev>
-References: <301522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.glances-api: 0.5.1 -> 0.6.0
+Date: Thu, 04 Apr 2024 11:41:07 +0000
+Message-ID: <301523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301522/commits/572436afc3ee6e6aa88700ef504e3795783adbcf
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301523
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ce12029c8e52979c53f89327c3fafd8919c580f)
----
- .../instant-messengers/element/element-desktop.nix     | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Diff: https://github.com/home-assistant-ecosystem/python-glances-api/compare/refs/tags/0.5.1...0.6.0
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index 4eb5707fe256..1ebe45cfd048 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -16,6 +16,7 @@
- , AppKit
- , CoreServices
- , desktopToDarwinBundle
-+, libnotify
- , useKeytar ? true
- }:
- 
-@@ -77,7 +78,13 @@ stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
-     runHook postBuild
-   '';
- 
--  installPhase = ''
-+  installPhase =
-+    let
-+      libPath = lib.makeLibraryPath [
-+        libnotify
-+      ];
-+    in
-+  ''
-     runHook preInstall
- 
-     # resources
-@@ -104,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: builtins.removeAttrs pinData [ "hashes" ] // {
-     # LD_PRELOAD workaround for sqlcipher not found: https://github.com/matrix-org/seshat/issues/102
-     makeWrapper '${electron}/bin/electron' "$out/bin/${executableName}" \
-       --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher.so \
-+      --set LD_LIBRARY_PATH "${libPath}" \
-       --add-flags "$out/share/element/electron" \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
- 
+Changelog: https://github.com/home-assistant-ecosystem/python-glances-api/releases/tag/0.6.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301523
+base-commit: 6224a79e0bf1e74e83f8bfd55c371d5a02cfcab8

@@ -1,113 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Luz" <luz666@daum.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python311Packages.aiomisc: use nixfmt
-Date: Thu, 04 Apr 2024 06:41:17 +0000
-Message-ID: <301456.patch.0d35be12b4dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] librepcb: 1.0.0 -> 1.1.0
+Date: Thu, 04 Apr 2024 06:41:18 +0000
+Message-ID: <301456.patch.a772d1f6c1c3@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/0d35be12b4dc254e1c8bbc4893a91f63f79caf9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/a772d1f6c1c3179c4c98cf4a2e9cf3e44557cf28
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiomisc/default.nix        | 57 ++++++++-----------
- 1 file changed, 24 insertions(+), 33 deletions(-)
+ pkgs/applications/science/electronics/librepcb/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
-index ea49d322d317..b61bcec10d42 100644
---- a/pkgs/development/python-modules/aiomisc/default.nix
-+++ b/pkgs/development/python-modules/aiomisc/default.nix
-@@ -1,23 +1,24 @@
--{ lib
--, aiocontextvars
-+{
-+  lib,
-+  aiocontextvars,
-   #, aiocarbon
--, aiohttp
-+  aiohttp,
-   #, aiohttp-asgi
--, async-timeout
--, buildPythonPackage
--, colorlog
--, croniter
--, fastapi
--, fetchPypi
--, logging-journald
--, poetry-core
--, pytestCheckHook
--, pythonOlder
--, raven
-+  async-timeout,
-+  buildPythonPackage,
-+  colorlog,
-+  croniter,
-+  fastapi,
-+  fetchPypi,
-+  logging-journald,
-+  poetry-core,
-+  pytestCheckHook,
-+  pythonOlder,
-+  raven,
-   #, raven-aiohttp
--, setproctitle
--, setuptools
--, uvloop
-+  setproctitle,
-+  setuptools,
-+  uvloop,
+diff --git a/pkgs/applications/science/electronics/librepcb/default.nix b/pkgs/applications/science/electronics/librepcb/default.nix
+index dfd679d4d531..67bc014646e0 100644
+--- a/pkgs/applications/science/electronics/librepcb/default.nix
++++ b/pkgs/applications/science/electronics/librepcb/default.nix
+@@ -1,22 +1,21 @@
+ { stdenv, lib, fetchFromGitHub
+-, qtbase, qttools, qtquickcontrols2, opencascade-occt, libGLU, libSM, freeimage, cmake, wrapQtAppsHook
++, qtbase, qttools, qtquickcontrols2, opencascade-occt, libGLU, cmake, wrapQtAppsHook
  }:
  
- buildPythonPackage rec {
-@@ -32,9 +33,7 @@ buildPythonPackage rec {
-     hash = "sha256-/2WEaM9ZM9dbMA73XADOE2u5r3SfMAyjH8isOsXaJhE=";
+ stdenv.mkDerivation rec {
+   pname = "librepcb";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner  = pname;
+     repo   = pname;
+     rev    = version;
+-    sha256 = "sha256-2o2Gue/RnDWxe8jk/Ehx9CM+B3ac5rEQn0H7yodUEZ8=";
++    sha256 = "sha256-Vyp7asVqvKFkkEb67LXapMkT1AQSburN3+B2dXIPcEU=";
+     fetchSubmodules = true;
    };
  
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
+   nativeBuildInputs = [ cmake qttools wrapQtAppsHook qtquickcontrols2 opencascade-occt libGLU ];
+   buildInputs = [ qtbase ];
+-  propagatedBuildInputs = [ libSM freeimage ];
  
-   dependencies = [
-     colorlog
-@@ -49,32 +48,24 @@ buildPythonPackage rec {
-     pytestCheckHook
-     raven
-     setproctitle
--  ]  ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
-   passthru.optional-dependencies = {
--    aiohttp = [
--      aiohttp
--    ];
-+    aiohttp = [ aiohttp ];
-     #asgi = [
-     #  aiohttp-asgi
-     #];
--    cron = [
--      croniter
--    ];
-+    cron = [ croniter ];
-     #carbon = [
-     #  aiocarbon
-     #];
-     #raven = [
-     #  raven-aiohttp
-     #];
--    uvloop = [
--      uvloop
--    ];
-+    uvloop = [ uvloop ];
-   };
- 
--  pythonImportsCheck = [
--    "aiomisc"
--  ];
-+  pythonImportsCheck = [ "aiomisc" ];
- 
-   # Upstream stopped tagging with 16.2
-   doCheck = false;
+   meta = with lib; {
+     description = "A free EDA software to develop printed circuit boards";

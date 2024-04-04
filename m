@@ -1,13 +1,13 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update `toPythonApplication` section according to RFC 140
-Date: Thu, 04 Apr 2024 12:20:18 +0000
-Message-ID: <294988.rc1551572940@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 13:48:07 +0000
+Message-ID: <294988.rc1551729228@nixpkgs.nixlore.dev>
 In-Reply-To: <294988.rc1550780654@nixpkgs.nixlore.dev>
 References: <294988@nixpkgs.nixlore.dev> <294988.rc1550780654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294988#discussion_r1551572940
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294988#discussion_r1551729228
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +```
 > +
 
-This is already documented in the [`pkgs/by-name` readme](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults). I thought about making the same suggestion, but IMO it's better to have that information deduplicated. Perhaps add a pointer to the readme instead?
+How about
+```suggestion
+
+In case the top-level Python application requires a specific interpreter version, [change the implicit default value](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults) of argument `python3Packages` to the desired package set, instead of hard-coding `python3*Packages` as an argument. This ensures consistent interpreter version overriding via [`<pkg>.override](#sec-pkg-override) and argument `python3Package`.
+```

@@ -1,47 +1,52 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "Tochiaha" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stem: init at 1.8.2
-Date: Thu, 04 Apr 2024 14:24:06 +0000
-Message-ID: <301559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stem: init at 1.8.2
+Date: Thu, 04 Apr 2024 14:24:07 +0000
+Message-ID: <301559.patch.421bea291367@nixpkgs.nixlore.dev>
+In-Reply-To: <301559@nixpkgs.nixlore.dev>
+References: <301559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301559/commits/421bea29136711c13c56cd8f7821fac625504164
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/stem/default.nix | 27 +++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/development/tools/stem/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301559
-base-commit: 32640ac835d546bcd43fc6a4ed1f75f80f2e51a8
+diff --git a/pkgs/development/tools/stem/default.nix b/pkgs/development/tools/stem/default.nix
+new file mode 100644
+index 000000000000..ba7ce24611b1
+--- /dev/null
++++ b/pkgs/development/tools/stem/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, fetchFromGitHub
++, python3Packages
++}:
++
++python3Packages.buildPythonPackage rec {
++  pname = "stem";
++  version = "1.8.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "torproject";
++    repo = "stem";
++    rev = version;
++    hash = "sha256-9BXeE/sVa13jr8G060aWjc49zgDVBhjaR6nt4lSxc0g=";
++  };
++
++  nativeBuildInputs = with python3Packages; [ setuptools ];
++
++  meta = with lib; {
++    description = "Stem is a Python controller library for Tor";
++    homepage = "https://stem.torproject.org/";
++    license = with licenses.gpl3Only;
++    maintainers = with maintainers; [ tochiaha ];
++    mainProgram = "tor-prompt";
++  };
++}

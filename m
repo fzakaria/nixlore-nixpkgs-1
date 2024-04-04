@@ -1,73 +1,106 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/21] python312Packages.openai: 1.13.3 -> 1.16.2
-Date: Thu, 04 Apr 2024 21:04:11 +0000
-Message-ID: <301647.patch.b2beca684473@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/21] python312Packages.openai: format with nixfmt
+Date: Thu, 04 Apr 2024 21:04:12 +0000
+Message-ID: <301647.patch.ec706c6b7d22@nixpkgs.nixlore.dev>
 In-Reply-To: <301647@nixpkgs.nixlore.dev>
 References: <301647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301647/commits/b2beca6844736724782d4017a808fb613d077ee8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301647/commits/ec706c6b7d2254cba3167b82a622ff772e5def80
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.13.3...v1.16.2
-
-Changelog: https://github.com/openai/openai-python/releases/tag/v1.16.2
 ---
- pkgs/development/python-modules/openai/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../python-modules/openai/default.nix         | 59 +++++++++----------
+ 1 file changed, 27 insertions(+), 32 deletions(-)
 
 diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index 7c8397dc304f..dbd7854174c9 100644
+index dbd7854174c9..b61fc611b9d2 100644
 --- a/pkgs/development/python-modules/openai/default.nix
 +++ b/pkgs/development/python-modules/openai/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , pythonOlder
- , hatchling
-+, hatch-fancy-pypi-readme
- # propagated
- , httpx
- , pydantic
-@@ -26,7 +27,7 @@
+@@ -1,28 +1,26 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, hatchling
+-, hatch-fancy-pypi-readme
+-# propagated
+-, httpx
+-, pydantic
+-, typing-extensions
+-, anyio
+-, distro
+-, sniffio
+-, cached-property
+-, tqdm
+-# optional
+-, numpy
+-, pandas
+-, pandas-stubs
+-# tests
+-, pytestCheckHook
+-, pytest-asyncio
+-, pytest-mock
+-, respx
+-, dirty-equals
++{
++  lib,
++  anyio,
++  buildPythonPackage,
++  cached-property,
++  dirty-equals,
++  distro,
++  fetchFromGitHub,
++  hatch-fancy-pypi-readme,
++  hatchling,
++  httpx,
++  numpy,
++  pandas,
++  pandas-stubs,
++  pydantic,
++  pytest-asyncio,
++  pytest-mock,
++  pytestCheckHook,
++  pythonOlder,
++  respx,
++  sniffio,
++  tqdm,
++  typing-extensions,
+ }:
  
  buildPythonPackage rec {
-   pname = "openai";
--  version = "1.13.3";
-+  version = "1.16.2";
-   pyproject = true;
+@@ -52,9 +50,7 @@ buildPythonPackage rec {
+     distro
+     sniffio
+     tqdm
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    cached-property
+-  ];
++  ] ++ lib.optionals (pythonOlder "3.8") [ cached-property ];
  
-   disabled = pythonOlder "3.7.1";
-@@ -35,14 +36,15 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8SHXUrPLZ7lgvB0jqZlcvKq5Zv2d2UqXjJpgiBpR8P8=";
-+    hash = "sha256-7JWwEoVEdAy+tPcaYUPN7xA62Egzlv/2NNcDqvmDYh4=";
+   passthru.optional-dependencies = {
+     datalib = [
+@@ -64,9 +60,7 @@ buildPythonPackage rec {
+     ];
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     hatchling
-+    hatch-fancy-pypi-readme
+-  pythonImportsCheck = [
+-    "openai"
+-  ];
++  pythonImportsCheck = [ "openai" ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -77,7 +71,8 @@ buildPythonPackage rec {
    ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     httpx
-     pydantic
-     typing-extensions
-@@ -94,10 +96,10 @@ buildPythonPackage rec {
+   pytestFlagsArray = [
+-    "-W" "ignore::DeprecationWarning"
++    "-W"
++    "ignore::DeprecationWarning"
+   ];
  
-   meta = with lib; {
-     description = "Python client library for the OpenAI API";
--    mainProgram = "openai";
-     homepage = "https://github.com/openai/openai-python";
-     changelog = "https://github.com/openai/openai-python/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ malo ];
-+    mainProgram = "openai";
-   };
- }
+   disabledTests = [

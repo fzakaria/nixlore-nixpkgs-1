@@ -1,47 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.pynetdicom: disable failing tests on Python 3.12
-Date: Thu, 04 Apr 2024 13:57:50 +0000
-Message-ID: <301555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.pynetdicom: ignore PytestRemovedIn8Warning
+Date: Thu, 04 Apr 2024 13:57:51 +0000
+Message-ID: <301555.patch.b136e211d17b@nixpkgs.nixlore.dev>
+In-Reply-To: <301555@nixpkgs.nixlore.dev>
+References: <301555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301555/commits/b136e211d17b5315283d0f1d63540195bb8ef2d7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pynetdicom/default.nix       | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301555
-base-commit: 03e2a36cc83156fdd62d88096f1da1c582d29318
+diff --git a/pkgs/development/python-modules/pynetdicom/default.nix b/pkgs/development/python-modules/pynetdicom/default.nix
+index 4a78f020f3b7..ff5a13a011d8 100644
+--- a/pkgs/development/python-modules/pynetdicom/default.nix
++++ b/pkgs/development/python-modules/pynetdicom/default.nix
+@@ -8,19 +8,20 @@
+ , pytestCheckHook
+ , sqlalchemy
+ , pythonOlder
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pynetdicom";
+   version = "2.0.2";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "pydicom";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "pynetdicom";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-/JWQUtFBW4uqCbs/nUxj1pRBfTCXV4wcqTkqvzpdFrM=";
+   };
+ 
+@@ -32,6 +33,10 @@ buildPythonPackage rec {
+      })
+   ];
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     pydicom
+   ];
+@@ -78,9 +83,15 @@ buildPythonPackage rec {
+     "pynetdicom"
+   ];
+ 
++  pytestFlagsArray = [
++    "-W"
++    "ignore::pytest.PytestRemovedIn8Warning"
++  ];
++
+   meta = with lib; {
+     description = "Python implementation of the DICOM networking protocol";
+     homepage = "https://github.com/pydicom/pynetdicom";
++    changelog = "https://github.com/pydicom/pynetdicom/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+     # Tests are not passing on Darwin/Aarch64, thus it's assumed that it doesn't work

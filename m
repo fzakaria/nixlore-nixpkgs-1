@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] koodousfinder: relax keyring
-Date: Thu, 04 Apr 2024 09:39:54 +0000
-Message-ID: <301491.c2036692140@nixpkgs.nixlore.dev>
-In-Reply-To: <301491@nixpkgs.nixlore.dev>
-References: <301491@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop : Neither notification on screen, nor in Gnome notification center
+Date: Thu, 04 Apr 2024 09:39:55 +0000
+Message-ID: <301493.c2036692177@nixpkgs.nixlore.dev>
+In-Reply-To: <301493@nixpkgs.nixlore.dev>
+References: <301493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301491#issuecomment-2036692140
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301493#issuecomment-2036692177
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- koodousfinder
-- koodousfinder.dist
+It could be an electron issue but I don't have other electron app using notification to test.

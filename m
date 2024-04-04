@@ -1,105 +1,71 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.rstcheck: refactor
-Date: Thu, 04 Apr 2024 08:25:15 +0000
-Message-ID: <301476.patch.dcff09c3f8c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.rstcheck-core: 1.2.0 -> 1.2.1
+Date: Thu, 04 Apr 2024 08:25:16 +0000
+Message-ID: <301476.patch.034fa6419ca7@nixpkgs.nixlore.dev>
 In-Reply-To: <301476@nixpkgs.nixlore.dev>
 References: <301476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301476/commits/dcff09c3f8c5269d6bdd8d26dc3ae8ebfd3f2a97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301476/commits/034fa6419ca72d6a3f2ad3864e79b6b504b3b0c7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use nixfmt
----
- .../python-modules/rstcheck/default.nix       | 46 ++++++++-----------
- 1 file changed, 19 insertions(+), 27 deletions(-)
+Diff: https://github.com/rstcheck/rstcheck-core/compare/refs/tags/v1.2.0...v1.2.1
 
-diff --git a/pkgs/development/python-modules/rstcheck/default.nix b/pkgs/development/python-modules/rstcheck/default.nix
-index 2cebca7ba5ae..91f58f134710 100644
---- a/pkgs/development/python-modules/rstcheck/default.nix
-+++ b/pkgs/development/python-modules/rstcheck/default.nix
-@@ -1,18 +1,17 @@
--{ lib
--, stdenv
--, buildPythonPackage
--, docutils
--, fetchFromGitHub
--, importlib-metadata
--, setuptools
--, setuptools-scm
--, pydantic
--, pytestCheckHook
--, pythonOlder
--, rstcheck-core
--, typer
--, types-docutils
--, typing-extensions
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  docutils,
-+  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-+  pydantic,
-+  pytestCheckHook,
-+  pythonOlder,
-+  rstcheck-core,
-+  typer,
-+  types-docutils,
+Changelog: https://github.com/rstcheck/rstcheck-core/blob/v1.2.1/CHANGELOG.md
+---
+ .../python-modules/rstcheck-core/default.nix       | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rstcheck-core/default.nix b/pkgs/development/python-modules/rstcheck-core/default.nix
+index 74a1dd2dbff2..91dda8d7cb8f 100644
+--- a/pkgs/development/python-modules/rstcheck-core/default.nix
++++ b/pkgs/development/python-modules/rstcheck-core/default.nix
+@@ -1,5 +1,5 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , buildPythonPackage
+ , docutils
+ , fetchFromGitHub
+@@ -12,12 +12,11 @@
+ , setuptools
+ , setuptools-scm
+ , typing-extensions
+-, wheel
  }:
  
  buildPythonPackage rec {
-@@ -20,7 +19,7 @@ buildPythonPackage rec {
-   version = "6.2.1";
+   pname = "rstcheck-core";
+-  version = "1.2.0";
++  version = "1.2.1";
    pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.8";
+@@ -26,20 +25,19 @@ buildPythonPackage rec {
      owner = "rstcheck";
-@@ -29,25 +28,20 @@ buildPythonPackage rec {
-     hash = "sha256-S04l+x/rIc/XSvq2lSKCQp6KK5mmKI2mOgPgJ3WKe5M=";
+     repo = "rstcheck-core";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-cKJNktIB4vXt1MPRgYrJQ0aksmrVu7Y2uTyUjdx5YdA=";
++    hash = "sha256-PiQMk0lIv24S6qXMYIQR+SkSji+WA30ivWs2uPQwf2A=";
    };
  
 -  nativeBuildInputs = [
 +  build-system = [
      setuptools
      setuptools-scm
+-    wheel
    ];
+ 
+   env = {
+     NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-strict-prototypes";
+   };
  
 -  propagatedBuildInputs = [
 +  dependencies = [
      docutils
-     rstcheck-core
-     types-docutils
      pydantic
-     typer
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    typing-extensions
--    importlib-metadata
-   ] ++ typer.optional-dependencies.all;
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   disabledTests = lib.optionals stdenv.isDarwin [
-     # Disabled until https://github.com/rstcheck/rstcheck-core/issues/19 is resolved.
-@@ -55,9 +49,7 @@ buildPythonPackage rec {
-     "test_file_1_is_bad_without_config_macos"
-   ];
- 
--  pythonImportsCheck = [
--    "rstcheck"
--  ];
-+  pythonImportsCheck = [ "rstcheck" ];
- 
-   preCheck = ''
-     # The tests need to find and call the rstcheck executable
+   ] ++ lib.optionals (pythonOlder "3.9") [

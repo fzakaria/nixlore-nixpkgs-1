@@ -1,15 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use dbus broker per default
-Date: Thu, 04 Apr 2024 08:32:47 +0000
-Message-ID: <299476.closed.1712219567@nixpkgs.nixlore.dev>
-In-Reply-To: <299476@nixpkgs.nixlore.dev>
-References: <299476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsun: init at 5.0.12
+Date: Thu, 04 Apr 2024 09:50:34 +0000
+Message-ID: <299451.rc1551358726@nixpkgs.nixlore.dev>
+In-Reply-To: <299451.patch.6805bd7bb0f1@nixpkgs.nixlore.dev>
+References: <299451@nixpkgs.nixlore.dev> <299451.patch.6805bd7bb0f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299476
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299451#discussion_r1551358726
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/up/upsun/package.nix b/pkgs/by-name/up/upsun/package.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, lib, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenvNoCC.mkDerivation rec {
+```

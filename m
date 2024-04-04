@@ -1,37 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "npulidomateo" <npulidomateo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add buildDubPackage and dub-to-nix for building dub based packages
-Date: Thu, 04 Apr 2024 06:27:30 +0000
-Message-ID: <299618.r1978821100@nixpkgs.nixlore.dev>
-In-Reply-To: <299618@nixpkgs.nixlore.dev>
-References: <299618@nixpkgs.nixlore.dev>
+Subject: Re: xz-5.6.x is trojaned (CVE-2024-3094)
+Date: Thu, 04 Apr 2024 06:40:22 +0000
+Message-ID: <300055.c2036309382@nixpkgs.nixlore.dev>
+In-Reply-To: <300055@nixpkgs.nixlore.dev>
+References: <300055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299618#pullrequestreview-1978821100
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300055#issuecomment-2036309382
+X-GitHub-Login: npulidomateo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 299618` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  6 packages built:
-
-- Literate
-- btdu
-- dub-to-nix
-- serve-d
-- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
-- tests.haskell.cabalSdist.localHasNoDirectReference
-
-Successfully ran `btdu`.
-
-Great work! I especially like the docs :)
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Well, I'm no expert, but I'm not sure it has been yet proven that 5.4.6 is completely clean. Please correct me if I'm wrong.

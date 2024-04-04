@@ -1,37 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fanficfare: 4.32.3 -> 4.33.0
-Date: Thu, 04 Apr 2024 13:25:09 +0000
-Message-ID: <301543.patch.9286566a6089@nixpkgs.nixlore.dev>
-In-Reply-To: <301543@nixpkgs.nixlore.dev>
-References: <301543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.380 -> 0.381
+Date: Thu, 04 Apr 2024 13:25:25 +0000
+Message-ID: <301540.r1979901288@nixpkgs.nixlore.dev>
+In-Reply-To: <301540@nixpkgs.nixlore.dev>
+References: <301540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301543/commits/9286566a6089f5a2f9a5956a9ad8ca9b996ee0d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301540#pullrequestreview-1979901288
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/fanficfare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/text/fanficfare/default.nix b/pkgs/tools/text/fanficfare/default.nix
-index adf141514038..f4cf0f68b45b 100644
---- a/pkgs/tools/text/fanficfare/default.nix
-+++ b/pkgs/tools/text/fanficfare/default.nix
-@@ -2,12 +2,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "FanFicFare";
--  version = "4.32.3";
-+  version = "4.33.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Qfe24Ees3LLnSuU4kjn+dwtKjLBSYgF22U1YAtpw1po=";
-+    hash = "sha256-1s3YeI4deej+lkDXtFzfBOtATY+jx+KB7JAnLUDZK8w=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
+Built artifacts LGTM:
+
+```txt
+╰─λ find (nix build -L nixpkgs#hwdata --no-link --print-out-paths) -type f | sort
+/nix/store/cnij8srdhyk1q5al6g4gaaf4l9fv9dhr-hwdata-0.380/lib/modprobe.d/dist-blacklist.conf
+/nix/store/cnij8srdhyk1q5al6g4gaaf4l9fv9dhr-hwdata-0.380/share/hwdata/iab.txt
+/nix/store/cnij8srdhyk1q5al6g4gaaf4l9fv9dhr-hwdata-0.380/share/hwdata/oui.txt
+/nix/store/cnij8srdhyk1q5al6g4gaaf4l9fv9dhr-hwdata-0.380/share/hwdata/pci.ids
+/nix/store/cnij8srdhyk1q5al6g4gaaf4l9fv9dhr-hwdata-0.380/share/hwdata/pnp.ids
+/nix/store/cnij8srdhyk1q5al6g4gaaf4l9fv9dhr-hwdata-0.380/share/hwdata/usb.ids
+/nix/store/cnij8srdhyk1q5al6g4gaaf4l9fv9dhr-hwdata-0.380/share/pkgconfig/hwdata.pc
+
+╰─λ find (nix build -L .#hwdata --no-link --print-out-paths) -type f | sort
+/nix/store/spc01yc7mynw5wcsmjkphz3a47hn455b-hwdata-0.381/lib/modprobe.d/dist-blacklist.conf
+/nix/store/spc01yc7mynw5wcsmjkphz3a47hn455b-hwdata-0.381/share/hwdata/iab.txt
+/nix/store/spc01yc7mynw5wcsmjkphz3a47hn455b-hwdata-0.381/share/hwdata/oui.txt
+/nix/store/spc01yc7mynw5wcsmjkphz3a47hn455b-hwdata-0.381/share/hwdata/pci.ids
+/nix/store/spc01yc7mynw5wcsmjkphz3a47hn455b-hwdata-0.381/share/hwdata/pnp.ids
+/nix/store/spc01yc7mynw5wcsmjkphz3a47hn455b-hwdata-0.381/share/hwdata/usb.ids
+/nix/store/spc01yc7mynw5wcsmjkphz3a47hn455b-hwdata-0.381/share/pkgconfig/hwdata.pc
+```
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

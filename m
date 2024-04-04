@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python312Packages.homeassistant-stubs: 2024.3.3 -> 2024.4.0
-Date: Thu, 04 Apr 2024 08:10:10 +0000
-Message-ID: <301456.closed.1712218210@nixpkgs.nixlore.dev>
-In-Reply-To: <301456@nixpkgs.nixlore.dev>
-References: <301456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules: make `apply` mergeable
+Date: Thu, 04 Apr 2024 08:12:33 +0000
+Message-ID: <301472.c2036481508@nixpkgs.nixlore.dev>
+In-Reply-To: <301472@nixpkgs.nixlore.dev>
+References: <301472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301472#issuecomment-2036481508
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/drv-parts-configure-packages-like-nixos-systems/23629/27

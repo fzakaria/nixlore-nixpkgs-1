@@ -1,40 +1,15 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_045/100]_at-spi2-core:_2.50.0_=E2=86=92_2.50.1?=
-Date: Thu, 04 Apr 2024 05:00:36 +0000
-Message-ID: <301438.patch.894830b7b6c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] Merge release-23.11 into staging-next-23.11
+Date: Thu, 04 Apr 2024 05:00:37 +0000
+Message-ID: <301438.patch.479efabe7dc4@nixpkgs.nixlore.dev>
 In-Reply-To: <301438@nixpkgs.nixlore.dev>
 References: <301438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301438/commits/894830b7b6c78d329fab27a45413690416418fbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301438/commits/479efabe7dc49e81acfeb0f2206e32b707507ac8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/AT_SPI2_CORE_2_50_0...AT_SPI2_CORE_2_50_1
-(cherry picked from commit 710aa8d4b56150d628c23ad1bb4ab8af92aa1026)
----
- pkgs/development/libraries/at-spi2-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 7af9edd26865..60ca1eb8415c 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "at-spi2-core";
--  version = "2.50.0";
-+  version = "2.50.1";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "6fWoyCNcndljshcd6RIDARKcZ33ekzlV4d9hi5ScStw=";
-+    sha256 = "Vye1wGh6xXuoBA55vWcxtxSja4/PMhkPI2uPs2mHiec=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit 479efabe7dc49e81acfeb0f2206e32b707507ac8 is a merge and has no patch of its own.]

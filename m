@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] biglybt: init at 3.5.0.0
-Date: Wed, 03 Apr 2024 18:23:35 +0000
-Message-ID: <287104.c2035300174@nixpkgs.nixlore.dev>
-In-Reply-To: <287104@nixpkgs.nixlore.dev>
-References: <287104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/appliance-repart-image: enhance reproducibility of VFAT ESP
+Date: Thu, 04 Apr 2024 16:08:36 +0000
+Message-ID: <287237.c2037628140@nixpkgs.nixlore.dev>
+In-Reply-To: <287237@nixpkgs.nixlore.dev>
+References: <287237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287104#issuecomment-2035300174
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287237#issuecomment-2037628140
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @raspher
+I don't believe this is really a permanently desirable solution that's why I'm hesitant to merge it.

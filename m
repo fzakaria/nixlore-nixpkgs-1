@@ -1,36 +1,73 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python311Packages.aiomisc: refactor
-Date: Thu, 04 Apr 2024 06:39:58 +0000
-Message-ID: <301456.patch.5bdd8429ca02@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] httpdirfs: format with nixfmt-rfc-style
+Date: Thu, 04 Apr 2024 06:39:59 +0000
+Message-ID: <301456.patch.b65cd9bb4df2@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/5bdd8429ca029f11f0782517284c6807691542f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/b65cd9bb4df254b62fb7a97d175f1a5792505c11
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiomisc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/httpdirfs/default.nix | 31 +++++++++++++++-----
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
-index 5765586e3703..ea49d322d317 100644
---- a/pkgs/development/python-modules/aiomisc/default.nix
-+++ b/pkgs/development/python-modules/aiomisc/default.nix
-@@ -32,11 +32,11 @@ buildPythonPackage rec {
-     hash = "sha256-/2WEaM9ZM9dbMA73XADOE2u5r3SfMAyjH8isOsXaJhE=";
+diff --git a/pkgs/tools/filesystems/httpdirfs/default.nix b/pkgs/tools/filesystems/httpdirfs/default.nix
+index 6163e1a0158a..1d4952edcbf9 100644
+--- a/pkgs/tools/filesystems/httpdirfs/default.nix
++++ b/pkgs/tools/filesystems/httpdirfs/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, curl, expat, fuse, gumbo, libuuid }:
++{
++  curl,
++  expat,
++  fetchFromGitHub,
++  fuse,
++  gumbo,
++  lib,
++  libuuid,
++  pkg-config,
++  stdenv,
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "httpdirfs";
+@@ -7,21 +17,28 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "fangfufu";
+     repo = pname;
+-    rev = version;
++    rev = "refs/tags/${version}";
+     sha256 = "sha256-rdeBlAV3t/si9x488tirUGLZRYAxh13zdRIQe0OPd+A=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-   ];
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ curl expat fuse gumbo libuuid ];
++
++  buildInputs = [
++    curl
++    expat
++    fuse
++    gumbo
++    libuuid
++  ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     colorlog
-     logging-journald
-     setuptools
+   makeFlags = [ "prefix=${placeholder "out"}" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A FUSE filesystem for HTTP directory listings";
+     homepage = "https://github.com/fangfufu/httpdirfs";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ sbruder schnusch ];
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl3Only;
+     mainProgram = "httpdirfs";
++    maintainers = with lib.maintainers; [ sbruder schnusch ];
++    platforms = lib.platforms.unix;
+   };
+ }

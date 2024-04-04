@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asn1crypto: use `let .. in` instead of top-level `with`
-Date: Thu, 04 Apr 2024 12:09:19 +0000
-Message-ID: <300734.merged.1712232559@nixpkgs.nixlore.dev>
-In-Reply-To: <300734@nixpkgs.nixlore.dev>
-References: <300734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh: disable support for DSA keys by default
+Date: Thu, 04 Apr 2024 12:28:29 +0000
+Message-ID: <300716.merged.1712233709@nixpkgs.nixlore.dev>
+In-Reply-To: <300716@nixpkgs.nixlore.dev>
+References: <300716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300734
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300716
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfa29fba8fbb34f7a5ae5ac070817278d26bd32f.
+Merged into master as 8bd499b34acc870a195aff53e627cf434ad21079.

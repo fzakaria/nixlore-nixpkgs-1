@@ -1,40 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] python312Packages.langchain-community: 0.0.29 -> 0.0.31
-Date: Thu, 04 Apr 2024 21:04:27 +0000
-Message-ID: <301647.patch.e09099459460@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] python312Packages.langsmith: format with nixfmt
+Date: Thu, 04 Apr 2024 21:04:28 +0000
+Message-ID: <301647.patch.6f5bb2b137bf@nixpkgs.nixlore.dev>
 In-Reply-To: <301647@nixpkgs.nixlore.dev>
 References: <301647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301647/commits/e0909945946041e628fcbec4067c50cf8e490921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301647/commits/6f5bb2b137bf0c2ae3f0ef836564bbf41ff333c3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-community/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/langsmith/default.nix      | 39 +++++++++----------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
-index 29224e4ac59d..a23a1df69c64 100644
---- a/pkgs/development/python-modules/langchain-community/default.nix
-+++ b/pkgs/development/python-modules/langchain-community/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index 3c2cee34008c..0ef4d4292eae 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -1,16 +1,17 @@
+-{ lib
+-, attr
+-, buildPythonPackage
+-, fetchFromGitHub
+-, freezegun
+-, orjson
+-, poetry-core
+-, pydantic
+-, pytest-asyncio
+-, pytestCheckHook
+-, pythonOlder
+-, pythonRelaxDepsHook
+-, requests
++{
++  lib,
++  attr,
++  buildPythonPackage,
++  fetchFromGitHub,
++  freezegun,
++  orjson,
++  poetry-core,
++  pydantic,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  requests,
+ }:
  
  buildPythonPackage rec {
-   pname = "langchain-community";
--  version = "0.0.29";
-+  version = "0.0.31";
-   pyproject = true;
+@@ -29,9 +30,7 @@ buildPythonPackage rec {
  
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "langchain_community";
-     inherit version;
--    hash = "sha256-2IEH+vqf4sVzPaljDGjZ7lHNM7HIiklQ56LZo49+eqM=";
-+    hash = "sha256-mpcLwrtZu0wgS2ltjGLCU09t2zEAUAXMG31/k05Ypfw=";
+   sourceRoot = "${src.name}/python";
+ 
+-  pythonRelaxDeps = [
+-    "orjson"
+-  ];
++  pythonRelaxDeps = [ "orjson" ];
+ 
+   build-system = [
+     poetry-core
+@@ -59,7 +58,7 @@ buildPythonPackage rec {
+     "test_as_runnable_batch"
+     "test_as_runnable_async"
+     "test_as_runnable_async_batch"
+-    # requires git repo
++    # Test requires git repo
+     "test_git_info"
+     # Tests require OpenAI API key
+     "test_chat_async_api"
+@@ -74,18 +73,16 @@ buildPythonPackage rec {
+     "tests/unit_tests/test_client.py"
+   ];
+ 
+-  pythonImportsCheck = [
+-    "langsmith"
+-  ];
++  pythonImportsCheck = [ "langsmith" ];
+ 
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with lib; {
+     description = "Client library to connect to the LangSmith LLM Tracing and Evaluation Platform";
+-    mainProgram = "langsmith";
+     homepage = "https://github.com/langchain-ai/langsmith-sdk";
+     changelog = "https://github.com/langchain-ai/langsmith-sdk/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ natsukium ];
++    mainProgram = "langsmith";
    };
- 
-   build-system = [ poetry-core ];
+ }

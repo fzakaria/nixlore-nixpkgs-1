@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_21: 1.21.8 -> 1.21.9
-Date: Thu, 04 Apr 2024 04:55:46 +0000
-Message-ID: <301372.merged.1712206546@nixpkgs.nixlore.dev>
-In-Reply-To: <301372@nixpkgs.nixlore.dev>
-References: <301372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_3: 3.14.2 -> 3.15.0
+Date: Thu, 04 Apr 2024 04:55:50 +0000
+Message-ID: <301207.r1978720475@nixpkgs.nixlore.dev>
+In-Reply-To: <301207@nixpkgs.nixlore.dev>
+References: <301207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301372
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301207#pullrequestreview-1978720475
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e52ada4e6beea931c244bf8cc4a75d8a07d62373.
+Approved.
+
+Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>

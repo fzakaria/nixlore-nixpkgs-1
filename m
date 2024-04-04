@@ -1,30 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upsun: init at 5.0.12
-Date: Thu, 04 Apr 2024 12:51:57 +0000
-Message-ID: <299451.rc1551621287@nixpkgs.nixlore.dev>
-In-Reply-To: <299451.patch.6805bd7bb0f1@nixpkgs.nixlore.dev>
-References: <299451@nixpkgs.nixlore.dev> <299451.patch.6805bd7bb0f1@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 12:52:58 +0000
+Message-ID: <299451.rc1551622654@nixpkgs.nixlore.dev>
+In-Reply-To: <299451.rc1551368836@nixpkgs.nixlore.dev>
+References: <299451@nixpkgs.nixlore.dev> <299451.rc1551368836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299451#discussion_r1551621287
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299451#discussion_r1551622654
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/up/upsun/package.nix b/pkgs/by-name/up/upsun/package.nix
-> @@ -0,0 +1,36 @@
+> @@ -0,0 +1,30 @@
 > [...]
-> +      aarch64-linux = "sha256-ZraS/PqSPL/kcj5o6hzDdL70IV2IWXOma6OHCiXIDQc=";
-> +    }.${stdenvNoCC.system} or (throw "${pname}-${version}: ${stdenvNoCC.system} is unsupported.");
-> +  };
+> +  '';
 > +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  sourceRoot = ".";
+> +  meta = with lib; {
+> +    homepage = "https://github.com/platformsh/cli";
+> +    description = "The unified tool for managing your Upsun services from the command line.";
+> +    maintainers = with maintainers; [ spk ];
+> +    license = lib.licenses.mit;
+> +    platforms = with platforms; unix;
 
-```suggestion
-```
-
-Looks like not needed either.
+Yes it should, I've pushed with aarch64 and platforms.linux

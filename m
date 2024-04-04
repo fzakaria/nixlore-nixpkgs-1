@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.pynetdicom: disable failing tests on Python 3.12
-Date: Thu, 04 Apr 2024 19:17:11 +0000
-Message-ID: <301555.merged.1712258231@nixpkgs.nixlore.dev>
-In-Reply-To: <301555@nixpkgs.nixlore.dev>
-References: <301555@nixpkgs.nixlore.dev>
+Subject: Re: step-cli: hash mismatch in fixed-output derivation
+Date: Thu, 04 Apr 2024 19:37:46 +0000
+Message-ID: <301535.c2038066824@nixpkgs.nixlore.dev>
+In-Reply-To: <301535@nixpkgs.nixlore.dev>
+References: <301535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301555
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301535#issuecomment-2038066824
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 436699dfba91838008ad7f3e9f750ee5b0ffbe31.
+r-ryantm is a bot, you might tag the maintainer @KamilaBorowska instead

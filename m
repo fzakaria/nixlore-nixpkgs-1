@@ -1,29 +1,66 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Adding swhkd to nixpkgs and added WhenFreedom to maintainers.
-Date: Thu, 04 Apr 2024 19:42:39 +0000
-Message-ID: <299648.rc1552329080@nixpkgs.nixlore.dev>
-In-Reply-To: <299648.rc1544960924@nixpkgs.nixlore.dev>
-References: <299648@nixpkgs.nixlore.dev> <299648.rc1544960924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.elementpath: 4.3.0 -> 4.4.0
+Date: Thu, 04 Apr 2024 20:04:05 +0000
+Message-ID: <299840.c2038110295@nixpkgs.nixlore.dev>
+In-Reply-To: <299840@nixpkgs.nixlore.dev>
+References: <299840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299648#discussion_r1552329080
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299840#issuecomment-2038110295
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swhkd/package.nix b/pkgs/by-name/sw/swhkd/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +      pkg-config
-> +    ];
-> +
-> +    cargoHash = "sha256-NAVqwYJA0+X0dFC3PBaW+QJxvJtSgl4Y/VNfNO3jnLA=";
-> +
-> +    preBuild = ''
-> +      cargo generate-lockfile
-> +    '';
+Result of `nixpkgs-review pr 299840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-cargo passes --locked to enforce reproducibility.  instead of subverting that, if the upstream has a missing or broken lockfile, the correct solution is to vendor a fixed version of the lockfile within nixpkgs, then set `cargoLock.lockFile` to the vendored version.
+  48 packages built:
 
-if cargo continues to complain, use `ln -sf ${cargoLock.lockFile} Cargo.lock` in `postPatch` to make sure the upstream lockfile is replaced with the vendored one.
+- ansible (python311Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator (python311Packages.ansible-navigator)
+- ansible-navigator.dist (python311Packages.ansible-navigator.dist)
+- ansible.dist (python311Packages.ansible-core.dist)
+- ansible_2_14
+- ansible_2_14.dist
+- ansible_2_15
+- ansible_2_15.dist
+- kargo
+- kargo.dist
+- molecule (python311Packages.molecule)
+- molecule.dist (python311Packages.molecule.dist)
+- python311Packages.ansible
+- python311Packages.ansible-compat
+- python311Packages.ansible-compat.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.ansible-pylibssh
+- python311Packages.ansible-pylibssh.dist
+- python311Packages.ansible-runner
+- python311Packages.ansible-runner.dist
+- python311Packages.ansible-vault-rw
+- python311Packages.ansible-vault-rw.dist
+- python311Packages.ansible.dist
+- python311Packages.pytest-ansible
+- python311Packages.pytest-ansible.dist
+- python311Packages.pytest-testinfra
+- python311Packages.pytest-testinfra.dist
+- python312Packages.ansible
+- python312Packages.ansible-compat
+- python312Packages.ansible-compat.dist
+- python312Packages.ansible-core
+- python312Packages.ansible-core.dist
+- python312Packages.ansible-pylibssh
+- python312Packages.ansible-pylibssh.dist
+- python312Packages.ansible-vault-rw
+- python312Packages.ansible-vault-rw.dist
+- python312Packages.ansible.dist
+- python312Packages.molecule
+- python312Packages.molecule.dist
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist

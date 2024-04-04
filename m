@@ -1,42 +1,19 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] satty: 0.11.3 -> 0.12.0
-Date: Thu, 04 Apr 2024 13:52:43 +0000
-Message-ID: <301554.patch.014343a8ea64@nixpkgs.nixlore.dev>
-In-Reply-To: <301554@nixpkgs.nixlore.dev>
-References: <301554@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking Issue] Hardware enablement policies in nixpkgs
+Date: Thu, 04 Apr 2024 13:52:53 +0000
+Message-ID: <301541.c2037283627@nixpkgs.nixlore.dev>
+In-Reply-To: <301541@nixpkgs.nixlore.dev>
+References: <301541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301554/commits/014343a8ea6471d8f33f9ebdfffd88bca8065845
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301541#issuecomment-2037283627
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/satty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Reading trough the lines, the problem you want to solve is to improve the quality of nixos-generate-config. Is that correct?
 
-diff --git a/pkgs/by-name/sa/satty/package.nix b/pkgs/by-name/sa/satty/package.nix
-index 31e860de8440..be27d9b8cd99 100644
---- a/pkgs/by-name/sa/satty/package.nix
-+++ b/pkgs/by-name/sa/satty/package.nix
-@@ -16,16 +16,16 @@
- rustPlatform.buildRustPackage rec {
- 
-   pname = "satty";
--  version = "0.11.3";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "gabm";
-     repo = "Satty";
-     rev = "v${version}";
--    hash = "sha256-TKpotVVjXWm2uue4a4QEqVH/qHKSsegL2MNcsnk0CHw=";
-+    hash = "sha256-yidnpgUwfbaKmWznjN+TkF6ww/gVLDXFjQ0cIAQ4qFM=";
-   };
- 
--  cargoHash = "sha256-0AyzjKkTNZwGCT73Xo5AY7rPJwQ9GgAxtMf6lJnrTSA=";
-+  cargoHash = "sha256-GP7Bu11xim9lAfdhgm+MAxBghd5taA+Q0cWCbI8OxEM=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+Not really, this is about hardware enablement policies in general, `nixos-generate-config` improvements would be a step / sub-issue of this one, yes.
+
+At least, having `ngc` able to add more known profiles/tweaks based on nixpkgs and maybe... nixos-hardware with a warning this comes from a community source with less quality standards, etc.

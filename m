@@ -1,40 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.teslajsonpy: 3.10.2 -> 3.10.3
-Date: Thu, 04 Apr 2024 20:56:14 +0000
-Message-ID: <301643.patch.320a0e0ad74c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.teslajsonpy: format with nixfmt
+Date: Thu, 04 Apr 2024 20:56:15 +0000
+Message-ID: <301643.patch.6e0d21275d35@nixpkgs.nixlore.dev>
 In-Reply-To: <301643@nixpkgs.nixlore.dev>
 References: <301643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301643/commits/320a0e0ad74c8a3bcfc1a812f394cf6a9a0f8ee9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301643/commits/6e0d21275d357726135dc6f11c52367f34694d73
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/teslajsonpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/teslajsonpy/default.nix    | 39 +++++++++----------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
-index ab2315c1d9c8..17071cb3e117 100644
+index 17071cb3e117..bbfabbefd78a 100644
 --- a/pkgs/development/python-modules/teslajsonpy/default.nix
 +++ b/pkgs/development/python-modules/teslajsonpy/default.nix
-@@ -17,7 +17,7 @@
+@@ -1,18 +1,19 @@
+-{ lib
+-, aiohttp
+-, authcaptureproxy
+-, backoff
+-, beautifulsoup4
+-, buildPythonPackage
+-, fetchFromGitHub
+-, httpx
+-, orjson
+-, poetry-core
+-, pytest-asyncio
+-, pytestCheckHook
+-, pythonOlder
+-, tenacity
+-, wrapt
++{
++  lib,
++  aiohttp,
++  authcaptureproxy,
++  backoff,
++  beautifulsoup4,
++  buildPythonPackage,
++  fetchFromGitHub,
++  httpx,
++  orjson,
++  poetry-core,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  tenacity,
++  wrapt,
+ }:
  
  buildPythonPackage rec {
-   pname = "teslajsonpy";
--  version = "3.10.2";
-+  version = "3.10.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "zabuldon";
-     repo = "teslajsonpy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-M3/1J73C3gUqyZYsu10O6FnACKYVbGuMH+8Ns0s2Rwc=";
-+    hash = "sha256-g5csh014gXdYJ28cBn0Frk5g3zFuZ9ufrypcLcNPwg0=";
+@@ -29,9 +30,7 @@ buildPythonPackage rec {
+     hash = "sha256-g5csh014gXdYJ28cBn0Frk5g3zFuZ9ufrypcLcNPwg0=";
    };
  
-   build-system = [
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
+   dependencies = [
+     authcaptureproxy
+@@ -49,9 +48,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [
+-    "teslajsonpy"
+-  ];
++  pythonImportsCheck = [ "teslajsonpy" ];
+ 
+   meta = with lib; {
+     description = "Python library to work with Tesla API";

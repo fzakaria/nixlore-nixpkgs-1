@@ -1,43 +1,17 @@
-From: "Matthieu Daniel-Thomas" <matthieu.daniel-thomas@cea.fr>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add powerpc64 arch
-Date: Thu, 04 Apr 2024 11:32:31 +0000
-Message-ID: <301520.patch.92183be291d3@nixpkgs.nixlore.dev>
-In-Reply-To: <301520@nixpkgs.nixlore.dev>
-References: <301520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "xonsh: set dontWrapPythonPrograms"
+Date: Thu, 04 Apr 2024 11:35:36 +0000
+Message-ID: <301449.c2036927976@nixpkgs.nixlore.dev>
+In-Reply-To: <301449@nixpkgs.nixlore.dev>
+References: <301449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301520/commits/92183be291d3ba2b183479ab8eca0acf3e30b3b7
-X-GitHub-Login: Rider128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301449#issuecomment-2036927976
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.21.nix | 1 +
- pkgs/development/compilers/go/1.22.nix | 1 +
- 2 files changed, 2 insertions(+)
+running into this myself. Sadly the unwrapped xonsh isn't available by itself so overriding `dontWrapPythonPrograms = false` in an overlay is bothersome. Ideally xonsh-unwrapped would be available as a package itself....
 
-diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
-index a03f87c2e7b7..b9694f7d4baa 100644
---- a/pkgs/development/compilers/go/1.21.nix
-+++ b/pkgs/development/compilers/go/1.21.nix
-@@ -32,6 +32,7 @@ let
-     "mips" = "mips";
-     "mips64el" = "mips64le";
-     "mipsel" = "mipsle";
-+    "powerpc64" = "ppc64";
-     "powerpc64le" = "ppc64le";
-     "riscv64" = "riscv64";
-     "s390x" = "s390x";
-diff --git a/pkgs/development/compilers/go/1.22.nix b/pkgs/development/compilers/go/1.22.nix
-index ddab1d422b2c..84a72ac56225 100644
---- a/pkgs/development/compilers/go/1.22.nix
-+++ b/pkgs/development/compilers/go/1.22.nix
-@@ -32,6 +32,7 @@ let
-     "mips" = "mips";
-     "mips64el" = "mips64le";
-     "mipsel" = "mipsle";
-+    "powerpc64" = "ppc64";
-     "powerpc64le" = "ppc64le";
-     "riscv64" = "riscv64";
-     "s390x" = "s390x";
+The reason xonsh is wrapped in the first place is https://github.com/NixOS/nixpkgs/pull/240246, providing a way to add extra python packages that can be imported. The base package was pretty much kept without major changes that would allow it to not be wrapped at all.

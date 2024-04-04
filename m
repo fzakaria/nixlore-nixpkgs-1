@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.47.0 -> 0.49.0
-Date: Thu, 04 Apr 2024 15:58:21 +0000
-Message-ID: <301585.patch.ef5024b67365@nixpkgs.nixlore.dev>
-In-Reply-To: <301585@nixpkgs.nixlore.dev>
-References: <301585@nixpkgs.nixlore.dev>
+Subject: Package request: kong
+Date: Thu, 04 Apr 2024 15:59:35 +0000
+Message-ID: <301586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301585/commits/ef5024b67365615edd6ba8a63befaa058a352f9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301586
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fzf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index 2f5eac6b7396..4fbeded64348 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -24,16 +24,16 @@ let
- in
- buildGoModule rec {
-   pname = "fzf";
--  version = "0.47.0";
-+  version = "0.49.0";
- 
-   src = fetchFromGitHub {
-     owner = "junegunn";
-     repo = pname;
-     rev = version;
--    hash = "sha256-rIRn8g4j/drWEHnvZnJW2sSLq5mrw8Q2pn3LN2sEXDY=";
-+    hash = "sha256-XecMHKi5JMWx3RHQRk2FqS3SjyR6KzWjfyQ5JCI45xM=";
-   };
- 
--  vendorHash = "sha256-BOPACUQKcllmA2eWQs+sOfofAQLle2Byb/rZgOhmkVY=";
-+  vendorHash = "sha256-ZEwB2GKohmOx8xosj14VII6sQ4a82s7+h9r620MKEeU=";
- 
-   CGO_ENABLED = 0;
- 
+🦍 The Cloud-Native API Gateway and AI Gateway.
+
+**Metadata**
+
+* homepage URL: https://konghq.com/install#kong-community
+* source URL: https://github.com/Kong/kong
+* license: apache2
+* platforms: unix and probably darwin
+
+I see tools like [deck](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/applications/networking/deck/default.nix#L34) and [insomnia](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/applications/networking/deck/default.nix#L34) from the same dev but only client side. The service side is not packaged.
+
+- [ ] Add package
+- [ ] Add a nixos module if we want to start a kong service
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301586

@@ -1,43 +1,18 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonarr: 4.0.2.1183 -> 4.0.3.1413
-Date: Thu, 04 Apr 2024 19:32:21 +0000
-Message-ID: <301622.patch.14a4dcf948e5@nixpkgs.nixlore.dev>
-In-Reply-To: <301622@nixpkgs.nixlore.dev>
-References: <301622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-cli: 1.17.31 -> 1.18.17
+Date: Thu, 04 Apr 2024 19:33:44 +0000
+Message-ID: <301571.r1980970750@nixpkgs.nixlore.dev>
+In-Reply-To: <301571@nixpkgs.nixlore.dev>
+References: <301571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301622/commits/14a4dcf948e5395f6dba759142e8919f0440331c
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301571#pullrequestreview-1980970750
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sonarr/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+This version is based on testnet, and not mainnet, so in my vision this should be not merged.
 
-diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
-index f0a85b251db0..a19dc7149114 100644
---- a/pkgs/servers/sonarr/default.nix
-+++ b/pkgs/servers/sonarr/default.nix
-@@ -10,15 +10,15 @@ let
-   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-   hash = {
--    x64-linux_hash = "sha256-S9j6zXEJM963tki88awPW0uK0fQd1bBwBcsHBlDSg/E=";
--    arm64-linux_hash = "sha256-73FkmdliX5SNrQRRZeAkU0G96ehCd9mT8NVyJoZiA38=";
--    x64-osx_hash = "sha256-XZ4ITJtc2ENw7IAYrBZF0N/NCjUVve+SkWhu6kfQIQA=";
--    arm64-osx_hash = "sha256-2tA17mDuCX5X0U96Rp6QUQOVWvu9sPMOimD6kks+S00=";
-+    x64-linux_hash = "sha256-xGaPNEPSpUr9sv4DTK8oDHzmLytp3Tp+cp45Q1TKYrc=";
-+    arm64-linux_hash = "sha256-YeHXIyocRgaHmKrE9K9E3+xZyS2MDnsxmSIJB7dAQLU=";
-+    x64-osx_hash = "sha256-8/YEKfSldXBtnkWBEXmCWYIJ2ePJj1aMDpBO3+cDcDk=";
-+    arm64-osx_hash = "sha256-3aA8SlhNLOBAZIcsnjfl0ninsDej+KqTTwmm+rLYRFk=";
-   }."${arch}-${os}_hash";
- in
- stdenv.mkDerivation rec {
-   pname = "sonarr";
--  version = "4.0.2.1183";
-+  version = "4.0.3.1413";
- 
-   src = fetchurl {
-     url = "https://github.com/Sonarr/Sonarr/releases/download/v${version}/Sonarr.main.${version}.${os}-${arch}.tar.gz";
+From https://github.com/solana-labs/solana/releases/tag/v1.18.9:
+> This is a Testnet release. It is not recommended for Mainnet Beta.

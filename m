@@ -1,55 +1,54 @@
-From: "FlyingWombat" <25214020+FlyingWombat@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xonsh: pin prompt-toolkit version
-Date: Thu, 04 Apr 2024 23:20:40 +0000
-Message-ID: <301670.patch.966f45c111e7@nixpkgs.nixlore.dev>
-In-Reply-To: <301670@nixpkgs.nixlore.dev>
-References: <301670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [23.11] nodejs_21: 21.6.2 -> 21.7.2
+Date: Thu, 04 Apr 2024 23:21:36 +0000
+Message-ID: <301671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301670/commits/966f45c111e7778b70c16896207cae37e5b0698b
-X-GitHub-Login: FlyingWombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301671
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bug upstream introduced in version 3.0.41 causes xonsh to randomly crash.
-See https://github.com/xonsh/xonsh/issues/5241
----
- pkgs/by-name/xo/xonsh/unwrapped.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/xo/xonsh/unwrapped.nix b/pkgs/by-name/xo/xonsh/unwrapped.nix
-index b0115dc247c4..5dddad461ba3 100644
---- a/pkgs/by-name/xo/xonsh/unwrapped.nix
-+++ b/pkgs/by-name/xo/xonsh/unwrapped.nix
-@@ -5,11 +5,21 @@
- , gitUpdater
- , glibcLocales
- , python3
-+, fetchPypi
- }:
- 
- let
-   pname = "xonsh";
-   version = "0.15.1";
-+  # workaround for https://github.com/xonsh/xonsh/issues/5241
-+  prompt-toolkit-pinned = python3.pkgs.prompt-toolkit.overridePythonAttrs(old: rec{
-+    version = "3.0.40";
-+    src = fetchPypi {
-+      pname = "prompt_toolkit";
-+      inherit version;
-+      hash = "sha256-o3HAa7HWbNSZ/s1wjlDAtq4ArLqYIrozxYbi8W0bc54=";
-+    };
-+  });
- in
- python3.pkgs.buildPythonApplication {
-   inherit pname version;
-@@ -31,7 +41,7 @@ python3.pkgs.buildPythonApplication {
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     ply
--    prompt-toolkit
-+    prompt-toolkit-pinned
-     pygments
-   ];
- 
+Fixes CVE-2024-27983 and CVE-2024-27982.
+
+Changelogs:
+https://github.com/nodejs/node/releases/tag/v21.7.0
+https://github.com/nodejs/node/releases/tag/v21.7.1
+https://github.com/nodejs/node/releases/tag/v21.7.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301671
+base-commit: eb090f7b923b1226e8beb954ce7c8da99030f4a8

@@ -1,35 +1,30 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] workflows/check-nix-format.yml: pin nixpkgs (fix staging)
-Date: Thu, 04 Apr 2024 06:40:58 +0000
-Message-ID: <301456.patch.a20f661a2c04@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] prowler: relax azure-storage-blob
+Date: Thu, 04 Apr 2024 06:40:59 +0000
+Message-ID: <301456.patch.9753f67e5ee0@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/a20f661a2c04c550c234f262e92526b5d0d89b3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/9753f67e5ee087b434a9e64e488639b36bd84af4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/check-nix-format.yml | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/pr/prowler/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
-index 368d9568c80a..c1d87faca213 100644
---- a/.github/workflows/check-nix-format.yml
-+++ b/.github/workflows/check-nix-format.yml
-@@ -23,8 +23,11 @@ jobs:
-         with:
-           # explicitly enable sandbox
-           extra_nix_config: sandbox = true
-+          # fix a commit from nixpkgs-unstable to avoid e.g. building nixfmt
-+          # from staging
-+          nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/4b455dc2048f73a79eb3713f342369ff58f93e0b.tar.gz
-       - name: Install nixfmt
--        run: nix-env -f default.nix -iAP nixfmt-rfc-style
-+        run: "nix-env -f '<nixpkgs>' -iAP nixfmt-rfc-style"
-       - name: Check that Nix files are formatted according to the RFC style
-         # Each environment variable beginning with NIX_FMT_PATHS_ is a list of
-         # paths to check with nixfmt.
+diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
+index 2c1f8a13aca5..ab3e0da7bc9b 100644
+--- a/pkgs/by-name/pr/prowler/package.nix
++++ b/pkgs/by-name/pr/prowler/package.nix
+@@ -18,6 +18,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   pythonRelaxDeps = [
+     "azure-mgmt-security"
++    "azure-storage-blob"
+     "boto3"
+     "botocore"
+     "google-api-python-client"

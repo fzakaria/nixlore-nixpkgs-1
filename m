@@ -1,27 +1,21 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proto: init at 0.32.2
-Date: Thu, 04 Apr 2024 15:20:29 +0000
-Message-ID: <301492.rc1551892142@nixpkgs.nixlore.dev>
-In-Reply-To: <301492.patch.b42ac8092316@nixpkgs.nixlore.dev>
-References: <301492@nixpkgs.nixlore.dev> <301492.patch.b42ac8092316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mold: tbb: 2021.8.0 -> 2021.11.0
+Date: Thu, 04 Apr 2024 15:20:54 +0000
+Message-ID: <301549.c2037502719@nixpkgs.nixlore.dev>
+In-Reply-To: <301549@nixpkgs.nixlore.dev>
+References: <301549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301492#discussion_r1551892142
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301549#issuecomment-2037502719
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proto/package.nix b/pkgs/by-name/pr/proto/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      --set PROTO_LOOKUP_DIR $out/bin
-> +  '';
-> +
-> +  meta = {
-> +    description = "A pluggable multi-language version manager";
-> +    longDescription = ''
-> +      proto is a pluggable next-generation version manager for multiple programming languages. A unified toolchain.
-> +      If you use language runtimes installed by proto, you need to set `''${PROTO_HOME:-$HOME/.proto}/bin` to `PATH` in your shell startup files.
+> Seems like this PR already contains the commit from #301391. I would suggest removing that commit from this PR (since it doubles the effort for reviewers) and marking this PR as a draft.
 
-I'm unsure if this shouldn't rather be a comment in the package. If this is mentioned somewhere in proto's own documentation, we should drop it here. If not, and if it's not NixOS-specific, I'm fine with having it.
+I included that commit since it's needed for this PR to build. I did take your suggestion and change the PR to a draft. Once #30191 is resolved I will rebase and remove the `tbb` update commit.
+
+> That said, I tested the change, and it's all right.
+
+Thanks for testing.

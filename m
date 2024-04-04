@@ -1,59 +1,32 @@
-From: =?utf-8?q?Joaqu=C3=ADn_Tri=C3=B1anes?= <hi@joaquint.io>
+From: "Yuchen He" <yuchenhe126@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nuShellPlugins: 0.91.0 -> 0.92.0
-Date: Thu, 04 Apr 2024 06:40:42 +0000
-Message-ID: <301456.patch.5b8e995ae752@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] mumble: Add Yuchen He as package maintainer
+Date: Thu, 04 Apr 2024 06:40:43 +0000
+Message-ID: <301456.patch.4d86fa5350fd@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/5b8e995ae752d69683c4f6e040a06532c08e23a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/4d86fa5350fdaa60924495e1e9931c92ad67eb00
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Yuchen He <yuchenhe126@gmail.com>
 ---
- pkgs/shells/nushell/plugins/formats.nix | 2 +-
- pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
- pkgs/shells/nushell/plugins/query.nix   | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/mumble/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
-index fad270fb8df5..d9c98ccb9d87 100644
---- a/pkgs/shells/nushell/plugins/formats.nix
-+++ b/pkgs/shells/nushell/plugins/formats.nix
-@@ -12,7 +12,7 @@
- rustPlatform.buildRustPackage rec {
-   pname = "nushell_plugin_formats";
-   inherit (nushell) version src;
--  cargoHash = "sha256-sEc+Oa2s8d3/9mye/9cHipjamPmLj6P38Jh24VrpfXM=";
-+  cargoHash = "sha256-vl7tGXEFYc8ffS65SiQvUDkXLW4WhjHlb4tW2BSTWDU=";
- 
-   env = lib.optionalAttrs stdenv.cc.isClang {
-     LIBCLANG_PATH = "${libclang.lib}/lib";
-diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
-index 8a11be39ef59..39f871244776 100644
---- a/pkgs/shells/nushell/plugins/gstat.nix
-+++ b/pkgs/shells/nushell/plugins/gstat.nix
-@@ -12,7 +12,7 @@
- rustPlatform.buildRustPackage rec {
-   pname = "nushell_plugin_gstat";
-   inherit (nushell) version src;
--  cargoHash = "sha256-wtw4S5fbZPh6OXmbbQu8oXpo0/rXWdOGHspx+z8Fjns=";
-+  cargoHash = "sha256-n7oMaFUG5eCKFW3ZkeFzSbQ4at/BwxUQPLseeWvEGw4=";
- 
-   env = lib.optionalAttrs stdenv.cc.isClang {
-     LIBCLANG_PATH = "${libclang.lib}/lib";
-diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
-index daee91a6e919..36e3e457108a 100644
---- a/pkgs/shells/nushell/plugins/query.nix
-+++ b/pkgs/shells/nushell/plugins/query.nix
-@@ -11,7 +11,7 @@
- rustPlatform.buildRustPackage {
-   pname = "nushell_plugin_query";
-   inherit (nushell) version src;
--  cargoHash = "sha256-u6etPrtq/q37CvJ2rkoFvVDBgu/YyVugeGOJbeHcSek=";
-+  cargoHash = "sha256-gKVJTGDpKS79TNJxk302h9K9oaTPE5GP0v+OPwpY9K4=";
- 
-   env = lib.optionalAttrs stdenv.cc.isClang {
-     LIBCLANG_PATH = "${libclang.lib}/lib";
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+index 1ba63841ce5f..0e7bc18c99c9 100644
+--- a/pkgs/applications/networking/mumble/default.nix
++++ b/pkgs/applications/networking/mumble/default.nix
+@@ -51,7 +51,7 @@ let
+       mainProgram = "mumble-server";
+       homepage = "https://mumble.info";
+       license = licenses.bsd3;
+-      maintainers = with maintainers; [ infinisil felixsinger ];
++      maintainers = with maintainers; [ infinisil felixsinger lilacious ];
+       platforms = platforms.linux;
+     };
+   });

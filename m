@@ -1,34 +1,27 @@
-From: "Mathew Polzin" <matt.polzin@gmail.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovimUtils.makeNeovimConfig: add support for passthru lua plugin dependencies
-Date: Thu, 04 Apr 2024 15:14:33 +0000
-Message-ID: <301573.patch.b2804f67aa24@nixpkgs.nixlore.dev>
-In-Reply-To: <301573@nixpkgs.nixlore.dev>
-References: <301573@nixpkgs.nixlore.dev>
+Subject: [Tracking] Renaming "nix" to "nix language" when it refers to the language
+Date: Thu, 04 Apr 2024 15:15:51 +0000
+Message-ID: <301574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301573/commits/b2804f67aa247a34dbaae1920b3379f98bd5df06
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301574
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/neovim/utils.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Problem
 
-diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
-index 865c52193281..1be2c52381b6 100644
---- a/pkgs/applications/editors/neovim/utils.nix
-+++ b/pkgs/applications/editors/neovim/utils.nix
-@@ -78,7 +78,10 @@ let
-         ++ (extraPython3Packages ps)
-         ++ (lib.concatMap (f: f ps) pluginPython3Packages));
- 
--      luaEnv = neovim-unwrapped.lua.withPackages(extraLuaPackages);
-+      pluginLuaPackages = getDeps "luaDependencies" requiredPlugins;
-+      luaEnv = neovim-unwrapped.lua.withPackages(ps:
-+        (extraLuaPackages ps)
-+        ++ (lib.concatMap (f: f ps) pluginLuaPackages));
- 
-       # as expected by packdir
-       packpathDirs.myNeovimPackages = myVimPackage;
+There are instances in documentation where we use the term "nix" when referring to the language, but that makes it confusing, especially to folks getting into the nix ecosystem. We should rename those instances to "nix language" to make the term specific.
+
+This is a tracking issue to do this rename and ensure all instances are fixed. It doesn't list all places that need to be renamed (if you find one, please just open a PR and fix it rather than point it out!), but serves as an issue for any PRs that do this rename to link to.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301574

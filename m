@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aeva" <Aeva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rke: 1.5.6 -> 1.5.7
-Date: Thu, 04 Apr 2024 23:39:24 +0000
-Message-ID: <301675.patch.bb541a04c85d@nixpkgs.nixlore.dev>
-In-Reply-To: <301675@nixpkgs.nixlore.dev>
-References: <301675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tangerine: init at 2024-04-05
+Date: Thu, 04 Apr 2024 23:42:32 +0000
+Message-ID: <301672.c2038454221@nixpkgs.nixlore.dev>
+In-Reply-To: <301672@nixpkgs.nixlore.dev>
+References: <301672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301675/commits/bb541a04c85d9b2ab211b311e02825c52ed75b2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301672#issuecomment-2038454221
+X-GitHub-Login: Aeva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/rke/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/rke/default.nix b/pkgs/applications/networking/cluster/rke/default.nix
-index 435377d8e304..fe4d029cd35a 100644
---- a/pkgs/applications/networking/cluster/rke/default.nix
-+++ b/pkgs/applications/networking/cluster/rke/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "rke";
--  version = "1.5.6";
-+  version = "1.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "rancher";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-yw7GacSvPKXStmYtG4oQQlIca5Svk4pHDliMDVhyPRI=";
-+    hash = "sha256-4fan6+ka0CH8wa/+7ouTuOuTfWPQE5EqsjAfj3zdrA0=";
-   };
- 
--  vendorHash = "sha256-0H9K3/BwdSExADFHaYtn2RrHZ6AyEjzlBKYXL/Ow9JA=";
-+  vendorHash = "sha256-/HsZAMPGCaM5Em6doC8qffoSEveX/yDNwAGog3I0+c4=";
- 
-   subPackages = [ "." ];
- 
+Looking at the check list, darwin builds will need some work, because the preprocessor macros for platform stuff only assume linux and windows as options.  Probably nothing difficult, but nothing I can test with the hardware I have on hand.  I don't know what to expect for `aarch64`.  It might work without modification?  I was very surprised when I built tangerine on risc-v and it just worked, so maybe aarch64 will too.

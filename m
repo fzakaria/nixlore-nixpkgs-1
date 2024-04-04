@@ -1,30 +1,24 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] daytona-bin: add `meta.platforms`
-Date: Thu, 04 Apr 2024 19:20:26 +0000
-Message-ID: <301618.patch.c11208c4ee72@nixpkgs.nixlore.dev>
-In-Reply-To: <301618@nixpkgs.nixlore.dev>
-References: <301618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.django-webpack-loader: 3.0.1 -> 3.1.0
+Date: Thu, 04 Apr 2024 19:23:23 +0000
+Message-ID: <301558.c2038043640@nixpkgs.nixlore.dev>
+In-Reply-To: <301558@nixpkgs.nixlore.dev>
+References: <301558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301618/commits/c11208c4ee725e56b306ee07f9dc2458c333c8b0
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301558#issuecomment-2038043640
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/daytona-bin/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 301558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/da/daytona-bin/package.nix b/pkgs/by-name/da/daytona-bin/package.nix
-index 1c1d2b5189f2..15965d2837ad 100644
---- a/pkgs/by-name/da/daytona-bin/package.nix
-+++ b/pkgs/by-name/da/daytona-bin/package.nix
-@@ -50,6 +50,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     license = lib.licenses.asl20;
-     mainProgram = "daytona";
-     maintainers = with lib.maintainers; [ ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- })
+  6 packages built:
+
+- python311Packages.django-webpack-loader
+- python311Packages.django-webpack-loader.dist
+- python312Packages.django-webpack-loader
+- python312Packages.django-webpack-loader.dist
+- seahub
+- tandoor-recipes

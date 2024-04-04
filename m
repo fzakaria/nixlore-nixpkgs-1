@@ -1,30 +1,37 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simple64: init at 2024.09.1; simple64-netplay-server: init at 2024.06.1
-Date: Thu, 04 Apr 2024 14:13:08 +0000
-Message-ID: <301287.c2037329042@nixpkgs.nixlore.dev>
-In-Reply-To: <301287@nixpkgs.nixlore.dev>
-References: <301287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] cuda-modules: apply lessons learned from cross-compilation attempts
+Date: Thu, 04 Apr 2024 14:15:56 +0000
+Message-ID: <301416.rc1551774908@nixpkgs.nixlore.dev>
+In-Reply-To: <301416.rc1551569520@nixpkgs.nixlore.dev>
+References: <301416@nixpkgs.nixlore.dev> <301416.rc1551569520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301287#issuecomment-2037329042
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#discussion_r1551774908
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also added the netplay server to this PR, was trivial to package
+> diff --git a/pkgs/development/cuda-modules/ON-CROSS-COMPILATION.md b/pkgs/development/cuda-modules/ON-CROSS-COMPILATION.md
+> @@ -0,0 +1,94 @@
+> [...]
+> +benefits, only drawbacks, to using or maintaining the CUDA Toolkit runfile
+> +installer in Nixpkgs.
+> +
+> +### Problem
+> +
+> +As the only way to cross-compile CUDA software, further work on
+> +cross-compilation would necessitate packaging the Debian CUDA Toolkit installers
+> +-- a highly non-trivial task. Beyond the difficulties inherent in repackaging a
 
-Trying to test server host & join. I get this when trying to host: `GUI Error: couldn't open ROM file '/&home/keenan/Games/Super Mario 64 (USA).z64' for reading.` The ROM works just fine with File --> Open ROM. [Here's the code snippet from source](https://github.com/simple64/simple64/blob/bd5f4f35ccd0d4d7fc603078f4e46ca4e538feb6/simple64-gui/interface/common.cpp#L191). Dunno why it's getting the ampersand, flatpak version working fine.
+Superficially, I can say there's something going on with `host-*` and `target-*` subdirectories present in the CUDA Toolkit (of all kinds, I believe, cross or not).
 
-These scenarios are working currently:
-- nix server host / flatpak client joins (local machine)
-- nix server host / flatpak client joins (intranet machine) (Need TCP-UDP 45000-45010 open on server if using a firewall)
+In the non-cross CUDA Toolkit, on `x86_64-linux` (that's the NixOS system name) there will be a `host-linux-x64` and `target-linux-x64` subdirectory in the root of the CUDA Toolkit.
 
-These scenarios aren't working currently
-- nix server host / nix client joins (local machine)
-- nix server host / nix client joins (intranet machine)
+In the cross compilation CUDA Toolkit, the values might well be something like `host-linux-x64` with `target-linux-sbsa` (ARM servers) or `target-linux-aarch64` (Jetson devices).
 
-These scenarios haven't been tested yet:
-- nix server host / nix client joins (internet machine)
-- nix server host / flatpak client joins (internet machine)
-- podman server host (probably won't test this)
+I'd have to spin up an Ubuntu system to install the cross-compilation version of the CUDA Toolkit and trace through the flow of CMake to see how it's driving cross-compilation.
+
+I fear that beyond the presence of these host and target directories, the binaries in the cross-compilation version of the CUDA Toolkit are different from those offered in the redistributables -- though I haven't done any sort of analysis on the individual binaries themselves, I worry they're compiled differently from NVIDIA's sources in such a way that we cannot mimic the changes necessary for cross-compilation in an ad-hoc manner.
+
+At any rate, it would require more time than I'm able to allocate.

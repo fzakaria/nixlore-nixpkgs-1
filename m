@@ -1,85 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] malwoverview: init at 5.4.2
-Date: Thu, 04 Apr 2024 06:40:08 +0000
-Message-ID: <301456.patch.e70d52bacb61@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] iosevka: 29.0.4 -> 29.0.5
+Date: Thu, 04 Apr 2024 06:40:09 +0000
+Message-ID: <301456.patch.1691576fef01@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/e70d52bacb61d2124021203e1be8d1e93363c157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/1691576fef01c9d5a7e0ee3eea04fe945f66c6ac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool for threat hunting and gathering intel information from various sources
-
-https://github.com/alexandreborges/malwoverview
 ---
- pkgs/by-name/ma/malwoverview/package.nix | 57 ++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ma/malwoverview/package.nix
+ pkgs/data/fonts/iosevka/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ma/malwoverview/package.nix b/pkgs/by-name/ma/malwoverview/package.nix
-new file mode 100644
-index 000000000000..db29831b4eec
---- /dev/null
-+++ b/pkgs/by-name/ma/malwoverview/package.nix
-@@ -0,0 +1,57 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "malwoverview";
-+  version = "5.4.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "alexandreborges";
-+    repo = "malwoverview";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-WAlVEEukPOynCGpRdQu3wP+JZ1UKuSR6pH5ek81L73E=";
-+  };
-+
-+  pythonRemoveDeps = [
-+    "pathlib"
-+  ];
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  build-system  = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  dependencies = with python3.pkgs; [
-+    colorama
-+    configparser
-+    geocoder
-+    pefile
-+    polyswarm-api
-+    python-magic
-+    requests
-+    simplejson
-+    validators
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "malwoverview"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Tool for threat hunting and gathering intel information from various sources";
-+    homepage = "https://github.com/alexandreborges/malwoverview";
-+    changelog = "https://github.com/alexandreborges/malwoverview/releases/tag/v${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "malwoverview.py";
-+  };
-+}
+diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+index 4e81dd6ddab5..d421fd7d6be3 100644
+--- a/pkgs/data/fonts/iosevka/default.nix
++++ b/pkgs/data/fonts/iosevka/default.nix
+@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
+ 
+ buildNpmPackage rec {
+   pname = "Iosevka${toString set}";
+-  version = "29.0.4";
++  version = "29.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "be5invis";
+     repo = "iosevka";
+     rev = "v${version}";
+-    hash = "sha256-dkFvgiGCHvBp7gBNAG08cfpTc0c7b2oU56xfxjPHhm8=";
++    hash = "sha256-Ir/HS9MFqOO7CDDLnqFX+6vCg06U5cYAcNKFyh5Ioc8=";
+   };
+ 
+-  npmDepsHash = "sha256-IvMO0LZy/vlNxsp2D5pK97l6OIltrjv8iZ2CGl2XhFM=";
++  npmDepsHash = "sha256-tzrMAZv1ATYwPVBUiDm4GPVj+TVAA3hMdc3MrdblOIw=";
+ 
+   nativeBuildInputs = [
+     remarshal

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anyrun: init at 0-unstable-2023-12-01
-Date: Thu, 04 Apr 2024 12:40:37 +0000
-Message-ID: <270197.merged.1712234437@nixpkgs.nixlore.dev>
-In-Reply-To: <270197@nixpkgs.nixlore.dev>
-References: <270197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tribler: 7.11.0 -> 7.13.0
+Date: Thu, 04 Apr 2024 14:57:52 +0000
+Message-ID: <270350.c2037445098@nixpkgs.nixlore.dev>
+In-Reply-To: <270350@nixpkgs.nixlore.dev>
+References: <270350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270197
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270350#issuecomment-2037445098
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d60c18c5d952bee043cc0aa1d0d1144bdee9e695.
+@mkg20001  coould it be backported to 23.11?

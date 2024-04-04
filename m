@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-lib: 0.2.7 -> 0.2.8
-Date: Thu, 04 Apr 2024 07:49:09 +0000
-Message-ID: <300683.merged.1712216949@nixpkgs.nixlore.dev>
-In-Reply-To: <300683@nixpkgs.nixlore.dev>
-References: <300683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.26.3 -> 0.37.0
+Date: Thu, 04 Apr 2024 08:56:20 +0000
+Message-ID: <300948.rc1551269625@nixpkgs.nixlore.dev>
+In-Reply-To: <300948.rc1550361592@nixpkgs.nixlore.dev>
+References: <300948@nixpkgs.nixlore.dev> <300948.rc1550361592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300683
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300948#discussion_r1551269625
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b82d9a4456056deb5faebe8131bb62e969e2c66.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -4209,16 +4209,20 @@ let
+> [...]
+> +          sha256 = "1d0blynn6c2hz4y9fk7b5wsa3x168gxyycr5d05zqp0rx520m5wc";
+>          };
+>          nativeBuildInputs = [ jq moreutils ];
+>          postInstall = ''
+>            cd "$out/$installPrefix"
+>            jq '.contributes.configuration.properties."shellcheck.executablePath".default = "${shellcheck}/bin/shellcheck"' package.json | sponge package.json
+>          '';
+>          meta = {
+
+https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242

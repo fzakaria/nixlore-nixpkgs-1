@@ -1,34 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python311Packages.msgraph-sdk:refactor
-Date: Thu, 04 Apr 2024 06:40:57 +0000
-Message-ID: <301456.patch.be705806042e@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] workflows/check-nix-format.yml: pin nixpkgs (fix staging)
+Date: Thu, 04 Apr 2024 06:40:58 +0000
+Message-ID: <301456.patch.a20f661a2c04@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/be705806042e170fe684dfc0483fe88039a9b80e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/a20f661a2c04c550c234f262e92526b5d0d89b3f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/msgraph-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .github/workflows/check-nix-format.yml | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
-index 90ec95814a0e..51027a2897bf 100644
---- a/pkgs/development/python-modules/msgraph-sdk/default.nix
-+++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
-@@ -27,9 +27,9 @@ buildPythonPackage rec {
-     hash = "sha256-fAchReqVhkVhT48UrTnBUQerHmgB7qxpey0xrgxIVDs=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     azure-identity
-     microsoft-kiota-abstractions
-     microsoft-kiota-authentication-azure
+diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+index 368d9568c80a..c1d87faca213 100644
+--- a/.github/workflows/check-nix-format.yml
++++ b/.github/workflows/check-nix-format.yml
+@@ -23,8 +23,11 @@ jobs:
+         with:
+           # explicitly enable sandbox
+           extra_nix_config: sandbox = true
++          # fix a commit from nixpkgs-unstable to avoid e.g. building nixfmt
++          # from staging
++          nix_path: nixpkgs=https://github.com/NixOS/nixpkgs/archive/4b455dc2048f73a79eb3713f342369ff58f93e0b.tar.gz
+       - name: Install nixfmt
+-        run: nix-env -f default.nix -iAP nixfmt-rfc-style
++        run: "nix-env -f '<nixpkgs>' -iAP nixfmt-rfc-style"
+       - name: Check that Nix files are formatted according to the RFC style
+         # Each environment variable beginning with NIX_FMT_PATHS_ is a list of
+         # paths to check with nixfmt.

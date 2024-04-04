@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_6_1.facetimehd: 0.6.8 -> 0.6.8.1
-Date: Thu, 04 Apr 2024 00:19:01 +0000
-Message-ID: <301389.patch.f9c3b01f7eaa@nixpkgs.nixlore.dev>
-In-Reply-To: <301389@nixpkgs.nixlore.dev>
-References: <301389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spdk: use elfutils instead of abandoned libelf
+Date: Thu, 04 Apr 2024 00:19:58 +0000
+Message-ID: <301288.merged.1712189998@nixpkgs.nixlore.dev>
+In-Reply-To: <301288@nixpkgs.nixlore.dev>
+References: <301288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301389/commits/f9c3b01f7eaa3081505a0a49a1ac10c0baed57c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301288
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/facetimehd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/facetimehd/default.nix b/pkgs/os-specific/linux/facetimehd/default.nix
-index 30d232f6eb88..ceba075758a6 100644
---- a/pkgs/os-specific/linux/facetimehd/default.nix
-+++ b/pkgs/os-specific/linux/facetimehd/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "facetimehd-${version}-${kernel.version}";
--  version = "0.6.8";
-+  version = "0.6.8.1";
- 
-   # Note: When updating this revision:
-   # 1. Also update pkgs/os-specific/linux/firmware/facetimehd-firmware/
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     owner = "patjak";
-     repo = "facetimehd";
-     rev = version;
--    sha256 = "sha256-Tze85Hx1YmStAKenmF/S1JuMDq5eVjBcs3LSWXjyE7w=";
-+    sha256 = "sha256-h5Erga2hlDIWdDKQbkmkLY1aNCibFM7SVSnxVcoToaM=";
-   };
- 
-   preConfigure = ''
+Merged into master as a7b4569327bc53df45d1931593aef0e299c09120.

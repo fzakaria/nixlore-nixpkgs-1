@@ -1,19 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycelium: 0.4.5 -> 0.5.0
-Date: Thu, 04 Apr 2024 11:45:27 +0000
-Message-ID: <301497.c2036948209@nixpkgs.nixlore.dev>
-In-Reply-To: <301497@nixpkgs.nixlore.dev>
-References: <301497@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop : Neither notification on screen, nor in Gnome notification center
+Date: Thu, 04 Apr 2024 11:45:33 +0000
+Message-ID: <301493.c2036948395@nixpkgs.nixlore.dev>
+In-Reply-To: <301493@nixpkgs.nixlore.dev>
+References: <301493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301497#issuecomment-2036948209
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301493#issuecomment-2036948395
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mycelium
+drupol just did it https://github.com/NixOS/nixpkgs/pull/301522 so notification might come back soon. I'll close this issue after it comes back.

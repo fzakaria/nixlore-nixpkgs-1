@@ -1,38 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vala: avoid duplicating compiler args
-Date: Thu, 04 Apr 2024 22:42:08 +0000
-Message-ID: <301634.rc1552540831@nixpkgs.nixlore.dev>
-In-Reply-To: <301634.patch.29888723ba52@nixpkgs.nixlore.dev>
-References: <301634@nixpkgs.nixlore.dev> <301634.patch.29888723ba52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.qdrant-client: 1.8.0 -> 1.8.2
+Date: Thu, 04 Apr 2024 22:43:06 +0000
+Message-ID: <301644.c2038394501@nixpkgs.nixlore.dev>
+In-Reply-To: <301644@nixpkgs.nixlore.dev>
+References: <301644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301634#discussion_r1552540831
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301644#issuecomment-2038394501
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/vala/setup-hook.sh b/pkgs/development/compilers/vala/setup-hook.sh
-> @@ -11,7 +11,9 @@ disable_incompabile_pointer_conversion_warning() {
->      # Work around incompatible function pointer conversion errors with clang 16
->      # by setting ``-Wno-incompatible-function-pointer-types` in an env hook.
->      # See https://gitlab.gnome.org/GNOME/vala/-/issues/1413.
-> -    NIX_CFLAGS_COMPILE+=" -Wno-incompatible-function-pointer-types"
-> +    if echo "${NIX_CFLAGS_COMPILE}" | grep -q -F -w -v -- "-Wno-incompatible-function-pointer-types"; then
-> +        NIX_CFLAGS_COMPILE+=" -Wno-incompatible-function-pointer-types"
-> +    fi
+Result of `nixpkgs-review pr 301644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Perhaps we could avoid the grep subprocess?
+  2 packages marked as broken and skipped:
 
-```suggestion
-addFlag() {
-  for flag in $NIX_CFLAGS_COMPILE; do
-    if [[ $flag = $1 ]]; then
-      return
-    fi
-  done
-  NIX_CFLAGS_COMPILE+=" $1"
-}
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
 
-addFlag -Wno-incompatible-function-pointer-types
-```
+  8 packages built:
+
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.qdrant-client
+- python311Packages.qdrant-client.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.qdrant-client
+- python312Packages.qdrant-client.dist

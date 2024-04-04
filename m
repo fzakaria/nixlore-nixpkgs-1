@@ -1,82 +1,79 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] python312Packages.langchain-core: format with nixfmt
-Date: Thu, 04 Apr 2024 21:04:23 +0000
-Message-ID: <301647.patch.43ba67614024@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] python312Packages.langchain-community: format with nixfmt
+Date: Thu, 04 Apr 2024 21:04:24 +0000
+Message-ID: <301647.patch.d4c5adb20209@nixpkgs.nixlore.dev>
 In-Reply-To: <301647@nixpkgs.nixlore.dev>
 References: <301647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301647/commits/43ba67614024f7918065b8c7a6bff11a9331ae9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301647/commits/d4c5adb202091a7d4a731fad975c0ab6935115ef
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langchain-core/default.nix | 41 ++++++++-----------
- 1 file changed, 18 insertions(+), 23 deletions(-)
+ .../langchain-community/default.nix           | 39 +++++++++----------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index 42ed23f4f9d8..19f66f77299e 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -1,17 +1,18 @@
+diff --git a/pkgs/development/python-modules/langchain-community/default.nix b/pkgs/development/python-modules/langchain-community/default.nix
+index 95786643d458..476a4a22a349 100644
+--- a/pkgs/development/python-modules/langchain-community/default.nix
++++ b/pkgs/development/python-modules/langchain-community/default.nix
+@@ -1,18 +1,19 @@
 -{ lib
--, anyio
 -, buildPythonPackage
 -, fetchPypi
--, jsonpatch
--, langsmith
--, packaging
 -, poetry-core
--, pydantic
 -, pythonOlder
--, pythonRelaxDepsHook
+-, aiohttp
+-, dataclasses-json
+-, langchain-core
+-, langsmith
+-, numpy
 -, pyyaml
 -, requests
+-, sqlalchemy
 -, tenacity
+-, typer
 +{
 +  lib,
-+  anyio,
 +  buildPythonPackage,
 +  fetchPypi,
-+  jsonpatch,
-+  langsmith,
-+  packaging,
 +  poetry-core,
-+  pydantic,
 +  pythonOlder,
-+  pythonRelaxDepsHook,
++  aiohttp,
++  dataclasses-json,
++  langchain-core,
++  langsmith,
++  numpy,
 +  pyyaml,
 +  requests,
++  sqlalchemy,
 +  tenacity,
++  typer,
  }:
  
  buildPythonPackage rec {
-@@ -32,13 +33,9 @@ buildPythonPackage rec {
-     "packaging"
-   ];
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
+@@ -28,9 +29,7 @@ buildPythonPackage rec {
+     hash = "sha256-2IEH+vqf4sVzPaljDGjZ7lHNM7HIiklQ56LZo49+eqM=";
+   };
  
 -  nativeBuildInputs = [
--    pythonRelaxDepsHook
+-    poetry-core
 -  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
++  nativeBuildInputs = [ poetry-core ];
  
-   dependencies = [
-     anyio
-@@ -51,9 +48,7 @@ buildPythonPackage rec {
-     tenacity
+   propagatedBuildInputs = [
+     aiohttp
+@@ -45,9 +44,7 @@ buildPythonPackage rec {
    ];
  
--  pythonImportsCheck = [
--    "langchain_core"
--  ];
-+  pythonImportsCheck = [ "langchain_core" ];
+   passthru.optional-dependencies = {
+-    cli = [
+-      typer
+-    ];
++    cli = [ typer ];
+   };
  
-   # PyPI source does not have tests
-   doCheck = false;
+   pythonImportsCheck = [ "langchain_community" ];

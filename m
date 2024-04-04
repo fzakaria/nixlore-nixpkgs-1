@@ -1,44 +1,53 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] telegram-desktop: don't use replace-fail
-Date: Thu, 04 Apr 2024 19:12:19 +0000
-Message-ID: <301616.patch.fb14bd6bd860@nixpkgs.nixlore.dev>
-In-Reply-To: <301616@nixpkgs.nixlore.dev>
-References: <301616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Kernel updates for 2024-04-04
+Date: Thu, 04 Apr 2024 19:12:45 +0000
+Message-ID: <301617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301616/commits/fb14bd6bd860ee254312d786589da7130c3b971a
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301617
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../telegram/telegram-desktop/default.nix              | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 685efc60a965..4e598b5edd15 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -86,16 +86,16 @@ stdenv.mkDerivation rec {
- 
-   postPatch = lib.optionalString stdenv.isLinux ''
-     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioInputALSA.cpp \
--      --replace-fail '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
-+      --replace '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
-     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioOutputALSA.cpp \
--      --replace-fail '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
-+      --replace '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
-     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioPulse.cpp \
--      --replace-fail '"libpulse.so.0"' '"${libpulseaudio}/lib/libpulse.so.0"'
-+      --replace '"libpulse.so.0"' '"${libpulseaudio}/lib/libpulse.so.0"'
-     substituteInPlace Telegram/lib_webview/webview/platform/linux/webview_linux_webkitgtk_library.cpp \
--      --replace-fail '"libwebkitgtk-6.0.so.4"' '"${webkitgtk_6_0}/lib/libwebkitgtk-6.0.so.4"'
-+      --replace '"libwebkitgtk-6.0.so.4"' '"${webkitgtk_6_0}/lib/libwebkitgtk-6.0.so.4"'
-   '' + lib.optionalString stdenv.isDarwin ''
-     substituteInPlace Telegram/lib_webrtc/webrtc/platform/mac/webrtc_environment_mac.mm \
--      --replace-fail kAudioObjectPropertyElementMain kAudioObjectPropertyElementMaster
-+      --replace kAudioObjectPropertyElementMain kAudioObjectPropertyElementMaster
-   '';
- 
-   # We want to run wrapProgram manually (with additional parameters)
+wee woo wee woo regression fixes
+
+https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.8.4
+
+6.7 is dead now and has regressions so drop it.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301617
+base-commit: 53e51b19d48fb3e54b81c65caade88188d1cf31d

@@ -1,27 +1,31 @@
-From: "lachrymaLF" <lachrymaLF@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydrapaper: init at 3.3.2
-Date: Thu, 04 Apr 2024 04:36:44 +0000
-Message-ID: <300104.rc1550911007@nixpkgs.nixlore.dev>
-In-Reply-To: <300104.rc1548998686@nixpkgs.nixlore.dev>
-References: <300104@nixpkgs.nixlore.dev> <300104.rc1548998686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: document fetchurl more completely, follow doc conventions
+Date: Thu, 04 Apr 2024 04:45:02 +0000
+Message-ID: <300429.rc1550915380@nixpkgs.nixlore.dev>
+In-Reply-To: <300429.rc1549296118@nixpkgs.nixlore.dev>
+References: <300429@nixpkgs.nixlore.dev> <300429.rc1549296118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300104#discussion_r1550911007
-X-GitHub-Login: lachrymaLF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300429#discussion_r1550915380
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hydrapaper/package.nix b/pkgs/by-name/hy/hydrapaper/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
+> @@ -157,27 +157,383 @@ Here are security considerations for this scenario:
 > [...]
-> +stdenv.mkDerivation {
-> +  pname = "hydrapaper";
-> +  version = "3.3.2";
+> +Hello, world!
+> +```
 > +
-> +  src = fetchFromGitLab {
-> +    owner = "gabmus";
-> +    repo = "HydraPaper";
-> +    rev = "4589088da390362906ac9fecb8d4b26f594656d9";
+> +Note that the `hash` specified in the package is different than the hash specified in [](#ex-fetchers-fetchurl-nixpkgs-version), because the contents of the output have changed (even though the actual file that was downloaded is the same).
+> +See [](#chap-pkgs-fetchers-caveats) for more details on how to work with the `hash` attribute when the output changes.
+> +:::
+> +
+> +## `fetchzip` {#sec-pkgs-fetchers-fetchzip}
 
-I didn't know about that, thanks!
+See PR description :)
+
+> Another PR will be created to properly document fetchzip in the near future.
+
+I have a WIP fetchzip branch, I'm waiting for this one to be merged to avoid keeping too many PRs that depend on each other open.

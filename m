@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.teslajsonpy: 3.10.2 -> 3.10.3
-Date: Thu, 04 Apr 2024 22:34:59 +0000
-Message-ID: <301662.patch.9263b718d9f5@nixpkgs.nixlore.dev>
-In-Reply-To: <301662@nixpkgs.nixlore.dev>
-References: <301662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnspec: 10.10.0 -> 10.11.0
+Date: Thu, 04 Apr 2024 22:38:35 +0000
+Message-ID: <301650.c2038385875@nixpkgs.nixlore.dev>
+In-Reply-To: <301650@nixpkgs.nixlore.dev>
+References: <301650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301662/commits/9263b718d9f562fd49207786f1e11fe63cb1150a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301650#issuecomment-2038385875
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/teslajsonpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 301650` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/teslajsonpy/default.nix b/pkgs/development/python-modules/teslajsonpy/default.nix
-index ab2315c1d9c8..17071cb3e117 100644
---- a/pkgs/development/python-modules/teslajsonpy/default.nix
-+++ b/pkgs/development/python-modules/teslajsonpy/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "teslajsonpy";
--  version = "3.10.2";
-+  version = "3.10.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "zabuldon";
-     repo = "teslajsonpy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-M3/1J73C3gUqyZYsu10O6FnACKYVbGuMH+8Ns0s2Rwc=";
-+    hash = "sha256-g5csh014gXdYJ28cBn0Frk5g3zFuZ9ufrypcLcNPwg0=";
-   };
- 
-   build-system = [
+  1 package built:
+
+- cnspec

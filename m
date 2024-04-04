@@ -1,48 +1,72 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wsdd: 0.7.1 -> 0.8
-Date: Thu, 04 Apr 2024 07:10:40 +0000
-Message-ID: <301463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wsdd: 0.7.1 -> 0.8
+Date: Thu, 04 Apr 2024 07:10:41 +0000
+Message-ID: <301463.patch.95dd498dd7fa@nixpkgs.nixlore.dev>
+In-Reply-To: <301463@nixpkgs.nixlore.dev>
+References: <301463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301463/commits/95dd498dd7faeb18520bb7888fe9f2065288ee9d
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Updated wsdd to version 0.8.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/wsdd/default.nix            | 10 ++--------
+ pkgs/servers/wsdd/increase_timeout.patch | 13 -------------
+ 2 files changed, 2 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/servers/wsdd/increase_timeout.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301463
-base-commit: e9f2343ea6f770bdc73fde2ffe42753b329fe6f8
+diff --git a/pkgs/servers/wsdd/default.nix b/pkgs/servers/wsdd/default.nix
+index 6b99e6c59373..65aae2be2ce5 100644
+--- a/pkgs/servers/wsdd/default.nix
++++ b/pkgs/servers/wsdd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "wsdd";
+-  version = "0.7.1";
++  version = "0.8";
+ 
+   src = fetchFromGitHub {
+     owner = "christgau";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-xfZVGi3OxuRI+Zh6L3Ru4J4j5BB1EAN3fllRCVA/c5o=";
++    hash = "sha256-T8/XlQpx4CtNy8LuLwOQBG9muFe9pp5583tDaCT4ReI=";
+   };
+ 
+   outputs = [ "out" "man" ];
+@@ -17,12 +17,6 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ python3 ];
+ 
+-  patches = [
+-    # Increase timeout to socket urlopen
+-    # See https://github.com/christgau/wsdd/issues/80#issuecomment-76848906
+-    ./increase_timeout.patch
+-  ];
+-
+   installPhase = ''
+     install -Dm0555 src/wsdd.py $out/bin/wsdd
+     installManPage man/wsdd.8
+diff --git a/pkgs/servers/wsdd/increase_timeout.patch b/pkgs/servers/wsdd/increase_timeout.patch
+deleted file mode 100644
+index ac619f705d8e..000000000000
+--- a/pkgs/servers/wsdd/increase_timeout.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/wsdd.py b/src/wsdd.py
+-index 88a7a2a..360e4f7 100755
+---- a/src/wsdd.py
+-+++ b/src/wsdd.py
+-@@ -699,7 +699,7 @@ class WSDClient(WSDUDPMessageHandler):
+-             request.add_header('Host', host)
+-
+-         try:
+--            with urllib.request.urlopen(request, None, 2.0) as stream:
+-+            with urllib.request.urlopen(request, None, 5.0) as stream:
+-                 self.handle_metadata(stream.read(), endpoint, xaddr)
+-         except urllib.error.URLError as e:
+-             logger.warning('could not fetch metadata from: {} {}'.format(url, e))

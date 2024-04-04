@@ -1,27 +1,28 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.26.3 -> 0.37.0
-Date: Thu, 04 Apr 2024 06:45:24 +0000
-Message-ID: <300948.rc1551019136@nixpkgs.nixlore.dev>
-In-Reply-To: <300948.rc1550361592@nixpkgs.nixlore.dev>
-References: <300948@nixpkgs.nixlore.dev> <300948.rc1550361592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.policy-sentry: 0.12.10 -> 0.12.12
+Date: Thu, 04 Apr 2024 06:55:26 +0000
+Message-ID: <300847.c2036332374@nixpkgs.nixlore.dev>
+In-Reply-To: <300847@nixpkgs.nixlore.dev>
+References: <300847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300948#discussion_r1551019136
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300847#issuecomment-2036332374
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -4209,16 +4209,20 @@ let
-> [...]
-> +          sha256 = "1d0blynn6c2hz4y9fk7b5wsa3x168gxyycr5d05zqp0rx520m5wc";
->          };
->          nativeBuildInputs = [ jq moreutils ];
->          postInstall = ''
->            cd "$out/$installPrefix"
->            jq '.contributes.configuration.properties."shellcheck.executablePath".default = "${shellcheck}/bin/shellcheck"' package.json | sponge package.json
->          '';
->          meta = {
+Result of `nixpkgs-review pr 300847` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not sure about whether this is "lots of code". While I do agree about the nested `with` making the namespace unclear, can you link me any discussion where consent has been reached or an official statement on whether we want to avoid `with lib; meta`? I see that in your [tracking issue](https://github.com/NixOS/nixpkgs/issues/208242), you refer to the [nix.dev article](https://nix.dev/guides/best-practices.html), which (afais) only talks about top-level `with`s, which this is not, right?
+  10 packages built:
+
+- checkov
+- checkov.dist
+- python311Packages.cloudsplaining
+- python311Packages.cloudsplaining.dist
+- python311Packages.policy-sentry
+- python311Packages.policy-sentry.dist
+- python312Packages.cloudsplaining
+- python312Packages.cloudsplaining.dist
+- python312Packages.policy-sentry
+- python312Packages.policy-sentry.dist

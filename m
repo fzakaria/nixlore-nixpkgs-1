@@ -1,55 +1,62 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nazgu1" <nazgu1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mini-calc: init at 2.12.2
-Date: Thu, 04 Apr 2024 05:27:21 +0000
-Message-ID: <301442.patch.c7956e0afb95@nixpkgs.nixlore.dev>
-In-Reply-To: <301442@nixpkgs.nixlore.dev>
-References: <301442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] airbuddy: 2.7.1 -> 2.7.2
+Date: Thu, 04 Apr 2024 05:44:24 +0000
+Message-ID: <301443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301442/commits/c7956e0afb956ec16354defa85b3974f9f35f8e8
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301443
+X-GitHub-Login: nazgu1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mini-calc/package.nix | 30 +++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/mi/mini-calc/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/mi/mini-calc/package.nix b/pkgs/by-name/mi/mini-calc/package.nix
-new file mode 100644
-index 000000000000..a69525835918
---- /dev/null
-+++ b/pkgs/by-name/mi/mini-calc/package.nix
-@@ -0,0 +1,30 @@
-+{ lib, rustPlatform, fetchpatch, fetchFromGitHub }:
-+rustPlatform.buildRustPackage rec {
-+  pname = "mini-calc";
-+  version = "2.12.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "coco33920";
-+    repo = "calc";
-+    rev = version;
-+    hash = "sha256-MKMZVRjqwNQUNkuduvgVvsp53E48JPI68Lq/6ooLcFc=";
-+  };
-+
-+  cargoHash = "sha256-A9t7i9mw4dzCWUAObZ81BSorCrzx6wEjYXiRWIBzM9M=";
-+  cargoPatches = [
-+    (fetchpatch {
-+      url = "https://github.com/coco33920/calc/commit/0bd12cbf3e13e447725e22cc70df72e559d21c94.patch";
-+      sha256 = "sha256-1QN18LQFh8orh9DvgLBGAHimW/b/8HxbwtVD9s7mQaI=";
-+    })
-+  ];
-+
-+  meta = {
-+    description = "A fully-featured minimalistic configurable calculator written in Rust";
-+    changelog = "https://github.com/coco33920/calc/blob/${version}/CHANGELOG.md";
-+    homepage = "https://calc.nwa2coco.fr";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+    mainProgram = "mini-calc";
-+    platforms = lib.platforms.unix;
-+  };
-+}
+What's new in AirBuddy 2.7.2
+
+- Improved AirPods connection reliability in macOS Ventura and later
+- Improved reliability of Spatial Audio control, especially for apps that don’t show up in now playing
+- Improved support for AirPods Pro (2nd generation) USB-C charging case (macOS Ventura and later)
+- In macOS Ventura and later, charged battery alerts will now work for AirPods Pro (2nd generation) even when they're charging inside the case with the lid closed
+- In macOS Sonoma, the AirBuddy volume indicator will no longer show up for volume changes caused by the Personalized Volume feature on AirPods Pro (2nd generation)
+- Addresses an issue that could cause repeated low battery alerts for some AirPods models
+- Addresses an issue where a battery indicator could be partially hidden in the small status window when using increased font size
+- Addresses an issue that could cause AirBuddy to display incorrect charging case battery information when only a single AirPod was inside the charging case
+
+## Things done
+
+As there is new version of AirBuddy binary I've updated it. 
+
+Remark: Download URL for AirBuddy returns newest version regardless of the version requested in file name, so it breaks "building" every time version changes.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301443
+base-commit: 5b82d9a4456056deb5faebe8131bb62e969e2c66

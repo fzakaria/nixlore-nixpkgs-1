@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haruna: 0.12.3 -> 1.0.2
-Date: Thu, 04 Apr 2024 13:29:45 +0000
-Message-ID: <299628.c2037232281@nixpkgs.nixlore.dev>
-In-Reply-To: <299628@nixpkgs.nixlore.dev>
-References: <299628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: migrate trivial files to doc-comment format
+Date: Thu, 04 Apr 2024 14:14:36 +0000
+Message-ID: <299986.rc1551772774@nixpkgs.nixlore.dev>
+In-Reply-To: <299986.patch.335a0a4e2291@nixpkgs.nixlore.dev>
+References: <299986@nixpkgs.nixlore.dev> <299986.patch.335a0a4e2291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299628#issuecomment-2037232281
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299986#discussion_r1551772774
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -328,15 +328,23 @@ rec {
+> [...]
+> -        * Example:
+> -        *   (ints.between 0 100).check (-1)
+> -        *   => false
+> -        *   (ints.between 0 100).check (101)
+> -        *   => false
+> -        *   (ints.between 0 0).check 0
+> -        *   => true
+> +        /**
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3746
+```suggestion
+        # TODO: Deduplicate with docs in nixos/doc/manual/development/option-types.section.md
+        /**
+```

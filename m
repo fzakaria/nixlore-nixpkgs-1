@@ -1,117 +1,99 @@
-From: "Patka" <patka@patka.dev>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] phpactor: change maintainer & move to by-name
-Date: Thu, 04 Apr 2024 06:40:51 +0000
-Message-ID: <301456.patch.faaf19757973@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python311Packages.msgraph-sdk: init at 1.1.0
+Date: Thu, 04 Apr 2024 06:40:52 +0000
+Message-ID: <301456.patch.82f1bfba2d41@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/faaf197579739319a9bb75927718cfc218118389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/82f1bfba2d41ae260f497af3d96152059cae6ba6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpactor/package.nix        | 35 +++++++++++++++++++++
- pkgs/development/tools/phpactor/default.nix | 35 ---------------------
- pkgs/top-level/all-packages.nix             |  2 --
- 3 files changed, 35 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/by-name/ph/phpactor/package.nix
- delete mode 100644 pkgs/development/tools/phpactor/default.nix
+Microsoft Graph SDK for Python
 
-diff --git a/pkgs/by-name/ph/phpactor/package.nix b/pkgs/by-name/ph/phpactor/package.nix
+https://github.com/microsoftgraph/msgraph-sdk-python
+---
+ .../python-modules/msgraph-sdk/default.nix    | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/msgraph-sdk/default.nix
+
+diff --git a/pkgs/development/python-modules/msgraph-sdk/default.nix b/pkgs/development/python-modules/msgraph-sdk/default.nix
 new file mode 100644
-index 000000000000..80dc6f2e6f89
+index 000000000000..a3ad7b98b356
 --- /dev/null
-+++ b/pkgs/by-name/ph/phpactor/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/msgraph-sdk/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
++, azure-identity
++, buildPythonPackage
 +, fetchFromGitHub
-+, installShellFiles
-+, php
++, microsoft-kiota-abstractions
++, microsoft-kiota-authentication-azure
++, microsoft-kiota-http
++, microsoft-kiota-serialization-json
++, microsoft-kiota-serialization-text
++, msgraph-core
++, pythonOlder
++, setuptools
 +}:
 +
-+php.buildComposerProject (finalAttrs: {
-+  pname = "phpactor";
-+  version = "2024.03.09.0";
++buildPythonPackage rec {
++  pname = "msgraph-sdk";
++  version = "1.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "phpactor";
-+    repo = "phpactor";
-+    rev = finalAttrs.version;
-+    hash = "sha256-1QPBq8S3mOkSackXyCuFdoxfAdUQaRuUfoOfKOGuiR0=";
++    owner = "microsoftgraph";
++    repo = "msgraph-sdk-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-fAchReqVhkVhT48UrTnBUQerHmgB7qxpey0xrgxIVDs=";
 +  };
 +
-+  vendorHash = "sha256-9YN+fy+AvNnF0Astrirpewjmh/bSINAhW9fLvN5HGGI=";
++  nativeBuildInputs = [
++    setuptools
++  ];
 +
-+  nativeBuildInputs = [ installShellFiles ];
++  propagatedBuildInputs = [
++    azure-identity
++    microsoft-kiota-abstractions
++    microsoft-kiota-authentication-azure
++    microsoft-kiota-http
++    microsoft-kiota-serialization-json
++    microsoft-kiota-serialization-text
++    msgraph-core
++  ];
 +
-+  postInstall = ''
-+    installShellCompletion --cmd phpactor \
-+      --bash <($out/bin/phpactor completion bash)
-+  '';
++  # Module doesn't have tests
++  doCheck = false;
 +
-+  meta = {
-+    changelog = "https://github.com/phpactor/phpactor/releases/tag/${finalAttrs.version}";
-+    description = "Mainly a PHP Language Server";
-+    homepage = "https://github.com/phpactor/phpactor";
-+    license = lib.licenses.mit;
-+    mainProgram = "phpactor";
-+    maintainers = [ lib.maintainers.patka ] ++ lib.teams.php.members;
++  pythonImportsCheck = [
++    "msgraph"
++  ];
++
++  meta = with lib; {
++    description = "Microsoft Graph SDK for Python";
++    homepage = "https://github.com/microsoftgraph/msgraph-sdk-python";
++    changelog = "https://github.com/microsoftgraph/msgraph-sdk-python/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
 +  };
-+})
-diff --git a/pkgs/development/tools/phpactor/default.nix b/pkgs/development/tools/phpactor/default.nix
-deleted file mode 100644
-index 554c23507184..000000000000
---- a/pkgs/development/tools/phpactor/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib
--, fetchFromGitHub
--, installShellFiles
--, php
--}:
--
--php.buildComposerProject (finalAttrs: {
--  pname = "phpactor";
--  version = "2024.03.09.0";
--
--  src = fetchFromGitHub {
--    owner = "phpactor";
--    repo = "phpactor";
--    rev = finalAttrs.version;
--    hash = "sha256-1QPBq8S3mOkSackXyCuFdoxfAdUQaRuUfoOfKOGuiR0=";
--  };
--
--  vendorHash = "sha256-9YN+fy+AvNnF0Astrirpewjmh/bSINAhW9fLvN5HGGI=";
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  postInstall = ''
--    installShellCompletion --cmd phpactor \
--      --bash <($out/bin/phpactor completion bash)
--  '';
--
--  meta = {
--    changelog = "https://github.com/phpactor/phpactor/releases/tag/${finalAttrs.version}";
--    description = "Mainly a PHP Language Server";
--    homepage = "https://github.com/phpactor/phpactor";
--    license = lib.licenses.mit;
--    mainProgram = "phpactor";
--    maintainers = [ lib.maintainers.ryantm ] ++ lib.teams.php.members;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9629737b55dc..8b2358f9e072 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17592,8 +17592,6 @@ with pkgs;
-   php81Extensions = recurseIntoAttrs php81.extensions;
-   php81Packages = recurseIntoAttrs php81.packages;
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1b0a2b5aaf06..6b47600195ae 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9554,6 +9554,8 @@ self: super: with self; {
  
--  phpactor = callPackage ../development/tools/phpactor { };
--
-   picoc = callPackage ../development/interpreters/picoc { };
+   msgraph-core = callPackage ../development/python-modules/msgraph-core { };
  
-   picolisp = callPackage ../development/interpreters/picolisp { };
++  msgraph-sdk = callPackage ../development/python-modules/msgraph-sdk { };
++
+   multipart = callPackage ../development/python-modules/multipart { };
+ 
+   netmap = callPackage ../development/python-modules/netmap { };

@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/41] terraform-providers.artifactory: 10.4.0 -> 10.4.3
-Date: Thu, 04 Apr 2024 07:57:23 +0000
-Message-ID: <301471.patch.9f0f581dc4f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/41] terraform-providers.alicloud: 1.219.0 -> 1.220.1
+Date: Thu, 04 Apr 2024 07:57:24 +0000
+Message-ID: <301471.patch.5fc11f16fdb8@nixpkgs.nixlore.dev>
 In-Reply-To: <301471@nixpkgs.nixlore.dev>
 References: <301471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301471/commits/9f0f581dc4f10e9ff3ad14280bf358eb8cb08122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301471/commits/5fc11f16fdb805f3ac5be6439fcff4b2fe176b76
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 8474ba655688..29310375f88c 100644
+index 29310375f88c..7857d06b5fe9 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -81,11 +81,11 @@
-     "vendorHash": "sha256-yyTU+D4zMDcJPZ9j7a2ZuPjGBCHvED5R0rvevCEaoAI="
+@@ -45,11 +45,11 @@
+     "vendorHash": "sha256-g3U0w+gvrOzS8W3Cu+wpOlWo8JHUlBpxRkDDl6wzcXM="
    },
-   "artifactory": {
--    "hash": "sha256-udgRoN1YoVaJpNS6MkZAThcuWGOL9Jc3lf3NAKS9WH8=",
-+    "hash": "sha256-qlmAOc4wSxQ9Xnr4zBB98OSFW4HB7w7yStsUNfsylsE=",
-     "homepage": "https://registry.terraform.io/providers/jfrog/artifactory",
-     "owner": "jfrog",
-     "repo": "terraform-provider-artifactory",
--    "rev": "v10.4.0",
-+    "rev": "v10.4.3",
-     "spdx": "Apache-2.0",
-     "vendorHash": "sha256-P5L2Q8t9TxJnu5cjOwEKek1KNKAw78fqZoOSAo6AvzQ="
+   "alicloud": {
+-    "hash": "sha256-Zi4oymePLOW6NgEE8aHlEo7rStz2GPNFSSUl9LUr7OU=",
++    "hash": "sha256-+3MgqAMcDfwhVW3zGSsjLfVWmVNWyrjtUqB9KYzdYRk=",
+     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
+     "owner": "aliyun",
+     "repo": "terraform-provider-alicloud",
+-    "rev": "v1.219.0",
++    "rev": "v1.220.1",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
    },

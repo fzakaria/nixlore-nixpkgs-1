@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typioca: 2.10.0 -> 2.11.2
-Date: Thu, 04 Apr 2024 00:17:36 +0000
-Message-ID: <301386.patch.792f929b6dc0@nixpkgs.nixlore.dev>
-In-Reply-To: <301386@nixpkgs.nixlore.dev>
-References: <301386@nixpkgs.nixlore.dev>
+Subject: mold with libtbb version 2021.9.0 or older is unstable
+Date: Thu, 04 Apr 2024 00:17:49 +0000
+Message-ID: <301387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301386/commits/792f929b6dc02fc185e60bd158cfd55f1e7c3561
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301387
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/typioca/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/misc/typioca/default.nix b/pkgs/applications/misc/typioca/default.nix
-index 70becdc143bd..cb7f92d08f36 100644
---- a/pkgs/applications/misc/typioca/default.nix
-+++ b/pkgs/applications/misc/typioca/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "typioca";
--  version = "2.10.0";
-+  version = "2.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "bloznelis";
-     repo = "typioca";
-     rev = version;
--    hash = "sha256-D6I1r+8cvUerqXR2VyBL33lapWAs5Cl5yvYOsmUBnHo=";
-+    hash = "sha256-LpQHdqvqAj3gqyvsD58Jhu4GkeJ/R7EjKo7YG7/mmJk=";
-   };
- 
--  vendorHash = "sha256-j/nyAHNwUoNkcdNJqcaUuhQk5a2VHQw/XgYIoTR9ctQ=";
-+  vendorHash = "sha256-lpeceY6ErcxCGKrwVuW19ofsXyfXsJgKGThWKswRTis=";
- 
-   ldflags = [
-     "-s"
+The current `mold` package sometimes causes build failures due to instability (or warnings related to known instability).
+
+### Steps To Reproduce
+
+For example, trying to build `hyprland` with `mold` in the following fashion:
+
+```nix
+nixpkgs.overlays = [
+  (_final: prev: {
+    hyprland = prev.hyprland.override {
+      stdenv = prev.useMoldLinker prev.llvmPackages.stdenv;
+    };
+  })
+];
+```
+
+leads to the following output in `meson-log.txt`
+
+```
+mold: aborted
+mold: mold with libtbb version 2021.9.0 or older is known to be unstable under heavy load. Your libtbb version is 2021.8. Please upgrade your libtbb library and try again.
+mold: aborted
+mold: mold with libtbb version 2021.9.0 or older is known to be unstable under heavy load. Your libtbb version is 2021.8. Please upgrade your libtbb library and try again.
+/nix/store/84fxmapz4q1i6xjfsm7ml7g62i49r7wf-ccache-links-wrapper-4.9.1/bin/ld.mold: line 269:    53 Aborted                 (core dumped) /nix/store/b7hb6xpazdnidp0s87fain2im6lk4f4r-mold-2.30.0/bin/ld.mold ${extraBefore+"${extraBefore[@]}"} ${params+"${params[@]}"} ${extraAfter+"${extraAfter[@]}"}
+clang: error: linker command failed with exit code 134 (use -v to see invocation)
+```
+
+### Expected behavior
+
+`mold` should successfully link without issue.
+
+### Notify maintainers
+
+@azahi @paveloom
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301387

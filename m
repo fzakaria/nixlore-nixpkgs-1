@@ -1,20 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hydrapaper: init at 3.3.2
-Date: Thu, 04 Apr 2024 14:38:25 +0000
-Message-ID: <300104.c2037397765@nixpkgs.nixlore.dev>
-In-Reply-To: <300104@nixpkgs.nixlore.dev>
-References: <300104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: in overlays, pull functions from `self`, not `super`
+Date: Thu, 04 Apr 2024 15:02:53 +0000
+Message-ID: <300416.rc1551859920@nixpkgs.nixlore.dev>
+In-Reply-To: <300416.rc1551794731@nixpkgs.nixlore.dev>
+References: <300416@nixpkgs.nixlore.dev> <300416.rc1551794731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300104#issuecomment-2037397765
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300416#discussion_r1551859920
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It reads to me like `python3Packages.buildPythonApplication` is to be used with `setup.py` based apps. The build system is meson in this case. Does it really make sense to use `buildPythonApplication`?
+> diff --git a/doc/using/overlays.chapter.md b/doc/using/overlays.chapter.md
+> @@ -51,15 +51,15 @@ self: super:
+>    boost = super.boost.override {
+>      python = self.python3;
+>    };
+> -  rr = super.callPackage ./pkgs/rr {
+> +  rr = self.callPackage ./pkgs/rr {
+>      stdenv = self.stdenv_32bit;
+>    };
 
-That is not limited to `pyproject`. See these packages by me:
-
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/va/varia/package.nix
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/as/ascii-draw/package.nix#L55
+I left the `callPackage` in originally as a demonstration of pulling a function from `self`. Is there a less confusing example that we can use, perhaps a fetcher (like the `xz` example)?

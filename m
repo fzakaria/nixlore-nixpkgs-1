@@ -1,43 +1,44 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] telegram-desktop: 4.16.0 -> 4.16.1
-Date: Thu, 04 Apr 2024 19:12:18 +0000
-Message-ID: <301616.patch.e05972134192@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] telegram-desktop: don't use replace-fail
+Date: Thu, 04 Apr 2024 19:12:19 +0000
+Message-ID: <301616.patch.fb14bd6bd860@nixpkgs.nixlore.dev>
 In-Reply-To: <301616@nixpkgs.nixlore.dev>
 References: <301616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301616/commits/e05972134192ca2f850e6fd2f1f0d6f67b30ee84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301616/commits/fb14bd6bd860ee254312d786589da7130c3b971a
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.16.0...v4.16.1
-
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.16.1
-(cherry picked from commit c29ce421fea14a30570fa5a20bafb3e37770ec91)
 ---
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../telegram/telegram-desktop/default.nix              | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 015bd81409de..685efc60a965 100644
+index 685efc60a965..4e598b5edd15 100644
 --- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -63,14 +63,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "4.16.0";
-+  version = "4.16.1";
+@@ -86,16 +86,16 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-llrHN/XCMKwAvbyUZ/92OUjAEOPJKPbDfldVChLZo5k=";
-+    hash = "sha256-sb7BpEIjSJS4ntv8s0RSJAj4BhTgHF7fEei5QXl60mA=";
-   };
+   postPatch = lib.optionalString stdenv.isLinux ''
+     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioInputALSA.cpp \
+-      --replace-fail '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
++      --replace '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
+     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioOutputALSA.cpp \
+-      --replace-fail '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
++      --replace '"libasound.so.2"' '"${alsa-lib}/lib/libasound.so.2"'
+     substituteInPlace Telegram/ThirdParty/libtgvoip/os/linux/AudioPulse.cpp \
+-      --replace-fail '"libpulse.so.0"' '"${libpulseaudio}/lib/libpulse.so.0"'
++      --replace '"libpulse.so.0"' '"${libpulseaudio}/lib/libpulse.so.0"'
+     substituteInPlace Telegram/lib_webview/webview/platform/linux/webview_linux_webkitgtk_library.cpp \
+-      --replace-fail '"libwebkitgtk-6.0.so.4"' '"${webkitgtk_6_0}/lib/libwebkitgtk-6.0.so.4"'
++      --replace '"libwebkitgtk-6.0.so.4"' '"${webkitgtk_6_0}/lib/libwebkitgtk-6.0.so.4"'
+   '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace Telegram/lib_webrtc/webrtc/platform/mac/webrtc_environment_mac.mm \
+-      --replace-fail kAudioObjectPropertyElementMain kAudioObjectPropertyElementMaster
++      --replace kAudioObjectPropertyElementMain kAudioObjectPropertyElementMaster
+   '';
  
-   patches = [
+   # We want to run wrapProgram manually (with additional parameters)

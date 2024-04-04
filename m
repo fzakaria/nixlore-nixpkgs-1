@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.11] expat: 2.5.0 -> 2.6.2
-Date: Thu, 04 Apr 2024 15:05:02 +0000
-Message-ID: <295859.closed.1712243102@nixpkgs.nixlore.dev>
-In-Reply-To: <295859@nixpkgs.nixlore.dev>
-References: <295859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] efivar: 38 -> 39
+Date: Thu, 04 Apr 2024 18:39:56 +0000
+Message-ID: <295673.rc1552239285@nixpkgs.nixlore.dev>
+In-Reply-To: <295673.rc1550207021@nixpkgs.nixlore.dev>
+References: <295673@nixpkgs.nixlore.dev> <295673.rc1550207021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295859
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295673#discussion_r1552239285
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/system/efivar/default.nix b/pkgs/tools/system/efivar/default.nix
+> @@ -2,42 +2,17 @@
+> [...]
+>    pname = "efivar";
+> -  version = "38";
+> +  version = "39";
+>  
+>    outputs = [ "bin" "out" "dev" "man" ];
+>  
+>    src = fetchFromGitHub {
+>      owner = "rhinstaller";
+
+Done.

@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sudo: update command options enum for newer sudo version
-Date: Thu, 04 Apr 2024 14:29:21 +0000
-Message-ID: <300993.merged.1712240961@nixpkgs.nixlore.dev>
-In-Reply-To: <300993@nixpkgs.nixlore.dev>
-References: <300993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump korthout/backport-action from 2.4.1 to 2.5.0
+Date: Thu, 04 Apr 2024 14:39:32 +0000
+Message-ID: <300663.r1980131257@nixpkgs.nixlore.dev>
+In-Reply-To: <300663@nixpkgs.nixlore.dev>
+References: <300663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300993
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300663#pullrequestreview-1980131257
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52257144db727c6b999ec01293ab83bf41cdbbda.
+Approved.
+
+No BC and upstream diff looks fine.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

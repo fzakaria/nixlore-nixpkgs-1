@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.7.4 -> 0.7.6
-Date: Thu, 04 Apr 2024 04:44:24 +0000
-Message-ID: <298295.c2036182388@nixpkgs.nixlore.dev>
-In-Reply-To: <298295@nixpkgs.nixlore.dev>
-References: <298295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] treewide: replace dead & redirect urls with live ones
+Date: Thu, 04 Apr 2024 06:21:54 +0000
+Message-ID: <298443.rc1550993827@nixpkgs.nixlore.dev>
+In-Reply-To: <298443.patch.c183d72ae0df@nixpkgs.nixlore.dev>
+References: <298443@nixpkgs.nixlore.dev> <298443.patch.c183d72ae0df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298295#issuecomment-2036182388
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298443#discussion_r1550993827
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for staging-23.11 with exitcode 1
+> diff --git a/pkgs/games/doom-ports/chocolate-doom/default.nix b/pkgs/games/doom-ports/chocolate-doom/default.nix
+> @@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+>    enableParallelBuilding = true;
+>  
+>    meta = {
+> -    homepage = "http://chocolate-doom.org/";
+> +    homepage = "https://www.chocolate-doom.org/wiki/index.php/Chocolate_Doom";
+
+```suggestion
+    homepage = "https://www.chocolate-doom.org";
+```
+
+That seems enough and will redirect to the wiki page. Less likely to break in the future.

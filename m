@@ -1,84 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.plotnine: use nixfmt
-Date: Thu, 04 Apr 2024 01:39:03 +0000
-Message-ID: <301404.patch.9576c91f57d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.bsuite: add patch to replace imp
+Date: Thu, 04 Apr 2024 01:39:04 +0000
+Message-ID: <301404.patch.cebee4c51339@nixpkgs.nixlore.dev>
 In-Reply-To: <301404@nixpkgs.nixlore.dev>
 References: <301404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301404/commits/9576c91f57d8469241f63b93d2f88d8bfbc595e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301404/commits/cebee4c5133949f0895ba4e94489ca7d7f2c4de7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+google-deepmind/bsuite#50
 ---
- .../python-modules/plotnine/default.nix       | 39 +++++++++----------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+ pkgs/development/python-modules/bsuite/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
-index 46620dafd5db..a25dcd9125f0 100644
---- a/pkgs/development/python-modules/plotnine/default.nix
-+++ b/pkgs/development/python-modules/plotnine/default.nix
-@@ -1,17 +1,18 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, geopandas
--, matplotlib
--, mizani
--, pandas
--, patsy
--, pytestCheckHook
--, pythonOlder
--, scikit-misc
--, scipy
--, setuptools-scm
--, statsmodels
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  geopandas,
-+  matplotlib,
-+  mizani,
-+  pandas,
-+  patsy,
-+  pytestCheckHook,
-+  pythonOlder,
-+  scikit-misc,
-+  scipy,
-+  setuptools-scm,
-+  statsmodels,
- }:
- 
- buildPythonPackage rec {
-@@ -28,15 +29,13 @@ buildPythonPackage rec {
-     hash = "sha256-ylsaV5yWVbxvD74spAI5tDwIjjue7MOMaGgp4Dc8Nhk=";
+diff --git a/pkgs/development/python-modules/bsuite/default.nix b/pkgs/development/python-modules/bsuite/default.nix
+index 3c11353bb101..f475d9215304 100644
+--- a/pkgs/development/python-modules/bsuite/default.nix
++++ b/pkgs/development/python-modules/bsuite/default.nix
+@@ -37,10 +37,17 @@ let bsuite = buildPythonPackage rec {
    };
  
--  build-system = [
--    setuptools-scm
--  ];
--
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail " --cov=plotnine --cov-report=xml" ""
-   '';
+   patches = [
+-    (fetchpatch {  # Convert np.int -> np.int32 since np.int is deprecated (https://github.com/google-deepmind/bsuite/pull/48)
++    # Convert np.int -> np.int32 since np.int is deprecated, https://github.com/google-deepmind/bsuite/pull/48
++    (fetchpatch {
+       url = "https://github.com/google-deepmind/bsuite/pull/48/commits/f8d81b2f1c27ef2c8c71ae286001ed879ea306ab.patch";
+       hash = "sha256-FXtvVS+U8brulq8Z27+yWIimB+kigGiUOIv1SHb1TA8=";
+     })
++    # Replace imp with importlib, https://github.com/google-deepmind/bsuite/pull/50
++    (fetchpatch {
++      name = "replace-imp.patch";
++      url = "https://github.com/google-deepmind/bsuite/commit/d08b63655c7efa5b5bb0f35e825e17549d23e812.patch";
++      hash = "sha256-V5p/6edNXTpEckuSuxJ/mvfJng5yE/pfeMoYbvlNpEo=";
++    })
+   ];
  
-+  build-system = [ setuptools-scm ];
-+
-   dependencies = [
-     matplotlib
-     mizani
-@@ -56,9 +55,7 @@ buildPythonPackage rec {
-     export HOME=$(mktemp -d)
-   '';
- 
--  pythonImportsCheck = [
--    "plotnine"
--  ];
-+  pythonImportsCheck = [ "plotnine" ];
- 
-   disabledTestPaths = [
-     # Assertion Errors:
+   propagatedBuildInputs = [

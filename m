@@ -1,48 +1,90 @@
-From: "Luz" <luz666@daum.net>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] librepcb: 1.0.0 -> 1.1.0
-Date: Thu, 04 Apr 2024 06:41:18 +0000
-Message-ID: <301456.patch.a772d1f6c1c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python311Packages.aiomisc: adjust inputs
+Date: Thu, 04 Apr 2024 06:41:19 +0000
+Message-ID: <301456.patch.c6f37df6466a@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/a772d1f6c1c3179c4c98cf4a2e9cf3e44557cf28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/c6f37df6466ac8564bad211225b0377c5065f331
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/electronics/librepcb/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../python-modules/aiomisc/default.nix        | 33 ++++++++-----------
+ 1 file changed, 14 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/librepcb/default.nix b/pkgs/applications/science/electronics/librepcb/default.nix
-index dfd679d4d531..67bc014646e0 100644
---- a/pkgs/applications/science/electronics/librepcb/default.nix
-+++ b/pkgs/applications/science/electronics/librepcb/default.nix
-@@ -1,22 +1,21 @@
- { stdenv, lib, fetchFromGitHub
--, qtbase, qttools, qtquickcontrols2, opencascade-occt, libGLU, libSM, freeimage, cmake, wrapQtAppsHook
-+, qtbase, qttools, qtquickcontrols2, opencascade-occt, libGLU, cmake, wrapQtAppsHook
+diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
+index b61bcec10d42..e3b0b7de9b48 100644
+--- a/pkgs/development/python-modules/aiomisc/default.nix
++++ b/pkgs/development/python-modules/aiomisc/default.nix
+@@ -1,9 +1,8 @@
+ {
+   lib,
++  stdenv,
+   aiocontextvars,
+-  #, aiocarbon
+   aiohttp,
+-  #, aiohttp-asgi
+   async-timeout,
+   buildPythonPackage,
+   colorlog,
+@@ -15,9 +14,9 @@
+   pytestCheckHook,
+   pythonOlder,
+   raven,
+-  #, raven-aiohttp
++  rich,
+   setproctitle,
+-  setuptools,
++  typing-extensions,
+   uvloop,
  }:
  
- stdenv.mkDerivation rec {
-   pname = "librepcb";
--  version = "1.0.0";
-+  version = "1.1.0";
+@@ -35,33 +34,29 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner  = pname;
-     repo   = pname;
-     rev    = version;
--    sha256 = "sha256-2o2Gue/RnDWxe8jk/Ehx9CM+B3ac5rEQn0H7yodUEZ8=";
-+    sha256 = "sha256-Vyp7asVqvKFkkEb67LXapMkT1AQSburN3+B2dXIPcEU=";
-     fetchSubmodules = true;
+   build-system = [ poetry-core ];
+ 
+-  dependencies = [
+-    colorlog
+-    logging-journald
+-    setuptools
+-  ];
++  dependencies =
++    [ colorlog ]
++    ++ lib.optionals (pythonOlder "3.11") [ typing-extensions ]
++    ++ lib.optionals stdenv.isLinux [ logging-journald ];
+ 
+   nativeCheckInputs = [
+     aiocontextvars
+     async-timeout
+     fastapi
+     pytestCheckHook
+-    raven
+     setproctitle
+   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   passthru.optional-dependencies = {
+     aiohttp = [ aiohttp ];
+-    #asgi = [
+-    #  aiohttp-asgi
+-    #];
++    #asgi = [ aiohttp-asgi ];
+     cron = [ croniter ];
+-    #carbon = [
+-    #  aiocarbon
+-    #];
+-    #raven = [
+-    #  raven-aiohttp
+-    #];
++    #carbon = [ aiocarbon ];
++    raven = [
++      aiohttp
++      raven
++    ];
++    rich = [ rich ];
+     uvloop = [ uvloop ];
    };
  
-   nativeBuildInputs = [ cmake qttools wrapQtAppsHook qtquickcontrols2 opencascade-occt libGLU ];
-   buildInputs = [ qtbase ];
--  propagatedBuildInputs = [ libSM freeimage ];
- 
-   meta = with lib; {
-     description = "A free EDA software to develop printed circuit boards";

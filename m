@@ -1,41 +1,47 @@
-From: "emilylange" <git@emilylange.de>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] chromium: 123.0.6312.86 -> 123.0.6312.105
-Date: Thu, 04 Apr 2024 06:40:44 +0000
-Message-ID: <301456.patch.fd50e9893a41@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] mozillavpn: add qtwayland to build inputs
+Date: Thu, 04 Apr 2024 06:40:45 +0000
+Message-ID: <301456.patch.22143317c12b@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/fd50e9893a41a7b217315aec8781346eb096efc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/22143317c12b6a8ea90d1f873b8c423dd40ed2cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/04/stable-channel-update-for-desktop.html
+This fixes the app not launching in a wayland environment.
+❯ mozillavpn
+Aborted (core dumped)
 
-This update includes 3 security fixes.
-
-CVEs:
-CVE-2024-3156 CVE-2024-3158 CVE-2024-3159
+~/.local/share/mozillavpn.log showed:
+Warning: Could not find the Qt platform plugin "wayland" in ""
+Error: This application failed to start because no Qt platform plugin could be initialized.
+Reinstalling the application may fix this problem.
+Available platform plugins are: linuxfb, minimal, eglfs, minimalegl, vkkhrdisplay, xcb, vnc, offscreen.
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/mozillavpn/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 908442e2cb80..f6989b585f41 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,9 +15,9 @@
-         version = "2024-02-19";
-       };
-     };
--    hash = "sha256-b72MiRv4uxolKE92tK224FvyA56NM3FcCjijkc9m3ro=";
--    hash_deb_amd64 = "sha256-JsEJw8aEptesRiCtIrfHRQu1xq27TzHSmUr+dsvnV7o=";
--    version = "123.0.6312.86";
-+    hash = "sha256-C17TPDVFW3+cHO1tcEghjI6H59TVPm9hdCrF2s5NI68=";
-+    hash_deb_amd64 = "sha256-zmnBi4UBx52fQKHHJuUaCMuDJl7ntQzhG6h/yH7YPNU=";
-+    version = "123.0.6312.105";
-   };
-   ungoogled-chromium = {
-     deps = {
+diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
+index 4974c873894c..49a3894cd49d 100644
+--- a/pkgs/tools/networking/mozillavpn/default.nix
++++ b/pkgs/tools/networking/mozillavpn/default.nix
+@@ -16,6 +16,7 @@
+ , qtnetworkauth
+ , qtsvg
+ , qttools
++, qtwayland
+ , qtwebsockets
+ , rustPlatform
+ , rustc
+@@ -74,6 +75,7 @@ stdenv.mkDerivation {
+     qtbase
+     qtnetworkauth
+     qtsvg
++    qtwayland
+     qtwebsockets
+   ];
+   nativeBuildInputs = [

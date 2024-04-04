@@ -1,39 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.django-webpack-loader: 3.0.1 -> 3.1.0
-Date: Thu, 04 Apr 2024 14:23:13 +0000
-Message-ID: <301558.patch.5652c38229af@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.django-webpack-loader: refactor
+Date: Thu, 04 Apr 2024 14:23:14 +0000
+Message-ID: <301558.patch.0e36635258df@nixpkgs.nixlore.dev>
 In-Reply-To: <301558@nixpkgs.nixlore.dev>
 References: <301558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301558/commits/5652c38229afd513189f9e461f21df5ce6e2e274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301558/commits/0e36635258df079d0d0194da6ebe8855fe1b1ebc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-webpack-loader/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../django-webpack-loader/default.nix         | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-webpack-loader/default.nix b/pkgs/development/python-modules/django-webpack-loader/default.nix
-index 3850c7cbd891..8398bb6cc27f 100644
+index 8398bb6cc27f..ea1d808aed5a 100644
 --- a/pkgs/development/python-modules/django-webpack-loader/default.nix
 +++ b/pkgs/development/python-modules/django-webpack-loader/default.nix
-@@ -7,14 +7,14 @@
+@@ -1,14 +1,16 @@
+-{ lib
+-, buildPythonPackage
+-, django
+-, fetchPypi
+-, pythonOlder
++{
++  lib,
++  buildPythonPackage,
++  django,
++  fetchPypi,
++  pythonOlder,
++  setuptools-scm,
+ }:
  
  buildPythonPackage rec {
    pname = "django-webpack-loader";
--  version = "3.0.1";
-+  version = "3.1.0";
-   format = "setuptools";
+   version = "3.1.0";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UTMbM9p2aI60078+o7tWQ0sMHfstzYjL+wo5YY9o3Xo=";
-+    hash = "sha256-sGuDyoGe1Lu4WKtXuNjLZ6JcSlftgi3t1On+5MCXr9U=";
+@@ -17,16 +19,14 @@ buildPythonPackage rec {
+     hash = "sha256-sGuDyoGe1Lu4WKtXuNjLZ6JcSlftgi3t1On+5MCXr9U=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
+-    django
+-  ];
++  build-system = [ setuptools-scm ];
++
++  dependencies = [ django ];
+ 
+   # django.core.exceptions.ImproperlyConfigured (path issue with DJANGO_SETTINGS_MODULE?)
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "webpack_loader"
+-  ];
++  pythonImportsCheck = [ "webpack_loader" ];
+ 
+   meta = with lib; {
+     description = "Use webpack to generate your static bundles";

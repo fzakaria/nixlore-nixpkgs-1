@@ -1,15 +1,23 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: replaceStdenv ignores all stdenvAdapters and stdenv overrides
-Date: Thu, 04 Apr 2024 19:13:43 +0000
-Message-ID: <300579.c2038021106@nixpkgs.nixlore.dev>
-In-Reply-To: <300579@nixpkgs.nixlore.dev>
-References: <300579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnat13: fix build on x86_64-darwin
+Date: Thu, 04 Apr 2024 19:24:08 +0000
+Message-ID: <300894.rc1552309021@nixpkgs.nixlore.dev>
+In-Reply-To: <300894.patch.0e00487628f8@nixpkgs.nixlore.dev>
+References: <300894@nixpkgs.nixlore.dev> <300894.patch.0e00487628f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300579#issuecomment-2038021106
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300894#discussion_r1552309021
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran into this too when trying to use mold to link everything including dependencies.
+> diff --git a/pkgs/development/ada-modules/gprbuild/default.nix b/pkgs/development/ada-modules/gprbuild/default.nix
+> @@ -41,6 +41,10 @@ stdenv.mkDerivation {
+>      "LIBRARY_TYPE=relocatable"
+>    ];
+>  
+> +  env = lib.optionalAttrs stdenv.isDarwin {
+> +    NIX_LDFLAGS = "-headerpad_max_install_names";
+
+Please note in a comment what this does and why it's necessary.

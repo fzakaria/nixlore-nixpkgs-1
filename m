@@ -1,51 +1,63 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "Yang, Bo" <yang-bo@yang-bo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modules: make `apply` mergeable
-Date: Thu, 04 Apr 2024 08:02:46 +0000
-Message-ID: <301472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modules: make `apply` mergeable
+Date: Thu, 04 Apr 2024 08:02:47 +0000
+Message-ID: <301472.patch.c5702a7f6fd3@nixpkgs.nixlore.dev>
+In-Reply-To: <301472@nixpkgs.nixlore.dev>
+References: <301472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301472/commits/c5702a7f6fd31b39b274fdf96c058dd8cb50be73
 X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As discussed [here](https://discourse.nixos.org/t/drv-parts-configure-packages-like-nixos-systems/23629) and [here](https://discourse.nixos.org/t/adding-more-control-over-overriding-default-module-definitions/4276), a restriction in module system in comparison to overlay is that we cannot visit previous value, nor transform it into a new one.
-
-This PR aims to make `apply` mergeable, therefore modules can visit previous values by defining an `apply` function.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix                                   | 6 ++++--
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301472
-base-commit: 5b82d9a4456056deb5faebe8131bb62e969e2c66
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 61964d466781..dd58de08255f 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -744,6 +744,9 @@ let
+           t' = opt.options.type;
+           mergedType = t.typeMerge t'.functor;
+           typesMergeable = mergedType != null;
++          applySet = if (bothHave "apply")
++                        then { apply = value: opt.options.apply (res.apply value); }
++                        else {};
+           typeSet = if (bothHave "type") && typesMergeable
+                        then { type = mergedType; }
+                        else {};
+@@ -752,7 +755,6 @@ let
+       if bothHave "default" ||
+          bothHave "example" ||
+          bothHave "description" ||
+-         bothHave "apply" ||
+          (bothHave "type" && (! typesMergeable))
+       then
+         throw "The option `${showOption loc}' in `${opt._file}' is already declared in ${showFiles res.declarations}."
+@@ -772,7 +774,7 @@ let
+                 then [opt.pos]
+                 else [{ file = opt._file; line = null; column = null; }]);
+             options = submodules;
+-          } // typeSet
++          } // applySet // typeSet
+     ) { inherit loc; declarations = []; declarationPositions = []; options = []; } opts;
+ 
+   /* Merge all the definitions of an option to produce the final
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 858f1d2a6138..9637c80f652e 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -407,6 +407,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - A stdenv's default set of hardening flags can now be set via its `bintools-wrapper`'s `defaultHardeningFlags` argument. A convenient stdenv adapter, `withDefaultHardeningFlags`, can be used to override an existing stdenv's `defaultHardeningFlags`.
+ 
++- The `apply` function passed to `mkOption` is now mergeable. This allows for accessing the previous value of the option, similar to the `prev`/`super` argument in `overlays`, `override` and `overrideAttrs`.
++
+ - `libass` now uses the native CoreText backend on Darwin, which may fix subtitle rendering issues with `mpv`, `ffmpeg`, etc.
+ 
+ - [Lilypond](https://lilypond.org/index.html) and [Denemo](https://www.denemo.org) are now compiled with Guile 3.0.

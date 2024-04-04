@@ -1,17 +1,17 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pgmodeler: add darwin build
-Date: Thu, 04 Apr 2024 21:14:29 +0000
-Message-ID: <301513.c2038234462@nixpkgs.nixlore.dev>
-In-Reply-To: <301513@nixpkgs.nixlore.dev>
-References: <301513@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pypy3
+Date: Thu, 04 Apr 2024 21:17:29 +0000
+Message-ID: <301498.c2038240887@nixpkgs.nixlore.dev>
+In-Reply-To: <301498@nixpkgs.nixlore.dev>
+References: <301498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301513#issuecomment-2038234462
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301498#issuecomment-2038240887
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good from a first glance, but the [Darwin build seems to be failing](https://logs.ofborg.org/?key=nixos/nixpkgs.301513&attempt_id=6f1f5ca1-e2bb-45bc-b6a1-e49c4cb209d7) on Hydra.
+Ok, i started debugging this further and am currently testing a bodge fix. Seems that particular PR changed the way how nix handles python in a way where pypys assumption for loading libraries from argv[0] goes wrong. The bodge fix is to set `PYTHONPATH` env var during build phase. Not clean, but if that builds i'll probably PR it as a bodge until anyone else comes up with a better idea. Pypys install script is super weird....
 
-I don't know anything about building for Darwin, but the error reads as if there is a `XML_LIB` missing in the qmake flags.
+Update: its weird, this vector might not be as promising as i'd have thought.

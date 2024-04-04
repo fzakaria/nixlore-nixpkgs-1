@@ -1,25 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/yazi: support plugins and flavors
-Date: Thu, 04 Apr 2024 13:14:41 +0000
-Message-ID: <295846.c2037187653@nixpkgs.nixlore.dev>
-In-Reply-To: <295846@nixpkgs.nixlore.dev>
-References: <295846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.11] expat: 2.5.0 -> 2.6.2
+Date: Thu, 04 Apr 2024 15:05:02 +0000
+Message-ID: <295859.c2037466036@nixpkgs.nixlore.dev>
+In-Reply-To: <295859@nixpkgs.nixlore.dev>
+References: <295859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295846#issuecomment-2037187653
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295859#issuecomment-2037466036
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you want to replace the module with a wrapper? 
-
-Not necessarily, we can have both if you maintain the module.
-
-> Why is a wrapper preferred? 
-
-Because it can be used outside nixos.
-
-> Those args in the wrapper can't be documented and discovered and no one knows how to use them without reading the code
-
-says who ? of course they can be documented, just look at the nixpkgs documentation. Not only that but it's a lot easier to test a wrapper than a module.
+Since we applied a patch for CVE-2023-52425 in #300500 I'm closing this.

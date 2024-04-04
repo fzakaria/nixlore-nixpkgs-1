@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pypy3
-Date: Thu, 04 Apr 2024 20:48:16 +0000
-Message-ID: <301498.c2038187867@nixpkgs.nixlore.dev>
-In-Reply-To: <301498@nixpkgs.nixlore.dev>
-References: <301498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pgmodeler: add darwin build
+Date: Thu, 04 Apr 2024 21:14:29 +0000
+Message-ID: <301513.c2038234462@nixpkgs.nixlore.dev>
+In-Reply-To: <301513@nixpkgs.nixlore.dev>
+References: <301513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301498#issuecomment-2038187867
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301513#issuecomment-2038234462
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, i found the PR using `git bisect` that introduced the pypy build faiure: Turns out it is https://github.com/NixOS/nixpkgs/pull/297628
+This looks good from a first glance, but the [Darwin build seems to be failing](https://logs.ofborg.org/?key=nixos/nixpkgs.301513&attempt_id=6f1f5ca1-e2bb-45bc-b6a1-e49c4cb209d7) on Hydra.
+
+I don't know anything about building for Darwin, but the error reads as if there is a `XML_LIB` missing in the qmake flags.

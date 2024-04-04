@@ -1,74 +1,73 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python312Packages.dploot: use nixfmt
-Date: Thu, 04 Apr 2024 06:40:48 +0000
-Message-ID: <301456.patch.9f4df77db0b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] frr: use elfutils instead of abandoned libelf
+Date: Thu, 04 Apr 2024 06:40:49 +0000
+Message-ID: <301456.patch.5b17986c928e@nixpkgs.nixlore.dev>
 In-Reply-To: <301456@nixpkgs.nixlore.dev>
 References: <301456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/9f4df77db0b6a3e9104c88b9441fc0cdd5349470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301456/commits/5b17986c928ecf33097a504d53e15d7e8b6796fb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dploot/default.nix         | 33 ++++++++-----------
- 1 file changed, 14 insertions(+), 19 deletions(-)
+ pkgs/servers/frr/clippy-helper.nix | 5 +++--
+ pkgs/servers/frr/default.nix       | 5 +++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dploot/default.nix b/pkgs/development/python-modules/dploot/default.nix
-index e0acc73b1771..d8afa8317043 100644
---- a/pkgs/development/python-modules/dploot/default.nix
-+++ b/pkgs/development/python-modules/dploot/default.nix
-@@ -1,13 +1,14 @@
--{ lib
--, buildPythonPackage
--, cryptography
--, fetchPypi
--, impacket
--, lxml
--, poetry-core
--, pyasn1
--, pythonOlder
--, pythonRelaxDepsHook
-+{
-+  lib,
-+  buildPythonPackage,
-+  cryptography,
-+  fetchPypi,
-+  impacket,
-+  lxml,
-+  poetry-core,
-+  pyasn1,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
- }:
+diff --git a/pkgs/servers/frr/clippy-helper.nix b/pkgs/servers/frr/clippy-helper.nix
+index bb5887bda0f3..c2b4b918ceca 100644
+--- a/pkgs/servers/frr/clippy-helper.nix
++++ b/pkgs/servers/frr/clippy-helper.nix
+@@ -8,7 +8,7 @@
+ , flex
+ , bison
+ , pkg-config
+-, libelf
++, elfutils
+ , perl
+ , python3
  
- buildPythonPackage rec {
-@@ -28,13 +29,9 @@ buildPythonPackage rec {
-     "pyasn1"
+@@ -29,8 +29,9 @@ stdenv.mkDerivation rec {
    ];
  
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     impacket
-@@ -43,9 +40,7 @@ buildPythonPackage rec {
-     lxml
+   buildInputs = [
+-    libelf
+     python3
++  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform elfutils) [
++    elfutils
    ];
  
--  pythonImportsCheck = [
--    "dploot"
--  ];
-+  pythonImportsCheck = [ "dploot" ];
+   configureFlags = [
+diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
+index d588fee00483..d4adb5ed34fa 100644
+--- a/pkgs/servers/frr/default.nix
++++ b/pkgs/servers/frr/default.nix
+@@ -16,7 +16,7 @@
+ , c-ares
+ , json_c
+ , libcap
+-, libelf
++, elfutils
+ , libunwind
+ , libyang
+ , net-snmp
+@@ -118,7 +118,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     c-ares
+     json_c
+-    libelf
+     libunwind
+     libyang
+     openssl
+@@ -132,6 +131,8 @@ stdenv.mkDerivation rec {
+     libcap
+   ] ++ lib.optionals snmpSupport [
+     net-snmp
++  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform elfutils) [
++    elfutils
+   ];
  
-   # No tests
-   doCheck = false;
+   # otherwise in cross-compilation: "configure: error: no working python version found"

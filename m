@@ -1,17 +1,15 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "jeslinmx" <jeslinmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] where-is-my-sddm-theme: 1.7.0 -> 1.8.0
-Date: Thu, 04 Apr 2024 06:50:50 +0000
-Message-ID: <301450.r1978879692@nixpkgs.nixlore.dev>
-In-Reply-To: <301450@nixpkgs.nixlore.dev>
-References: <301450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cozette: add .psf
+Date: Thu, 04 Apr 2024 07:06:02 +0000
+Message-ID: <301440.c2036353432@nixpkgs.nixlore.dev>
+In-Reply-To: <301440@nixpkgs.nixlore.dev>
+References: <301440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301450#pullrequestreview-1978879692
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301440#issuecomment-2036353432
+X-GitHub-Login: jeslinmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: name-snrl <name-snrl@users.noreply.github.com>
+After some experimenting, it seems that the provided `.psf` doesn't work with the virtual console (cf. https://github.com/slavfox/Cozette/issues/122). Maybe the way forward would be to run `bdf2psf` or `fnt2psf`, I'll work on that in a bit.

@@ -1,17 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] mozillavpn: add qtwayland to build inputs
-Date: Thu, 04 Apr 2024 00:56:07 +0000
-Message-ID: <301384.r1978363720@nixpkgs.nixlore.dev>
-In-Reply-To: <301384@nixpkgs.nixlore.dev>
-References: <301384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hujsonfmt: init at 0-unstable-2022-12-23
+Date: Thu, 04 Apr 2024 01:00:09 +0000
+Message-ID: <301395.c2035892337@nixpkgs.nixlore.dev>
+In-Reply-To: <301395@nixpkgs.nixlore.dev>
+References: <301395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301384#pullrequestreview-1978363720
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301395#issuecomment-2035892337
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: andersk <andersk@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3743

@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.breezy: 3.3.6 -> 3.3.7
-Date: Thu, 04 Apr 2024 00:10:09 +0000
-Message-ID: <301382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.breezy: 3.3.6 -> 3.3.7
+Date: Thu, 04 Apr 2024 00:10:10 +0000
+Message-ID: <301382.patch.0475579672f1@nixpkgs.nixlore.dev>
+In-Reply-To: <301382@nixpkgs.nixlore.dev>
+References: <301382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301382/commits/0475579672f135c21f0a9ff7f251a17e7e540bf0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,64 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/breezy-team/breezy/compare/brz-3.3.6...brz-3.3.7
 
 Changelog: https://github.com/breezy-team/breezy/blob/brz-3.3.7/doc/en/release-notes/brz-3.3.txt
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/breezy/Cargo.lock  | 8 ++++----
+ pkgs/development/python-modules/breezy/default.nix | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301382
-base-commit: 200850af6050fa5a9ab15c043be6fa0eb90c390e
+diff --git a/pkgs/development/python-modules/breezy/Cargo.lock b/pkgs/development/python-modules/breezy/Cargo.lock
+index e2f6aba371a6..d3f1d0127aeb 100644
+--- a/pkgs/development/python-modules/breezy/Cargo.lock
++++ b/pkgs/development/python-modules/breezy/Cargo.lock
+@@ -25,7 +25,7 @@ checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
+ 
+ [[package]]
+ name = "breezy"
+-version = "3.3.6"
++version = "3.3.7"
+ dependencies = [
+  "pyo3",
+ ]
+@@ -241,7 +241,7 @@ checksum = "adad44e29e4c806119491a7f06f03de4d1af22c3a680dd47f1e6e179439d1f56"
+ 
+ [[package]]
+ name = "rio-py"
+-version = "3.3.6"
++version = "3.3.7"
+ dependencies = [
+  "lazy_static",
+  "pyo3",
+@@ -262,9 +262,9 @@ checksum = "3c5e1a9a646d36c3599cd173a41282daf47c44583ad367b8e6837255952e5c67"
+ 
+ [[package]]
+ name = "syn"
+-version = "2.0.57"
++version = "2.0.58"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "11a6ae1e52eb25aab8f3fb9fca13be982a373b8f1157ca14b897a825ba4a2d35"
++checksum = "44cfb93f38070beee36b3fef7d4f5a16f27751d94b187b666a5cc5e9b0d30687"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+diff --git a/pkgs/development/python-modules/breezy/default.nix b/pkgs/development/python-modules/breezy/default.nix
+index 82e966602939..629c99eb1228 100644
+--- a/pkgs/development/python-modules/breezy/default.nix
++++ b/pkgs/development/python-modules/breezy/default.nix
+@@ -29,7 +29,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "breezy";
+-  version = "3.3.6";
++  version = "3.3.7";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+     owner = "breezy-team";
+     repo = "breezy";
+     rev = "brz-${version}";
+-    hash = "sha256-d2TZPFqKRI4sf6R2X/pczqN+LcfpTmP1W+wkDlKX6HE=";
++    hash = "sha256-NSfMUyx6a/vb1vTNn/fFfNktrFdB2N940m0TR6EhB9k=";
+   };
+ 
+   cargoDeps = rustPlatform.importCargoLock {

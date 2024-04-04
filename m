@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefilesync: 13.4 -> 13.5
-Date: Thu, 04 Apr 2024 10:59:33 +0000
-Message-ID: <301241.merged.1712228373@nixpkgs.nixlore.dev>
-In-Reply-To: <301241@nixpkgs.nixlore.dev>
-References: <301241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fzf-make: 0.26.0 -> 0.27.0
+Date: Thu, 04 Apr 2024 11:01:11 +0000
+Message-ID: <301279.merged.1712228471@nixpkgs.nixlore.dev>
+In-Reply-To: <301279@nixpkgs.nixlore.dev>
+References: <301279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301279
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ef244e357cae2f014abcfb4f680add1884e6131.
+Merged into master as 9b10b5e08863e68d4253a915f1f2f582ebdedfc3.

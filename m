@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.26.3 -> 0.37.0
-Date: Thu, 04 Apr 2024 08:56:20 +0000
-Message-ID: <300948.rc1551269625@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 09:26:49 +0000
+Message-ID: <300948.rc1551318849@nixpkgs.nixlore.dev>
 In-Reply-To: <300948.rc1550361592@nixpkgs.nixlore.dev>
 References: <300948@nixpkgs.nixlore.dev> <300948.rc1550361592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300948#discussion_r1551269625
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300948#discussion_r1551318849
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          '';
 >          meta = {
 
-https://github.com/NixOS/nixpkgs/issues/292468#issuecomment-2016454242
+Thank you! This is indeed a valid point, I wasn't aware of this discussion. I will use this in my next PRs then. :)

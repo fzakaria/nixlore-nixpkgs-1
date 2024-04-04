@@ -1,101 +1,220 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.ring-doorbell: format with nixfmt
-Date: Thu, 04 Apr 2024 21:34:18 +0000
-Message-ID: <301655.patch.bd314109c66e@nixpkgs.nixlore.dev>
-In-Reply-To: <301655@nixpkgs.nixlore.dev>
-References: <301655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] python312Packages.openai: 1.13.3 -> 1.16.2, python312Packages.llama-index-agent-openai: 0.2.1 -> 0.2.2, python312Packages.llamaindex-py-client: 0.1.15 -> 0.1.16
+Date: Thu, 04 Apr 2024 21:34:30 +0000
+Message-ID: <301647.c2038268665@nixpkgs.nixlore.dev>
+In-Reply-To: <301647@nixpkgs.nixlore.dev>
+References: <301647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301655/commits/bd314109c66e758655d905a57a6be9ab9095518d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301647#issuecomment-2038268665
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ring-doorbell/default.nix  | 49 +++++++++----------
- 1 file changed, 22 insertions(+), 27 deletions(-)
+Result of `nixpkgs-review pr 301647` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
-index f710e21452f2..68c0ba09b160 100644
---- a/pkgs/development/python-modules/ring-doorbell/default.nix
-+++ b/pkgs/development/python-modules/ring-doorbell/default.nix
-@@ -1,19 +1,20 @@
--{ lib
--, asyncclick
--, buildPythonPackage
--, fetchPypi
--, firebase-messaging
--, oauthlib
--, poetry-core
--, pytest-asyncio
--, pytest-mock
--, pytest-socket
--, pytestCheckHook
--, pythonOlder
--, pytz
--, requests
--, requests-mock
--, requests-oauthlib
-+{
-+  lib,
-+  asyncclick,
-+  buildPythonPackage,
-+  fetchPypi,
-+  firebase-messaging,
-+  oauthlib,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytest-mock,
-+  pytest-socket,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pytz,
-+  requests,
-+  requests-mock,
-+  requests-oauthlib,
- }:
- 
- buildPythonPackage rec {
-@@ -29,9 +30,7 @@ buildPythonPackage rec {
-     hash = "sha256-MKN38SqSn97SF9Y7IzNO6PHsbExjRNXph0Pp1mTNjVI=";
-   };
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     asyncclick
-@@ -42,9 +41,7 @@ buildPythonPackage rec {
-   ];
- 
-   passthru.optional-dependencies = {
--    listen = [
--      firebase-messaging
--    ];
-+    listen = [ firebase-messaging ];
-   };
- 
-   nativeCheckInputs = [
-@@ -55,16 +52,14 @@ buildPythonPackage rec {
-     requests-mock
-   ];
- 
--  pythonImportsCheck = [
--    "ring_doorbell"
--  ];
-+  pythonImportsCheck = [ "ring_doorbell" ];
- 
-   meta = with lib; {
--    description = "Python library to communicate with Ring Door Bell";
--    mainProgram = "ring-doorbell";
-+    description = "Library to communicate with Ring Door Bell";
-     homepage = "https://github.com/tchellomello/python-ring-doorbell";
-     changelog = "https://github.com/tchellomello/python-ring-doorbell/releases/tag/${version}";
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ graham33 ];
-+    mainProgram = "ring-doorbell";
-   };
- }
+  2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  2 packages failed to build:
+
+- khoj
+- khoj.dist
+
+  192 packages built:
+
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- home-assistant-component-tests.openai_conversation
+- imaginer
+- llm (python311Packages.llm)
+- llm.dist (python311Packages.llm.dist)
+- open-interpreter (python311Packages.open-interpreter)
+- open-interpreter.dist (python311Packages.open-interpreter.dist)
+- openai (python311Packages.openai)
+- openai.dist (python311Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.clarifai
+- python311Packages.clarifai.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.llamaindex-py-client
+- python311Packages.llamaindex-py-client.dist
+- python312Packages.clarifai
+- python312Packages.clarifai.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.langchain
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-agent-openai
+- python312Packages.llama-index-agent-openai.dist
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-core
+- python312Packages.llama-index-core.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-embeddings-ollama
+- python312Packages.llama-index-embeddings-ollama.dist
+- python312Packages.llama-index-embeddings-openai
+- python312Packages.llama-index-embeddings-openai.dist
+- python312Packages.llama-index-graph-stores-nebula
+- python312Packages.llama-index-graph-stores-nebula.dist
+- python312Packages.llama-index-graph-stores-neo4j
+- python312Packages.llama-index-graph-stores-neo4j.dist
+- python312Packages.llama-index-graph-stores-neptune
+- python312Packages.llama-index-graph-stores-neptune.dist
+- python312Packages.llama-index-indices-managed-llama-cloud
+- python312Packages.llama-index-indices-managed-llama-cloud.dist
+- python312Packages.llama-index-legacy
+- python312Packages.llama-index-legacy.dist
+- python312Packages.llama-index-llms-ollama
+- python312Packages.llama-index-llms-ollama.dist
+- python312Packages.llama-index-llms-openai
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-llms-openai.dist
+- python312Packages.llama-index-multi-modal-llms-openai
+- python312Packages.llama-index-multi-modal-llms-openai.dist
+- python312Packages.llama-index-program-openai
+- python312Packages.llama-index-program-openai.dist
+- python312Packages.llama-index-question-gen-openai
+- python312Packages.llama-index-question-gen-openai.dist
+- python312Packages.llama-index-readers-database
+- python312Packages.llama-index-readers-database.dist
+- python312Packages.llama-index-readers-file
+- python312Packages.llama-index-readers-file.dist
+- python312Packages.llama-index-readers-json
+- python312Packages.llama-index-readers-json.dist
+- python312Packages.llama-index-readers-llama-parse
+- python312Packages.llama-index-readers-llama-parse.dist
+- python312Packages.llama-index-readers-s3
+- python312Packages.llama-index-readers-s3.dist
+- python312Packages.llama-index-readers-twitter
+- python312Packages.llama-index-readers-twitter.dist
+- python312Packages.llama-index-readers-txtai
+- python312Packages.llama-index-readers-txtai.dist
+- python312Packages.llama-index-readers-weather
+- python312Packages.llama-index-readers-weather.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.llama-index-vector-stores-qdrant
+- python312Packages.llama-index-vector-stores-qdrant.dist
+- python312Packages.llama-index.dist
+- python312Packages.llama-parse
+- python312Packages.llama-parse.dist
+- python312Packages.llamaindex-py-client
+- python312Packages.llamaindex-py-client.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+- python312Packages.openai
+- python312Packages.openai.dist
+- shell-genie
+- shell-genie.dist
+- shell_gpt
+- shell_gpt.dist

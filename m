@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.dirigera: 1.0.12 -> 1.0.14
+Subject: [PATCH 1/1] boxbuddy: 2.2.0 -> 2.2.2
 Date: Thu, 04 Apr 2024 21:52:35 +0000
-Message-ID: <301656.patch.aed0d49d9aea@nixpkgs.nixlore.dev>
-In-Reply-To: <301656@nixpkgs.nixlore.dev>
-References: <301656@nixpkgs.nixlore.dev>
+Message-ID: <301657.patch.e237a0ef261f@nixpkgs.nixlore.dev>
+In-Reply-To: <301657@nixpkgs.nixlore.dev>
+References: <301657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301656/commits/aed0d49d9aea27aba2f4491ca6e0af10331af758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301657/commits/e237a0ef261fdafc86b3f541b01c710e36f58271
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dirigera/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bo/boxbuddy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dirigera/default.nix b/pkgs/development/python-modules/dirigera/default.nix
-index 96c62ee20089..8932c27496aa 100644
---- a/pkgs/development/python-modules/dirigera/default.nix
-+++ b/pkgs/development/python-modules/dirigera/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/bo/boxbuddy/package.nix b/pkgs/by-name/bo/boxbuddy/package.nix
+index d57286e76a0b..9503bf85a9c4 100644
+--- a/pkgs/by-name/bo/boxbuddy/package.nix
++++ b/pkgs/by-name/bo/boxbuddy/package.nix
+@@ -9,16 +9,16 @@
  
- buildPythonPackage rec {
-   pname = "dirigera";
--  version = "1.0.12";
-+  version = "1.0.14";
-   pyproject = true;
+ rustPlatform.buildRustPackage rec {
+   pname = "boxbuddy";
+-  version = "2.2.0";
++  version = "2.2.2";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Leggin";
-     repo = "dirigera";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-e8kbMP5ih7MBozFbylLEBR9DrS894X4xZh62OLLSgFw=";
-+    hash = "sha256-FsW7ewKAvIONOjEXIOq7/GqOs564PpeMFKjS4crJtJ0=";
+   src = fetchFromGitHub {
+     owner = "Dvlv";
+     repo = "BoxBuddyRS";
+     rev = version;
+-    hash = "sha256-Fb3Df+P2ovSVQhtDxhed/hH06UKnJY/iugt3Pi9/Jp0=";
++    hash = "sha256-y3QfNOaeeZ4Vvby4SkyVgTCL8qIYvXpcK1c8ofzjrj0=";
    };
  
-   build-system = [
+-  cargoHash = "sha256-dmBQdE4rsL8ygXOGupjtZrWuXjVAy5m1p/xJlUdUwkY=";
++  cargoHash = "sha256-53hndNIcGtU8Uxnyh8y5v+0wURflNzlzwuyoh+HUXD4=";
+ 
+   # The software assumes it is installed either in flatpak or in the home directory
+   # so the xdg data path needs to be patched here

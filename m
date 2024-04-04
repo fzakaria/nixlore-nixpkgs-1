@@ -1,28 +1,40 @@
 From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coreutils: 9.3 -> 9.4
-Date: Thu, 04 Apr 2024 16:17:26 +0000
-Message-ID: <264215.c2037645558@nixpkgs.nixlore.dev>
+Date: Thu, 04 Apr 2024 19:49:05 +0000
+Message-ID: <264215.c2038084194@nixpkgs.nixlore.dev>
 In-Reply-To: <264215@nixpkgs.nixlore.dev>
 References: <264215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264215#issuecomment-2037645558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264215#issuecomment-2038084194
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting some errors with coreutils 9.4 when using `stdenv.mkDerivation` with `src = ./some/local/dir`, during `unpackPhase`.
+After a running both under strace, I can see this from 9.3:
 
-```bash
-# With 9.3 (tried it manually outside the Nix sandbox)
-/nix/store/59mv7mybz16jjvnkz4z5shqgaqm4k009-coreutils-full-9.3/bin/cp -pr --reflink=auto -- /nix/store/...-vim vim
-# Success!
-
-# With 9.4 (tried both inside and outside the Nix sandbox)
-/nix/store/ifzwv2xqwdnv1gz87rxkizi67py5p3vj-coreutils-9.4/bin/cp -pr --reflink=auto -- /nix/store/...-vim vim
-# Error:
-# /nix/store/ifzwv2xqwdnv1gz87rxkizi67py5p3vj-coreutils-9.4/bin/cp: setting permissions for 'vim': Invalid argument
+```
+mkdirat(AT_FDCWD, "vim", 0555)          = 0
+newfstatat(AT_FDCWD, "vim", {st_mode=S_IFDIR|0555, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+openat(AT_FDCWD, "vim", O_RDONLY|O_NOFOLLOW|O_CLOEXEC|O_PATH) = 3
+newfstatat(3, "", {st_mode=S_IFDIR|0555, st_size=4096, ...}, AT_EMPTY_PATH) = 0
+chmod("/proc/self/fd/3", 040755)        = 0
+close(3)                                = 0
 ```
 
-Can anyone confirm? I tried it on an ext4 filesystem.
+And this from 9.4:
+
+```
+mkdirat(AT_FDCWD, "vim", 0555)          = 0
+newfstatat(AT_FDCWD, "vim", {st_mode=S_IFDIR|0555, st_size=4096, ...}, AT_SYMLINK_NOFOLLOW) = 0
+fchmodat2(AT_FDCWD, "vim", 040755, AT_SYMLINK_NOFOLLOW) = -1 EINVAL (Invalid argument)
+```
+
+It seems they changed the way they `chmod` directories. According to the `fchmodat` manpage, `EINVAL` is returned when "Invalid flag specified in flags", which here is `AT_SYMLINK_NOFOLLOW`.
+
+Above we can see:
+
+> AT_SYMLINK_NOFOLLOW: If pathname is a symbolic link, do not dereference it: instead operate on the link itself.  This flag is not currently implemented.
+
+This makes me confused…

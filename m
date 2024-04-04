@@ -1,19 +1,35 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptouch-print: 1.4.3 -> 1.5-unstable-2024-02-11
-Date: Thu, 04 Apr 2024 09:19:21 +0000
-Message-ID: <300353.r1979280826@nixpkgs.nixlore.dev>
-In-Reply-To: <300353@nixpkgs.nixlore.dev>
-References: <300353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hydrapaper: init at 3.3.2
+Date: Thu, 04 Apr 2024 09:31:34 +0000
+Message-ID: <300104.rc1551325722@nixpkgs.nixlore.dev>
+In-Reply-To: <300104.patch.256bec2353b2@nixpkgs.nixlore.dev>
+References: <300104@nixpkgs.nixlore.dev> <300104.patch.256bec2353b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300353#pullrequestreview-1979280826
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300104#discussion_r1551325722
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/hy/hydrapaper/package.nix b/pkgs/by-name/hy/hydrapaper/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    libadwaita
+> +    (python3.withPackages (ps: with ps; [
+> +      dbus-python
+> +      pygobject3
+> +      pillow
+> +    ]))
+> +  ];
+> +
 
-Looking good! New packages usually go to /pkgs/by-name but seeing this is an update i am not actually sure whether it'd need to move or not. Functionally this looks good.
+```suggestion
+preFixup = ''
+  gappsWrapperArgs+=(
+    --prefix PATH : ${lib.makeBinPath [ glib xdg-user-dirs ]}
+  )
+'';
+```
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Didn't wrap `swaymsg` as it is part of `sway` package. We'd assume it is there.

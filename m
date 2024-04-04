@@ -1,33 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] linux_6_6: 6.6.24 -> 6.6.25
-Date: Thu, 04 Apr 2024 19:12:47 +0000
-Message-ID: <301617.patch.9dc0c88529f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linux_latest-libre: 19523 -> 19527
+Date: Thu, 04 Apr 2024 19:12:48 +0000
+Message-ID: <301617.patch.a3bd8b9e3873@nixpkgs.nixlore.dev>
 In-Reply-To: <301617@nixpkgs.nixlore.dev>
 References: <301617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301617/commits/9dc0c88529f7bc79c609d42e8a0b9e91f27528a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301617/commits/a3bd8b9e3873ee219f28e271fc869539254b8ede
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index cbc92dee9cbe..f343b11c9c95 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:10dww3cyazcf3wjzh8igpa0frb8gvl6amnksh42zfkji4mskh2r6"
-     },
-     "6.6": {
--        "version": "6.6.24",
--        "hash": "sha256:1xgni9daid8c01f29xnxvrzja4sw0b1d5hhdxcw96cg8v9wzi7iy"
-+        "version": "6.6.25",
-+        "hash": "sha256:0i0zvqlj02rm6wpbidji0rn9559vrpfc1b8gbfjk70lhhyz11llr"
-     },
-     "6.7": {
-         "version": "6.7.12",
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index 0cd19a345971..90a4935fef64 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19523";
+-    sha256 = "0j3fhmb931niskv67v6ngwc11v2z78rr3bcy4369j44aqnbfaq1y";
++    rev = "19527";
++    sha256 = "0sb1qxc25g7f3v6qym9iwi3xjwmxzrf7w33yfmvv3k09rlfndijy";
+   }
+ , ...
+ }:

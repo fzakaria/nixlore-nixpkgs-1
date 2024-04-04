@@ -1,74 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.plotnine: refactor
-Date: Thu, 04 Apr 2024 01:39:02 +0000
-Message-ID: <301404.patch.166d9daeb309@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.plotnine: use nixfmt
+Date: Thu, 04 Apr 2024 01:39:03 +0000
+Message-ID: <301404.patch.9576c91f57d8@nixpkgs.nixlore.dev>
 In-Reply-To: <301404@nixpkgs.nixlore.dev>
 References: <301404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301404/commits/166d9daeb3095ffd47ebb385f55be57c83d08a71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301404/commits/9576c91f57d8469241f63b93d2f88d8bfbc595e9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plotnine/default.nix        | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../python-modules/plotnine/default.nix       | 39 +++++++++----------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
-index 3102fd91ac3c..46620dafd5db 100644
+index 46620dafd5db..a25dcd9125f0 100644
 --- a/pkgs/development/python-modules/plotnine/default.nix
 +++ b/pkgs/development/python-modules/plotnine/default.nix
-@@ -1,17 +1,17 @@
- { lib
- , buildPythonPackage
--, pythonOlder
- , fetchFromGitHub
--, setuptools-scm
-+, geopandas
- , matplotlib
- , mizani
- , pandas
- , patsy
--, scipy
--, statsmodels
+@@ -1,17 +1,18 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
 -, geopandas
- , pytestCheckHook
-+, pythonOlder
- , scikit-misc
-+, scipy
-+, setuptools-scm
-+, statsmodels
+-, matplotlib
+-, mizani
+-, pandas
+-, patsy
+-, pytestCheckHook
+-, pythonOlder
+-, scikit-misc
+-, scipy
+-, setuptools-scm
+-, statsmodels
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  geopandas,
++  matplotlib,
++  mizani,
++  pandas,
++  patsy,
++  pytestCheckHook,
++  pythonOlder,
++  scikit-misc,
++  scipy,
++  setuptools-scm,
++  statsmodels,
  }:
  
  buildPythonPackage rec {
-@@ -28,16 +28,16 @@ buildPythonPackage rec {
+@@ -28,15 +29,13 @@ buildPythonPackage rec {
      hash = "sha256-ylsaV5yWVbxvD74spAI5tDwIjjue7MOMaGgp4Dc8Nhk=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools-scm
-   ];
- 
+-  build-system = [
+-    setuptools-scm
+-  ];
+-
    postPatch = ''
      substituteInPlace pyproject.toml \
--      --replace " --cov=plotnine --cov-report=xml" ""
-+      --replace-fail " --cov=plotnine --cov-report=xml" ""
+       --replace-fail " --cov=plotnine --cov-report=xml" ""
    '';
  
--  propagatedBuildInputs = [
-+  dependencies = [
++  build-system = [ setuptools-scm ];
++
+   dependencies = [
      matplotlib
      mizani
-     pandas
-@@ -103,7 +103,7 @@ buildPythonPackage rec {
-   ];
+@@ -56,9 +55,7 @@ buildPythonPackage rec {
+     export HOME=$(mktemp -d)
+   '';
  
-   meta = with lib; {
--    description = "Grammar of graphics for python";
-+    description = "Grammar of graphics for Python";
-     homepage = "https://plotnine.readthedocs.io/";
-     changelog = "https://github.com/has2k1/plotnine/releases/tag/v${version}";
-     license = licenses.mit;
+-  pythonImportsCheck = [
+-    "plotnine"
+-  ];
++  pythonImportsCheck = [ "plotnine" ];
+ 
+   disabledTestPaths = [
+     # Assertion Errors:

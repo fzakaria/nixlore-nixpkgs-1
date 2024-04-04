@@ -1,47 +1,95 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.rstcheck: 6.2.1 -> 6.2.1, python312Packages.rstcheck-core: 1.2.0 -> 1.2.1
-Date: Thu, 04 Apr 2024 08:25:13 +0000
-Message-ID: <301476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.rstcheck: 6.2.1 -> 6.2.1
+Date: Thu, 04 Apr 2024 08:25:14 +0000
+Message-ID: <301476.patch.8eaec63adca8@nixpkgs.nixlore.dev>
+In-Reply-To: <301476@nixpkgs.nixlore.dev>
+References: <301476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301476/commits/8eaec63adca8d6ba736ccc79a27c285763178eb9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/rstcheck/rstcheck/compare/refs/tags/v6.2.1...v6.2.1
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/rstcheck/rstcheck/blob/v6.2.1/CHANGELOG.md
 ---
+ .../python-modules/rstcheck/default.nix       | 27 ++++++++-----------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301476
-base-commit: 83fcc85e1b23dc3d0e2eb0ee9bcbf04e6dce4d4c
+diff --git a/pkgs/development/python-modules/rstcheck/default.nix b/pkgs/development/python-modules/rstcheck/default.nix
+index 3e648e792b20..2cebca7ba5ae 100644
+--- a/pkgs/development/python-modules/rstcheck/default.nix
++++ b/pkgs/development/python-modules/rstcheck/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , buildPythonPackage
+ , docutils
+ , fetchFromGitHub
+ , importlib-metadata
+-, poetry-core
++, setuptools
++, setuptools-scm
+ , pydantic
+ , pytestCheckHook
+ , pythonOlder
+-, pythonRelaxDepsHook
+ , rstcheck-core
+ , typer
+ , types-docutils
+@@ -17,32 +17,27 @@
+ 
+ buildPythonPackage rec {
+   pname = "rstcheck";
+-  version = "6.1.2";
+-  format = "pyproject";
++  version = "6.2.1";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "rstcheck";
+-    repo = pname;
++    repo = "rstcheck";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-UMByfnnP1va3v1IgyQL0f3kC+W6HoiWScb7U2FAvWkU=";
++    hash = "sha256-S04l+x/rIc/XSvq2lSKCQp6KK5mmKI2mOgPgJ3WKe5M=";
+   };
+ 
+-  pythonRelaxDeps = [
+-    "typer"
+-  ];
+-
+   nativeBuildInputs = [
+-    poetry-core
+-    pythonRelaxDepsHook
++    setuptools
++    setuptools-scm
+   ];
+ 
+   propagatedBuildInputs = [
+     docutils
+     rstcheck-core
+     types-docutils
+-    typing-extensions
+     pydantic
+     typer
+   ] ++ lib.optionals (pythonOlder "3.8") [
+@@ -71,10 +66,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Checks syntax of reStructuredText and code blocks nested within it";
+-    mainProgram = "rstcheck";
+     homepage = "https://github.com/myint/rstcheck";
+     changelog = "https://github.com/rstcheck/rstcheck/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ staccato ];
++    mainProgram = "rstcheck";
+   };
+ }

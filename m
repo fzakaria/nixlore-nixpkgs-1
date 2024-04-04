@@ -1,52 +1,94 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lxc: 5.0.3 -> 6.0.0
-Date: Thu, 04 Apr 2024 14:37:20 +0000
-Message-ID: <301564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/lxc: add package option and use for incus/lxd
+Date: Thu, 04 Apr 2024 14:37:21 +0000
+Message-ID: <301564.patch.f171f4ffd47a@nixpkgs.nixlore.dev>
+In-Reply-To: <301564@nixpkgs.nixlore.dev>
+References: <301564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301564/commits/f171f4ffd47a3cc3ad571a70f265bb9c5e73503b
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://discuss.linuxcontainers.org/t/lxc-6-0-lts-has-been-released/19567
-
-- Moved to by-name and pinned to LTS.
-- Added `virtualisation.lxc.package` option and re-used for incus/lxd
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/incus.nix | 7 ++++++-
+ nixos/modules/virtualisation/lxc.nix   | 9 +++++----
+ nixos/modules/virtualisation/lxd.nix   | 9 +++++----
+ 3 files changed, 16 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301564
-base-commit: bd509c2feca5f063e5f4f16510def335aaa165e1
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index 08e8288fb203..261af794c0ab 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -111,7 +111,12 @@ in
+ 
+       package = lib.mkPackageOption pkgs "incus-lts" { };
+ 
+-      lxcPackage = lib.mkPackageOption pkgs "lxc" { };
++      lxcPackage = lib.mkOption {
++        type = lib.types.package;
++        default = config.virtualisation.lxc.package;
++        defaultText = lib.literalExpression "config.virtualisation.lxc.package";
++        description = "The lxc package to use.";
++      };
+ 
+       clientPackage = lib.mkOption {
+         type = lib.types.package;
+diff --git a/nixos/modules/virtualisation/lxc.nix b/nixos/modules/virtualisation/lxc.nix
+index 7d7d48db924f..1ef322588a68 100644
+--- a/nixos/modules/virtualisation/lxc.nix
++++ b/nixos/modules/virtualisation/lxc.nix
+@@ -32,6 +32,7 @@ in
+             {manpage}`lxc.system.conf(5)`.
+           '';
+       };
++    package = lib.mkPackageOption pkgs "lxc" { };
+ 
+     defaultConfig =
+       lib.mkOption {
+@@ -57,19 +58,19 @@ in
+   ###### implementation
+ 
+   config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [ pkgs.lxc ];
++    environment.systemPackages = [ cfg.package ];
+     environment.etc."lxc/lxc.conf".text = cfg.systemConfig;
+     environment.etc."lxc/lxc-usernet".text = cfg.usernetConfig;
+     environment.etc."lxc/default.conf".text = cfg.defaultConfig;
+     systemd.tmpfiles.rules = [ "d /var/lib/lxc/rootfs 0755 root root -" ];
+ 
+-    security.apparmor.packages = [ pkgs.lxc ];
++    security.apparmor.packages = [ cfg.package ];
+     security.apparmor.policies = {
+       "bin.lxc-start".profile = ''
+-        include ${pkgs.lxc}/etc/apparmor.d/usr.bin.lxc-start
++        include ${cfg.package}/etc/apparmor.d/usr.bin.lxc-start
+       '';
+       "lxc-containers".profile = ''
+-        include ${pkgs.lxc}/etc/apparmor.d/lxc-containers
++        include ${cfg.package}/etc/apparmor.d/lxc-containers
+       '';
+     };
+   };
+diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
+index 51d9a9482091..4c94b3dfe946 100644
+--- a/nixos/modules/virtualisation/lxd.nix
++++ b/nixos/modules/virtualisation/lxd.nix
+@@ -35,10 +35,11 @@ in {
+ 
+       package = lib.mkPackageOption pkgs "lxd-lts" { };
+ 
+-      lxcPackage = lib.mkPackageOption pkgs "lxc" {
+-        extraDescription = ''
+-          Required for AppArmor profiles.
+-        '';
++      lxcPackage = lib.mkOption {
++        type = lib.types.package;
++        default = config.virtualisation.lxc.package;
++        defaultText = lib.literalExpression "config.virtualisation.lxc.package";
++        description = "The lxc package to use.";
+       };
+ 
+       zfsSupport = lib.mkOption {

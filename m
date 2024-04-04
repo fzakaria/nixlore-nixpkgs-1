@@ -1,49 +1,87 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kafka-cmak: init at 3.0.0.6
-Date: Thu, 04 Apr 2024 08:23:53 +0000
-Message-ID: <301475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kafka-cmak: init at 3.0.0.6
+Date: Thu, 04 Apr 2024 08:23:54 +0000
+Message-ID: <301475.patch.060e03e117e2@nixpkgs.nixlore.dev>
+In-Reply-To: <301475@nixpkgs.nixlore.dev>
+References: <301475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301475/commits/060e03e117e2ba5aeeb7dcdeffcd47ce23630fd8
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christina Sørensen <christina@cafkafk.com>
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/kafka-cmak/package.nix | 49 ++++++++++++++++++++++++++
+ pkgs/by-name/ka/kafka-cmak/update.sh   |  4 +++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/ka/kafka-cmak/package.nix
+ create mode 100644 pkgs/by-name/ka/kafka-cmak/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301475
-base-commit: ef13e3abd4afbe8c811d34951dee3506f1550a91
+diff --git a/pkgs/by-name/ka/kafka-cmak/package.nix b/pkgs/by-name/ka/kafka-cmak/package.nix
+new file mode 100644
+index 000000000000..ee77800e3f88
+--- /dev/null
++++ b/pkgs/by-name/ka/kafka-cmak/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++  jdk,
++  gawk,
++  makeBinaryWrapper,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  name = "CMAK";
++  version = "3.0.0.6";
++
++  src = fetchzip {
++    url = "https://github.com/yahoo/CMAK/releases/latest/download/cmak-${finalAttrs.version}.zip";
++    hash = "sha256-jMF1v2WV8ataFkz2VuVXOE6/QV+Kb0KBVRfj8yKdkUQ=";
++  };
++
++  buildInputs = [
++    gawk
++    jdk
++  ];
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    mv ./* $out
++    wrapProgram $out/bin/cmak \
++      --set JAVA_HOME ${jdk.home} \
++      --prefix PATH : ${lib.makeBinPath [ gawk ]}
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = ./update.sh;
++
++  meta = with lib; {
++    description = "Cluster Manager for Apache Kafka, previously known as Kafka Manager";
++    license = licenses.apsl20;
++    maintainers = with maintainers; [cafkafk];
++    platforms = lib.platforms.unix;
++    mainProgram = "cmak";
++  };
++})
+diff --git a/pkgs/by-name/ka/kafka-cmak/update.sh b/pkgs/by-name/ka/kafka-cmak/update.sh
+new file mode 100644
+index 000000000000..8d527a01a74a
+--- /dev/null
++++ b/pkgs/by-name/ka/kafka-cmak/update.sh
+@@ -0,0 +1,4 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update
++
++nix-update kafka-cmak

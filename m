@@ -1,31 +1,107 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] valeStyles: init
-Date: Thu, 04 Apr 2024 05:27:08 +0000
-Message-ID: <301204.rc1550940586@nixpkgs.nixlore.dev>
-In-Reply-To: <301204.patch.c354f95643da@nixpkgs.nixlore.dev>
-References: <301204@nixpkgs.nixlore.dev> <301204.patch.c354f95643da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins.nvim-nio: init at 2024-04-02
+Date: Thu, 04 Apr 2024 05:41:02 +0000
+Message-ID: <301342.c2036230924@nixpkgs.nixlore.dev>
+In-Reply-To: <301342@nixpkgs.nixlore.dev>
+References: <301342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301204#discussion_r1550940586
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301342#issuecomment-2036230924
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/vale/styles.nix b/pkgs/tools/text/vale/styles.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +      pname = "vale-style-${name}";
-> +      installPhase = ''
-> +        runHook preInstall
-> +        install -Dm644 ${stylePath}/*.yml -t "$out/share/vale/styles/${name}"
-> +        runHook postInstall
-> +      '';
-> +      meta = {
-> +        platforms = lib.platforms.all;
+Result of `nixpkgs-review pr 301342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-        platforms = lib.platforms.all;
-        inherit (vale.meta) maintainers;
-```
-Might be good to inherit the maintainers from vale?
+  89 packages built:
+
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.chadtree
+- vimPlugins.citruszest-nvim
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.completion-treesitter
+- vimPlugins.coq_nvim
+- vimPlugins.cyberdream-nvim
+- vimPlugins.dashboard-nvim
+- vimPlugins.debugprint-nvim
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.flatten-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.gbprod-nord
+- vimPlugins.gitsigns-nvim
+- vimPlugins.harpoon2
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.haskell-snippets-nvim
+- vimPlugins.image-nvim
+- vimPlugins.inc-rename-nvim
+- vimPlugins.iron-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lf-vim
+- vimPlugins.litee-calltree-nvim
+- vimPlugins.lsp-format-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-java
+- vimPlugins.night-owl-nvim
+- vimPlugins.nlsp-settings-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-nio
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.dtd
+- vimPlugins.nvim-treesitter-parsers.fish
+- vimPlugins.nvim-treesitter-parsers.glsl
+- vimPlugins.nvim-treesitter-parsers.hlsl
+- vimPlugins.nvim-treesitter-parsers.markdown
+- vimPlugins.nvim-treesitter-parsers.markdown_inline
+- vimPlugins.nvim-treesitter-parsers.slang
+- vimPlugins.nvim-treesitter-parsers.solidity
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tlaplus
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-treesitter-parsers.xml
+- vimPlugins.nvim-treesitter-parsers.yaml
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ufo
+- vimPlugins.octo-nvim
+- vimPlugins.orgmode
+- vimPlugins.playground
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.ssr
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-vim-bookmarks-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.vim-dirvish
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-just
+- vimPlugins.vim-lawrencium
+- vimPlugins.vim-test
+- vimPlugins.vim-visual-multi
+- vimPlugins.wiki-vim

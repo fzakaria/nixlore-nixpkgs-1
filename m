@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syft: 1.1.0 -> 1.1.1
-Date: Thu, 04 Apr 2024 22:51:41 +0000
-Message-ID: <301601.c2038404952@nixpkgs.nixlore.dev>
-In-Reply-To: <301601@nixpkgs.nixlore.dev>
-References: <301601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.apycula: 0.11.1 -> 0.12
+Date: Thu, 04 Apr 2024 22:57:17 +0000
+Message-ID: <301596.r1981337848@nixpkgs.nixlore.dev>
+In-Reply-To: <301596@nixpkgs.nixlore.dev>
+References: <301596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301601#issuecomment-2038404952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301596#pullrequestreview-1981337848
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301601` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- syft
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

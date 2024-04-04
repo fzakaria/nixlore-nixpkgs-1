@@ -1,126 +1,87 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] box2d: 2.3.1 -> 2.4.1
-Date: Thu, 04 Apr 2024 08:17:06 +0000
-Message-ID: <301474.patch.ea4faaeec976@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libsForQt5.qmlbox2d: 2018-04-06 -> 2022-08-025
+Date: Thu, 04 Apr 2024 08:17:07 +0000
+Message-ID: <301474.patch.6037ce252536@nixpkgs.nixlore.dev>
 In-Reply-To: <301474@nixpkgs.nixlore.dev>
 References: <301474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301474/commits/ea4faaeec976625c633427f3f5cec555f6888b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301474/commits/6037ce2525368fc6469ddbd05d048fea4f55052c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/box2d/default.nix | 65 +++++++++++++++-----
- pkgs/top-level/all-packages.nix              |  4 +-
- 2 files changed, 53 insertions(+), 16 deletions(-)
+ .../libraries/qmlbox2d/default.nix            | 46 +++++++++++++------
+ 1 file changed, 33 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/box2d/default.nix b/pkgs/development/libraries/box2d/default.nix
-index 84e2dbc05644..c2611a8b8dff 100644
---- a/pkgs/development/libraries/box2d/default.nix
-+++ b/pkgs/development/libraries/box2d/default.nix
-@@ -1,37 +1,72 @@
--{ lib, stdenv, fetchFromGitHub, cmake, libGLU, libGL, freeglut, libX11, xorgproto
--, libXi, pkg-config }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, libGLU
-+, libGL
-+, freeglut
-+, libX11
-+, libXcursor
-+, libXinerama
-+, libXrandr
-+, xorgproto
-+, libXi
-+, pkg-config
-+, Carbon
-+, Cocoa
-+, Kernel
-+, OpenGL
-+, settingsFile ? "include/box2d/b2_settings.h"
-+}:
- 
--stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/qmlbox2d/default.nix b/pkgs/development/libraries/qmlbox2d/default.nix
+index e1e69b9f10b4..0c50c9e3649b 100644
+--- a/pkgs/development/libraries/qmlbox2d/default.nix
++++ b/pkgs/development/libraries/qmlbox2d/default.nix
+@@ -1,31 +1,51 @@
+-{lib, stdenv, qtdeclarative, fetchFromGitHub, qmake }:
++{ lib, stdenv, qtbase, qtdeclarative, fetchFromGitHub, cmake, pkg-config, box2d }:
++
 +let
-+  inherit (lib) cmakeBool optionals;
++  inherit (lib) cmakeBool;
++
++  # 2.3.1 is the only supported version
++  box2d' = (box2d.override { settingsFile = "Box2D/Common/b2Settings.h"; }).overrideAttrs (old: rec {
++    version = "2.3.1";
++    src = fetchFromGitHub {
++      owner = "erincatto";
++      repo = "box2d";
++      rev = "v${version}";
++      hash = "sha256-Z2J17YMzQNZqABIa5eyJDT7BWfXveymzs+DWsrklPIs=";
++    };
++    sourceRoot = "source/Box2D";
++    cmakeFlags = old.cmakeFlags or [ ] ++ [
++      (cmakeBool "BOX2D_INSTALL" true)
++      (cmakeBool "BOX2D_BUILD_SHARED" true)
++      (cmakeBool "BOX2D_BUILD_EXAMPLES" false)
++    ];
++  });
 +
 +in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "box2d";
--  version = "2.3.1";
-+  version = "2.4.1";
- 
+ stdenv.mkDerivation {
+   pname = "qml-box2d";
+-  version = "unstable-2018-04-06";
++  version = "unstable-2022-08-25";
++
    src = fetchFromGitHub {
-     owner = "erincatto";
-     repo = "box2d";
--    rev = "v${version}";
--    sha256 = "sha256-Z2J17YMzQNZqABIa5eyJDT7BWfXveymzs+DWsrklPIs=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-cL8L+WSTcswj+Bwy8kSOwuEqLyWEM6xa/j/94aBiSck=";
+     owner = "qml-box2d";
+     repo = "qml-box2d";
+-    sha256 = "0gb8limy6ck23z3k0k2j7c4c4s95p40f6lbzk4szq7fjnnw22kb7";
+-    rev = "b7212d5640701f93f0cd88fbd3a32c619030ae62";
++    rev = "0bb88a6f871eef72b3b9ded9329c15f1da1f4fd7";
++    hash = "sha256-sfSVetpHIAIujpgjvRScAkJRlQQYjQ/yQrkWvp7Yu0s=";
    };
  
-   nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ libGLU libGL freeglut libX11 xorgproto libXi ];
-+
-+  buildInputs = [
-+    libGLU
-+    libGL
-+    freeglut
-+    libX11
-+    libXcursor
-+    libXinerama
-+    libXrandr
-+    xorgproto
-+    libXi
-+  ] ++ optionals stdenv.isDarwin [
-+    Carbon Cocoa Kernel OpenGL
+   dontWrapQtApps = true;
+-  nativeBuildInputs = [ qmake ];
+ 
+-  buildInputs = [ qtdeclarative ];
++  nativeBuildInputs = [ cmake pkg-config ];
+ 
+-  patchPhase = ''
+-    substituteInPlace box2d.pro \
+-      --replace '$$[QT_INSTALL_QML]' "/$qtQmlPrefix/"
+-    qmakeFlags="$qmakeFlags PREFIXSHORTCUT=$out"
+-    '';
++  buildInputs = [ box2d' qtbase qtdeclarative ];
+ 
+-  installFlags = [ "INSTALL_ROOT=$(out)" ];
++  cmakeFlags = [
++    (cmakeBool "USE_SYSTEM_BOX2D" true)
 +  ];
  
-   cmakeFlags = [
--    "-DBOX2D_INSTALL=ON"
--    "-DBOX2D_BUILD_SHARED=ON"
--    "-DBOX2D_BUILD_EXAMPLES=OFF"
-+    (cmakeBool "BOX2D_BUILD_UNIT_TESTS" finalAttrs.doCheck)
-   ];
- 
-   prePatch = ''
--    cd Box2D
--    substituteInPlace Box2D/Common/b2Settings.h \
--      --replace 'b2_maxPolygonVertices	8' 'b2_maxPolygonVertices	15'
-+    substituteInPlace ${settingsFile}  \
-+      --replace-fail 'b2_maxPolygonVertices	8' 'b2_maxPolygonVertices	15'
-   '';
- 
-+  # tests are broken on 2.4.1 and 2.3.x doesn't have tests: https://github.com/erincatto/box2d/issues/677
-+  doCheck = lib.versionAtLeast finalAttrs.version "2.4.2";
-+
    meta = with lib; {
-     description = "2D physics engine";
-     homepage = "https://box2d.org/";
--    maintainers = [ maintainers.raskin ];
-+    maintainers = with maintainers; [ raskin ];
-     platforms = platforms.unix;
+     description = "A QML plugin for Box2D engine";
+     homepage = "https://github.com/qml-box2d/qml-box2d";
+-    maintainers = [ maintainers.guibou ];
++    maintainers = with maintainers; [ guibou ];
+     platforms = platforms.linux;
      license = licenses.zlib;
    };
--}
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c1fb55c5584c..5f1b6c207c63 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20408,7 +20408,9 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) CoreServices Security;
-   };
- 
--  box2d = callPackage ../development/libraries/box2d { };
-+  box2d = callPackage ../development/libraries/box2d {
-+    inherit (darwin.apple_sdk.frameworks) Carbon Cocoa Kernel OpenGL;
-+  };
- 
-   boxfort = callPackage ../development/libraries/boxfort { };
- 

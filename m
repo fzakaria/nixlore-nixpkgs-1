@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] postgresql.pkgs.plv8: 3.1.5 -> 3.1.10
-Date: Thu, 04 Apr 2024 19:56:50 +0000
-Message-ID: <301015.merged.1712260610@nixpkgs.nixlore.dev>
-In-Reply-To: <301015@nixpkgs.nixlore.dev>
-References: <301015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua.tests.checkSetupHook: test lua setup hook for http package
+Date: Thu, 04 Apr 2024 20:30:07 +0000
+Message-ID: <300905.c2038152769@nixpkgs.nixlore.dev>
+In-Reply-To: <300905@nixpkgs.nixlore.dev>
+References: <300905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301015
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300905#issuecomment-2038152769
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as bdd8e0eebd06adb78ad164f59b0369fbb78dc924.
+Ah, right.  Perhaps I forgot because mentally I'm in 6.x where it's not needed for prometheus.  I should soon think about (NixOS) strategy for migration to 6.x, too.

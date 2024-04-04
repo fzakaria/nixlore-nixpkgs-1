@@ -1,156 +1,319 @@
 From: "Hobr" <mail@hobr.site>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] patch
-Date: Thu, 04 Apr 2024 18:07:26 +0000
-Message-ID: <301606.patch.55bc3e565bf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fit PR standard
+Date: Thu, 04 Apr 2024 18:07:27 +0000
+Message-ID: <301606.patch.e696d45c4d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <301606@nixpkgs.nixlore.dev>
 References: <301606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301606/commits/55bc3e565bf4ebc0cc8992bea4496cd10158fd82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301606/commits/e696d45c4d9bb059b8823c4d6c0a1ae22f0e60dd
 X-GitHub-Login: Hobr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/aegisub/0001-bas-to-bs.patch        | 62 -------------------
- .../aegisub/0002-remove-git-version.patch     | 52 +++++++++++++---
- 2 files changed, 45 insertions(+), 69 deletions(-)
- delete mode 100644 pkgs/applications/video/aegisub/0001-bas-to-bs.patch
+ pkgs/applications/video/aegisub/default.nix | 191 ++++++++++----------
+ 1 file changed, 97 insertions(+), 94 deletions(-)
 
-diff --git a/pkgs/applications/video/aegisub/0001-bas-to-bs.patch b/pkgs/applications/video/aegisub/0001-bas-to-bs.patch
-deleted file mode 100644
-index e98c1ed519b5..000000000000
---- a/pkgs/applications/video/aegisub/0001-bas-to-bs.patch
-+++ /dev/null
-@@ -1,62 +0,0 @@
--diff --git a/README.md b/README.md
--index da928b0..f207637 100644
----- a/README.md
--+++ b/README.md
--@@ -97,7 +97,7 @@ Apart from the dependencies for the TSTools version, there are some additional d
-- 
--    The following VapourSynth plugins are used by the default scripts set in the default configuration:
--    - [`lsmas`](https://github.com/AkarinVS/L-SMASH-Works): For LWLibavSource
---   - [`bas`](https://github.com/vapoursynth/bestaudiosource): For BestAudioSource
--+   - [`bs`](https://github.com/vapoursynth/bestsource): For BestSource
--    - [`wwxd`](https://github.com/dubhater/vapoursynth-wwxd) and [`scxvid`](https://github.com/dubhater/vapoursynth-scxvid) (depending on settings): For keyframe generation
-- 
-- 
--diff --git a/automation/vapoursynth/aegisub_vs.py b/automation/vapoursynth/aegisub_vs.py
--index 65449a4..16bfaf4 100644
----- a/automation/vapoursynth/aegisub_vs.py
--+++ b/automation/vapoursynth/aegisub_vs.py
--@@ -311,15 +311,15 @@ def get_keyframes(filename: str, clip: vs.VideoNode, fallback: str | List[int],
-- def check_audio(filename: str, **kwargs: Any) -> bool:
--     """
--     Checks whether the given file has an audio track by trying to open it with
---    BestAudioSource. Requires the `bas` plugin to return correct results, but
--+    BestSource. Requires the `bs` plugin to return correct results, but
--     won't crash if it's not installed.
---    Additional keyword arguments are passed on to BestAudioSource.
--+    Additional keyword arguments are passed on to BestSource.
--     """
--     progress_set_message("Checking if the file has an audio track")
--     progress_set_indeterminate()
--     try:
---        ensure_plugin("bas", "BestAudioSource", "")
---        vs.core.bas.Source(source=filename, **kwargs)
--+        ensure_plugin("bs", "BestSource", "")
--+        vs.core.bs.Source(source=filename, **kwargs)
--         return True
--     except AttributeError:
--         pass
--diff --git a/src/libresrc/default_config.json b/src/libresrc/default_config.json
--index 240998f..b97431a 100644
----- a/src/libresrc/default_config.json
--+++ b/src/libresrc/default_config.json
--@@ -352,7 +352,7 @@
-- 				"Aegisub Cache" : true
-- 			},
-- 			"VapourSynth" : {
---				"Default Script" : "# This default script will load an audio file using BestAudioSource.\n# It requires the `bas` plugin.\n\nimport vapoursynth as vs\nimport aegisub_vs as a\na.set_paths(locals())\n\na.ensure_plugin(\"bas\", \"BestAudioSource\", \"To use Aegisub's default audio loader, the `bas` plugin for VapourSynth must be installed\")\nvs.core.bas.Source(source=filename).set_output()"
--+				"Default Script" : "# This default script will load an audio file using BestSource.\n# It requires the `bs` plugin.\n\nimport vapoursynth as vs\nimport aegisub_vs as a\na.set_paths(locals())\n\na.ensure_plugin(\"bs\", \"BestSource\", \"To use Aegisub's default audio loader, the `bs` plugin for VapourSynth must be installed\")\nvs.core.bs.Source(source=filename).set_output()"
-- 			}
-- 		},
-- 		"Avisynth" : {
--@@ -394,7 +394,7 @@
-- 			},
-- 			"VapourSynth" : {
-- 				"Log Level": "Information",
---				"Default Script" : "# This default script will load a video file using LWLibavSource.\n# It requires the `lsmas` plugin.\n# See ?data/automation/vapoursynth/aegisub_vs.py for more information.\n\nimport vapoursynth as vs\nimport time\nimport aegisub_vs as a\na.set_paths(locals())\n\nclip, videoinfo = a.wrap_lwlibavsource(filename)\nclip.set_output()\n__aegi_timecodes = videoinfo[\"timecodes\"]\n__aegi_keyframes = videoinfo[\"keyframes\"]\n\n# Uncomment this line to make Aegisub look for a keyframes file for the video, or ask to detect keyframes on scene changes if no file was found.\n# You can also change the GenKeyframesMode. Valid values are NEVER, ALWAYS, and ASK.\n#__aegi_keyframes = a.get_keyframes(filename, clip, __aegi_keyframes, generate=a.GenKeyframesMode.ASK)\n\n# Check if the file has an audio track. This requires the `bas` plugin.\n__aegi_hasaudio = 1 if a.check_audio(filename) else 0"
--+				"Default Script" : "# This default script will load a video file using LWLibavSource.\n# It requires the `lsmas` plugin.\n# See ?data/automation/vapoursynth/aegisub_vs.py for more information.\n\nimport vapoursynth as vs\nimport time\nimport aegisub_vs as a\na.set_paths(locals())\n\nclip, videoinfo = a.wrap_lwlibavsource(filename)\nclip.set_output()\n__aegi_timecodes = videoinfo[\"timecodes\"]\n__aegi_keyframes = videoinfo[\"keyframes\"]\n\n# Uncomment this line to make Aegisub look for a keyframes file for the video, or ask to detect keyframes on scene changes if no file was found.\n# You can also change the GenKeyframesMode. Valid values are NEVER, ALWAYS, and ASK.\n#__aegi_keyframes = a.get_keyframes(filename, clip, __aegi_keyframes, generate=a.GenKeyframesMode.ASK)\n\n# Check if the file has an audio track. This requires the `bs` plugin.\n__aegi_hasaudio = 1 if a.check_audio(filename) else 0"
-- 			}
-- 		}
-- 	},
---- 
--2.43.0
+diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
+index 5c2d1f0071d2..290244307fb1 100644
+--- a/pkgs/applications/video/aegisub/default.nix
++++ b/pkgs/applications/video/aegisub/default.nix
+@@ -3,6 +3,8 @@
+ , stdenv
+ , fetchFromGitHub
+ , fetchurl
++, fetchpatch
++
+ , meson
+ , ninja
+ , cmake
+@@ -11,6 +13,7 @@
+ , gettext
+ , python3
+ , wrapGAppsHook
++
+ , fontconfig
+ , libass
+ , boost
+@@ -22,72 +25,81 @@
+ , ffmpeg_4
+ , jansson
+ , libGL
++, libGLU
+ , zlib
+ , libX11
++, libiconv
++, darwin
++
+ , spellcheckSupport ? true
+ , hunspell ? null
++
+ , openalSupport ? false
+ , openal ? null
++
+ , alsaSupport ? stdenv.isLinux
+ , alsa-lib ? null
++
+ , pulseaudioSupport ? config.pulseaudio or stdenv.isLinux
+ , libpulseaudio ? null
++
+ , portaudioSupport ? false
+ , portaudio ? null
+-,
+ }:
+ assert spellcheckSupport -> (hunspell != null);
+ assert openalSupport -> (openal != null);
+ assert alsaSupport -> (alsa-lib != null);
+ assert pulseaudioSupport -> (libpulseaudio != null);
+-assert portaudioSupport -> (portaudio != null); let
++assert portaudioSupport -> (portaudio != null);
++let
+   inherit (lib) optional;
 -
-diff --git a/pkgs/applications/video/aegisub/0002-remove-git-version.patch b/pkgs/applications/video/aegisub/0002-remove-git-version.patch
-index 503e38954bea..66bdc531ac7f 100644
---- a/pkgs/applications/video/aegisub/0002-remove-git-version.patch
-+++ b/pkgs/applications/video/aegisub/0002-remove-git-version.patch
-@@ -1,17 +1,55 @@
- diff --git a/tools/version.sh b/tools/version.sh
--index 8df33e175..f4adc8b9e 100755
-+index 8df33e175..1f36fb4a0 100755
- --- a/tools/version.sh
- +++ b/tools/version.sh
--@@ -9,11 +9,7 @@ if ! test -d "${srcdir}/.git"; then
--       set -- $line
--       export $2=$(echo $3 | sed 's/"//g')
--     done < "${version_h_path}"
-+@@ -3,20 +3,15 @@ srcdir="$2"
-+ 
-+ # If no git repo try to read from the existing git_version.h, for building from tarballs
-+ version_h_path="${builddir}/git_version.h"
-+-if ! test -d "${srcdir}/.git"; then
-+   if test -f "${version_h_path}"; then
-+-    while read line; do
-+-      set -- $line
-+-      export $2=$(echo $3 | sed 's/"//g')
-+-    done < "${version_h_path}"
- -    if test x$BUILD_GIT_VERSION_NUMBER != x -a x$BUILD_GIT_VERSION_STRING != x; then
- -      exit 0
- -    else
- -      echo "invalid git_version.h"
- -      exit 2
-+-    fi
-++  while read line; do
-++    set -- $line
-++    export $2=$(echo $3 | sed 's/"//g')
-++  done < "${version_h_path}"
-++  if test x$BUILD_GIT_VERSION_NUMBER != x -a x$BUILD_GIT_VERSION_STRING != x; then
- +    exit 0
--     fi
-    else
--     echo "git repo not found and no cached git_version.h"
-+-    echo "git repo not found and no cached git_version.h"
-++    echo "invalid git_version.h"
-+     exit 2
-+   fi
-+ fi
-+@@ -25,8 +20,8 @@ osx_bundle_sed_path="${builddir}/osx-bundle.sed"
-+ last_svn_revision=6962
-+ last_svn_hash="16cd907fe7482cb54a7374cd28b8501f138116be"
-+ 
-+-git_revision=$(expr $last_svn_revision + $(git rev-list --count $last_svn_hash..HEAD))
-+-git_version_str=$(git describe --exact-match 2> /dev/null)
-++git_revision=$(expr $last_svn_revision + 2744)
-++git_version_str=""
-+ installer_version='0.0.0'
-+ resource_version='0, 0, 0'
-+ if test x$git_version_str != x; then
-+@@ -37,9 +32,8 @@ if test x$git_version_str != x; then
-+     resource_version=$(echo $git_version_str | sed 's/\./, /g')
-+   fi
-+ else
-+-  git_branch="$(git symbolic-ref HEAD 2> /dev/null)" || git_branch="(unnamed branch)"
-+-  git_branch="${git_branch##refs/heads/}"
-+-  git_hash=$(git rev-parse --short HEAD)
-++  git_branch="feature_11"
-++  git_hash="20caaabc0"
-+ 
-+   git_version_str="${git_revision}-${git_branch}-${git_hash}"
-+   tagged_release=0
-\ No newline at end of file
++  inherit (darwin.apple_sdk.frameworks) CoreText CoreFoundation AppKit Carbon IOKit QuartzCore Cocoa;
+   luajit52 = luajit.override { enable52Compat = true; };
+ 
+-  full_version = "feature_11";
+-
+   bestsource = fetchFromGitHub {
+     owner = "vapoursynth";
+     repo = "bestsource";
++    # https://github.com/arch1t3cht/Aegisub/blob/feature_11/subprojects/bestsource.wrap#L3
+     rev = "ba1249c1f5443be6d0ec2be32490af5bbc96bf99";
+     hash = "sha256-9BnyRzF33otju3W503O18JuTyvp+hFxk6JMwrozKoZY=";
+-    fetchSubmodules = true;
+   };
+ 
+   vapoursynth = fetchFromGitHub {
+     owner = "vapoursynth";
+     repo = "vapoursynth";
+-    rev = "R65";
++    # https://github.com/arch1t3cht/Aegisub/blob/feature_11/subprojects/vapoursynth.wrap#L3
++    rev = "R59";
+     hash = "sha256-6w7GSC5ZNIhLpulni4sKq0OvuxHlTJRilBFGH5PQW8U=";
+   };
+ 
+   AviSynthPlus = fetchFromGitHub {
+     owner = "AviSynth";
+     repo = "AviSynthPlus";
+-    rev = "v3.7.3";
+-    hash = "sha256-sBxZ2J5sS/2wrL+tSxVAFPKNbg3c1iMSHRueRQAs5J4=";
++    # https://github.com/arch1t3cht/Aegisub/blob/feature_11/subprojects/avisynth.wrap#L3
++    rev = "v3.7.2";
++    hash = "sha256-PNIrDRJNKWEBPEKlCq0nE6UW0prVswE6mW+Fi4ROTAc=";
+     fetchSubmodules = true;
+   };
+ 
+   gtest = fetchurl {
++    # https://github.com/arch1t3cht/Aegisub/blob/feature_11/subprojects/gtest.wrap#L4
+     url = "https://github.com/google/googletest/archive/release-1.8.1.zip";
+     hash = "sha256-kngnwYPQFzTMXP74Xg/z9akv/mGI4NGOkJxe/r8ooMc=";
+   };
+ 
+   gtest_patch = fetchurl {
++    # https://github.com/arch1t3cht/Aegisub/blob/feature_11/subprojects/gtest.wrap#L8
+     url = "https://wrapdb.mesonbuild.com/v1/projects/gtest/1.8.1/1/get_zip";
+     hash = "sha256-959f1G4JUHs/LgmlHqbrIAIO/+VDM19a7lnzDMjRWAU=";
+   };
+-in
+-stdenv.mkDerivation rec {
++in stdenv.mkDerivation rec {
+   pname = "aegisub";
+-  version = full_version;
++  version = "feature_11";
+ 
+   src = fetchFromGitHub {
+     owner = "arch1t3cht";
+     repo = "Aegisub";
+-    rev = full_version;
++    rev = version;
+     hash = "sha256-yEXDwne+wros0WjOwQbvMIXk0UXV5TOoV/72K12vi/c=";
+   };
+ 
+@@ -99,94 +111,81 @@ stdenv.mkDerivation rec {
+     luajit52
+     gettext
+     python3
++    wrapGAppsHook
+   ];
+ 
+-  buildInputs =
+-    [
+-      fontconfig
+-      libass
+-      boost
+-      wxGTK32
+-      icu
+-      ffms
+-      fftw
+-      libuchardet
+-      ffmpeg_4
+-      jansson
+-      libGL
+-      zlib
+-      libX11
+-    ]
+-    ++ optional alsaSupport alsa-lib
+-    ++ optional openalSupport openal
+-    ++ optional portaudioSupport portaudio
+-    ++ optional pulseaudioSupport libpulseaudio
+-    ++ optional spellcheckSupport hunspell;
+-
+-  env = {
+-    BOOST_INCLUDEDIR = "${lib.getDev boost}/include";
+-    BOOST_LIBRARYDIR = "${lib.getLib boost}/lib";
+-    NIX_CFLAGS_COMPILE = "-I${luajit52}/include";
+-    NIX_CFLAGS_LINK = "-L${luajit52}/lib";
+-  };
++  buildInputs = [
++    fontconfig
++    libass
++    boost
++    wxGTK32
++    icu
++    ffms
++    fftw
++    libuchardet
++    ffmpeg_4
++    jansson
++    libGL
++    libGLU
++    zlib
++    libX11
++    libiconv
++  ]
++  ++ optional alsaSupport alsa-lib
++  ++ optional openalSupport openal
++  ++ optional portaudioSupport portaudio
++  ++ optional pulseaudioSupport libpulseaudio
++  ++ optional spellcheckSupport hunspell
++  ++ lib.optionals stdenv.isDarwin [
++    CoreText
++    CoreFoundation
++    AppKit
++    Carbon
++    IOKit
++    QuartzCore
++    Cocoa
++  ];
++
++  BOOST_INCLUDEDIR = "${lib.getDev boost}/include";
++  BOOST_LIBRARYDIR = "${lib.getLib boost}/lib";
+ 
+   patches = [
+-    # https://aur.archlinux.org/cgit/aur.git/tree/0001-bas-to-bs.patch?h=aegisub-arch1t3cht
+-    ./0001-bas-to-bs.patch
++    (fetchpatch {
++      name = "0001-bas-to-bs.patch";
++      url =
++        "https://aur.archlinux.org/cgit/aur.git/plain/0001-bas-to-bs.patch?h=aegisub-arch1t3cht&id=bbbea73953858fc7bf2775a0fb92cec49afb586c";
++      hash = "sha256-T0Msa8rpE3Qo++Tq6J/xdsDX9f1vVIj/b9rR/iuIGK4=";
++    })
+     # Fix git_version.h unable to generate
+     ./0002-remove-git-version.patch
+     # Fix meson unable exec python respack
+-    # https://github.com/arch1t3cht/Aegisub/pull/121
+     ./0003-respack-unable-run.patch
+   ];
+ 
+-  mesonFlags =
+-    [
+-      "--buildtype=release"
+-      (lib.mesonBool "b_lto" false)
+-      (lib.mesonOption "default_audio_output" "auto")
+-      (lib.mesonEnable "directsound" false)
+-      (lib.mesonEnable "xaudio2" false)
+-
+-      (lib.mesonEnable "ffms2" true)
+-      (lib.mesonEnable "avisynth" true)
+-      (lib.mesonEnable "bestsource" true)
+-      (lib.mesonEnable "vapoursynth" true)
+-
+-      (lib.mesonEnable "fftw3" true)
+-      (lib.mesonEnable "uchardet" true)
+-      (lib.mesonEnable "csri" true)
+-    ]
+-    ++ (
+-      if alsaSupport
+-      then [ (lib.mesonEnable "alsa" true) ]
+-      else [ (lib.mesonEnable "alsa" false) ]
+-    )
+-    ++ (
+-      if openalSupport
+-      then [ (lib.mesonEnable "openal" true) ]
+-      else [ (lib.mesonEnable "openal" false) ]
+-    )
+-    ++ (
+-      if pulseaudioSupport
+-      then [ (lib.mesonEnable "libpulse" true) (lib.mesonOption "default_audio_output" "PulseAudio") ]
+-      else [ (lib.mesonEnable "libpulse" false) ]
+-    )
+-    ++ (
+-      if portaudioSupport
+-      then [ (lib.mesonEnable "portaudio" true) ]
+-      else [ (lib.mesonEnable "portaudio" false) ]
+-    )
+-    ++ (
+-      if spellcheckSupport
+-      then [ (lib.mesonEnable "hunspell" true) ]
+-      else [ (lib.mesonEnable "hunspell" false) ]
+-    );
++  mesonFlags = [
++    "--buildtype=release"
++    (lib.mesonBool "b_lto" false)
++    (lib.mesonOption "default_audio_output" "auto")
++    (lib.mesonEnable "alsa" alsaSupport)
++    (lib.mesonEnable "openal" openalSupport)
++    (lib.mesonEnable "libpulse" pulseaudioSupport)
++    (lib.mesonEnable "portaudio" portaudioSupport)
++    (lib.mesonEnable "directsound" false)
++    (lib.mesonEnable "xaudio2" false)
++
++    (lib.mesonEnable "ffms2" true)
++    (lib.mesonEnable "avisynth" true)
++    (lib.mesonEnable "bestsource" true)
++    (lib.mesonEnable "vapoursynth" true)
++
++    (lib.mesonEnable "fftw3" true)
++    (lib.mesonEnable "uchardet" true)
++    (lib.mesonEnable "csri" true)
++    (lib.mesonEnable "hunspell" spellcheckSupport)
++  ];
+ 
+   enableParallelBuilding = true;
+ 
+-  # https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/video/aegisub/default.nix
+-  # https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=aegisub-arch1t3cht
+   preConfigure = ''
+     cp -r --no-preserve=mode ${bestsource} subprojects/bestsource
+     cp -r --no-preserve=mode ${AviSynthPlus} subprojects/avisynth
+@@ -199,17 +198,21 @@ stdenv.mkDerivation rec {
+     meson subprojects packagefiles --apply bestsource
+     meson subprojects packagefiles --apply avisynth
+     meson subprojects packagefiles --apply vapoursynth
+-
+-    mkdir -p build
+-    echo "#define BUILD_GIT_VERSION_NUMBER 0" > build/git_version.h
+-    echo """#define BUILD_GIT_VERSION_STRING \"${full_version}\"""" >> build/git_version.h
+   '';
+ 
+   meta = with lib; {
+-    description = "Cross-platform advanced subtitle editor, with new feature branches.";
++    description =
++      "Cross-platform advanced subtitle editor, with new feature branches.";
++    longDescription = ''
++      Aegisub is a free, cross-platform open source tool for creating and
++      modifying subtitles. Aegisub makes it quick and easy to time subtitles to
++      audio, and features many powerful tools for styling them, including a
++      built-in real-time video preview.
++    '';
+     homepage = "https://github.com/arch1t3cht/Aegisub";
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ AndersonTorres wegank ];
++    platforms = platforms.unix;
+     mainProgram = "aegisub";
+-    platforms = platforms.all;
+   };
+ }

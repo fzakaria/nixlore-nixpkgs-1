@@ -1,15 +1,15 @@
-From: "colbs255" <colbs255@users.noreply.github.com>
+From: "bnlrnz" <bnlrnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: icons and desktop entry
-Date: Thu, 04 Apr 2024 13:46:30 +0000
-Message-ID: <301413.c2037271063@nixpkgs.nixlore.dev>
-In-Reply-To: <301413@nixpkgs.nixlore.dev>
-References: <301413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add wlr layout UI
+Date: Thu, 04 Apr 2024 13:47:36 +0000
+Message-ID: <301305.closed.1712238456@nixpkgs.nixlore.dev>
+In-Reply-To: <301305@nixpkgs.nixlore.dev>
+References: <301305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301413#issuecomment-2037271063
-X-GitHub-Login: colbs255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301305
+X-GitHub-Login: bnlrnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, beat me to it :)
+Closed without merging.

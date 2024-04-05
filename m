@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Proposal for changes to NAT.
-Date: Fri, 05 Apr 2024 13:18:58 +0000
-Message-ID: <279629.c2039786816@nixpkgs.nixlore.dev>
-In-Reply-To: <279629@nixpkgs.nixlore.dev>
-References: <279629@nixpkgs.nixlore.dev>
+Subject: Re: GLIBC 2.38 linking error with fsanitize with nixpkgs/nixos-23.11
+Date: Fri, 05 Apr 2024 18:10:00 +0000
+Message-ID: <279706.c2040363676@nixpkgs.nixlore.dev>
+In-Reply-To: <279706@nixpkgs.nixlore.dev>
+References: <279706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279629#issuecomment-2039786816
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279706#issuecomment-2040363676
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm experiencing this bug with NixOS 23.11, using Rust and `libcpuid` via `cpuid-rs`.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3751
+Currently working on using the NixOS 23.05 Flake input, so I can still work on my project, but this should be bumped for examination in prep for next NixOS release.

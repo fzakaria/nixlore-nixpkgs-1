@@ -1,18 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pgmodeler: add darwin build
-Date: Fri, 05 Apr 2024 07:52:05 +0000
-Message-ID: <301513.c2039177558@nixpkgs.nixlore.dev>
-In-Reply-To: <301513@nixpkgs.nixlore.dev>
-References: <301513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] healthchecks: 2.10 -> 3.3
+Date: Fri, 05 Apr 2024 08:27:53 +0000
+Message-ID: <301539.c2039237718@nixpkgs.nixlore.dev>
+In-Reply-To: <301539@nixpkgs.nixlore.dev>
+References: <301539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301513#issuecomment-2039177558
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301539#issuecomment-2039237718
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thats interesting. I don't have access to a `x86_64-darwin` builder and my own `aarch64-darwin` builder had no problems using `pkg-config` to find that lib..
-I added the library and we'll see what hydra says
-
-EDIT: So, this works on my `aarch64-darwin` and (by using rosetta 2 and extra-platforms) also as `x86_64-darwin` 😀
+Going to update the fixed version at https://github.com/NixOS/nixpkgs/pull/301539 from 3.2. to 3.3 soon

@@ -1,51 +1,32 @@
-From: "not_leader" <notleader1@outlook.com>
+From: "not_leader" <73873702+not-leader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] Revert "maintainers: add not_leader"
-Date: Fri, 05 Apr 2024 16:20:03 +0000
-Message-ID: <301876.patch.e042e78f44ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] qpakman: prepend 0- to version name
+Date: Fri, 05 Apr 2024 16:20:04 +0000
+Message-ID: <301876.patch.5d86a256a787@nixpkgs.nixlore.dev>
 In-Reply-To: <301876@nixpkgs.nixlore.dev>
 References: <301876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301876/commits/e042e78f44ae17527ad34bcf5d709fbba43f6d4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301876/commits/5d86a256a78756080a18331a653825955dc8f284
 X-GitHub-Login: not-leader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f3c76cdc94db718e1d149ce5639c5175df6ee26a.
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
 ---
- maintainers/maintainer-list.nix     | 7 -------
  pkgs/by-name/qp/qpakman/package.nix | 2 +-
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0866d557a367..c881ea483e57 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14387,13 +14387,6 @@
-       fingerprint = "BE62 7373 8E61 6D6D 1B3A  08E8 A21A 0202 4881 6103";
-     }];
-   };
--  not_leader = {
--    email = "notleader1@outlook.com";
--    matrix = "@not-leader:envs.net";
--    github = "not-leader";
--    githubId = 73873702;
--    name = "not_leader";
--  };
-   not-my-segfault = {
-     email = "michal@tar.black";
-     matrix = "@michal:tar.black";
 diff --git a/pkgs/by-name/qp/qpakman/package.nix b/pkgs/by-name/qp/qpakman/package.nix
-index cad8e97b0238..2c842f83b4d8 100644
+index 2c842f83b4d8..56b9af90fe66 100644
 --- a/pkgs/by-name/qp/qpakman/package.nix
 +++ b/pkgs/by-name/qp/qpakman/package.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation {
-     homepage = "https://github.com/fhomolka/qpakman";
-     description = "A command-line tool for managing PAK and WAD files from QuakeI/II & Hexen II";
-     license = licenses.gpl2Plus;
--    maintainers = [ maintainers.not_leader ];
-+    maintainers = [ ];
-     platforms = platforms.unix;
-     mainProgram = "qpakman";
-   };
+@@ -9,7 +9,7 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "qpakman";
+-  version = "unstable-2024-03-07";
++  version = "0-unstable-2024-03-07";
+ 
+   src = fetchFromGitHub {
+     owner = "fhomolka";

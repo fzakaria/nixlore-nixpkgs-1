@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchard: 0.15.2 -> 0.16.0
-Date: Fri, 05 Apr 2024 01:09:15 +0000
-Message-ID: <301548.merged.1712279355@nixpkgs.nixlore.dev>
-In-Reply-To: <301548@nixpkgs.nixlore.dev>
-References: <301548@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking Issue] Hardware enablement policies in nixpkgs
+Date: Fri, 05 Apr 2024 02:00:50 +0000
+Message-ID: <301541.c2038625812@nixpkgs.nixlore.dev>
+In-Reply-To: <301541@nixpkgs.nixlore.dev>
+References: <301541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301548
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301541#issuecomment-2038625812
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85ef177d83110de48b43a194dcba2144153894b5.
+I personally didn't want to enable everything suggested in [nixos-hardware/](https://github.com/NixOS/nixos-hardware/) automatically. Instead I went through all the options manually and copied the ones I wanted.
+
+An idea I wanted to explore was to automatically generate the merged configuration from all files for the particular hardware I'm interested in so I didn't have to follow all the includes. 
+
+Maybe we can apply that here as the first step: Automatically deploy a website based on the repo where all suggested configuration for each hardware profile will be available to the users with search.  `nixos-generate-config` can then have a comment at the end linking to this website saying: "search for your hardware here for more relevant config options".

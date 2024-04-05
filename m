@@ -1,17 +1,15 @@
-From: "Enter-tainer" <Enter-tainer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.8 -> 0.11.11
-Date: Fri, 05 Apr 2024 17:24:45 +0000
-Message-ID: <301887.c2040299357@nixpkgs.nixlore.dev>
-In-Reply-To: <301887@nixpkgs.nixlore.dev>
-References: <301887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monitor: 0.17.0 -> 0.17.1
+Date: Fri, 05 Apr 2024 17:25:19 +0000
+Message-ID: <301791.merged.1712337919@nixpkgs.nixlore.dev>
+In-Reply-To: <301791@nixpkgs.nixlore.dev>
+References: <301791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301887#issuecomment-2040299357
-X-GitHub-Login: Enter-tainer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301791
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No change in cargo.lock ?
-
-I copy it from latest cargo.lock. It looks like in recent versions, no new dependencies are added. So only the version number changes. Full history here: https://github.com/Enter-tainer/typstyle/commits/master/Cargo.lock
+Merged into master as 971cfcf9376af1298dce418aef3d7cdc1ac97da8.

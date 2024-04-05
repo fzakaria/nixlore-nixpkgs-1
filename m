@@ -1,22 +1,17 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parlatype: 4.0 -> 4.1
-Date: Fri, 05 Apr 2024 18:34:36 +0000
-Message-ID: <301848.rc1554119409@nixpkgs.nixlore.dev>
-In-Reply-To: <301848.rc1554112036@nixpkgs.nixlore.dev>
-References: <301848@nixpkgs.nixlore.dev> <301848.rc1554112036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wofi-emoji: update homepage
+Date: Fri, 05 Apr 2024 18:36:05 +0000
+Message-ID: <301900.r1983918368@nixpkgs.nixlore.dev>
+In-Reply-To: <301900@nixpkgs.nixlore.dev>
+References: <301900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301848#discussion_r1554119409
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301900#pullrequestreview-1983918368
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/parlatype/default.nix b/pkgs/applications/audio/parlatype/default.nix
-> @@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
->      gtk4
->      hicolor-icon-theme
->      isocodes
-> +    libadwaita
+Approved.
 
-It *is* in buildInputs though? :)
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

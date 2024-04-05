@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fx: 32.0.0 -> 34.0.0
-Date: Fri, 05 Apr 2024 04:20:50 +0000
-Message-ID: <296315.closed.1712290850@nixpkgs.nixlore.dev>
-In-Reply-To: <296315@nixpkgs.nixlore.dev>
-References: <296315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolvconf: add `::1` as local dns resolver
+Date: Fri, 05 Apr 2024 04:59:33 +0000
+Message-ID: <296159.c2038937906@nixpkgs.nixlore.dev>
+In-Reply-To: <296159@nixpkgs.nixlore.dev>
+References: <296159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296315
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296159#issuecomment-2038937906
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@nbdd0121 can you please weigh in on this?

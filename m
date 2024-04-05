@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gossip
-Date: Fri, 05 Apr 2024 15:02:50 +0000
-Message-ID: <299194.closed.1712329370@nixpkgs.nixlore.dev>
-In-Reply-To: <299194@nixpkgs.nixlore.dev>
-References: <299194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvc: 3.48.4 -> 3.49.0
+Date: Fri, 05 Apr 2024 17:21:26 +0000
+Message-ID: <299217.c2040294817@nixpkgs.nixlore.dev>
+In-Reply-To: <299217@nixpkgs.nixlore.dev>
+References: <299217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299194
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299217#issuecomment-2040294817
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #299472.

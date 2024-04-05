@@ -1,15 +1,15 @@
-From: "imadnyc" <imadnyc@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Warp terminal wayland
-Date: Fri, 05 Apr 2024 23:03:12 +0000
-Message-ID: <301902.c2040742810@nixpkgs.nixlore.dev>
-In-Reply-To: <301902@nixpkgs.nixlore.dev>
-References: <301902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-vsliveshare.vsliveshare: 1.0.5900 -> 1.0.5918
+Date: Fri, 05 Apr 2024 23:06:46 +0000
+Message-ID: <301921.c2040747841@nixpkgs.nixlore.dev>
+In-Reply-To: <301921@nixpkgs.nixlore.dev>
+References: <301921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301902#issuecomment-2040742810
-X-GitHub-Login: imadnyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301921#issuecomment-2040747841
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sick! I'll make the PR now.
+But let's first handle this PR. Before considering moving other extensions.

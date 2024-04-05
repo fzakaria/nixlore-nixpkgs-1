@@ -1,19 +1,25 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nuget-to-nix: Add support for nuget.config
-Date: Fri, 05 Apr 2024 17:03:37 +0000
-Message-ID: <296134.c2040271646@nixpkgs.nixlore.dev>
-In-Reply-To: <296134@nixpkgs.nixlore.dev>
-References: <296134@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2024 17:05:55 +0000
+Message-ID: <296134.rc1554013097@nixpkgs.nixlore.dev>
+In-Reply-To: <296134.rc1553960885@nixpkgs.nixlore.dev>
+References: <296134@nixpkgs.nixlore.dev> <296134.rc1553960885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296134#issuecomment-2040271646
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296134#discussion_r1554013097
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the latter will fail in middle
+> diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
+> @@ -62,28 +107,26 @@ for package in *; do
+>          continue
+>      fi
+>  
+> -    for source in "${remote_sources[@]}"; do
+> -      url="${base_addresses[$source]}$package/$version/$package.$version.nupkg"
+> -      if [[ "$source" == "$used_source" ]]; then
+> +    source=$(get_source_by_key "$package")
 
-That's hitting an error specific to your changed nuget-to-nix.  I'm curious what happens with the existing one.
-
-What I'd expect to happen is that .nupkg.metadata would contain a reference to `https://nuget.pkg.github.com/anpin/download`, and as long as no preceding sources have it, it should output that one.
+I think I know how to address this and hard-coded path

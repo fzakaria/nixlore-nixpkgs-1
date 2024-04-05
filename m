@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-servicebus: 7.12.0 -> 7.12.1
-Date: Fri, 05 Apr 2024 23:08:57 +0000
-Message-ID: <300029.merged.1712358537@nixpkgs.nixlore.dev>
-In-Reply-To: <300029@nixpkgs.nixlore.dev>
-References: <300029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos-dns: 0.1.2 -> 0.9.0
+Date: Fri, 05 Apr 2024 23:33:23 +0000
+Message-ID: <299900.merged.1712360003@nixpkgs.nixlore.dev>
+In-Reply-To: <299900@nixpkgs.nixlore.dev>
+References: <299900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299900
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85c32058de01c387489b817d1e1e6fdf5636dcf5.
+Merged into master as 6cbce2544df8b6729aa4c80615f318ddbe22e64c.

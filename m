@@ -1,19 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passt: init at 2023_11_10
-Date: Thu, 04 Apr 2024 18:24:34 +0000
-Message-ID: <265409.r1980818674@nixpkgs.nixlore.dev>
-In-Reply-To: <265409@nixpkgs.nixlore.dev>
-References: <265409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimagedenoise: 1.4.3 -> 2.2.2
+Date: Fri, 05 Apr 2024 17:07:36 +0000
+Message-ID: <265129.closed.1712336856@nixpkgs.nixlore.dev>
+In-Reply-To: <265129@nixpkgs.nixlore.dev>
+References: <265129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265409#pullrequestreview-1980818674
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265129
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM 🐯
-
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Closed without merging.

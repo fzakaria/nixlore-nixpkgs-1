@@ -1,27 +1,15 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-scripts: init at ${linuxHeaders.version}
-Date: Fri, 05 Apr 2024 13:25:29 +0000
-Message-ID: <301260.rc1553631891@nixpkgs.nixlore.dev>
-In-Reply-To: <301260.rc1553611095@nixpkgs.nixlore.dev>
-References: <301260@nixpkgs.nixlore.dev> <301260.rc1553611095@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ocamlPackages.eio_posix
+Date: Fri, 05 Apr 2024 14:01:19 +0000
+Message-ID: <301174.c2039888499@nixpkgs.nixlore.dev>
+In-Reply-To: <301174@nixpkgs.nixlore.dev>
+References: <301174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260#discussion_r1553631891
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301174#issuecomment-2039888499
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linux-scripts/package.nix b/pkgs/by-name/li/linux-scripts/package.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    xz
-> +    bzip2
-> +    lzop
-> +    lz4
-> +    zstd
-> +  ];
-> +in
-> +symlinkJoin {
-
-I'm not sure how nice the code now is. What do you think about the latest version?
+Can test later, but it looks like there is a workaround for this exact error at https://github.com/NixOS/nixpkgs/blob/15f378d47eed487f2ab11b03814ab7beecaee844/pkgs/tools/networking/nbd/default.nix#L51

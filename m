@@ -1,41 +1,22 @@
-From: "xiro-codes" <xiro-codes@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Warp terminal wayland
-Date: Fri, 05 Apr 2024 18:30:50 +0000
-Message-ID: <301902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parlatype: 4.0 -> 4.1
+Date: Fri, 05 Apr 2024 18:31:40 +0000
+Message-ID: <301848.rc1554112036@nixpkgs.nixlore.dev>
+In-Reply-To: <301848.patch.54819e05e418@nixpkgs.nixlore.dev>
+References: <301848@nixpkgs.nixlore.dev> <301848.patch.54819e05e418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301902
-X-GitHub-Login: xiro-codes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301848#discussion_r1554112036
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Warp Terminal requires LD_LIBRARY_PATH to contain wayland libs to allow wayland support
+> diff --git a/pkgs/applications/audio/parlatype/default.nix b/pkgs/applications/audio/parlatype/default.nix
+> @@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
+>      gtk4
+>      hicolor-icon-theme
+>      isocodes
+> +    libadwaita
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. set env variable WARP_ENABLE_WAYLAND 1
-2. launch
-
-how I got it to work
-https://app.warp.dev/block/piOjTikLERuFxOZjQ16DMW
-
-### Notify maintainers
-@emilytrau  @Enzime @imadnyc
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/301902
+This should be in `buildInputs`.

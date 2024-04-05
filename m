@@ -1,21 +1,21 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-changes: init at v0.0.61
-Date: Fri, 05 Apr 2024 14:03:17 +0000
-Message-ID: <299859.c2039892638@nixpkgs.nixlore.dev>
-In-Reply-To: <299859@nixpkgs.nixlore.dev>
-References: <299859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gossip: init at 0.9
+Date: Fri, 05 Apr 2024 14:07:51 +0000
+Message-ID: <299712.r1983308658@nixpkgs.nixlore.dev>
+In-Reply-To: <299712@nixpkgs.nixlore.dev>
+References: <299712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299859#issuecomment-2039892638
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299712#pullrequestreview-1983308658
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the link mentions doing
- ```
-  postFetch = ''
-    rm -rf $out/.git
-  '';
-  ```
-  that seems like the most straightforward ?
+Approved.
+
+> Please remove the ` on both sides of version number in the commit message.
+
+Requested change was addressed.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

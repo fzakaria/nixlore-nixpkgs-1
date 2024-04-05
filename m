@@ -1,51 +1,46 @@
 From: "Stefan Hertrampf" <stefan.hertrampf@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixos/test-driver: separate the subtest log call
-Date: Fri, 05 Apr 2024 08:57:50 +0000
-Message-ID: <301772.patch.0d015895debd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixos/test-driver: add junit-xml python package
+Date: Fri, 05 Apr 2024 08:57:51 +0000
+Message-ID: <301772.patch.c2c525f5bcf4@nixpkgs.nixlore.dev>
 In-Reply-To: <301772@nixpkgs.nixlore.dev>
 References: <301772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301772/commits/0d015895debd63b937f1b3ee10cb3a73aa180a8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301772/commits/c2c525f5bcf44918f43b00f8424c30b56f1ac73b
 X-GitHub-Login: hertrste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do not use the generic "nested" function but introduce a separate
-subtest log call. This will later allow us to track subtests and account
-logs to specific subtests.
 ---
- nixos/lib/test-driver/test_driver/driver.py | 2 +-
- nixos/lib/test-driver/test_driver/logger.py | 5 +++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ nixos/lib/test-driver/default.nix    | 1 +
+ nixos/lib/test-driver/pyproject.toml | 4 ++++
+ 2 files changed, 5 insertions(+)
 
-diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
-index f792c0459199..7dfbfdcf1c2a 100644
---- a/nixos/lib/test-driver/test_driver/driver.py
-+++ b/nixos/lib/test-driver/test_driver/driver.py
-@@ -99,7 +99,7 @@ class Driver:
+diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
+index 1acdaacc4e65..7e1d0ad70d7d 100644
+--- a/nixos/lib/test-driver/default.nix
++++ b/nixos/lib/test-driver/default.nix
+@@ -24,6 +24,7 @@ python3Packages.buildPythonApplication {
+     coreutils
+     netpbm
+     python3Packages.colorama
++    python3Packages.junit-xml
+     python3Packages.ptpython
+     qemu_pkg
+     socat
+diff --git a/nixos/lib/test-driver/pyproject.toml b/nixos/lib/test-driver/pyproject.toml
+index 17b7130a4bad..9d9ff7c0a97b 100644
+--- a/nixos/lib/test-driver/pyproject.toml
++++ b/nixos/lib/test-driver/pyproject.toml
+@@ -31,6 +31,10 @@ ignore_missing_imports = true
+ module = "ptpython.*"
+ ignore_missing_imports = true
  
-     def subtest(self, name: str) -> Iterator[None]:
-         """Group logs under a given test name"""
--        with rootlog.nested("subtest: " + name):
-+        with rootlog.subtest(name):
-             try:
-                 yield
-                 return True
-diff --git a/nixos/lib/test-driver/test_driver/logger.py b/nixos/lib/test-driver/test_driver/logger.py
-index 0b0623bddfa1..1b802f992f64 100644
---- a/nixos/lib/test-driver/test_driver/logger.py
-+++ b/nixos/lib/test-driver/test_driver/logger.py
-@@ -79,6 +79,11 @@ class Logger:
-         except Empty:
-             pass
- 
-+    @contextmanager
-+    def subtest(self, name: str, attributes: Dict[str, str] = {}) -> Iterator[None]:
-+        with self.nested("subtest: " + name, attributes):
-+            yield
++[[tool.mypy.overrides]]
++module = "junit_xml.*"
++ignore_missing_imports = true
 +
-     @contextmanager
-     def nested(self, message: str, attributes: Dict[str, str] = {}) -> Iterator[None]:
-         self._eprint(
+ [tool.black]
+ line-length = 88
+ target-version = ['py39']

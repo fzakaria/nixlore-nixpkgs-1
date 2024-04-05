@@ -1,55 +1,39 @@
-From: "ashuramaruzxc" <ashuramaruzxc@users.noreply.github.com>
+From: "ashuramaruzxc" <ashuramaru@tenjin-dk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
-Date: Fri, 05 Apr 2024 13:40:01 +0000
-Message-ID: <301845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ashuramaruzxc
+Date: Fri, 05 Apr 2024 13:40:02 +0000
+Message-ID: <301845.patch.79fdb02ada90@nixpkgs.nixlore.dev>
+In-Reply-To: <301845@nixpkgs.nixlore.dev>
+References: <301845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845/commits/79fdb02ada90f68dc7c16537e19825418ac62a49
 X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add package with a [wrapper script](https://github.com/tactikauan/thcrap-steam-proton-wrapper) for running Touhou games under steam proton with:
-[thcrap patch](https://github.com/thpatch/thcrap) (English localization, QOL and etc),
-[thprac](https://github.com/touhouworldcup/thprac) (Practice tool),
-vsync patch.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-```
-1 package built:
-thcrap-steam-proton-wrapper
-```
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301845
-base-commit: f7638fc0a00244711bfa173b363e2701a2f446a1
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6903a1e2581f..cfede0a0e611 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1758,6 +1758,16 @@
+     githubId = 11037075;
+     name = "Ashley Hooper";
+   };
++  ashuramaruzxc = {
++    email = "ashuramaru@tenjin-dk.com";
++    matrix = "@tenjin:mozilla.org";
++    github = "ashuramaruzxc";
++    githubId = 72100551;
++    name = "Mariia Holovata";
++    keys = [{
++      fingerprint = "409D 201E 9450 8732 A49E  D0FC 6BDA F874 0068 08DF";
++    }];
++  };
+   ashvith-shetty = {
+     github = "Ashvith10";
+     githubId = 113123021;

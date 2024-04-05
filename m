@@ -1,40 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.b2sdk: 1.33.0 -> 2.0.0
-Date: Fri, 05 Apr 2024 18:02:36 +0000
-Message-ID: <301896.patch.5ab66e0a24a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] backblaze-b2: 3.17.0 -> 3.18.0
+Date: Fri, 05 Apr 2024 18:02:37 +0000
+Message-ID: <301896.patch.52a69d191fa5@nixpkgs.nixlore.dev>
 In-Reply-To: <301896@nixpkgs.nixlore.dev>
 References: <301896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301896/commits/5ab66e0a24a38c327a2a5a6eb0a238644f2c3317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301896/commits/52a69d191fa5e2d5ea8ec4fa97874ecf0a321995
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/b2sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/Backblaze/B2_Command_Line_Tool/compare/refs/tags/v3.17.0...v3.18.0
 
-diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index d78a2b57a934..acf03d7fb1a8 100644
---- a/pkgs/development/python-modules/b2sdk/default.nix
-+++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -20,7 +20,7 @@
+Changelog: https://github.com/Backblaze/B2_Command_Line_Tool/blob/v3.18.0/CHANGELOG.md
+---
+ .../tools/backblaze-b2/default.nix            | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/backblaze-b2/default.nix b/pkgs/development/tools/backblaze-b2/default.nix
+index 1fd6333a3d50..fadd6a2d4f76 100644
+--- a/pkgs/development/tools/backblaze-b2/default.nix
++++ b/pkgs/development/tools/backblaze-b2/default.nix
+@@ -10,23 +10,25 @@
  
- buildPythonPackage rec {
-   pname = "b2sdk";
--  version = "1.33.0";
-+  version = "2.0.0";
-   pyproject = true;
+ python3Packages.buildPythonApplication rec {
+   pname = "backblaze-b2";
+-  version = "3.17.0";
+-  format = "pyproject";
++  version = "3.18.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "Backblaze";
-     repo = "b2-sdk-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-eMFgsjEb0DMTLqG+8IZru1dEAuKZW4dEszrznZxR+mc=";
-+    hash = "sha256-0/UC4O19oO8SpboiPIhvkWBA8XHpc279fl377MooK54=";
+     repo = "B2_Command_Line_Tool";
+-    rev = "v${version}";
+-    hash = "sha256-Xj7RNe6XM2atijhVasILWRdTzu6xuKBzMllM1z1mFLY=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-1UXByc3jjp8GN7+aI2GBohJ0DFxgp604QOsXp5GaL4Q=";
    };
  
    nativeBuildInputs = [
+     installShellFiles
+-  ] ++ (with python3Packages; [
++  ];
++
++  build-system = with python3Packages; [
+     pdm-backend
+-  ]);
++  ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
+     argcomplete
+     arrow
+     b2sdk
+@@ -53,10 +55,9 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   disabledTestPaths = [
+-    # requires network
++    # Test requires network
+     "test/integration/test_b2_command_line.py"
+     "test/integration/test_tqdm_closer.py"
+-
+     # it's hard to make it work on nix
+     "test/integration/test_autocomplete.py"
+     "test/unit/test_console_tool.py"
+@@ -64,6 +65,13 @@ python3Packages.buildPythonApplication rec {
+     "test/unit/_cli/test_autocomplete_cache.py"
+   ];
+ 
++  disabledTests = [
++    # Autocomplete is not successful in a sandbox
++    "test_autocomplete_installer"
++    "test_help"
++    "test_install_autocomplete"
++  ];
++
+   postInstall = lib.optionalString (execName != "b2") ''
+     mv "$out/bin/b2" "$out/bin/${execName}"
+   ''
+@@ -86,10 +94,10 @@ python3Packages.buildPythonApplication rec {
+ 
+   meta = with lib; {
+     description = "Command-line tool for accessing the Backblaze B2 storage service";
+-    mainProgram = "backblaze-b2";
+     homepage = "https://github.com/Backblaze/B2_Command_Line_Tool";
+     changelog = "https://github.com/Backblaze/B2_Command_Line_Tool/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ hrdinka tomhoule ];
++    mainProgram = "backblaze-b2";
+   };
+ }

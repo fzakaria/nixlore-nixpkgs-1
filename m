@@ -1,17 +1,22 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace wrapGAppsHook with wrapGAppsHook4 for gtk4 apps
-Date: Fri, 05 Apr 2024 15:03:02 +0000
-Message-ID: <301865.c2040035359@nixpkgs.nixlore.dev>
-In-Reply-To: <301865@nixpkgs.nixlore.dev>
-References: <301865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] incus: 0.7.0 -> 6.0.0, add lts
+Date: Fri, 05 Apr 2024 15:03:29 +0000
+Message-ID: <301712.rc1553821959@nixpkgs.nixlore.dev>
+In-Reply-To: <301712.rc1553760541@nixpkgs.nixlore.dev>
+References: <301712@nixpkgs.nixlore.dev> <301712.rc1553760541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301865#issuecomment-2040035359
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301712#discussion_r1553821959
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gnome.gnome-sound-recorder
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -109,7 +109,7 @@ in
+>          {command}`incus` command line tool, among others.
+>        '';
+>  
+> -      package = lib.mkPackageOption pkgs "incus" { };
 
-I imagine this needs either `gnome.post_install()` or `gtk-update-icon-cache` → `gtk4-update-icon-cache` :upside_down_face:
+This PR is also upgrading the non-lts to the same version as the lts, so I don't think it matters?

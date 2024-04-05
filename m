@@ -1,54 +1,25 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] authelia: 4.37.5 -> 4.38.9
-Date: Thu, 04 Apr 2024 21:17:19 +0000
-Message-ID: <299309.c2038240493@nixpkgs.nixlore.dev>
-In-Reply-To: <299309@nixpkgs.nixlore.dev>
-References: <299309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsun: init at 5.0.12
+Date: Fri, 05 Apr 2024 02:47:41 +0000
+Message-ID: <299451.rc1552707517@nixpkgs.nixlore.dev>
+In-Reply-To: <299451.patch.6805bd7bb0f1@nixpkgs.nixlore.dev>
+References: <299451@nixpkgs.nixlore.dev> <299451.patch.6805bd7bb0f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299309#issuecomment-2038240493
-X-GitHub-Login: nicomem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299451#discussion_r1552707517
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gave a try at updating the module (I do not have much experience on that), and have currently the following to still have the host+port settings working but transformed into the address (for backwards compatibility):
-```nix
-# In autheliaOpts, remove server.host & server.port and add server.address
+> diff --git a/pkgs/by-name/up/upsun/package.nix b/pkgs/by-name/up/upsun/package.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenvNoCC, lib, fetchurl }:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "upsun";
+> +  version = "5.0.12";
+> +
+> +src = {
 
-imports =
-    # settings.server.address should be set instead of host + port
-    (map
-      (name:
-        let
-          serverConfigPath = [ "services" "authelia" "instances" name "settings" "server" ];
-          hostConfigPath = serverConfigPath ++ [ "host" ];
-          portConfigPath = serverConfigPath ++ [ "port" ];
-          addressConfigPath = serverConfigPath ++ [ "address" ];
-        in
-        lib.mkMergedOptionModule
-          [
-            hostConfigPath
-            portConfigPath
-          ]
-          addressConfigPath
-          (config:
-            let
-              host = lib.attrByPath hostConfigPath "" config;
-              port = lib.attrByPath portConfigPath 9091 config;
-            in
-            "tcp://${host}:${port}/"
-          )
-      )
-      (lib.attrNames cfg.instances));
-```
-However, this has two problems:
-- nix encounters an infinite recursion at the `map (...) (lib.attrNames cfg.instances)`
-- And if I test with a single instance name, I get the following error:
-  ```
-  The option `services.authelia.instances' in module `<...>/security/authelia.nix' would be a parent of the following options, but its type `attribute set of (submodule)' does not support nested options.
-        - option(s) with prefix `services.authelia.instances.main' in module `<...>/security/authelia.nix'
-  ```
-  Which I assume is due to `mkMergedOptionModule` trying to define the old options but clashes with the usage of `type = types.submodule { ... }` which defines a specific attribute set
-
-If someone has any idea on how to fix this or a better way of doing things, feel free to share your thoughts.
+Please indent these lines

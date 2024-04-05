@@ -1,15 +1,15 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vsliveshare.vsliveshare: 1.0.5900 -> 1.0.5918
-Date: Fri, 05 Apr 2024 21:43:57 +0000
-Message-ID: <301921.c2040668882@nixpkgs.nixlore.dev>
-In-Reply-To: <301921@nixpkgs.nixlore.dev>
-References: <301921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.requirements-parser: 0.7.0 -> 0.9.0
+Date: Fri, 05 Apr 2024 21:44:04 +0000
+Message-ID: <301718.merged.1712353444@nixpkgs.nixlore.dev>
+In-Reply-To: <301718@nixpkgs.nixlore.dev>
+References: <301718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301921#issuecomment-2040668882
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301718
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `mktplcRef` change is now in #301936.
+Merged into master as 13cbab176c4f3cdf3b9783e5563589d1e7b6edf5.

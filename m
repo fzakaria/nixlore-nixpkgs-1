@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] guitarix: 0.44.1 -> 0.46.0
-Date: Fri, 05 Apr 2024 17:05:41 +0000
-Message-ID: <300108.r1983735000@nixpkgs.nixlore.dev>
-In-Reply-To: <300108@nixpkgs.nixlore.dev>
-References: <300108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima: 0.20.2 -> 0.21.0
+Date: Fri, 05 Apr 2024 17:05:44 +0000
+Message-ID: <300269.merged.1712336744@nixpkgs.nixlore.dev>
+In-Reply-To: <300269@nixpkgs.nixlore.dev>
+References: <300269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300108#pullrequestreview-1983735000
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300269
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 4e317d53e6d54ef7a3738310970bae286267ef9d.

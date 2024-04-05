@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sof-firmware: 2023.12.1 -> 2024.03
-Date: Fri, 05 Apr 2024 06:23:14 +0000
-Message-ID: <301101.c2039035289@nixpkgs.nixlore.dev>
-In-Reply-To: <301101@nixpkgs.nixlore.dev>
-References: <301101@nixpkgs.nixlore.dev>
+Subject: Re: firefox does not use dbus notifications under wayland
+Date: Fri, 05 Apr 2024 06:54:47 +0000
+Message-ID: <301362.c2039085241@nixpkgs.nixlore.dev>
+In-Reply-To: <301362@nixpkgs.nixlore.dev>
+References: <301362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301101#issuecomment-2039035289
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301362#issuecomment-2039085241
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix?: https://github.com/NixOS/nixpkgs/pull/301737
+anyways, none of that is required, all you need to do is put `exec mako` in your sway config (i also did `ln -s --no-dereference $PWD/.nix-profile/share/dbus-1 .local/share/dbus-1`, but i doubt that is required or even does anything)

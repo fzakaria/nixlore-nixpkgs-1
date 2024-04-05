@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "xonsh: set dontWrapPythonPrograms"
-Date: Fri, 05 Apr 2024 09:25:26 +0000
-Message-ID: <301449.r1982455921@nixpkgs.nixlore.dev>
-In-Reply-To: <301449@nixpkgs.nixlore.dev>
-References: <301449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next-23.11 iteration 7 - 2024-04-04
+Date: Fri, 05 Apr 2024 09:34:23 +0000
+Message-ID: <301438.c2039333510@nixpkgs.nixlore.dev>
+In-Reply-To: <301438@nixpkgs.nixlore.dev>
+References: <301438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301449#pullrequestreview-1982455921
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301438#issuecomment-2039333510
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fix is needed. Seeing as you were the one removing the wrapping, i see no issue with you putting it back. But eventually xonsh-unwrapped should be available by itself and maybe less hacky too...
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Ah, thanks, indeed.  I picked that patch, so it builds at least.  You (anyone) could consider whether the security fixes need addressing, but that's mostly an independent thing.

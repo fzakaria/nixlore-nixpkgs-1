@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bluetooth is broken after update
-Date: Fri, 05 Apr 2024 23:18:54 +0000
-Message-ID: <300737.c2040756292@nixpkgs.nixlore.dev>
-In-Reply-To: <300737@nixpkgs.nixlore.dev>
-References: <300737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rover: 0.22.0 -> 0.23.0
+Date: Fri, 05 Apr 2024 23:28:21 +0000
+Message-ID: <300625.merged.1712359701@nixpkgs.nixlore.dev>
+In-Reply-To: <300625@nixpkgs.nixlore.dev>
+References: <300625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300737#issuecomment-2040756292
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300625
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/bluetooth-service-is-always-inactive-dead/42811/3
+Merged into master as 8c19cc7d883aa689064dfa122aea1f40c1399030.

@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] prismlauncher: add jdk21 to wrapper
-Date: Fri, 05 Apr 2024 07:37:16 +0000
-Message-ID: <301756.patch.c9f15bd94a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] prismlauncher: add vulkan-loader
+Date: Fri, 05 Apr 2024 07:37:17 +0000
+Message-ID: <301756.patch.ca0d3fe0d64d@nixpkgs.nixlore.dev>
 In-Reply-To: <301756@nixpkgs.nixlore.dev>
 References: <301756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301756/commits/c9f15bd94a2898767fe1c520361deb612d96a03c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301756/commits/ca0d3fe0d64da32cbb1b13905bb5a82dc59ffb9f
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/games/prismlauncher/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/games/prismlauncher/wrapper.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/games/prismlauncher/wrapper.nix b/pkgs/games/prismlauncher/wrapper.nix
-index dafe7276af88..32c00c63bda5 100644
+index 32c00c63bda5..d91b2731135e 100644
 --- a/pkgs/games/prismlauncher/wrapper.nix
 +++ b/pkgs/games/prismlauncher/wrapper.nix
-@@ -18,6 +18,7 @@
- , openal
- , jdk8
- , jdk17
-+, jdk21
- , gamemode
- , flite
+@@ -24,6 +24,7 @@
  , mesa-demos
-@@ -39,7 +40,7 @@
-   # itself can take slightly longer to start
- , withWaylandGLFW ? false
+ , pciutils
+ , udev
++, vulkan-loader
+ , libusb1
  
--, jdks ? [ jdk17 jdk8 ]
-+, jdks ? [ jdk21 jdk17 jdk8 ]
- , additionalLibs ? [ ]
- , additionalPrograms ? [ ]
- }:
+ , msaClientID ? null
+@@ -100,6 +101,7 @@ symlinkJoin {
+         glfw
+         openal
+         stdenv.cc.cc.lib
++        vulkan-loader # VulkanMod's lwjgl
+ 
+         # oshi
+         udev

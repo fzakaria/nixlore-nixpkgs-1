@@ -1,21 +1,55 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Automatic `finalAttrs` pattern migration
-Date: Fri, 05 Apr 2024 10:26:16 +0000
-Message-ID: <293452.c2039440384@nixpkgs.nixlore.dev>
-In-Reply-To: <293452@nixpkgs.nixlore.dev>
-References: <293452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pylint: 3.0.3 -> 3.1.0
+Date: Fri, 05 Apr 2024 11:00:34 +0000
+Message-ID: <293087.c2039510338@nixpkgs.nixlore.dev>
+In-Reply-To: <293087@nixpkgs.nixlore.dev>
+References: <293087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293452#issuecomment-2039440384
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293087#issuecomment-2039510338
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ShamrockLee also note that nix flakes seem to have implemented some kind of workaround for this, as i haven't seen this problem occur there.
+This upgrade broke the build on aarch64-darwin: https://hydra.nixos.org/build/253881018
+```
+=================================== FAILURES ===================================
+______________________ test_package[file_names1-<lambda>] ______________________
+[gw0] darwin -- Python 3.11.8 /nix/store/c05vbvkjxarxkws9zkwrcwrzlsx9nd68-python3-3.11.8/bin/python3.11
 
-@lolbinarycat I haven't dug deep into the C++ implementation of flake inside Nix, but since `flake.lock` includes the input specifications (including revision specification) as `nodes.<input>.original`, it's quite easy for compare such specifications between `flake.nix` and `flake.lock`, and re-fetch upon mismatch.
+finalize_linter = Checker 'main' (responsible for 'F0001', 'F0002', 'F0010', 'F0011', 'I0001', 'I0010', 'I0011', 'I0013', 'I0020', 'I0021', 'I0022', 'E0001', 'E0011', 'W0012', 'R0022', 'E0013', 'E0014', 'E0015')
+file_names = ['precedence_test']
+check = <function Equals.<locals>.<lambda> at 0x106c54360>
 
-At Nix level, they can see the original store derivation (`/nix/store/*.drv`). and have space to decide if they would like to re-realize the `outPath`s or just reuse them, after the ovewriting the store derivation. The latter is the current implementation. The former serves as a universal solution to the FOD re-fetching issues, but making the "original store path" a factor to determine the realization approach inevitably complicates the realization behavior and make Nix realization more "stateful".
+    @pytest.mark.parametrize(
+        "file_names, check",
+        [
+            (["package.__init__"], Equals("")),
+            (["precedence_test"], Equals("")),
+            (["import_package_subpackage_module"], Equals("")),
+            (["pylint.checkers.__init__"], lambda x: "__path__" not in x),
+            ([join(REGR_DATA, "classdoc_usage.py")], Equals("")),
+            ([join(REGR_DATA, "module_global.py")], Equals("")),
+            ([join(REGR_DATA, "decimal_inference.py")], Equals("")),
+            ([join(REGR_DATA, "absimp", "string.py")], Equals("")),
+            ([join(REGR_DATA, "bad_package")], lambda x: "Unused import missing" in x),
+        ],
+    )
+    def test_package(
+        finalize_linter: PyLinter, file_names: list[str], check: Callable[[str], bool]
+    ) -> None:
+        finalize_linter.check(file_names)
+        finalize_linter.reporter = cast(  # Due to fixture
+            testutils.GenericTestReporter, finalize_linter.reporter
+        )
+        got = finalize_linter.reporter.finalize().strip()
+>       assert check(got)
+E       assert False
+E        +  where False = <function Equals.<locals>.<lambda> at 0x106c54360>("E: 21: Module 'package.AudioTime' has no 'DECIMAL' member")
 
-At Nixpkgs level, all we have is the current specification, nothing else. All we could use to invalidate previous store paths are new store paths. As the `drvPath` of a FOD is determined by both `name` and `outputHash` and that the `outputHash` is specified by the user, our best bet is to code the revision into the `name` attribute. That's what #294068 and NixOS/rfcs#171 is about. (The review process of #294068 is paused in favour of NixOS/rfcs#171.)
+tests/test_regr.py:77: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_regr.py::test_package[file_names1-<lambda>] - assert False
+============ 1 failed, 954 passed, 251 skipped, 5 xfailed in 23.70s ============
+```

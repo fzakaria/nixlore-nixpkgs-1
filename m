@@ -1,15 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox does not use dbus notifications under wayland
-Date: Fri, 05 Apr 2024 06:22:38 +0000
-Message-ID: <301362.c2039034590@nixpkgs.nixlore.dev>
-In-Reply-To: <301362@nixpkgs.nixlore.dev>
-References: <301362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 2023.12.1 -> 2024.03
+Date: Fri, 05 Apr 2024 06:23:14 +0000
+Message-ID: <301101.c2039035289@nixpkgs.nixlore.dev>
+In-Reply-To: <301101@nixpkgs.nixlore.dev>
+References: <301101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301362#issuecomment-2039034590
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301101#issuecomment-2039035289
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mako also seems to provide a dbus service already
+Fix?: https://github.com/NixOS/nixpkgs/pull/301737

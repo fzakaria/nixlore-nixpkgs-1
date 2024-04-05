@@ -1,19 +1,15 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking Issue] Hardware enablement policies in nixpkgs
-Date: Fri, 05 Apr 2024 02:00:50 +0000
-Message-ID: <301541.c2038625812@nixpkgs.nixlore.dev>
-In-Reply-To: <301541@nixpkgs.nixlore.dev>
-References: <301541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnetCorePackages.dotnet_9.vmr: 9.0.0-preview.1 -> 9.0.0-preview.2
+Date: Fri, 05 Apr 2024 02:05:51 +0000
+Message-ID: <301546.c2038629200@nixpkgs.nixlore.dev>
+In-Reply-To: <301546@nixpkgs.nixlore.dev>
+References: <301546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301541#issuecomment-2038625812
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301546#issuecomment-2038629200
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally didn't want to enable everything suggested in [nixos-hardware/](https://github.com/NixOS/nixos-hardware/) automatically. Instead I went through all the options manually and copied the ones I wanted.
-
-An idea I wanted to explore was to automatically generate the merged configuration from all files for the particular hardware I'm interested in so I didn't have to follow all the includes. 
-
-Maybe we can apply that here as the first step: Automatically deploy a website based on the repo where all suggested configuration for each hardware profile will be available to the users with search.  `nixos-generate-config` can then have a comment at the end linking to this website saying: "search for your hardware here for more relevant config options".
+I'm just in the process of testing on darwin.  It's more broken there than I had hoped, so I've marked it as draft for now.

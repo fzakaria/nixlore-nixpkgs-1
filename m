@@ -1,31 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] python312Packages.mypy-boto3-lambda: 1.34.58 -> 1.34.77
+Subject: [PATCH 1/3] python312Packages.snowflake-connector-python: 3.7.1 -> 3.8.0
 Date: Fri, 05 Apr 2024 07:20:46 +0000
-Message-ID: <301748.patch.8665d9702d58@nixpkgs.nixlore.dev>
-In-Reply-To: <301748@nixpkgs.nixlore.dev>
-References: <301748@nixpkgs.nixlore.dev>
+Message-ID: <301749.patch.c15c6ddb1034@nixpkgs.nixlore.dev>
+In-Reply-To: <301749@nixpkgs.nixlore.dev>
+References: <301749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301748/commits/8665d9702d58c165d49739a310c55e9d761ffcc5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301749/commits/c15c6ddb103475de90e10cfc31975320f2a25859
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/snowflake-connector-python/default.nix     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 137651ec5a27..4a65fd061127 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -419,7 +419,7 @@ rec {
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index 085c21bfb59b..1cab79f2f0de 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -27,14 +27,14 @@
  
-   mypy-boto3-lakeformation = buildMypyBoto3Package "lakeformation" "1.34.7" "sha256-/IPOF44ohg59XX+lmMbx8WsaHFpBaMH440Wm5jgrKD4=";
+ buildPythonPackage rec {
+   pname = "snowflake-connector-python";
+-  version = "3.7.1";
++  version = "3.8.0";
+   format = "pyproject";
  
--  mypy-boto3-lambda = buildMypyBoto3Package "lambda" "1.34.58" "sha256-kDgix0vRs0dI6y1y6rDxMvvDs5LIBBqo/k2VUqRLDGU=";
-+  mypy-boto3-lambda = buildMypyBoto3Package "lambda" "1.34.77" "sha256-e4HSpWBPtZLpL+CyhOzSWd4HFwM2CjO3HJtU30bYHJw=";
+   disabled = pythonOlder "3.7";
  
-   mypy-boto3-lex-models = buildMypyBoto3Package "lex-models" "1.34.0" "sha256-LkD3CCjJYGwlSYRP0meJUCEdVSGGdSRrL9uBtimX4GU=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-3GmC9lOGDt7xYUowR6FrywfiJ3Xm4JCAi79PdinEGR0=";
++    hash = "sha256-tbXoXQK0NIofLWxn30gpqjOHlnsBM9K3+jHRkNBgnDE=";
+   };
  
+   # snowflake-connector-python requires arrow 10.0.1, which we don't have in

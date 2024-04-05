@@ -1,19 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add meta.repository (fixed)
-Date: Thu, 04 Apr 2024 21:45:39 +0000
-Message-ID: <300313.c2038288337@nixpkgs.nixlore.dev>
-In-Reply-To: <300313@nixpkgs.nixlore.dev>
-References: <300313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
+Date: Fri, 05 Apr 2024 00:27:10 +0000
+Message-ID: <300402.c2038493195@nixpkgs.nixlore.dev>
+In-Reply-To: <300402@nixpkgs.nixlore.dev>
+References: <300402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313#issuecomment-2038288337
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#issuecomment-2038493195
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Cooperate and build consensus
-
-the current PR is an amalgamation of code written by at least three different people, using feedback provided by several others.  if that's not cooperation, i don't know what is.
-
-additionally, i'm not sure how to cooperate with someone when their only feedback is "don't do this".
+Hrm, I'll look into it. I'm noticing some other jank but strace and ltrace couldn't pin it down.

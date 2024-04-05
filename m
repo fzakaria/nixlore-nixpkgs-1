@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mobsenpai" <mobsenpai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_libre.kvdo: 8.2.1.6 -> 8.2.3.3
-Date: Fri, 05 Apr 2024 18:54:00 +0000
-Message-ID: <301906.patch.3a6c2569223a@nixpkgs.nixlore.dev>
-In-Reply-To: <301906@nixpkgs.nixlore.dev>
-References: <301906@nixpkgs.nixlore.dev>
+Subject: [wofi-emoji] line 5: wtype: command not found
+Date: Fri, 05 Apr 2024 18:58:16 +0000
+Message-ID: <301907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301906/commits/3a6c2569223a2feff6ec987ef169504cd850ec26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301907
+X-GitHub-Login: mobsenpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kvdo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It seems that the `wofi-emoji` package does not work without the `wtype` package installed, even if `wl-clipboard` is already installed. It would be helpful if `wtype` was a dependency that gets installed with the `wofi-emoji` package, to avoid this issue for other users.
 
-diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
-index e2390b68a5ca..3258295be58a 100644
---- a/pkgs/os-specific/linux/kvdo/default.nix
-+++ b/pkgs/os-specific/linux/kvdo/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   inherit (vdo);
-   pname = "kvdo";
--  version = "8.2.1.6"; # bump this version with vdo
-+  version = "8.2.3.3"; # bump this version with vdo
- 
-   src = fetchFromGitHub {
-     owner = "dm-vdo";
-     repo = "kvdo";
-     rev = version;
--    hash = "sha256-S5r2Rgx5pWk4IsdIwmfZkuGL/oEQ3prquyVqxjR3cO0=";
-+    hash = "sha256-y7uVgWFV6uWRoRqfiu0arG9731mgWijXjcp9KSaZ5X0=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+Could we consider making `wtype` a dependency for `wofi-emoji`? This would ensure that users have all the necessary components to use the package without encountering any issues.
+
+Thank you for your attention to this matter.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301907

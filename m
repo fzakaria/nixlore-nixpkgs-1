@@ -1,56 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pynobo: format with nixfmt
-Date: Fri, 05 Apr 2024 21:28:05 +0000
-Message-ID: <301932.patch.beb14048944b@nixpkgs.nixlore.dev>
-In-Reply-To: <301932@nixpkgs.nixlore.dev>
-References: <301932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] incus: 0.7.0 -> 6.0.0, add lts
+Date: Fri, 05 Apr 2024 21:29:46 +0000
+Message-ID: <301712.rc1554323444@nixpkgs.nixlore.dev>
+In-Reply-To: <301712.rc1553760541@nixpkgs.nixlore.dev>
+References: <301712@nixpkgs.nixlore.dev> <301712.rc1553760541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301932/commits/beb14048944b089bd0db7f4e09890f1b59cad550
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301712#discussion_r1554323444
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pynobo/default.nix         | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -109,7 +109,7 @@ in
+>          {command}`incus` command line tool, among others.
+>        '';
+>  
+> -      package = lib.mkPackageOption pkgs "incus" { };
 
-diff --git a/pkgs/development/python-modules/pynobo/default.nix b/pkgs/development/python-modules/pynobo/default.nix
-index 7b05604b6f57..462d5c6cf71c 100644
---- a/pkgs/development/python-modules/pynobo/default.nix
-+++ b/pkgs/development/python-modules/pynobo/default.nix
-@@ -1,8 +1,9 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--, setuptools
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -19,16 +20,12 @@ buildPythonPackage rec {
-     hash = "sha256-OSgpT9CLkfnv1BLAJApZUs3vMc1WE2eG7ZrinCLy/0U=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "pynobo"
--  ];
-+  pythonImportsCheck = [ "pynobo" ];
- 
-   meta = with lib; {
-     description = "Python TCP/IP interface for Nobo Hub/Nobo Energy Control devices";
+we could also add a warning asking users to pick a default when migrating from 23.11?

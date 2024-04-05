@@ -1,13 +1,13 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-scripts: init at ${linuxHeaders.version}
-Date: Fri, 05 Apr 2024 13:09:12 +0000
-Message-ID: <301260.rc1553606918@nixpkgs.nixlore.dev>
-In-Reply-To: <301260.patch.185f7b4b15cc@nixpkgs.nixlore.dev>
-References: <301260@nixpkgs.nixlore.dev> <301260.patch.185f7b4b15cc@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2024 13:11:59 +0000
+Message-ID: <301260.rc1553610570@nixpkgs.nixlore.dev>
+In-Reply-To: <301260.rc1553606918@nixpkgs.nixlore.dev>
+References: <301260@nixpkgs.nixlore.dev> <301260.rc1553606918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260#discussion_r1553606918
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260#discussion_r1553610570
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # versionized is not very important.
 > +  inherit (linuxHeaders) src version;
 
-not sure if I should remove the version
+Why wouldn't we want to communicate what kernel version the scripts are from?

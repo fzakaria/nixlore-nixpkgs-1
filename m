@@ -1,44 +1,31 @@
 From: "Kamilla Ova" <me@kamillaova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] algol68g: fix broken links
-Date: Fri, 05 Apr 2024 15:51:38 +0000
-Message-ID: <301873.patch.086250405a8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apache-flex-sdk: fix broken links
+Date: Fri, 05 Apr 2024 15:51:39 +0000
+Message-ID: <301873.patch.6d5cb40d453f@nixpkgs.nixlore.dev>
 In-Reply-To: <301873@nixpkgs.nixlore.dev>
 References: <301873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301873/commits/086250405a8f1249abb1f22a738340fcbeb81a62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301873/commits/6d5cb40d453ff20e14daa68853680c6f687ad690
 X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/algol68g/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/apache-flex-sdk/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/al/algol68g/package.nix b/pkgs/by-name/al/algol68g/package.nix
-index 1622952b3ce5..ec73c60ac588 100644
---- a/pkgs/by-name/al/algol68g/package.nix
-+++ b/pkgs/by-name/al/algol68g/package.nix
-@@ -17,7 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
-   version = "3.4.2";
- 
-   src = fetchurl {
--    url = "https://jmvdveer.home.xs4all.nl/algol68g-${finalAttrs.version}.tar.gz";
-+    # Note: the original source (https://jmvdveer.home.xs4all.nl/algol68g-VERSION.tar.gz)
-+    # doesn't keep outdated versions of the source code
-+    url = "https://archive.org/download/algol68g-${finalAttrs.version}/algol68g-${finalAttrs.version}.tar.gz";
-     hash = "sha256-hKiRMU98sZhGgHhjgtwUNSIv2iPgb4T+dgYw58IGK8Q=";
+diff --git a/pkgs/development/compilers/apache-flex-sdk/default.nix b/pkgs/development/compilers/apache-flex-sdk/default.nix
+index 527b800551eb..09a99eaf0459 100644
+--- a/pkgs/development/compilers/apache-flex-sdk/default.nix
++++ b/pkgs/development/compilers/apache-flex-sdk/default.nix
+@@ -3,7 +3,7 @@
+ let
+   playerglobal_ver = "27.0";
+   playerglobal = fetchurl {
+-    url = "https://fpdownload.macromedia.com/get/flashplayer/updaters/27/playerglobal27_0.swc";
++    url = "https://archive.org/download/playerglobal27_0.swc/playerglobal27_0.swc";
+     sha256 = "0qw2bgls8qsmp80j8vpd4c7s0c8anlrk0ac8z42w89bajcdbwk2f";
    };
- 
-@@ -41,7 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postInstall = let
-     pdfdoc = fetchurl {
--      url = "https://jmvdveer.home.xs4all.nl/learning-algol-68-genie.pdf";
-+      # Note: the original source (https://jmvdveer.home.xs4all.nl/learning-algol-68-genie.pdf)
-+      # doesn't have a stable link to documentation
-+      url = "https://archive.org/download/algol68g-${finalAttrs.version}/learning-algol-68-genie.pdf";
-       hash = "sha256-QCwn1e/lVfTYTeolCFErvfMhvwCgsBnASqq2K+NYmlU=";
-     };
-   in lib.optionalString withPDFDoc
+ in stdenv.mkDerivation rec {

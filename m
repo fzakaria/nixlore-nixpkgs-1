@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-nix: fix the bug of wrong url in the generated nix file when base url does not have trailing slash
-Date: Fri, 05 Apr 2024 04:31:00 +0000
-Message-ID: <295812.merged.1712291460@nixpkgs.nixlore.dev>
-In-Reply-To: <295812@nixpkgs.nixlore.dev>
-References: <295812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.base64io: 1.0.3 -> 1.0.3-unstable-2023-10-30
+Date: Fri, 05 Apr 2024 12:01:03 +0000
+Message-ID: <296018.c2039621743@nixpkgs.nixlore.dev>
+In-Reply-To: <296018@nixpkgs.nixlore.dev>
+References: <296018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295812
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296018#issuecomment-2039621743
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b1000581c7493e36ae8c207eef683d539bc7982.
+@ofborg build python312Packages.base64io python311Packages.base64io

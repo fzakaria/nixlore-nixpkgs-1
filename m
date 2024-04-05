@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.60.0 -> 1.61.0
-Date: Fri, 05 Apr 2024 17:25:58 +0000
-Message-ID: <301545.merged.1712337958@nixpkgs.nixlore.dev>
-In-Reply-To: <301545@nixpkgs.nixlore.dev>
-References: <301545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnetCorePackages.dotnet_9.vmr: 9.0.0-preview.1 -> 9.0.0-preview.2
+Date: Fri, 05 Apr 2024 17:29:31 +0000
+Message-ID: <301546.c2040305844@nixpkgs.nixlore.dev>
+In-Reply-To: <301546@nixpkgs.nixlore.dev>
+References: <301546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301545
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301546#issuecomment-2040305844
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7c2c795792460253015e3f19a3e6a271f9e88fee.
+Okay, I think I got everything working on darwin.  I just had to cherry pick #290684 for it to build in a sandbox.

@@ -1,64 +1,50 @@
-From: "Alexander Shpilkin" <ashpilkin@gmail.com>
+From: "widlarizer" <widlarizer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parlatype: 4.0 -> 4.1
-Date: Fri, 05 Apr 2024 13:55:47 +0000
-Message-ID: <301848.patch.54819e05e418@nixpkgs.nixlore.dev>
-In-Reply-To: <301848@nixpkgs.nixlore.dev>
-References: <301848@nixpkgs.nixlore.dev>
+Subject: hneemann digital logic sim white screen
+Date: Fri, 05 Apr 2024 13:57:15 +0000
+Message-ID: <301849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301848/commits/54819e05e41813a21c95c0f88b61193e616208d9
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301849
+X-GitHub-Login: widlarizer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/parlatype/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+### Describe the bug
+The splash renders correctly. The window itself is just white-gray. When I click into it, I see a star pop up in the window title bar, meaning I can control the state of the program, but only the graphics are broken
 
-diff --git a/pkgs/applications/audio/parlatype/default.nix b/pkgs/applications/audio/parlatype/default.nix
-index d05130de4124..bb5bf0e9ddfe 100644
---- a/pkgs/applications/audio/parlatype/default.nix
-+++ b/pkgs/applications/audio/parlatype/default.nix
-@@ -10,6 +10,7 @@
- , hicolor-icon-theme
- , isocodes
- , itstool
-+, libadwaita
- , libxml2
- , meson
- , ninja
-@@ -20,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "parlatype";
--  version = "4.0";
-+  version = "4.1";
- 
-   src = fetchFromGitHub {
-     owner = "gkarsay";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1iyjxss6sgc9gx6ij30zz97bl31qix8pxklzn4kknh1b0j7hhbwq";
-+    sha256 = "0546rl5sm7xmgl54cqps3a7bhfs7xdvz98jgdcf4sgiz1k2vh9xq";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
-     gtk4
-     hicolor-icon-theme
-     isocodes
-+    libadwaita
-   ];
- 
-   postPatch = ''
-@@ -72,7 +74,8 @@ stdenv.mkDerivation rec {
-       useful for journalists, students, scientists and whoever needs to
-       transcribe audio files.
-     '';
--    homepage = "https://www.parlatype.org/";
-+    # maintainer lost control of parlatype.org
-+    homepage = "https://github.com/gkarsay/parlatype";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ alexshpilkin melchips ];
-     platforms = platforms.linux;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+`nix-shell -p digital`
+
+### Expected behavior
+Visible GUI
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/4919881/0557b106-db16-4b59-acac-997bf3ec1b9a)
+
+### Additional context
+WM: sway (wayland)
+
+### Notify maintainers
+
+@Dettorer 
+
+### Metadata
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.23, NixOS, 24.05 (Uakari), 24.05pre604424.d8fe5e6c92d0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(emil): `""`
+ - channels(root): `"nixos, unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301849

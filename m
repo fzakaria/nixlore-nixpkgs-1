@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foliate: 3.1.0 -> 3.1.1
-Date: Fri, 05 Apr 2024 22:28:32 +0000
-Message-ID: <301770.c2040710328@nixpkgs.nixlore.dev>
-In-Reply-To: <301770@nixpkgs.nixlore.dev>
-References: <301770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-utils: allow hash to be used in mktplcRef
+Date: Fri, 05 Apr 2024 22:31:54 +0000
+Message-ID: <301936.merged.1712356314@nixpkgs.nixlore.dev>
+In-Reply-To: <301936@nixpkgs.nixlore.dev>
+References: <301936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301770#issuecomment-2040710328
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301936
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301770` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- foliate
+Merged into master as 368ac1e6500320d17d8dc17df650c98c25e98548.

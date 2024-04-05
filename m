@@ -1,20 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: pkgsMusl.jdk8
-Date: Wed, 03 Apr 2024 21:31:46 +0000
-Message-ID: <281618.c2035631894@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2024 13:03:02 +0000
+Message-ID: <281618.c2039753949@nixpkgs.nixlore.dev>
 In-Reply-To: <281618@nixpkgs.nixlore.dev>
 References: <281618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281618#issuecomment-2035631894
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281618#issuecomment-2039753949
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After patch. Now errors with:
-
-> /build/source/hotspot/agent/src/os/linux/proc_service.h:29:10: fatal error: thread_db.h: No such file or directory
-
-But then, there are more patches here:
-https://git.alpinelinux.org/aports/tree/community/openjdk8
+I found #85902, which tried to build jdk8 with pkgsStatic - which is also musl. Might be possible to get some inspiration there.

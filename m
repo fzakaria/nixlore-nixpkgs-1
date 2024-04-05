@@ -1,17 +1,27 @@
-From: "aikooo7" <aikooo7@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sillytavern: init at 1.11.5
-Date: Fri, 05 Apr 2024 23:23:56 +0000
-Message-ID: <287908.c2040759120@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2024 23:33:42 +0000
+Message-ID: <287908.c2040764368@nixpkgs.nixlore.dev>
 In-Reply-To: <287908@nixpkgs.nixlore.dev>
 References: <287908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908#issuecomment-2040759120
-X-GitHub-Login: aikooo7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908#issuecomment-2040764368
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The overlay stuff doesn't seem to work properly to allow writes to config files and such; it looks like the /nix/store stuff is placed _above_ the writable user directory, so it overshadows everything. Reversing this order uncovers another problem — the blind copying of the `public` folder erases `public/settings.json`, which is needed to retain critical settings. I am unsure how to prevent this from happening, other than to separate the `settings.json` and only copy it if it does not exist yet. (Though I'm sure SillyTavern could create it by itself.)
+> So that means I shouldn't be copying the public/settings.json? Sorry if I am misunderstanding it.
 
-So that means I shouldn't be copying the public/settings.json? Sorry if I am misunderstanding it.
+The main thing, I believe, is that the `$_config_dir` should be the
+upper layer in the unionfs, and the `$_SHAREPREFIX` should be the lower
+one. Currently it seems to be reversed in your script.
+
+When the layers in the unionfs-fuse invocation are reversed, the
+workaround with renaming `public` and `default` folders in the
+SillyTavern distribution is no longer required, since unionfs will
+correctly replace the Nix-provided files with the user-supplied ones
+where appropriate.
+
+Hopefully, SillyTavern doesn't clobber its own code.

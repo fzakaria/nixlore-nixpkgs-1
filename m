@@ -1,63 +1,50 @@
-From: "Lucas Denefle" <lucas.denefle@converge.io>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kicost: init at 1.1.18
-Date: Fri, 05 Apr 2024 09:33:13 +0000
-Message-ID: <301782.patch.23795f450159@nixpkgs.nixlore.dev>
-In-Reply-To: <301782@nixpkgs.nixlore.dev>
-References: <301782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release 23.11] discord: 0.0.46 -> 0.0.47; discord: 0.0.296 -> 0.0.298; discord-canary: 0.0.323 -> 0.0.326; discord-canary: 0.0.435 -> 0.0.451; discord-ptb: 0.0.102 -> 0.0.105; discord-development: 0.0.31 -> 0.0.39
+Date: Fri, 05 Apr 2024 09:37:20 +0000
+Message-ID: <301783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301782/commits/23795f4501599d00a771ba7cddeecb15f968a45f
-X-GitHub-Login: ldenefle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301783
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kicost/package.nix | 38 ++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ki/kicost/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ki/kicost/package.nix b/pkgs/by-name/ki/kicost/package.nix
-new file mode 100644
-index 000000000000..2235be49b872
---- /dev/null
-+++ b/pkgs/by-name/ki/kicost/package.nix
-@@ -0,0 +1,38 @@
-+{ lib, fetchFromGitHub, python3 }:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "kicost";
-+  version = "1.1.18";
-+
-+  src = fetchFromGitHub {
-+    owner = "hildogjr";
-+    repo = "KiCost";
-+    rev = "v${version}";
-+    hash = "sha256-mU8drY0D+zTGlrmvK/80in3QsXI8tgLSUKl3eFpaHS8=";
-+    fetchSubmodules = true;
-+  };
-+
-+  dependencies = with python3.pkgs; [
-+    beautifulsoup4
-+    lxml
-+    xlsxwriter
-+    tqdm
-+    requests
-+    validators
-+    wxpython
-+    colorama
-+    pyyaml
-+    kicost-digikey-api-v3
-+  ];
-+
-+  doCheck = true;
-+  pythonImportsCheck = [ "kicost" ];
-+
-+  meta = with lib; {
-+    description = "Build cost spreadsheet for a KiCad project";
-+    homepage = "https://hildogjr.github.io/KiCost";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ sephalon ldenefle ];
-+    mainProgram = "kicost";
-+  };
-+}
+Backport discord packages to 23.11 from #299552.
+~Note: Blocked on #298855~
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301783
+base-commit: 72da83d9515b43550436891f538ff41d68eecc7f

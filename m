@@ -1,15 +1,24 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Mplab X IDE: init at 6.15
-Date: Fri, 05 Apr 2024 07:24:10 +0000
-Message-ID: <301317.c2039131473@nixpkgs.nixlore.dev>
-In-Reply-To: <301317@nixpkgs.nixlore.dev>
-References: <301317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add systemd-resolved when `boot.initrd.systemd.network` is enabled
+Date: Fri, 05 Apr 2024 08:07:29 +0000
+Message-ID: <301142.rc1553155289@nixpkgs.nixlore.dev>
+In-Reply-To: <301142.patch.4841349d1259@nixpkgs.nixlore.dev>
+References: <301142@nixpkgs.nixlore.dev> <301142.patch.4841349d1259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301317#issuecomment-2039131473
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301142#discussion_r1553155289
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, new packages have to go into `by-name`. You can have a look at [the output of "check pkgs/by-name"](https://github.com/NixOS/nixpkgs/actions/runs/8560091742/job/23458277508?pr=301317), it tells you pretty clearly how to do this.
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -2995,13 +2998,18 @@ let
+>        systemd.sockets.systemd-networkd = {
+>          wantedBy = [ "initrd.target" ];
+>        };
+> +      systemd.services.systemd-resolved = {
+> +        wantedBy = ["initrd.target"];
+> +        serviceConfig.ExecStartPre = "-+/bin/ln -s /run/systemd/resolve/resolv.conf /etc/resolv.conf";
+
+I think this should be a tmpfiles rule, really.

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_5_15_hardened.kvdo: 8.2.1.6 -> 8.2.3.3
-Date: Fri, 05 Apr 2024 14:35:23 +0000
-Message-ID: <301863.patch.346ae0486b0c@nixpkgs.nixlore.dev>
-In-Reply-To: <301863@nixpkgs.nixlore.dev>
-References: <301863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
+Date: Fri, 05 Apr 2024 14:35:38 +0000
+Message-ID: <301845.c2039962422@nixpkgs.nixlore.dev>
+In-Reply-To: <301845@nixpkgs.nixlore.dev>
+References: <301845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301863/commits/346ae0486b0c49fac2a7dfabd7e606236f60751a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845#issuecomment-2039962422
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kvdo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
-index e2390b68a5ca..3258295be58a 100644
---- a/pkgs/os-specific/linux/kvdo/default.nix
-+++ b/pkgs/os-specific/linux/kvdo/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   inherit (vdo);
-   pname = "kvdo";
--  version = "8.2.1.6"; # bump this version with vdo
-+  version = "8.2.3.3"; # bump this version with vdo
- 
-   src = fetchFromGitHub {
-     owner = "dm-vdo";
-     repo = "kvdo";
-     rev = version;
--    hash = "sha256-S5r2Rgx5pWk4IsdIwmfZkuGL/oEQ3prquyVqxjR3cO0=";
-+    hash = "sha256-y7uVgWFV6uWRoRqfiu0arG9731mgWijXjcp9KSaZ5X0=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+Binary appears to work correctly to me

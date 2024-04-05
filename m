@@ -1,15 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwpe: 1.14.2 -> 1.16.0
-Date: Thu, 04 Apr 2024 18:33:47 +0000
-Message-ID: <297894.c2037914000@nixpkgs.nixlore.dev>
-In-Reply-To: <297894@nixpkgs.nixlore.dev>
-References: <297894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makima: init at 0.4.3
+Date: Fri, 05 Apr 2024 03:12:55 +0000
+Message-ID: <297604.rc1552731179@nixpkgs.nixlore.dev>
+In-Reply-To: <297604.patch.ab99d42c25da@nixpkgs.nixlore.dev>
+References: <297604@nixpkgs.nixlore.dev> <297604.patch.ab99d42c25da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297894#issuecomment-2037914000
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297604#discussion_r1552731179
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we can drop `webkitgtk.meta.maintainers` now.
+> diff --git a/pkgs/by-name/ma/makima/package.nix b/pkgs/by-name/ma/makima/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Linux daemon to remap and create macros for keyboards, mice and controllers ";
+> +    homepage = "https://github.com/cyber-sushi/makima";
+> +    license = with licenses; [ gpl3 ];
+> +    maintainers = with maintainers; [ ByteSudoer ];
+> +    mainProgram = "makima";
+> +  };
+> +
+
+```suggestion
+```

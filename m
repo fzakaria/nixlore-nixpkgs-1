@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_6_1_hardened.kvdo: 8.2.1.6 -> 8.2.3.3
-Date: Fri, 05 Apr 2024 11:42:31 +0000
-Message-ID: <301818.patch.8e4c30444776@nixpkgs.nixlore.dev>
-In-Reply-To: <301818@nixpkgs.nixlore.dev>
-References: <301818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dockerRegistry: add `configFile` option
+Date: Fri, 05 Apr 2024 11:49:46 +0000
+Message-ID: <301815.rc1553491580@nixpkgs.nixlore.dev>
+In-Reply-To: <301815.rc1553466326@nixpkgs.nixlore.dev>
+References: <301815@nixpkgs.nixlore.dev> <301815.rc1553466326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301818/commits/8e4c304447768dafbb15b17376e4058130e767c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301815#discussion_r1553491580
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kvdo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/misc/docker-registry.nix b/nixos/modules/services/misc/docker-registry.nix
+> @@ -106,6 +108,16 @@ in {
+>        type = types.attrs;
+>      };
+>  
+> +    configFile = lib.mkOption {
+> +      default = null;
 
-diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
-index e2390b68a5ca..3258295be58a 100644
---- a/pkgs/os-specific/linux/kvdo/default.nix
-+++ b/pkgs/os-specific/linux/kvdo/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   inherit (vdo);
-   pname = "kvdo";
--  version = "8.2.1.6"; # bump this version with vdo
-+  version = "8.2.3.3"; # bump this version with vdo
- 
-   src = fetchFromGitHub {
-     owner = "dm-vdo";
-     repo = "kvdo";
-     rev = version;
--    hash = "sha256-S5r2Rgx5pWk4IsdIwmfZkuGL/oEQ3prquyVqxjR3cO0=";
-+    hash = "sha256-y7uVgWFV6uWRoRqfiu0arG9731mgWijXjcp9KSaZ5X0=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+Apparently, we can't do that because we're not allowed to use `cfg` in an options default (see https://github.com/NixOS/nixpkgs/actions/runs/8569274637/job/23484810758?pr=301815)

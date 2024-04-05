@@ -1,19 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "xiro-codes" <xiro-codes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.36.0 -> 1.36.1
-Date: Fri, 05 Apr 2024 22:52:02 +0000
-Message-ID: <301923.r1984322910@nixpkgs.nixlore.dev>
-In-Reply-To: <301923@nixpkgs.nixlore.dev>
-References: <301923@nixpkgs.nixlore.dev>
+Subject: Re: Warp terminal wayland
+Date: Fri, 05 Apr 2024 23:02:04 +0000
+Message-ID: <301902.c2040742063@nixpkgs.nixlore.dev>
+In-Reply-To: <301902@nixpkgs.nixlore.dev>
+References: <301902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301923#pullrequestreview-1984322910
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301902#issuecomment-2040742063
+X-GitHub-Login: xiro-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://docs.warp.dev/help/known-issues 
+Environmental Variables
 
-LGTM. Tests run on my host (x86_64-linux).
+Prefix warp-terminal with the variables (multiple can be used), and once you confirm they work, export them in your .profile/.zprofile to load on startup:
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+Default to Wayland: WARP_ENABLE_WAYLAND=1
+
+Set Default GPU: e.g. MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA
+
+Set Graphics APIs: e.g. WGPU_BACKEND=gl

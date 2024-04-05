@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nftables: split python package from main
-Date: Fri, 05 Apr 2024 04:48:36 +0000
-Message-ID: <276123.c2038921562@nixpkgs.nixlore.dev>
-In-Reply-To: <276123@nixpkgs.nixlore.dev>
-References: <276123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unl0kr: 2.0.0 -> 2.0.3
+Date: Fri, 05 Apr 2024 09:10:29 +0000
+Message-ID: <276539.c2039287917@nixpkgs.nixlore.dev>
+In-Reply-To: <276539@nixpkgs.nixlore.dev>
+References: <276539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276123#issuecomment-2038921562
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276539#issuecomment-2039287917
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alaviss it's probably worth squashing last 2 commits into one.
+Can this be merged? I was thinking about creating a PR and then found this draft. Related: https://github.com/NixOS/nixpkgs/issues/298164

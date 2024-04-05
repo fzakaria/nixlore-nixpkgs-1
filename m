@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucas-deangelis" <lucas-deangelis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] boxbuddy: 2.1.4 -> 2.1.5
-Date: Fri, 05 Apr 2024 09:15:25 +0000
-Message-ID: <301778.patch.28be04a060ee@nixpkgs.nixlore.dev>
-In-Reply-To: <301778@nixpkgs.nixlore.dev>
-References: <301778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mkdocs-autolinks-plugin: 0.7.1 -> 071
+Date: Fri, 05 Apr 2024 09:15:26 +0000
+Message-ID: <301686.rc1553238059@nixpkgs.nixlore.dev>
+In-Reply-To: <301686.patch.d9a8add36d5c@nixpkgs.nixlore.dev>
+References: <301686@nixpkgs.nixlore.dev> <301686.patch.d9a8add36d5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/28be04a060ee315f95fe1199bcf9ed1e559cc01e
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301686#discussion_r1553238059
+X-GitHub-Login: lucas-deangelis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boxbuddy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix b/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix
+> @@ -8,15 +8,15 @@
+> [...]
+>    disabled = pythonOlder "3.8";
+>  
+>    src = fetchFromGitHub {
+>      owner = "zachhannum";
+>      repo = "mkdocs-autolinks-plugin";
+>      # The commit messages mention version 0.7.1, but the tag is v_071.
+> -    rev = "e2b649eb4db23459bcec121838f27c92c81f9ce1";
+> +    rev = "refs/tags/v_${version}";
 
-diff --git a/pkgs/by-name/bo/boxbuddy/package.nix b/pkgs/by-name/bo/boxbuddy/package.nix
-index 7885d551a5a2..db19ca5b3998 100644
---- a/pkgs/by-name/bo/boxbuddy/package.nix
-+++ b/pkgs/by-name/bo/boxbuddy/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "boxbuddy";
--  version = "2.1.4";
-+  version = "2.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "Dvlv";
-     repo = "BoxBuddyRS";
-     rev = version;
--    hash = "sha256-954jMFWSIDDqtMitgc8456SMcQLzi6LhLbVvOC45fxQ=";
-+    hash = "sha256-XMLgUYOv2ObHqYxqPch5i0Q1/BvfDuC1Lti5FYAVmnk=";
-   };
- 
--  cargoHash = "sha256-08d0mPSGYySxw2uq16MNOu2Y39kjqyfZ8rJ2yTOL3/w=";
-+  cargoHash = "sha256-zbhdGpF3TonGlvRXCWF00PhIc0k1ZO2xIMXuwYD90mY=";
- 
-   # The software assumes it is installed either in flatpak or in the home directory
-   # so the xdg data path needs to be patched here
+I think this is a good change, and we could use it even if we don't change the version number. The comment above would already clarify the situation, and I think pointing to a tag makes things clearer than to a commit hash.

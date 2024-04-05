@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tadasets: 0.0.4 -> 0.2.1
-Date: Fri, 05 Apr 2024 19:33:15 +0000
-Message-ID: <297427.closed.1712345595@nixpkgs.nixlore.dev>
-In-Reply-To: <297427@nixpkgs.nixlore.dev>
-References: <297427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.s3fs: 2024.3.0 -> 2024.3.1
+Date: Fri, 05 Apr 2024 19:39:12 +0000
+Message-ID: <297414.merged.1712345952@nixpkgs.nixlore.dev>
+In-Reply-To: <297414@nixpkgs.nixlore.dev>
+References: <297414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297414
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 1ecc17e3d6e0252e93d64e409a96b98f8cec5f8c.

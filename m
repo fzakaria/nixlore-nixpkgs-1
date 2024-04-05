@@ -1,52 +1,93 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "binarycat" <binarycat@envs.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: re-add meta.repository (resurrected)
-Date: Fri, 05 Apr 2024 23:50:08 +0000
-Message-ID: <301947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: re-add meta.repository
+Date: Fri, 05 Apr 2024 23:50:09 +0000
+Message-ID: <301947.patch.16139a4b97bb@nixpkgs.nixlore.dev>
+In-Reply-To: <301947@nixpkgs.nixlore.dev>
+References: <301947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301947/commits/16139a4b97bb13dd7c1108d4a7e512f0dd4e88af
 X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-previous PR (#300313) got messed up due to me trying to do too many fancy git things at once (mainly using shallow pulls and amending commits)
-
-i've updated the documentation to match the new behavior, and have added a different example
-
-@a-n-n-a-l-e-e @AndersonTorres @nyabinary for participating in the previous PR
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/stdenv/meta.chapter.md         |  4 ++++
+ pkgs/stdenv/generic/check-meta.nix | 26 ++++++++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301947
-base-commit: 4f1d724b82db61237b5d7c669841b5f596e08e7f
+diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
+index 7f57eda791ea..ae10d91e34de 100644
+--- a/doc/stdenv/meta.chapter.md
++++ b/doc/stdenv/meta.chapter.md
+@@ -47,6 +47,10 @@ Release branch. Used to specify that a package is not going to receive updates t
+ 
+ The package’s homepage. Example: `https://www.gnu.org/software/hello/manual/`
+ 
++### `repository` {#var-meta-repository}
++
++A webpage (or list of webpages) where the package's source code can be viewed.  `https` links are preferred if available.  Automatically set to a default value if the package uses a `fetchFrom*` fetcher for its `src`. Example: `https://gitlab.freedesktop.org/libfprint/fprintd/`
++
+ ### `downloadPage` {#var-meta-downloadPage}
+ 
+ The page where a link to the current version can be found. Example: `https://ftp.gnu.org/gnu/hello/`
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 1cd1ae6dd72e..5b96265543be 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -10,7 +10,9 @@ let
+     concatMapStrings
+     concatMapStringsSep
+     concatStrings
++    filter
+     findFirst
++    head
+     isDerivation
+     length
+     concatMap
+@@ -303,6 +305,10 @@ let
+       (listOf str)
+       str
+     ];
++    repository = union [
++      (listOf str)
++      str
++    ];
+     downloadPage = str;
+     changelog = union [
+       (listOf str)
+@@ -440,6 +446,15 @@ let
+     # -----
+     else { valid = "yes"; });
+ 
++  unlist = list:
++    if length list == 1
++    then head list
++    else list;
++
++  valOrEmpty = res:
++   if res.success
++   then res.value
++   else [];
+ 
+   # The meta attribute is passed in the resulting attribute set,
+   # but it's not part of the actual derivation, i.e., it's not
+@@ -454,6 +469,17 @@ let
+       hasOutput = out: builtins.elem out outputs;
+     in
+     {
++      # get the default value for the meta.repository field.
++      # the fetchFrom* fetchers set src.meta.homepage
++      # tryEval will catch any throw-class errors, abort-class errors during
++      # evaluation are bugs and should be fixed.
++      repository =
++        valOrEmpty (builtins.tryEval (
++          if attrs ? src.meta.homepage
++          then attrs.src.meta.homepage
++          else if attrs ? srcs && isList attrs.srcs
++          then unlist (map (src: src.meta.homepage) (filter (src: src ? meta.homepage) attrs.srcs))
++          else []));
+       # `name` derivation attribute includes cross-compilation cruft,
+       # is under assert, and is sanitized.
+       # Let's have a clean always accessible version here.

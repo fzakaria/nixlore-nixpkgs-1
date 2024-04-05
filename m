@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.packages.linux_xanmod.kvdo: 8.2.1.6 -> 8.2.3.3
-Date: Fri, 05 Apr 2024 12:54:39 +0000
-Message-ID: <301831.patch.d91319e17a0d@nixpkgs.nixlore.dev>
-In-Reply-To: <301831@nixpkgs.nixlore.dev>
-References: <301831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.limits: 3.9.0 -> 3.10.1
+Date: Fri, 05 Apr 2024 12:56:02 +0000
+Message-ID: <301758.c2039738330@nixpkgs.nixlore.dev>
+In-Reply-To: <301758@nixpkgs.nixlore.dev>
+References: <301758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301831/commits/d91319e17a0dae2652b6400b4d55e17881982526
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301758#issuecomment-2039738330
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kvdo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 301758` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kvdo/default.nix b/pkgs/os-specific/linux/kvdo/default.nix
-index e2390b68a5ca..3258295be58a 100644
---- a/pkgs/os-specific/linux/kvdo/default.nix
-+++ b/pkgs/os-specific/linux/kvdo/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   inherit (vdo);
-   pname = "kvdo";
--  version = "8.2.1.6"; # bump this version with vdo
-+  version = "8.2.3.3"; # bump this version with vdo
- 
-   src = fetchFromGitHub {
-     owner = "dm-vdo";
-     repo = "kvdo";
-     rev = version;
--    hash = "sha256-S5r2Rgx5pWk4IsdIwmfZkuGL/oEQ3prquyVqxjR3cO0=";
-+    hash = "sha256-y7uVgWFV6uWRoRqfiu0arG9731mgWijXjcp9KSaZ5X0=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
+  2 packages marked as broken and skipped:
+
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+
+  10 packages failed to build:
+
+- fit-trackee
+- fit-trackee.dist
+- irrd
+- irrd.dist
+- python312Packages.flask-limiter
+- python312Packages.flask-limiter.dist
+- python312Packages.limits
+- python312Packages.limits.dist
+- python312Packages.slowapi
+- python312Packages.slowapi.dist
+
+  14 packages built:
+
+- calibre-web
+- calibre-web.dist
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
+- octoprint
+- octoprint.dist
+- python311Packages.flask-limiter
+- python311Packages.flask-limiter.dist
+- python311Packages.limits
+- python311Packages.limits.dist
+- python311Packages.slowapi
+- python311Packages.slowapi.dist
+- theharvester
+- theharvester.dist

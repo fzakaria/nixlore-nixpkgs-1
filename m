@@ -1,31 +1,15 @@
 From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
-Date: Fri, 05 Apr 2024 13:52:06 +0000
-Message-ID: <301845.rc1553684262@nixpkgs.nixlore.dev>
-In-Reply-To: <301845.patch.b0fbe664b2c9@nixpkgs.nixlore.dev>
-References: <301845@nixpkgs.nixlore.dev> <301845.patch.b0fbe664b2c9@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2024 13:53:04 +0000
+Message-ID: <301845.r1983225870@nixpkgs.nixlore.dev>
+In-Reply-To: <301845@nixpkgs.nixlore.dev>
+References: <301845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845#discussion_r1553684262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845#pullrequestreview-1983225870
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix b/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  fetchFromGitHub,
-> +  makeWrapper,
-> +  bash,
-> +  subversion,
-> +  gnome,
-> +}:
-> +with lib; let
-> +  version = "2b636c3";
-
-```suggestion
-  version = "0-unstable-2024-04-03";
-```
-
-See the [versioning conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming)
+Changes requested.

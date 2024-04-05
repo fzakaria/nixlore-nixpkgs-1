@@ -1,38 +1,15 @@
-From: "nat" <nat@nekopon.pl>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] jazz2: 2.5.0 -> 2.6.0
-Date: Fri, 05 Apr 2024 09:15:20 +0000
-Message-ID: <301778.patch.132a796a4576@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] Merge pull request #298492 from risicle/ris-niv-wrap-binary-nix
+Date: Fri, 05 Apr 2024 09:15:21 +0000
+Message-ID: <301778.patch.83ab9c4e3774@nixpkgs.nixlore.dev>
 In-Reply-To: <301778@nixpkgs.nixlore.dev>
 References: <301778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/132a796a457607ff6a360fd44fb0d820438d14e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/83ab9c4e3774d9dd7d0246667a994279c0b4f15e
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jazz2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ja/jazz2/package.nix b/pkgs/by-name/ja/jazz2/package.nix
-index ca7898848aa5..8db964b25144 100644
---- a/pkgs/by-name/ja/jazz2/package.nix
-+++ b/pkgs/by-name/ja/jazz2/package.nix
-@@ -16,13 +16,13 @@
- assert lib.assertOneOf "graphicsLibrary" graphicsLibrary [ "SDL2" "GLFW" ];
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jazz2";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "deathkiller";
-     repo = "jazz2-native";
-     rev = finalAttrs.version;
--    hash = "sha256-IFsSIfHmSE6B1bpc5RWetJnlkv/jjlAUvRFV1pvVVNo=";
-+    hash = "sha256-ZTQz6+2myUIJr2HqiwYksM7qiwXrd4+3+h1TC6FuPFU=";
-   };
- 
-   patches = [ ./nocontent.patch ];
+[nixlore: commit 83ab9c4e3774d9dd7d0246667a994279c0b4f15e is a merge and has no patch of its own.]

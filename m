@@ -1,36 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.types-aiobotocore: update script
-Date: Fri, 05 Apr 2024 22:14:19 +0000
-Message-ID: <301940.patch.887e7678ac56@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python311Packages.types-aiobotocore: 2.12.1 -> 2.12.2
+Date: Fri, 05 Apr 2024 22:14:20 +0000
+Message-ID: <301940.patch.b3dadc5e4e4b@nixpkgs.nixlore.dev>
 In-Reply-To: <301940@nixpkgs.nixlore.dev>
 References: <301940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301940/commits/887e7678ac5684512bb868220ea0c43b6acf7217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301940/commits/b3dadc5e4e4b26f98a7e6c95cc69af76f1c93bd1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-aiobotocore/update.sh | 4 ++--
+ pkgs/development/python-modules/types-aiobotocore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-aiobotocore/update.sh b/pkgs/development/python-modules/types-aiobotocore/update.sh
-index 1c0306f27e01..8c4845f9032e 100644
---- a/pkgs/development/python-modules/types-aiobotocore/update.sh
-+++ b/pkgs/development/python-modules/types-aiobotocore/update.sh
-@@ -1,11 +1,11 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p nix-update
-+#!nix-shell -i bash -p nix-update nixpkgs-fmt
+diff --git a/pkgs/development/python-modules/types-aiobotocore/default.nix b/pkgs/development/python-modules/types-aiobotocore/default.nix
+index 4d1936286ac7..17b959beeb4a 100644
+--- a/pkgs/development/python-modules/types-aiobotocore/default.nix
++++ b/pkgs/development/python-modules/types-aiobotocore/default.nix
+@@ -363,12 +363,12 @@
  
- set -eu -o pipefail
+ buildPythonPackage rec {
+   pname = "types-aiobotocore";
+-  version = "2.12.1";
++  version = "2.12.2";
+   pyproject = true;
  
- source_file=pkgs/development/python-modules/types-aiobotocore-packages/default.nix
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-pdPYBcAaqGnDwvgttfEUZv3GfUxebpqwTtVwk9p120c=";
++    hash = "sha256-cpw68B9rX30QE+pbfSRV00wg05XZuKmSYNdJ53uo7+M=";
+   };
  
--version="2.12.1"
-+version="2.12.2"
- 
- nix-update python311Packages.types-aiobotocore --commit --build
- 
+   build-system = [

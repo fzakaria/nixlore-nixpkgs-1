@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: add meta.repository (fixed)
-Date: Fri, 05 Apr 2024 02:46:03 +0000
-Message-ID: <300313.c2038690184@nixpkgs.nixlore.dev>
-In-Reply-To: <300313@nixpkgs.nixlore.dev>
-References: <300313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 6.6.3271.53 -> 6.6.3271.55
+Date: Fri, 05 Apr 2024 03:03:03 +0000
+Message-ID: <300058.merged.1712286183@nixpkgs.nixlore.dev>
+In-Reply-To: <300058@nixpkgs.nixlore.dev>
+References: <300058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313#issuecomment-2038690184
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300058
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @a-n-n-a-l-e-e does this look good to you?
-
-the commit still needs to get squashed. if you're struggling with git one thing i do is create a test branch to experiment on so if i run the wrong git commands i can just toss the branch and start over. eg: `git switch -c test-branch meta.repository` then experiment on `test-branch`.
+Merged into master as e796cdd6ec1cf6a5327cfb77db46c865c9a337fa.

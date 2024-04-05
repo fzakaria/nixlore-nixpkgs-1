@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_tbb:_2021.8.0_=E2=86=92_2021.11.0?=
-Date: Fri, 05 Apr 2024 15:36:38 +0000
-Message-ID: <301390.closed.1712331398@nixpkgs.nixlore.dev>
-In-Reply-To: <301390@nixpkgs.nixlore.dev>
-References: <301390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: improve "enable" descriptions
+Date: Fri, 05 Apr 2024 15:42:41 +0000
+Message-ID: <301325.r1983575737@nixpkgs.nixlore.dev>
+In-Reply-To: <301325@nixpkgs.nixlore.dev>
+References: <301325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301390
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301325#pullrequestreview-1983575737
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

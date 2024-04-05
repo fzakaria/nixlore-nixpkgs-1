@@ -1,15 +1,17 @@
-From: "pdg137" <pdg137@users.noreply.github.com>
+From: "Joseph-DiGiovanni" <Joseph-DiGiovanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 2023-09-14 -> unstable-2023-12-31
-Date: Tue, 02 Apr 2024 14:35:33 +0000
-Message-ID: <273694.c2032215450@nixpkgs.nixlore.dev>
-In-Reply-To: <273694@nixpkgs.nixlore.dev>
-References: <273694@nixpkgs.nixlore.dev>
+Subject: Re: luksroot: Use keyctl over ramfs
+Date: Fri, 05 Apr 2024 02:31:51 +0000
+Message-ID: <273591.c2038650224@nixpkgs.nixlore.dev>
+In-Reply-To: <273591@nixpkgs.nixlore.dev>
+References: <273591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273694#issuecomment-2032215450
-X-GitHub-Login: pdg137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273591#issuecomment-2038650224
+X-GitHub-Login: Joseph-DiGiovanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit 3173aeefe5c52a79722e125a0d441251ba099381 is now in nixos-23.11 and it has indeed fixed the problem!
+> * Could be accessible after initrd stage to derive secrets for other services
+
+I'd like to see this PR just for this option really. It would be nice to cache my luks password to unlock my gnome-keyring with auto/biometric login like debian/fedora do.

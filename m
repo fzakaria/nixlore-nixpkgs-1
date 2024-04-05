@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.black: 24.2.0 -> 24.3.0
-Date: Fri, 05 Apr 2024 20:54:50 +0000
-Message-ID: <299865.closed.1712350490@nixpkgs.nixlore.dev>
-In-Reply-To: <299865@nixpkgs.nixlore.dev>
-References: <299865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.zope-testrunner: 5.6 -> 6.4
+Date: Fri, 05 Apr 2024 20:55:55 +0000
+Message-ID: <299973.c2040614526@nixpkgs.nixlore.dev>
+In-Reply-To: <299973@nixpkgs.nixlore.dev>
+References: <299973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299973#issuecomment-2040614526
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#300112

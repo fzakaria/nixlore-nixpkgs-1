@@ -1,72 +1,50 @@
-From: "zlepper" <zlepper@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow using `buildDotnetModule` without pulling in ICU
-Date: Fri, 05 Apr 2024 09:11:13 +0000
-Message-ID: <301775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pretix: 2024.2.0 -> 2024.3.0
+Date: Fri, 05 Apr 2024 09:11:41 +0000
+Message-ID: <301776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301775
-X-GitHub-Login: zlepper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301776
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-By using `<InvariantGlobalization>true</InvariantGlobalization>` (See also https://github.com/dotnet/runtime/blob/main/docs/design/features/globalization-invariant-mode.md) in dotnet it is possible to build a dotnet package that doesn't depend on ICU at all. However right now `buildDotnetModule` always pulls in an ICU package.
+https://github.com/pretix/pretix/compare/v2024.2.0...v2024.3.0
+https://github.com/carltongibson/django-filter/blob/v24.2/CHANGES.rst
 
-### Steps to reproduce
-1. Create a new web-api project `dotnet new webapi --name my-web-api`
-2. Configure it to build using nix:
-default.nix:
-```
-{ pkgs ? import <nixpkgs> {} }:
+## Description of changes
 
-rec {
-  my-web-api = import ./my-web-api.nix { inherit (pkgs) buildDotnetModule  dotnetCorePackages; };
-}
-```
-my-web-api.nix:
-```
-{ buildDotnetModule, dotnetCorePackages }:
+## Things done
 
-buildDotnetModule rec {
-  pname = "my-web-api";
-  version = "0.1";
-
-  src=./.;
-  projectFile = "./my-web-api/my-web-api.csproj";
-  nugetDeps = ./deps.nix;
-
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
-
-  executables = ["my-web-api"];
-
-  meta = {
-     mainProgram = "my-web-api";
-  };
-}
-```
-3. Build it using nix: `nix-build -A my-web-api`
-4. Check the dependencies: `nix-store -q --tree result`
-
-At the time of writing that pulls in `/nix/store/ll4j87amkzhl3blhs39hl6qghdhzglsv-icu4c-73.2`.
-
-This isn't a problem as such, but it adds about 40 MB to a resulting docker container afterwards:
-![image](https://github.com/NixOS/nixpkgs/assets/1499810/a800a10f-0ea1-499a-910a-ee5ec00b57c1)
-
-I believe it happens because of this line in the build-dotnet-module function: https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/dotnet/build-dotnet-module/default.nix#L177
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.5742.219951b495fc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/301775
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301776
+base-commit: 3541c7628de9414f999ced044c95a284584f4ec1

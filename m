@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ivanbrennan" <ivanbrennan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jupyter-repo2docker: 2023.06.0 -> 2024.03.0
-Date: Fri, 05 Apr 2024 17:44:07 +0000
-Message-ID: <300747.closed.1712339047@nixpkgs.nixlore.dev>
-In-Reply-To: <300747@nixpkgs.nixlore.dev>
-References: <300747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rover: 0.22.0 -> 0.23.0
+Date: Fri, 05 Apr 2024 18:16:24 +0000
+Message-ID: <300625.r1983843068@nixpkgs.nixlore.dev>
+In-Reply-To: <300625@nixpkgs.nixlore.dev>
+References: <300625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300747
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300625#pullrequestreview-1983843068
+X-GitHub-Login: ivanbrennan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ivanbrennan <ivanbrennan@users.noreply.github.com>

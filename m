@@ -1,38 +1,39 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.wayland: 2.0 -> 2.1
-Date: Fri, 05 Apr 2024 16:29:29 +0000
-Message-ID: <301877.patch.adeeff319e31@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wayland-proxy-virtwl: unstable-2023-12-09 -> unstable-2024-04-05
+Date: Fri, 05 Apr 2024 16:29:30 +0000
+Message-ID: <301877.patch.d5967447ab74@nixpkgs.nixlore.dev>
 In-Reply-To: <301877@nixpkgs.nixlore.dev>
 References: <301877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301877/commits/adeeff319e31cd18ae874f7863fed7a66e63fca7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301877/commits/d5967447ab747de552d5c5cd3317710a7fb116ee
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/wayland/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/wayland/wayland-proxy-virtwl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/wayland/default.nix b/pkgs/development/ocaml-modules/wayland/default.nix
-index 6c60458f966d..c839546a2ba6 100644
---- a/pkgs/development/ocaml-modules/wayland/default.nix
-+++ b/pkgs/development/ocaml-modules/wayland/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
+index 029e30b2645a..a9ad770008c3 100644
+--- a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
++++ b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
+@@ -8,13 +8,13 @@
  
- buildDunePackage rec {
-   pname = "wayland";
--  version = "2.0";
-+  version = "2.1";
+ ocamlPackages.buildDunePackage rec {
+   pname = "wayland-proxy-virtwl";
+-  version = "unstable-2023-12-09";
++  version = "unstable-2024-04-05";
  
-   minimalOCamlVersion = "5.0";
- 
-   src = fetchurl {
-     url = "https://github.com/talex5/ocaml-wayland/releases/download/v${version}/wayland-${version}.tbz";
--    hash = "sha256-iCG1zk1tA7gdGGt78c3sQi0NN9Fh3HsCP4cy7Y3pg0s=";
-+    hash = "sha256-D/tTlYlU8e1O+HShIsBxqc8953rjQblj63tRPYAo88E=";
+   src = fetchFromGitHub {
+     owner = "talex5";
+     repo = pname;
+-    rev = "ec052fa0e9ae2b2926afc27e23a50b4d3072e6ac";
+-    sha256 = "sha256-ZWW44hfWs0F4SwwEjx62o/JnuXSrSlq2lrRFRTuPUFE=";
++    rev = "99d6b3fb8e5e226dd2f8bf01b788fd69e1e1ae62";
++    sha256 = "sha256-BkQK5VGME/HA09brZ61jmjtCQG/s34MwdP0Nc80crkA=";
    };
  
-   propagatedBuildInputs = [
+   minimalOCamlVersion = "5.0";

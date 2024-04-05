@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.asf-search: 7.0.7 -> 7.0.8
-Date: Fri, 05 Apr 2024 13:28:13 +0000
-Message-ID: <300249.r1983186296@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2024 13:28:17 +0000
+Message-ID: <300249.merged.1712323697@nixpkgs.nixlore.dev>
 In-Reply-To: <300249@nixpkgs.nixlore.dev>
 References: <300249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300249#pullrequestreview-1983186296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300249
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ec2029dce66f3de34a01bb40b1404252a78b59ae.

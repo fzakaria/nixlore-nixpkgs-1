@@ -1,41 +1,43 @@
-From: "sjbodzo" <sjbodzo@users.noreply.github.com>
+From: "Jess Bodzo" <jess.bodzo@ditto.live>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] auth0-cli: 1.1.2 -> 1.4.0
-Date: Fri, 05 Apr 2024 16:12:32 +0000
-Message-ID: <301875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] auth0-cli: 1.1.2 -> 1.4.0
+Date: Fri, 05 Apr 2024 16:12:33 +0000
+Message-ID: <301875.patch.042a17e5fe68@nixpkgs.nixlore.dev>
+In-Reply-To: <301875@nixpkgs.nixlore.dev>
+References: <301875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301875/commits/042a17e5fe687360c88bc4eda6b431eaf9903432
 X-GitHub-Login: sjbodzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release notes: https://github.com/auth0/auth0-cli/releases/tag/v1.4.0
-
-Upgrades the auth0 command line utility package to the latest release.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/auth0/auth0-cli/releases/tag/v1.4.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/301875
-base-commit: a64fa316aa181ec9abd330bd4ce2b9aeb4ed3dfa
+ pkgs/tools/admin/auth0-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/auth0-cli/default.nix b/pkgs/tools/admin/auth0-cli/default.nix
+index 44de0a5058b4..31ed1298db26 100644
+--- a/pkgs/tools/admin/auth0-cli/default.nix
++++ b/pkgs/tools/admin/auth0-cli/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "auth0-cli";
+-  version = "1.1.2";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "auth0";
+     repo = "auth0-cli";
+     rev = "v${version}";
+-    hash = "sha256-EJH+Vn7wvrQ2umjmSXHjbgf2uf/kRbDoo0usTMqDFo4=";
++    hash = "sha256-j7HT57/4rrrVkx9Zz+XuWD6UL0spdej+U5gWtFo1FSI=";
+   };
+ 
+-  vendorHash = "sha256-T8y7MPFebDU6skfz4Rqo0ElRRaldtfexOl99D7h+orU=";
++  vendorHash = "sha256-bWAneCRsQbPRxEM/3jr1/Lov6NV67MRycOgrlj3bKF8=";
+ 
+   ldflags = [
+     "-s" "-w"

@@ -1,32 +1,34 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: intel-undervolt
-Date: Fri, 05 Apr 2024 22:00:58 +0000
-Message-ID: <301938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auth0-cli: 1.1.2 -> 1.4.0
+Date: Fri, 05 Apr 2024 22:08:45 +0000
+Message-ID: <301875.c2040693176@nixpkgs.nixlore.dev>
+In-Reply-To: <301875@nixpkgs.nixlore.dev>
+References: <301875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301938
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301875#issuecomment-2040693176
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 301875` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-intel-undervolt is a tool for undervolting and throttling limits alteration for Intel CPUs.
+  1 package failed to build:
 
-**Metadata**
+- auth0-cli
 
-* homepage URL: https://github.com/kitsunyan/intel-undervolt
-* source URL: https://github.com/kitsunyan/intel-undervolt
-* license: gpl3+
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/301938
+Build fails due to failure in the test suite.
+```bash
+error: builder for '/nix/store/4nfarslfq9irxjzl4ahsxw1sxdsw4k16-auth0-cli-1.4.0.drv' failed with exit code 1;
+       last 10 log lines:
+       >                                -     (string) (len=19) "usernamePlaceholder": (string) (len=25) "Username or email address",
+       >                                  -     (string) (len=17) "wrong-credentials": (string) (len=26) "Wrong username or password",
+       >                                   -     (string) (len=23) "wrong-email-credentials": (string) (len=23) "Wrong email or password"
+       >                                 +    (string) (len=5) "login": (map[string]interface {}) (len=1) {
+       >                                     +     (string) (len=5) "title": (string) (len=33) "Welcome friend, glad to have you!"
+       >                                       }
+       >                 Test:           TestFetchUniversalLoginBrandingData/it_uses_a_default_branding_theme_if_it_fails_to_fetch_it
+       > FAIL
+       > FAIL        github.com/auth0/auth0-cli/internal/cli 8.333s
+```

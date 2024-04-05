@@ -1,49 +1,53 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-utils: allow hash to be used in mktplcRef
-Date: Fri, 05 Apr 2024 21:42:53 +0000
-Message-ID: <301936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-utils: allow `hash` to be used in mktplcRef
+Date: Fri, 05 Apr 2024 21:42:54 +0000
+Message-ID: <301936.patch.d9d0e40aeb44@nixpkgs.nixlore.dev>
+In-Reply-To: <301936@nixpkgs.nixlore.dev>
+References: <301936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301936/commits/d9d0e40aeb44274d9a6faa44d5aceb49a31ad9bc
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+SRI hashes are the new standard throughout Nixpkgs. Although `sha256`
+can be set to an SRI hash, it would be better to start using the generic
+attribute everywhere instead.
 
-SRI hashes are the new standard throughout Nixpkgs. Although `sha256` can be set to an SRI hash, it would be better to start using the generic attribute everywhere instead. I've updated existing packages using SRI hashes in this deprecated manner, but haven't converted any plain hashes to SRI format.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change-Id: Ie4fdd1e8bf7082d2d73802253c9aec45f99b1b96
 ---
+ .../editors/vscode/extensions/mktplcExtRefToFetchArgs.nix     | 4 ++--
+ pkgs/applications/editors/vscode/extensions/vscode-utils.nix  | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301936
-base-commit: 78db65bba5e8cb9440e2bc110ee9a004a9815fad
+diff --git a/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix b/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix
+index e871baa608ef..6c7ba096f6c5 100644
+--- a/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix
++++ b/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix
+@@ -1,10 +1,10 @@
+-{ publisher, name, version, arch ? "", sha256 ? "" }:
++{ publisher, name, version, arch ? "", sha256 ? "", hash ? "" }:
+ let
+   archurl = (if arch == "" then "" else "?targetPlatform=${arch}");
+ in
+ {
+   url = "https://${publisher}.gallery.vsassets.io/_apis/public/gallery/publisher/${publisher}/extension/${name}/${version}/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage${archurl}";
+-  sha256 = sha256;
++  inherit sha256 hash;
+   # The `*.vsix` file is in the end a simple zip file. Change the extension
+   # so that existing `unzip` hooks takes care of the unpacking.
+   name = "${publisher}-${name}.zip";
+diff --git a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+index 0eba230ad8e0..5712fe671423 100644
+--- a/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
++++ b/pkgs/applications/editors/vscode/extensions/vscode-utils.nix
+@@ -74,6 +74,7 @@ let
+     "publisher"
+     "version"
+     "sha256"
++    "hash"
+     "arch"
+   ];
+ 

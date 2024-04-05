@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] apkeep: 0.15.0 -> 0.16.0
-Date: Fri, 05 Apr 2024 00:34:46 +0000
-Message-ID: <301688.patch.48f1ff4e74f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] apkeep: add missing darwin framework
+Date: Fri, 05 Apr 2024 00:34:47 +0000
+Message-ID: <301688.patch.585b8e0ef0bc@nixpkgs.nixlore.dev>
 In-Reply-To: <301688@nixpkgs.nixlore.dev>
 References: <301688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301688/commits/48f1ff4e74f6d1851a9ac61b246a1f4a6fd1d101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301688/commits/585b8e0ef0bc20014b26b82eb06307498fce2563
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/apkeep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/apkeep/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix    | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/apkeep/default.nix b/pkgs/tools/misc/apkeep/default.nix
-index 2da292b815b6..7adc73aa9334 100644
+index 7adc73aa9334..2b52ab1d788a 100644
 --- a/pkgs/tools/misc/apkeep/default.nix
 +++ b/pkgs/tools/misc/apkeep/default.nix
-@@ -9,14 +9,14 @@
+@@ -5,6 +5,7 @@
+ , openssl
+ , pkg-config
+ , Security
++, SystemConfiguration
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "apkeep";
--  version = "0.15.0";
-+  version = "0.16.0";
+@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage rec {
+     openssl
+   ] ++ lib.optionals stdenv.isDarwin [
+     Security
++    SystemConfiguration
+   ];
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-PikUb9D9duMATo9hJgjuZUK3WXUKfnCDWJBE/bJI92c=";
-+    hash = "sha256-nPeXIzy9tYWeJrq1tIKXMILOjVnsAvsceY5dzz7+pYE=";
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 702e2c149f96..4b45e5e0abd8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29882,7 +29882,7 @@ with pkgs;
+   apache-directory-studio = callPackage ../applications/networking/apache-directory-studio { };
+ 
+   apkeep = callPackage ../tools/misc/apkeep {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
    };
  
--  cargoHash = "sha256-R58CzeI1Xho6kzjb9ktO7sr6TgM3Hf2VU0pK4hmb1v4=";
-+  cargoHash = "sha256-0NyZmZ00zmGfndz47NMeh76SMmh0ap6ZfkKebX7pMfw=";
- 
-   prePatch = ''
-     rm .cargo/config.toml
+   apngasm = callPackage ../applications/graphics/apngasm { };

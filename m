@@ -1,41 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.django_5: 5.0.3 -> 5.0.4
-Date: Fri, 05 Apr 2024 23:44:14 +0000
-Message-ID: <301946.patch.de6e1cb562c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.django_5: use pep517 lingo
+Date: Fri, 05 Apr 2024 23:44:15 +0000
+Message-ID: <301946.patch.8cfb28ef2a80@nixpkgs.nixlore.dev>
 In-Reply-To: <301946@nixpkgs.nixlore.dev>
 References: <301946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301946/commits/de6e1cb562c46eb5b4f3c2dd69d05f049b2b80c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301946/commits/8cfb28ef2a80f41f5a053bfaf2522f1f33d18c30
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/5.0/releases/5.0.4/
 ---
- pkgs/development/python-modules/django/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/django/5.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index d359df1c9a45..0804ca542840 100644
+index 0804ca542840..2bcf41dc39d9 100644
 --- a/pkgs/development/python-modules/django/5.nix
 +++ b/pkgs/development/python-modules/django/5.nix
-@@ -43,7 +43,7 @@
+@@ -6,7 +6,7 @@
+ , pythonOlder
+ , substituteAll
  
- buildPythonPackage rec {
-   pname = "django";
--  version = "5.0.3";
-+  version = "5.0.4";
-   pyproject = true;
+-# build
++# build-system
+ , setuptools
  
-   disabled = pythonOlder "3.10";
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Django";
-     inherit version;
--    hash = "sha256-X7N1gNz0omL5JYwfQ3OBmqzKkGQx9QXkaI4386mRld8=";
-+    hash = "sha256-S9AajIMLt3qKOw59iyW4h+U2rReoG6Lc5UdhNcczEr0=";
-   };
+ # patched in
+@@ -14,11 +14,11 @@
+ , gdal
+ , withGdal ? false
  
-   patches = [
+-# propagates
++# dependencies
+ , asgiref
+ , sqlparse
+ 
+-# extras
++# optional-dependencies
+ , argon2-cffi
+ , bcrypt
+ 
+@@ -83,16 +83,16 @@ buildPythonPackage rec {
+       --replace-fail "test_files" "dont_test_files"
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     asgiref
+     sqlparse
+   ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     argon2 = [
+       argon2-cffi
+     ];
+@@ -118,7 +118,7 @@ buildPythonPackage rec {
+     selenium
+     tblib
+     tzdata
+-  ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
++  ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+   doCheck = !stdenv.isDarwin;
+ 

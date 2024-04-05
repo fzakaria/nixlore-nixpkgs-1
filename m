@@ -1,33 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "rafal1137" <rafal1137@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] little_boxes: init at 1.10.0
-Date: Fri, 05 Apr 2024 11:52:38 +0000
-Message-ID: <296973.rc1553494637@nixpkgs.nixlore.dev>
-In-Reply-To: <296973.rc1550091550@nixpkgs.nixlore.dev>
-References: <296973@nixpkgs.nixlore.dev> <296973.rc1550091550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etlegacy: refactor
+Date: Fri, 05 Apr 2024 12:57:06 +0000
+Message-ID: <296713.c2039740989@nixpkgs.nixlore.dev>
+In-Reply-To: <296713@nixpkgs.nixlore.dev>
+References: <296713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296973#discussion_r1553494637
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296713#issuecomment-2039740989
+X-GitHub-Login: rafal1137
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/little_boxes/package.nix b/pkgs/by-name/li/little_boxes/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +, fetchFromGitHub
-> +, installShellFiles
-> +, testers
-> +, little_boxes
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "little_boxes";
+> > Just installed current version of etlegacy from nixpgks and noticed there are 2 diffrent etl and etlded binaries the one without `.arch` prefix and with them
+> 
+> Is that a problem? The non arch version is just a wrapper. https://github.com/NixOS/nixpkgs/pull/296713/files#diff-8d02616a7b0d001fe6baa69fa8e47281ab841736dc6d5f04768c7bcb6fe9a13fR96
 
-> Further, the whole text points to avoid changing the name for pname.
+Well some sort of symlink but why making extra entries.
 
-**The hyphenated style is preferred in all three package names**.
-
-> Further, as far as I remember, SDL libs are underscored:
-
-That does not prove that this preference is correct, or that it is correct to always adopt a package name the same with the upstream in this regard.
+@drupol As long install methods of pk3 is same there is nothing to change regarding it.
+Yeah aarch64 for Linux and MacOS you need hardware for it or cross-compile it.

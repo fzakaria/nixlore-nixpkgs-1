@@ -1,43 +1,54 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_030/100]_flyctl:_0.2.17_=E2=86=92_0.2.25?=
-Date: Fri, 05 Apr 2024 09:14:59 +0000
-Message-ID: <301778.patch.da8f2e0978cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] vimPlugins.texpresso-vim: init at 2024-03-08 (#299188)
+Date: Fri, 05 Apr 2024 09:15:00 +0000
+Message-ID: <301778.patch.78ef4695502d@nixpkgs.nixlore.dev>
 In-Reply-To: <301778@nixpkgs.nixlore.dev>
 References: <301778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/da8f2e0978cd8816cd4249c90818369a21eae9ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/78ef4695502d3549e69ecdff300ccfb7d9b3321c
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/superfly/flyctl/compare/v0.2.17...v0.2.25
 ---
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 0d7f9f2c38f6..84caa116eea4 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGo122Module rec {
-   pname = "flyctl";
--  version = "0.2.17";
-+  version = "0.2.25";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-XE1kZdR9ZbWMqp0neouZBvNtIJbOdzp/aMe+uA85zL8=";
-+    hash = "sha256-yMkTLUM/1P9VrsYaF4m9YyRLV6qz6uMiYlhUN5S58uU=";
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index df4e856202e9..b486da092b66 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -16985,6 +16985,18 @@ final: prev:
+     meta.homepage = "https://github.com/samodostal/image.nvim/";
    };
  
--  vendorHash = "sha256-ZX7hcxQJdSLwY37DnV3vKcBW+K9F5RMPUeMtWzm48Dc=";
-+  vendorHash = "sha256-TMlJbh9tMRNdeZlem27lgknuJ/YNFkVaWS9BNTTuXic=";
- 
-   subPackages = [ "." ];
- 
++  texpresso-vim = buildVimPlugin {
++    pname = "texpresso.vim";
++    version = "2024-03-08";
++    src = fetchFromGitHub {
++      owner = "let-def";
++      repo = "texpresso.vim";
++      rev = "04816dcdddc27e6c50fc2a4faff0ef1675a7ee8e";
++      sha256 = "08lzl0g1b287agscd345yg9cmxsj2vlbg83s1mgsa13qn81y6jga";
++    };
++    meta.homepage = "https://github.com/let-def/texpresso.vim/";
++  };
++
+   tinykeymap = buildVimPlugin {
+     pname = "tinykeymap";
+     version = "2024-02-17";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6472f5c9a248..7a36bbf12a30 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -901,6 +901,7 @@ https://github.com/wincent/terminus/,,
+ https://github.com/oberblastmeister/termwrapper.nvim/,,
+ https://github.com/ternjs/tern_for_vim/,,
+ https://github.com/KeitaNakamura/tex-conceal.vim/,,
++https://github.com/let-def/texpresso.vim/,HEAD,
+ https://github.com/johmsalas/text-case.nvim/,HEAD,
+ https://github.com/ron89/thesaurus_query.vim/,,
+ https://github.com/itchyny/thumbnail.vim/,,

@@ -1,36 +1,38 @@
 From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] lunar-client: 3.2.3 -> 3.2.4
-Date: Fri, 05 Apr 2024 09:15:19 +0000
-Message-ID: <301778.patch.3e99abb8fedc@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] jazz2: 2.5.0 -> 2.6.0
+Date: Fri, 05 Apr 2024 09:15:20 +0000
+Message-ID: <301778.patch.132a796a4576@nixpkgs.nixlore.dev>
 In-Reply-To: <301778@nixpkgs.nixlore.dev>
 References: <301778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/3e99abb8fedcac79a9892fce6a004cf3491f7090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/132a796a457607ff6a360fd44fb0d820438d14e2
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lu/lunar-client/package.nix | 4 ++--
+ pkgs/by-name/ja/jazz2/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
-index 3b8102c2d9ee..b675a0295b0a 100644
---- a/pkgs/by-name/lu/lunar-client/package.nix
-+++ b/pkgs/by-name/lu/lunar-client/package.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/by-name/ja/jazz2/package.nix b/pkgs/by-name/ja/jazz2/package.nix
+index ca7898848aa5..8db964b25144 100644
+--- a/pkgs/by-name/ja/jazz2/package.nix
++++ b/pkgs/by-name/ja/jazz2/package.nix
+@@ -16,13 +16,13 @@
+ assert lib.assertOneOf "graphicsLibrary" graphicsLibrary [ "SDL2" "GLFW" ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jazz2";
+-  version = "2.5.0";
++  version = "2.6.0";
  
- appimageTools.wrapType2 rec {
-   pname = "lunar-client";
--  version = "3.2.3";
-+  version = "3.2.4";
- 
-   src = fetchurl {
-     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}.AppImage";
--    hash = "sha512-2zuVURKDw+Z/8I1AO8G5KPVOlPIZC/Mbt9jK5gn9CV1zmRiWKL+m1/Bw9/h7fanBdm0fhfLklplmlTTabPm7dg==";
-+    hash = "sha512-KaQvjtSzQzebzPrcFBntCqP6fRbenH9tQo4LYO1TwDoJ7pAeZ8D4kSMRaRfFV0CPZ/pDnKECYdKXAuaujOpw8g==";
+   src = fetchFromGitHub {
+     owner = "deathkiller";
+     repo = "jazz2-native";
+     rev = finalAttrs.version;
+-    hash = "sha256-IFsSIfHmSE6B1bpc5RWetJnlkv/jjlAUvRFV1pvVVNo=";
++    hash = "sha256-ZTQz6+2myUIJr2HqiwYksM7qiwXrd4+3+h1TC6FuPFU=";
    };
  
-   extraInstallCommands =
+   patches = [ ./nocontent.patch ];

@@ -1,17 +1,21 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s3-credentials: 0.15 -> 0.16.1
-Date: Fri, 05 Apr 2024 14:47:05 +0000
-Message-ID: <301750.r1983408302@nixpkgs.nixlore.dev>
-In-Reply-To: <301750@nixpkgs.nixlore.dev>
-References: <301750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.9.5 -> 0.10.0
+Date: Fri, 05 Apr 2024 14:47:11 +0000
+Message-ID: <301796.c2039991274@nixpkgs.nixlore.dev>
+In-Reply-To: <301796@nixpkgs.nixlore.dev>
+References: <301796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301750#pullrequestreview-1983408302
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301796#issuecomment-2039991274
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 301796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+  3 packages built:
+
+- uiua
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode

@@ -1,31 +1,121 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] python312Packages.mypy-boto3-medialive: 1.34.70 -> 1.34.77
+Subject: [PATCH 2/3] python312Packages.snowflake-connector-python: refactor
 Date: Fri, 05 Apr 2024 07:20:47 +0000
-Message-ID: <301748.patch.95b14cf10fcd@nixpkgs.nixlore.dev>
-In-Reply-To: <301748@nixpkgs.nixlore.dev>
-References: <301748@nixpkgs.nixlore.dev>
+Message-ID: <301749.patch.4d9010c2a5b3@nixpkgs.nixlore.dev>
+In-Reply-To: <301749@nixpkgs.nixlore.dev>
+References: <301749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301748/commits/95b14cf10fcd49e83d098edaeeb18a08767eff27
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301749/commits/4d9010c2a5b3ca7ebd9d4df1966e097deffbc606
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../snowflake-connector-python/default.nix    | 41 +++++++------------
+ 1 file changed, 14 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 4a65fd061127..df3aa0d6e402 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -469,7 +469,7 @@ rec {
+diff --git a/pkgs/development/python-modules/snowflake-connector-python/default.nix b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+index 1cab79f2f0de..beabc333f26f 100644
+--- a/pkgs/development/python-modules/snowflake-connector-python/default.nix
++++ b/pkgs/development/python-modules/snowflake-connector-python/default.nix
+@@ -1,21 +1,24 @@
+ { lib
+ , asn1crypto
+ , buildPythonPackage
+-, pythonRelaxDepsHook
+ , certifi
+ , cffi
+ , charset-normalizer
++, cython
+ , fetchPypi
+ , filelock
+ , idna
+ , keyring
+ , oscrypto
+ , packaging
++, pandas
+ , platformdirs
++, pyarrow
+ , pycryptodomex
+ , pyjwt
+ , pyopenssl
+ , pythonOlder
++, pythonRelaxDepsHook
+ , pytz
+ , requests
+ , setuptools
+@@ -28,43 +31,26 @@
+ buildPythonPackage rec {
+   pname = "snowflake-connector-python";
+   version = "3.8.0";
+-  format = "pyproject";
++  pyproject = true;
  
-   mypy-boto3-mediaconvert = buildMypyBoto3Package "mediaconvert" "1.34.33" "sha256-7OwfjcWDE1AHvpyOu3fE5YBwjQscpa+VnE7eylk1unA=";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
--  mypy-boto3-medialive = buildMypyBoto3Package "medialive" "1.34.70" "sha256-WMBmgEckAoWpwe/YMJsVRZnbkT8dbr8F1S3AW1PRF+4=";
-+  mypy-boto3-medialive = buildMypyBoto3Package "medialive" "1.34.77" "sha256-2SRqRzh96HS6KKN0Xpbf8xq2XedS1etMm316rnIpu9k=";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-tbXoXQK0NIofLWxn30gpqjOHlnsBM9K3+jHRkNBgnDE=";
+   };
  
-   mypy-boto3-mediapackage = buildMypyBoto3Package "mediapackage" "1.34.0" "sha256-4DJ2zVk0satmVn+TZdDExx/+ClJpc1bdmbvl72Joe5U=";
+-  # snowflake-connector-python requires arrow 10.0.1, which we don't have in
+-  # nixpkgs, so we cannot build the C extensions that use it. thus, patch out
+-  # cython and pyarrow from the build dependencies
+-  #
+-  # keep an eye on following issue for improvements to this situation:
+-  #
+-  #   https://github.com/snowflakedb/snowflake-connector-python/issues/1144
+-  #
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace '"cython",' "" \
+-      --replace '"pyarrow>=10.0.1,<10.1.0",' ""
+-  '';
+-
+-  nativeBuildInputs = [
+-    pythonRelaxDepsHook
++  build-system = [
++    cython
+     setuptools
+     wheel
+   ];
  
+-  pythonRelaxDeps = [
+-    "pyOpenSSL"
+-    "charset-normalizer"
+-    "cryptography"
+-    "platformdirs"
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     asn1crypto
+     certifi
+     cffi
+@@ -85,6 +71,7 @@ buildPythonPackage rec {
+   ];
+ 
+   passthru.optional-dependencies = {
++    pandas = [ pandas pyarrow ];
+     secure-local-storage = [ keyring ];
+   };
+ 
+@@ -98,10 +85,10 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/snowflakedb/snowflake-connector-python/blob/v${version}/DESCRIPTION.md";
+     description = "Snowflake Connector for Python";
+     homepage = "https://github.com/snowflakedb/snowflake-connector-python";
++    changelog = "https://github.com/snowflakedb/snowflake-connector-python/blob/v${version}/DESCRIPTION.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ ];
+   };
+-}
++}
+\ No newline at end of file

@@ -1,61 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.markdown: 3.5.2 -> 3.6.0
-Date: Fri, 05 Apr 2024 09:00:12 +0000
-Message-ID: <301773.patch.0c3c500d024a@nixpkgs.nixlore.dev>
-In-Reply-To: <301773@nixpkgs.nixlore.dev>
-References: <301773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.pylitterbot: 2023.4.9 -> 2023.4.10
+Date: Fri, 05 Apr 2024 09:03:44 +0000
+Message-ID: <301774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301773/commits/0c3c500d024a538f3d4884cdc43948aec3541e9f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301774
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Python-Markdown/markdown/releases/tag/3.6
----
- .../python-modules/markdown/default.nix          | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+Diff: https://github.com/natekspencer/pylitterbot/compare/refs/tags/v2023.4.9...v2023.4.10
 
-diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
-index f31af525f1e6..70bff8d2c854 100644
---- a/pkgs/development/python-modules/markdown/default.nix
-+++ b/pkgs/development/python-modules/markdown/default.nix
-@@ -10,28 +10,30 @@
- 
- buildPythonPackage rec {
-   pname = "markdown";
--  version = "3.5.2";
-+  version = "3.6";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
--  pyproject = true;
--
-   src = fetchFromGitHub {
-     owner = "Python-Markdown";
-     repo = "markdown";
-     rev = "refs/tags/${version}";
--    hash = "sha256-YLOLDiS93zpjJWzkWXcutjZw9iB/FfbjxQXjau2B+JQ=";
-+    hash = "sha256-jGo9/ZS2EhMDl/o1ref7Owqckuc7am578Ojmcz2aWIE=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-   ];
- 
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
-+  dependencies = lib.optionals (pythonOlder "3.10") [
-     importlib-metadata
-   ];
- 
--  nativeCheckInputs = [ unittestCheckHook pyyaml ];
-+  nativeCheckInputs = [
-+    unittestCheckHook
-+    pyyaml
-+  ];
- 
-   pythonImportsCheck = [ "markdown" ];
- 
+Changelog: https://github.com/natekspencer/pylitterbot/releases/tag/v2023.4.10
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301774
+base-commit: ba8e82848732220598bab1a5dc33ead37ff045b5

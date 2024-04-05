@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python312Packages.glean-parser: 13.0.0 -> 13.0.1
-Date: Fri, 05 Apr 2024 09:15:28 +0000
-Message-ID: <301778.patch.3f935066b4e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/nix-ld: fix typo
+Date: Fri, 05 Apr 2024 09:15:29 +0000
+Message-ID: <301778.patch.c71c0972826f@nixpkgs.nixlore.dev>
 In-Reply-To: <301778@nixpkgs.nixlore.dev>
 References: <301778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/3f935066b4e1101ae18094da7724a190b286a182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/c71c0972826fa1d8350b561dfdb4f03f8b398711
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/glean-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/programs/nix-ld.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/glean-parser/default.nix b/pkgs/development/python-modules/glean-parser/default.nix
-index 7f0dfe2d5e87..86a4c6248f5d 100644
---- a/pkgs/development/python-modules/glean-parser/default.nix
-+++ b/pkgs/development/python-modules/glean-parser/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/nixos/modules/programs/nix-ld.nix b/nixos/modules/programs/nix-ld.nix
+index 833fe96c7dd1..b095437733cc 100644
+--- a/nixos/modules/programs/nix-ld.nix
++++ b/nixos/modules/programs/nix-ld.nix
+@@ -3,7 +3,7 @@ let
+   cfg = config.programs.nix-ld;
  
- buildPythonPackage rec {
-   pname = "glean-parser";
--  version = "13.0.0";
-+  version = "13.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "glean_parser";
-     inherit version;
--    hash = "sha256-gzeAyrfgVwNLNSeGIDr5TyGvywCUy+1gEEcfXcIaX5E=";
-+    hash = "sha256-/urUy+xpMO04pI31uunrTuSGu0Am3fLzIGuF+AJ50ec=";
-   };
- 
-   postPatch = ''
+   nix-ld-libraries = pkgs.buildEnv {
+-    name = "lb-library-path";
++    name = "ld-library-path";
+     pathsToLink = [ "/lib" ];
+     paths = map lib.getLib cfg.libraries;
+     # TODO make glibc here configurable?

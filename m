@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] highs: init at 1.6.0
-Date: Sun, 31 Mar 2024 16:37:36 +0000
-Message-ID: <273289.closed.1711903056@nixpkgs.nixlore.dev>
-In-Reply-To: <273289@nixpkgs.nixlore.dev>
-References: <273289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Allow relative lua modules at runtime
+Date: Fri, 05 Apr 2024 18:10:21 +0000
+Message-ID: <273342.c2040364073@nixpkgs.nixlore.dev>
+In-Reply-To: <273342@nixpkgs.nixlore.dev>
+References: <273342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273289
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273342#issuecomment-2040364073
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@heyarne sry it took so long but this should be fine on master. Thanks to your contributions and @lolbinarycat  we now have some more tests https://github.com/NixOS/nixpkgs/blob/c67ab4eed2b3acd301748495b380437e0ba127d1/pkgs/development/interpreters/lua-5/tests/default.nix#L45 .  feel free to open an issue if it's not good yet.

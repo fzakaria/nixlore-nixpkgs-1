@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [23.11] Backport Electron updates, init electron_29, init electron_28-bin, init electron_29-bin
-Date: Fri, 05 Apr 2024 18:56:01 +0000
-Message-ID: <301322.c2040449403@nixpkgs.nixlore.dev>
-In-Reply-To: <301322@nixpkgs.nixlore.dev>
-References: <301322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongoose: 3.3.2 -> 3.3.3
+Date: Fri, 05 Apr 2024 19:07:59 +0000
+Message-ID: <301223.merged.1712344079@nixpkgs.nixlore.dev>
+In-Reply-To: <301223@nixpkgs.nixlore.dev>
+References: <301223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301322#issuecomment-2040449403
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301223
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ofborg is too slow to build electron
-
-It took  3h on my AMD machine :sweat_smile:
+Merged into master as 166419b6a7fb9e29fcd33dbb797c8704b9ad2c90.

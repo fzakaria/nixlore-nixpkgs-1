@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] silverbullet: init at 0.7.6
-Date: Fri, 05 Apr 2024 04:31:50 +0000
-Message-ID: <291346.merged.1712291510@nixpkgs.nixlore.dev>
-In-Reply-To: <291346@nixpkgs.nixlore.dev>
-References: <291346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchman: 2024.01.22.00 -> 2024.03.11.00
+Date: Fri, 05 Apr 2024 17:10:54 +0000
+Message-ID: <291537.closed.1712337054@nixpkgs.nixlore.dev>
+In-Reply-To: <291537@nixpkgs.nixlore.dev>
+References: <291537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291537
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c821c015c5bcb907bc48e2aa51b97c323f5d5a51.
+Closed without merging.

@@ -1,15 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.protego: 0.3.0 -> 0.3.1
-Date: Fri, 05 Apr 2024 21:56:14 +0000
-Message-ID: <301862.merged.1712354174@nixpkgs.nixlore.dev>
-In-Reply-To: <301862@nixpkgs.nixlore.dev>
-References: <301862@nixpkgs.nixlore.dev>
+Subject: Package request: intel-undervolt
+Date: Fri, 05 Apr 2024 22:00:58 +0000
+Message-ID: <301938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301862
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301938
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c81e5bafaff435d061cf2f4d0c3a32d21e395727.
+**Project description**
+
+intel-undervolt is a tool for undervolting and throttling limits alteration for Intel CPUs.
+
+**Metadata**
+
+* homepage URL: https://github.com/kitsunyan/intel-undervolt
+* source URL: https://github.com/kitsunyan/intel-undervolt
+* license: gpl3+
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301938

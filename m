@@ -1,29 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aegisub: 3.3.3 -> feature_11
-Date: Fri, 05 Apr 2024 03:45:59 +0000
-Message-ID: <301606.rc1552790683@nixpkgs.nixlore.dev>
-In-Reply-To: <301606.patch.e696d45c4d9b@nixpkgs.nixlore.dev>
-References: <301606@nixpkgs.nixlore.dev> <301606.patch.e696d45c4d9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stem: init at 1.8.2
+Date: Fri, 05 Apr 2024 03:46:15 +0000
+Message-ID: <301559.c2038818202@nixpkgs.nixlore.dev>
+In-Reply-To: <301559@nixpkgs.nixlore.dev>
+References: <301559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301606#discussion_r1552790683
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301559#issuecomment-2038818202
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
-> @@ -2,162 +2,214 @@
-> [...]
-> -  ++ optional pulseaudioSupport libpulseaudio
-> -  ++ optional spellcheckSupport hunspell
-> -  ;
-> -
-> -  enableParallelBuilding = true;
-> +  buildInputs =
-> +    [
-> +      fontconfig
+> @kirillrdy I think discussing this may be too offtopic for here, but I can't see a way to do that. There are packages that have the same name but might be different packages and so shouldn't be auto-rejected. And checking say the source URL might be weird if it's a diff version or if it's a mirror. I think the current system is generally fine as it is, though if there's a way to do that that I'm not seeing I think making an issue would be appreciated.
 
-Please place the reformatting in a separate commit before the changes. Or even in a separate PR if you wish.
+@imadnyc yeah, we don't need fully automated, semi is fine.
 
-(Nor does it follow [RFC 166](https://github.com/NixOS/rfcs/blob/master/rfcs/0166-nix-formatting.md): do you use formatters other than `nixfmt-rfc-style`?)
+as for this PR, @Tochiaha tor-prompt binary can be used from `python3Packages.stem` we can also expose it via `python3Packages.stem.toPythonApplication` via by-name

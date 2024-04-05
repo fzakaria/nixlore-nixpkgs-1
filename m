@@ -1,81 +1,19 @@
-From: "ashuramaruzxc" <ashuramaru@tenjin-dk.com>
+From: "genevieve-me" <genevieve-me@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
-Date: Fri, 05 Apr 2024 13:40:03 +0000
-Message-ID: <301845.patch.b0fbe664b2c9@nixpkgs.nixlore.dev>
-In-Reply-To: <301845@nixpkgs.nixlore.dev>
-References: <301845@nixpkgs.nixlore.dev>
+Subject: Re: Allow pre-/post-releases in pythonRuntimeDepsCheckHook
+Date: Fri, 05 Apr 2024 13:42:21 +0000
+Message-ID: <301698.c2039838223@nixpkgs.nixlore.dev>
+In-Reply-To: <301698@nixpkgs.nixlore.dev>
+References: <301698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845/commits/b0fbe664b2c965374f335d8a5a578ca20b28cd06
-X-GitHub-Login: ashuramaruzxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301698#issuecomment-2039838223
+X-GitHub-Login: genevieve-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../thcrap-steam-proton-wrapper/package.nix   | 56 +++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix
+OK, not getting an alpha release by default does make sense for upstream behavior. However, I tried specifying pre-releases and still find the results a little odd, eg `Requirement("foo>0.1.dev1").specifier.contains("1.0.dev1")` is False.
 
-diff --git a/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix b/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix
-new file mode 100644
-index 000000000000..56a6029847d4
---- /dev/null
-+++ b/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib
-+  , stdenv
-+  , fetchFromGitHub
-+  , makeWrapper
-+  , bash
-+  , subversion
-+  , gnome
-+}:
-+stdenv.mkDerivation {
-+  pname = "thcrap-proton";
-+  version = "0-unstable-2024-04-03";
-+
-+  src = fetchFromGitHub {
-+    owner = "tactikauan";
-+    repo = "thcrap-steam-proton-wrapper";
-+    rev = "2b636c3f5f1ce1b9b41f731aa9397aa68d2ce66b";
-+    sha256 = "sha256-J2O8F75NMdsxSaNVr8zLf+vLEJE6CHqWQIIscuuJZ3o=";
-+  };
-+
-+  buildInputs = [ subversion ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp thcrap_proton $out/bin/thcrap_proton
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/thcrap_proton \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          bash
-+          subversion
-+          gnome.zenity
-+        ]
-+      }
-+  '';
-+
-+  meta = {
-+    description = "A wrapper script for launching the official Touhou games on Steam with patches through Proton on GNU/Linux";
-+    homepage = "https://github.com/tactikauan/thcrap-steam-proton-wrapper";
-+    license = lib.licenses.unlicense;
-+    maintainers = with lib.maintainers; [ ashuramaruzxc ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    mainProgram = "thcrap_proton";
-+  };
-+}
+Getting back to nixpkgs, is there a policy about packaging developmental releases? My naive reaction is that they will often fail pythonRuntimeDepsCheckHook for most packages consuming them as a dependency, so it would be nice to avoid that, but I'm sure there is a lot of context I'm missing.
+
+For example, the exact python library that bit me was psycopg-pool, and I don't face the issue with a small patch to nixpkgs to build it from the `pool-3.2.1` tag instead of the same tag as its parent `psycopg`. Would such a PR be welcome?

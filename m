@@ -1,22 +1,15 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-vsliveshare.vsliveshare: 1.0.5900 -> 1.0.5918
-Date: Fri, 05 Apr 2024 21:44:57 +0000
-Message-ID: <301921.rc1554337503@nixpkgs.nixlore.dev>
-In-Reply-To: <301921.rc1554292928@nixpkgs.nixlore.dev>
-References: <301921@nixpkgs.nixlore.dev> <301921.rc1554292928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mitogen: 0.3.5 -> 0.3.6
+Date: Fri, 05 Apr 2024 21:45:57 +0000
+Message-ID: <301879.merged.1712353557@nixpkgs.nixlore.dev>
+In-Reply-To: <301879@nixpkgs.nixlore.dev>
+References: <301879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301921#discussion_r1554337503
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301879
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -24,6 +24,7 @@
->  , typst-lsp
->  , typst-preview
->  , autoPatchelfHook
-> +, xsel  # for ms-vsliveshare.vsliveshare
-
-I did so such that the conversation would not get split into two locations. I think you might have missed [this](https://github.com/NixOS/nixpkgs/pull/301921#discussion_r1554294110). ^^
+Merged into master as 05a30e71ad45b5ed8ba92cad0687de3db715c21e.

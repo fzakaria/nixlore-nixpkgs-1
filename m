@@ -1,51 +1,66 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: 24.0.3 -> 24.0.4
-Date: Fri, 05 Apr 2024 22:19:17 +0000
-Message-ID: <301941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: 24.0.3 -> 24.0.4 Remove backport-radeon-crash-fix.patch added in commit 3ecdb72 Since merged into upstream
+Date: Fri, 05 Apr 2024 22:19:18 +0000
+Message-ID: <301941.patch.93fbdd30ad3c@nixpkgs.nixlore.dev>
+In-Reply-To: <301941@nixpkgs.nixlore.dev>
+References: <301941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301941/commits/93fbdd30ad3c28f2884d8a0e705406e773f5176f
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update mesa: 24.0.3 -> 24.0.4
-
-Remove backport-radeon-crash-fix.patch added in commit 3ecdb722ea76a3b72d375218c93d8a98dd48f75b since [merged into upstream](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/28240).
-Closes https://github.com/NixOS/nixpkgs/issues/301843
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/mesa/backport-radeon-crash-fix.patch  | 13 -------------
+ pkgs/development/libraries/mesa/default.nix         |  9 ++-------
+ 2 files changed, 2 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/development/libraries/mesa/backport-radeon-crash-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301941
-base-commit: 6177b963e00a7da955005cd55711aebb016c416b
+diff --git a/pkgs/development/libraries/mesa/backport-radeon-crash-fix.patch b/pkgs/development/libraries/mesa/backport-radeon-crash-fix.patch
+deleted file mode 100644
+index 62915abcf242..000000000000
+--- a/pkgs/development/libraries/mesa/backport-radeon-crash-fix.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/src/gallium/winsys/radeon/drm/radeon_drm_bo.c b/src/gallium/winsys/radeon/drm/radeon_drm_bo.c
+-index 2e1d9c488e2..7979cad75fa 100644
+---- a/src/gallium/winsys/radeon/drm/radeon_drm_bo.c
+-+++ b/src/gallium/winsys/radeon/drm/radeon_drm_bo.c
+-@@ -729,7 +729,7 @@ bool radeon_bo_can_reclaim_slab(void *priv, struct pb_slab_entry *entry)
+- {
+-    struct radeon_bo *bo = container_of(entry, struct radeon_bo, u.slab.entry);
+- 
+--   return radeon_bo_can_reclaim(NULL, &bo->base);
+-+   return radeon_bo_can_reclaim(priv, &bo->base);
+- }
+- 
+- static void radeon_bo_slab_destroy(void *winsys, struct pb_buffer_lean *_buf)
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 2b201bad7623..47c92f53f1d0 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -81,8 +81,8 @@
+ # nix build .#mesa .#pkgsi686Linux.mesa .#pkgsCross.aarch64-multiplatform.mesa .#pkgsMusl.mesa
+ 
+ let
+-  version = "24.0.3";
+-  hash = "sha256-d67JoqN7fTWW6hZAs8xT0LXZs7Uqvtid4H43F+kb/b4=";
++  version = "24.0.4";
++  hash = "sha256-kP69MKCYy82X/2Lsw9z1yT129/oxTelEz86BlRunRfA=";
+ 
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
+@@ -141,11 +141,6 @@ self = stdenv.mkDerivation {
+ 
+   patches = [
+     ./opencl.patch
+-
+-    # Backport crash fix for Radeon (legacy) kernel driver
+-    # see https://gitlab.freedesktop.org/mesa/mesa/-/issues/10613
+-    # FIXME: remove when merged upstream
+-    ./backport-radeon-crash-fix.patch
+   ];
+ 
+   postPatch = ''

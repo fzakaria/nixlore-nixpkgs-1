@@ -1,70 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python312Packages.qcs-sdk-python: format with nixfmt
-Date: Fri, 05 Apr 2024 07:34:21 +0000
-Message-ID: <301754.patch.cea4300422d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python312Packages.pyquil: 4.7.0 -> 4.8.0
+Date: Fri, 05 Apr 2024 07:34:22 +0000
+Message-ID: <301754.patch.b61fa31e8771@nixpkgs.nixlore.dev>
 In-Reply-To: <301754@nixpkgs.nixlore.dev>
 References: <301754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301754/commits/cea4300422d1082edf4b4bd28e93e7a146acc2e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301754/commits/b61fa31e8771238406fd0611773812685904dbd1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/rigetti/pyquil/compare/refs/tags/v4.7.0...v4.8.0
+
+Changelog: https://github.com/rigetti/pyquil/blob/v4.8.0/CHANGELOG.md
 ---
- .../python-modules/pyquil/default.nix         |  2 ++
- .../python-modules/qcs-sdk-python/default.nix | 23 +++++++++----------
- 2 files changed, 13 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/pyquil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
-index 2fdba78c393c..72e7e5c7574c 100644
+index 72e7e5c7574c..825e5b61543d 100644
 --- a/pkgs/development/python-modules/pyquil/default.nix
 +++ b/pkgs/development/python-modules/pyquil/default.nix
-@@ -45,6 +45,8 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [
-     "lark"
-     "networkx"
-+    "packaging"
-+    "qcs-sdk-python"
-   ];
- 
-   build-system = [
-diff --git a/pkgs/development/python-modules/qcs-sdk-python/default.nix b/pkgs/development/python-modules/qcs-sdk-python/default.nix
-index 785728c32220..100a7874fd18 100644
---- a/pkgs/development/python-modules/qcs-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/qcs-sdk-python/default.nix
-@@ -1,12 +1,13 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, pytest-asyncio
--, pytestCheckHook
--, pythonOlder
--, quil
--, rustPlatform
--, syrupy
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+  quil,
-+  rustPlatform,
-+  syrupy,
- }:
+@@ -30,7 +30,7 @@
  
  buildPythonPackage rec {
-@@ -37,9 +38,7 @@ buildPythonPackage rec {
-     rustPlatform.maturinBuildHook
-   ];
+   pname = "pyquil";
+-  version = "4.7.0";
++  version = "4.8.0";
+   pyproject = true;
  
--  dependencies = [
--    quil
--  ];
-+  dependencies = [ quil ];
+   disabled = pythonOlder "3.7";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     owner = "rigetti";
+     repo = "pyquil";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jzQv9XBJSxdpSWDEEPuHwYfIemelpmVKJUigpz6NWdo=";
++    hash = "sha256-MGI+R3oteqDWsXP+SlAGSRGiQiAj44YG6V7o90A4Krc=";
+   };
  
-   nativeCheckInputs = [
-     pytest-asyncio
+   pythonRelaxDeps = [

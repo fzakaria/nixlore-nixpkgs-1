@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "plokid" <plokid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-protobuf: 4.24.0.20240129 -> 4.24.0.20240311
-Date: Fri, 05 Apr 2024 04:17:36 +0000
-Message-ID: <292778.closed.1712290656@nixpkgs.nixlore.dev>
-In-Reply-To: <292778@nixpkgs.nixlore.dev>
-References: <292778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.uosc: 5.1.1 -> 5.2.0
+Date: Fri, 05 Apr 2024 04:18:41 +0000
+Message-ID: <292868.c2038883760@nixpkgs.nixlore.dev>
+In-Reply-To: <292868@nixpkgs.nixlore.dev>
+References: <292868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292778
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292868#issuecomment-2038883760
+X-GitHub-Login: plokid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+still in check? @nbraud

@@ -1,51 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.pylitterbot: 2023.4.9 -> 2023.4.10
-Date: Fri, 05 Apr 2024 09:03:44 +0000
-Message-ID: <301774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pylitterbot: refactor
+Date: Fri, 05 Apr 2024 09:03:45 +0000
+Message-ID: <301774.patch.589df7c90833@nixpkgs.nixlore.dev>
+In-Reply-To: <301774@nixpkgs.nixlore.dev>
+References: <301774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301774/commits/589df7c908333f6b64f2a283ddbc67ba2b010185
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/natekspencer/pylitterbot/compare/refs/tags/v2023.4.9...v2023.4.10
-
-Changelog: https://github.com/natekspencer/pylitterbot/releases/tag/v2023.4.10
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pylitterbot/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301774
-base-commit: ba8e82848732220598bab1a5dc33ead37ff045b5
+diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
+index 0c33c0b2cdf5..ae3acff07e4a 100644
+--- a/pkgs/development/python-modules/pylitterbot/default.nix
++++ b/pkgs/development/python-modules/pylitterbot/default.nix
+@@ -16,23 +16,23 @@
+ buildPythonPackage rec {
+   pname = "pylitterbot";
+   version = "2023.4.11";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "natekspencer";
+-    repo = pname;
++    repo = "pylitterbot";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-OTyQgcGGNktCgYJN33SZn7La7ec+gwR/yVDuH7kcEh4=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+     poetry-dynamic-versioning
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     deepdiff
+     pyjwt

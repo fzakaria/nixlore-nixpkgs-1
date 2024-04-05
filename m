@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "link2xt" <link2xt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gossip: init at 0.9
-Date: Fri, 05 Apr 2024 15:02:49 +0000
-Message-ID: <299712.merged.1712329369@nixpkgs.nixlore.dev>
-In-Reply-To: <299712@nixpkgs.nixlore.dev>
-References: <299712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-rpc-server: init at 1.136.3
+Date: Fri, 05 Apr 2024 15:17:37 +0000
+Message-ID: <299844.c2040067729@nixpkgs.nixlore.dev>
+In-Reply-To: <299844@nixpkgs.nixlore.dev>
+References: <299844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299712
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299844#issuecomment-2040067729
+X-GitHub-Login: link2xt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e85c250d18598c1e321b6870a7556963e205c074.
+@dotlambda For me this PR seems to be ready, is there anything else that needs to be changed?

@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libstrophe: 0.12.3 -> 0.13.1
-Date: Fri, 05 Apr 2024 23:46:51 +0000
-Message-ID: <300275.merged.1712360811@nixpkgs.nixlore.dev>
-In-Reply-To: <300275@nixpkgs.nixlore.dev>
-References: <300275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpointmatcher: 1.3.1 -> 1.4.2
+Date: Fri, 05 Apr 2024 23:47:57 +0000
+Message-ID: <300291.merged.1712360877@nixpkgs.nixlore.dev>
+In-Reply-To: <300291@nixpkgs.nixlore.dev>
+References: <300291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300275
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300291
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43c12d323af6c7e7a9547fcd394f8e4d560dc994.
+Merged into master as a3402282c5d499c39ebc3be51bdd04494f57eebd.

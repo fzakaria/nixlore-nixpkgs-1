@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] base16384: 2.2.5 -> 2.3.0
-Date: Fri, 05 Apr 2024 13:31:22 +0000
-Message-ID: <301822.merged.1712323882@nixpkgs.nixlore.dev>
-In-Reply-To: <301822@nixpkgs.nixlore.dev>
-References: <301822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate: 0.5.4 -> 0.6.1
+Date: Fri, 05 Apr 2024 13:32:17 +0000
+Message-ID: <301840.c2039816415@nixpkgs.nixlore.dev>
+In-Reply-To: <301840@nixpkgs.nixlore.dev>
+References: <301840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301822
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301840#issuecomment-2039816415
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea91417013c0e277d71f4d28c6299d75826e291d.
+Pinging @deliciouslytyped @lilyinstarlight for review

@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: foldingathome service, make passkey and account-token option and passkey-file, account-token-file
-Date: Fri, 05 Apr 2024 18:29:58 +0000
-Message-ID: <300448.c2040400082@nixpkgs.nixlore.dev>
-In-Reply-To: <300448@nixpkgs.nixlore.dev>
-References: <300448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.textual: 0.53.1 -> 0.56.4
+Date: Fri, 05 Apr 2024 19:16:47 +0000
+Message-ID: <300110.c2040488526@nixpkgs.nixlore.dev>
+In-Reply-To: <300110@nixpkgs.nixlore.dev>
+References: <300110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300448#issuecomment-2040400082
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300110#issuecomment-2040488526
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, my backlog is full right now
+https://github.com/NixOS/nixpkgs/pull/298595#issuecomment-2040488011

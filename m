@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.parsel: 1.8.1 -> 1.9.0
-Date: Fri, 05 Apr 2024 20:21:53 +0000
-Message-ID: <296360.closed.1712348513@nixpkgs.nixlore.dev>
-In-Reply-To: <296360@nixpkgs.nixlore.dev>
-References: <296360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packet: remove
+Date: Fri, 05 Apr 2024 23:34:49 +0000
+Message-ID: <296067.merged.1712360089@nixpkgs.nixlore.dev>
+In-Reply-To: <296067@nixpkgs.nixlore.dev>
+References: <296067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296067
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4212b152a004308a5956766ae1f203f2e906372d.

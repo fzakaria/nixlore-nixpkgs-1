@@ -1,19 +1,21 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
-Date: Fri, 05 Apr 2024 14:33:46 +0000
-Message-ID: <301845.c2039959049@nixpkgs.nixlore.dev>
-In-Reply-To: <301845@nixpkgs.nixlore.dev>
-References: <301845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.9.5 -> 0.10.0
+Date: Fri, 05 Apr 2024 14:34:19 +0000
+Message-ID: <301796.c2039960047@nixpkgs.nixlore.dev>
+In-Reply-To: <301796@nixpkgs.nixlore.dev>
+References: <301796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845#issuecomment-2039959049
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301796#issuecomment-2039960047
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 301796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- thcrap-steam-proton-wrapper
+- uiua
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode

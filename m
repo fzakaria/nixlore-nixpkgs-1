@@ -1,24 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.58 -> 2.4.59
-Date: Fri, 05 Apr 2024 12:51:44 +0000
-Message-ID: <301589.c2039727922@nixpkgs.nixlore.dev>
-In-Reply-To: <301589@nixpkgs.nixlore.dev>
-References: <301589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains: update versions
+Date: Fri, 05 Apr 2024 14:28:02 +0000
+Message-ID: <301635.r1983358541@nixpkgs.nixlore.dev>
+In-Reply-To: <301635@nixpkgs.nixlore.dev>
+References: <301635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301589#issuecomment-2039727922
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301635#pullrequestreview-1983358541
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-301589-to-release-23.11 origin/release-23.11
-cd .worktree/backport-301589-to-release-23.11
-git switch --create backport-301589-to-release-23.11
-git cherry-pick -x 331f875bded4c76bff24d73c77f27e945a56eaa2
-```
+Intellij Ultimate works for me, although the JCEF version needs to be updated as well (to make sure the markdown previews and such work properly), but perhaps that is easiest after #301653?
+
+Reviewed-by: niknetniko <niknetniko@users.noreply.github.com>

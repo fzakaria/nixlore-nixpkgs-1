@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] signal-desktop: 7.2.1 -> 7.3.1, signal-desktop (aarch64): 6.46.0 -> 7.3.0
-Date: Fri, 05 Apr 2024 13:33:57 +0000
-Message-ID: <300005.merged.1712324037@nixpkgs.nixlore.dev>
-In-Reply-To: <300005@nixpkgs.nixlore.dev>
-References: <300005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openapi-changes: init at v0.0.61
+Date: Fri, 05 Apr 2024 13:48:57 +0000
+Message-ID: <299859.c2039853541@nixpkgs.nixlore.dev>
+In-Reply-To: <299859@nixpkgs.nixlore.dev>
+References: <299859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300005
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299859#issuecomment-2039853541
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 5c606d956be9d7817db5d28150dd31f19202145f.
+@teto: How did it fail? I believe that the derivation suffers from https://github.com/NixOS/nixpkgs/issues/8567.
+Either we can disable the tests, thus can rely on the source archive instead of the git repository or fix the tests upstream so that they do not rely on the project repository itself any longer but create one instead in some temp directory.

@@ -1,49 +1,77 @@
-From: "not-leader" <not-leader@users.noreply.github.com>
+From: "not-leader" <not-leader1@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] qpakman: init at unstable-2024-03-07
-Date: Fri, 05 Apr 2024 16:19:55 +0000
-Message-ID: <301876@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] qpakman: init at 2024-03-07
+Date: Fri, 05 Apr 2024 16:19:56 +0000
+Message-ID: <301876.patch.00a24041e761@nixpkgs.nixlore.dev>
+In-Reply-To: <301876@nixpkgs.nixlore.dev>
+References: <301876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301876/commits/00a24041e761e1c1e0aac114d45520e4fda43c03
 X-GitHub-Login: not-leader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Forum post describing older version of package: https://openarena.ws/board/index.php?topic=1710.0
-Adds me (not_leader) as maintainer for package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qp/qpakman/package.nix | 38 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/qp/qpakman/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301876
-base-commit: 4b012654a9f333565cf01ea0845066c978de0c6c
+diff --git a/pkgs/by-name/qp/qpakman/package.nix b/pkgs/by-name/qp/qpakman/package.nix
+new file mode 100644
+index 000000000000..96d138fe0974
+--- /dev/null
++++ b/pkgs/by-name/qp/qpakman/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  cmake,
++  libpng,
++  zlib,
++}:
++stdenv.mkDerivation {
++  pname = "qpakman";
++  version = "2024-03-07";
++
++  src = fetchFromGitHub {
++    owner = "fhomolka";
++    repo = "qpakman";
++    rev = "5a76df23c11f4da619448c60a1a2ba35c316ec2b";
++    sha256 = "sha256-DzP1PTzXRn8mKnPzMpxXnN9ZvFPMWWuVedll+FjFcj4=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++  buildInputs = [
++    libpng
++    zlib
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/fhomolka/qpakman";
++    description = "A command-line tool for managing PAK and WAD files from QuakeI/II & Hexen II";
++    longDescription = '''';
++    license = licenses.gpl2Plus;
++    maintainers = [ ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f9f1dbba2960..3f5e7af3e5d1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37496,6 +37496,8 @@ with pkgs;
+ 
+   pysolfc = python3Packages.callPackage ../games/pysolfc { };
+ 
++  qpakman = callPackage ../by-name/qp/qpakman/package.nix { };
++  
+   qq = callPackage ../applications/networking/instant-messengers/qq { };
+ 
+   qqwing = callPackage ../games/qqwing { };

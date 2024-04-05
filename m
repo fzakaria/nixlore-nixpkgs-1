@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtdutils: 2.1.6 -> 2.2.0
-Date: Fri, 05 Apr 2024 03:05:53 +0000
-Message-ID: <300121.merged.1712286353@nixpkgs.nixlore.dev>
-In-Reply-To: <300121@nixpkgs.nixlore.dev>
-References: <300121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed: 1.14.0 -> 1.15.0
+Date: Fri, 05 Apr 2024 03:08:13 +0000
+Message-ID: <300132.merged.1712286493@nixpkgs.nixlore.dev>
+In-Reply-To: <300132@nixpkgs.nixlore.dev>
+References: <300132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300132
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f19e0df777b4ae3a91fa750eb8c3a1980b78fa8.
+Merged into master as 7c00177be73e96f95bd71dde5372257ed19ae5a5.

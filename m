@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.aiolifx-themes: 0.4.12 -> 0.4.14
-Date: Fri, 05 Apr 2024 19:24:40 +0000
-Message-ID: <301852.c2040497609@nixpkgs.nixlore.dev>
-In-Reply-To: <301852@nixpkgs.nixlore.dev>
-References: <301852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] photoqt: 4.3 -> 4.4
+Date: Fri, 05 Apr 2024 19:30:25 +0000
+Message-ID: <301738.r1984033774@nixpkgs.nixlore.dev>
+In-Reply-To: <301738@nixpkgs.nixlore.dev>
+References: <301738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301852#issuecomment-2040497609
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301738#pullrequestreview-1984033774
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
-
-- home-assistant-component-tests.lifx
-- python311Packages.aiolifx-themes
-- python311Packages.aiolifx-themes.dist
-- python312Packages.aiolifx-themes
-- python312Packages.aiolifx-themes.dist
+Reviewed-by: wineee <wineee@users.noreply.github.com>

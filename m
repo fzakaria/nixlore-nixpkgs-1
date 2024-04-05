@@ -1,49 +1,59 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "Quentin Smith" <quentin@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma5Packages.plasma-firewall: init
-Date: Fri, 05 Apr 2024 00:26:27 +0000
-Message-ID: <301683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma5Packages.plasma-firewall: init
+Date: Fri, 05 Apr 2024 00:26:28 +0000
+Message-ID: <301683.patch.c1570f6341b6@nixpkgs.nixlore.dev>
+In-Reply-To: <301683@nixpkgs.nixlore.dev>
+References: <301683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301683/commits/c1570f6341b640454d56683a961273ad2d454ce2
 X-GitHub-Login: quentinmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `plasma5Packages.plasma-firewall`. This enables controlling `ufw` or `firewalld` from within KDE.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/plasma-5/default.nix         |  1 +
+ pkgs/desktops/plasma-5/plasma-firewall.nix | 21 +++++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/desktops/plasma-5/plasma-firewall.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301683
-base-commit: 89ee95ace17cad948a27a6ab8d2d7ad2d2f3106d
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index 781bf1606709..46b9e0c3a65e 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -151,6 +151,7 @@ let
+       plasma-browser-integration = callPackage ./plasma-browser-integration.nix { };
+       plasma-desktop = callPackage ./plasma-desktop { };
+       plasma-disks = callPackage ./plasma-disks.nix { };
++      plasma-firewall = callPackage ./plasma-firewall.nix { };
+       plasma-integration = callPackage ./plasma-integration { };
+       plasma-mobile = callPackage ./plasma-mobile { };
+       plasma-nano = callPackage ./plasma-nano { };
+diff --git a/pkgs/desktops/plasma-5/plasma-firewall.nix b/pkgs/desktops/plasma-5/plasma-firewall.nix
+new file mode 100644
+index 000000000000..e290b5ed0dc1
+--- /dev/null
++++ b/pkgs/desktops/plasma-5/plasma-firewall.nix
+@@ -0,0 +1,21 @@
++{ mkDerivation
++, extra-cmake-modules
++, python3
++, plasma-framework
++, kcmutils
++}:
++mkDerivation {
++  pname = "plasma-firewall";
++
++  outputs = [ "out" ];
++
++  nativeBuildInputs = [
++    extra-cmake-modules
++  ];
++
++  buildInputs = [
++    kcmutils
++    plasma-framework
++    python3
++  ];
++}

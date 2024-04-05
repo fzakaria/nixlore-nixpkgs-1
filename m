@@ -1,25 +1,31 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix(python): better UX output on promoted packages
-Date: Fri, 05 Apr 2024 13:44:57 +0000
-Message-ID: <301833.rc1553669918@nixpkgs.nixlore.dev>
-In-Reply-To: <301833.patch.d4753111c018@nixpkgs.nixlore.dev>
-References: <301833@nixpkgs.nixlore.dev> <301833.patch.d4753111c018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
+Date: Fri, 05 Apr 2024 13:46:16 +0000
+Message-ID: <301845.rc1553673853@nixpkgs.nixlore.dev>
+In-Reply-To: <301845.patch.b0fbe664b2c9@nixpkgs.nixlore.dev>
+References: <301845@nixpkgs.nixlore.dev> <301845.patch.b0fbe664b2c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301833#discussion_r1553669918
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845#discussion_r1553673853
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -35,16 +35,16 @@ in
->  mapAliases ({
->    abodepy = jaraco-abode; # added 2023-02-01
->    acebinf = throw "acebinf has been removed because it is abandoned and broken."; # Added 2023-05-19
-> -  adafruit-nrfutil = throw "adafruit-nrfutil has been promoted to a top-level attribute."; # Added 2023-11-19
-> +  adafruit-nrfutil = throw "adafruit-nrfutil has been promoted to a top-level attribute name:`pkgs.adafruit-nrfutil`."; # Added 2023-11-19
+> diff --git a/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix b/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    src = fetchFromGitHub {
+> +      owner = "tactikauan";
+> +      repo = "thcrap-steam-proton-wrapper";
+> +      rev = version;
+> +      sha256 = "sha256-J2O8F75NMdsxSaNVr8zLf+vLEJE6CHqWQIIscuuJZ3o=";
+> +    };
+> +
+> +    buildInputs = [bash subversion];
 
 ```suggestion
-  adafruit-nrfutil = throw "adafruit-nrfutil has been promoted to a top-level attribute name: `pkgs.adafruit-nrfutil`."; # Added 2023-11-19
+    buildInputs = [ subversion ];
 ```
+
+`bash` should be in the standard environment by default

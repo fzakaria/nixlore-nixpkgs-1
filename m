@@ -1,20 +1,39 @@
-From: "mobsenpai" <mobsenpai@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [wofi-emoji] line 5: wtype: command not found
-Date: Fri, 05 Apr 2024 18:58:16 +0000
-Message-ID: <301907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_7: init at 7.0
+Date: Fri, 05 Apr 2024 18:58:54 +0000
+Message-ID: <301855.c2040454641@nixpkgs.nixlore.dev>
+In-Reply-To: <301855@nixpkgs.nixlore.dev>
+References: <301855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301907
-X-GitHub-Login: mobsenpai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301855#issuecomment-2040454641
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the `wofi-emoji` package does not work without the `wtype` package installed, even if `wl-clipboard` is already installed. It would be helpful if `wtype` was a dependency that gets installed with the `wofi-emoji` package, to avoid this issue for other users.
+Result of `nixpkgs-review pr 301855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Could we consider making `wtype` a dependency for `wofi-emoji`? This would ensure that users have all the necessary components to use the package without encountering any issues.
+  21 packages built:
 
-Thank you for your attention to this matter.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/301907
+- ffmpeg_7
+- ffmpeg_7-full
+- ffmpeg_7-full.bin
+- ffmpeg_7-full.data
+- ffmpeg_7-full.dev
+- ffmpeg_7-full.doc
+- ffmpeg_7-full.lib
+- ffmpeg_7-full.man
+- ffmpeg_7-headless
+- ffmpeg_7-headless.bin
+- ffmpeg_7-headless.data
+- ffmpeg_7-headless.dev
+- ffmpeg_7-headless.doc
+- ffmpeg_7-headless.lib
+- ffmpeg_7-headless.man
+- ffmpeg_7.bin
+- ffmpeg_7.data
+- ffmpeg_7.dev
+- ffmpeg_7.doc
+- ffmpeg_7.lib
+- ffmpeg_7.man

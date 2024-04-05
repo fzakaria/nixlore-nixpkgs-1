@@ -1,61 +1,41 @@
-From: "Faye Duxovni" <duxovni@duxovni.org>
+From: "xiro-codes" <xiro-codes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imhex: 1.32.2 -> 1.33.2
-Date: Fri, 05 Apr 2024 18:25:15 +0000
-Message-ID: <301901.patch.d242920707fa@nixpkgs.nixlore.dev>
-In-Reply-To: <301901@nixpkgs.nixlore.dev>
-References: <301901@nixpkgs.nixlore.dev>
+Subject: Warp terminal wayland
+Date: Fri, 05 Apr 2024 18:30:50 +0000
+Message-ID: <301902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301901/commits/d242920707fa99e5f3de8369a49a475ede22c7d3
-X-GitHub-Login: duxovni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301902
+X-GitHub-Login: xiro-codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/imhex/package.nix | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+### Describe the bug
+Warp Terminal requires LD_LIBRARY_PATH to contain wayland libs to allow wayland support
 
-diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-index 7ee075ae1888..a92530f662c9 100644
---- a/pkgs/by-name/im/imhex/package.nix
-+++ b/pkgs/by-name/im/imhex/package.nix
-@@ -23,14 +23,14 @@
- }:
- 
- let
--  version = "1.32.2";
--  patterns_version = "1.32.2";
-+  version = "1.33.2";
-+  patterns_version = "1.33.2";
- 
-   patterns_src = fetchFromGitHub {
-     owner = "WerWolv";
-     repo = "ImHex-Patterns";
-     rev = "ImHex-v${patterns_version}";
--    hash = "sha256-K+LiQvykCrOwhEVy37lh7VSf5YJyBQtLz8AGFsuRznQ=";
-+    hash = "sha256-5a6aFT8R8vMzPS+Y+fcDV5+olhioEpLjdMqa7qOyGsw=";
-   };
- 
- in
-@@ -43,19 +43,9 @@ stdenv.mkDerivation rec {
-     owner = "WerWolv";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-MYOZHQMYbbP01z0FyoCgTzwY1/71eUCmJYYfYvN9+so=";
-+    hash = "sha256-8Ehpk0TjE4itQ7D9Nx74plYwABVufuYmxfxyuSqak1c=";
-   };
- 
--  patches = [
--    # Backport fixes (and fix to fix) for default plugin not being loaded.
--    (fetchpatch {
--      url = "https://github.com/WerWolv/PatternLanguage/compare/ImHex-v1.32.2..1adcdd358d3772681242267ddd3459c9d0913796.patch";
--      stripLen = 1;
--      extraPrefix = "lib/external/pattern_language/";
--      hash = "sha256-aGvt7vQ6PtFE3sw4rAXUP7Pq8cL29LEKyC0rJKkxOZI=";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake llvm python3 perl pkg-config rsync ];
- 
-   buildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. set env variable WARP_ENABLE_WAYLAND 1
+2. launch
+
+how I got it to work
+https://app.warp.dev/block/piOjTikLERuFxOZjQ16DMW
+
+### Notify maintainers
+@emilytrau  @Enzime @imadnyc
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301902

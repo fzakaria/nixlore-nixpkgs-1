@@ -1,15 +1,29 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_7.kvdo: 8.2.1.6 -> 8.2.3.3
-Date: Fri, 05 Apr 2024 12:43:16 +0000
-Message-ID: <298009.closed.1712320996@nixpkgs.nixlore.dev>
-In-Reply-To: <298009@nixpkgs.nixlore.dev>
-References: <298009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] limine: init at 7.3.0
+Date: Fri, 05 Apr 2024 13:17:56 +0000
+Message-ID: <298048.rc1553620503@nixpkgs.nixlore.dev>
+In-Reply-To: <298048.patch.9dcf51fae3ea@nixpkgs.nixlore.dev>
+References: <298048@nixpkgs.nixlore.dev> <298048.patch.9dcf51fae3ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298009
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298048#discussion_r1553620503
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/li/limine/package.nix b/pkgs/by-name/li/limine/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    license = licenses.bsd2;
+> +    # The platforms on that the Limine binary (helper tools) can run, not
+> +    # necessarily the platforms for that bootable images can be created.
+> +    platforms = platforms.unix;
+> +    maintainers = [
+> +      maintainers._48cf
+> +      maintainers.phip1611
+> +    ];
+
+```suggestion
+    maintainers = with maintainers; [ _48cf phip1611 ];
+```

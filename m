@@ -1,26 +1,41 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/paperless: refactor to use systemd LoadCredential, Switch to systemd.tmpfiles.settings
-Date: Fri, 05 Apr 2024 21:48:10 +0000
-Message-ID: <301771.rc1554339912@nixpkgs.nixlore.dev>
-In-Reply-To: <301771.rc1553430790@nixpkgs.nixlore.dev>
-References: <301771@nixpkgs.nixlore.dev> <301771.rc1553430790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.protego: 0.3.0 -> 0.3.1
+Date: Fri, 05 Apr 2024 21:55:05 +0000
+Message-ID: <301862.c2040679596@nixpkgs.nixlore.dev>
+In-Reply-To: <301862@nixpkgs.nixlore.dev>
+References: <301862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301771#discussion_r1554339912
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301862#issuecomment-2040679596
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
-> @@ -85,5 +91,13 @@ import ./make-test-python.nix ({ lib, ... }: {
->      simple.send_monitor_command("quit")
->      simple.wait_for_shutdown()
->      test_paperless(postgres)
-> +    postgres.send_monitor_command("quit")
-> +    postgres.wait_for_shutdown()
-> +
-> +    with subtest("When directory creation is disabled, the service should fail to start"):
-> +        noCreateDirs.sleep(10)
+Result of `nixpkgs-review pr 301862` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'll defer to owners of the test runner for this :shrug:.
+  2 packages failed to build:
+
+- python312Packages.scrapy-deltafetch
+- python312Packages.scrapy-deltafetch.dist
+
+  18 packages built:
+
+- python311Packages.protego
+- python311Packages.protego.dist
+- python311Packages.scrapy
+- python311Packages.scrapy-deltafetch
+- python311Packages.scrapy-deltafetch.dist
+- python311Packages.scrapy-fake-useragent
+- python311Packages.scrapy-fake-useragent.dist
+- python311Packages.scrapy-splash
+- python311Packages.scrapy-splash.dist
+- python311Packages.scrapy.dist
+- python312Packages.protego
+- python312Packages.protego.dist
+- python312Packages.scrapy
+- python312Packages.scrapy-fake-useragent
+- python312Packages.scrapy-fake-useragent.dist
+- python312Packages.scrapy-splash
+- python312Packages.scrapy-splash.dist
+- python312Packages.scrapy.dist

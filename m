@@ -1,27 +1,42 @@
-From: "lucas-deangelis" <lucas-deangelis@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mkdocs-autolinks-plugin: 0.7.1 -> 071
+Subject: [PATCH 057/100] bpftop: 0.3.0 -> 0.4.0
 Date: Fri, 05 Apr 2024 09:15:26 +0000
-Message-ID: <301686.rc1553238059@nixpkgs.nixlore.dev>
-In-Reply-To: <301686.patch.d9a8add36d5c@nixpkgs.nixlore.dev>
-References: <301686@nixpkgs.nixlore.dev> <301686.patch.d9a8add36d5c@nixpkgs.nixlore.dev>
+Message-ID: <301778.patch.74bb9f3f1703@nixpkgs.nixlore.dev>
+In-Reply-To: <301778@nixpkgs.nixlore.dev>
+References: <301778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301686#discussion_r1553238059
-X-GitHub-Login: lucas-deangelis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/74bb9f3f170314160c68849c74971ea3c55395b2
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix b/pkgs/development/python-modules/mkdocs-autolinks-plugin/default.nix
-> @@ -8,15 +8,15 @@
-> [...]
->    disabled = pythonOlder "3.8";
->  
->    src = fetchFromGitHub {
->      owner = "zachhannum";
->      repo = "mkdocs-autolinks-plugin";
->      # The commit messages mention version 0.7.1, but the tag is v_071.
-> -    rev = "e2b649eb4db23459bcec121838f27c92c81f9ce1";
-> +    rev = "refs/tags/v_${version}";
+---
+ pkgs/by-name/bp/bpftop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-I think this is a good change, and we could use it even if we don't change the version number. The comment above would already clarify the situation, and I think pointing to a tag makes things clearer than to a commit hash.
+diff --git a/pkgs/by-name/bp/bpftop/package.nix b/pkgs/by-name/bp/bpftop/package.nix
+index db954a57e069..cb965fd67a74 100644
+--- a/pkgs/by-name/bp/bpftop/package.nix
++++ b/pkgs/by-name/bp/bpftop/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bpftop";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Netflix";
+     repo = "bpftop";
+     rev = "v${version}";
+-    hash = "sha256-5MrfnKbrL8VoQBhtIcNmbkUfdjBXhTUW3d0GypvCuY8=";
++    hash = "sha256-N5sszFVU1nMS6QQENa9JcgFKSSWs07bWn6usvV/QmX4=";
+   };
+ 
+-  cargoHash = "sha256-OjbsnhAY9KrGWgTDb3cxa1NIbdY2eaWlDXINC15Qk98=";
++  cargoHash = "sha256-yVNql4fSU1HhLKy8HYUbNnMnxgr/gPuqKol5O0ZDQlY=";
+ 
+   buildInputs = [
+     elfutils

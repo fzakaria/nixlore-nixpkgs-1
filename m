@@ -1,15 +1,15 @@
-From: "Hunkarada" <Hunkarada@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gradle is broken after glibc update (under steam-run)
-Date: Fri, 05 Apr 2024 17:12:58 +0000
-Message-ID: <301798.c2040284142@nixpkgs.nixlore.dev>
-In-Reply-To: <301798@nixpkgs.nixlore.dev>
-References: <301798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.11.8 -> 0.11.11
+Date: Fri, 05 Apr 2024 17:17:52 +0000
+Message-ID: <301887.c2040290544@nixpkgs.nixlore.dev>
+In-Reply-To: <301887@nixpkgs.nixlore.dev>
+References: <301887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301798#issuecomment-2040284142
-X-GitHub-Login: Hunkarada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301887#issuecomment-2040290544
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-08b9151 commit works as it should, bug appeared somewhere between them
+No change in cargo.lock ?

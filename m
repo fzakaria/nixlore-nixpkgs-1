@@ -1,49 +1,129 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cozy: clean up and misc fixes
-Date: Fri, 05 Apr 2024 17:55:39 +0000
-Message-ID: <301895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cozy: clean up and misc fixes
+Date: Fri, 05 Apr 2024 17:55:40 +0000
+Message-ID: <301895.patch.cc1ef6b3cb54@nixpkgs.nixlore.dev>
+In-Reply-To: <301895@nixpkgs.nixlore.dev>
+References: <301895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301895/commits/cc1ef6b3cb54702c92bf35fe7beeccbd43cf2905
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Discovered this package when digging into https://github.com/NixOS/nixpkgs/pull/301865, but this one is just too... *
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/cozy/default.nix | 55 +++++++++---------------
+ 1 file changed, 21 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301895
-base-commit: 1b44615623603e10a10dfc18b7671392ddcabeb4
+diff --git a/pkgs/applications/audio/cozy/default.nix b/pkgs/applications/audio/cozy/default.nix
+index e07217567d34..36bd542eee75 100644
+--- a/pkgs/applications/audio/cozy/default.nix
++++ b/pkgs/applications/audio/cozy/default.nix
+@@ -1,52 +1,41 @@
+-{ lib, fetchFromGitHub
+-, ninja
++{ lib
++, python3Packages
++, fetchFromGitHub
+ , meson
++, ninja
+ , pkg-config
+-, wrapGAppsHook
++, wrapGAppsHook4
+ , appstream-glib
+ , desktop-file-utils
+-, gtk3
+-, gst_all_1
+ , gobject-introspection
+ , libadwaita
+-, libdazzle
+-, python3Packages
+-, cairo
+-, gettext
+-, gnome
+-, pantheon
++, gst_all_1
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+-
+-  format = "other"; # no setup.py
+-
+   pname = "cozy";
+   version = "1.3.0";
++  pyproject = false; # built with meson
+ 
+   src = fetchFromGitHub {
+     owner = "geigi";
+-    repo = pname;
++    repo = "cozy";
+     rev = version;
+     hash = "sha256-oMgdz2dny0u1XV13aHu5s8/pcAz8z/SAOf4hbCDsdjw";
+   };
+ 
+   nativeBuildInputs = [
+-    meson ninja pkg-config
+-    wrapGAppsHook
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
+     appstream-glib
+     desktop-file-utils
+     gobject-introspection
+   ];
+ 
+   buildInputs = [
+-    gtk3
+-    cairo
+-    gettext
+-    gnome.adwaita-icon-theme
+     libadwaita
+-    libdazzle
+-    pantheon.granite
+   ] ++ (with gst_all_1; [
+     gstreamer
+     gst-plugins-good
+@@ -56,32 +45,30 @@ python3Packages.buildPythonApplication rec {
+   ]);
+ 
+   propagatedBuildInputs = with python3Packages; [
+-    apsw
+-    cairo
+-    dbus-python
+     distro
+-    gst-python
+-    magic
+     mutagen
+-    packaging
+     peewee
+     pygobject3
+     pytz
+     requests
+   ];
+ 
+-  postPatch = ''
+-    patchShebangs meson/*.py
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
+ 
+-  postInstall = ''
++  postFixup = ''
+     ln -s $out/bin/com.github.geigi.cozy $out/bin/cozy
+   '';
+ 
+   meta = with lib; {
+-    description = "A modern audio book player for Linux using GTK 3";
++    description = "A modern audio book player for Linux";
+     homepage = "https://cozy.geigi.de/";
+     maintainers = [ maintainers.makefu ];
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
++    mainProgram = "com.github.geigi.cozy";
++    platforms = platforms.linux;
+   };
+ }

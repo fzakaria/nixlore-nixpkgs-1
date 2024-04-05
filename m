@@ -1,39 +1,81 @@
 From: "ashuramaruzxc" <ashuramaru@tenjin-dk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ashuramaruzxc
-Date: Fri, 05 Apr 2024 13:40:02 +0000
-Message-ID: <301845.patch.79fdb02ada90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
+Date: Fri, 05 Apr 2024 13:40:03 +0000
+Message-ID: <301845.patch.b0fbe664b2c9@nixpkgs.nixlore.dev>
 In-Reply-To: <301845@nixpkgs.nixlore.dev>
 References: <301845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845/commits/79fdb02ada90f68dc7c16537e19825418ac62a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845/commits/b0fbe664b2c965374f335d8a5a578ca20b28cd06
 X-GitHub-Login: ashuramaruzxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../thcrap-steam-proton-wrapper/package.nix   | 56 +++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6903a1e2581f..cfede0a0e611 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1758,6 +1758,16 @@
-     githubId = 11037075;
-     name = "Ashley Hooper";
-   };
-+  ashuramaruzxc = {
-+    email = "ashuramaru@tenjin-dk.com";
-+    matrix = "@tenjin:mozilla.org";
-+    github = "ashuramaruzxc";
-+    githubId = 72100551;
-+    name = "Mariia Holovata";
-+    keys = [{
-+      fingerprint = "409D 201E 9450 8732 A49E  D0FC 6BDA F874 0068 08DF";
-+    }];
+diff --git a/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix b/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix
+new file mode 100644
+index 000000000000..56a6029847d4
+--- /dev/null
++++ b/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib
++  , stdenv
++  , fetchFromGitHub
++  , makeWrapper
++  , bash
++  , subversion
++  , gnome
++}:
++stdenv.mkDerivation {
++  pname = "thcrap-proton";
++  version = "0-unstable-2024-04-03";
++
++  src = fetchFromGitHub {
++    owner = "tactikauan";
++    repo = "thcrap-steam-proton-wrapper";
++    rev = "2b636c3f5f1ce1b9b41f731aa9397aa68d2ce66b";
++    sha256 = "sha256-J2O8F75NMdsxSaNVr8zLf+vLEJE6CHqWQIIscuuJZ3o=";
 +  };
-   ashvith-shetty = {
-     github = "Ashvith10";
-     githubId = 113123021;
++
++  buildInputs = [ subversion ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp thcrap_proton $out/bin/thcrap_proton
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/thcrap_proton \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          bash
++          subversion
++          gnome.zenity
++        ]
++      }
++  '';
++
++  meta = {
++    description = "A wrapper script for launching the official Touhou games on Steam with patches through Proton on GNU/Linux";
++    homepage = "https://github.com/tactikauan/thcrap-steam-proton-wrapper";
++    license = lib.licenses.unlicense;
++    maintainers = with lib.maintainers; [ ashuramaruzxc ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    mainProgram = "thcrap_proton";
++  };
++}

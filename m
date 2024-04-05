@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "mjarosie" <mjarosie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dotnetCorePackages.dotnet_8.vmr.x86_64-darwin
-Date: Thu, 04 Apr 2024 13:56:10 +0000
-Message-ID: <294088.c2037290106@nixpkgs.nixlore.dev>
-In-Reply-To: <294088@nixpkgs.nixlore.dev>
-References: <294088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add openfga package
+Date: Fri, 05 Apr 2024 14:09:35 +0000
+Message-ID: <294367.c2039905729@nixpkgs.nixlore.dev>
+In-Reply-To: <294367@nixpkgs.nixlore.dev>
+References: <294367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294088#issuecomment-2037290106
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294367#issuecomment-2039905729
+X-GitHub-Login: mjarosie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After further investigation, I believe there's a legit issue that leads to an indefinite hang on x86_64-darwin.  I haven't been able to test on a native x86_64-darwin machine.  If anyone has access to one, and is willing to build this package, it would be appreciated.
+@lolbinarycat I just realised there were a couple of PRs opened over recent weeks for adding openfga (https://github.com/NixOS/nixpkgs/pull/295024, https://github.com/NixOS/nixpkgs/pull/297676) @lucperkins, @gaelreyrol I guess we should pick one?

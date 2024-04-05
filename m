@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pyduotecno: 2024.1.2 -> 2024.3.2
-Date: Fri, 05 Apr 2024 21:46:57 +0000
-Message-ID: <301871.merged.1712353617@nixpkgs.nixlore.dev>
-In-Reply-To: <301871@nixpkgs.nixlore.dev>
-References: <301871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: refactor to use systemd LoadCredential, Switch to systemd.tmpfiles.settings
+Date: Fri, 05 Apr 2024 21:48:10 +0000
+Message-ID: <301771.rc1554339912@nixpkgs.nixlore.dev>
+In-Reply-To: <301771.rc1553430790@nixpkgs.nixlore.dev>
+References: <301771@nixpkgs.nixlore.dev> <301771.rc1553430790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301871
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301771#discussion_r1554339912
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4089f8b1d676762db7acbb3e790ccee6d0c9da5.
+> diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
+> @@ -85,5 +91,13 @@ import ./make-test-python.nix ({ lib, ... }: {
+>      simple.send_monitor_command("quit")
+>      simple.wait_for_shutdown()
+>      test_paperless(postgres)
+> +    postgres.send_monitor_command("quit")
+> +    postgres.wait_for_shutdown()
+> +
+> +    with subtest("When directory creation is disabled, the service should fail to start"):
+> +        noCreateDirs.sleep(10)
+
+I'll defer to owners of the test runner for this :shrug:.

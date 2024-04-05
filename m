@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sesh: 1.0.1 -> 1.1.0
-Date: Fri, 05 Apr 2024 16:53:22 +0000
-Message-ID: <301883.patch.39cdfe0cfd9c@nixpkgs.nixlore.dev>
-In-Reply-To: <301883@nixpkgs.nixlore.dev>
-References: <301883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: refactor to use systemd LoadCredential, Switch to systemd.tmpfiles.settings
+Date: Fri, 05 Apr 2024 16:55:26 +0000
+Message-ID: <301771.rc1554002000@nixpkgs.nixlore.dev>
+In-Reply-To: <301771.rc1553430790@nixpkgs.nixlore.dev>
+References: <301771@nixpkgs.nixlore.dev> <301771.rc1553430790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301883/commits/39cdfe0cfd9c61ef6b2f7e6593984d21b81c514b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301771#discussion_r1554002000
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sesh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
+> @@ -85,5 +91,13 @@ import ./make-test-python.nix ({ lib, ... }: {
+>      simple.send_monitor_command("quit")
+>      simple.wait_for_shutdown()
+>      test_paperless(postgres)
+> +    postgres.send_monitor_command("quit")
+> +    postgres.wait_for_shutdown()
+> +
+> +    with subtest("When directory creation is disabled, the service should fail to start"):
+> +        noCreateDirs.sleep(10)
 
-diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
-index 919bc5e6a047..88bb8c54f8dd 100644
---- a/pkgs/by-name/se/sesh/package.nix
-+++ b/pkgs/by-name/se/sesh/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "sesh";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "joshmedeski";
-     repo = "sesh";
-     rev = "v${version}";
--    hash = "sha256-eFqqiGIbS9HW7czAtSIPmvbynvg2gsu4luKsL25vxn4=";
-+    hash = "sha256-4p3Pqts6GSyUGX9hCQS/vTZiHbi5UQkrzzIA1Fheamc=";
-   };
- 
-   vendorHash = "sha256-zt1/gE4bVj+3yr9n0kT2FMYMEmiooy3k1lQ77rN6sTk=";
+Should I add it to the shared wait_for helpers?

@@ -1,35 +1,15 @@
-From: "Patka" <patka@patka.dev>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trayscale: update maintainer
-Date: Fri, 05 Apr 2024 11:18:24 +0000
-Message-ID: <301811.patch.d4014c3ab7c1@nixpkgs.nixlore.dev>
-In-Reply-To: <301811@nixpkgs.nixlore.dev>
-References: <301811@nixpkgs.nixlore.dev>
+Subject: Re: Perlless profile conflicts with apparmor
+Date: Fri, 05 Apr 2024 11:20:10 +0000
+Message-ID: <301809.c2039549403@nixpkgs.nixlore.dev>
+In-Reply-To: <301809@nixpkgs.nixlore.dev>
+References: <301809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301811/commits/d4014c3ab7c18c18168ee560d7917a189f0893f7
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301809#issuecomment-2039549403
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/trayscale/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/trayscale/default.nix b/pkgs/applications/networking/trayscale/default.nix
-index 329491fd8230..8cada0456b87 100644
---- a/pkgs/applications/networking/trayscale/default.nix
-+++ b/pkgs/applications/networking/trayscale/default.nix
-@@ -46,10 +46,11 @@ buildGoModule rec {
-   '';
- 
-   meta = with lib; {
-+    changelog = "https://github.com/DeedleFake/trayscale/releases/tag/${version}";
-     description = "An unofficial GUI wrapper around the Tailscale CLI client";
-     homepage = "https://github.com/DeedleFake/trayscale";
-     license = licenses.mit;
--    maintainers = with maintainers; [ k900 ];
-+    maintainers = with maintainers; [ patka ];
-     mainProgram = "trayscale";
-   };
- }
+Maybe it would be more to the point to check for a major version number, eg. `perl-(5|6)` ?

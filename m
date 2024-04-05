@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ipyvuetify: 1.9.1 -> 1.9.3
-Date: Fri, 05 Apr 2024 04:06:17 +0000
-Message-ID: <298834.closed.1712289977@nixpkgs.nixlore.dev>
-In-Reply-To: <298834@nixpkgs.nixlore.dev>
-References: <298834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.13.3 -> 1.14.2
+Date: Fri, 05 Apr 2024 04:07:26 +0000
+Message-ID: <298769.c2038864691@nixpkgs.nixlore.dev>
+In-Reply-To: <298769@nixpkgs.nixlore.dev>
+References: <298769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298769#issuecomment-2038864691
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed by #301647.

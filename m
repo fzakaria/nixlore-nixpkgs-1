@@ -1,15 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: fix extraframework dependencies on case-sensitive APFS
-Date: Fri, 05 Apr 2024 13:08:38 +0000
-Message-ID: <301366.c2039765813@nixpkgs.nixlore.dev>
-In-Reply-To: <301366@nixpkgs.nixlore.dev>
-References: <301366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-scripts: init at ${linuxHeaders.version}
+Date: Fri, 05 Apr 2024 13:09:12 +0000
+Message-ID: <301260.rc1553606918@nixpkgs.nixlore.dev>
+In-Reply-To: <301260.patch.185f7b4b15cc@nixpkgs.nixlore.dev>
+References: <301260@nixpkgs.nixlore.dev> <301260.patch.185f7b4b15cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301366#issuecomment-2039765813
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301260#discussion_r1553606918
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the patch and set to ready. The upstream PR (https://github.com/mesonbuild/meson/pull/13038) was approved.
+> diff --git a/pkgs/by-name/li/linux-scripts/package.nix b/pkgs/by-name/li/linux-scripts/package.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +    lz4
+> +    zstd
+> +  ];
+> +in
+> +symlinkJoin {
+> +  # The scripts we are exporting here will rarely change. So having them
+> +  # versionized is not very important.
+> +  inherit (linuxHeaders) src version;
+
+not sure if I should remove the version

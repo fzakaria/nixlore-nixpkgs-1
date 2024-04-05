@@ -1,17 +1,17 @@
-From: "aikooo7" <aikooo7@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sillytavern: init at 1.11.5
-Date: Thu, 04 Apr 2024 20:16:58 +0000
-Message-ID: <287908.c2038131965@nixpkgs.nixlore.dev>
-In-Reply-To: <287908@nixpkgs.nixlore.dev>
-References: <287908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
+Date: Fri, 05 Apr 2024 03:12:02 +0000
+Message-ID: <287923.c2038761983@nixpkgs.nixlore.dev>
+In-Reply-To: <287923@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908#issuecomment-2038131965
-X-GitHub-Login: aikooo7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2038761983
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@anoadragon453 I just adapted what was already being done in https://mpr.makedeb.org/pkgbase/sillytavern/git/tree/PKGBUILD since I never used this package.
-
-This package is "kinda wierd" since it needs the node_modules and so I decided to just adapt the pkgbuild.
+qbit taking on new config remains an issue even if its unable to remove / manipulate the file it should be reading on startup.
+haven't had the time to narrow down what does and doesn't cause it to take on new config atm.
+there also seems to be some insanely aggressive caching of the entire webui so simply replacing its source is ineffective

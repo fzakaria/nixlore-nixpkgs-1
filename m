@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-homewizard-energy: 4.3.1 -> 5.0.0
-Date: Fri, 05 Apr 2024 23:13:48 +0000
-Message-ID: <301945.patch.83295f147930@nixpkgs.nixlore.dev>
-In-Reply-To: <301945@nixpkgs.nixlore.dev>
-References: <301945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesen: init at 2.0.0-unstable-2024-12-25
+Date: Fri, 05 Apr 2024 23:14:01 +0000
+Message-ID: <301666.r1984359337@nixpkgs.nixlore.dev>
+In-Reply-To: <301666@nixpkgs.nixlore.dev>
+References: <301666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301945/commits/83295f147930e7478ac24dacf6ed449e726837ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301666#pullrequestreview-1984359337
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index 20bd7409f6cd..8447c2bccbe9 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "4.3.1";
-+  version = "5.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "DCSBL";
-     repo = "python-homewizard-energy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LpxXTzUb+N15lGno3pAhRSEJCb4NmwBcGQ/PshI9gYA=";
-+    hash = "sha256-z9JJHS7w/lugV23xJjWHBWVQp38J3CKtj4IuDvpPQJw=";
-   };
- 
-   postPatch = ''
+Building perfectly (albeit a long one as noted). All functionality is working (Saving demos, netplay, debugging tools, etc. What a cool emulator!) Only quirk I've noticed is the 'build date' on the about screen being Jan 1 1980, but not a big deal.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

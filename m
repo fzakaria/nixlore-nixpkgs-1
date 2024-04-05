@@ -1,48 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] python312Packages.mscerts: refactor
-Date: Fri, 05 Apr 2024 09:15:18 +0000
-Message-ID: <301778.patch.99fc3b19ba48@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] lunar-client: 3.2.3 -> 3.2.4
+Date: Fri, 05 Apr 2024 09:15:19 +0000
+Message-ID: <301778.patch.3e99abb8fedc@nixpkgs.nixlore.dev>
 In-Reply-To: <301778@nixpkgs.nixlore.dev>
 References: <301778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/99fc3b19ba48f12d47c83d6d5ec562e44eb13511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301778/commits/3e99abb8fedcac79a9892fce6a004cf3491f7090
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mscerts/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/lu/lunar-client/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mscerts/default.nix b/pkgs/development/python-modules/mscerts/default.nix
-index 26949c606675..6d7642c89470 100644
---- a/pkgs/development/python-modules/mscerts/default.nix
-+++ b/pkgs/development/python-modules/mscerts/default.nix
-@@ -2,12 +2,13 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-+, setuptools
- }:
+diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
+index 3b8102c2d9ee..b675a0295b0a 100644
+--- a/pkgs/by-name/lu/lunar-client/package.nix
++++ b/pkgs/by-name/lu/lunar-client/package.nix
+@@ -6,11 +6,11 @@
  
- buildPythonPackage rec {
-   pname = "mscerts";
-   version = "2024.3.27";
--  format = "setuptools";
-+  pyproject = true;
+ appimageTools.wrapType2 rec {
+   pname = "lunar-client";
+-  version = "3.2.3";
++  version = "3.2.4";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -18,6 +19,10 @@ buildPythonPackage rec {
-     hash = "sha256-Hucf3tToYm3P6ebKNlUs5V+X1B95u9P2UC1yOItZOhc=";
+   src = fetchurl {
+     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}.AppImage";
+-    hash = "sha512-2zuVURKDw+Z/8I1AO8G5KPVOlPIZC/Mbt9jK5gn9CV1zmRiWKL+m1/Bw9/h7fanBdm0fhfLklplmlTTabPm7dg==";
++    hash = "sha512-KaQvjtSzQzebzPrcFBntCqP6fRbenH9tQo4LYO1TwDoJ7pAeZ8D4kSMRaRfFV0CPZ/pDnKECYdKXAuaujOpw8g==";
    };
  
-+  build-system = [
-+    setuptools
-+  ];
-+
-   # extras_require contains signify -> circular dependency
- 
-   # Module has no tests
+   extraInstallCommands =

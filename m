@@ -1,15 +1,34 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-instrumentation: fix deprecation warning
-Date: Fri, 05 Apr 2024 20:17:52 +0000
-Message-ID: <301835.merged.1712348272@nixpkgs.nixlore.dev>
-In-Reply-To: <301835@nixpkgs.nixlore.dev>
-References: <301835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release 23.11] searxng 2023-10-31 -> 2024-03-08; uwsgi 2.0.23 -> 2.0.24
+Date: Fri, 05 Apr 2024 20:20:54 +0000
+Message-ID: <301920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301835
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301920
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d20ddd76a41e7cfc4f70f99b1ac23ba0a7359175.
+## Description of changes
+Backport
+searxng: 2023-10-31 -> 2024-03-08
+uwsgi: 2.0.23 -> 2.0.24
+
+Backport needed due to [upstream bug](https://github.com/searxng/searxng/issues/3227)
+Closes #301912
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301920
+base-commit: 19bd6ce4616494d159f598348c2ec8c892bc7bf7

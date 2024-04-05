@@ -1,51 +1,86 @@
-From: "dairyisscary" <dairyisscary@users.noreply.github.com>
+From: "Eric Kim-Butler" <eric@kimbutler.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushell: 0.92.0 -> 0.92.1
-Date: Fri, 05 Apr 2024 12:49:37 +0000
-Message-ID: <301830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushell: 0.92.0 -> 0.92.1
+Date: Fri, 05 Apr 2024 12:49:38 +0000
+Message-ID: <301830.patch.1189052ee18f@nixpkgs.nixlore.dev>
+In-Reply-To: <301830@nixpkgs.nixlore.dev>
+References: <301830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301830/commits/1189052ee18f94693f5bee38b61babb423d54185
 X-GitHub-Login: dairyisscary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supercedes https://github.com/NixOS/nixpkgs/pull/301583 but includes plugin updates. Seems like a fairly important bugfix release
-
-https://github.com/nushell/nushell/releases/tag/0.92.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/nushell/default.nix         | 6 +++---
+ pkgs/shells/nushell/plugins/formats.nix | 2 +-
+ pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
+ pkgs/shells/nushell/plugins/query.nix   | 2 +-
+ 4 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301830
-base-commit: 92c4362182cb55aaa0c88512bfed88b1740491c8
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 527178304ef8..de838b972950 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -24,7 +24,7 @@
+ }:
+ 
+ let
+-  version = "0.92.0";
++  version = "0.92.1";
+ in
+ 
+ rustPlatform.buildRustPackage {
+@@ -35,10 +35,10 @@ rustPlatform.buildRustPackage {
+     owner = "nushell";
+     repo = "nushell";
+     rev = version;
+-    hash = "sha256-k1YBKLRKqHIQ4k1tTtQ4OxJ+UFWrpGi3j/XoRTSJLIk=";
++    hash = "sha256-itr/n8fodi9EvED6j4UMGFUaF42UVhgkGws8A5JqBA8=";
+   };
+ 
+-  cargoHash = "sha256-A+3ge+R0TZ4gRf4fZlFbIttb1IzFR2GfEo/2PmRZAyc=";
++  cargoHash = "sha256-s2O/6g3+fAkiqZwq3PUDpaFtG+uj/3pSs3eZbCbAcuQ=";
+ 
+   nativeBuildInputs = [ pkg-config ]
+     ++ lib.optionals (withDefaultFeatures && stdenv.isLinux) [ python3 ]
+diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
+index f58361eb967c..24500db00823 100644
+--- a/pkgs/shells/nushell/plugins/formats.nix
++++ b/pkgs/shells/nushell/plugins/formats.nix
+@@ -12,7 +12,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_formats";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-vl7tGXEFYc8ffS65SiQvUDkXLW4WhjHlb4tW2BSTWDU=";
++  cargoHash = "sha256-mInMs0kAJn3/fgRAG0E8hgvaly2G68kT5O+D83pLq78=";
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     LIBCLANG_PATH = "${libclang.lib}/lib";
+diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
+index 8190ba206926..0b906ce174eb 100644
+--- a/pkgs/shells/nushell/plugins/gstat.nix
++++ b/pkgs/shells/nushell/plugins/gstat.nix
+@@ -12,7 +12,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "nushell_plugin_gstat";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-n7oMaFUG5eCKFW3ZkeFzSbQ4at/BwxUQPLseeWvEGw4=";
++  cargoHash = "sha256-1HfuMtjtUzwsIxkYV8azttnjEyAnC7X1aMIdw2N0yxQ=";
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     LIBCLANG_PATH = "${libclang.lib}/lib";
+diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
+index b321d5a5e9d9..73dc9adaa0f1 100644
+--- a/pkgs/shells/nushell/plugins/query.nix
++++ b/pkgs/shells/nushell/plugins/query.nix
+@@ -11,7 +11,7 @@
+ rustPlatform.buildRustPackage {
+   pname = "nushell_plugin_query";
+   inherit (nushell) version src;
+-  cargoHash = "sha256-gKVJTGDpKS79TNJxk302h9K9oaTPE5GP0v+OPwpY9K4=";
++  cargoHash = "sha256-takIDfMriDzZT/9JkqWPis10EaZhfwGpi7EkoOh4+vw=";
+ 
+   env = lib.optionalAttrs stdenv.cc.isClang {
+     LIBCLANG_PATH = "${libclang.lib}/lib";

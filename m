@@ -1,13 +1,13 @@
-From: "thedaringdev" <thedaringdev@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Brave: add arm64 support
-Date: Fri, 05 Apr 2024 14:50:38 +0000
-Message-ID: <298042.rc1553795064@nixpkgs.nixlore.dev>
-In-Reply-To: <298042.rc1553502492@nixpkgs.nixlore.dev>
-References: <298042@nixpkgs.nixlore.dev> <298042.rc1553502492@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2024 14:55:14 +0000
+Message-ID: <298042.rc1553808755@nixpkgs.nixlore.dev>
+In-Reply-To: <298042.rc1550660098@nixpkgs.nixlore.dev>
+References: <298042@nixpkgs.nixlore.dev> <298042.rc1550660098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#discussion_r1553795064
-X-GitHub-Login: thedaringdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298042#discussion_r1553808755
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +{ hostPlatform, callPackage }: {
 > +  brave = if hostPlatform.isAarch64
 
-If  I remove brave i get a the following linting error `Expecting a binding like 'path = value;' or 'inherit attr;'`. When building the package I get   ` error: syntax error, unexpected IF`.
+Try to find something like `brave = callPackage <path> { };` in `all-packages.nix` and replace it with `inherit (callPackages <path> { }) brave;`.

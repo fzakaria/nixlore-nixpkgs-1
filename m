@@ -1,15 +1,17 @@
-From: "link2xt" <link2xt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-rpc-server: init at 1.136.3
-Date: Fri, 05 Apr 2024 15:17:37 +0000
-Message-ID: <299844.c2040067729@nixpkgs.nixlore.dev>
-In-Reply-To: <299844@nixpkgs.nixlore.dev>
-References: <299844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pybind11: 2.11.1 -> 2.12.0
+Date: Fri, 05 Apr 2024 15:35:04 +0000
+Message-ID: <299864.r1983553300@nixpkgs.nixlore.dev>
+In-Reply-To: <299864@nixpkgs.nixlore.dev>
+References: <299864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299844#issuecomment-2040067729
-X-GitHub-Login: link2xt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299864#pullrequestreview-1983553300
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda For me this PR seems to be ready, is there anything else that needs to be changed?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

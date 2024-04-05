@@ -1,80 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python312Packages.audio-metadata: format with nixfmt
-Date: Fri, 05 Apr 2024 14:28:49 +0000
-Message-ID: <301861.patch.338e473ba85c@nixpkgs.nixlore.dev>
-In-Reply-To: <301861@nixpkgs.nixlore.dev>
-References: <301861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] incus: 0.7.0 -> 6.0.0, add lts
+Date: Fri, 05 Apr 2024 14:30:50 +0000
+Message-ID: <301712.rc1553760541@nixpkgs.nixlore.dev>
+In-Reply-To: <301712.patch.dce92a3114d4@nixpkgs.nixlore.dev>
+References: <301712@nixpkgs.nixlore.dev> <301712.patch.dce92a3114d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301861/commits/338e473ba85c9035905744cadb980c69a666a71c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301712#discussion_r1553760541
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/audio-metadata/default.nix | 39 ++++++++-----------
- 1 file changed, 17 insertions(+), 22 deletions(-)
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -109,7 +109,7 @@ in
+>          {command}`incus` command line tool, among others.
+>        '';
+>  
+> -      package = lib.mkPackageOption pkgs "incus" { };
 
-diff --git a/pkgs/development/python-modules/audio-metadata/default.nix b/pkgs/development/python-modules/audio-metadata/default.nix
-index d6c03d6bfda0..e9be3715ec31 100644
---- a/pkgs/development/python-modules/audio-metadata/default.nix
-+++ b/pkgs/development/python-modules/audio-metadata/default.nix
-@@ -1,16 +1,17 @@
--{ lib
--, attrs
--, bidict
--, bitstruct
--, buildPythonPackage
--, fetchFromGitHub
--, fetchpatch
--, more-itertools
--, poetry-core
--, pprintpp
--, pythonOlder
--, pythonRelaxDepsHook
--, tbm-utils
-+{
-+  lib,
-+  attrs,
-+  bidict,
-+  bitstruct,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  more-itertools,
-+  poetry-core,
-+  pprintpp,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  tbm-utils,
- }:
- 
- buildPythonPackage rec {
-@@ -41,13 +42,9 @@ buildPythonPackage rec {
-     "more-itertools"
-   ];
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
- 
-   dependencies = [
-     attrs
-@@ -61,9 +58,7 @@ buildPythonPackage rec {
-   # Tests require ward which is not ready to be used
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "audio_metadata"
--  ];
-+  pythonImportsCheck = [ "audio_metadata" ];
- 
-   meta = with lib; {
-     description = "Library for handling the metadata from audio files";
+not sure if we should make the default depend on system.stateVersion, so below 24.05 it defaults to non lts

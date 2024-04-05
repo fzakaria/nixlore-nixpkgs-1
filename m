@@ -1,58 +1,49 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] solo5: 0.8.0 -> 0.8.1
-Date: Fri, 05 Apr 2024 12:02:17 +0000
-Message-ID: <301820.patch.a100859273fb@nixpkgs.nixlore.dev>
-In-Reply-To: <301820@nixpkgs.nixlore.dev>
-References: <301820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hypseus-singe: init at 2.11.3
+Date: Fri, 05 Apr 2024 12:03:10 +0000
+Message-ID: <301821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301820/commits/a100859273fba3d8678ba7fd9f38e98749f466f1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301821
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solo5/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/so/solo5/package.nix b/pkgs/by-name/so/solo5/package.nix
-index f235902a91cd..240c69a40a0f 100644
---- a/pkgs/by-name/so/solo5/package.nix
-+++ b/pkgs/by-name/so/solo5/package.nix
-@@ -2,7 +2,7 @@
- , pkg-config, qemu, syslinux, util-linux }:
- 
- let
--  version = "0.8.0";
-+  version = "0.8.1";
-   # list of all theoretically available targets
-   targets = [
-     "genode"
-@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/Solo5/solo5/releases/download/v${version}/solo5-v${version}.tar.gz";
--    sha256 = "sha256-t80VOZ8Tr1Dq+mJfRPVLGqYprCaqegcQtDqdoHaSXW0=";
-+    sha256 = "sha256-J1xcL/AdcLQ7Ph3TFwEaS9l4cWjDQsTaXTdBDcT7p6E=";
-   };
- 
-   hardeningEnable = [ "pie" ];
-@@ -63,13 +63,13 @@ in stdenv.mkDerivation {
-     runHook postCheck
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Sandboxed execution environment";
-     homepage = "https://github.com/solo5/solo5";
--    license = licenses.isc;
--    maintainers = [ maintainers.ehmry ];
-+    license = lib.licenses.isc;
-+    maintainers = with lib.maintainers; [ ehmry ];
-     platforms = builtins.map ({arch, os}: "${arch}-${os}")
--      (cartesianProductOfSets {
-+      (lib.cartesianProductOfSets {
-         arch = [ "aarch64" "x86_64" ];
-         os = [ "freebsd" "genode" "linux" "openbsd" ];
-       });
+Closes https://github.com/NixOS/nixpkgs/issues/301113
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301821
+base-commit: 3457f544d1ef850c743f8902aabb400c34431161

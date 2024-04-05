@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] gnucash: 5.5 -> 5.6
-Date: Fri, 05 Apr 2024 16:14:29 +0000
-Message-ID: <301734.merged.1712333669@nixpkgs.nixlore.dev>
-In-Reply-To: <301734@nixpkgs.nixlore.dev>
-References: <301734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crunchy-cli: 3.3.1 -> 3.3.4
+Date: Fri, 05 Apr 2024 16:15:03 +0000
+Message-ID: <301729.merged.1712333703@nixpkgs.nixlore.dev>
+In-Reply-To: <301729@nixpkgs.nixlore.dev>
+References: <301729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301729
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as c23d4e184e04fb369b9b5d2dc30b3a7264aebf80.
+Merged into master as 22570eb2cc82635d1049cbdcf216a77921d7c18e.

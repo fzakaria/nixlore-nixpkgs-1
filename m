@@ -1,275 +1,152 @@
-From: "Patka" <patka@patka.dev>
+From: "Hunkarada" <Hunkarada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pest: 2.34.5 -> 2.34.7
-Date: Fri, 05 Apr 2024 10:31:09 +0000
-Message-ID: <301797.patch.6920b4d1d6ab@nixpkgs.nixlore.dev>
-In-Reply-To: <301797@nixpkgs.nixlore.dev>
-References: <301797@nixpkgs.nixlore.dev>
+Subject: Gradle is broken after glibc update (under steam-run)
+Date: Fri, 05 Apr 2024 10:32:49 +0000
+Message-ID: <301798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301797/commits/6920b4d1d6ab5f93f045af54ee46f775b81e3199
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301798
+X-GitHub-Login: Hunkarada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pestphp/pest/compare/v2.34.5...v2.34.7
----
- pkgs/by-name/pe/pest/composer.lock | 78 +++++++++++++++---------------
- pkgs/by-name/pe/pest/package.nix   |  4 +-
- 2 files changed, 41 insertions(+), 41 deletions(-)
+### Describe the bug
+After updating nixos-unstable and trying to build my project in Intellij IDEA I can't use gradle at all, because of error` /nix/store/vrkmyfvmlra5qyyfsjx1vvr9rnsg964l-openjdk-21+35/lib/openjdk/bin/java: symbol lookup error: /lib64/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE
+`
+If I am not using steam-run, everything works as should (but I can't build my project, because I need opengl lib, located in FHS path).
+I am not sure, what causes such behaviour, steam-run itself or something else, like java
+How to reproduce:
+1. update to latest nixos-unstable
+2. try to use gradle with steam-run.
 
-diff --git a/pkgs/by-name/pe/pest/composer.lock b/pkgs/by-name/pe/pest/composer.lock
-index b00f4245372f..9a82b13ea242 100644
---- a/pkgs/by-name/pe/pest/composer.lock
-+++ b/pkgs/by-name/pe/pest/composer.lock
-@@ -1069,16 +1069,16 @@
-         },
-         {
-             "name": "phpstan/phpdoc-parser",
--            "version": "1.27.0",
-+            "version": "1.28.0",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/phpstan/phpdoc-parser.git",
--                "reference": "86e4d5a4b036f8f0be1464522f4c6b584c452757"
-+                "reference": "cd06d6b1a1b3c75b0b83f97577869fd85a3cd4fb"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/86e4d5a4b036f8f0be1464522f4c6b584c452757",
--                "reference": "86e4d5a4b036f8f0be1464522f4c6b584c452757",
-+                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/cd06d6b1a1b3c75b0b83f97577869fd85a3cd4fb",
-+                "reference": "cd06d6b1a1b3c75b0b83f97577869fd85a3cd4fb",
-                 "shasum": ""
-             },
-             "require": {
-@@ -1110,9 +1110,9 @@
-             "description": "PHPDoc parser with support for nullable, intersection and generic types",
-             "support": {
-                 "issues": "https://github.com/phpstan/phpdoc-parser/issues",
--                "source": "https://github.com/phpstan/phpdoc-parser/tree/1.27.0"
-+                "source": "https://github.com/phpstan/phpdoc-parser/tree/1.28.0"
-             },
--            "time": "2024-03-21T13:14:53+00:00"
-+            "time": "2024-04-03T18:51:33+00:00"
-         },
-         {
-             "name": "phpunit/php-code-coverage",
-@@ -2557,16 +2557,16 @@
-         },
-         {
-             "name": "symfony/console",
--            "version": "v7.0.4",
-+            "version": "v7.0.6",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/symfony/console.git",
--                "reference": "6b099f3306f7c9c2d2786ed736d0026b2903205f"
-+                "reference": "fde915cd8e7eb99b3d531d3d5c09531429c3f9e5"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/symfony/console/zipball/6b099f3306f7c9c2d2786ed736d0026b2903205f",
--                "reference": "6b099f3306f7c9c2d2786ed736d0026b2903205f",
-+                "url": "https://api.github.com/repos/symfony/console/zipball/fde915cd8e7eb99b3d531d3d5c09531429c3f9e5",
-+                "reference": "fde915cd8e7eb99b3d531d3d5c09531429c3f9e5",
-                 "shasum": ""
-             },
-             "require": {
-@@ -2630,7 +2630,7 @@
-                 "terminal"
-             ],
-             "support": {
--                "source": "https://github.com/symfony/console/tree/v7.0.4"
-+                "source": "https://github.com/symfony/console/tree/v7.0.6"
-             },
-             "funding": [
-                 {
-@@ -2646,7 +2646,7 @@
-                     "type": "tidelift"
-                 }
-             ],
--            "time": "2024-02-22T20:27:20+00:00"
-+            "time": "2024-04-01T11:04:53+00:00"
-         },
-         {
-             "name": "symfony/finder",
-@@ -3093,16 +3093,16 @@
-         },
-         {
-             "name": "symfony/service-contracts",
--            "version": "v3.4.1",
-+            "version": "v3.4.2",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/symfony/service-contracts.git",
--                "reference": "fe07cbc8d837f60caf7018068e350cc5163681a0"
-+                "reference": "11bbf19a0fb7b36345861e85c5768844c552906e"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/symfony/service-contracts/zipball/fe07cbc8d837f60caf7018068e350cc5163681a0",
--                "reference": "fe07cbc8d837f60caf7018068e350cc5163681a0",
-+                "url": "https://api.github.com/repos/symfony/service-contracts/zipball/11bbf19a0fb7b36345861e85c5768844c552906e",
-+                "reference": "11bbf19a0fb7b36345861e85c5768844c552906e",
-                 "shasum": ""
-             },
-             "require": {
-@@ -3155,7 +3155,7 @@
-                 "standards"
-             ],
-             "support": {
--                "source": "https://github.com/symfony/service-contracts/tree/v3.4.1"
-+                "source": "https://github.com/symfony/service-contracts/tree/v3.4.2"
-             },
-             "funding": [
-                 {
-@@ -3171,7 +3171,7 @@
-                     "type": "tidelift"
-                 }
-             ],
--            "time": "2023-12-26T14:02:43+00:00"
-+            "time": "2023-12-19T21:51:00+00:00"
-         },
-         {
-             "name": "symfony/string",
-@@ -3502,16 +3502,16 @@
-         },
-         {
-             "name": "laravel/pint",
--            "version": "v1.14.0",
-+            "version": "v1.15.1",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/laravel/pint.git",
--                "reference": "6b127276e3f263f7bb17d5077e9e0269e61b2a0e"
-+                "reference": "5f288b5e79938cc72f5c298d384e639de87507c6"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/laravel/pint/zipball/6b127276e3f263f7bb17d5077e9e0269e61b2a0e",
--                "reference": "6b127276e3f263f7bb17d5077e9e0269e61b2a0e",
-+                "url": "https://api.github.com/repos/laravel/pint/zipball/5f288b5e79938cc72f5c298d384e639de87507c6",
-+                "reference": "5f288b5e79938cc72f5c298d384e639de87507c6",
-                 "shasum": ""
-             },
-             "require": {
-@@ -3522,13 +3522,13 @@
-                 "php": "^8.1.0"
-             },
-             "require-dev": {
--                "friendsofphp/php-cs-fixer": "^3.49.0",
--                "illuminate/view": "^10.43.0",
--                "larastan/larastan": "^2.8.1",
-+                "friendsofphp/php-cs-fixer": "^3.52.1",
-+                "illuminate/view": "^10.48.4",
-+                "larastan/larastan": "^2.9.2",
-                 "laravel-zero/framework": "^10.3.0",
--                "mockery/mockery": "^1.6.7",
-+                "mockery/mockery": "^1.6.11",
-                 "nunomaduro/termwind": "^1.15.1",
--                "pestphp/pest": "^2.33.6"
-+                "pestphp/pest": "^2.34.5"
-             },
-             "bin": [
-                 "builds/pint"
-@@ -3564,7 +3564,7 @@
-                 "issues": "https://github.com/laravel/pint/issues",
-                 "source": "https://github.com/laravel/pint"
-             },
--            "time": "2024-02-20T17:38:05+00:00"
-+            "time": "2024-04-02T14:28:47+00:00"
-         },
-         {
-             "name": "nette/utils",
-@@ -3787,16 +3787,16 @@
-         },
-         {
-             "name": "phpstan/phpstan",
--            "version": "1.10.65",
-+            "version": "1.10.66",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/phpstan/phpstan.git",
--                "reference": "3c657d057a0b7ecae19cb12db446bbc99d8839c6"
-+                "reference": "94779c987e4ebd620025d9e5fdd23323903950bd"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/3c657d057a0b7ecae19cb12db446bbc99d8839c6",
--                "reference": "3c657d057a0b7ecae19cb12db446bbc99d8839c6",
-+                "url": "https://api.github.com/repos/phpstan/phpstan/zipball/94779c987e4ebd620025d9e5fdd23323903950bd",
-+                "reference": "94779c987e4ebd620025d9e5fdd23323903950bd",
-                 "shasum": ""
-             },
-             "require": {
-@@ -3845,7 +3845,7 @@
-                     "type": "tidelift"
-                 }
-             ],
--            "time": "2024-03-23T10:30:26+00:00"
-+            "time": "2024-03-28T16:17:31+00:00"
-         },
-         {
-             "name": "phpstan/phpstan-strict-rules",
-@@ -4026,16 +4026,16 @@
-         },
-         {
-             "name": "symfony/var-dumper",
--            "version": "v6.4.4",
-+            "version": "v6.4.6",
-             "source": {
-                 "type": "git",
-                 "url": "https://github.com/symfony/var-dumper.git",
--                "reference": "b439823f04c98b84d4366c79507e9da6230944b1"
-+                "reference": "95bd2706a97fb875185b51ecaa6112ec184233d4"
-             },
-             "dist": {
-                 "type": "zip",
--                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/b439823f04c98b84d4366c79507e9da6230944b1",
--                "reference": "b439823f04c98b84d4366c79507e9da6230944b1",
-+                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/95bd2706a97fb875185b51ecaa6112ec184233d4",
-+                "reference": "95bd2706a97fb875185b51ecaa6112ec184233d4",
-                 "shasum": ""
-             },
-             "require": {
-@@ -4091,7 +4091,7 @@
-                 "dump"
-             ],
-             "support": {
--                "source": "https://github.com/symfony/var-dumper/tree/v6.4.4"
-+                "source": "https://github.com/symfony/var-dumper/tree/v6.4.6"
-             },
-             "funding": [
-                 {
-@@ -4107,7 +4107,7 @@
-                     "type": "tidelift"
-                 }
-             ],
--            "time": "2024-02-15T11:23:52+00:00"
-+            "time": "2024-03-19T11:56:30+00:00"
-         },
-         {
-             "name": "symplify/phpstan-rules",
-diff --git a/pkgs/by-name/pe/pest/package.nix b/pkgs/by-name/pe/pest/package.nix
-index 9b2512018ce4..6b7231ec8f8e 100644
---- a/pkgs/by-name/pe/pest/package.nix
-+++ b/pkgs/by-name/pe/pest/package.nix
-@@ -2,7 +2,7 @@
- 
- php.buildComposerProject (finalAttrs: {
-   pname = "pest";
--  version = "2.34.5";
-+  version = "2.34.7";
- 
-   src = fetchFromGitHub {
-     owner = "pestphp";
-@@ -13,7 +13,7 @@ php.buildComposerProject (finalAttrs: {
- 
-   composerLock = ./composer.lock;
- 
--  vendorHash = "sha256-skNf6bUyGUN/F9Ffpz325napOmPINYk1TyUyYqWmwRM=";
-+  vendorHash = "sha256-+FKNGjwq+KFPw8agdwsgnwb2ENgFAWK5EngmS4hMcSA=";
- 
-   meta = {
-     changelog = "https://github.com/pestphp/pest/releases/tag/v${finalAttrs.version}";
+Expected behavior:
+gradle works
+
+full log:
+```
+steam-run idea-community
+CompileCommand: exclude com/intellij/openapi/vfs/impl/FilePartNodeRoot.trieDescend bool exclude = true
+WARN: Cannot load /nix/store/q2q8wkg0ym0afqljzkijyjm6ljs9bbg2-idea-community-2023.3.6/idea-community/plugins/performanceTesting/lib/performanceTesting.jar
+java.lang.RuntimeException: Cannot resolve intellij.performanceTesting.remoteDriver.xml (dataLoader=com.intellij.util.lang.ImmutableZipFile@708dffc5, pluginJarFiles=/nix/store/q2q8wkg0ym0afqljzkijyjm6ljs9bbg2-idea-community-2023.3.6/idea-community/plugins/performanceTesting/lib/performanceTesting.jar)
+	at com.intellij.ide.plugins.PluginXmlPathResolver.resolveModuleFile(PluginXmlPathResolver.kt:153)
+	at com.intellij.ide.plugins.IdeaPluginDescriptorImpl.readExternal(IdeaPluginDescriptorImpl.kt:162)
+	at com.intellij.ide.plugins.PluginDescriptorLoader.loadDescriptorFromJar(PluginDescriptorLoader.kt:161)
+	at com.intellij.ide.plugins.PluginDescriptorLoader.loadFromPluginDir(PluginDescriptorLoader.kt:245)
+	at com.intellij.ide.plugins.PluginDescriptorLoader.loadDescriptorFromFileOrDir(PluginDescriptorLoader.kt:203)
+	at com.intellij.ide.plugins.PluginDescriptorLoader.loadDescriptorFromFileOrDir$default(PluginDescriptorLoader.kt:190)
+	at com.intellij.ide.plugins.PluginDescriptorLoader$loadDescriptorsFromDir$1$1$1.invokeSuspend(PluginDescriptorLoader.kt:856)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:115)
+	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:103)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+2024-04-05 15:22:11,154 [    163]   WARN - #c.i.i.p.PluginManager - Problems found loading plugins:
+  com.intellij.ide.plugins.DescriptorListLoadingContext$$Lambda$106/0x000000010019f6c0@5a61e146
+2024-04-05 15:22:11,990 [    999]   WARN - #c.i.s.ComponentManagerImpl - com.intellij.platform.ide.menu.GlobalMenuLinux initializer requests com.intellij.openapi.application.Experiments instance
+2024-04-05 15:22:12,175 [   1184]   WARN - #c.i.s.ComponentManagerImpl - com.intellij.psi.search.FilenameIndex initializer requests com.intellij.ide.plugins.PluginUtil instance
+2024-04-05 15:22:12,308 [   1317]   WARN - #c.i.s.ComponentManagerImpl - org.jetbrains.kotlin.idea.gradleJava.scripting.roots.GradleBuildRootDataSerializer initializer requests com.intellij.util.gist.storage.GistStorage instance
+2024-04-05 15:22:12,844 [   1853]   WARN - #c.i.o.v.n.p.d.e.DurableEnumeratorFactory - [enumerator.mmapped]: .valueToId map is out-of-sync with .valuesLog data -> rebuilding it
+2024-04-05 15:22:13,453 [   2462]   WARN - #c.i.s.ComponentManagerImpl - com.intellij.psi.LanguageSubstitutors initializer requests com.intellij.psi.LanguageSubstitutors instance
+2024-04-05 15:22:13,467 [   2476]   WARN - #c.i.s.ComponentManagerImpl - com.maddyhome.idea.vim.api.Options initializer requests com.maddyhome.idea.vim.api.SystemInfoService instance
+2024-04-05 15:22:13,492 [   2501]   WARN - #c.i.s.ComponentManagerImpl - org.zmlx.hg4idea.provider.HgChangeProvider initializer requests com.intellij.openapi.vcs.FileStatusFactory instance
+2024-04-05 15:22:14,806 [   3815]   WARN - #c.i.o.a.i.ActionUpdater - 670 ms to grab EDT for ToolWindowHeader$2#Update@ToolwindowTitle (com.intellij.toolWindow.ToolWindowHeader$2)
+2024-04-05 15:22:14,819 [   3828]   WARN - #c.i.o.a.i.ActionUpdater - 634 ms to grab EDT for ToolWindowHeader$2#Update@ToolwindowTitle (com.intellij.toolWindow.ToolWindowHeader$2)
+2024-04-05 15:22:15,695 [   4704]   WARN - #o.j.p.t.TextMateService - Cannot find referenced file `./language-configuration.json` in bundle `/nix/store/q2q8wkg0ym0afqljzkijyjm6ljs9bbg2-idea-community-2023.3.6/idea-community/plugins/textmate/lib/bundles/mdx`
+ANTLR Tool version 4.10.1 used for code generation does not match the current runtime version 4.13.1
+ANTLR Tool version 4.10.1 used for code generation does not match the current runtime version 4.13.1
+2024-04-05 15:22:25,367 [  14376]   WARN - #c.i.s.ComponentManagerImpl - com.maddyhome.idea.vim.helper.VimStandalonePluginUpdateChecker initializer requests com.maddyhome.idea.vim.helper.VimStandalonePluginUpdateChecker instance
+2024-04-05 15:22:26,420 [  15429]   WARN - #o.j.p.g.s.e.GradleExecutionHelper - Failed to obtain build environment from Gradle daemon.
+org.gradle.tooling.GradleConnectionException: Could not fetch model of type 'BuildEnvironment' using connection to Gradle distribution 'https://services.gradle.org/distributions/gradle-8.5-bin.zip'.
+	at org.gradle.tooling.internal.consumer.ExceptionTransformer.transform(ExceptionTransformer.java:55)
+	at org.gradle.tooling.internal.consumer.ExceptionTransformer.transform(ExceptionTransformer.java:29)
+	at org.gradle.tooling.internal.consumer.ResultHandlerAdapter.onFailure(ResultHandlerAdapter.java:43)
+	at org.gradle.tooling.internal.consumer.async.DefaultAsyncConsumerActionExecutor$1$1.run(DefaultAsyncConsumerActionExecutor.java:69)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+	at org.gradle.tooling.internal.consumer.BlockingResultHandler.getResult(BlockingResultHandler.java:46)
+	at org.gradle.tooling.internal.consumer.DefaultModelBuilder.get(DefaultModelBuilder.java:51)
+	at org.jetbrains.plugins.gradle.service.execution.GradleExecutionHelper.getBuildEnvironment(GradleExecutionHelper.java:838)
+	at org.jetbrains.plugins.gradle.service.execution.GradleExecutionHelper.getBuildEnvironment(GradleExecutionHelper.java:800)
+	at org.jetbrains.plugins.gradle.service.task.GradleTaskManager.executeTasks(GradleTaskManager.java:133)
+	at org.jetbrains.plugins.gradle.service.task.GradleTaskManager.lambda$executeTasks$1(GradleTaskManager.java:114)
+	at org.jetbrains.plugins.gradle.service.execution.GradleExecutionHelper.lambda$execute$0(GradleExecutionHelper.java:145)
+	at org.jetbrains.plugins.gradle.service.execution.GradleExecutionHelper.maybeFixSystemProperties(GradleExecutionHelper.java:177)
+	at org.jetbrains.plugins.gradle.service.execution.GradleExecutionHelper.lambda$execute$1(GradleExecutionHelper.java:145)
+	at org.jetbrains.plugins.gradle.GradleConnectorService$Companion.withGradleConnection(GradleConnectorService.kt:233)
+	at org.jetbrains.plugins.gradle.GradleConnectorService.withGradleConnection(GradleConnectorService.kt)
+	at org.jetbrains.plugins.gradle.service.execution.GradleExecutionHelper.execute(GradleExecutionHelper.java:141)
+	at org.jetbrains.plugins.gradle.service.task.GradleTaskManager.executeTasks(GradleTaskManager.java:113)
+	at org.jetbrains.plugins.gradle.service.task.GradleTaskManager.executeTasks(GradleTaskManager.java:70)
+	at com.intellij.openapi.externalSystem.service.remote.RemoteExternalSystemTaskManagerImpl.lambda$executeTasks$0(RemoteExternalSystemTaskManagerImpl.java:43)
+	at com.intellij.openapi.externalSystem.service.remote.AbstractRemoteExternalSystemService.execute(AbstractRemoteExternalSystemService.java:40)
+	at com.intellij.openapi.externalSystem.service.remote.RemoteExternalSystemTaskManagerImpl.executeTasks(RemoteExternalSystemTaskManagerImpl.java:42)
+	at com.intellij.openapi.externalSystem.service.remote.wrapper.ExternalSystemTaskManagerWrapper.executeTasks(ExternalSystemTaskManagerWrapper.java:35)
+	at com.intellij.openapi.externalSystem.service.internal.ExternalSystemExecuteTaskTask.doExecute(ExternalSystemExecuteTaskTask.java:130)
+	at com.intellij.openapi.externalSystem.service.internal.AbstractExternalSystemTask.execute(AbstractExternalSystemTask.java:138)
+	at com.intellij.openapi.externalSystem.service.internal.AbstractExternalSystemTask.execute(AbstractExternalSystemTask.java:123)
+	at com.intellij.openapi.externalSystem.service.execution.ExternalSystemRunnableState.executeTask(ExternalSystemRunnableState.java:380)
+	at com.intellij.openapi.externalSystem.service.execution.ExternalSystemRunnableState$1.execute(ExternalSystemRunnableState.java:240)
+	at com.intellij.openapi.externalSystem.util.ExternalSystemTaskUnderProgress$2.run(ExternalSystemTaskUnderProgress.java:53)
+	at com.intellij.openapi.progress.impl.CoreProgressManager.startTask(CoreProgressManager.java:434)
+	at com.intellij.openapi.progress.impl.ProgressManagerImpl.startTask(ProgressManagerImpl.java:132)
+	at com.intellij.openapi.progress.impl.CoreProgressManager.lambda$runProcessWithProgressAsynchronously$5(CoreProgressManager.java:484)
+	at com.intellij.openapi.progress.impl.ProgressRunner.lambda$submit$4(ProgressRunner.java:248)
+	at com.intellij.openapi.progress.ProgressManager.lambda$runProcess$0(ProgressManager.java:73)
+	at com.intellij.openapi.progress.impl.CoreProgressManager.lambda$runProcess$1(CoreProgressManager.java:192)
+	at com.intellij.openapi.progress.impl.CoreProgressManager.lambda$executeProcessUnderProgress$12(CoreProgressManager.java:610)
+	at com.intellij.openapi.progress.impl.CoreProgressManager.registerIndicatorAndRun(CoreProgressManager.java:685)
+	at com.intellij.openapi.progress.impl.CoreProgressManager.computeUnderProgress(CoreProgressManager.java:641)
+	at com.intellij.openapi.progress.impl.CoreProgressManager.executeProcessUnderProgress(CoreProgressManager.java:609)
+	at com.intellij.openapi.progress.impl.ProgressManagerImpl.executeProcessUnderProgress(ProgressManagerImpl.java:78)
+	at com.intellij.openapi.progress.impl.CoreProgressManager.runProcess(CoreProgressManager.java:179)
+	at com.intellij.openapi.progress.ProgressManager.runProcess(ProgressManager.java:73)
+	at com.intellij.openapi.progress.impl.ProgressRunner.lambda$submit$5(ProgressRunner.java:248)
+	at com.intellij.openapi.progress.impl.ProgressRunner$ProgressRunnable.run(ProgressRunner.java:498)
+	at com.intellij.util.concurrency.ChildContext$runAsCoroutine$1.invoke(propagation.kt:81)
+	at com.intellij.util.concurrency.ChildContext$runAsCoroutine$1.invoke(propagation.kt:81)
+	at com.intellij.util.concurrency.ChildContext.runAsCoroutine(propagation.kt:86)
+	at com.intellij.util.concurrency.ChildContext.runAsCoroutine(propagation.kt:81)
+	at com.intellij.openapi.progress.impl.ProgressRunner.lambda$launchTask$18(ProgressRunner.java:464)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1$1.run(Executors.java:702)
+	at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1$1.run(Executors.java:699)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:399)
+	at java.base/java.util.concurrent.Executors$PrivilegedThreadFactory$1.run(Executors.java:699)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.gradle.api.GradleException: Unable to determine version for JDK located at /nix/store/vrkmyfvmlra5qyyfsjx1vvr9rnsg964l-openjdk-21+35/lib/openjdk. Reason: Command returned unexpected result code: 127
+Error output:
+/nix/store/vrkmyfvmlra5qyyfsjx1vvr9rnsg964l-openjdk-21+35/lib/openjdk/bin/java: symbol lookup error: /lib64/libc.so.6: undefined symbol: __tunable_is_initialized, version GLIBC_PRIVATE
+
+	at org.gradle.internal.jvm.inspection.DefaultJvmVersionDetector.validate(DefaultJvmVersionDetector.java:60)
+	at org.gradle.internal.jvm.inspection.DefaultJvmVersionDetector.getVersionFromJavaHome(DefaultJvmVersionDetector.java:53)
+	at org.gradle.internal.jvm.inspection.DefaultJvmVersionDetector.getJavaVersion(DefaultJvmVersionDetector.java:38)
+	at org.gradle.tooling.internal.provider.ProviderConnection.initParams(ProviderConnection.java:328)
+	at org.gradle.tooling.internal.provider.ProviderConnection.run(ProviderConnection.java:135)
+	at org.gradle.tooling.internal.provider.DefaultConnection.getModel(DefaultConnection.java:149)
+	at org.gradle.tooling.internal.consumer.connection.CancellableModelBuilderBackedModelProducer.produceModel(CancellableModelBuilderBackedModelProducer.java:54)
+	at org.gradle.tooling.internal.consumer.connection.PluginClasspathInjectionSupportedCheckModelProducer.produceModel(PluginClasspathInjectionSupportedCheckModelProducer.java:38)
+	at org.gradle.tooling.internal.consumer.connection.AbstractConsumerConnection.run(AbstractConsumerConnection.java:64)
+	at org.gradle.tooling.internal.consumer.connection.ParameterValidatingConsumerConnection.run(ParameterValidatingConsumerConnection.java:49)
+	at org.gradle.tooling.internal.consumer.DefaultModelBuilder$1.run(DefaultModelBuilder.java:64)
+	at org.gradle.tooling.internal.consumer.connection.LazyConsumerActionExecutor.run(LazyConsumerActionExecutor.java:143)
+	at org.gradle.tooling.internal.consumer.connection.CancellableConsumerActionExecutor.run(CancellableConsumerActionExecutor.java:45)
+	at org.gradle.tooling.internal.consumer.connection.ProgressLoggingConsumerActionExecutor.run(ProgressLoggingConsumerActionExecutor.java:61)
+	at org.gradle.tooling.internal.consumer.connection.RethrowingErrorsConsumerActionExecutor.run(RethrowingErrorsConsumerActionExecutor.java:38)
+	at org.gradle.tooling.internal.consumer.async.DefaultAsyncConsumerActionExecutor$1$1.run(DefaultAsyncConsumerActionExecutor.java:67)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	... 1 more
+2024-04-05 15:30:03,323 [ 472332]   WARN - #c.i.u.x.Binding - no accessors for org.jetbrains.idea.maven.project.MavenHomeType`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301798

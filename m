@@ -1,39 +1,19 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "iliana" <iliana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alt-tab-macos: 6.66.0 -> 6.68.0
-Date: Fri, 05 Apr 2024 19:51:06 +0000
-Message-ID: <301916.patch.80130a355b8b@nixpkgs.nixlore.dev>
-In-Reply-To: <301916@nixpkgs.nixlore.dev>
-References: <301916@nixpkgs.nixlore.dev>
+Subject: Re: Rename confusable license attributes (`apsl20`, `lgpl2Only`, `lgpl2Plus`)
+Date: Fri, 05 Apr 2024 19:51:25 +0000
+Message-ID: <301908.c2040531190@nixpkgs.nixlore.dev>
+In-Reply-To: <301908@nixpkgs.nixlore.dev>
+References: <301908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301916/commits/80130a355b8b4923df66e2d5a1c700d8c9cf518f
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301908#issuecomment-2040531190
+X-GitHub-Login: iliana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lwouis/alt-tab-macos/compare/v6.67.0...v6.68.0
+I think moving to SPDX identifiers makes sense generally; I recently learned [Fedora has migrated most packages' `License:` fields to SPDX identifiers](https://fedoraproject.org/wiki/Changes/SPDX_Licenses_Phase_2). I have a handful of concerns about it:
 
-Changelog: https://github.com/lwouis/alt-tab-macos/releases/tag/v6.68.0
----
- pkgs/by-name/al/alt-tab-macos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/al/alt-tab-macos/package.nix b/pkgs/by-name/al/alt-tab-macos/package.nix
-index 98b2d3da2d25..1f2ebc8551ca 100644
---- a/pkgs/by-name/al/alt-tab-macos/package.nix
-+++ b/pkgs/by-name/al/alt-tab-macos/package.nix
-@@ -6,11 +6,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "alt-tab-macos";
--  version = "6.66.0";
-+  version = "6.68.0";
- 
-   src = fetchurl {
-     url = "https://github.com/lwouis/alt-tab-macos/releases/download/v${finalAttrs.version}/AltTab-${finalAttrs.version}.zip";
--    hash = "sha256-mQ4tS9htL+X4lXqSe3L+mnwgVnHb3Zxyz6dgzmYHY9w=";
-+    hash = "sha256-NjDq5Uq771xRHeTipqwTrlz9vBCSsnV34A0482tcZuE=";
-   };
- 
-   sourceRoot = ".";
+1. There are some licenses in `lib/licenses.nix` that aren't in SPDX, and for some probably won't ever be accepted in SPDX (e.g. [`activision`, an Activision EULA](https://search.nixos.org/packages?channel=unstable&show=acc)). We can write, e.g. `LicenseRef-Activision-EULA` and still have them be valid SPDX identifiers. Or we can prefer those licenses are completely described in the individual packages.
+2. A lot of widely-used identifiers have dots in them, necessitating the use of quoted attrs (e.g. `lib.licenses."LGPL-2.1-or-later"`). Not necessarily a technical issue but an aesthetic one. (Or, more cursed, we can also nest attrsets along those dots?)
+3. Fixing the handful of confused APSL/LGPL2.0 entries is not nearly as widely impacting as moving to SPDX tree-wide (in presumably several stages as there's no sensible way to make changes tree-wide all at once). I don't have experience with backports to stable releases so I'm not sure how intrusive that would be, or if we would want to time these changes around release branching. Alternately we leave it up to maintainers to make changes (that will take time) and ensure deprecated identifiers aren't found in new packages (not reliable?).

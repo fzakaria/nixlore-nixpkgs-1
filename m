@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmlint: use elfutils instead of abandoned libelf
-Date: Fri, 05 Apr 2024 04:40:57 +0000
-Message-ID: <301338.merged.1712292057@nixpkgs.nixlore.dev>
-In-Reply-To: <301338@nixpkgs.nixlore.dev>
-References: <301338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.astropy: Disable another flakey test
+Date: Fri, 05 Apr 2024 05:42:42 +0000
+Message-ID: <301311.merged.1712295762@nixpkgs.nixlore.dev>
+In-Reply-To: <301311@nixpkgs.nixlore.dev>
+References: <301311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301338
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301311
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1019e49b2971c59ac31a9f300ae20eece33c55a.
+Merged into master as 2fd56a8af3d4ebb51b17e807004ce15251600b58.

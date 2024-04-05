@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unl0kr: 2.0.0 -> 2.0.3
-Date: Fri, 05 Apr 2024 09:10:29 +0000
-Message-ID: <276539.c2039287917@nixpkgs.nixlore.dev>
-In-Reply-To: <276539@nixpkgs.nixlore.dev>
-References: <276539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subtitleedit: 4.0.2 -> 4.0.3
+Date: Fri, 05 Apr 2024 17:06:48 +0000
+Message-ID: <276263.c2040276071@nixpkgs.nixlore.dev>
+In-Reply-To: <276263@nixpkgs.nixlore.dev>
+References: <276263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276539#issuecomment-2039287917
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276263#issuecomment-2040276071
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be merged? I was thinking about creating a PR and then found this draft. Related: https://github.com/NixOS/nixpkgs/issues/298164
+Done in #296891.

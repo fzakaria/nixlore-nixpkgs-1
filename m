@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x16: 46 -> 47
-Date: Fri, 05 Apr 2024 17:24:35 +0000
-Message-ID: <300369.closed.1712337875@nixpkgs.nixlore.dev>
-In-Reply-To: <300369@nixpkgs.nixlore.dev>
-References: <300369@nixpkgs.nixlore.dev>
+Subject: Re: Feature request: foldingathome service, make passkey and account-token option and passkey-file, account-token-file
+Date: Fri, 05 Apr 2024 18:29:58 +0000
+Message-ID: <300448.c2040400082@nixpkgs.nixlore.dev>
+In-Reply-To: <300448@nixpkgs.nixlore.dev>
+References: <300448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300369
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300448#issuecomment-2040400082
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry, my backlog is full right now

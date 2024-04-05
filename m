@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.36.0 -> 1.36.1
-Date: Fri, 05 Apr 2024 22:37:57 +0000
-Message-ID: <301923.rc1554385235@nixpkgs.nixlore.dev>
-In-Reply-To: <301923.rc1554290427@nixpkgs.nixlore.dev>
-References: <301923@nixpkgs.nixlore.dev> <301923.rc1554290427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release 23.11] searxng 2023-10-31 -> 2024-03-08; uwsgi 2.0.23 -> 2.0.24
+Date: Fri, 05 Apr 2024 22:42:53 +0000
+Message-ID: <301920.r1984312000@nixpkgs.nixlore.dev>
+In-Reply-To: <301920@nixpkgs.nixlore.dev>
+References: <301920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301923#discussion_r1554385235
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301920#pullrequestreview-1984312000
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-> @@ -9,16 +9,16 @@
-> [...]
-> -    hash = "sha256-Eyp6VQAt0bd3rXovoaUvTuEY8E67cI5vFadpClhHcrA=";
-> +    hash = "sha256-LZ25EWO4cOVnF0bWFKwGfnX7kpzNafp1X6+/JYxn6Ek=";
->    };
->  
-> -  npmDepsHash = "sha256-Kr2gjCMf7yRldvLImuU92sN7a4T2ARFcTshwGOWX+zw=";
-> +  npmDepsHash = "sha256-6EorAqPLusWAEfTePn+O+tgZcv3g82mkPs2hSHPRRfo=";
->  
->    nodejs = nodejs_18;
+Approved.
 
-Decided to just unpin.
+I haven't tested this but the changes look good. While I don't think backporting the `uwsgi` update is strictly necessary it doesn't hurt either.
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>

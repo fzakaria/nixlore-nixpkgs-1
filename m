@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starlark-rust: tweak meta
-Date: Fri, 05 Apr 2024 23:32:33 +0000
-Message-ID: <301806.merged.1712359953@nixpkgs.nixlore.dev>
-In-Reply-To: <301806@nixpkgs.nixlore.dev>
-References: <301806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlas: 0.21.0 -> 0.21.1
+Date: Fri, 05 Apr 2024 23:35:19 +0000
+Message-ID: <301805.merged.1712360119@nixpkgs.nixlore.dev>
+In-Reply-To: <301805@nixpkgs.nixlore.dev>
+References: <301805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301806
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301805
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f8694070daa957695b33798d83582f0cb72673a.
+Merged into master as d26b0fc0b4cf14067ab3223c569e318637618a3e.

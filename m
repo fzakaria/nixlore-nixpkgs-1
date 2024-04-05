@@ -1,22 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-utils: allow hash to be used in mktplcRef
-Date: Fri, 05 Apr 2024 22:24:19 +0000
-Message-ID: <301936.r1984288274@nixpkgs.nixlore.dev>
-In-Reply-To: <301936@nixpkgs.nixlore.dev>
-References: <301936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesen: init at 2.0.0-unstable-2024-12-25
+Date: Fri, 05 Apr 2024 22:27:17 +0000
+Message-ID: <301666.c2040709168@nixpkgs.nixlore.dev>
+In-Reply-To: <301666@nixpkgs.nixlore.dev>
+References: <301666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301936#pullrequestreview-1984288274
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301666#issuecomment-2040709168
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 301666` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM.
+  1 package built:
 
-As this is going to conflict in any update of any VSCode extension.
-I'll be merging this sooner than usual. (To avoid the conflict.)
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+- mesen

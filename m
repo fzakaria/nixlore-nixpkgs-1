@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: add avisynth support
-Date: Thu, 04 Apr 2024 17:13:25 +0000
-Message-ID: <286255.c2037757505@nixpkgs.nixlore.dev>
-In-Reply-To: <286255@nixpkgs.nixlore.dev>
-References: <286255@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: r-igraph 2.0.1
+Date: Fri, 05 Apr 2024 02:41:31 +0000
+Message-ID: <286406.closed.1712284891@nixpkgs.nixlore.dev>
+In-Reply-To: <286406@nixpkgs.nixlore.dev>
+References: <286406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286255#issuecomment-2037757505
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286406
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a sample script with which you tested this?
+Closed.

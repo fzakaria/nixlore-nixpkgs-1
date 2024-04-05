@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "genevieve-me" <genevieve-me@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeseal: 0.26.0 -> 0.26.2
-Date: Fri, 05 Apr 2024 01:15:19 +0000
-Message-ID: <301697.patch.4792dfa696c7@nixpkgs.nixlore.dev>
-In-Reply-To: <301697@nixpkgs.nixlore.dev>
-References: <301697@nixpkgs.nixlore.dev>
+Subject: Allow pre-/post-releases in pythonRuntimeDepsCheckHook
+Date: Fri, 05 Apr 2024 01:16:06 +0000
+Message-ID: <301698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301697/commits/4792dfa696c75f1496f9bbaab58b4ea92364dbd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301698
+X-GitHub-Login: genevieve-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubeseal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/cluster/kubeseal/default.nix b/pkgs/applications/networking/cluster/kubeseal/default.nix
-index ed5db3c9485d..d6a3f9826dff 100644
---- a/pkgs/applications/networking/cluster/kubeseal/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeseal/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubeseal";
--  version = "0.26.0";
-+  version = "0.26.2";
- 
-   src = fetchFromGitHub {
-     owner = "bitnami-labs";
-     repo = "sealed-secrets";
-     rev = "v${version}";
--    sha256 = "sha256-rOaczDGjocGpYEPJpMiveWE7sHU9L0Csx2nX0Z3IrBs=";
-+    sha256 = "sha256-96yaWHRfEHjXYZ9Hsh9bXk5O5viSOYhmwJ18JCbtv2U=";
-   };
- 
--  vendorHash = "sha256-UicMiSSSQzquNAHFpnWKbybimz3jjbBgWykhyRSU7ZI=";
-+  vendorHash = "sha256-91GKy7tNKSOiJmpArgp56RXegYP7sdGpaRAxS9xwTXA=";
- 
-   subPackages = [ "cmd/kubeseal" ];
- 
+In its current implementation, `python-runtime-deps-check-hook.py` instantiates a `Requirement` from `packaging.requirements`, which has a `SpecifierSet` with `prereleases=False`. https://packaging.pypa.io/en/stable/requirements.html
+
+Because of this, several Python packages within nixpkgs cause this hook to fail. One example is `psycopg.optional-dependencies.pool`. Upstream keeps the version at "x.y.dev1" except on release tags, but `psycopg-pool` is built from the release tag of `psycopg`.
+
+In practice, that means that building any python package with any `~=` or `>=` version specifiers for `psycopg-pool`, or any other python library with a version in nixpkgs like `x.y.a2`, `n.m.beta`, etc., will fail. (I'm not sure why the `packaging` package behaves like this, since it seems obvious that `3.0.0.dev1 >= 2.0` is true, so I might raise an issue there).
+
+Unfortunately, you can't override the version specifier set of a `Requirement`, so the hook implementation would need to be slightly refactored to use a `SpecifierSet` with the parameter `prereleases=True`: https://packaging.pypa.io/en/stable/specifiers.html.
+
+I'm not sure if there's a better way to approach this, or if it makes more sense to generally try to avoid prerelease versions in nixpkgs, but this is currently breaking a build for me so I wanted to raise it. Thanks for your attention!
+
+This issue was previously mentioned by @mweinelt at https://github.com/NixOS/nixpkgs/pull/270457#issuecomment-1830086703, but the implementation was kept and the package in question was updated to a non-prerelease version.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/301698

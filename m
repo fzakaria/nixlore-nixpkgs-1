@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.plotly: 5.19.0 -> 5.20.0
-Date: Fri, 05 Apr 2024 23:14:46 +0000
-Message-ID: <300105.merged.1712358886@nixpkgs.nixlore.dev>
-In-Reply-To: <300105@nixpkgs.nixlore.dev>
-References: <300105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add meta.repository (fixed)
+Date: Fri, 05 Apr 2024 23:26:56 +0000
+Message-ID: <300313.closed.1712359616@nixpkgs.nixlore.dev>
+In-Reply-To: <300313@nixpkgs.nixlore.dev>
+References: <300313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300105
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300313
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 086bd4557ed57fa540d630adf913f84d1e720dfb.
+Closed without merging.

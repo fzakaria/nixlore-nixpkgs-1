@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iggyZiggy" <iggyZiggy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pybind11: 2.11.1 -> 2.12.0
-Date: Fri, 05 Apr 2024 15:54:13 +0000
-Message-ID: <299864.c2040153399@nixpkgs.nixlore.dev>
-In-Reply-To: <299864@nixpkgs.nixlore.dev>
-References: <299864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] immersed-vr: version update to 10.2.1
+Date: Fri, 05 Apr 2024 17:10:29 +0000
+Message-ID: <299955.c2040280969@nixpkgs.nixlore.dev>
+In-Reply-To: <299955@nixpkgs.nixlore.dev>
+References: <299955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299864#issuecomment-2040153399
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299955#issuecomment-2040280969
+X-GitHub-Login: iggyZiggy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+already reported that one and a solution for that on this issue:
+https://github.com/NixOS/nixpkgs/issues/267408#issuecomment-1985518965

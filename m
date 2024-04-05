@@ -1,81 +1,124 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.b2sdk: refactor
-Date: Fri, 05 Apr 2024 18:02:38 +0000
-Message-ID: <301896.patch.2c95edc35bd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.b2sdk: format with nixfmt
+Date: Fri, 05 Apr 2024 18:02:39 +0000
+Message-ID: <301896.patch.152d684fbf6c@nixpkgs.nixlore.dev>
 In-Reply-To: <301896@nixpkgs.nixlore.dev>
 References: <301896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301896/commits/2c95edc35bd0c5e1848c119cdf2526c0ff482ab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301896/commits/152d684fbf6ccc844675436b5624a98c8111a312
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/b2sdk/default.nix          | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ .../python-modules/b2sdk/default.nix          | 74 ++++++++-----------
+ 1 file changed, 32 insertions(+), 42 deletions(-)
 
 diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index acf03d7fb1a8..d67e60ef517e 100644
+index d67e60ef517e..9c00f0c49cc9 100644
 --- a/pkgs/development/python-modules/b2sdk/default.nix
 +++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -4,15 +4,15 @@
- , fetchFromGitHub
- , glibcLocales
- , importlib-metadata
+@@ -1,21 +1,22 @@
+-{ lib
+-, stdenv
+-, buildPythonPackage
+-, fetchFromGitHub
+-, glibcLocales
+-, importlib-metadata
+-, logfury
 -, packaging
- , logfury
-+, packaging
-+, pdm-backend
- , pyfakefs
--, pytestCheckHook
- , pytest-lazy-fixture
- , pytest-mock
-+, pytestCheckHook
- , pythonOlder
- , pythonRelaxDepsHook
 -, pdm-backend
- , requests
- , tqdm
- , typing-extensions
-@@ -32,8 +32,11 @@ buildPythonPackage rec {
+-, pyfakefs
+-, pytest-lazy-fixture
+-, pytest-mock
+-, pytestCheckHook
+-, pythonOlder
+-, pythonRelaxDepsHook
+-, requests
+-, tqdm
+-, typing-extensions
++{
++  lib,
++  stdenv,
++  buildPythonPackage,
++  fetchFromGitHub,
++  glibcLocales,
++  importlib-metadata,
++  logfury,
++  packaging,
++  pdm-backend,
++  pyfakefs,
++  pytest-lazy-fixture,
++  pytest-mock,
++  pytestCheckHook,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  requests,
++  tqdm,
++  typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -32,27 +33,20 @@ buildPythonPackage rec {
      hash = "sha256-0/UC4O19oO8SpboiPIhvkWBA8XHpc279fl377MooK54=";
    };
  
+-  build-system = [
+-    pdm-backend
+-  ];
++  build-system = [ pdm-backend ];
+ 
 -  nativeBuildInputs = [
-+  build-system = [
-     pdm-backend
-+  ];
-+
-+  nativeBuildInputs = [
-     pythonRelaxDepsHook
-   ];
+-    pythonRelaxDepsHook
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
  
-@@ -41,11 +44,10 @@ buildPythonPackage rec {
-     "setuptools"
-   ];
+-  pythonRemoveDeps = [
+-    "setuptools"
+-  ];
++  pythonRemoveDeps = [ "setuptools" ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     packaging
-     logfury
-     requests
--    tqdm
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     importlib-metadata
-   ] ++ lib.optionals (pythonOlder "3.12") [
-@@ -53,10 +55,11 @@ buildPythonPackage rec {
-   ];
+-  dependencies = [
+-    packaging
+-    logfury
+-    requests
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    importlib-metadata
+-  ] ++ lib.optionals (pythonOlder "3.12") [
+-    typing-extensions
+-  ];
++  dependencies =
++    [
++      packaging
++      logfury
++      requests
++    ]
++    ++ lib.optionals (pythonOlder "3.8") [ importlib-metadata ]
++    ++ lib.optionals (pythonOlder "3.12") [ typing-extensions ];
  
    nativeCheckInputs = [
--    pytestCheckHook
-+    pyfakefs
-     pytest-lazy-fixture
+     pyfakefs
+@@ -60,9 +54,7 @@ buildPythonPackage rec {
      pytest-mock
--    pyfakefs
-+    pytestCheckHook
-+    tqdm
-   ] ++ lib.optionals stdenv.isLinux [
-     glibcLocales
+     pytestCheckHook
+     tqdm
+-  ] ++ lib.optionals stdenv.isLinux [
+-    glibcLocales
+-  ];
++  ] ++ lib.optionals stdenv.isLinux [ glibcLocales ];
+ 
+   disabledTestPaths = [
+     # requires aws s3 auth
+@@ -78,9 +70,7 @@ buildPythonPackage rec {
+     "test_file_info_b2_attributes"
    ];
+ 
+-  pythonImportsCheck = [
+-    "b2sdk"
+-  ];
++  pythonImportsCheck = [ "b2sdk" ];
+ 
+   meta = with lib; {
+     description = "Client library and utilities for access to B2 Cloud Storage (backblaze)";

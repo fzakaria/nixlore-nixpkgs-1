@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] astartectl: init at 23.5.0
-Date: Fri, 05 Apr 2024 12:00:22 +0000
-Message-ID: <300258.merged.1712318422@nixpkgs.nixlore.dev>
-In-Reply-To: <300258@nixpkgs.nixlore.dev>
-References: <300258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.periodictable: 1.6.1 -> 1.7.0
+Date: Fri, 05 Apr 2024 13:25:26 +0000
+Message-ID: <300360.r1983176850@nixpkgs.nixlore.dev>
+In-Reply-To: <300360@nixpkgs.nixlore.dev>
+References: <300360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300258
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300360#pullrequestreview-1983176850
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d6342275338f4fa472389052be44625fa0cd571.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

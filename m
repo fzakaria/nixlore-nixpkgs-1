@@ -1,40 +1,105 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.llama-index-core: 0.10.26 -> 0.10.27
-Date: Fri, 05 Apr 2024 07:02:06 +0000
-Message-ID: <301745.patch.389825b69384@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.llama-index-core: format with nixfmt
+Date: Fri, 05 Apr 2024 07:02:07 +0000
+Message-ID: <301745.patch.e5476f2ea63f@nixpkgs.nixlore.dev>
 In-Reply-To: <301745@nixpkgs.nixlore.dev>
 References: <301745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301745/commits/389825b69384a45ea9dbfaf94710c65f5334d2bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301745/commits/e5476f2ea63fb62759dce8aa6a42377cb565f2b3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llama-index-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../llama-index-core/default.nix              | 65 +++++++++----------
+ 1 file changed, 31 insertions(+), 34 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llama-index-core/default.nix b/pkgs/development/python-modules/llama-index-core/default.nix
-index 3ed076e67c9d..776eca100baf 100644
+index 776eca100baf..cb8b19f75c1a 100644
 --- a/pkgs/development/python-modules/llama-index-core/default.nix
 +++ b/pkgs/development/python-modules/llama-index-core/default.nix
-@@ -30,7 +30,7 @@
+@@ -1,31 +1,32 @@
+-{ lib
+-, aiohttp
+-, buildPythonPackage
+-, dataclasses-json
+-, deprecated
+-, dirtyjson
+-, fetchFromGitHub
+-, fsspec
+-, llamaindex-py-client
+-, nest-asyncio
+-, networkx
+-, nltk
+-, numpy
+-, openai
+-, pandas
+-, pillow
+-, poetry-core
+-, pytest-asyncio
+-, pytest-mock
+-, pytestCheckHook
+-, pythonOlder
+-, pyyaml
+-, requests
+-, tree-sitter
+-, sqlalchemy
+-, tenacity
+-, tiktoken
+-, typing-inspect
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  dataclasses-json,
++  deprecated,
++  dirtyjson,
++  fetchFromGitHub,
++  fsspec,
++  llamaindex-py-client,
++  nest-asyncio,
++  networkx,
++  nltk,
++  numpy,
++  openai,
++  pandas,
++  pillow,
++  poetry-core,
++  pytest-asyncio,
++  pytest-mock,
++  pytestCheckHook,
++  pythonOlder,
++  pyyaml,
++  requests,
++  tree-sitter,
++  sqlalchemy,
++  tenacity,
++  tiktoken,
++  typing-inspect,
+ }:
  
  buildPythonPackage rec {
-   pname = "llama-index-core";
--  version = "0.10.26";
-+  version = "0.10.27";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "run-llama";
-     repo = "llama_index";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-X/g+/+MxYCPJM2z0eUT/O6uziPUORX9yy2gLr8E3rCA=";
-+    hash = "sha256-jfmoj9TOrFngHs8s7qeMHit/7YGdGX8GrqJMu3avWs4=";
-   };
+@@ -44,9 +45,7 @@ buildPythonPackage rec {
  
    sourceRoot = "${src.name}/${pname}";
+ 
+-  nativeBuildInputs = [
+-    poetry-core
+-  ];
++  nativeBuildInputs = [ poetry-core ];
+ 
+   propagatedBuildInputs = [
+     aiohttp
+@@ -77,9 +76,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [
+-    "llama_index"
+-  ];
++  pythonImportsCheck = [ "llama_index" ];
+ 
+   disabledTestPaths = [
+     # Tests require network access

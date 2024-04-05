@@ -1,19 +1,17 @@
 From: "estka" <estka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kafka-cmak: init at 3.0.0.6
-Date: Fri, 05 Apr 2024 10:40:35 +0000
-Message-ID: <301475.c2039467502@nixpkgs.nixlore.dev>
+Date: Fri, 05 Apr 2024 10:43:57 +0000
+Message-ID: <301475.r1982710596@nixpkgs.nixlore.dev>
 In-Reply-To: <301475@nixpkgs.nixlore.dev>
 References: <301475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301475#issuecomment-2039467502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301475#pullrequestreview-1982710596
 X-GitHub-Login: estka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301475` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- kafka-cmak
+Reviewed-by: estka <estka@users.noreply.github.com>

@@ -1,45 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] python312Packages.mypy-boto3-*: set update script to python312*
-Date: Fri, 05 Apr 2024 07:20:35 +0000
-Message-ID: <301748.patch.9353542452f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] python312Packages.mypy-boto3-cleanrooms: 1.34.0 -> 1.34.78
+Date: Fri, 05 Apr 2024 07:20:36 +0000
+Message-ID: <301748.patch.a56ba6f658a8@nixpkgs.nixlore.dev>
 In-Reply-To: <301748@nixpkgs.nixlore.dev>
 References: <301748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301748/commits/9353542452f519180fa37c57bd631b51250ada7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301748/commits/a56ba6f658a8f54574c5d1881d7f19045b745aa3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/update.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mypy-boto3/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/update.sh b/pkgs/development/python-modules/mypy-boto3/update.sh
-index f45789baecb2..f9dc1aa8a5c7 100755
---- a/pkgs/development/python-modules/mypy-boto3/update.sh
-+++ b/pkgs/development/python-modules/mypy-boto3/update.sh
-@@ -1,11 +1,11 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p curl jq nix-update xmlstarlet
-+#!nix-shell -i bash -p curl jq nixpkgs-fmt nix-update xmlstarlet
+diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
+index 44f853de5d2b..1556f8a8c64f 100644
+--- a/pkgs/development/python-modules/mypy-boto3/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3/default.nix
+@@ -133,7 +133,7 @@ rec {
  
- set -eu -o pipefail
+   mypy-boto3-chime-sdk-voice = buildMypyBoto3Package "chime-sdk-voice" "1.34.0" "sha256-9fQQgWFKeabSblJIhP6mN0CEnSixkz1r3mf/k6IL/BE=";
  
- source_file=pkgs/development/python-modules/mypy-boto3/default.nix
+-  mypy-boto3-cleanrooms = buildMypyBoto3Package "cleanrooms" "1.34.0" "sha256-gucAudT1eWqm/y/gynY7pgBXbs5n7fnzfeSlVQad7HI=";
++  mypy-boto3-cleanrooms = buildMypyBoto3Package "cleanrooms" "1.34.78" "sha256-76zy6rTsSqmKdwrZwBsf7m6qPZXSdi6GpQEXMvN82Tw=";
  
--nix-update python311Packages.botocore-stubs --commit --build
-+nix-update python312Packages.botocore-stubs --commit --build
+   mypy-boto3-cloud9 = buildMypyBoto3Package "cloud9" "1.34.24" "sha256-fryD7UfO5cdFS7vMxmZaT9LW4nNSGTQCd3NyD60f9wA=";
  
- packages=(
-   mypy-boto3-accessanalyzer
-@@ -385,7 +385,7 @@ for package in "${packages[@]}"; do
- 
-     nixpkgs-fmt ${source_file}
- 
--    git commit ${source_file} -m "python311Packages.${package}: ${old_version} -> ${version}"
-+    git commit ${source_file} -m "python312Packages.${package}: ${old_version} -> ${version}"
-   fi
- 
- done

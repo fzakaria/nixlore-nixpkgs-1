@@ -1,56 +1,53 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sssd: fix build
-Date: Sat, 06 Apr 2024 13:16:57 +0000
-Message-ID: <302102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sssd: fix build
+Date: Sat, 06 Apr 2024 13:16:58 +0000
+Message-ID: <302102.patch.43e85c55ae18@nixpkgs.nixlore.dev>
+In-Reply-To: <302102@nixpkgs.nixlore.dev>
+References: <302102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302102/commits/43e85c55ae18e21bd0b7e324a6f6ebbfe1c826f8
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Samba has been updated to 4.20 with PR #300156
-
 However, sssd 2.9.4 is incompatible with Samba 4.20
 
-A resolution is to backport an unreleased fix to make the build work with Samba 4.20.
-See https://github.com/SSSD/sssd/commit/1bf51929a48b84d62ac54f2a42f17e7fbffe1612
+A resolution is to backport an unreleased fix to make the
+build work with Samba 4.20.
 
 Fixes #302062
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/sssd/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302102
-base-commit: 613ae564e293de27a38ed6ce583d4b9e596565f9
+diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+index a4a0d1dd49ff..0f0c6fcf4a65 100644
+--- a/pkgs/os-specific/linux/sssd/default.nix
++++ b/pkgs/os-specific/linux/sssd/default.nix
+@@ -5,7 +5,7 @@
+   libuuid, systemd, nspr, check, cmocka, uid_wrapper, p11-kit,
+   nss_wrapper, ncurses, Po4a, http-parser, jansson, jose,
+   docbook_xsl, docbook_xml_dtd_44,
+-  testers, nix-update-script, nixosTests,
++  testers, nix-update-script, nixosTests, fetchpatch,
+   withSudo ? false }:
+ 
+ let
+@@ -22,6 +22,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-VJXZndbmC6mAVxzvv5Wjb4adrQkP16Rt4cgjl4qGDIc=";
+   };
+ 
++  patches = [
++    # Fix the build with Samba 4.20
++    (fetchpatch {
++      url = "https://github.com/SSSD/sssd/commit/1bf51929a48b84d62ac54f2a42f17e7fbffe1612.patch";
++      hash = "sha256-VLx04APEipp860iOJNIwTGywxZ7rIDdyh3te6m7Ymlo=";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs ./sbus_generate.sh.in
+   '';

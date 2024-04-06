@@ -1,17 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.net: unstable-2023-11-15 -> unstable-2024-04-05
-Date: Sat, 06 Apr 2024 12:27:51 +0000
-Message-ID: <301962.c2041069262@nixpkgs.nixlore.dev>
-In-Reply-To: <301962@nixpkgs.nixlore.dev>
-References: <301962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.10.5 -> 2.10.6
+Date: Sat, 06 Apr 2024 12:29:14 +0000
+Message-ID: <301884.r1984492195@nixpkgs.nixlore.dev>
+In-Reply-To: <301884@nixpkgs.nixlore.dev>
+References: <301884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301962#issuecomment-2041069262
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301884#pullrequestreview-1984492195
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the PR!
-it's common when upstream doesn't have github tagged release to just ask them to switch and to use the releases in nixpkgs only when upstream uses them.
-I was a little lazy in asking upstream and was half hoping this would happen without doing anything (I confess).
+Approved.
+
+Diff LGTM
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

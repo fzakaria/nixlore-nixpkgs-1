@@ -1,17 +1,15 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-changes: init at v0.0.61
-Date: Sat, 06 Apr 2024 13:03:14 +0000
-Message-ID: <299859.c2041076439@nixpkgs.nixlore.dev>
-In-Reply-To: <299859@nixpkgs.nixlore.dev>
-References: <299859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] texlive.bin.core: patch ttfdump buffer overflow, CVE 2024-25262
+Date: Sat, 06 Apr 2024 13:16:38 +0000
+Message-ID: <299583.c2041079710@nixpkgs.nixlore.dev>
+In-Reply-To: <299583@nixpkgs.nixlore.dev>
+References: <299583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299859#issuecomment-2041076439
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299583#issuecomment-2041079710
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto, thanks. I am not affiliated with project and fully agree with your assessment (do not fix nix issues upstream).
-
-Instead of disabling all tests, I simply delete the problematic test in the `patchPhase`.
+@GrahamcOfBorg build tests.texlive

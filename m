@@ -1,15 +1,15 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jreleaser-cli: init at 1.13.1
-Date: Sat, 06 Apr 2024 11:27:19 +0000
-Message-ID: <301914.c2041053801@nixpkgs.nixlore.dev>
-In-Reply-To: <301914@nixpkgs.nixlore.dev>
-References: <301914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: re-add meta.repository (resurrected)
+Date: Sat, 06 Apr 2024 11:57:15 +0000
+Message-ID: <301947.r1984488488@nixpkgs.nixlore.dev>
+In-Reply-To: <301947@nixpkgs.nixlore.dev>
+References: <301947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301914#issuecomment-2041053801
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301947#pullrequestreview-1984488488
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know much about the Java world, but, would it be possible to build from source, instead of using the JAR?
+As with its predecessor, I think the design of this (not any particular line of code in this PR, but the dependency of `meta` on `src`) needs to be discussed more before this PR is merged. I'll withdraw my objection if it is discussed and I'm outvoted or convinced otherwise, but there's no need for haste here. We should take the time to hash it out in #293838.

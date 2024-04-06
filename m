@@ -1,34 +1,15 @@
-From: "Arya-Elfren" <Arya-Elfren@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kyoo
-Date: Sat, 06 Apr 2024 16:35:03 +0000
-Message-ID: <302145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gprbuild: add comment on headerpad_max_install_names
+Date: Sat, 06 Apr 2024 16:35:59 +0000
+Message-ID: <302144.merged.1712421359@nixpkgs.nixlore.dev>
+In-Reply-To: <302144@nixpkgs.nixlore.dev>
+References: <302144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302145
-X-GitHub-Login: Arya-Elfren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302144
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-A next-generation open-source media browser that redefines your streaming experience. Designed from the ground up, Kyoo stands out as a powerful alternative to Plex and Jellyfin. Unleash the full potential of your media library with cutting-edge features and a commitment to being free and open-source.
-
-**Metadata**
-
-* homepage URL: https://github.com/zoriya/kyoo
-* source URL: https://github.com/zoriya/kyoo
-* license: GPL-3.0
-* platforms: unix (and all osx/win because they use docker by default)
-
-https://github.com/zoriya/Kyoo/blob/master/INSTALLING.md
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302145
+Merged into master as aad2a8af943b0f1d31cc53ada83437fc1386ae5d.

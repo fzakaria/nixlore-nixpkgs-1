@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungit: 1.5.25 -> 1.5.26
-Date: Sat, 06 Apr 2024 15:12:03 +0000
-Message-ID: <301995.r1984574108@nixpkgs.nixlore.dev>
-In-Reply-To: <301995@nixpkgs.nixlore.dev>
-References: <301995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add loco-cli
+Date: Sat, 06 Apr 2024 15:12:40 +0000
+Message-ID: <301911.rc1554626566@nixpkgs.nixlore.dev>
+In-Reply-To: <301911.patch.52d326729054@nixpkgs.nixlore.dev>
+References: <301911@nixpkgs.nixlore.dev> <301911.patch.52d326729054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301995#pullrequestreview-1984574108
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301911#discussion_r1554626566
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lo/loco-cli/package.nix b/pkgs/by-name/lo/loco-cli/package.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, rustPlatform, fetchFromGitHub, stdenv }:
+> +rustPlatform.buildRustPackage rec {
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+You don't need `rec` here.

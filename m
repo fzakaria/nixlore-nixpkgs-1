@@ -1,27 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sketchybar-app-font: 2.0.12 -> 2.0.16, add meta.passthru.updateScript and include additional artifacts
-Date: Sat, 06 Apr 2024 01:06:46 +0000
-Message-ID: <297722.rc1554466001@nixpkgs.nixlore.dev>
-In-Reply-To: <297722.rc1554462720@nixpkgs.nixlore.dev>
-References: <297722@nixpkgs.nixlore.dev> <297722.rc1554462720@nixpkgs.nixlore.dev>
+Subject: Re: Problems with package: clockify (four errors, details inside)
+Date: Sat, 06 Apr 2024 05:27:32 +0000
+Message-ID: <297769.c2040973620@nixpkgs.nixlore.dev>
+In-Reply-To: <297769@nixpkgs.nixlore.dev>
+References: <297769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297722#discussion_r1554466001
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297769#issuecomment-2040973620
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/sketchybar-app-font/default.nix b/pkgs/data/fonts/sketchybar-app-font/default.nix
-> @@ -1,34 +1,83 @@
-> [...]
-> +    srcs = map (artifact: builtins.getAttr artifact finalAttrs.passthru.sources) artifactList;
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v${finalAttrs.version}/sketchybar-app-font.ttf";
-> -    hash = "sha256-qACf4eWDeubBmJV0ApWidp2ESLREi5qiLliWCXoMBKY=";
-> -  };
-> +    unpackPhase = ''
-> +      for s in $selectedSources; do
+Unfortunately, as we are picking this from a .deb and setting a flag to recognize the `app.asar` through Electron, troubleshooting this is complicated.
 
-yikes... thanks
+I have found they now offer an AppImage. I'd rather change the source to that AppImage.

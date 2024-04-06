@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sssd
-Date: Sat, 06 Apr 2024 14:07:31 +0000
-Message-ID: <302062.closed.1712412451@nixpkgs.nixlore.dev>
-In-Reply-To: <302062@nixpkgs.nixlore.dev>
-References: <302062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: fix build
+Date: Sat, 06 Apr 2024 14:08:40 +0000
+Message-ID: <302102.c2041100000@nixpkgs.nixlore.dev>
+In-Reply-To: <302102@nixpkgs.nixlore.dev>
+References: <302102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302062
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302102#issuecomment-2041100000
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for your help @wegank :)

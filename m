@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llhttp: 9.2.0 -> 9.2.1
-Date: Sat, 06 Apr 2024 07:03:22 +0000
-Message-ID: <301518.rc1554538858@nixpkgs.nixlore.dev>
-In-Reply-To: <301518.patch.283865c4b34d@nixpkgs.nixlore.dev>
-References: <301518@nixpkgs.nixlore.dev> <301518.patch.283865c4b34d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proto: init at 0.32.2
+Date: Sat, 06 Apr 2024 07:23:09 +0000
+Message-ID: <301492.c2041001603@nixpkgs.nixlore.dev>
+In-Reply-To: <301492@nixpkgs.nixlore.dev>
+References: <301492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301518#discussion_r1554538858
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301492#issuecomment-2041001603
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/llhttp/default.nix b/pkgs/development/libraries/llhttp/default.nix
-> @@ -21,16 +21,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    };
->  
->    meta = with lib; {
->      description = "Port of http_parser to llparse";
->      homepage = "https://llhttp.org/";
->      changelog = "https://github.com/nodejs/llhttp/releases/tag/release/v${finalAttrs.version}";
->      license = licenses.mit;
-> -    pkgConfigModules = [ "libllhttp" ];
+> i am a bit confused with the name "proto", as it doesn't seem to have anything to do with prototyping or protocols.
 
-I'm unfamiliar with this meta attribute. Is there consensus on removing it?
+I was a little confused as well about their naming choice, but they've got some [reference](https://moonrepo.dev/docs/proto/faq#where-did-the-name-proto-come-from) on it

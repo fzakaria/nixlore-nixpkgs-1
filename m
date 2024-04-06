@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.8.16 -> 1.8.22
-Date: Sat, 06 Apr 2024 11:21:59 +0000
-Message-ID: <302048.r1984481666@nixpkgs.nixlore.dev>
-In-Reply-To: <302048@nixpkgs.nixlore.dev>
-References: <302048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jreleaser-cli: init at 1.13.1
+Date: Sat, 06 Apr 2024 11:27:19 +0000
+Message-ID: <301914.c2041053801@nixpkgs.nixlore.dev>
+In-Reply-To: <301914@nixpkgs.nixlore.dev>
+References: <301914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302048#pullrequestreview-1984481666
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301914#issuecomment-2041053801
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I don't know much about the Java world, but, would it be possible to build from source, instead of using the JAR?

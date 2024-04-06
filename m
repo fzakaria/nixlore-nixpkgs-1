@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "birkb" <birkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.15.7 -> 1.16.2
-Date: Fri, 05 Apr 2024 17:08:05 +0000
-Message-ID: <278712.closed.1712336885@nixpkgs.nixlore.dev>
-In-Reply-To: <278712@nixpkgs.nixlore.dev>
-References: <278712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
+Date: Sat, 06 Apr 2024 12:22:28 +0000
+Message-ID: <278984.c2041068140@nixpkgs.nixlore.dev>
+In-Reply-To: <278984@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278712
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#issuecomment-2041068140
+X-GitHub-Login: birkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi @Janik-Haag and @astro another reminder... Thanks!

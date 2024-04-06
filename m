@@ -1,19 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luneta: init at 0.7.4
-Date: Sat, 06 Apr 2024 00:51:09 +0000
-Message-ID: <301615.r1984405723@nixpkgs.nixlore.dev>
-In-Reply-To: <301615@nixpkgs.nixlore.dev>
-References: <301615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.oci: 2.125.0 -> 2.125.1
+Date: Sat, 06 Apr 2024 01:18:47 +0000
+Message-ID: <301575.merged.1712366327@nixpkgs.nixlore.dev>
+In-Reply-To: <301575@nixpkgs.nixlore.dev>
+References: <301575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301615#pullrequestreview-1984405723
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301575
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-code.dlang.org is back online, built and ran successfully on x86_64-linux, also derivation formatting looks fine enough.
-
-Reviewed-by: lolbinarycat <lolbinarycat@users.noreply.github.com>
+Merged into master as ba2ef5a2eff21063f1529ac860d367ccf3d63e8b.

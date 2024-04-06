@@ -1,88 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] python311Packages.aionut: init at 4.3.2
-Date: Sat, 06 Apr 2024 00:24:43 +0000
-Message-ID: <301957.patch.141dcf1ddccc@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] python311Packages.fyta-cli: init at 0.3.4
+Date: Sat, 06 Apr 2024 00:24:44 +0000
+Message-ID: <301957.patch.2707694daa12@nixpkgs.nixlore.dev>
 In-Reply-To: <301957@nixpkgs.nixlore.dev>
 References: <301957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301957/commits/141dcf1ddccc1297b7e4d85f680b29f339bdf4cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301957/commits/2707694daa1284b2bc66f8492becc0b219340ad1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Asyncio Network UPS Tools
+Module to access the FYTA API
 
-https://github.com/bdraco/aionut
+https://github.com/dontinelli/fyta_cli
 ---
- .../python-modules/aionut/default.nix         | 46 +++++++++++++++++++
+ .../python-modules/fyta-cli/default.nix       | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/aionut/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fyta-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/aionut/default.nix b/pkgs/development/python-modules/aionut/default.nix
+diff --git a/pkgs/development/python-modules/fyta-cli/default.nix b/pkgs/development/python-modules/fyta-cli/default.nix
 new file mode 100644
-index 000000000000..8c9b8038ce99
+index 000000000000..59e6461b2f3d
 --- /dev/null
-+++ b/pkgs/development/python-modules/aionut/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/fyta-cli/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
++  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytestCheckHook,
++  hatchling,
 +  pythonOlder,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aionut";
-+  version = "4.3.2";
++  pname = "fyta-cli";
++  version = "0.3.4";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "bdraco";
-+    repo = "aionut";
++    owner = "dontinelli";
++    repo = "fyta_cli";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-QehVC/6RbWp8KnOuVtLFkK8/STTgHXkXmFbSmzu9z7w=";
++    hash = "sha256-DqJR8xzR9vBowztji39UtX7UYA8hK+QYKUygPA+v33k=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail " --cov=aionut --cov-report=term-missing:skip-covered" ""
-+  '';
++  build-system = [ hatchling ];
 +
-+  nativeBuildInputs = [ poetry-core ];
++  dependencies = [ aiohttp ];
 +
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
++  # Module has no tests
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "aionut" ];
++  pythonImportsCheck = [ "fyta_cli" ];
 +
 +  meta = with lib; {
-+    description = "Asyncio Network UPS Tools";
-+    homepage = "https://github.com/bdraco/aionut";
-+    changelog = "https://github.com/bdraco/aionut/blob/${version}/CHANGELOG.md";
-+    license = licenses.asl20;
++    description = "Module to access the FYTA API";
++    homepage = "https://github.com/dontinelli/fyta_cli";
++    changelog = "https://github.com/dontinelli/fyta_cli/releases/tag/v${version}";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 79064920c0a9..b338ba2b2834 100644
+index b338ba2b2834..3e2db663332f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -327,6 +327,8 @@ self: super: with self; {
+@@ -4552,6 +4552,8 @@ self: super: with self; {
  
-   aionotion = callPackage ../development/python-modules/aionotion { };
+   fx2 = callPackage ../development/python-modules/fx2 { };
  
-+  aionut = callPackage ../development/python-modules/aionut { };
++  fyta-cli = callPackage ../development/python-modules/fyta-cli { };
 +
-   aiooncue = callPackage ../development/python-modules/aiooncue { };
+   g2pkk = callPackage ../development/python-modules/g2pkk { };
  
-   aioopenexchangerates = callPackage ../development/python-modules/aioopenexchangerates { };
+   galario = toPythonModule (pkgs.galario.override {

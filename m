@@ -1,15 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tup: 0.7.11 -> 0.8
-Date: Sat, 06 Apr 2024 01:29:20 +0000
-Message-ID: <300904.merged.1712366960@nixpkgs.nixlore.dev>
-In-Reply-To: <300904@nixpkgs.nixlore.dev>
-References: <300904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smtp4dev: init at 3.3.4
+Date: Sat, 06 Apr 2024 01:41:59 +0000
+Message-ID: <301010.rc1554478648@nixpkgs.nixlore.dev>
+In-Reply-To: <301010.patch.eacaf543eabf@nixpkgs.nixlore.dev>
+References: <301010@nixpkgs.nixlore.dev> <301010.patch.eacaf543eabf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300904
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301010#discussion_r1554478648
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5ae7a3e42f6ec766948ba72978a5021c3d5819c.
+> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
+> @@ -0,0 +1,59 @@
+> +{ lib, buildDotnetModule, fetchFromGitHub, dotnetCorePackages, buildNpmPackage }:
+> +let
+> +
+> +  version = "3.3.4";
+> +  gsrc = fetchFromGitHub {
+> +    owner = "rnwood";
+> +    repo = "smtp4dev";
+> +    rev = "${version}";
+
+```suggestion
+    rev = version;
+```
+nit: no need to do a string substitution here

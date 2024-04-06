@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bids-validator: 1.14.4 -> 1.14.5
-Date: Sat, 06 Apr 2024 22:05:46 +0000
-Message-ID: <302196.patch.6a7e5a0d362e@nixpkgs.nixlore.dev>
-In-Reply-To: <302196@nixpkgs.nixlore.dev>
-References: <302196@nixpkgs.nixlore.dev>
+Subject: Re: Package request: realmd
+Date: Sat, 06 Apr 2024 22:06:41 +0000
+Message-ID: <302069.c2041217262@nixpkgs.nixlore.dev>
+In-Reply-To: <302069@nixpkgs.nixlore.dev>
+References: <302069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302196/commits/6a7e5a0d362ebdd9b994e719fa19826717c34543
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302069#issuecomment-2041217262
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bids-validator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bids-validator/default.nix b/pkgs/development/python-modules/bids-validator/default.nix
-index 7512515c706d..6779e42c580d 100644
---- a/pkgs/development/python-modules/bids-validator/default.nix
-+++ b/pkgs/development/python-modules/bids-validator/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "bids-validator";
--  version = "1.14.4";
-+  version = "1.14.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Q0pghEFmK5qJ3sWgrxs4jWUm+Ox7LO5sDR8GUJWBr/o=";
-+    hash = "sha256-TXIb1ff7D6aM+8L5F47O5Dvupp1Sn4Rnl+GQaUdEgno=";
-   };
- 
-   nativeBuildInputs = [
+Fixed oddjobd NixOS module: https://github.com/NixOS/nixpkgs/pull/302195 which is required by the future realmd NixOS module

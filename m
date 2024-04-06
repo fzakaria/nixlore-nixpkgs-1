@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.76.2 -> 1.77.0
-Date: Sat, 06 Apr 2024 02:44:47 +0000
-Message-ID: <301227.merged.1712371487@nixpkgs.nixlore.dev>
-In-Reply-To: <301227@nixpkgs.nixlore.dev>
-References: <301227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmspack: 0.10.1alpha -> 0.11alpha
+Date: Sat, 06 Apr 2024 02:48:22 +0000
+Message-ID: <301352.merged.1712371702@nixpkgs.nixlore.dev>
+In-Reply-To: <301352@nixpkgs.nixlore.dev>
+References: <301352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301352
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 226f44a80a19336b6f13dcf1252b4c6ec8d35276.
+Merged into master as bf91bc13db9dd7a081efe32fbc5ce7991ea767ed.

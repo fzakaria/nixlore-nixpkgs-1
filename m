@@ -1,17 +1,15 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workout-tracker: 0.10.5 -> 0.11.0
-Date: Sat, 06 Apr 2024 16:48:36 +0000
-Message-ID: <301903.c2041135979@nixpkgs.nixlore.dev>
-In-Reply-To: <301903@nixpkgs.nixlore.dev>
-References: <301903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rake: 13.2.0 -> 13.2.1
+Date: Sat, 06 Apr 2024 16:48:49 +0000
+Message-ID: <301800.merged.1712422129@nixpkgs.nixlore.dev>
+In-Reply-To: <301800@nixpkgs.nixlore.dev>
+References: <301800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301903#issuecomment-2041135979
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301800
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't all attributes be listed explicitly? Using "..." in package attribute sets seems unusual to me.
-
-Fixed.
+Merged into master as ea28bb39c87f17e24ac76a0cf1888567596c9c8b.

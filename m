@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: 0.18.3.2 -> 0.18.3.3
-Date: Sat, 06 Apr 2024 16:24:24 +0000
-Message-ID: <301678.c2041130745@nixpkgs.nixlore.dev>
-In-Reply-To: <301678@nixpkgs.nixlore.dev>
-References: <301678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.wayland: 2.0 -> 2.1
+Date: Sat, 06 Apr 2024 16:34:11 +0000
+Message-ID: <301976.c2041132904@nixpkgs.nixlore.dev>
+In-Reply-To: <301976@nixpkgs.nixlore.dev>
+References: <301976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301678#issuecomment-2041130745
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301976#issuecomment-2041132904
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't merge these PRs without testing.
-monero-gui depends on the source of monero-cli: updating just this package sources creates an inconsistency.
+Duplicate of #301877.

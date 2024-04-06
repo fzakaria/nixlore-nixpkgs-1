@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blueman: 2.3.5 -> 2.4
-Date: Sat, 06 Apr 2024 15:59:29 +0000
-Message-ID: <300129.merged.1712419169@nixpkgs.nixlore.dev>
-In-Reply-To: <300129@nixpkgs.nixlore.dev>
-References: <300129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.63.3 -> 0.63.5
+Date: Sat, 06 Apr 2024 20:15:45 +0000
+Message-ID: <300442.c2041183822@nixpkgs.nixlore.dev>
+In-Reply-To: <300442@nixpkgs.nixlore.dev>
+References: <300442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300129
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300442#issuecomment-2041183822
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dce75768b5a6a4720dd7c799a968b614dd75fd78.
+CI is good. Next time split the commits.

@@ -1,27 +1,15 @@
-From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
-Date: Sat, 06 Apr 2024 19:13:49 +0000
-Message-ID: <299579.rc1554656765@nixpkgs.nixlore.dev>
-In-Reply-To: <299579.rc1545473068@nixpkgs.nixlore.dev>
-References: <299579@nixpkgs.nixlore.dev> <299579.rc1545473068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pybind11: 2.11.1 -> 2.12.0
+Date: Sat, 06 Apr 2024 20:10:34 +0000
+Message-ID: <299864.c2041182815@nixpkgs.nixlore.dev>
+In-Reply-To: <299864@nixpkgs.nixlore.dev>
+References: <299864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579#discussion_r1554656765
-X-GitHub-Login: Jo-Blade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299864#issuecomment-2041182815
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +    owner = "GNOME/Incubator";
-> +    repo = "papers";
-> +    rev = "4374535f4f5e5cea613b2df7b3dc99e97da27d99";
-> +    hash = "sha256-wjLRGENJ+TjXV3JPn/lcqv3DonAsJrC0OiLs1DoNHkc=";
-> +  };
-> +
-> +  cargoDeps = rustPlatform.importCargoLock {
-> +    lockFile = "${src}/shell-rs/Cargo.lock";
-
-I've added the Cargo.lock inside the nixpkgs repository with today's commit. Is it better now ?
+OK thanks for the links - I think what caused the issue was that `staging` without this PR didn't eval so ofborg couldn't compute the different attributes. I rebased and removed my `ansible-pylibssh` commit, to clean the PR. Will merge after eval finishes, I don't expect it to build, as I said earlier.

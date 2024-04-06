@@ -1,62 +1,51 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] foomatic-db-engine: unstable-2024-02-10 -> unstable-2024-04-05
-Date: Sat, 06 Apr 2024 17:44:24 +0000
-Message-ID: <302151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] foomatic-db-engine: unstable-2024-02-10 -> unstable-2024-04-05
+Date: Sat, 06 Apr 2024 17:44:25 +0000
+Message-ID: <302151.patch.08fd84846e33@nixpkgs.nixlore.dev>
+In-Reply-To: <302151@nixpkgs.nixlore.dev>
+References: <302151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302151/commits/08fd84846e33f4387285257421b0198032e70979
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Due to the sole new commit
 
-Simple package update.
+https://github.com/OpenPrinting/foomatic-db-engine/commit/a2b12271e145fe3fd34c3560d276a57e928296cb
+"Fix wget / curl auto-detection at configure"
 
-Note: Due to the sole new commit ["Fix wget / curl auto-detection at configure"](https://github.com/OpenPrinting/foomatic-db-engine/commit/a2b12271e145fe3fd34c3560d276a57e928296cb) `curl` (or `wget`) is now a mandatory (runtime!) dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-ppd files in packages `foomatic-db-ppds` and `foomatic-db-ppds-withNonfreeDb` are not affected by this update in any way (they are bit-wise identical).
-
-## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- foomatic-db-engine
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-- ptouch-driver
-
+curl (or wget) is now a mandatory (runtime!) dependency.
 ---
+ pkgs/misc/cups/drivers/foomatic-db-engine/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302151
-base-commit: 011306aa1d3f219e834e1a396e455084edfbf6de
+diff --git a/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix b/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix
+index 497223c4451e..5408f7eff38e 100644
+--- a/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix
++++ b/pkgs/misc/cups/drivers/foomatic-db-engine/default.nix
+@@ -24,8 +24,8 @@ perlPackages.buildPerlPackage rec {
+     # but it gets deleted quickly and would provoke 404 errors
+     owner = "OpenPrinting";
+     repo = "foomatic-db-engine";
+-    rev = "fa91bdfd87da9005591ac2ef2c9c7b8ecdd19511";
+-    hash = "sha256-Ufy9BtYMD7sUUVfraTmO5e8+nZ4C4up5a5GXeGTtejg=";
++    rev = "a2b12271e145fe3fd34c3560d276a57e928296cb";
++    hash = "sha256-qM12qtGotf9C0cjO9IkmzlW9GWCkT2Um+6dU3mZm3DU=";
+   };
+ 
+   outputs = [ "out" ];
+@@ -37,9 +37,10 @@ perlPackages.buildPerlPackage rec {
+   ];
+ 
+   buildInputs =
++       [ curl ]
+        # provide some "cups-*" commands to `foomatic-{configure,printjob}`
+        # so that they can manage a local cups server (add queues, add jobs...)
+-       lib.optionals withCupsAccess [ cups cups-filters curl ]
++    ++ lib.optionals withCupsAccess [ cups cups-filters ]
+        # the commands `foomatic-{configure,getpjloptions}` need
+        # netcat if they are used to query or alter a network
+        # printer via AppSocket/HP JetDirect protocol

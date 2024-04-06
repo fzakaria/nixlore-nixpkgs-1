@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oelint-adv: 4.4.5 -> 5.1.2
-Date: Sat, 06 Apr 2024 14:16:00 +0000
-Message-ID: <300168.closed.1712412960@nixpkgs.nixlore.dev>
-In-Reply-To: <300168@nixpkgs.nixlore.dev>
-References: <300168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant.custom-components.garmin_connect: init at unstable-2024-01-16
+Date: Sat, 06 Apr 2024 15:33:34 +0000
+Message-ID: <300507.c2041119735@nixpkgs.nixlore.dev>
+In-Reply-To: <300507@nixpkgs.nixlore.dev>
+References: <300507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300168
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300507#issuecomment-2041119735
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Waiting for a release cut, but updated trunk and confirmed functionality as is.

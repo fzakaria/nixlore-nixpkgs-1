@@ -1,37 +1,68 @@
 From: "Callum Dunster" <cdunster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] maintainers: add cdunster
-Date: Sat, 06 Apr 2024 08:30:22 +0000
-Message-ID: <302040.patch.b493f65bb1f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] wps-fonts: add new font package for WPS Office
+Date: Sat, 06 Apr 2024 08:30:23 +0000
+Message-ID: <302040.patch.321235a97346@nixpkgs.nixlore.dev>
 In-Reply-To: <302040@nixpkgs.nixlore.dev>
 References: <302040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302040/commits/b493f65bb1f31ba657cf37e9a8beb25e1765b263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302040/commits/321235a97346a59a3ccd222c2d848123362a6f5e
 X-GitHub-Login: cdunster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/wp/wps-fonts/package.nix | 43 +++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/wp/wps-fonts/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c3f16a3e3193..67e3668f6948 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3277,6 +3277,14 @@
-     github = "cdombroski";
-     githubId = 244909;
-   };
-+  cdunster = {
-+    name = "Callum Dunster";
-+    github = "cdunster";
-+    githubId = 5011912;
-+    keys = [{
-+      fingerprint = "BB44 BE38 3F8B 0972 AEBD  75EF 1493 B36E 8DE5 6165";
-+    }];
+diff --git a/pkgs/by-name/wp/wps-fonts/package.nix b/pkgs/by-name/wp/wps-fonts/package.nix
+new file mode 100644
+index 000000000000..f6fceac41a46
+--- /dev/null
++++ b/pkgs/by-name/wp/wps-fonts/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "wps-fonts";
++  version = "2017-08-16";
++
++  src = fetchFromGitHub {
++    owner = "dv-anomaly";
++    repo = "wps-fonts";
++    rev = "b3e935355afcfb5240bac5a99707ffecc35772a2";
++    hash = "sha256-oRVREnE3qsk4gl1W0yFC11bHr+cmuOJe9Ah+0Csplq8=";
 +  };
-   ceedubs = {
-     email = "ceedubs@gmail.com";
-     github = "ceedubs";
++
++
++  installPhase = ''
++    FONT_PATH="$out/share/fonts/wps-fonts"
++    echo -e "\nFonts will be installed in: "$FONT_PATH
++
++    if [ ! -d "$FONT_PATH" ]; then
++      echo "Creating Font Directory..."
++      mkdir -p $FONT_PATH
++    fi
++
++    echo "Installing Fonts..."
++    cp *.ttf $FONT_PATH
++    cp *.TTF $FONT_PATH
++
++    echo "Fixing Permissions..."
++    chmod 644 $FONT_PATH/*
++
++    echo "Installation Finished."
++  '';
++
++  meta = {
++    homepage = "https://github.com/dv-anomaly/wps-fonts";
++    description = "Fonts required by WPS Office";
++    maintainers = with lib.maintainers; [ cdunster ];
++  };
++}
++

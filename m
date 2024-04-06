@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.29-15726-ebf48800e -> 0.0.31-16271-4ecf8ecd0
-Date: Sat, 06 Apr 2024 16:25:23 +0000
-Message-ID: <299971.merged.1712420723@nixpkgs.nixlore.dev>
-In-Reply-To: <299971@nixpkgs.nixlore.dev>
-References: <299971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dlang dstep: init at 1.0.4
+Date: Sat, 06 Apr 2024 18:11:57 +0000
+Message-ID: <299797.rc1554649193@nixpkgs.nixlore.dev>
+In-Reply-To: <299797.patch.4f6dbf269650@nixpkgs.nixlore.dev>
+References: <299797@nixpkgs.nixlore.dev> <299797.patch.4f6dbf269650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299971
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299797#discussion_r1554649193
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e7f26f82acb057498335362905fde6fea4ca50a.
+> diff --git a/pkgs/by-name/ds/dstep/package.nix b/pkgs/by-name/ds/dstep/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    runHook preInstall
+> +    install -Dm755 bin/dstep -t $out/bin
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description =
+> +      "A tool for converting C and Objective-C headers to D modules";
+
+Please put the description on the same line

@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python-zbar
-Date: Sat, 06 Apr 2024 05:10:49 +0000
-Message-ID: <298195.c2040969508@nixpkgs.nixlore.dev>
-In-Reply-To: <298195@nixpkgs.nixlore.dev>
-References: <298195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre2: add patch to fix JIT support autodetection
+Date: Sat, 06 Apr 2024 07:38:43 +0000
+Message-ID: <298552.closed.1712389123@nixpkgs.nixlore.dev>
+In-Reply-To: <298552@nixpkgs.nixlore.dev>
+References: <298552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298195#issuecomment-2040969508
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298552
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@me00001 please update title to `Build failure: python-zbar`
+Closed without merging.

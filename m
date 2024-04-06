@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprland: 0.37.1 -> 0.38.1; hyprcursor: 0.1.5 -> 0.1.6; hyprlandPlugins.hy3: 0.36.0-unstable-2024-03-06 -> 0.38.0
-Date: Sat, 06 Apr 2024 16:06:33 +0000
-Message-ID: <301899.c2041126895@nixpkgs.nixlore.dev>
-In-Reply-To: <301899@nixpkgs.nixlore.dev>
-References: <301899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aggdraw: 1.3.16 -> 1.3.18
+Date: Sat, 06 Apr 2024 16:13:45 +0000
+Message-ID: <301794.merged.1712420025@nixpkgs.nixlore.dev>
+In-Reply-To: <301794@nixpkgs.nixlore.dev>
+References: <301794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301899#issuecomment-2041126895
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301794
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wineee 0.38.1 is out, can you update?
-
-EDIT: also I've just updated flake.lock in the hl repo, which includes a patch for hyprcursor which might fix https://github.com/NixOS/nixpkgs/issues/301892#issuecomment-2040964122.
+Merged into master as 32ee69592fae5acb63653053be71d88bf4e29e16.

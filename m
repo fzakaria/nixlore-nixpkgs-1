@@ -1,23 +1,18 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages.arrow: workaround to reduce future`arrow-cpp` mismatches and fix build for `darwin`
-Date: Fri, 05 Apr 2024 22:49:37 +0000
-Message-ID: <294933.r1984320731@nixpkgs.nixlore.dev>
+Date: Sat, 06 Apr 2024 02:39:07 +0000
+Message-ID: <294933.c2040898660@nixpkgs.nixlore.dev>
 In-Reply-To: <294933@nixpkgs.nixlore.dev>
 References: <294933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#pullrequestreview-1984320731
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#issuecomment-2040898660
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Yes, rPackages.arrow v15 has been released, right?  Maybe we can first test for version equality. If it's a match, use pkgs.arrow-cpp, otherwise the overridden one. 
 
-The hash doesn't seem to match:
- ```
- error: hash mismatch in fixed-output derivation '/nix/store/wgrbgg0lnagdrqaqk6368wd4imrxkhpd-apache-arrow-15.0.1.tar.gz.drv':
-         specified: sha256-TrDaUOwHG68V/BY8tIBYkx4AbxyGLI3vDhgP0H1TECE=
-            got:    sha256-Vdtj7Z/WkXt6v+XUGGyfUyy+SKpT9AQNV+fCmtcLzvo=
-```
-Has the tarball changed?
+
+But we'll always have to update the hash when arrow-cpp overtakes rPackages.arrow in nixpkgs. At least Idon't know of a mechanism to do it automatically. Ideally, arrow-cpp should update the R package too, or hold back until the R package is released on CRAN

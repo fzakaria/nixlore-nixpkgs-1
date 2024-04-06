@@ -1,49 +1,96 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.whispers: 2.2.0 -> 2.2.1
-Date: Sat, 06 Apr 2024 13:41:41 +0000
-Message-ID: <302107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.whispers: 2.2.0 -> 2.2.1
+Date: Sat, 06 Apr 2024 13:41:42 +0000
+Message-ID: <302107.patch.b81d35be35e0@nixpkgs.nixlore.dev>
+In-Reply-To: <302107@nixpkgs.nixlore.dev>
+References: <302107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302107/commits/b81d35be35e0bb7cfde62de6eb703ebfcb4c7b01
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/adeptex/whispers/releases/tag/2.2.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/whispers/default.nix       | 33 ++++---------------
+ 1 file changed, 6 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302107
-base-commit: 1b44615623603e10a10dfc18b7671392ddcabeb4
+diff --git a/pkgs/development/python-modules/whispers/default.nix b/pkgs/development/python-modules/whispers/default.nix
+index 357d8d271ff4..411c54d7d47d 100644
+--- a/pkgs/development/python-modules/whispers/default.nix
++++ b/pkgs/development/python-modules/whispers/default.nix
+@@ -4,7 +4,6 @@
+ , buildPythonPackage
+ , crossplane
+ , fetchFromGitHub
+-, fetchpatch
+ , jellyfish
+ , jproperties
+ , luhn
+@@ -18,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "whispers";
+-  version = "2.2.0";
++  version = "2.2.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -27,39 +26,19 @@ buildPythonPackage rec {
+     owner = "adeptex";
+     repo = "whispers";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-9vXku8BWJtlf+lmAcQ8a7qTisRNc+xVw0T0Eunc4lt4=";
++    hash = "sha256-YPfTe2txQY/sVEIGSMTA1b3Ye3j8qT+YdWp3AVqpdLI=";
+   };
+ 
+-  patches = [
+-    # Support astroid > 3, https://github.com/adeptex/whispers/pull/117
+-    (fetchpatch {
+-      url = "https://github.com/adeptex/whispers/commit/ff25e81cb3d775e5fb186c2d135b77c27d9ed43a.patch";
+-      hash = "sha256-jKm7fs04mGUD7MZYAA/3xt01e9knuLun3c3u8PlLebg=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/adeptex/whispers/commit/ba6a56dddb12d1cb62f94dd7659ba24fdc4363ee.patch";
+-      hash = "sha256-eHWnXHT0lzS7BqneMqfvV3w6GfrCiTJ5i+av82J+fpk=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/adeptex/whispers/commit/8b7b1593eb86abfc09b3581d463fc7d0e06309dc.patch";
+-      hash = "sha256-JcRdv5eIyXKWaVqbJZlYqiSieE4z0MKF4dvO/hRBBMs=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/adeptex/whispers/commit/71dcb614e4d9e0247afc50cd4214659739f8844e.patch";
+-      hash = "sha256-7XIFuc8Rf2ValN3BoAJOjSqjgmiOauxCFonMgGljFg0=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace '"pytest-runner"' ""
++      --replace-fail '"pytest-runner"' ""
+   '';
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     astroid
+     beautifulsoup4
+     crossplane
+@@ -86,10 +65,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Tool to identify hardcoded secrets in static structured text";
+-    mainProgram = "whispers";
+     homepage = "https://github.com/adeptex/whispers";
+     changelog = "https://github.com/adeptex/whispers/releases/tag/${version}";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "whispers";
+   };
+ }

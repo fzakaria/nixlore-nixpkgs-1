@@ -1,42 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "materusPL" <materusPL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncmy: 0.2.18 -> 0.3.0
-Date: Sat, 12 Dec 2026 11:00:04 +0000
-Message-ID: <601247.patch.74f59e03121f@nixpkgs.nixlore.dev>
-In-Reply-To: <601247@nixpkgs.nixlore.dev>
-References: <601247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: fix wayland video encoding acceleration
+Date: Sat, 06 Apr 2024 09:32:16 +0000
+Message-ID: <302056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601247/commits/74f59e03121f8d13d309103106ec21497a029940
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302056
+X-GitHub-Login: materusPL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/long2ice/asyncmy/compare/v0.2.18...v0.3.0
+## Description of changes
 
-Changelog: https://github.com/long2ice/asyncmy/releases/tag/v0.3.0
+Fix for https://github.com/NixOS/nixpkgs/issues/302054
+
+Removed `--enable-features=WaylandWindowDecorations`  with `NIXOS_OZONE_WL`.
+Append `WaylandWindowDecorations` to previous `--enable-features` instead.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/asyncmy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncmy/default.nix b/pkgs/development/python-modules/asyncmy/default.nix
-index 9a5f9ea34cfc..c87bb6d79f38 100644
---- a/pkgs/development/python-modules/asyncmy/default.nix
-+++ b/pkgs/development/python-modules/asyncmy/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "asyncmy";
--  version = "0.2.18";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "long2ice";
-     repo = "asyncmy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MuI3cG4eobDb8PRjcqld00PgzQpmRY+LITq8MWC7QMw=";
-+    hash = "sha256-Dlly3MjAkE/j/ssbuql7ytsoHR4FYfYSblFT4NQPvb4=";
-   };
- 
-   build-system = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302056
+base-commit: 5bcb08ea0326908bee7ffda009d46da7da1f2668

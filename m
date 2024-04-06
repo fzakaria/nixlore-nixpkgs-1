@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.hass-nabucasa: 0.79.0 -> 0.80.0
-Date: Sat, 06 Apr 2024 22:04:57 +0000
-Message-ID: <301633.c2041216880@nixpkgs.nixlore.dev>
+Date: Sat, 06 Apr 2024 22:45:50 +0000
+Message-ID: <301633.c2041224012@nixpkgs.nixlore.dev>
 In-Reply-To: <301633@nixpkgs.nixlore.dev>
 References: <301633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301633#issuecomment-2041216880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301633#issuecomment-2041224012
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,12 +19,11 @@ Result of `nixpkgs-review pr 301633` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.telegram
 - home-assistant-component-tests.telegram_bot
 
-  2 packages failed to build:
+  1 package failed to build:
 
 - home-assistant-component-tests.husqvarna_automower
-- home-assistant-component-tests.recorder
 
-  816 packages built:
+  817 packages built:
 
 - home-assistant
 - home-assistant-component-tests.abode
@@ -572,6 +571,7 @@ Result of `nixpkgs-review pr 301633` run on x86_64-linux [1](https://github.com/
 - home-assistant-component-tests.raspberry_pi
 - home-assistant-component-tests.rdw
 - home-assistant-component-tests.recollect_waste
+- home-assistant-component-tests.recorder
 - home-assistant-component-tests.recovery_mode
 - home-assistant-component-tests.reddit
 - home-assistant-component-tests.remote

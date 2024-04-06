@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 123.0.2420.53 -> 123.0.2420.81
-Date: Sat, 06 Apr 2024 15:28:23 +0000
-Message-ID: <302132.patch.ebd06e103656@nixpkgs.nixlore.dev>
-In-Reply-To: <302132@nixpkgs.nixlore.dev>
-References: <302132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abaddon: 0.2.0 -> 0.2.1
+Date: Sat, 06 Apr 2024 15:31:37 +0000
+Message-ID: <302086.r1984576183@nixpkgs.nixlore.dev>
+In-Reply-To: <302086@nixpkgs.nixlore.dev>
+References: <302086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302132/commits/ebd06e1036563a09c93ca0c2061d6856ab60bdfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302086#pullrequestreview-1984576183
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-index 13eafe35d655..263169fff80a 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
-@@ -1,20 +1,20 @@
- {
-   beta = import ./browser.nix {
-     channel = "beta";
--    version = "123.0.2420.53";
-+    version = "124.0.2478.19";
-     revision = "1";
--    hash = "sha256-6mE/zxVvGYrI7Emk5RBW+GC5W1FbVPFUeKMjev1yeFQ=";
-+    hash = "sha256-+CanF7AadFQJj3t8OnZyoxPG2f2KO2e+EVBofKG3slg=";
-   };
-   dev = import ./browser.nix {
-     channel = "dev";
--    version = "124.0.2464.2";
-+    version = "125.0.2492.1";
-     revision = "1";
--    hash = "sha256-vNvSzoVSVewTbKrnE6f+0Hx/1N5gOvRcdRGsmunBJHA=";
-+    hash = "sha256-S6DfXJfxR8FsHyRtCcvUialaVYP/1rPivjRVSm9XAtg=";
-   };
-   stable = import ./browser.nix {
-     channel = "stable";
--    version = "123.0.2420.53";
-+    version = "123.0.2420.81";
-     revision = "1";
--    hash = "sha256-7C6wZCIRodqWKimbnUl32TOhizsiE3U/be3tlpSNtt0=";
-+    hash = "sha256-3c4DHs0p2YDW17nzCXB+O6PR9wTMb9h98EvN11imvsM=";
-   };
- }
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

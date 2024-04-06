@@ -1,32 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Binance
-Date: Sat, 06 Apr 2024 20:50:19 +0000
-Message-ID: <302179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightningcss: 1.24.0 -> 1.24.1
+Date: Sat, 06 Apr 2024 20:50:43 +0000
+Message-ID: <302174.c2041202576@nixpkgs.nixlore.dev>
+In-Reply-To: <302174@nixpkgs.nixlore.dev>
+References: <302174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302179
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302174#issuecomment-2041202576
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 302174` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Binance is a leading cryptocurrency exchange platform that allows traders to buy, sell, and exchange various cryptocurrencies. It is one of the most popular cryptocurrency exchanges in the world, and it has revolutionized the way people trade and invest in digital assets.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://www.binance.com/
-* source URL: ...
-* license: ...
-* platforms: windows, linux, macos
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302179
+- lightningcss

@@ -1,17 +1,27 @@
-From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etlegacy: refactor
-Date: Sat, 06 Apr 2024 16:52:09 +0000
-Message-ID: <296713.c2041136699@nixpkgs.nixlore.dev>
-In-Reply-To: <296713@nixpkgs.nixlore.dev>
-References: <296713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irods: 4.3.0 -> 4.3.1 + fix pam auth
+Date: Sat, 06 Apr 2024 18:53:39 +0000
+Message-ID: <296938.rc1554654408@nixpkgs.nixlore.dev>
+In-Reply-To: <296938.patch.4de36aba89a8@nixpkgs.nixlore.dev>
+References: <296938@nixpkgs.nixlore.dev> <296938.patch.4de36aba89a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296713#issuecomment-2041136699
-X-GitHub-Login: ashleyghooper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296938#discussion_r1554654408
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol both the `.desktop` files have executables that are not in the path, that means for people who try to open the game via its icon (as I do) it won't work.
+> diff --git a/pkgs/tools/filesystems/irods/default.nix b/pkgs/tools/filesystems/irods/default.nix
+> @@ -35,18 +35,18 @@ rec {
+> [...]
+>          -DCMAKE_EXE_LINKER_FLAGS=-Wl,-rpath,$out/lib
+>          -DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,$out/lib
+>          -DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,$out/lib
+>          "
+>  
+> -      substituteInPlace server/auth/CMakeLists.txt --replace SETUID ""
+> +      substituteInPlace server/auth/CMakeLists.txt --replace-warn SETUID ""
+>      '';
 
-Can you not build the 32-bit version via `pkgsi686Linux.etlegacy`? The 32-bit version is by far the most popular version as most ET mods and most online servers are 32-bit.
+why `warn` and `quiet` instead of `fail`?

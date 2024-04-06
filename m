@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] merkaartor: fix postInstall
-Date: Sat, 06 Apr 2024 09:25:05 +0000
-Message-ID: <298976.c2041029071@nixpkgs.nixlore.dev>
+Date: Sat, 06 Apr 2024 10:03:16 +0000
+Message-ID: <298976.merged.1712397796@nixpkgs.nixlore.dev>
 In-Reply-To: <298976@nixpkgs.nixlore.dev>
 References: <298976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298976#issuecomment-2041029071
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298976
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3756
+Merged into master as 931222d1b9d7f0da646968fe22eb418270ddaa4e.

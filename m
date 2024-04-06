@@ -1,38 +1,39 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_calibre_7.7.0_=E2=86=92_7.8.0?=
-Date: Sat, 06 Apr 2024 12:56:06 +0000
-Message-ID: <302097@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.skytemple-ssb-debugger: 1.6.2 -> 1.6.4
+Date: Sat, 06 Apr 2024 12:56:07 +0000
+Message-ID: <302096.patch.bde74bb03cf2@nixpkgs.nixlore.dev>
+In-Reply-To: <302096@nixpkgs.nixlore.dev>
+References: <302096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302097
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302096/commits/bde74bb03cf2f557e52df5b63867ad208e3575c3
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: calibre
-- Latest released version: 7.8.0
-
-- Current version on the unstable channel: 7.7.0
-- Current version on the stable/release channel: 7.0.0
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@pSub
-
-Changelog: https://calibre-ebook.com/whats-new
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
 ---
+ .../python-modules/skytemple-ssb-debugger/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302097
+diff --git a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
+index da873a37dc51..c378053c206a 100644
+--- a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
++++ b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
+@@ -22,14 +22,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "skytemple-ssb-debugger";
+-  version = "1.6.2";
++  version = "1.6.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SkyTemple";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-lMlBCAmmenEwxzt4ft5jwwvqedzu2omeoNx5g6lA+PE=";
++    hash = "sha256-whnwFwPYPGF+UtjrzRKgXJNPsUGvmE+HHKJcPf0qcuA=";
+   };
+ 
+   buildInputs = [ gtk3 gtksourceview4 ];

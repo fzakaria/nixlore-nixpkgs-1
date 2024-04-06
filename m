@@ -1,22 +1,22 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rasterio: don't propagate setuptools
-Date: Sat, 06 Apr 2024 18:38:18 +0000
-Message-ID: <302154.c2041163283@nixpkgs.nixlore.dev>
-In-Reply-To: <302154@nixpkgs.nixlore.dev>
-References: <302154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefly-iii: init at 6.1.13, nixos/firefly-iii: init
+Date: Sat, 06 Apr 2024 18:48:18 +0000
+Message-ID: <302136.rc1554653746@nixpkgs.nixlore.dev>
+In-Reply-To: <302136.patch.7531099464e3@nixpkgs.nixlore.dev>
+References: <302136@nixpkgs.nixlore.dev> <302136.patch.7531099464e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302154#issuecomment-2041163283
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1554653746
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will address failure of `python312Packages.rasterio` in this PR as well.
+> diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+> @@ -1320,6 +1320,7 @@
+>    ./services/web-apps/dolibarr.nix
+>    ./services/web-apps/engelsystem.nix
+>    ./services/web-apps/ethercalc.nix
+> +  ./services/web-apps/firefly-iii.nix
 
-`python312Packages.rasterio` is failing on `LooseVersion` which looks unused (and this import statement is not present in rasterio master branch). I'll try to remove it in `postPatch` phase.
-```
-rasterio> /nix/store/vsavc6ipf8jxw1agzgp4pj329ayq287z-python3.12-rasterio-1.3.9/lib/python3.12/site-packages/rasterio/rio/calc.py:7: in <module>
-rasterio>     from distutils.version import LooseVersion
-rasterio> E   ModuleNotFoundError: No module named 'distutils'
-```
+Module addition needs a release entry, as per the PR checklist

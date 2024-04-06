@@ -1,30 +1,20 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add l0b0 to geospatial team
-Date: Sat, 06 Apr 2024 07:47:25 +0000
-Message-ID: <302031.patch.510eb5118acf@nixpkgs.nixlore.dev>
-In-Reply-To: <302031@nixpkgs.nixlore.dev>
-References: <302031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs: add myself to maintainers for software I maintain
+Date: Sat, 06 Apr 2024 07:51:15 +0000
+Message-ID: <302021.c2041007634@nixpkgs.nixlore.dev>
+In-Reply-To: <302021@nixpkgs.nixlore.dev>
+References: <302021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302031/commits/510eb5118acff1546bb0037c6f3168496675e1e8
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302021#issuecomment-2041007634
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+greetings and welcome !
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 9380e1e2aa21..94ef0c5eaa25 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -351,6 +351,7 @@ with lib.maintainers; {
-   geospatial = {
-     members = [
-       imincik
-+      l0b0
-       nh2
-       nialov
-       sikmir
+it would be amazing if all software developers were also maintainers in nixpkgs :grinning:  ( one can dream )
+
+can you please split into 3 commits, one per each attribute,
+eg `btdu: add cybershadow to maintainers`

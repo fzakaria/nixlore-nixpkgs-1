@@ -1,50 +1,78 @@
-From: "cbarrete" <cbarrete@users.noreply.github.com>
+From: =?utf-8?q?C=C3=A9dric_Barreteau?= <cbarrete@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buckle: init at 1.1.0
-Date: Sat, 06 Apr 2024 04:44:06 +0000
-Message-ID: <302007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buckle: init at 1.1.0
+Date: Sat, 06 Apr 2024 04:44:07 +0000
+Message-ID: <302007.patch.0b1a9f74ddb9@nixpkgs.nixlore.dev>
+In-Reply-To: <302007@nixpkgs.nixlore.dev>
+References: <302007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302007/commits/0b1a9f74ddb9b8c5005db145ce5c948903749ab0
 X-GitHub-Login: cbarrete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Buckle](https://github.com/benbrittain/buckle) is a launcher for buck2, similar to bazelisk for Bazel.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ maintainers/maintainer-list.nix    |  6 +++++
+ pkgs/by-name/bu/buckle/package.nix | 35 ++++++++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/bu/buckle/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302007
-base-commit: 8eb3290889afe531732303187e4b06f435c12697
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 80ec595554f5..a897068d1a52 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3248,6 +3248,12 @@
+     matrix = "@cawilliamson:nixos.dev";
+     name = "Christopher A. Williamson";
+   };
++  cbarrete = {
++    github = "cbarrete";
++    githubId = 62146989;
++    matrix = "@cedric:cbarrete.com";
++    name = "Cédric Barreteau";
++  };
+   cbleslie = {
+     email = "cameronleslie@gmail.com";
+     github = "cbleslie";
+diff --git a/pkgs/by-name/bu/buckle/package.nix b/pkgs/by-name/bu/buckle/package.nix
+new file mode 100644
+index 000000000000..bc34858d5291
+--- /dev/null
++++ b/pkgs/by-name/bu/buckle/package.nix
+@@ -0,0 +1,35 @@
++{ lib, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "buckle";
++  version = "1.1.0";
++  cargoHash = "sha256-O90/Xo9WjLVGFEkh6S6IyvanceRBJHneEret6W8e5Yc=";
++
++  src = fetchFromGitHub {
++    owner = "benbrittain";
++    repo = "buckle";
++    rev = "v${version}";
++    sha256 = "sha256-eWhcDzw+6I5N0dse5avwhcQ/y6YZ6b3QKyBwWBrA/xo=";
++  };
++
++  checkFlags = [
++    # Both tests access the network.
++    "--skip=test_buck2_latest"
++    "--skip=test_buck2_specific_version"
++  ];
++
++  meta = with lib; {
++    description = "A buck2 launcher";
++    longDescription = ''
++      Buckle is a launcher for [Buck2](https://buck2.build). It manages
++      Buck2 on a per-project basis. This enables a project or team to do
++      seamless upgrades of their build system tooling. It is designed to
++      be minimally intrusive. Buckle only manages fetching Buck2 and
++      enforcing the prelude is upgraded in sync.
++    '';
++    homepage = "https://github.com/benbrittain/buckle";
++    license = licenses.mit;
++    maintainers = with maintainers; [ cbarrete ];
++    mainProgram = "buckle";
++  };
++}

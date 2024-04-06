@@ -1,31 +1,20 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amazon-qldb-shell: mark as broken
-Date: Sat, 06 Apr 2024 02:33:57 +0000
-Message-ID: <301988.patch.076464c9e882@nixpkgs.nixlore.dev>
-In-Reply-To: <301988@nixpkgs.nixlore.dev>
-References: <301988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] parlatype: 4.0 -> 4.1
+Date: Sat, 06 Apr 2024 02:40:24 +0000
+Message-ID: <301989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301988/commits/076464c9e8828016d181cfa286feb8ee6820bcfa
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301989
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/amazon-qldb-shell/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #301848.
 
-diff --git a/pkgs/development/tools/amazon-qldb-shell/default.nix b/pkgs/development/tools/amazon-qldb-shell/default.nix
-index 351a8bf5fabc..0200f4e0fb3c 100644
---- a/pkgs/development/tools/amazon-qldb-shell/default.nix
-+++ b/pkgs/development/tools/amazon-qldb-shell/default.nix
-@@ -38,6 +38,8 @@ let
-       license = licenses.asl20;
-       maintainers = [ maintainers.terlar ];
-       mainProgram = "qldb";
-+      # See https://hydra.nixos.org/build/255146098/log.
-+      broken = true; # Added 2024-04-06
-     };
-   };
- in
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/301989
+base-commit: 19bd6ce4616494d159f598348c2ec8c892bc7bf7

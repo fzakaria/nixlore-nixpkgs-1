@@ -1,110 +1,49 @@
-From: "Callum Dunster" <cdunster@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] amend! wps-fonts: add new font package for WPS Office
-Date: Sat, 06 Apr 2024 08:30:31 +0000
-Message-ID: <302040.patch.738fe3c1d496@nixpkgs.nixlore.dev>
-In-Reply-To: <302040@nixpkgs.nixlore.dev>
-References: <302040@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.aranet4: 2.2.3 -> 2.3.0
+Date: Sat, 06 Apr 2024 08:35:46 +0000
+Message-ID: <302041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302040/commits/738fe3c1d496aa86599b2950377640cb0c84db01
-X-GitHub-Login: cdunster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302041
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ttf-wps-fonts: add new font package for WPS Office
----
- pkgs/by-name/tt/ttf-wps-fonts/package.nix | 38 +++++++++++++++++++++++
- pkgs/by-name/wp/wps-fonts/package.nix     | 38 -----------------------
- 2 files changed, 38 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/tt/ttf-wps-fonts/package.nix
- delete mode 100644 pkgs/by-name/wp/wps-fonts/package.nix
+Diff: https://github.com/Anrijs/Aranet4-Python/compare/refs/tags/v2.2.3...v2.3.0
 
-diff --git a/pkgs/by-name/tt/ttf-wps-fonts/package.nix b/pkgs/by-name/tt/ttf-wps-fonts/package.nix
-new file mode 100644
-index 000000000000..828f83a57ec1
---- /dev/null
-+++ b/pkgs/by-name/tt/ttf-wps-fonts/package.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "ttf-wps-fonts";
-+  version = "0-unstable-2017-08-16";
-+
-+  src = fetchFromGitHub {
-+    owner = "dv-anomaly";
-+    repo = "ttf-wps-fonts";
-+    rev = "b3e935355afcfb5240bac5a99707ffecc35772a2";
-+    hash = "sha256-oRVREnE3qsk4gl1W0yFC11bHr+cmuOJe9Ah+0Csplq8=";
-+  };
-+
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    FONT_PATH="$out/share/fonts/ttf-wps-fonts"
-+    mkdir -p $FONT_PATH
-+    cp *.ttf $FONT_PATH
-+    cp *.TTF $FONT_PATH
-+    chmod 644 $FONT_PATH/*
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    homepage = "https://github.com/dv-anomaly/ttf-wps-fonts";
-+    description = "Fonts required by WPS Office";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ cdunster ];
-+    platforms = lib.platforms.all;
-+  };
-+}
-+
-diff --git a/pkgs/by-name/wp/wps-fonts/package.nix b/pkgs/by-name/wp/wps-fonts/package.nix
-deleted file mode 100644
-index 828f83a57ec1..000000000000
---- a/pkgs/by-name/wp/wps-fonts/package.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib
--, stdenvNoCC
--, fetchFromGitHub
--}:
--
--stdenvNoCC.mkDerivation rec {
--  pname = "ttf-wps-fonts";
--  version = "0-unstable-2017-08-16";
--
--  src = fetchFromGitHub {
--    owner = "dv-anomaly";
--    repo = "ttf-wps-fonts";
--    rev = "b3e935355afcfb5240bac5a99707ffecc35772a2";
--    hash = "sha256-oRVREnE3qsk4gl1W0yFC11bHr+cmuOJe9Ah+0Csplq8=";
--  };
--
--
--  installPhase = ''
--    runHook preInstall
--
--    FONT_PATH="$out/share/fonts/ttf-wps-fonts"
--    mkdir -p $FONT_PATH
--    cp *.ttf $FONT_PATH
--    cp *.TTF $FONT_PATH
--    chmod 644 $FONT_PATH/*
--
--    runHook postInstall
--  '';
--
--  meta = {
--    homepage = "https://github.com/dv-anomaly/ttf-wps-fonts";
--    description = "Fonts required by WPS Office";
--    license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ cdunster ];
--    platforms = lib.platforms.all;
--  };
--}
--
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302041
+base-commit: 8451d7f4ca93ae1740afa5d2d1cb451c6b9dbd5b

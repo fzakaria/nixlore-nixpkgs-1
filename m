@@ -1,23 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.apsw: 3.45.1.0 -> 3.45.2.0, python312Packages.appthreat-vulnerability-db: 5.6.6 -> 5.6.7, dep-scan: 5.2.14 -> 5.3.2
-Date: Sat, 06 Apr 2024 08:50:07 +0000
-Message-ID: <302035.rc1554551245@nixpkgs.nixlore.dev>
-In-Reply-To: <302035.patch.4610d2694e53@nixpkgs.nixlore.dev>
-References: <302035@nixpkgs.nixlore.dev> <302035.patch.4610d2694e53@nixpkgs.nixlore.dev>
+Subject: Re: Package request: intel-undervolt
+Date: Sat, 06 Apr 2024 08:50:59 +0000
+Message-ID: <301938.c2041021015@nixpkgs.nixlore.dev>
+In-Reply-To: <301938@nixpkgs.nixlore.dev>
+References: <301938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302035#discussion_r1554551245
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301938#issuecomment-2041021015
+X-GitHub-Login: itsvic-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
-> @@ -10,7 +10,7 @@
->  
->  buildPythonPackage rec {
->    pname = "apsw";
-> -  version = "3.45.1.0";
-> +  version = "3.45.2.0";
+> Hey, looking at the [source code](https://github.com/kitsunyan/intel-undervolt/blob/master/config.c#L360C9-L360C20) I found out that this program checks if a configuration file is at /etc. Should I patch the file? To what location?
 
-Wouldn't in make sense to merge this commit with the previous one?
+@aikooo7 I think that leaving it as-is is fine, a NixOS module can create the `/etc/intel-undervolt.conf` file later down the line.

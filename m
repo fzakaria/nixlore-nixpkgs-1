@@ -1,49 +1,66 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.quart: 0.19.4 -> 0.19.5
-Date: Sat, 06 Apr 2024 00:00:33 +0000
-Message-ID: <301952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.quart: 0.19.4 -> 0.19.5
+Date: Sat, 06 Apr 2024 00:00:34 +0000
+Message-ID: <301952.patch.688fed812dd2@nixpkgs.nixlore.dev>
+In-Reply-To: <301952@nixpkgs.nixlore.dev>
+References: <301952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301952/commits/688fed812dd2295789c970d6639b7aca29ca03d5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/pallets/quart/blob/refs/tags/0.19.5/CHANGES.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/quart/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301952
-base-commit: 1b8b447c894ada7ce12cc357eebe0ed0062f7a2a
+diff --git a/pkgs/development/python-modules/quart/default.nix b/pkgs/development/python-modules/quart/default.nix
+index 5a79054e8951..d0da424c9f67 100644
+--- a/pkgs/development/python-modules/quart/default.nix
++++ b/pkgs/development/python-modules/quart/default.nix
+@@ -31,17 +31,17 @@
+ 
+ buildPythonPackage rec {
+   pname = "quart";
+-  version = "0.19.4";
+-  format = "pyproject";
++  version = "0.19.5";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pallets";
+     repo = "quart";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-EgCZ0AXK2vGxo55BWAcDVv6zNUrWNbAYNnEXEBJk+84=";
++    hash = "sha256-T2+76AVvXrads7AbjNAExV0i4doQ2xIUEwekVB2JXAo=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
+ 
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
+       --replace "--no-cov-on-fail " ""
+   '';
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiofiles
+     blinker
+     click
+@@ -79,11 +79,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pytestFlagsArray = [
+-    # pytest.PytestRemovedIn8Warning: Passing None has been deprecated.
+-    "-W" "ignore::pytest.PytestRemovedIn8Warning"
+-  ];
+-
+   meta = with lib; {
+     description = "An async Python micro framework for building web applications";
+     mainProgram = "quart";

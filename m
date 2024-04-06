@@ -1,71 +1,49 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.ChemmineOB: fix build
-Date: Sat, 06 Apr 2024 21:32:08 +0000
-Message-ID: <302189.patch.da6619866409@nixpkgs.nixlore.dev>
-In-Reply-To: <302189@nixpkgs.nixlore.dev>
-References: <302189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] man: 2.12.0 -> 2.12.1
+Date: Sat, 06 Apr 2024 21:32:19 +0000
+Message-ID: <302190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302189/commits/da6619866409b8af6b55187b02849f6c6ea6a47e
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302190
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 28 +++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+Changes: https://gitlab.com/man-db/man-db/-/compare/2.12.0...2.12.1?from_project_id=22757117&straight=false
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 994b6349a616..42896a1afef5 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -331,7 +331,7 @@ let
-     Cairo = with pkgs; [ libtiff libjpeg cairo.dev xorg.libXt.dev fontconfig.lib ];
-     Cardinal = [ pkgs.which ];
-     chebpol = [ pkgs.fftw.dev ];
--    ChemmineOB = with pkgs; [ openbabel pkg-config ];
-+    ChemmineOB = [ pkgs.pkg-config ];
-     curl = [ pkgs.curl.dev ];
-     CytoML = [ pkgs.libxml2.dev ];
-     data_table = with pkgs; [ pkg-config zlib.dev ] ++ lib.optional stdenv.isDarwin pkgs.llvmPackages.openmp;
-@@ -696,6 +696,7 @@ let
-     ragg = with pkgs; [ freetype.dev libpng.dev libtiff.dev zlib.dev libjpeg.dev bzip2.dev ] ++ lib.optional stdenv.isDarwin lerc.dev;
-     qqconf = [ pkgs.fftw.dev ];
-     vapour = with pkgs; [ proj.dev gdal ];
-+    ChemmineOB = [ pkgs.eigen ];
-   };
- 
-   packagesRequiringX = [
-@@ -1330,6 +1331,31 @@ let
-       PKGCONFIG_LIBS = "-Wl,-rpath,${lib.getLib pkgs.openssl}/lib -L${lib.getLib pkgs.openssl}/lib -L${pkgs.cyrus_sasl.out}/lib -L${pkgs.zlib.out}/lib -lssl -lcrypto -lsasl2 -lz";
-     });
- 
-+    ChemmineOB = let
-+      # R package doesn't compile with the latest (unstable) version.
-+      # Override from nixpkgs-23.11
-+      openbabel3 = pkgs.openbabel.overrideAttrs (attrs: {
-+        version = "3.1.1";
-+        src = pkgs.fetchFromGitHub {
-+          owner = "openbabel";
-+          repo = "openbabel";
-+          rev = "openbabel-${lib.replaceStrings ["."] ["-"] attrs.version}";
-+          sha256 = "sha256-wQpgdfCyBAoh4pmj9j7wPTlMtraJ62w/EShxi/olVMY=";
-+        };
-+      });
-+    in
-+    old.ChemmineOB.overrideAttrs (attrs: {
-+      # pkg-config knows openbabel-3 without the .0
-+      # Eigen3 is also looked for in the wrong location
-+      postPatch = ''
-+        substituteInPlace configure \
-+          --replace-fail openbabel-3.0 openbabel-3
-+        substituteInPlace src/Makevars.in \
-+          --replace-fail "-I/usr/include/eigen3" "-I${pkgs.eigen}/include/eigen3"
-+      '';
-+      buildInputs = attrs.buildInputs ++ [openbabel3];
-+    });
-+
-     ps = old.ps.overrideAttrs (attrs: {
-       preConfigure = "patchShebangs configure";
-     });
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302190
+base-commit: 4eae5f9e9e6b0fa3cce720349048db47136565cd

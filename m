@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.11.0 -> 0.13.1
-Date: Sat, 06 Apr 2024 03:40:26 +0000
-Message-ID: <301951.c2040945797@nixpkgs.nixlore.dev>
-In-Reply-To: <301951@nixpkgs.nixlore.dev>
-References: <301951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: 2024.5 -> 2024.6
+Date: Sat, 06 Apr 2024 03:42:01 +0000
+Message-ID: <301973.r1984433970@nixpkgs.nixlore.dev>
+In-Reply-To: <301973@nixpkgs.nixlore.dev>
+References: <301973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301951#issuecomment-2040945797
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301973#pullrequestreview-1984433970
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+I don't think the changelog entry matters but LGTM.
+
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>

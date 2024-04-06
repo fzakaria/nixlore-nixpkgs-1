@@ -1,49 +1,42 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "Sylvain Fankhauser" <sephi@fhtagn.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.wagtail-localize: 1.8.2 -> 1.9
-Date: Sat, 06 Apr 2024 09:18:12 +0000
-Message-ID: <302051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.wagtail-localize: 1.8.2 -> 1.9
+Date: Sat, 06 Apr 2024 09:18:13 +0000
+Message-ID: <302051.patch.ef3a4392ff9f@nixpkgs.nixlore.dev>
+In-Reply-To: <302051@nixpkgs.nixlore.dev>
+References: <302051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302051/commits/ef3a4392ff9fe86a5a58c7ab60fbe5971869b32b
 X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix wagtail-localize, which was broken when upgrading python3Packages.wagtail to 6.0. For this package to build, https://github.com/NixOS/nixpkgs/pull/302047 needs to be merged.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/wagtail-localize/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302051
-base-commit: 05eeb695b267a0114d0bfbb54100de96341c0536
+diff --git a/pkgs/development/python-modules/wagtail-localize/default.nix b/pkgs/development/python-modules/wagtail-localize/default.nix
+index bfcfb72d45c6..9a40ca84f860 100644
+--- a/pkgs/development/python-modules/wagtail-localize/default.nix
++++ b/pkgs/development/python-modules/wagtail-localize/default.nix
+@@ -17,16 +17,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "wagtail-localize";
+-  version = "1.8.2";
++  version = "1.9";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     repo = "wagtail-localize";
+     owner = "wagtail";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-DBqGFD6piMn9d7Ls/GBeBfeQty/MDvlQY0GP66BA2QE=";
++    hash = "sha256-ENdUXfvQOfd9cgHr6fd5Hf+8AJXFix3YbsYJQfpu4ZE=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "id3v1669" <id3v1669@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.snowflake-connector-python: 3.7.1 -> 3.8.0
-Date: Sat, 06 Apr 2024 15:38:59 +0000
-Message-ID: <301749.merged.1712417939@nixpkgs.nixlore.dev>
-In-Reply-To: <301749@nixpkgs.nixlore.dev>
-References: <301749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayshot 1.3.0 -> 1.3.1
+Date: Sat, 06 Apr 2024 15:42:42 +0000
+Message-ID: <302017.c2041121709@nixpkgs.nixlore.dev>
+In-Reply-To: <302017@nixpkgs.nixlore.dev>
+References: <302017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301749
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302017#issuecomment-2041121709
+X-GitHub-Login: id3v1669
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73c8e074950c4f246dae85aee3a25279c9200837.
+> @ofborg build wayshot
+
+Looks like now it shows different cargoHash from what was before. Please try again, I've changed to the one from ofborg logs.

@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lavenderdotpet" <lavenderdotpet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sphinxcontrib-confluencebuilder: 2.4.0 -> 2.5.0
-Date: Sat, 06 Apr 2024 10:02:22 +0000
-Message-ID: <302064.patch.490f50ebd947@nixpkgs.nixlore.dev>
-In-Reply-To: <302064@nixpkgs.nixlore.dev>
-References: <302064@nixpkgs.nixlore.dev>
+Subject: Package request: quakespasm&ironwail [program rename req]
+Date: Sat, 06 Apr 2024 10:03:01 +0000
+Message-ID: <302065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302064/commits/490f50ebd947043751a53f5f0c7ec43aa691c381
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302065
+X-GitHub-Login: lavenderdotpet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sphinxcontrib-confluencebuilder/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/games/quakespasm/default.nix#L90
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/games/ironwail/default.nix#L74
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-confluencebuilder/default.nix b/pkgs/development/python-modules/sphinxcontrib-confluencebuilder/default.nix
-index 4db4049a378b..849bc559c0ef 100644
---- a/pkgs/development/python-modules/sphinxcontrib-confluencebuilder/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-confluencebuilder/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "sphinxcontrib-confluencebuilder";
--  version = "2.4.0";
-+  version = "2.5.0";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     pname = "sphinxcontrib_confluencebuilder";
-     inherit version;
--    hash = "sha256-q3+GwMVWMRu4eWwbdXcbPQzpBhBXcZEMFTpbEO+teLk=";
-+    hash = "sha256-rE9tWUie9ZaeWnKR+ojwS9A6BHEtsgVpwzXAuWoxknQ=";
-   };
- 
-   nativeBuildInputs = [
+[quakespasm](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/games/quakespasm/default.nix#L90) and [ironwail](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/games/ironwail/default.nix#L74) both provide the program "quake"
+
+as a quake mod dev i need to be able to access either of them at any time for testing please rename the programs to something unique per package like yall have for fteqw and darkplaces (both quake engines that get a program of their same name)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302065

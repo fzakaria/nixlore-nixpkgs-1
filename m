@@ -1,49 +1,37 @@
-From: "danielunderwood" <danielunderwood@users.noreply.github.com>
+From: "Daniel Underwood" <git@danielunderwood.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prusa-slicer: 2.7.3 -> 2.7.4
-Date: Sat, 06 Apr 2024 00:25:37 +0000
-Message-ID: <301958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prusa-slicer: 2.7.3 -> 2.7.4
+Date: Sat, 06 Apr 2024 00:25:38 +0000
+Message-ID: <301958.patch.473296563ab1@nixpkgs.nixlore.dev>
+In-Reply-To: <301958@nixpkgs.nixlore.dev>
+References: <301958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301958/commits/473296563ab1d083378e5d684db5ac671946e117
 X-GitHub-Login: danielunderwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update prusa-slicer from 2.7.3 to 2.7.4.
-https://github.com/prusa3d/PrusaSlicer/releases/tag/version_2.7.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/prusa-slicer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/301958
-base-commit: 1b8b447c894ada7ce12cc357eebe0ed0062f7a2a
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index 8b86af91934e..7952eadea68f 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -66,12 +66,12 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prusa-slicer";
+-  version = "2.7.3";
++  version = "2.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "prusa3d";
+     repo = "PrusaSlicer";
+-    hash = "sha256-pV9KQlZoCQZWi12VUKntKzFUuZgGpDoh1aNMoAHTbZI=";
++    hash = "sha256-g2I2l6i/8p8werDs4mDI/lGeDQsma4WSB9vT6OB2LGg=";
+     rev = "version_${finalAttrs.version}";
+   };
+ 

@@ -1,19 +1,17 @@
-From: "niknetniko" <niknetniko@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kile: 2.9.93 -> 2.9.94
-Date: Sat, 06 Apr 2024 12:42:48 +0000
-Message-ID: <299344.r1984493612@nixpkgs.nixlore.dev>
-In-Reply-To: <299344@nixpkgs.nixlore.dev>
-References: <299344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gordonflashtool: init at 10
+Date: Sat, 06 Apr 2024 14:41:16 +0000
+Message-ID: <299295.r1984570571@nixpkgs.nixlore.dev>
+In-Reply-To: <299295@nixpkgs.nixlore.dev>
+References: <299295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299344#pullrequestreview-1984493612
-X-GitHub-Login: niknetniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299295#pullrequestreview-1984570571
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Works for me
-
-Reviewed-by: niknetniko <niknetniko@users.noreply.github.com>
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

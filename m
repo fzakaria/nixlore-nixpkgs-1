@@ -1,40 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheMaxMur" <TheMaxMur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.b2sdk: 1.33.0 -> 2.0.0
-Date: Sat, 06 Apr 2024 03:51:30 +0000
-Message-ID: <302001.patch.89f993c1562c@nixpkgs.nixlore.dev>
-In-Reply-To: <302001@nixpkgs.nixlore.dev>
-References: <302001@nixpkgs.nixlore.dev>
+Subject: Spectacle not working
+Date: Sat, 06 Apr 2024 03:53:43 +0000
+Message-ID: <302002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302001/commits/89f993c1562c1dd44b81e4dc1fd496e364159a7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302002
+X-GitHub-Login: TheMaxMur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/b2sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+After `nixos-rebuild switch` spectacle not working in Plasma6 (KDE6)
 
-diff --git a/pkgs/development/python-modules/b2sdk/default.nix b/pkgs/development/python-modules/b2sdk/default.nix
-index d78a2b57a934..acf03d7fb1a8 100644
---- a/pkgs/development/python-modules/b2sdk/default.nix
-+++ b/pkgs/development/python-modules/b2sdk/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "b2sdk";
--  version = "1.33.0";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "Backblaze";
-     repo = "b2-sdk-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-eMFgsjEb0DMTLqG+8IZru1dEAuKZW4dEszrznZxR+mc=";
-+    hash = "sha256-0/UC4O19oO8SpboiPIhvkWBA8XHpc279fl377MooK54=";
-   };
- 
-   nativeBuildInputs = [
+Spectacle logs:
+```
+Remember requesting the interface on your desktop file: X-KDE-Wayland-Interfaces=zkde_screencast_unstable_v1
+libva info: VA-API version 1.21.0
+libva info: Trying to open /run/opengl-driver/lib/dri/iHD_drv_video.so
+libva info: Found init function __vaDriverInit_1_21
+libva info: va_openDriver() returns 0
+kpipewire_record_logging: VAAPI: Display initialized
+kpipewire_record_logging: VAAPI: API version 1 . 21
+kpipewire_record_logging: VAAPI: Intel iHD driver for Intel(R) Gen Graphics - 23.3.5 () in use for device "/dev/dri/renderD128"
+libva info: VA-API version 1.21.0
+libva info: Trying to open /run/opengl-driver/lib/dri/iHD_drv_video.so
+libva info: Found init function __vaDriverInit_1_21
+libva info: va_openDriver() returns 0
+kpipewire_record_logging: VAAPI: Display initialized
+kpipewire_record_logging: VAAPI: API version 1 . 21
+kpipewire_record_logging: VAAPI: Intel iHD driver for Intel(R) Gen Graphics - 23.3.5 () in use for device "/dev/dri/renderD128"
+kpipewire_record_logging: VAAPI: Fail to get RC attribute from the 14 6 of the device "/dev/dri/renderD128"
+kpipewire_record_logging: VAAPI: Fail to get RC attribute from the 14 8 of the device "/dev/dri/renderD128"
+libva info: VA-API version 1.21.0
+libva info: Trying to open /run/opengl-driver/lib/dri/iHD_drv_video.so
+libva info: Found init function __vaDriverInit_1_21
+libva info: va_openDriver() returns 0
+kpipewire_record_logging: VAAPI: Display initialized
+kpipewire_record_logging: VAAPI: API version 1 . 21
+kpipewire_record_logging: VAAPI: Intel iHD driver for Intel(R) Gen Graphics - 23.3.5 () in use for device "/dev/dri/renderD128"
+libva info: VA-API version 1.21.0
+libva info: Trying to open /run/opengl-driver/lib/dri/iHD_drv_video.so
+libva info: Found init function __vaDriverInit_1_21
+libva info: va_openDriver() returns 0
+kpipewire_record_logging: VAAPI: Display initialized
+kpipewire_record_logging: VAAPI: API version 1 . 21
+kpipewire_record_logging: VAAPI: Intel iHD driver for Intel(R) Gen Graphics - 23.3.5 () in use for device "/dev/dri/renderD128"
+Screenshot request failed: "The process is not authorized to take a screenshot"
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Plasma6 (KDE6)
+2. nixos-rebuild switch
+3. spectacle -r
+
+### Expected behavior
+This should work. There is an assumption that the desktop file is to blame.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.2, NixOS, 24.05 (Uakari), 24.05.20240403.08b9151`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/wx38bcq0bi8xhia8yq21syxlkf65fk4j-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302002

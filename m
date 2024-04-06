@@ -1,60 +1,22 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.rasterio: add rio version test
-Date: Sat, 06 Apr 2024 18:05:47 +0000
-Message-ID: <302154.patch.67b8cbae2b52@nixpkgs.nixlore.dev>
-In-Reply-To: <302154@nixpkgs.nixlore.dev>
-References: <302154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teto/haskell tools nvim enable tests
+Date: Sat, 06 Apr 2024 18:07:36 +0000
+Message-ID: <302147.c2041155375@nixpkgs.nixlore.dev>
+In-Reply-To: <302147@nixpkgs.nixlore.dev>
+References: <302147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302154/commits/67b8cbae2b52c631a330453fa74cd987f708a889
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302147#issuecomment-2041155375
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rasterio/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> but it should be nice if we could just run luarocks test for all lua packages.
 
-diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-index 65274b6849af..07dfa2c94aae 100644
---- a/pkgs/development/python-modules/rasterio/default.nix
-+++ b/pkgs/development/python-modules/rasterio/default.nix
-@@ -5,6 +5,7 @@
- , pytestCheckHook
- , pythonOlder
- , stdenv
-+, testers
- 
- , affine
- , attrs
-@@ -26,6 +27,8 @@
- , shapely
- , snuggs
- , wheel
-+
-+, rasterio  # required to run version test
- }:
- 
- buildPythonPackage rec {
-@@ -106,6 +109,7 @@ buildPythonPackage rec {
-   postInstall = ''
-     wrapPythonProgramsIn "$out/bin" "$out $setuptoolsPythonPath"
-   '';
-+
-   doCheck = true;
- 
-   preCheck = ''
-@@ -130,6 +134,12 @@ buildPythonPackage rec {
-     "rasterio"
-   ];
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = rasterio;
-+    version = version;
-+    command = "${rasterio}/bin/rio --version";
-+  };
-+
-   meta = with lib; {
-     description = "Python package to read and write geospatial raster data";
-     mainProgram = "rio";
+I think there will still be quite a few neovim plugins that use plenary or something else, but it should be possible to run it automatically if there's a `.busted` file.
+
+> Adding a .busted file that sets lua=nlua might be enough?
+
+That night work, if `nlua` is added to the rockspec's `test_dependencies`. I'll try it out in haskell-tools later.
+On the Nix side, we would have to modify luarocks-nix to add `test_dependencies` to the `nativeCheckInputs`.

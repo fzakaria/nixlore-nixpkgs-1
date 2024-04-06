@@ -1,15 +1,27 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dlang dstep: init at 1.0.4
-Date: Sat, 06 Apr 2024 18:15:03 +0000
-Message-ID: <299797.r1984595354@nixpkgs.nixlore.dev>
-In-Reply-To: <299797@nixpkgs.nixlore.dev>
-References: <299797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
+Date: Sat, 06 Apr 2024 19:13:49 +0000
+Message-ID: <299579.rc1554656765@nixpkgs.nixlore.dev>
+In-Reply-To: <299579.rc1545473068@nixpkgs.nixlore.dev>
+References: <299579@nixpkgs.nixlore.dev> <299579.rc1545473068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299797#pullrequestreview-1984595354
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579#discussion_r1554656765
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/pa/papers/package.nix b/pkgs/by-name/pa/papers/package.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +    owner = "GNOME/Incubator";
+> +    repo = "papers";
+> +    rev = "4374535f4f5e5cea613b2df7b3dc99e97da27d99";
+> +    hash = "sha256-wjLRGENJ+TjXV3JPn/lcqv3DonAsJrC0OiLs1DoNHkc=";
+> +  };
+> +
+> +  cargoDeps = rustPlatform.importCargoLock {
+> +    lockFile = "${src}/shell-rs/Cargo.lock";
+
+I've added the Cargo.lock inside the nixpkgs repository with today's commit. Is it better now ?

@@ -1,15 +1,30 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "mateusauler" <mateusauler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0 -> 2.0.0-unstable-2024-09-29
-Date: Fri, 05 Apr 2024 06:29:41 +0000
-Message-ID: <283813.c2039042378@nixpkgs.nixlore.dev>
-In-Reply-To: <283813@nixpkgs.nixlore.dev>
-References: <283813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Insomnium: 0.2.3-a init.
+Date: Sat, 06 Apr 2024 15:14:36 +0000
+Message-ID: <283701.rc1554626882@nixpkgs.nixlore.dev>
+In-Reply-To: <283701.patch.5496ac33a51e@nixpkgs.nixlore.dev>
+References: <283701@nixpkgs.nixlore.dev> <283701.patch.5496ac33a51e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283813#issuecomment-2039042378
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283701#discussion_r1554626882
+X-GitHub-Login: mateusauler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can add `qtwayland` as well, see https://github.com/ahrm/sioyek/issues/867
+> diff --git a/pkgs/development/web/insomnium/default.nix b/pkgs/development/web/insomnium/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +      mkdir -p $out/{Applications/${appname}.app,bin}
+> +      cp -R . $out/Applications/${appname}.app
+> +      makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
+> +      runHook postInstall
+> +    '';
+> +  };
+> +
+> +  linux = pkgs.appimageTools.wrapType1 {
+
+This appimage is of type 2.
+```suggestion
+  linux = pkgs.appimageTools.wrapType2 {
+```

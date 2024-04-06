@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dairyisscary" <dairyisscary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.quart: 0.19.4 -> 0.19.5
-Date: Sat, 06 Apr 2024 14:07:40 +0000
-Message-ID: <301952.merged.1712412460@nixpkgs.nixlore.dev>
-In-Reply-To: <301952@nixpkgs.nixlore.dev>
-References: <301952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.net: unstable-2023-11-15 -> unstable-2024-04-05
+Date: Sat, 06 Apr 2024 14:08:57 +0000
+Message-ID: <301962.c2041100060@nixpkgs.nixlore.dev>
+In-Reply-To: <301962@nixpkgs.nixlore.dev>
+References: <301962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301952
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301962#issuecomment-2041100060
+X-GitHub-Login: dairyisscary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 567665b6ea513e2ee0ac8707f95d1ff474ad16f8.
+> Thank you for the PR! it's common when upstream doesn't have github tagged release to just ask them to switch and to use the releases in nixpkgs only when upstream uses them.
+
+Understood. (I really appreciate learning how to be a good citizen contributor of nixpkgs).
+
+> I was a little lazy in asking upstream and was half hoping this would happen without doing anything (I confess).
+
+No way! I see you volunteering your time for nixpkgs; how can that be lazy? Much appreciation.

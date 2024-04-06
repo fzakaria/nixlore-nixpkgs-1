@@ -1,19 +1,64 @@
-From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages.arrow: workaround to reduce future`arrow-cpp` mismatches and fix build for `darwin`
-Date: Sat, 06 Apr 2024 10:02:20 +0000
-Message-ID: <294933.c2041036531@nixpkgs.nixlore.dev>
+Date: Sat, 06 Apr 2024 10:37:38 +0000
+Message-ID: <294933.r1984477230@nixpkgs.nixlore.dev>
 In-Reply-To: <294933@nixpkgs.nixlore.dev>
 References: <294933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#issuecomment-2041036531
-X-GitHub-Login: philipp-baumann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#pullrequestreview-1984477230
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Now it works and does not use the override.
-> 
-> But it will if there's a mismatch, right? I really like this approach
+Approved.
 
-Yeah. In case major(arrow-cpp) > major(rPackages.arrow), then we now need to manually update the hash. I have an idea for part of @Kupac is suggesting. We could have a trigger via a bot that opens a PR in nixpkgs, via a CI that fetches https://raw.githubusercontent.com/rstats-on-nix/nixpkgs/r-daily/pkgs/development/r-modules/cran-packages.nix and compares that to the nixpkgs upstream main branch, and also parses the version of arrow-cpp via Nixpkgs whether that one advances. Ideally, we'd have a shiny dashboard that would remind us that we need a manual update, something along what @b-rodrigues has started :-)
+Builds and runs successfully on arm64 linux
+
+```
+> arrow::arrow_info()
+Arrow package version: 15.0.1
+
+Capabilities:
+               
+acero      TRUE
+dataset    TRUE
+substrait  TRUE
+parquet    TRUE
+json       TRUE
+s3         TRUE
+gcs        TRUE
+utf8proc   TRUE
+re2        TRUE
+snappy     TRUE
+gzip       TRUE
+brotli     TRUE
+zstd       TRUE
+lz4        TRUE
+lz4_frame  TRUE
+lzo       FALSE
+bz2        TRUE
+jemalloc   TRUE
+mimalloc   TRUE
+
+Memory:
+                  
+Allocator jemalloc
+Current    0 bytes
+Max        0 bytes
+
+Runtime:
+                        
+SIMD Level          none
+Detected SIMD Level none
+
+Build:
+                           
+C++ Library Version  15.0.0
+C++ Compiler            GNU
+C++ Compiler Version 13.2.0
+
+```
+
+Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>

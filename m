@@ -1,49 +1,54 @@
-From: "hmajid2301" <hmajid2301@users.noreply.github.com>
+From: "Haseeb Majid" <hello@haseebmajid.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.arrow-nvim: init at 2024-04-19
-Date: Sat, 06 Apr 2024 11:59:36 +0000
-Message-ID: <302077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.arrow-nvim: init at 2024-04-19
+Date: Sat, 06 Apr 2024 11:59:37 +0000
+Message-ID: <302077.patch.e0e95e010a87@nixpkgs.nixlore.dev>
+In-Reply-To: <302077@nixpkgs.nixlore.dev>
+References: <302077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302077/commits/e0e95e010a87ef1c4c928c221317a0267d548953
 X-GitHub-Login: hmajid2301
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add new vim plugin [arrow-nvim](https://github.com/otavioschwanck/arrow.nvim)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302077
-base-commit: d5b37040b544ca9ee212301e71da92a4cd4502d3
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c51621873ea3..48f6720104b1 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -689,6 +689,18 @@ final: prev:
+     meta.homepage = "https://github.com/vim-scripts/argtextobj.vim/";
+   };
+ 
++  arrow-nvim = buildVimPlugin {
++    pname = "arrow.nvim";
++    version = "2024-04-19";
++    src = fetchFromGitHub {
++      owner = "otavioschwanck";
++      repo = "arrow.nvim";
++      rev = "37f32c94cf6e01826af5d96337c70d2f9be0a280";
++      sha256 = "0v23gw86rmciaqbi27ifd3f5mw0vknm2482yznb30dpq3pk53327";
++    };
++    meta.homepage = "https://github.com/otavioschwanck/arrow.nvim/";
++  };
++
+   astrotheme = buildVimPlugin {
+     pname = "astrotheme";
+     version = "2024-04-10";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 07fff8a3a62b..25709a73a698 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -56,6 +56,7 @@ https://github.com/pearofducks/ansible-vim/,,
+ https://github.com/ckarnell/antonys-macro-repeater/,,
+ https://github.com/solarnz/arcanist.vim/,,
+ https://github.com/vim-scripts/argtextobj.vim/,,
++https://github.com/otavioschwanck/arrow.nvim/,,
+ https://github.com/AstroNvim/astrotheme/,,
+ https://github.com/prabirshrestha/async.vim/,,
+ https://github.com/prabirshrestha/asyncomplete-buffer.vim/,HEAD,

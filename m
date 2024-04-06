@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.psd-tools: fixed build
-Date: Sat, 06 Apr 2024 16:20:30 +0000
-Message-ID: <299993.merged.1712420430@nixpkgs.nixlore.dev>
-In-Reply-To: <299993@nixpkgs.nixlore.dev>
-References: <299993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.29-15726-ebf48800e -> 0.0.31-16271-4ecf8ecd0
+Date: Sat, 06 Apr 2024 16:25:23 +0000
+Message-ID: <299971.merged.1712420723@nixpkgs.nixlore.dev>
+In-Reply-To: <299971@nixpkgs.nixlore.dev>
+References: <299971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299971
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d066464076244abcb4953b5c9ee059c27ff3d234.
+Merged into master as 9e7f26f82acb057498335362905fde6fea4ca50a.

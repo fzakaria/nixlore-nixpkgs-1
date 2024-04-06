@@ -1,30 +1,31 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.SpatialDecon: fix build
-Date: Sat, 06 Apr 2024 21:00:05 +0000
-Message-ID: <302182.patch.ce6a887ed222@nixpkgs.nixlore.dev>
-In-Reply-To: <302182@nixpkgs.nixlore.dev>
-References: <302182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2: fix on Darwin after update in #301660 (thanks @reckenrode)
+Date: Sat, 06 Apr 2024 21:01:32 +0000
+Message-ID: <302111.rc1554713808@nixpkgs.nixlore.dev>
+In-Reply-To: <302111.patch.e2ae00c7d554@nixpkgs.nixlore.dev>
+References: <302111@nixpkgs.nixlore.dev> <302111.patch.e2ae00c7d554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302182/commits/ce6a887ed222ff051a53632f180622ce539eda09
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302111#discussion_r1554713808
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+> @@ -79,6 +79,12 @@ stdenv.mkDerivation rec {
+>     "-Dr2_gittap=${version}"
+>    ];
+>  
+> +  # TODO: remove when upstream fixes the issue
+> +  # https://github.com/radareorg/radare2/issues/22793
+> +  NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
+> +     "-DTHREAD_CONVERT_THREAD_STATE_TO_SELF=1"
+> +  ];
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 994b6349a616..f4aebedef5be 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -911,6 +911,7 @@ let
-     "R_rsp"
-     "salso"
-     "scholar"
-+    "SpatialDecon"
-     "stepR"
-     "styler"
-     "teal_code"
+I think `NIX_CFLAGS_COMPILE` should be a string:
+```suggestion
+  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [
+     "-DTHREAD_CONVERT_THREAD_STATE_TO_SELF=1"
+  ]);
+```

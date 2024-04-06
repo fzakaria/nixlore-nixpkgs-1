@@ -1,23 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnat13: fix build on x86_64-darwin
-Date: Sat, 06 Apr 2024 16:32:27 +0000
-Message-ID: <300894.rc1554636993@nixpkgs.nixlore.dev>
-In-Reply-To: <300894.rc1552309021@nixpkgs.nixlore.dev>
-References: <300894@nixpkgs.nixlore.dev> <300894.rc1552309021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faudio: 24.03 -> 24.04
+Date: Sat, 06 Apr 2024 18:12:03 +0000
+Message-ID: <300835.c2041156443@nixpkgs.nixlore.dev>
+In-Reply-To: <300835@nixpkgs.nixlore.dev>
+References: <300835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300894#discussion_r1554636993
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300835#issuecomment-2041156443
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ada-modules/gprbuild/default.nix b/pkgs/development/ada-modules/gprbuild/default.nix
-> @@ -41,6 +41,10 @@ stdenv.mkDerivation {
->      "LIBRARY_TYPE=relocatable"
->    ];
->  
-> +  env = lib.optionalAttrs stdenv.isDarwin {
-> +    NIX_LDFLAGS = "-headerpad_max_install_names";
+Result of `nixpkgs-review pr 300835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-#302144
+  3 packages built:
+
+- faudio
+- rpcs3
+- vvvvvv

@@ -1,20 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Pizmovc" <pizmovc@kalu.blue>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] outline: Add localRootDir to ReadWritePaths
-Date: Sat, 06 Apr 2024 15:33:44 +0000
-Message-ID: <302133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] outline: Add localRootDir to ReadWritePaths
+Date: Sat, 06 Apr 2024 15:33:45 +0000
+Message-ID: <302133.patch.b7fae3195a46@nixpkgs.nixlore.dev>
+In-Reply-To: <302133@nixpkgs.nixlore.dev>
+References: <302133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302133/commits/b7fae3195a46cf822a420401593a450aff0002bf
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #298892.
+The service can't write to the localRootDir if its set outside of its
+state directory, thus we have to manually mark it as writable.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4a46f0d3e86b49a2f22565994dc3bf69f039bf59)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/302133
-base-commit: d8e4120767a01b71eeaa4eabe1132a26e7db62b8
+ nixos/modules/services/web-apps/outline.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
+index 702755dfa2ab..09dd6f83f39a 100644
+--- a/nixos/modules/services/web-apps/outline.nix
++++ b/nixos/modules/services/web-apps/outline.nix
+@@ -783,6 +783,8 @@ in
+         # This working directory is required to find stuff like the set of
+         # onboarding files:
+         WorkingDirectory = "${cfg.package}/share/outline";
++        # In case this directory is not in /var/lib/outline, it needs to be made writable explicitly
++        ReadWritePaths = [ cfg.storage.localRootDir ];
+       };
+     };
+   };

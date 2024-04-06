@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: marcel
-Date: Sun, 31 Mar 2024 16:06:41 +0000
-Message-ID: <263995.closed.1711901201@nixpkgs.nixlore.dev>
-In-Reply-To: <263995@nixpkgs.nixlore.dev>
-References: <263995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feat(solana): update to 1.17.3 for installation
+Date: Sat, 06 Apr 2024 14:05:31 +0000
+Message-ID: <263775.c2041099091@nixpkgs.nixlore.dev>
+In-Reply-To: <263775@nixpkgs.nixlore.dev>
+References: <263775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263995
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263775#issuecomment-2041099091
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #301355.

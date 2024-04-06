@@ -1,22 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.reconplogger: 4.15.0 -> 4.16.0
-Date: Sat, 06 Apr 2024 18:27:37 +0000
-Message-ID: <302156.c2041160766@nixpkgs.nixlore.dev>
-In-Reply-To: <302156@nixpkgs.nixlore.dev>
-References: <302156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.aiolifx: 1.0.1 -> 1.0.2
+Date: Sat, 06 Apr 2024 18:31:43 +0000
+Message-ID: <302119.r1984598586@nixpkgs.nixlore.dev>
+In-Reply-To: <302119@nixpkgs.nixlore.dev>
+References: <302119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302156#issuecomment-2041160766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302119#pullrequestreview-1984598586
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302156` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Change looks good to me.
 
-- python311Packages.reconplogger
-- python311Packages.reconplogger.dist
-- python312Packages.reconplogger
-- python312Packages.reconplogger.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

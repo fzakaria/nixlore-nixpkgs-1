@@ -1,40 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] python312Packages.python-homewizard-energy: 4.3.1 -> 5.0.0
-Date: Sat, 06 Apr 2024 00:24:31 +0000
-Message-ID: <301957.patch.2055d6e33680@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] python312Packages.roombapy: 1.7.0 -> 1.8.1
+Date: Sat, 06 Apr 2024 00:24:32 +0000
+Message-ID: <301957.patch.45fded6fdbf5@nixpkgs.nixlore.dev>
 In-Reply-To: <301957@nixpkgs.nixlore.dev>
 References: <301957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301957/commits/2055d6e33680d5fb59852d7db6c637cc6887d196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301957/commits/45fded6fdbf5ebdac0c69dcf139a89e268df5027
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pschmitt/roombapy/releases/tag/1.8.0
+https://github.com/pschmitt/roombapy/releases/tag/1.8.1
 ---
- .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/roombapy/default.nix           | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index 20bd7409f6cd..8447c2bccbe9 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/roombapy/default.nix b/pkgs/development/python-modules/roombapy/default.nix
+index 81841aadebee..465da76efe4b 100644
+--- a/pkgs/development/python-modules/roombapy/default.nix
++++ b/pkgs/development/python-modules/roombapy/default.nix
+@@ -1,20 +1,22 @@
+ { lib
+ , amqtt
+ , buildPythonPackage
++, click
+ , fetchFromGitHub
++, mashumaro
+ , orjson
+ , paho-mqtt
+ , poetry-core
+-, pydantic
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
+ , pythonRelaxDepsHook
++, tabulate
+ }:
  
  buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "4.3.1";
-+  version = "5.0.0";
+   pname = "roombapy";
+-  version = "1.7.0";
++  version = "1.8.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "DCSBL";
-     repo = "python-homewizard-energy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LpxXTzUb+N15lGno3pAhRSEJCb4NmwBcGQ/PshI9gYA=";
-+    hash = "sha256-z9JJHS7w/lugV23xJjWHBWVQp38J3CKtj4IuDvpPQJw=";
+   disabled = pythonOlder "3.10";
+@@ -23,7 +25,7 @@ buildPythonPackage rec {
+     owner = "pschmitt";
+     repo = "roombapy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-vB6+cGqeHFthCbz4q75EwsHb8w1H2vPSaKdtvquh5Kc=";
++    hash = "sha256-1yfmaTzZ7cZW2+Yb3Zbo8+5TfD+H1sA0+SzC1c9MdsQ=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
+@@ -36,9 +38,14 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    mashumaro
+     orjson
+     paho-mqtt
+-    pydantic
++  ];
++
++  optional-dependencies.cli = [
++    click
++    tabulate
+   ];
+ 
+   nativeCheckInputs = [

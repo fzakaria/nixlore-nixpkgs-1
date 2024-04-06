@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] sketchybar-app-font: 2.0.12 -> 2.0.16, add meta.passthru.updateScript and include additional artifacts
-Date: Sat, 06 Apr 2024 00:54:24 +0000
-Message-ID: <297722.rc1554462720@nixpkgs.nixlore.dev>
-In-Reply-To: <297722.patch.897a8681d3f0@nixpkgs.nixlore.dev>
-References: <297722@nixpkgs.nixlore.dev> <297722.patch.897a8681d3f0@nixpkgs.nixlore.dev>
+Date: Sat, 06 Apr 2024 01:06:46 +0000
+Message-ID: <297722.rc1554466001@nixpkgs.nixlore.dev>
+In-Reply-To: <297722.rc1554462720@nixpkgs.nixlore.dev>
+References: <297722@nixpkgs.nixlore.dev> <297722.rc1554462720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297722#discussion_r1554462720
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297722#discussion_r1554466001
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    unpackPhase = ''
 > +      for s in $selectedSources; do
 
-Variable not set
+yikes... thanks

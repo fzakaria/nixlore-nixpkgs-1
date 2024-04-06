@@ -1,27 +1,34 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pwndbg: 2022.12.19 -> 2024.02.14
-Date: Sat, 06 Apr 2024 10:59:12 +0000
-Message-ID: <302057.rc1554566871@nixpkgs.nixlore.dev>
-In-Reply-To: <302057.rc1554562699@nixpkgs.nixlore.dev>
-References: <302057@nixpkgs.nixlore.dev> <302057.rc1554562699@nixpkgs.nixlore.dev>
+Subject: Package request: realmd
+Date: Sat, 06 Apr 2024 11:05:41 +0000
+Message-ID: <302069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302057#discussion_r1554566871
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302069
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pw/pwndbg/package.nix b/pkgs/by-name/pw/pwndbg/package.nix
-> @@ -7,47 +7,43 @@
-> [...]
-> +in
-> +stdenv.mkDerivation rec {
->    pname = "pwndbg";
-> -  version = "2022.12.19";
-> +  version = "2024.02.14";
->    format = "other";
->  
->    src = fetchFromGitHub {
+This is a follow-up ticket for the packaging of realmd, because this package is quite complex.
 
-Capstone use same syntax- https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/development/python-modules/capstone/default.nix#L12
+**Project description**
+
+DBus service for configuring Kerberos and other online identities.
+
+**Metadata**
+
+* homepage URL: https://www.freedesktop.org/software/realmd/
+* source URL: https://gitlab.freedesktop.org/realmd/realmd
+* license: lgpl21Only
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302069

@@ -1,21 +1,18 @@
-From: "lavenderdotpet" <lavenderdotpet@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: quakespasm&ironwail [program rename req]
-Date: Sat, 06 Apr 2024 10:03:01 +0000
-Message-ID: <302065@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sssd
+Date: Sat, 06 Apr 2024 10:06:58 +0000
+Message-ID: <302062.c2041037730@nixpkgs.nixlore.dev>
+In-Reply-To: <302062@nixpkgs.nixlore.dev>
+References: <302062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302065
-X-GitHub-Login: lavenderdotpet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302062#issuecomment-2041037730
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/games/quakespasm/default.nix#L90
-https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/games/ironwail/default.nix#L74
+Changelog: https://github.com/samba-team/samba/compare/samba-4.19.5...samba-4.20.0
 
-[quakespasm](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/games/quakespasm/default.nix#L90) and [ironwail](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/games/ironwail/default.nix#L74) both provide the program "quake"
-
-as a quake mod dev i need to be able to access either of them at any time for testing please rename the programs to something unique per package like yall have for fteqw and darkplaces (both quake engines that get a program of their same name)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302065
+Similar issues on Github:
+* https://github.com/SSSD/sssd/issues/4903

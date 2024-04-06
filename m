@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.aiolifx: 1.0.1 -> 1.0.2
-Date: Sat, 06 Apr 2024 14:32:18 +0000
-Message-ID: <302119.patch.ececef9cce09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.aiolifx: refactor
+Date: Sat, 06 Apr 2024 14:32:19 +0000
+Message-ID: <302119.patch.6774faa424e8@nixpkgs.nixlore.dev>
 In-Reply-To: <302119@nixpkgs.nixlore.dev>
 References: <302119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302119/commits/ececef9cce0975c2303f8b511a4eecad64c9a90e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302119/commits/6774faa424e864668e485609a2ab1cb0a53a4b1a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiolifx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiolifx/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aiolifx/default.nix b/pkgs/development/python-modules/aiolifx/default.nix
-index a9362a9dac3d..ed36097dc794 100644
+index ed36097dc794..9e8597cce3c2 100644
 --- a/pkgs/development/python-modules/aiolifx/default.nix
 +++ b/pkgs/development/python-modules/aiolifx/default.nix
-@@ -12,14 +12,14 @@
+@@ -1,12 +1,12 @@
+ { lib
+ , async-timeout
++, bitstring
++, buildPythonPackage
+ , click
+ , fetchPypi
+-, buildPythonPackage
+-, pythonOlder
+ , ifaddr
+ , inquirerpy
+-, bitstring
++, pythonOlder
+ , setuptools
+ }:
  
- buildPythonPackage rec {
-   pname = "aiolifx";
--  version = "1.0.1";
-+  version = "1.0.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-r42M7aqKKLdGgRaCym44M1nvu0vTGK7ricBp/AsbFRk=";
-+    hash = "sha256-E3UxNTqss3urpMTwhLhIoAnBekGOIyFy0+sOj3mGlss=";
+@@ -22,11 +22,11 @@ buildPythonPackage rec {
+     hash = "sha256-E3UxNTqss3urpMTwhLhIoAnBekGOIyFy0+sOj3mGlss=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     async-timeout
+     bitstring
+     click
+@@ -43,10 +43,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Module for local communication with LIFX devices over a LAN";
+-    mainProgram = "aiolifx";
+     homepage = "https://github.com/frawau/aiolifx";
+     changelog = "https://github.com/frawau/aiolifx/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ netixx ];
++    mainProgram = "aiolifx";
+   };
+ }

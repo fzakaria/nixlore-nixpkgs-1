@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snyk: 1.1286.0 -> 1.1286.3
-Date: Sat, 06 Apr 2024 21:19:25 +0000
-Message-ID: <301495.merged.1712438365@nixpkgs.nixlore.dev>
-In-Reply-To: <301495@nixpkgs.nixlore.dev>
-References: <301495@nixpkgs.nixlore.dev>
+Subject: Re: element-desktop : Neither notification on screen, nor in Gnome notification center
+Date: Sat, 06 Apr 2024 22:16:40 +0000
+Message-ID: <301493.c2041219208@nixpkgs.nixlore.dev>
+In-Reply-To: <301493@nixpkgs.nixlore.dev>
+References: <301493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301495
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301493#issuecomment-2041219208
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e6d90c25411a74e752918e11bd96452c713bb34.
+Backport of https://github.com/NixOS/nixpkgs/pull/296971 in https://github.com/NixOS/nixpkgs/pull/301522 solved indeed this issue.

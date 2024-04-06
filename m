@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma: 2.6.3 -> 2.6.4
-Date: Sat, 06 Apr 2024 07:33:09 +0000
-Message-ID: <302027.patch.1e98aa3c882d@nixpkgs.nixlore.dev>
-In-Reply-To: <302027@nixpkgs.nixlore.dev>
-References: <302027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.types-aiobotocore: 2.12.1 -> 2.12.2, python312Packages.types-aiobotocore-*: 2.12.1 -> 2.12.2
+Date: Sat, 06 Apr 2024 07:33:12 +0000
+Message-ID: <301940.merged.1712388792@nixpkgs.nixlore.dev>
+In-Reply-To: <301940@nixpkgs.nixlore.dev>
+References: <301940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302027/commits/1e98aa3c882dbb7a250e450a29f93ad149afc5ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301940
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuma/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index d8da50b9f524..cfa6c8a1e52b 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -15,14 +15,14 @@
- 
- buildGoModule rec {
-   inherit pname;
--  version = "2.6.3";
-+  version = "2.6.4";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     rev = version;
--    hash = "sha256-m/mCnX/VFUPd3+DY+7znes55myIiJ8+T51NPcgWOiZc=";
-+    hash = "sha256-SkZXrYw6Svd9RAu8CI+p+6qm2OHhEjpNiD/Xvse9jVU=";
-   };
- 
-   vendorHash = "sha256-otrm8avM35/8WqjSO8V8hMAzsh51unyrMVDv4321xoY=";
+Merged into master as 0ed2fa29c67518bcb292de858117cfd79db7d9b1.

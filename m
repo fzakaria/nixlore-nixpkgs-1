@@ -1,31 +1,50 @@
-From: =?utf-8?q?Jozef_Holl=C3=BD?= <1708197+j2ghz@users.noreply.github.com>
+From: "lukaslihotzki" <lukaslihotzki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Fix: use lib.mkPackageOption
-Date: Sat, 06 Apr 2024 22:33:57 +0000
-Message-ID: <302204.patch.be978743512b@nixpkgs.nixlore.dev>
-In-Reply-To: <302204@nixpkgs.nixlore.dev>
-References: <302204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] asahi-*: init
+Date: Sat, 06 Apr 2024 22:35:37 +0000
+Message-ID: <302205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302204/commits/be978743512b3c1e7ac995cbad64cc634cd72d03
-X-GitHub-Login: j2ghz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302205
+X-GitHub-Login: lukaslihotzki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/nzbget.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/misc/nzbget.nix b/nixos/modules/services/misc/nzbget.nix
-index ce2678913f72..4738baf6d3e5 100644
---- a/nixos/modules/services/misc/nzbget.nix
-+++ b/nixos/modules/services/misc/nzbget.nix
-@@ -23,7 +23,7 @@ in
-     services.nzbget = {
-       enable = lib.mkEnableOption "NZBGet, for downloading files from news servers";
- 
--      package = mkPackageOption pkgs "nzbget" { };
-+      package = lib.mkPackageOption pkgs "nzbget" { };
- 
-       user = lib.mkOption {
-         type = lib.types.str;
+This PR adds a set of binaries to interact with the NVRAM on Apple Silicon machines, which are also packaged by the Fedora Asahi Remix. In https://github.com/tpwrules/nixos-apple-silicon/pull/179 it was recommended to add these to the main nixpkgs.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] riscv64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302205
+base-commit: 45ce960bf8332536fa02dd32afc23fb1f14f1aec

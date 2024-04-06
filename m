@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] naps2: 7.3.0 -> 7.4.0
-Date: Sat, 06 Apr 2024 20:14:29 +0000
-Message-ID: <302058.c2041183596@nixpkgs.nixlore.dev>
-In-Reply-To: <302058@nixpkgs.nixlore.dev>
-References: <302058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: unstable-2024-03-13 -> unstable-2024-03-31
+Date: Sat, 06 Apr 2024 20:23:07 +0000
+Message-ID: <302135.r1984615839@nixpkgs.nixlore.dev>
+In-Reply-To: <302135@nixpkgs.nixlore.dev>
+References: <302135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302058#issuecomment-2041183596
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302135#pullrequestreview-1984615839
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aarch64-linux build fails on CI. Could you please investigate this a bit? Possibly, add mark it as broken there, quoting the error you saw on ofborg.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "Joseph-DiGiovanni" <Joseph-DiGiovanni@users.noreply.github.com>
+From: "malteneuss" <malteneuss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luksroot: Use keyctl over ramfs
-Date: Fri, 05 Apr 2024 02:31:51 +0000
-Message-ID: <273591.c2038650224@nixpkgs.nixlore.dev>
-In-Reply-To: <273591@nixpkgs.nixlore.dev>
-References: <273591@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ollama and ollama-webui as NixOS modules
+Date: Sat, 06 Apr 2024 20:55:18 +0000
+Message-ID: <273556.c2041203375@nixpkgs.nixlore.dev>
+In-Reply-To: <273556@nixpkgs.nixlore.dev>
+References: <273556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273591#issuecomment-2038650224
-X-GitHub-Login: Joseph-DiGiovanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273556#issuecomment-2041203375
+X-GitHub-Login: malteneuss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Could be accessible after initrd stage to derive secrets for other services
-
-I'd like to see this PR just for this option really. It would be nice to cache my luks password to unlock my gnome-keyring with auto/biometric login like debian/fedora do.
+Closing as ollama was added to nixpkgs. Ollama-webui (renamed to open-webui) may be added as part of another issue. @mschwaig has brought his branch quite far for that: https://github.com/mschwaig/nixpkgs/tree/open-webui

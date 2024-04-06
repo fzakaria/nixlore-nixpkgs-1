@@ -1,49 +1,157 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] omniorbpy: move to python-modules
-Date: Sat, 06 Apr 2024 15:56:01 +0000
-Message-ID: <302139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] omniorbpy: move to python-modules
+Date: Sat, 06 Apr 2024 15:56:02 +0000
+Message-ID: <302139.patch.4e408793fb40@nixpkgs.nixlore.dev>
+In-Reply-To: <302139@nixpkgs.nixlore.dev>
+References: <302139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302139/commits/4e408793fb4085a4557ba4e80406819c316252a9
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Because we want `omniidl_be.python` to be importable in dependent packages build phase
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/om/omniorbpy/package.nix         | 54 ------------------
+ .../python-modules/omniorbpy/default.nix      | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 58 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/by-name/om/omniorbpy/package.nix
+ create mode 100644 pkgs/development/python-modules/omniorbpy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302139
-base-commit: 985693ec75721551d5a3e80cc72cd6bac3e015de
+diff --git a/pkgs/by-name/om/omniorbpy/package.nix b/pkgs/by-name/om/omniorbpy/package.nix
+deleted file mode 100644
+index 66254cdaba21..000000000000
+--- a/pkgs/by-name/om/omniorbpy/package.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  omniorb,
+-  pkg-config,
+-  python3,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "omniorbpy";
+-  version = "4.3.2";
+-
+-  src = fetchurl {
+-    url = "http://downloads.sourceforge.net/omniorb/omniORBpy-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-y1cX1BKhAbr0MPWYysfWkjGITa5DctjirfPd7rxffrs=";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  propagatedBuildInputs = [
+-    omniorb
+-  ];
+-
+-  configureFlags = [
+-    "--with-omniorb=${omniorb}"
+-    "PYTHON_PREFIX=$out"
+-    "PYTHON=${lib.getExe python3}"
+-  ];
+-
+-  # Transform omniidl_be into a PEP420 namespace
+-  postInstall = ''
+-    rm $out/${python3.sitePackages}/omniidl_be/__init__.py
+-    rm $out/${python3.sitePackages}/omniidl_be/__pycache__/__init__.*.pyc
+-  '';
+-
+-  # Ensure both python & cxx backends are available
+-  doInstallCheck = true;
+-  postInstallCheck = ''
+-    export PYTHONPATH=$out/${python3.sitePackages}:${omniorb}/${python3.sitePackages}:$PYTHONPATH
+-    ${lib.getExe python3} -c "import omniidl_be.cxx; import omniidl_be.python"
+-  '';
+-
+-
+-  meta = with lib; {
+-    description = "The python backend for omniorb";
+-    homepage = "http://omniorb.sourceforge.net";
+-    license = with licenses; [ gpl2Plus lgpl21Plus ];
+-    maintainers = with maintainers; [ nim65s ];
+-    platforms = platforms.unix;
+-  };
+-})
+diff --git a/pkgs/development/python-modules/omniorbpy/default.nix b/pkgs/development/python-modules/omniorbpy/default.nix
+new file mode 100644
+index 000000000000..2243a737f4a8
+--- /dev/null
++++ b/pkgs/development/python-modules/omniorbpy/default.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchurl,
++  omniorb,
++  pkg-config,
++  python3,
++}:
++
++buildPythonPackage rec {
++  pname = "omniorbpy";
++  version = "4.3.2";
++  pyproject = false;
++
++  src = fetchurl {
++    url = "http://downloads.sourceforge.net/omniorb/omniORBpy-${version}.tar.bz2";
++    hash = "sha256-y1cX1BKhAbr0MPWYysfWkjGITa5DctjirfPd7rxffrs=";
++  };
++
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  propagatedBuildInputs = [
++    omniorb
++  ];
++
++  configureFlags = [
++    "--with-omniorb=${omniorb}"
++    "PYTHON_PREFIX=$out"
++    "PYTHON=${lib.getExe python3}"
++  ];
++
++  # Transform omniidl_be into a PEP420 namespace
++  postInstall = ''
++    rm $out/${python3.sitePackages}/omniidl_be/__init__.py
++    rm $out/${python3.sitePackages}/omniidl_be/__pycache__/__init__.*.pyc
++  '';
++
++  # Ensure both python & cxx backends are available
++  pythonImportsCheck = [
++    "omniidl_be.cxx"
++    "omniidl_be.python"
++    "omniORB"
++  ];
++
++  meta = with lib; {
++    description = "The python backend for omniorb";
++    homepage = "http://omniorb.sourceforge.net";
++    license = with licenses; [ gpl2Plus lgpl21Plus ];
++    maintainers = with maintainers; [ nim65s ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2f5d6e016b50..83a265f3aae7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8951,6 +8951,8 @@ self: super: with self; {
+ 
+   omnilogic = callPackage ../development/python-modules/omnilogic { };
+ 
++  omniorbpy = callPackage ../development/python-modules/omniorbpy { };
++
+   omorfi = callPackage ../development/python-modules/omorfi { };
+ 
+   omrdatasettools = callPackage ../development/python-modules/omrdatasettools { };

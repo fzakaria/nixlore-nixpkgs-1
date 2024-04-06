@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.tencentcloud-sdk-python: 3.0.1122 -> 3.0.1123
-Date: Sat, 06 Apr 2024 10:56:13 +0000
-Message-ID: <302067.c2041047711@nixpkgs.nixlore.dev>
-In-Reply-To: <302067@nixpkgs.nixlore.dev>
-References: <302067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pwndbg: 2022.12.19 -> 2024.02.14
+Date: Sat, 06 Apr 2024 10:59:12 +0000
+Message-ID: <302057.rc1554566871@nixpkgs.nixlore.dev>
+In-Reply-To: <302057.rc1554562699@nixpkgs.nixlore.dev>
+References: <302057@nixpkgs.nixlore.dev> <302057.rc1554562699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302067#issuecomment-2041047711
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302057#discussion_r1554566871
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/pw/pwndbg/package.nix b/pkgs/by-name/pw/pwndbg/package.nix
+> @@ -7,47 +7,43 @@
+> [...]
+> +in
+> +stdenv.mkDerivation rec {
+>    pname = "pwndbg";
+> -  version = "2022.12.19";
+> +  version = "2024.02.14";
+>    format = "other";
+>  
+>    src = fetchFromGitHub {
 
-  4 packages built:
-
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+Capstone use same syntax- https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/development/python-modules/capstone/default.nix#L12

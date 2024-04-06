@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.azure-batch: 14.1.0 -> 14.2.0
-Date: Sat, 06 Apr 2024 01:18:16 +0000
-Message-ID: <301532.merged.1712366296@nixpkgs.nixlore.dev>
-In-Reply-To: <301532@nixpkgs.nixlore.dev>
-References: <301532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llhttp: 9.2.0 -> 9.2.1
+Date: Sat, 06 Apr 2024 07:03:22 +0000
+Message-ID: <301518.rc1554538858@nixpkgs.nixlore.dev>
+In-Reply-To: <301518.patch.283865c4b34d@nixpkgs.nixlore.dev>
+References: <301518@nixpkgs.nixlore.dev> <301518.patch.283865c4b34d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301532
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301518#discussion_r1554538858
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d005006173469ac5e79527dba70db1b8df239e52.
+> diff --git a/pkgs/development/libraries/llhttp/default.nix b/pkgs/development/libraries/llhttp/default.nix
+> @@ -21,16 +21,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    };
+>  
+>    meta = with lib; {
+>      description = "Port of http_parser to llparse";
+>      homepage = "https://llhttp.org/";
+>      changelog = "https://github.com/nodejs/llhttp/releases/tag/release/v${finalAttrs.version}";
+>      license = licenses.mit;
+> -    pkgConfigModules = [ "libllhttp" ];
+
+I'm unfamiliar with this meta attribute. Is there consensus on removing it?

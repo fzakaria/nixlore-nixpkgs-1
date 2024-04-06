@@ -1,73 +1,76 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "Tony Zorman" <soliditsallgood@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] anki: 23.12.1 -> 24.04
-Date: Sat, 06 Apr 2024 05:40:22 +0000
-Message-ID: <302013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.pip-tools: fix build
+Date: Sat, 06 Apr 2024 05:40:23 +0000
+Message-ID: <302013.patch.f3d864521bf4@nixpkgs.nixlore.dev>
+In-Reply-To: <302013@nixpkgs.nixlore.dev>
+References: <302013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302013/commits/f3d864521bf40e3df27b05b674677f0243103127
 X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`anki-bin` was already taken care of in #300726 so this pr is just for `anki`.
-
-### Commit summary 
-
-#### python3Packages.pip-tools: fix build
-
 + Adjust the patch, which did not seem to apply correctly.
 + Disable deprecation tests, which trigger a build failure.
 
-Fixes: 6ac2d27
-
-#### python3Packages.git-versioner: init at 7.1
-
-#### python3Packages.pip-system-certs: init at 4.0
-
-#### anki: 23.12.1 -> 24.04
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-
-    ``` console
-    $ nix-build ./ -A anki
-    /nix/store/r7cbmgvc68ghsrxjb8b9mfaps97v29ln-anki-24.04
-    ```
-
-
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-
-  ``` console
-  $ ./result/bin/anki --version
-  Preparing to run...
-  Anki 24.04
-  ```
-
-  I've also done my daily review with this version just now, and it seems to work fine for me.
-
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: https://github.com/NixOS/nixpkgs/commit/6ac2d27e70b29fb6c3b09a802680b05777edb8bb
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/302013
-base-commit: 410b95ef0ef0e7021173bff950fe7ba17695a193
+ .../python-modules/pip-tools/default.nix      |  3 +++
+ .../fix-setup-py-bad-syntax-detection.patch   | 25 ++++++++++---------
+ 2 files changed, 16 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
+index 8052c574d336..ba8747cbe205 100644
+--- a/pkgs/development/python-modules/pip-tools/default.nix
++++ b/pkgs/development/python-modules/pip-tools/default.nix
+@@ -68,6 +68,9 @@ buildPythonPackage rec {
+     "test_compile_recursive_extras"
+     "test_combine_different_extras_of_the_same_package"
+     "test_diff_should_not_uninstall"
++    "test_cli_compile_all_extras_with_multiple_packages"
++    # Deprecations
++    "test_error_in_pyproject_toml"
+   ];
+ 
+   pythonImportsCheck = [
+diff --git a/pkgs/development/python-modules/pip-tools/fix-setup-py-bad-syntax-detection.patch b/pkgs/development/python-modules/pip-tools/fix-setup-py-bad-syntax-detection.patch
+index 6a88222139e1..6183ba5f4270 100644
+--- a/pkgs/development/python-modules/pip-tools/fix-setup-py-bad-syntax-detection.patch
++++ b/pkgs/development/python-modules/pip-tools/fix-setup-py-bad-syntax-detection.patch
+@@ -1,21 +1,22 @@
+-diff --color -ru a/piptools/scripts/compile.py b/piptools/scripts/compile.py
+---- a/piptools/scripts/compile.py	2022-06-30 11:24:26.000000000 +0200
+-+++ b/piptools/scripts/compile.py	2022-08-01 13:40:58.392515765 +0200
+-@@ -6,7 +6,7 @@
+- from typing import IO, Any, BinaryIO, List, Optional, Tuple, Union, cast
+- 
++diff --git a/piptools/scripts/compile.py b/piptools/scripts/compile.py
++index 195faa7..3e69437 100755
++--- a/piptools/scripts/compile.py
+++++ b/piptools/scripts/compile.py
++@@ -9,7 +9,7 @@ from pathlib import Path
++ from typing import IO, Any, BinaryIO, cast
++
+  import click
+ -from build import BuildBackendException
+ +from build import BuildException
+- from build.util import project_wheel_metadata
+  from click.utils import LazyFile, safecall
+- from pip._internal.commands import create_command
+-@@ -421,7 +421,7 @@
+-                 metadata = project_wheel_metadata(
+-                     os.path.dirname(os.path.abspath(src_file))
++ from pip._internal.req import InstallRequirement
++ from pip._internal.req.constructors import install_req_from_line
++@@ -369,6 +369,6 @@ def cli(
++                     isolated=build_isolation,
++                     quiet=log.verbosity <= 0,
+                  )
+ -            except BuildBackendException as e:
+-+            except (BuildException,StopIteration) as e:
+++            except (BuildException, StopIteration) as e:
+                  log.error(str(e))
+                  log.error(f"Failed to parse {os.path.abspath(src_file)}")
+                  sys.exit(2)

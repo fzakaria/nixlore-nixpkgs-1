@@ -1,15 +1,18 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcre2: backport jit auto-detection
-Date: Sat, 06 Apr 2024 02:41:48 +0000
-Message-ID: <300565.merged.1712371308@nixpkgs.nixlore.dev>
-In-Reply-To: <300565@nixpkgs.nixlore.dev>
-References: <300565@nixpkgs.nixlore.dev>
+Subject: Re: yabridge is incompatible with wine 9.5
+Date: Sat, 06 Apr 2024 02:44:33 +0000
+Message-ID: <300755.c2040899835@nixpkgs.nixlore.dev>
+In-Reply-To: <300755@nixpkgs.nixlore.dev>
+References: <300755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300565
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300755#issuecomment-2040899835
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9a92af3a87e9c25405943abd3a7e932f8ef341a8.
+> Can yabridge use the stable Wine package? It’s updated annually except for occasional bug fix releases. It’s currently Wine 9.0.
+
+From what I know, yabridge requires wine-staging but it's usually a few months behind. The project readme always had a downgrade section telling you to downgrade to a specific version.
+There's an open issue for it on the yabridge repo: (https://github.com/robbert-vdh/yabridge/issues/320)

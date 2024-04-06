@@ -1,27 +1,16 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "500InternalError" <500InternalError@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] smtp4dev: init at 3.3.4
-Date: Sat, 06 Apr 2024 10:29:34 +0000
-Message-ID: <301010.rc1554563616@nixpkgs.nixlore.dev>
-In-Reply-To: <301010.rc1554559387@nixpkgs.nixlore.dev>
-References: <301010@nixpkgs.nixlore.dev> <301010.rc1554559387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Asusctl 5.0.10
+Date: Sat, 06 Apr 2024 11:49:57 +0000
+Message-ID: <300594.c2041060812@nixpkgs.nixlore.dev>
+In-Reply-To: <300594@nixpkgs.nixlore.dev>
+References: <300594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301010#discussion_r1554563616
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300594#issuecomment-2041060812
+X-GitHub-Login: 500InternalError
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smtp4dev/package.nix b/pkgs/by-name/sm/smtp4dev/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      cp  -R ../wwwroot $out/wwwroot
-> +    '';
-> +  };
-> +in
-> +buildDotnetModule rec {
-> +  pname = "smtp4dev";
-> +  src = gsrc;
-> +  inherit version;
-
-Due to the previous reason it's not possible.
+I guess it's because the commit of supergfxctl in Cargo.lock changed?
+If I don't change the hash, the package won't build.

@@ -1,49 +1,95 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P." <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clockify: 2.1.6 -> 2.1.17.1354, use appimage
-Date: Sat, 06 Apr 2024 05:44:37 +0000
-Message-ID: <302016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clockify: 2.1.6 -> 2.1.17.1354, use appimage
+Date: Sat, 06 Apr 2024 05:44:38 +0000
+Message-ID: <302016.patch.5279c8a6c189@nixpkgs.nixlore.dev>
+In-Reply-To: <302016@nixpkgs.nixlore.dev>
+References: <302016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302016/commits/5279c8a6c18985fca50f1207b70817db3d32880b
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#297769
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/clockify/default.nix | 45 +++++++------------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 17 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302016
-base-commit: 6cc8dbb00974248cdd1b7ebd05cbc7c0799ce974
+diff --git a/pkgs/applications/office/clockify/default.nix b/pkgs/applications/office/clockify/default.nix
+index efd20632a2a3..7b2faa6b7d20 100644
+--- a/pkgs/applications/office/clockify/default.nix
++++ b/pkgs/applications/office/clockify/default.nix
+@@ -1,40 +1,27 @@
+-{ stdenv, lib, fetchurl, dpkg, makeWrapper, electron }:
++{ lib
++, appimageTools
++, fetchurl }:
+ 
+-stdenv.mkDerivation rec {
++appimageTools.wrapType2 rec {
+   pname = "clockify";
+-  version = "2.1.6";
++  version = "2.1.17.1354";
+ 
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20231110130133/https://clockify.me/downloads/Clockify_Setup_x64.deb";
+-    hash = "sha256-jndoMk3vqk8a5jMzKVo6ThovSISmcu+hef9IJcg3reQ=";
++    url = "https://web.archive.org/web/20240406052908/https://clockify.me/downloads/Clockify_Setup.AppImage";
++    hash = "sha256-G5VOAf6PrjHUsnk7IlXdqJ2D941cnggjuHkkgrOaVaA=";
+   };
+ 
+-  nativeBuildInputs = [
+-    dpkg
+-    makeWrapper
+-  ];
++  extraInstallCommands =
++    let appimageContents = appimageTools.extract { inherit pname version src; };
++    in ''
++      mv $out/bin/${pname}-${version} $out/bin/${pname}
+ 
+-  dontBuild = true;
+-  dontConfigure = true;
++      install -Dm 444 ${appimageContents}/clockify.desktop -t $out/share/applications
++      install -Dm 444 ${appimageContents}/clockify.png -t $out/share/pixmaps
+ 
+-  unpackPhase = ''
+-    dpkg-deb -x ${src} ./
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mv usr $out
+-    mv opt $out
+-
+-    substituteInPlace $out/share/applications/clockify.desktop \
+-      --replace "/opt/Clockify/" ""
+-
+-    makeWrapper ${electron}/bin/electron $out/bin/clockify \
+-      --add-flags $out/opt/Clockify/resources/app.asar
+-
+-    runHook postInstall
+-  '';
++      substituteInPlace $out/share/applications/clockify.desktop \
++        --replace 'Exec=AppRun' 'Exec=${pname}'
++    '';
+ 
+   meta = with lib; {
+     description = "Free time tracker and timesheet app that lets you track work hours across projects";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e3efd2ecff4..da401fed9963 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4845,9 +4845,7 @@ with pkgs;
+ 
+   clipster = callPackage ../tools/misc/clipster { };
+ 
+-  clockify = callPackage ../applications/office/clockify {
+-    electron = electron_24;
+-  };
++  clockify = callPackage ../applications/office/clockify { };
+ 
+   contrast = callPackage ../applications/accessibility/contrast { };
+ 

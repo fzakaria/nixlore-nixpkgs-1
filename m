@@ -1,49 +1,42 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sssd: add meta.pkgConfigModules, passthru.tests.pkg-config
-Date: Sat, 06 Apr 2024 13:48:14 +0000
-Message-ID: <302109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sssd: add meta.pkgConfigModules, passthru.tests.pkg-config
+Date: Sat, 06 Apr 2024 13:48:15 +0000
+Message-ID: <302109.patch.d9f3cf135358@nixpkgs.nixlore.dev>
+In-Reply-To: <302109@nixpkgs.nixlore.dev>
+References: <302109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302109/commits/d9f3cf135358e0a3afae8c8af783b32195d3a8c6
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Add meta.pkgConfigModules and passthru.tests.pkg-config
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/sssd/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302109
-base-commit: 7d33a9563f98aefefba5cfaf5b621016e56b4ec8
+diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
+index 0f0c6fcf4a65..4f27c7e83fb5 100644
+--- a/pkgs/os-specific/linux/sssd/default.nix
++++ b/pkgs/os-specific/linux/sssd/default.nix
+@@ -110,6 +110,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     tests = {
+       inherit (nixosTests) sssd sssd-ldap;
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+       version = testers.testVersion {
+         package = finalAttrs.finalPackage;
+         command = "sssd --version";
+@@ -125,5 +126,11 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ illustris ];
++    pkgConfigModules = [
++      "ipa_hbac"
++      "sss_certmap"
++      "sss_idmap"
++      "sss_nss_idmap"
++    ];
+   };
+ })

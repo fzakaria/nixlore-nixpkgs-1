@@ -1,30 +1,19 @@
-From: "libewa" <libewa@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Little Navmap
-Date: Sat, 06 Apr 2024 12:32:55 +0000
-Message-ID: <302087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realmd: init at 0.17.1
+Date: Sat, 06 Apr 2024 12:33:07 +0000
+Message-ID: <302083.c2041070302@nixpkgs.nixlore.dev>
+In-Reply-To: <302083@nixpkgs.nixlore.dev>
+References: <302083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302087
-X-GitHub-Login: libewa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302083#issuecomment-2041070302
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 302083` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Little Navmap is a program showing detailed maps for use in flight simulators. It can also link to a local or remote instance of FSX, X-Plane, Prepar3D or Microsoft Flight Simulator (the 2020 game) and show the filed flight plan, the simulator's airport data (instead of a Navigraph database) and the current location, speed and heading.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://albar965.github.io/littlenavmap.html
-* source URL: https://github.com/albar965/littlenavmap
-* license: gpl3
-* platforms: darwin, linux, windows
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302087
+- realmd

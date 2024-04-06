@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.pyads: 3.3.9 -> 3.4.0
-Date: Sat, 06 Apr 2024 08:22:26 +0000
-Message-ID: <301784.c2041014916@nixpkgs.nixlore.dev>
-In-Reply-To: <301784@nixpkgs.nixlore.dev>
-References: <301784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgs: add myself to maintainers for software I maintain
+Date: Sat, 06 Apr 2024 08:26:07 +0000
+Message-ID: <302021.c2041015750@nixpkgs.nixlore.dev>
+In-Reply-To: <302021@nixpkgs.nixlore.dev>
+References: <302021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301784#issuecomment-2041014916
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302021#issuecomment-2041015750
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python312Packages.pyads` builds fine locally.
+Good idea, done!

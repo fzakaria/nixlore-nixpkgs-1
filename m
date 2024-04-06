@@ -1,37 +1,24 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3Packages.accelerate (with ROCm)
-Date: Sat, 06 Apr 2024 14:21:20 +0000
-Message-ID: <302115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.twilio: 9.0.3 -> 9.0.4
+Date: Sat, 06 Apr 2024 14:27:17 +0000
+Message-ID: <302114.c2041104418@nixpkgs.nixlore.dev>
+In-Reply-To: <302114@nixpkgs.nixlore.dev>
+References: <302114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302115
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302114#issuecomment-2041104418
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 302114` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-1. `nix build --impure --expr '(import (builtins.getFlake "nixpkgs") { config.rocmSupport = true; }).python3Packages.accelerate'`
+  6 packages built:
 
-### Build log
-
-https://gist.github.com/vikanezrimaya/9c3ef4df90db445489ed71418e275c7e
-
-### Additional context
-
-This is also reproducible with accelerate 0.29.1 from #301948.
-
-### Notify maintainers
-@bcdarwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302115
+- authentik
+- home-assistant-component-tests.twilio
+- python311Packages.twilio
+- python311Packages.twilio.dist
+- python312Packages.twilio
+- python312Packages.twilio.dist

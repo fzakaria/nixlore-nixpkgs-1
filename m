@@ -1,31 +1,19 @@
-From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <koopac@gmail.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.scPipe: fix build
-Date: Sat, 06 Apr 2024 22:59:03 +0000
-Message-ID: <302211.patch.611a6545449f@nixpkgs.nixlore.dev>
-In-Reply-To: <302211@nixpkgs.nixlore.dev>
-References: <302211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/oddjobd: enable dbus service to fix service startup
+Date: Sat, 06 Apr 2024 23:01:53 +0000
+Message-ID: <302195.r1984708379@nixpkgs.nixlore.dev>
+In-Reply-To: <302195@nixpkgs.nixlore.dev>
+References: <302195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302211/commits/611a6545449fdaa7eaf5e90ba9604fac03d7c4ca
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302195#pullrequestreview-1984708379
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 994b6349a616..bad9a4ccd9ea 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -647,7 +647,7 @@ let
-     rhdf5filters = with pkgs; [ zlib.dev bzip2.dev ];
-     symengine = with pkgs; [ mpfr symengine flint ];
-     rtk = [ pkgs.zlib.dev ];
--    scPipe = [ pkgs.zlib.dev ];
-+    scPipe = with pkgs; [ bzip2.dev xz.dev zlib.dev ];
-     seqTools = [ pkgs.zlib.dev ];
-     seqbias = [ pkgs.zlib.dev ];
-     sparkwarc = [ pkgs.zlib.dev ];
+LGTM, definitely a better implementation than mine. Let me know if you want write access/input for the realmd PR. I can probably dedicate some time to realmd after May 1st wk.
+
+Reviewed-by: SohamG <SohamG@users.noreply.github.com>

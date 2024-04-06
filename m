@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.types-docutils: 0.20.0.20240331 -> 0.20.0.20240406
-Date: Sat, 06 Apr 2024 07:29:58 +0000
-Message-ID: <302008.r1984457646@nixpkgs.nixlore.dev>
-In-Reply-To: <302008@nixpkgs.nixlore.dev>
-References: <302008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] foliate: 3.1.0 -> 3.1.1
+Date: Sat, 06 Apr 2024 07:30:36 +0000
+Message-ID: <301770.r1984457704@nixpkgs.nixlore.dev>
+In-Reply-To: <301770@nixpkgs.nixlore.dev>
+References: <301770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302008#pullrequestreview-1984457646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301770#pullrequestreview-1984457704
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

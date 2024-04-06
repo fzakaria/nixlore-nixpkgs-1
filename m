@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-bin: 1.15.6 -> 1.16.1
-Date: Sat, 06 Apr 2024 23:19:31 +0000
-Message-ID: <302075.merged.1712445571@nixpkgs.nixlore.dev>
-In-Reply-To: <302075@nixpkgs.nixlore.dev>
-References: <302075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 314 -> 311.2
+Date: Sat, 06 Apr 2024 23:20:07 +0000
+Message-ID: <302212.c2041229566@nixpkgs.nixlore.dev>
+In-Reply-To: <302212@nixpkgs.nixlore.dev>
+References: <302212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302075
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302212#issuecomment-2041229566
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d67f6e85ff815b1f4fc1e0fb084dd17dc8ec7f5e.
+PR downgrades cockpit, closing.

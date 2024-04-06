@@ -1,47 +1,43 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "P." <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] protonvpn-gui: 4.1.10 -> 4.3.0
-Date: Sat, 06 Apr 2024 04:56:31 +0000
-Message-ID: <302011@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python3Packages.proton-vpn-killswitch: 0.2.0-unstable-2023-09-05 -> 0.4.0
+Date: Sat, 06 Apr 2024 04:56:32 +0000
+Message-ID: <302011.patch.868b18003008@nixpkgs.nixlore.dev>
+In-Reply-To: <302011@nixpkgs.nixlore.dev>
+References: <302011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302011/commits/868b1800300885bf11224b0d20b84258787ce19f
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/proton-vpn-killswitch/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302011
-base-commit: 716b484faececc3cd4570cc612ec9e927427d682
+diff --git a/pkgs/development/python-modules/proton-vpn-killswitch/default.nix b/pkgs/development/python-modules/proton-vpn-killswitch/default.nix
+index d36dedfbd4aa..912980453ad9 100644
+--- a/pkgs/development/python-modules/proton-vpn-killswitch/default.nix
++++ b/pkgs/development/python-modules/proton-vpn-killswitch/default.nix
+@@ -6,16 +6,16 @@
+ , pytestCheckHook
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "proton-vpn-killswitch";
+-  version = "0.2.0-unstable-2023-09-05";
++  version = "0.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonVPN";
+     repo = "python-proton-vpn-killswitch";
+-    rev = "6e84588ea6ae0946141d4b44b2cf5df8465d5eba";
+-    hash = "sha256-eFwWN8E+nIDpbut8tkWqXucLhzm7HaLAMBIbAq/X2eo=";
++    rev = "v${version}";
++    hash = "sha256-XZqjAhxgIiATJd3JcW2WWUMC1b6+cfZRhXlIPyMUFH8=";
+   };
+ 
+   nativeBuildInputs = [

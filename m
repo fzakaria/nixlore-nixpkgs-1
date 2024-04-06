@@ -1,32 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: touchHLE
-Date: Sat, 06 Apr 2024 12:56:15 +0000
-Message-ID: <302100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidden-bar: init at 1.9
+Date: Sat, 06 Apr 2024 12:56:33 +0000
+Message-ID: <302093.c2041075041@nixpkgs.nixlore.dev>
+In-Reply-To: <302093@nixpkgs.nixlore.dev>
+References: <302093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302100
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302093#issuecomment-2041075041
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 302093` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-touchHLE is a high-level emulator for iPhone OS apps. It runs on modern desktop operating systems and Android, and is written in Rust.
+  1 package built:
 
-**Metadata**
-
-* homepage URL: https://touchhle.org/
-* source URL: https://github.com/touchHLE/touchHLE
-* license: MPL2
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302100
+- hidden

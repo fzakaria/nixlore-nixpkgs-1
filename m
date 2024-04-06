@@ -1,13 +1,13 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] healthchecks: 2.10 -> 3.3
-Date: Fri, 05 Apr 2024 16:38:57 +0000
-Message-ID: <282912.rc1553983920@nixpkgs.nixlore.dev>
+Date: Sat, 06 Apr 2024 13:26:26 +0000
+Message-ID: <282912.rc1554586450@nixpkgs.nixlore.dev>
 In-Reply-To: <282912.rc1553975986@nixpkgs.nixlore.dev>
 References: <282912@nixpkgs.nixlore.dev> <282912.rc1553975986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#discussion_r1553983920
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#discussion_r1554586450
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  checkPhase = ''
 > +    ${python.interpreter} setup.py test
 
-It looks like [oncalendar uses standard unittest tests](https://github.com/cuu508/oncalendar/tree/main/tests) so wouldn't `unittestCheckHook` do the trick?
+It's used by upstream and as even eggs are still supported by most python tooling I'd be okay with taking the risk of having to change it in an update as a maintainer ;D 
+
+But anyways, uses pytestCheckHook now. The unittest one would need extra flags, so I kept it simple.
+
+Hope we can get this merged before the 4th minor release during this PRs lifetime :)

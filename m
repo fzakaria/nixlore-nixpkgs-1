@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: 3.0.17 -> 3.0.18
-Date: Sat, 06 Apr 2024 00:38:40 +0000
-Message-ID: <300479.merged.1712363920@nixpkgs.nixlore.dev>
-In-Reply-To: <300479@nixpkgs.nixlore.dev>
-References: <300479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] snipes: 20180930 -> 20240317
+Date: Sat, 06 Apr 2024 00:43:24 +0000
+Message-ID: <300456.merged.1712364204@nixpkgs.nixlore.dev>
+In-Reply-To: <300456@nixpkgs.nixlore.dev>
+References: <300456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300479
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300456
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 38371d048cf483836e347d66c82ae786c571e86f.
+Merged into master as a53adda0fecf2a31e2106f35fa74fb0945e005c7.

@@ -1,65 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nasm: 2.16.01 -> 2.16.02
-Date: Sat, 06 Apr 2024 20:58:33 +0000
-Message-ID: <302181.patch.46544475f629@nixpkgs.nixlore.dev>
-In-Reply-To: <302181@nixpkgs.nixlore.dev>
-References: <302181@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.SpatialDecon: fix build
+Date: Sat, 06 Apr 2024 21:00:04 +0000
+Message-ID: <302182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302181/commits/46544475f629e2bac801b3735b47a18fa277a021
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302182
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.nasm.us/xdoc/2.16.02/html/nasmdocc.html#section-C.1.1
----
- pkgs/development/compilers/nasm/default.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/nasm/default.nix b/pkgs/development/compilers/nasm/default.nix
-index b9f0e856f65c..64abd3a1e322 100644
---- a/pkgs/development/compilers/nasm/default.nix
-+++ b/pkgs/development/compilers/nasm/default.nix
-@@ -1,12 +1,17 @@
--{ lib, stdenv, fetchurl, perl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, perl
-+, gitUpdater
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "nasm";
--  version = "2.16.01";
-+  version = "2.16.02";
- 
-   src = fetchurl {
-     url = "https://www.nasm.us/pub/nasm/releasebuilds/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-x3dF9IAjde/u4uxcCta38DfqnIfJKxSaljf/CZ8WJVg=";
-+    sha256 = "sha256-HhuULqiPIu2uiWWeFb4m+gJ+rgdH9RQTVA9S1OrEeQ0=";
-   };
- 
-   nativeBuildInputs = [ perl ];
-@@ -16,10 +21,20 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   checkPhase = ''
-+    runHook preCheck
-+
-     make golden
-     make test
-+
-+    runHook postCheck
-   '';
- 
-+  passthru.updateScript = gitUpdater {
-+    url = "https://github.com/netwide-assembler/nasm.git";
-+    rev-prefix = "nasm-";
-+    ignoredVersions = "rc.*";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://www.nasm.us/";
-     description = "An 80x86 and x86-64 assembler designed for portability and modularity";
+Requires home
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302182
+base-commit: 8eb3290889afe531732303187e4b06f435c12697

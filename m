@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: 0.18.3.2 -> 0.18.3.3
-Date: Sat, 06 Apr 2024 19:12:14 +0000
-Message-ID: <301678.c2041170368@nixpkgs.nixlore.dev>
-In-Reply-To: <301678@nixpkgs.nixlore.dev>
-References: <301678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.b2sdk: 1.33.0 -> 2.0.0
+Date: Sat, 06 Apr 2024 19:15:46 +0000
+Message-ID: <301896.merged.1712430946@nixpkgs.nixlore.dev>
+In-Reply-To: <301896@nixpkgs.nixlore.dev>
+References: <301896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301678#issuecomment-2041170368
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301896
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I didn’t notice that an upstream submodule was packaged separately and required version consistency. I added a PR for monero-cli: https://github.com/NixOS/nixpkgs/pull/302158
-
-upstream only changed ci (Dockerfile) and `VERSION_REVISION` for cmake, If you are concerned about more impact requiring more testing, please revert this PR
+Merged into master as 888d5c0b6be39cdd5a5de855dfa841e010e8b8c6.

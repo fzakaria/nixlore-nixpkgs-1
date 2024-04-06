@@ -1,55 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imadnyc" <imadnyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxlsxwriter: 1.1.5 -> 1.1.7
-Date: Sat, 06 Apr 2024 01:17:05 +0000
-Message-ID: <301969.patch.89f87a7a8b70@nixpkgs.nixlore.dev>
-In-Reply-To: <301969@nixpkgs.nixlore.dev>
-References: <301969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: enabled wayland support
+Date: Sat, 06 Apr 2024 01:17:14 +0000
+Message-ID: <301944.rc1554471838@nixpkgs.nixlore.dev>
+In-Reply-To: <301944.rc1554467876@nixpkgs.nixlore.dev>
+References: <301944@nixpkgs.nixlore.dev> <301944.rc1554467876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301969/commits/89f87a7a8b70de035fe5892f84262cd6dba3fd57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301944#discussion_r1554471838
+X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxlsxwriter/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/by-name/wa/warp-terminal/package.nix b/pkgs/by-name/wa/warp-terminal/package.nix
+> @@ -64,6 +67,10 @@ linux = stdenv.mkDerivation (finalAttrs:  {
+>  
+>      runHook postInstall
+>    '';
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/warp-terminal --set WARP_ENABLE_WAYLAND 1
 
-diff --git a/pkgs/development/libraries/libxlsxwriter/default.nix b/pkgs/development/libraries/libxlsxwriter/default.nix
-index 3716090a30d7..6859caff61aa 100644
---- a/pkgs/development/libraries/libxlsxwriter/default.nix
-+++ b/pkgs/development/libraries/libxlsxwriter/default.nix
-@@ -8,19 +8,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libxlsxwriter";
--  version = "1.1.5";
-+  version = "1.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "jmcnamara";
-     repo = "libxlsxwriter";
-     rev = "RELEASE_${version}";
--    hash = "sha256-fC03LwZIUkEsAs9TN0n2z0iSOGPAtVCeuW5rxC7Ek7Q=";
-+    hash = "sha256-bJ0NMbK9c21YYdcg/TW3ePSDVi5hly6lSW7wXFskI8M=";
-   };
- 
--  nativeBuildInputs = [
--    python3.pkgs.pytest
--  ];
--
-   buildInputs = [
-     minizip
-     zlib
-@@ -36,6 +32,10 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  nativeCheckInputs = [
-+    python3.pkgs.pytest
-+  ];
-+
-   checkTarget = "test";
- 
-   meta = with lib; {
+From what I can tell, it fallbacks to x11, this just sets wayland priority higher. If I run it on Xorg it's being picked up by xeyes as a proper x11 app. The thing that's linked to the known-issues you sent seems to be for WSL on windows, but I also saw this? https://github.com/warpdotdev/Warp/issues/4628. I'm confused on whether or not wayland is stable. If it isn't then I agree that it should just be a flag and then we can set it to default later.

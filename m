@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sso-cli: 1.14.3 -> 1.15.0
-Date: Sat, 06 Apr 2024 12:27:36 +0000
-Message-ID: <301960.merged.1712406456@nixpkgs.nixlore.dev>
-In-Reply-To: <301960@nixpkgs.nixlore.dev>
-References: <301960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.net: unstable-2023-11-15 -> unstable-2024-04-05
+Date: Sat, 06 Apr 2024 12:27:51 +0000
+Message-ID: <301962.c2041069262@nixpkgs.nixlore.dev>
+In-Reply-To: <301962@nixpkgs.nixlore.dev>
+References: <301962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301960
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301962#issuecomment-2041069262
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d387e21c22ead1bdddfe1a9f7025ade86574748.
+Thank you for the PR!
+it's common when upstream doesn't have github tagged release to just ask them to switch and to use the releases in nixpkgs only when upstream uses them.
+I was a little lazy in asking upstream and was half hoping this would happen without doing anything (I confess).

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catch2_3: fix build on riscv
-Date: Sat, 06 Apr 2024 10:05:52 +0000
-Message-ID: <295243.c2041037409@nixpkgs.nixlore.dev>
-In-Reply-To: <295243@nixpkgs.nixlore.dev>
-References: <295243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glsl_analyzer: init at 1.4.5
+Date: Sat, 06 Apr 2024 14:59:43 +0000
+Message-ID: <295076.c2041111730@nixpkgs.nixlore.dev>
+In-Reply-To: <295076@nixpkgs.nixlore.dev>
+References: <295076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295243#issuecomment-2041037409
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295076#issuecomment-2041111730
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> It seems that the Darwin build failed with error: unable to create compilation: DarwinSdkNotFound. This seems like an issue with upstream Zig. The only reference that I could find to this is https://github.com/ziglang/zig/issues/10217#issuecomment-1858840393. I'm just going to add Darwin as a badPlatform.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1575
+Zig in nixpkgs fails to build on aarch64-darwin with exactly that error when the sandbox is enabled. I found this locally in an unrelated setting and disabling the sandbox fixed it.

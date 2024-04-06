@@ -1,19 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayshot 1.3.0 -> 1.3.1
-Date: Sat, 06 Apr 2024 14:45:01 +0000
-Message-ID: <302017.c2041108573@nixpkgs.nixlore.dev>
-In-Reply-To: <302017@nixpkgs.nixlore.dev>
-References: <302017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilaway: unstable-2023-11-17 -> 0-unstable-2024-04-04
+Date: Sat, 06 Apr 2024 14:47:28 +0000
+Message-ID: <301990.c2041109092@nixpkgs.nixlore.dev>
+In-Reply-To: <301990@nixpkgs.nixlore.dev>
+References: <301990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302017#issuecomment-2041108573
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301990#issuecomment-2041109092
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302017` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- wayshot
+I'm not familiar with this 0 prefix. Is there an RFC on versioning that passed that I missed? Or some other new convention across nixpkgs?

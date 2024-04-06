@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Update package.nix
 Date: Sat, 06 Apr 2024 14:11:51 +0000
-Message-ID: <275672.c2041100778@nixpkgs.nixlore.dev>
+Message-ID: <275672.closed.1712412711@nixpkgs.nixlore.dev>
 In-Reply-To: <275672@nixpkgs.nixlore.dev>
 References: <275672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275672#issuecomment-2041100778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275672
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in #284659.
+Closed without merging.

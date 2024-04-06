@@ -1,15 +1,17 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luneta: init at 0.7.4
-Date: Sat, 06 Apr 2024 00:33:25 +0000
-Message-ID: <301615.c2040825568@nixpkgs.nixlore.dev>
-In-Reply-To: <301615@nixpkgs.nixlore.dev>
-References: <301615@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] Renaming "nix" to "nix language" when it refers to the language
+Date: Sat, 06 Apr 2024 00:35:06 +0000
+Message-ID: <301574.c2040826116@nixpkgs.nixlore.dev>
+In-Reply-To: <301574@nixpkgs.nixlore.dev>
+References: <301574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301615#issuecomment-2040825568
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301574#issuecomment-2040826116
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to build this, but unfortunately code.dlang.org is down right now. codemirror.dlang.org should be added to the mirrors list (fetchurl/mirrors.nix), which i'm going to open a PR for right now.
+Hi @aikooo7, there is no PR that lists places that need to be renamed. This is a tracking issue that any PRs that do rename can mention so we can keep track of the PRs in one place (and by proxy, how much progress was done on this issue).
+
+Feel free to open PRs and mention this issue! I'll be happy to review them :)

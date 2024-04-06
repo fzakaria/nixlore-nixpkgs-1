@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sketchybar-app-font: 2.0.12 -> 2.0.16, add meta.passthru.updateScript and include additional artifacts
-Date: Sat, 06 Apr 2024 12:14:08 +0000
-Message-ID: <297722.merged.1712405648@nixpkgs.nixlore.dev>
-In-Reply-To: <297722@nixpkgs.nixlore.dev>
-References: <297722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fishPlugin.fish-git-abbr: init at 0.2.1-unstable-2023-06-19
+Date: Sat, 06 Apr 2024 16:06:51 +0000
+Message-ID: <297873.c2041126972@nixpkgs.nixlore.dev>
+In-Reply-To: <297873@nixpkgs.nixlore.dev>
+References: <297873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297722
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297873#issuecomment-2041126972
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4b6381a32e6ca735148cd09b73bc335fcdf12aa.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3757

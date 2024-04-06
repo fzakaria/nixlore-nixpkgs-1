@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upbound: 0.26.0 -> 0.28.0
-Date: Sat, 06 Apr 2024 23:35:58 +0000
-Message-ID: <302217.patch.909948edb575@nixpkgs.nixlore.dev>
-In-Reply-To: <302217@nixpkgs.nixlore.dev>
-References: <302217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uboot: 2024.01 -> 2024.04
+Date: Sat, 06 Apr 2024 23:46:19 +0000
+Message-ID: <302138.c2041233954@nixpkgs.nixlore.dev>
+In-Reply-To: <302138@nixpkgs.nixlore.dev>
+References: <302138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302217/commits/909948edb5753b97648850896116827fae73a3de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302138#issuecomment-2041233954
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/upbound/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Reminder that all AArch64 and ARMv7 boards should be tried to be built, and success/failure compared to the parent commit (and upstream status). We might want to consider adding RISC-V to that checklist too. (Cross-compilation is fine and expected.)
 
-diff --git a/pkgs/development/tools/upbound/default.nix b/pkgs/development/tools/upbound/default.nix
-index ef01000065f8..92031aa6dddf 100644
---- a/pkgs/development/tools/upbound/default.nix
-+++ b/pkgs/development/tools/upbound/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "upbound";
--  version = "0.26.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "up";
-     rev = "v${version}";
--    sha256 = "sha256-xlPBz0FVG/bAUGH/RlguVG5rDcKMty7rX8Y+1VBbEpI=";
-+    sha256 = "sha256-74kmEjJTcFYRgbuH8hFPS+sadVWk7FkFE+MrapQw/lw=";
-   };
- 
--  vendorHash = "sha256-1NhcP/iEfEMtPSBP6wbTKi/fznoJ8HjaH88BPzVnf7w=";
-+  vendorHash = "sha256-hNEM8U+3T4biEqGoN2ClKLSgKlfT/eoUkQQGiTrR2vM=";
- 
-   subPackages = [ "cmd/docker-credential-up" "cmd/up" ];
- 
+Why those lower tier platforms too? Because they might expose different idiosyncrasies and changes that don't affect the other ecosystems, but require changes in our handling of mainline U-Boot.

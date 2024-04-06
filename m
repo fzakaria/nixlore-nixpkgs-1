@@ -1,15 +1,16 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive.pkgs.context: broken in various ways, includes non-free material
-Date: Sat, 06 Apr 2024 13:19:18 +0000
-Message-ID: <298355.closed.1712409558@nixpkgs.nixlore.dev>
-In-Reply-To: <298355@nixpkgs.nixlore.dev>
-References: <298355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: add and enable passkeys build option
+Date: Sat, 06 Apr 2024 14:50:31 +0000
+Message-ID: <298463.c2041109775@nixpkgs.nixlore.dev>
+In-Reply-To: <298463@nixpkgs.nixlore.dev>
+References: <298463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/298355
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298463#issuecomment-2041109775
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-23.11`:
+- #302121

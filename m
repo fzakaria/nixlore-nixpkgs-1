@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "abrushworkriot" <abrushworkriot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] cling: update to latest dev revision
-Date: Sat, 06 Apr 2024 13:45:19 +0000
-Message-ID: <284167.closed.1712411119@nixpkgs.nixlore.dev>
-In-Reply-To: <284167@nixpkgs.nixlore.dev>
-References: <284167@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ondsel
+Date: Sat, 06 Apr 2024 23:44:17 +0000
+Message-ID: <284524.c2041233596@nixpkgs.nixlore.dev>
+In-Reply-To: <284524@nixpkgs.nixlore.dev>
+References: <284524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284167
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284524#issuecomment-2041233596
+X-GitHub-Login: abrushworkriot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there a way I can test try this when I already have FreeCAD installed from nixpkgs?
+I launched your flake but it still starts my regular FreeCAD install. I can't figure out where's the binary for Ondsel version.
+I hope I don't have to uninstall my old version.
+
+Thanks for your work on this though.

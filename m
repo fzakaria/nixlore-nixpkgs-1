@@ -1,52 +1,85 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] samba,ldb: add meta.pkgConfigModules, passthru.tests.{pkg-config,version}
-Date: Sat, 06 Apr 2024 11:18:09 +0000
-Message-ID: <302070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] samba: add meta.pkgConfigModules, passthru.tests.{pkg-config,version}
+Date: Sat, 06 Apr 2024 11:18:10 +0000
+Message-ID: <302070.patch.e3466f56e1fe@nixpkgs.nixlore.dev>
+In-Reply-To: <302070@nixpkgs.nixlore.dev>
+References: <302070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302070/commits/e3466f56e1fe5121c8fb5cc1c6207f4a6b26c7a7
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-For samba and ldb packages:
-
-* Add tests.pkg-config and version checks
-* Add meta.pkgConfigModules
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/samba/4.x.nix | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302070
-base-commit: 7a4d4a55fc7f83054f7bf153cdc3297d36937abb
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 66a9bcc5c684..ad87ffaf536f 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -34,6 +34,7 @@
+ , python3Packages
+ , nixosTests
+ , libiconv
++, testers
+ 
+ , enableLDAP ? false, openldap
+ , enablePrinting ? false, cups
+@@ -59,12 +60,12 @@ let
+     inherit python;
+   };
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "samba";
+   version = "4.20.0";
+ 
+   src = fetchurl {
+-    url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
++    url = "mirror://samba/pub/samba/stable/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
+     hash = "sha256-AmclQlEKxuXQyRwMFNkKtObsOXxwnpUsbaOm4LTVpC8=";
+   };
+ 
+@@ -232,8 +233,15 @@ stdenv.mkDerivation rec {
+     lib.optionals (buildPackages.python3Packages.python != python3Packages.python)
+       [ buildPackages.python3Packages.python ];
+ 
+-  passthru = {
+-    tests.samba = nixosTests.samba;
++  passthru.tests = {
++    samba = nixosTests.samba;
++    pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++    version = testers.testVersion {
++      command = "${finalAttrs.finalPackage}/bin/smbd -V";
++      package = finalAttrs.finalPackage;
++    };
+   };
+ 
+   meta = with lib; {
+@@ -243,5 +251,20 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     broken = enableGlusterFS;
+     maintainers = with maintainers; [ aneeshusa ];
++    pkgConfigModules = [
++      "dcerpc_samr"
++      "dcerpc"
++      "ndr_krb5pac"
++      "ndr_nbt"
++      "ndr_standard"
++      "ndr"
++      "netapi"
++      "samba-credentials"
++      "samba-hostconfig"
++      "samba-util"
++      "samdb"
++      "smbclient"
++      "wbclient"
++    ];
+   };
+-}
++})

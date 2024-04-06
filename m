@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.aiolifx: 1.0.1 -> 1.0.2
-Date: Sat, 06 Apr 2024 18:31:50 +0000
-Message-ID: <302119.merged.1712428310@nixpkgs.nixlore.dev>
-In-Reply-To: <302119@nixpkgs.nixlore.dev>
-References: <302119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.yolink-api: 0.4.1 -> 0.4.2
+Date: Sat, 06 Apr 2024 18:32:25 +0000
+Message-ID: <302128.r1984598665@nixpkgs.nixlore.dev>
+In-Reply-To: <302128@nixpkgs.nixlore.dev>
+References: <302128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302128#pullrequestreview-1984598665
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dd072b68c5c146981b61634b58aa13a8f2d7ba2.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

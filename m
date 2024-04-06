@@ -1,118 +1,49 @@
-From: "sinavir" <sinavir@sinavir.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tandoor-recipes: 1.5.12 -> 1.5.16
-Date: Sat, 06 Apr 2024 15:14:16 +0000
-Message-ID: <302129.patch.0b854fe73926@nixpkgs.nixlore.dev>
-In-Reply-To: <302129@nixpkgs.nixlore.dev>
-References: <302129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prowler: 3.14.0 -> 3.15.0
+Date: Sat, 06 Apr 2024 15:19:50 +0000
+Message-ID: <302130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302129/commits/0b854fe73926b31f1f14c7d7bdffd6377887b7e7
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302130
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/tandoor-recipes/common.nix           |  6 +++---
- .../misc/tandoor-recipes/default.nix          | 19 ++++++++++++-------
- .../misc/tandoor-recipes/pytest-xdist.patch   | 12 ++++++++++++
- 3 files changed, 27 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/applications/misc/tandoor-recipes/pytest-xdist.patch
+Changelog: https://github.com/prowler-cloud/prowler/releases/tag/3.15.0
 
-diff --git a/pkgs/applications/misc/tandoor-recipes/common.nix b/pkgs/applications/misc/tandoor-recipes/common.nix
-index 8461ed816eb9..7b0c1f3897d4 100644
---- a/pkgs/applications/misc/tandoor-recipes/common.nix
-+++ b/pkgs/applications/misc/tandoor-recipes/common.nix
-@@ -1,15 +1,15 @@
- { lib, fetchFromGitHub }:
- rec {
--  version = "1.5.12";
-+  version = "1.5.16";
- 
-   src = fetchFromGitHub {
-     owner = "TandoorRecipes";
-     repo = "recipes";
-     rev = version;
--    hash = "sha256-5UslXRoiq9cipGCOiqpf+rv7OPTsW4qpVTjakNeg4ug=";
-+    hash = "sha256-A5cPO3uybTmAV8zWY90S9vtU/tLgbh1Iqhi+ty0RLhM=";
-   };
- 
--  yarnHash = "sha256-CresovsRh+dLHGnv49fCi/i66QXOS3SnzfFNvkVUfd8=";
-+  yarnHash = "sha256-OAgVaXWTVlKqIgDgKNT1MWN3dYzTqrAGgNAnXLDHE+I=";
- 
-   meta = with lib; {
-     homepage = "https://tandoor.dev/";
-diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
-index dc36156ff4a1..dbf5500494c4 100644
---- a/pkgs/applications/misc/tandoor-recipes/default.nix
-+++ b/pkgs/applications/misc/tandoor-recipes/default.nix
-@@ -32,15 +32,15 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
-   format = "other";
- 
-   patches = [
--    # Allow setting MEDIA_ROOT through environment variable
--    # https://github.com/TandoorRecipes/recipes/pull/2931
--    (fetchpatch {
--      url = "https://github.com/TandoorRecipes/recipes/commit/abf981792057481f1d5b7473eb1090b3901ef8fa.patch";
--      hash = "sha256-3AFf0K/BpVwPQ2NGLUsefj6HvW7ej3szd3WaxFoqMiQ=";
--    })
-+    ./pytest-xdist.patch # adapt pytest.ini the use $NIX_BUILD_CORES
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace pytest.ini --subst-var NIX_BUILD_CORES
-+  '';
-+
-   propagatedBuildInputs = with python.pkgs; [
-+    aiohttp
-     beautifulsoup4
-     bleach
-     bleach-allowlist
-@@ -50,7 +50,6 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
-     django-allauth
-     django-annoying
-     django-auth-ldap
--    django-autocomplete-light
-     django-cleanup
-     django-cors-headers
-     django-crispy-forms
-@@ -132,15 +131,21 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
-   '';
- 
-   nativeCheckInputs = with python.pkgs; [
-+    mock
-     pytestCheckHook
-+    pytest-asyncio
-+    pytest-cov
-     pytest-django
-     pytest-factoryboy
-+    pytest-html
-+    pytest-xdist
-   ];
- 
-   # flaky
-   disabledTests = [
-     "test_search_count"
-     "test_url_import_regex_replace"
-+    "test_delete"
-   ];
- 
-   passthru = {
-diff --git a/pkgs/applications/misc/tandoor-recipes/pytest-xdist.patch b/pkgs/applications/misc/tandoor-recipes/pytest-xdist.patch
-new file mode 100644
-index 000000000000..39b5acf00dea
---- /dev/null
-+++ b/pkgs/applications/misc/tandoor-recipes/pytest-xdist.patch
-@@ -0,0 +1,12 @@
-+diff --git a/pytest.ini b/pytest.ini
-+index a3d26ec4..8bdf12fb 100644
-+--- a/pytest.ini
-++++ b/pytest.ini
-+@@ -3,5 +3,5 @@ DJANGO_SETTINGS_MODULE = recipes.test_settings
-+ testpaths = cookbook/tests
-+ python_files = tests.py test_*.py *_tests.py
-+ # uncomment to run coverage reports
-+-addopts = -n auto --cov=. --cov-report=html:docs/reports/coverage --cov-report=xml:docs/reports/coverage/coverage.xml --junitxml=docs/reports/tests/pytest.xml --html=docs/reports/tests/tests.html
-++addopts = -n @NIX_BUILD_CORES@ --cov=. --cov-report=html:docs/reports/coverage --cov-report=xml:docs/reports/coverage/coverage.xml --junitxml=docs/reports/tests/pytest.xml --html=docs/reports/tests/tests.html
-+ # addopts = -n auto --junitxml=docs/reports/tests/pytest.xml --html=docs/reports/tests/tests.html
-+\ No newline at end of file
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302130
+base-commit: bd6ecaeaf1f2d7cfbada477d4537e02b1f66fc52

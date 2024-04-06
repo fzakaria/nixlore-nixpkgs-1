@@ -1,21 +1,17 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: onnxruntime
-Date: Sat, 06 Apr 2024 15:59:03 +0000
-Message-ID: <301949.c2041125006@nixpkgs.nixlore.dev>
-In-Reply-To: <301949@nixpkgs.nixlore.dev>
-References: <301949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland: 0.37.1 -> 0.38.1; hyprcursor: 0.1.5 -> 0.1.6; hyprlandPlugins.hy3: 0.36.0-unstable-2024-03-06 -> 0.38.0
+Date: Sat, 06 Apr 2024 16:06:33 +0000
+Message-ID: <301899.c2041126895@nixpkgs.nixlore.dev>
+In-Reply-To: <301899@nixpkgs.nixlore.dev>
+References: <301899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301949#issuecomment-2041125006
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301899#issuecomment-2041126895
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding tests, yes, we disabled them in CUDA builds because that limits the build to machines with nvidia cards. Good point about building the tests, that's unnecessary if they never get executed.
+@wineee 0.38.1 is out, can you update?
 
-As far as gtest goes, it used to be in `nativeCheckInputs`, conditional for python. I moved it to `nativeBuildInputs` because of the disabled check phase. But from the log you posted, it seems to me the original location was correct, but I'd also expect it to not be required after disabling `-Donnxruntime_BUILD_UNIT_TESTS=ON`. I will investigate this.
-
-AFAIK, `passhtru.tests` are indeed used for nixpkgs testing.
-
-As I mentioned on Matrix, I also observed some n>cores cpu spikes, but they were very brief, we're talking a second or two so I didn't pay much attention to it. I think someone else from the maintainers could help shed light on what's going on with that, I only helped to add CUDA support.
+EDIT: also I've just updated flake.lock in the hl repo, which includes a patch for hyprcursor which might fix https://github.com/NixOS/nixpkgs/issues/301892#issuecomment-2040964122.

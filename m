@@ -1,15 +1,15 @@
-From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proto: init at 0.32.2
-Date: Sat, 06 Apr 2024 01:10:01 +0000
-Message-ID: <301492.c2040839258@nixpkgs.nixlore.dev>
-In-Reply-To: <301492@nixpkgs.nixlore.dev>
-References: <301492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 13.6.0 -> 13.6.1
+Date: Sat, 06 Apr 2024 01:16:47 +0000
+Message-ID: <301530.merged.1712366207@nixpkgs.nixlore.dev>
+In-Reply-To: <301530@nixpkgs.nixlore.dev>
+References: <301530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301492#issuecomment-2040839258
-X-GitHub-Login: lolbinarycat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301530
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i am a bit confused with the name "proto", as it doesn't seem to have anything to do with prototyping or protocols.
+Merged into master as 11de2bc58b9c75c87a62b262f7089f1ac824ca99.

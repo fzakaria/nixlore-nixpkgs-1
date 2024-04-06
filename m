@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.76 -> 0.0.77
-Date: Sat, 06 Apr 2024 03:26:10 +0000
-Message-ID: <302000.patch.a78268a79c7e@nixpkgs.nixlore.dev>
-In-Reply-To: <302000@nixpkgs.nixlore.dev>
-References: <302000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitu: 0.11.0 -> 0.13.1
+Date: Sat, 06 Apr 2024 03:28:32 +0000
+Message-ID: <301951.c2040928547@nixpkgs.nixlore.dev>
+In-Reply-To: <301951@nixpkgs.nixlore.dev>
+References: <301951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302000/commits/a78268a79c7e3854831e0cb450c90f058265b13d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301951#issuecomment-2040928547
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+changelog since 0.11.0:
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index f9604c2ce166..0155a6026ae8 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -3,7 +3,7 @@ let
-   versions =
-     if stdenv.isLinux then {
-       stable = "0.0.47";
--      ptb = "0.0.76";
-+      ptb = "0.0.77";
-       canary = "0.0.326";
-       development = "0.0.16";
-     } else {
-@@ -21,7 +21,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-Gj6OLzkHrEQ2CeEQpICaAh1m13DpM2cpNVsebBJ0MVc=";
-+        hash = "sha256-MnvslSy6Ei81wBzLNSGxgO9OMH2AlQhz8VTrmRzMS5k=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+## [0.13.1] - 2024-04-04
+
+### 🐛 Bug Fixes
+
+- Handle EDITOR args, and better deal with absolute paths
+
+## [0.13.0] - 2024-04-04
+
+### 🚀 Features
+
+- Support sending keys on startup with a cli flag (-k)
+
+### 🐛 Bug Fixes
+
+- Prompt stash action instead of always "Stash index"
+- Edge cases and error handling for stashing worktree (#103)
+
+### 🎨 Styling
+
+- Improve menu layout and define new keybind display
+
+## [0.12.1] - 2024-04-01
+
+### 🐛 Bug Fixes
+
+- Resolve issue showing files with crlf
+
+## [0.12.0] - 2024-04-01
+
+### 🚀 Features
+
+- Set '--jobs' to 10 when running 'git fetch'
+- Run fetch, pull and push without blocking the ui
+- Implement 'rebase elsewhere', it prompts you where to rebase
+- Prompt for rev on reset soft/mixed/hard
+- Show multiple command outputs in popup
+
+### 🐛 Bug Fixes
+
+- Improve error-handling of external commands
+- Discarding staged files wouldn't work
+
+### 🎨 Styling
+
+- Change command popup to be more intuitive

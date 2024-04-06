@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] home-assistant: 2024.3.3 -> 2024.4.0
-Date: Sat, 06 Apr 2024 17:35:15 +0000
-Message-ID: <301957.merged.1712424915@nixpkgs.nixlore.dev>
-In-Reply-To: <301957@nixpkgs.nixlore.dev>
-References: <301957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.b2sdk: 1.33.0 -> 2.0.0
+Date: Sat, 06 Apr 2024 17:54:27 +0000
+Message-ID: <301896.c2041150853@nixpkgs.nixlore.dev>
+In-Reply-To: <301896@nixpkgs.nixlore.dev>
+References: <301896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301957
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301896#issuecomment-2041150853
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 011306aa1d3f219e834e1a396e455084edfbf6de.
+Result of `nixpkgs-review pr 301896` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- backblaze-b2
+- backblaze-b2.dist
+- deja-dup
+- duplicity
+- duplicity.dist
+- duply
+- python311Packages.b2sdk
+- python311Packages.b2sdk.dist
+- python312Packages.b2sdk
+- python312Packages.b2sdk.dist

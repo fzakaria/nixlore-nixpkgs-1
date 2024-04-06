@@ -1,19 +1,20 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vzic: init at 0-unstable-2024-06-04
-Date: Sat, 06 Apr 2024 11:04:12 +0000
-Message-ID: <299093.c2041049224@nixpkgs.nixlore.dev>
-In-Reply-To: <299093@nixpkgs.nixlore.dev>
-References: <299093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charm-freeze: init at 0.1.4
+Date: Sat, 06 Apr 2024 15:33:44 +0000
+Message-ID: <299189.r1984576410@nixpkgs.nixlore.dev>
+In-Reply-To: <299189@nixpkgs.nixlore.dev>
+References: <299189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299093#issuecomment-2041049224
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299189#pullrequestreview-1984576410
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Could you update to `0.1.6` which was out three days ago? Others lgtm
+(If you don't have time, I'd be okay with merging it. Also squash your commit if you decide to update in this PR.)
 
-- vzic
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

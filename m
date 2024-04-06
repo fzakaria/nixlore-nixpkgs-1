@@ -1,18 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sssd
-Date: Sat, 06 Apr 2024 10:06:58 +0000
-Message-ID: <302062.c2041037730@nixpkgs.nixlore.dev>
-In-Reply-To: <302062@nixpkgs.nixlore.dev>
-References: <302062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: fix wayland video encoding acceleration
+Date: Sat, 06 Apr 2024 10:14:11 +0000
+Message-ID: <302056.r1984474951@nixpkgs.nixlore.dev>
+In-Reply-To: <302056@nixpkgs.nixlore.dev>
+References: <302056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302062#issuecomment-2041037730
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302056#pullrequestreview-1984474951
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/samba-team/samba/compare/samba-4.19.5...samba-4.20.0
+Approved.
 
-Similar issues on Github:
-* https://github.com/SSSD/sssd/issues/4903
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

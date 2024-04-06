@@ -1,23 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: intel-undervolt
-Date: Sat, 06 Apr 2024 12:12:05 +0000
-Message-ID: <301938.c2041066006@nixpkgs.nixlore.dev>
-In-Reply-To: <301938@nixpkgs.nixlore.dev>
-References: <301938@nixpkgs.nixlore.dev>
+Subject: Re: Can't build anything from nixos-unstable if 'src' is a directory
+Date: Sat, 06 Apr 2024 12:21:52 +0000
+Message-ID: <302046.c2041068018@nixpkgs.nixlore.dev>
+In-Reply-To: <302046@nixpkgs.nixlore.dev>
+References: <302046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301938#issuecomment-2041066006
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302046#issuecomment-2041068018
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right.
-
-The rule of thumb should be that if this a binary that us supposed to be able to operate as standalone, then ideally you package it like it can.
-
-If this is a systemd service anyway, then making the configuration file in the systemd module is fine.
-
-Looking briefly at the readme, it has a non systemd mode apparently.
-
-My personal point of view is that working software is always better than perfect, so if you have something working that is not ideal, you can leave comments where things could be improved so someone can pick it up down the line.
+`glibc` probably slightly changed the syscalls it uses and now exposes some artifact of `nix` sandbox where seccomp filters are applied.

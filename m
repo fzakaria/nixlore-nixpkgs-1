@@ -1,16 +1,15 @@
-From: "id3v1669" <id3v1669@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayshot 1.3.0 -> 1.3.1
-Date: Sat, 06 Apr 2024 10:03:31 +0000
-Message-ID: <302017.c2041036742@nixpkgs.nixlore.dev>
-In-Reply-To: <302017@nixpkgs.nixlore.dev>
-References: <302017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.pyads: 3.3.9 -> 3.4.0
+Date: Sat, 06 Apr 2024 10:06:09 +0000
+Message-ID: <301784.merged.1712397969@nixpkgs.nixlore.dev>
+In-Reply-To: <301784@nixpkgs.nixlore.dev>
+References: <301784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302017#issuecomment-2041036742
-X-GitHub-Login: id3v1669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301784
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are disabled for now due to fail of `cargo test`, will be fixed after pr [#114](https://github.com/waycrate/wayshot/pull/114) gets approved.
-Issue: [#113](https://github.com/waycrate/wayshot/issues/113)
+Merged into master as aa2a46548f08c9236e1b9460eb2da4ed841b8f41.

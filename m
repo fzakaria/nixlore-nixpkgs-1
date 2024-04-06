@@ -1,47 +1,63 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gopass: 1.15.12 -> 1.15.13
-Date: Sat, 06 Apr 2024 18:26:47 +0000
-Message-ID: <302157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gopass: 1.15.12 -> 1.15.13
+Date: Sat, 06 Apr 2024 18:26:48 +0000
+Message-ID: <302157.patch.862a768223f7@nixpkgs.nixlore.dev>
+In-Reply-To: <302157@nixpkgs.nixlore.dev>
+References: <302157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302157/commits/862a768223f7535b881f4fbc2df8d543d7a4e343
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/gopasspw/gopass/compare/v1.15.12...v1.15.13
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/gopasspw/gopass/blob/v1.15.13/CHANGELOG.md
 ---
+ pkgs/tools/security/gopass/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix        | 4 +---
+ 2 files changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302157
-base-commit: 1cbfe78fa93ae34b79fba8fe158ddf2a6d18ddaf
+diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
+index 2b17f935d511..5cc6624b721d 100644
+--- a/pkgs/tools/security/gopass/default.nix
++++ b/pkgs/tools/security/gopass/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildGoModule rec {
+   pname = "gopass";
+-  version = "1.15.12";
++  version = "1.15.13";
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
+ 
+@@ -21,10 +21,10 @@ buildGoModule rec {
+     owner = "gopasspw";
+     repo = "gopass";
+     rev = "v${version}";
+-    hash = "sha256-sg3I/h0mkkWmK4GD1yoX14gM2oqwRjMXpX3KULHFJsg=";
++    hash = "sha256-FoDb4+9x8waLWBk4d0TclpReu60vzNGE+8GQmKMmcMQ=";
+   };
+ 
+-  vendorHash = "sha256-jbwtxOfBL/5aXdWcsXZ5HQi83Oy00SSnLcvuWeCPBug=";
++  vendorHash = "sha256-Om4ne8oyZBr6a4dgBIvd0NZaDwmmC68pg8D+1UApzLw=";
+ 
+   subPackages = [ "." ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 342c69af822c..0b81d13c923a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4015,9 +4015,7 @@ with pkgs;
+ 
+   go-audit = callPackage ../tools/system/go-audit { };
+ 
+-  gopass = callPackage ../tools/security/gopass {
+-    buildGoModule = buildGo122Module;
+-  };
++  gopass = callPackage ../tools/security/gopass { };
+ 
+   gopass-hibp = callPackage ../tools/security/gopass/hibp.nix {
+     buildGoModule = buildGo122Module;

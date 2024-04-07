@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plantuml-server: 1.2024.3 -> 1.2024.4
-Date: Sun, 07 Apr 2024 01:49:47 +0000
-Message-ID: <302236.patch.e92b46589241@nixpkgs.nixlore.dev>
-In-Reply-To: <302236@nixpkgs.nixlore.dev>
-References: <302236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radare2: fix on Darwin after update in #301660 (thanks @reckenrode)
+Date: Sun, 07 Apr 2024 01:55:27 +0000
+Message-ID: <302111.rc1554795582@nixpkgs.nixlore.dev>
+In-Reply-To: <302111.rc1554713808@nixpkgs.nixlore.dev>
+References: <302111@nixpkgs.nixlore.dev> <302111.rc1554713808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302236/commits/e92b46589241991fb06ddfb1820363bc52a8293a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302111#discussion_r1554795582
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/plantuml-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+> @@ -79,6 +79,12 @@ stdenv.mkDerivation rec {
+>     "-Dr2_gittap=${version}"
+>    ];
+>  
+> +  # TODO: remove when upstream fixes the issue
+> +  # https://github.com/radareorg/radare2/issues/22793
+> +  NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
+> +     "-DTHREAD_CONVERT_THREAD_STATE_TO_SELF=1"
+> +  ];
 
-diff --git a/pkgs/tools/misc/plantuml-server/default.nix b/pkgs/tools/misc/plantuml-server/default.nix
-index e0fa8b00db56..7335944ff423 100644
---- a/pkgs/tools/misc/plantuml-server/default.nix
-+++ b/pkgs/tools/misc/plantuml-server/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchurl, nixosTests }:
- 
- let
--  version = "1.2024.3";
-+  version = "1.2024.4";
- in
- stdenv.mkDerivation rec {
-   pname = "plantuml-server";
-   inherit version;
-   src = fetchurl {
-     url = "https://github.com/plantuml/plantuml-server/releases/download/v${version}/plantuml-v${version}.war";
--    sha256 = "sha256-tuRtQl6tbjrgew6s6OV4EeY+GUo3DPVJJyuoD2vfnoo=";
-+    sha256 = "sha256-7m0MOP6AN7V7mlrVfwxGy1AfCQx2ufp5GU2WQoSTIBc=";
-   };
- 
-   dontUnpack = true;
+Yeah I am too used to the old days style, sorry.

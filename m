@@ -1,17 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supermodel: init at 0-unstable-2024-04-05
-Date: Sun, 07 Apr 2024 21:18:53 +0000
-Message-ID: <302417.c2041612505@nixpkgs.nixlore.dev>
-In-Reply-To: <302417@nixpkgs.nixlore.dev>
-References: <302417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
+Date: Sun, 07 Apr 2024 21:19:07 +0000
+Message-ID: <302300.c2041612555@nixpkgs.nixlore.dev>
+In-Reply-To: <302300@nixpkgs.nixlore.dev>
+References: <302300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302417#issuecomment-2041612505
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#issuecomment-2041612555
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Something to take upstream?
+> Taking a look.
 
-Might be. The project seems to be actively maintained. I'll put some usage guidelines into `meta.longDescription` and see if we can get some more configurability upstream.
+Have a fix locally now, but I'm too tired now to push, will try to get to it tomorrow.

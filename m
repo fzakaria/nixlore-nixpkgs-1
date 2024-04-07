@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: r-igraph 2.0.1
-Date: Fri, 05 Apr 2024 02:41:31 +0000
-Message-ID: <286406.closed.1712284891@nixpkgs.nixlore.dev>
-In-Reply-To: <286406@nixpkgs.nixlore.dev>
-References: <286406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Bump all* JDK packages
+Date: Sun, 07 Apr 2024 07:27:12 +0000
+Message-ID: <286267.c2041349433@nixpkgs.nixlore.dev>
+In-Reply-To: <286267@nixpkgs.nixlore.dev>
+References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286406
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267#issuecomment-2041349433
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hey @Infinidoge , sorry for the ping. Just wanted to ask whether you are still working on this?

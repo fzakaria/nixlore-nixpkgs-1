@@ -1,28 +1,25 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vmTools: misc debian tool improvements
-Date: Fri, 05 Apr 2024 18:06:14 +0000
-Message-ID: <264147.r1983807515@nixpkgs.nixlore.dev>
-In-Reply-To: <264147@nixpkgs.nixlore.dev>
-References: <264147@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 18:44:29 +0000
+Message-ID: <264147.rc1555028485@nixpkgs.nixlore.dev>
+In-Reply-To: <264147.rc1554060519@nixpkgs.nixlore.dev>
+References: <264147@nixpkgs.nixlore.dev> <264147.rc1554060519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264147#pullrequestreview-1983807515
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264147#discussion_r1555028485
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> @@ -72,8 +72,8 @@ rec {
+>  
+>      for o in $(cat /proc/cmdline); do
+>        case $o in
+> -        mountDisk=1)
+> -          mountDisk=1
+> +        mountDisk=*)
+> +          mountDisk=''${mountDisk#mountDisk=}
 
-I ran this and found it all worked.
-
-```
-$ nix-build --expr 'let pkgs = import ./. { }; in pkgs.callPackage ({ vmTools, ... }:
-let distro = vmTools.debDistros.ubuntu2004x86_64; in
-vmTools.makeImageFromDebDist {
-  inherit (distro) name fullName urlPrefix packagesLists;
-  packages = distro.packages ++ ["systemd" "zsh" "vim"];
-}) { }'
-```
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+They escape the `${` so it's not interpreted as an antiquotation by Nix. Yes, the syntax is awful :D

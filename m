@@ -1,15 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.craft-grammar: 1.1.2 -> 1.2.0
-Date: Sun, 07 Apr 2024 14:54:11 +0000
-Message-ID: <301980.merged.1712501651@nixpkgs.nixlore.dev>
-In-Reply-To: <301980@nixpkgs.nixlore.dev>
-References: <301980@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: otel-desktop-viewer
+Date: Sun, 07 Apr 2024 14:59:24 +0000
+Message-ID: <301925.c2041497575@nixpkgs.nixlore.dev>
+In-Reply-To: <301925@nixpkgs.nixlore.dev>
+References: <301925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301980
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301925#issuecomment-2041497575
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 221db1d4348eca99c67237fa0992d3037f372e5b.
+Hi @seh,
+
+It seems the error comes from the Go module `github.com/shoenig/go-m1cpu` used by otel-desktop-viewer which is using the version `0.1.4`. I think the version `0.1.5` or higher will solve this issue.
+
+Sadly I don't have any MacOS device to debug this. You can try to clone the repository, update the module and apply the patch in the derivation.

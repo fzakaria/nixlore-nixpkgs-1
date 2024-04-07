@@ -1,49 +1,38 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] home-assistant-custom-components: add a bunch of stuff
-Date: Sun, 07 Apr 2024 06:32:46 +0000
-Message-ID: <302272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] home-assistant-custom-components.moonraker: 1.1.1 -> 1.2.0
+Date: Sun, 07 Apr 2024 06:32:47 +0000
+Message-ID: <302272.patch.756d7316c700@nixpkgs.nixlore.dev>
+In-Reply-To: <302272@nixpkgs.nixlore.dev>
+References: <302272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302272/commits/756d7316c700660731caff77c73a2100f1dd37d2
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-An update + some new components for stuff that I use, now that I'm finally migrating my HASS setup to nixpkgs components instead of HACS.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../home-assistant/custom-components/moonraker/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302272
-base-commit: 976d3044227edfbb7912afd7dc5095b5e2c936e3
+diff --git a/pkgs/servers/home-assistant/custom-components/moonraker/default.nix b/pkgs/servers/home-assistant/custom-components/moonraker/default.nix
+index 660847ddd2e3..efe0654d01cb 100644
+--- a/pkgs/servers/home-assistant/custom-components/moonraker/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/moonraker/default.nix
+@@ -7,13 +7,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "marcolivierarsenault";
+   domain = "moonraker";
+-  version = "1.1.1";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "marcolivierarsenault";
+     repo = "moonraker-home-assistant";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-jxMi4hmSVBU9ztoHxFINoJo8klirfo6j7gWty7FXFkQ=";
++    hash = "sha256-oFHV9+5byWCOUxUhOvGHNilCZaoOp2xxb33nF8+CYjE=";
+   };
+ 
+   propagatedBuildInputs = [

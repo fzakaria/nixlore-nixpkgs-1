@@ -1,47 +1,33 @@
-From: "John Chadwick" <john@jchw.io>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _86Box: 4.1 -> 4.1.1
-Date: Sun, 07 Apr 2024 02:58:42 +0000
-Message-ID: <302256.patch.b17d1291408e@nixpkgs.nixlore.dev>
-In-Reply-To: <302256@nixpkgs.nixlore.dev>
-References: <302256@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] kdePackages.angelfish: move corrosion to nativeBuildInputs
+Date: Sun, 07 Apr 2024 02:58:43 +0000
+Message-ID: <302255.patch.1be87b820ab8@nixpkgs.nixlore.dev>
+In-Reply-To: <302255@nixpkgs.nixlore.dev>
+References: <302255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302256/commits/b17d1291408e093831c7e47d85cf0118b445ff6c
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302255/commits/1be87b820ab81eb54a5b82bb874ecce51a53056a
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/86box/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/kde/gear/angelfish/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/emulators/86box/default.nix b/pkgs/applications/emulators/86box/default.nix
-index e509bd9bff9e..1e9b887d2d6a 100644
---- a/pkgs/applications/emulators/86box/default.nix
-+++ b/pkgs/applications/emulators/86box/default.nix
-@@ -29,13 +29,13 @@
+diff --git a/pkgs/kde/gear/angelfish/default.nix b/pkgs/kde/gear/angelfish/default.nix
+index 2a5f3fed9b3f..a682d3589540 100644
+--- a/pkgs/kde/gear/angelfish/default.nix
++++ b/pkgs/kde/gear/angelfish/default.nix
+@@ -25,8 +25,9 @@ mkKdeDerivation rec {
+   extraNativeBuildInputs = [
+     rustPlatform.cargoSetupHook
+     cargo
++    corrosion
+     rustc
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "86Box";
--  version = "4.1";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "86Box";
-     repo = "86Box";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-JYOJFXiUTLRs6AEMYNx88PwcVw13ChQzV1ZE5OtX6Ds=";
-+    hash = "sha256-ioE0EVIXv/biXXvLqwhmtZ/RJM0nLqcE+i+CU+WXBY4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
-       owner = "86Box";
-       repo = "roms";
-       rev = "v${finalAttrs.version}";
--      hash = "sha256-1HtoizO0QIGNjQTW0clzRp40h1ulw55+iTYz12UJSms=";
-+      hash = "sha256-58nNTOLund/KeDlNwzwwihjFVigs/P0K8SN07zExE2c=";
-     };
-   };
- 
+-  extraBuildInputs = [corrosion qtsvg qtwebengine qcoro];
++  extraBuildInputs = [qtsvg qtwebengine qcoro];
+ }

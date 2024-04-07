@@ -1,17 +1,27 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "vpochapuis" <vpochapuis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprland: 0.37.1 -> 0.38.1; hyprcursor: 0.1.5 -> 0.1.6; hyprlandPlugins.hy3: 0.36.0-unstable-2024-03-06 -> 0.38.0
-Date: Sun, 07 Apr 2024 08:00:51 +0000
-Message-ID: <301899.r1984872960@nixpkgs.nixlore.dev>
-In-Reply-To: <301899@nixpkgs.nixlore.dev>
-References: <301899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldproxy: init at 0.31.4
+Date: Sun, 07 Apr 2024 08:50:58 +0000
+Message-ID: <301890.rc1554850272@nixpkgs.nixlore.dev>
+In-Reply-To: <301890.rc1554813195@nixpkgs.nixlore.dev>
+References: <301890@nixpkgs.nixlore.dev> <301890.rc1554813195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301899#pullrequestreview-1984872960
-X-GitHub-Login: aacebedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301890#discussion_r1554850272
+X-GitHub-Login: vpochapuis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ld/ldproxy/package.nix b/pkgs/by-name/ld/ldproxy/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs = [
+> +    udev
+> +  ];
 
-Reviewed-by: aacebedo <aacebedo@users.noreply.github.com>
+Potentially fixed in 0cd4466c2521dbdc3f6d6da63416985877e4c403

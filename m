@@ -1,35 +1,15 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hunspellDicts.nl_NL: correct license
-Date: Sun, 07 Apr 2024 09:44:54 +0000
-Message-ID: <302301.patch.d774116c85b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hunspellDicts.nl_NL: correct license
+Date: Sun, 07 Apr 2024 09:46:35 +0000
+Message-ID: <302301.c2041398122@nixpkgs.nixlore.dev>
 In-Reply-To: <302301@nixpkgs.nixlore.dev>
 References: <302301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302301/commits/d774116c85b1330b2bf9e812cfca7741c0807e08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302301#issuecomment-2041398122
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous authors were incorrect: It's just BY, not BY-NC; CC-BY-3.0 is free.
-
-I opted to use the in-line comment syntax to denote a dual-license. See
-https://github.com/NixOS/nixpkgs/issues/283706 for more information.
----
- pkgs/development/libraries/hunspell/dictionaries.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-index d62f672f0660..3f6127502d68 100644
---- a/pkgs/development/libraries/hunspell/dictionaries.nix
-+++ b/pkgs/development/libraries/hunspell/dictionaries.nix
-@@ -807,7 +807,7 @@ rec {
-     meta = with lib; {
-       description = "Hunspell dictionary for Dutch (Netherlands) from OpenTaal";
-       homepage = "https://www.opentaal.org/";
--      license = with licenses; [ bsd3 ]; # and/or cc-by-nc-30
-+      license = with licenses; [ bsd3 /* or */ cc-by-30 ];
-       maintainers = with maintainers; [ artturin ];
-     };
-   };
+https://github.com/OpenTaal/opentaal-hunspell?tab=License-1-ov-file#readme

@@ -1,17 +1,17 @@
-From: "anatawa12" <anatawa12@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: 1.5.2 -> 1.8.0
-Date: Sun, 07 Apr 2024 11:28:01 +0000
-Message-ID: <302297.c2041437193@nixpkgs.nixlore.dev>
-In-Reply-To: <302297@nixpkgs.nixlore.dev>
-References: <302297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.0 -> 1.1.2
+Date: Sun, 07 Apr 2024 11:28:11 +0000
+Message-ID: <302287.r1985058929@nixpkgs.nixlore.dev>
+In-Reply-To: <302287@nixpkgs.nixlore.dev>
+References: <302287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302297#issuecomment-2041437193
-X-GitHub-Login: anatawa12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302287#pullrequestreview-1985058929
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nixpkgs already has a solution for that, [nixpkgs-update](https://ryantm.github.io/nixpkgs-update/).
+Approved.
 
-Thank you. I'll try it
+Reviewed-by: thilobillerbeck <thilobillerbeck@users.noreply.github.com>

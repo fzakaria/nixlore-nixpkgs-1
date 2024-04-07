@@ -1,19 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unknown Display 31" detected in latest kernel+wayland+nvidia
-Date: Sun, 07 Apr 2024 17:44:39 +0000
-Message-ID: <302059.c2041542320@nixpkgs.nixlore.dev>
-In-Reply-To: <302059@nixpkgs.nixlore.dev>
-References: <302059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] local-ai: better defaults and smaller closure size
+Date: Sun, 07 Apr 2024 17:44:49 +0000
+Message-ID: <302350.rc1555018139@nixpkgs.nixlore.dev>
+In-Reply-To: <302350.patch.28358e396b6c@nixpkgs.nixlore.dev>
+References: <302350@nixpkgs.nixlore.dev> <302350.patch.28358e396b6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302059#issuecomment-2041542320
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302350#discussion_r1555018139
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# `rpmfusion` patches
+> diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
+> @@ -468,7 +475,7 @@ let
+>      postFixup = ''
+>        wrapProgram $out/bin/${pname} \
+>      '' + lib.optionalString with_cublas ''
+> -      --prefix LD_LIBRARY_PATH : "${cudaPackages.libcublas}/lib:${cudaPackages.cuda_cudart}/lib:/run/opengl-driver/lib" \
+> +      --prefix LD_LIBRARY_PATH : "${lib.getLib libcublas}/lib:${cuda_cudart}/lib:/run/opengl-driver/lib" \
 
-The `simpledrm` patches were introduced in this commit https://github.com/rpmfusion/nvidia-kmod/commit/e25ab844f79ee70ff728dd45d12415c5d08ec1e6 and went away in this commit https://github.com/rpmfusion/nvidia-kmod/commit/6fb7291de11fde50a63480095992fd6a9c68af8f.
-
-I don't see any reasoning or rationale for either their addition or their removal. Unfortunate!
+- `"${addDriverRunpath.driverLink}/lib"` instead of `/run/...` (in case we change the path in future)
+- Since the entire line is modified, you could replace this with `lib.makeLibraryPath`

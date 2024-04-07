@@ -1,17 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supermodel: init at 0-unstable-2024-04-05
-Date: Sun, 07 Apr 2024 22:27:44 +0000
-Message-ID: <302417.r1985263250@nixpkgs.nixlore.dev>
-In-Reply-To: <302417@nixpkgs.nixlore.dev>
-References: <302417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.typeguard: 4.1.5 -> 4.2.1
+Date: Sun, 07 Apr 2024 22:42:17 +0000
+Message-ID: <302399.c2041632096@nixpkgs.nixlore.dev>
+In-Reply-To: <302399@nixpkgs.nixlore.dev>
+References: <302399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302417#pullrequestreview-1985263250
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302399#issuecomment-2041632096
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Duplicate of #300464.

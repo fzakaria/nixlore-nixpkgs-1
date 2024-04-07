@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] coreutils: 9.4 -> 9.5
-Date: Sun, 07 Apr 2024 14:39:45 +0000
-Message-ID: <299945.merged.1712500785@nixpkgs.nixlore.dev>
-In-Reply-To: <299945@nixpkgs.nixlore.dev>
-References: <299945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evdi: 1.14.1-unstable-2024-01-30 -> 1.14.4
+Date: Sun, 07 Apr 2024 15:08:10 +0000
+Message-ID: <299660.rc1554993767@nixpkgs.nixlore.dev>
+In-Reply-To: <299660.patch.596cd1416e86@nixpkgs.nixlore.dev>
+References: <299660@nixpkgs.nixlore.dev> <299660.patch.596cd1416e86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299945
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299660#discussion_r1554993767
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cea802fc743e22cb17f515618da2c3c046aba416.
+> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+> @@ -11,15 +11,15 @@ let
+>      pybind11
+>    ]);
+>  in
+> -stdenv.mkDerivation (finalAttrs: {
+> +stdenv.mkDerivation (finalAttrs: rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```
+
+I think we should avoid using finalAttrs and rec together.

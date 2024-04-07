@@ -1,71 +1,33 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python-qt: clean
-Date: Sun, 07 Apr 2024 14:17:40 +0000
-Message-ID: <302361.patch.d338ea838216@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python-qt: switch to libsForQt5.callPackage
+Date: Sun, 07 Apr 2024 14:17:41 +0000
+Message-ID: <302361.patch.7246b5035cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <302361@nixpkgs.nixlore.dev>
 References: <302361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302361/commits/d338ea8382164334ce48d41a7f36e7bee0cd1ad4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302361/commits/7246b5035cfabc26b9fa7fb9eaad94527457311a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/python-qt/default.nix           | 24 ++++++++++++++-----
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/python-qt/default.nix b/pkgs/development/libraries/python-qt/default.nix
-index 7b48739a8189..34af8281ba81 100644
---- a/pkgs/development/libraries/python-qt/default.nix
-+++ b/pkgs/development/libraries/python-qt/default.nix
-@@ -1,6 +1,14 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, python3, qmake,
--  qtwebengine, qtxmlpatterns,
--  qttools, unzip }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  python3,
-+  qmake,
-+  qtwebengine,
-+  qtxmlpatterns,
-+  qttools,
-+}:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8b7405dad54e..dd13393cf3f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24095,9 +24095,7 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "python-qt";
-@@ -14,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
+   pylode = callPackage ../misc/pylode { };
  
-   patches = [
-+    # fix a -Werror=format-security. was merged upstream, so can be removed on next release.
-     (fetchpatch {
-       name = "fix-format-security.patch";
-       url = "https://github.com/MeVisLab/pythonqt/pull/197/commits/c35d1efd00b83e0ebd826d7ed8454f3684ddffff.patch";
-@@ -21,7 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
+-  python-qt = callPackage ../development/libraries/python-qt {
+-    inherit (qt5) qmake qttools qtwebengine qtxmlpatterns;
+-  };
++  python-qt = libsForQt5.callPackage ../development/libraries/python-qt { };
  
--  nativeBuildInputs = [ qmake qtwebengine qtxmlpatterns qttools unzip ];
-+  nativeBuildInputs = [
-+    qmake
-+    qttools
-+    qtxmlpatterns
-+    qtwebengine
-+  ];
+   pyotherside = libsForQt5.callPackage ../development/libraries/pyotherside { };
  
-   buildInputs = [ python3 ];
- 
-@@ -32,8 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontWrapQtApps = true;
- 
--  unpackCmd = "unzip $src";
--
-   installPhase = ''
-     mkdir -p $out/include/PythonQt
-     cp -r ./lib $out

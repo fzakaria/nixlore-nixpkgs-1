@@ -1,55 +1,50 @@
-From: "DADA30000" <DADA30000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sound suddenly disappears (maybe kernel driver bug?)
-Date: Sun, 07 Apr 2024 10:48:52 +0000
-Message-ID: <302310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.pysnmp-lextudio: 6.0.11 -> 6.1.2
+Date: Sun, 07 Apr 2024 10:51:17 +0000
+Message-ID: <302311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302310
-X-GitHub-Login: DADA30000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302311
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I have an issue, where sound can just suddenly disappear, and when I try to kill pipewire process, it just hangs in D state (uninterruptible sleep), mostly it happens in osu!lazer, but it can also happen randomly sometimes, there wasn't such issue when I was on arch, so I thought I need to report it here before reporting it to kernel bugtracker.
-Also tried reporting on pipewire gitlab: https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/3926
-Oh and also I get this in dmesg when I kill pipewire: `[  225.681143] usb 4-3: timeout: still 1 active urbs on EP #2`
-And this was happening on both LTS and latest kernel
+https://github.com/lextudio/pysnmp/blob/refs/tags/v6.1.2/CHANGES.txt
+https://github.com/lextudio/pysmi/blob/v1.4.3/CHANGES.rst
 
-### Steps To Reproduce
-Easiest way to reproduce the behavior:
-1. Download 20-30 or more beatmaps in osu!lazer
-2. Go into beatmap selection screen
-3. No sound
+## Description of changes
 
-### Expected behavior
-Sound should not disappear
+## Things done
 
-### Additional context
-Any other information can be found in that pipewire issue
-
-### Metadata
-
-
-```console
-
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.3, NixOS, 24.05 (Uakari), 24.05.20240403.fd281bd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/store/n2g5cqwv8qf5p6vjxny6pg3blbdij12k-source`
- 
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/302310
+GitHub: https://github.com/NixOS/nixpkgs/pull/302311
+base-commit: 509577b789ace4002c516ceef38e0aabd88651be

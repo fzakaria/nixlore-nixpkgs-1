@@ -1,15 +1,15 @@
-From: "Eggflaw" <Eggflaw@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luau-lsp: init at 1.28.1
-Date: Sun, 07 Apr 2024 08:05:41 +0000
-Message-ID: <297426.c2041359683@nixpkgs.nixlore.dev>
-In-Reply-To: <297426@nixpkgs.nixlore.dev>
-References: <297426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/check-meta: Make `checkValidity` only check validity
+Date: Sun, 07 Apr 2024 10:49:50 +0000
+Message-ID: <297353.merged.1712486990@nixpkgs.nixlore.dev>
+In-Reply-To: <297353@nixpkgs.nixlore.dev>
+References: <297353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297426#issuecomment-2041359683
-X-GitHub-Login: Eggflaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297353
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some debugging, it turns out I don't have to add the line `mkdir build && cd build`. That was also causing the could not load cache cmake error when `dontUseCmakeConfigure` is false
+Merged into master as 509577b789ace4002c516ceef38e0aabd88651be.

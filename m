@@ -1,15 +1,15 @@
-From: "mxmlnkn" <mxmlnkn@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ratarmount: 0.14.1 -> 0.14.2
-Date: Sun, 07 Apr 2024 10:04:11 +0000
-Message-ID: <302250.c2041403215@nixpkgs.nixlore.dev>
-In-Reply-To: <302250@nixpkgs.nixlore.dev>
-References: <302250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: add setuptools to python deps to fix build
+Date: Sun, 07 Apr 2024 10:05:34 +0000
+Message-ID: <302090.c2041403807@nixpkgs.nixlore.dev>
+In-Reply-To: <302090@nixpkgs.nixlore.dev>
+References: <302090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302250#issuecomment-2041403215
-X-GitHub-Login: mxmlnkn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302090#issuecomment-2041403807
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are there two PRs for the same thing? #302290 and #302250
+Thanks, but this has already been proposed in a slightly different version. See: https://github.com/NixOS/nixpkgs/pull/301741

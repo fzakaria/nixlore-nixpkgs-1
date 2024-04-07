@@ -1,22 +1,17 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodejs: fix sandboxed build on darwin
-Date: Wed, 27 Mar 2024 11:10:18 +0000
-Message-ID: <262124.rc1540904805@nixpkgs.nixlore.dev>
-In-Reply-To: <262124.rc1539233089@nixpkgs.nixlore.dev>
-References: <262124@nixpkgs.nixlore.dev> <262124.rc1539233089@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_openmodelica_1.18.0_=E2=86=92_1.21.2?=
+Date: Sun, 07 Apr 2024 08:16:16 +0000
+Message-ID: <262245.c2041362952@nixpkgs.nixlore.dev>
+In-Reply-To: <262245@nixpkgs.nixlore.dev>
+References: <262245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262124#discussion_r1540904805
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262245#issuecomment-2041362952
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/gyp-patches.nix b/pkgs/development/web/nodejs/gyp-patches.nix
-> @@ -0,0 +1,21 @@
-> +{ fetchpatch }:
-> +let
-> +  name = "darwin-sandbox.patch";
-> +  url = "https://github.com/nodejs/gyp-next/pull/216.patch";
-
-I don’t think GitHub would keep this commit for a long time if I force push to the Node.js PR branch (e.g. to rebase it), so I’d rather wait for PR to be merged (so we can use PR patch URL), or bundle the patch in Nixpkgs PR.
+Looks like @balodja one of the maintainers [updated](https://github.com/NixOS/nixpkgs/commit/72d4a1f13d5e078b2779f2f5ebd71ffdedc82458) it way back in 2021.
+It has since not been maintained and the latest version as of 7th April 2024 is 1.22.3.
+I can have a PR ready but I am hesitant since I have no knowledge on what the [dependencies for the library](https://github.com/NixOS/nixpkgs/blob/ff0dbd94265ac470dda06a657d5fe49de93b4599/pkgs/applications/science/misc/openmodelica/omlibrary/src-libs.nix) are and which versions are required.

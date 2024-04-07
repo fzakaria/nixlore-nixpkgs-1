@@ -1,99 +1,105 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefoxpwa : No such file or directory (os error 2)
-Date: Sun, 07 Apr 2024 21:25:48 +0000
-Message-ID: <302431@nixpkgs.nixlore.dev>
+Subject: [23.11] kernel: zfs broken on non-x86_64
+Date: Sun, 07 Apr 2024 21:28:09 +0000
+Message-ID: <302432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302431
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302432
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After installing firefoxpwa and installing one PWA, when I try to launch it, I get this error : `No such file or directory (os error 2)`
+As of e38d7cb66ea4f7a0eb6681920615dfcc30fc2920 `pkgs.zfs.latestCompatibleLinuxPackages` on 23.11 is broken on aarch64.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install firefoxpwa this way in /etc/nixos/configuration.nix :
+I believe this is because https://github.com/NixOS/nixpkgs/pull/301641 bumps the required version to 6.6, but the constraint in `zfs/stable.nix` is `<6.2`:
+
+https://github.com/NixOS/nixpkgs/blob/e38d7cb66ea4f7a0eb6681920615dfcc30fc2920/pkgs/os-specific/linux/zfs/stable.nix#L18-L23
+
+Maintainers are [aware of it](https://github.com/NixOS/nixpkgs/pull/301641#discussion_r1555089520), registering the issue here for visibility.
+
+log output
 ```
-{ config, pkgs, lib, inputs, ... }:
+[motiejus@fwminex:~/code/config]$ nom build .#nixosConfigurations.fra1-a.config.system.build.toplevel
+Using saved setting for 'extra-experimental-features = nix-command flakes' from ~/.local/share/nix/trusted-settings.json.
+Using saved setting for 'trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=' from ~/.local/share/nix/trusted-settings.json.
+Using saved setting for 'trusted-substituters = https://cache.nixos.org/' from ~/.local/share/nix/trusted-settings.json.
+error:
+       … while calling the 'derivationStrict' builtin
 
-{
-  environment.systemPackages = with pkgs; [
-    inputs.nixpkgs_unstable.legacyPackages."${pkgs.system}".firefoxpwa
-  ];
-  programs.firefox = {
-    enable = true;
-    package = pkgs.firefox;
-    nativeMessagingHosts.packages = with pkgs; [
-      browserpass
-      inputs.nixpkgs_unstable.legacyPackages."${pkgs.system}".firefoxpwa
-    ];
-  };
-```
-2. Install firefox extension https://addons.mozilla.org/fr/firefox/addon/pwas-for-firefox/
-3. be sure this folder exists : ~/.local/share/icons/hicolor/ to solve this issue : https://github.com/NixOS/nixpkgs/issues/301194
-4. Install a PWA
-5. Launch the PWA
-6. Get the following error : `No such file or directory (os error 2)`
+         at /builtin/derivation.nix:9:12: (source not available)
 
-### Expected behavior
-The PWA should launch
+       … while evaluating derivation 'nixos-system-fra1-a-23.11.20240406.e38d7cb'
+         whose name attribute is located at /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/pkgs/stdenv/generic/make-derivation.nix:348:7
 
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/464782/b5f29a22-71ba-4f53-b9e2-8d6108b10b3a)
+       … while evaluating attribute 'buildCommand' of derivation 'nixos-system-fra1-a-23.11.20240406.e38d7cb'
 
-### Additional context
-flake.nix file : 
-```
-{
-  description = "Thatoo's flake";
+         at /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/nixos/modules/system/activation/top-level.nix:53:5:
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.11";
-    nixpkgs_unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-  };
+           52|     passAsFile = [ "extraDependencies" ];
+           53|     buildCommand = systemBuilder;
+             |     ^
+           54|
 
-  outputs = inputs@{ self, nixpkgs, ... }: {
+       (stack trace truncated; use '--show-trace' to show the full trace)
 
-    nixosConfigurations.default = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = { inherit inputs; };
-      modules = [
-        ./configuration.nix
-      ];
-    };
-  };
-}
-```
+       error: Package ‘zfs-kernel-2.2.3-6.6.25’ in /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/pkgs/os-specific/linux/zfs/generic.nix:213 is marked as broken, refusing to evaluate.
 
+       a) To temporarily allow broken packages, you can use an environment variable
+          for a single invocation of the nix tools.
 
-### Notify maintainers
+            $ export NIXPKGS_ALLOW_BROKEN=1
 
-@camillemndn
-@pasqui23
+          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+                then pass `--impure` in order to allow use of environment variables.
 
-### Metadata
+       b) For `nixos-rebuild` you can set
+         { nixpkgs.config.allowBroken = true; }
+       in configuration.nix to override this.
 
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.84, NixOS, 23.11 (Tapir), 23.11.20240406.e38d7cb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
+       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+         { allowBroken = true; }
+       to ~/.config/nixpkgs/config.nix.
+┏━ 1 Errors: 
+┃ error:
+┃        … while calling the 'derivationStrict' builtin
+┃ 
+┃          at /builtin/derivation.nix:9:12: (source not available)
+┃ 
+┃        … while evaluating derivation 'nixos-system-fra1-a-23.11.20240406.e38d7cb'
+┃          whose name attribute is located at /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/pkgs/stdenv/generic/make-derivation.nix:348:7
+┃ 
+┃        … while evaluating attribute 'buildCommand' of derivation 'nixos-system-fra1-a-23.11.20240406.e38d7cb'
+┃ 
+┃          at /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/nixos/modules/system/activation/top-level.nix:53:5:
+┃ 
+┃            52|     passAsFile = [ "extraDependencies" ];
+┃            53|     buildCommand = systemBuilder;
+┃              |     ^
+┃            54|
+┃ 
+┃        (stack trace truncated; use '--show-trace' to show the full trace)
+┃ 
+┃        error: Package ‘zfs-kernel-2.2.3-6.6.25’ in /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/pkgs/os-specific/linux/zfs/generic.nix:213 is marked a…
+┃ 
+┃        a) To temporarily allow broken packages, you can use an environment variable
+┃           for a single invocation of the nix tools.
+┃ 
+┃             $ export NIXPKGS_ALLOW_BROKEN=1
+┃ 
+┃           Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
+┃                 then pass `--impure` in order to allow use of environment variables.
+┃ 
+┃        b) For `nixos-rebuild` you can set
+┃          { nixpkgs.config.allowBroken = true; }
+┃        in configuration.nix to override this.
+┃ 
+┃        c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+┃          { allowBroken = true; }
+┃        to ~/.config/nixpkgs/config.nix.
+┣━━━                                                             
+┗━ ∑ ⚠ Exited with 1 errors reported by nix at 23:59:20 after 22s
 ```
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302431
+GitHub: https://github.com/NixOS/nixpkgs/issues/302432

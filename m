@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 2568 -> 2589
-Date: Sun, 07 Apr 2024 18:24:45 +0000
-Message-ID: <301582.r1985148381@nixpkgs.nixlore.dev>
-In-Reply-To: <301582@nixpkgs.nixlore.dev>
-References: <301582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-23.11] telegram-desktop: 4.14.9 -> 4.16.1
+Date: Sun, 07 Apr 2024 18:35:50 +0000
+Message-ID: <301616.c2041557067@nixpkgs.nixlore.dev>
+In-Reply-To: <301616@nixpkgs.nixlore.dev>
+References: <301616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301582#pullrequestreview-1985148381
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301616#issuecomment-2041557067
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I see that Hydra started to fail while building Telegram for `x86_64-linux` about 3 days ago, before this backport was merged. Should I file a separate issue for it?
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Sadly I can't build it myself (4GB of RAM and 3GB of swap, 4-threaded CPU) to check it out, but a different fella said that they succeeded on a more powerful machine.

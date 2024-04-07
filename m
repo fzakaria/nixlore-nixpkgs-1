@@ -1,51 +1,31 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vaultwarden.webvault: 2024.3.0 -> 2024.3.1
-Date: Sun, 07 Apr 2024 17:09:03 +0000
-Message-ID: <302389.patch.0b967359d329@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests/vaultwarden: adjust to changes in frontend
+Date: Sun, 07 Apr 2024 17:09:04 +0000
+Message-ID: <302389.patch.b6e0c42bc28c@nixpkgs.nixlore.dev>
 In-Reply-To: <302389@nixpkgs.nixlore.dev>
 References: <302389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302389/commits/0b967359d329aa1737886b8a8f7ecbdaa44f1fdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302389/commits/b6e0c42bc28cc9c59396cb7a399d8cb10cd55877
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vaultwarden/webvault.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/vaultwarden.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/vaultwarden/webvault.nix b/pkgs/tools/security/vaultwarden/webvault.nix
-index cba624eb0982..041b7ae3154a 100644
---- a/pkgs/tools/security/vaultwarden/webvault.nix
-+++ b/pkgs/tools/security/vaultwarden/webvault.nix
-@@ -8,13 +8,13 @@
- }:
+diff --git a/nixos/tests/vaultwarden.nix b/nixos/tests/vaultwarden.nix
+index 9d2f0e6ab060..28ff170e3610 100644
+--- a/nixos/tests/vaultwarden.nix
++++ b/nixos/tests/vaultwarden.nix
+@@ -106,7 +106,7 @@ let
  
- let
--  version = "2024.3.0";
-+  version = "2024.3.1";
+                   wait = WebDriverWait(driver, 10)
  
-   bw_web_builds = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "bw_web_builds";
-     rev = "v${version}";
--    hash = "sha256-nlFs0cOehbGhk/XxWAuNJNhImHDZA3pvci1WdcBy6Ro=";
-+    hash = "sha256-oi0H8TIQwtpzxKoQGnKaOY0bcWu7avTtrY+NgNRiq8k=";
-   };
+-                  wait.until(EC.title_contains("Create account"))
++                  wait.until(EC.title_contains("Vaultwarden Web"))
  
- in buildNpmPackage rec {
-@@ -25,10 +25,10 @@ in buildNpmPackage rec {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "web-v${lib.removeSuffix "b" version}";
--    hash = "sha256-/YpqGyDesz4ZyIaLGWbxJZkEGFW7IsTfuy/74NuiOS0=";
-+    hash = "sha256-JBEP4dNGL4rYKl2qNyhB2y/wZunikaGFltGVXLxgMWI=";
-   };
- 
--  npmDepsHash = "sha256-iwYzxvLPebQiU20TafzdFgQXnNNHK8s0Jwo83VKy4u8=";
-+  npmDepsHash = "sha256-vNudSHIMmF7oXGz+ZymQahyHebs/CBDc6Oy1g0A5nqA=";
- 
-   postPatch = ''
-     ln -s ${bw_web_builds}/{patches,resources} ..
+                   driver.find_element(By.CSS_SELECTOR, 'input#register-form_input_email').send_keys(
+                       '${userEmail}'

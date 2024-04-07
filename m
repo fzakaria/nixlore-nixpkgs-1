@@ -1,17 +1,29 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: 0.18.3.2 -> 0.18.3.3
-Date: Sun, 07 Apr 2024 01:51:44 +0000
-Message-ID: <301678.c2041272568@nixpkgs.nixlore.dev>
-In-Reply-To: <301678@nixpkgs.nixlore.dev>
-References: <301678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxlsxwriter: 1.1.5 -> 1.1.7
+Date: Sun, 07 Apr 2024 02:07:58 +0000
+Message-ID: <301969.rc1554796775@nixpkgs.nixlore.dev>
+In-Reply-To: <301969.patch.89f87a7a8b70@nixpkgs.nixlore.dev>
+References: <301969@nixpkgs.nixlore.dev> <301969.patch.89f87a7a8b70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301678#issuecomment-2041272568
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301969#discussion_r1554796775
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But the submodule doesn't seem to have changed in this upgrade：https://github.com/monero-project/monero/compare/v0.18.3.2...v0.18.3.3
+> diff --git a/pkgs/development/libraries/libxlsxwriter/default.nix b/pkgs/development/libraries/libxlsxwriter/default.nix
+> @@ -8,13 +8,13 @@
+> [...]
+>      owner = "jmcnamara";
+>      repo = "libxlsxwriter";
+>      rev = "RELEASE_${version}";
+> -    hash = "sha256-fC03LwZIUkEsAs9TN0n2z0iSOGPAtVCeuW5rxC7Ek7Q=";
+> +    hash = "sha256-bJ0NMbK9c21YYdcg/TW3ePSDVi5hly6lSW7wXFskI8M=";
+>    };
+>  
+>    nativeBuildInputs = [
 
-trezor-common keep `bff7fdf` in https://github.com/monero-project/monero/tree/v0.18.3.3/external
+```suggestion
+  nativeCheckInputs = [
+```

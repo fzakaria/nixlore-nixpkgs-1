@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: docfd
-Date: Sun, 07 Apr 2024 16:58:38 +0000
-Message-ID: <300987.closed.1712509118@nixpkgs.nixlore.dev>
-In-Reply-To: <300987@nixpkgs.nixlore.dev>
-References: <300987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indilib: 2.0.6 -> 2.0.7
+Date: Sun, 07 Apr 2024 17:13:18 +0000
+Message-ID: <300689.closed.1712509998@nixpkgs.nixlore.dev>
+In-Reply-To: <300689@nixpkgs.nixlore.dev>
+References: <300689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300987
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300689
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

@@ -1,15 +1,42 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pwm-lpss` and `pwm-lpss-platform` kernel modules missing
-Date: Sun, 07 Apr 2024 18:24:51 +0000
-Message-ID: <293223.closed.1712514291@nixpkgs.nixlore.dev>
-In-Reply-To: <293223@nixpkgs.nixlore.dev>
-References: <293223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python311Packages.ratarmountcore: 0.6.0 -> 0.6.3
+Date: Sun, 07 Apr 2024 23:26:25 +0000
+Message-ID: <293224.c2041643462@nixpkgs.nixlore.dev>
+In-Reply-To: <293224@nixpkgs.nixlore.dev>
+References: <293224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293223
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293224#issuecomment-2041643462
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 293224` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages built:
+
+- indexed-bzip2 (python311Packages.indexed-bzip2)
+- indexed-bzip2.dist (python311Packages.indexed-bzip2.dist)
+- python311Packages.indexed-gzip
+- python311Packages.indexed-gzip.dist
+- python311Packages.indexed-zstd
+- python311Packages.indexed-zstd.dist
+- rapidgzip (python311Packages.rapidgzip)
+- rapidgzip.dist (python311Packages.rapidgzip.dist)
+- ratarmount (python311Packages.ratarmount)
+- ratarmount.dist (python311Packages.ratarmount.dist)
+- python311Packages.ratarmountcore
+- python311Packages.ratarmountcore.dist
+- python312Packages.indexed-bzip2
+- python312Packages.indexed-bzip2.dist
+- python312Packages.indexed-gzip
+- python312Packages.indexed-gzip.dist
+- python312Packages.indexed-zstd
+- python312Packages.indexed-zstd.dist
+- python312Packages.rapidgzip
+- python312Packages.rapidgzip.dist
+- python312Packages.ratarmount
+- python312Packages.ratarmount.dist
+- python312Packages.ratarmountcore
+- python312Packages.ratarmountcore.dist

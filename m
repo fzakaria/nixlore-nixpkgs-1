@@ -1,50 +1,54 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] texlive.bin.xindy: do not build docs and rules already shipped by texlive
-Date: Sun, 07 Apr 2024 13:55:14 +0000
-Message-ID: <302353.patch.a733987ca028@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] asymptote: 2.88 -> 2.89
+Date: Sun, 07 Apr 2024 13:55:15 +0000
+Message-ID: <302353.patch.783fb1cbe2c5@nixpkgs.nixlore.dev>
 In-Reply-To: <302353@nixpkgs.nixlore.dev>
 References: <302353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302353/commits/a733987ca028e2c9dfa85cb3ab49e3a377d25086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302353/commits/783fb1cbe2c5e047070655c57f2368649b8fd25b
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/texlive/bin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/graphics/asymptote/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-index 87619c6afe18..af810aa51d31 100644
---- a/pkgs/tools/typesetting/tex/texlive/bin.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
-@@ -520,23 +520,23 @@ xindy = stdenv.mkDerivation {
-   postPatch = ''
-     substituteInPlace xindy-*/user-commands/xindy.in \
-       --replace-fail "our \$clisp = ( \$is_windows ? 'clisp.exe' : 'clisp' ) ;" \
--                     "our \$clisp = '$(type -P clisp)';"
-+                     "our \$clisp = '$(type -P clisp)';" \
-+      --replace-fail 'die "$cmd: Cannot locate xindy modules directory";' \
-+                     '$modules_dir = "${texlive.pkgs.xindy.tex}/xindy/modules"; die "$cmd: Cannot locate xindy modules directory" unless -d $modules_dir;'
-   '';
+diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+index 6c4727752698..4af2e3be5371 100644
+--- a/pkgs/tools/graphics/asymptote/default.nix
++++ b/pkgs/tools/graphics/asymptote/default.nix
+@@ -11,29 +11,20 @@
+ }:
  
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "2.88";
++  version = "2.89";
+   pname = "asymptote";
+ 
+   outputs = [ "out" "man" "info" "doc" "tex" ];
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/asymptote/${finalAttrs.version}/asymptote-${finalAttrs.version}.src.tgz";
+-    hash = "sha256-DecadD+m7pORuH3Sdcs/5M3vUbN6rhSkFoNN0Soq9bs=";
++    hash = "sha256-9k5itO5PhfGnhkDE8eim+Y6R9U7ayrGXJ8fKvpSlf1s=";
+   };
+ 
+   # override with TeX Live containers to avoid building sty, docs from source
+   texContainer = null;
+   texdocContainer = null;
+ 
+-  patches = [
+-    (fetchpatch {
+-      # partial fix for macOS XDR/V3D support (LDFLAGS change seems like an unrelated bugfix)
+-      name = "restore-LDFLAGS-dont-look-for-tirpc-under-MacOS.patch";
+-      url = "https://github.com/vectorgraphics/asymptote/commit/7e17096b22d18d133d1bc5916b6e32c0cb24ad10.patch";
+-      hash = "sha256-olCFzqfZwWOAjqlB5lDPXYRHU9i3VQNgoR0cO5TmW98=";
+-    })
+-  ];
+-
    nativeBuildInputs = [
-     pkg-config perl
--    (texlive.combine { inherit (texlive) scheme-basic cyrillic ec; })
-   ];
-   buildInputs = [ clisp libiconv perl ];
- 
--  configureFlags = [ "--with-clisp-runtime=system" "--disable-xindy-docs" ];
-+  configureFlags = [ "--with-clisp-runtime=system" "--disable-xindy-docs" "--disable-xindy-rules" ];
- 
-   preInstall = ''mkdir -p "$out/bin" '';
-   # fixup various file-location errors of: lib/xindy/{xindy.mem,modules/}
-   postInstall = ''
-     mkdir -p "$out/lib/xindy"
-     mv "$out"/{bin/xindy.mem,lib/xindy/}
--    ln -s ../../share/texmf-dist/xindy/modules "$out/lib/xindy/"
-   '';
- };
- 
+     autoreconfHook
+     bison

@@ -1,20 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineWow64Packages.unstable: 9.5 -> 9.6
-Date: Sun, 07 Apr 2024 07:06:03 +0000
-Message-ID: <302275.c2041343896@nixpkgs.nixlore.dev>
-In-Reply-To: <302275@nixpkgs.nixlore.dev>
-References: <302275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.1.47 -> 3.1.48
+Date: Sun, 07 Apr 2024 07:10:27 +0000
+Message-ID: <302170.r1984863815@nixpkgs.nixlore.dev>
+In-Reply-To: <302170@nixpkgs.nixlore.dev>
+References: <302170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302275#issuecomment-2041343896
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302170#pullrequestreview-1984863815
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notify maintainers
-@avnik
-@7c6f434c
-@bendlas
-@jmc-figueira
-@reckenrode
+Approved.
+
+Reviewed-by: huantianad <huantianad@users.noreply.github.com>

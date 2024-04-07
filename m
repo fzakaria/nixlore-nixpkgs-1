@@ -1,49 +1,73 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Mathew Polzin" <matt.polzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.idris2-nvim: init at 2023-09-05
-Date: Sun, 07 Apr 2024 03:19:52 +0000
-Message-ID: <302259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.idris2-nvim: init at 2023-09-05
+Date: Sun, 07 Apr 2024 03:19:53 +0000
+Message-ID: <302259.patch.e3d5ff883248@nixpkgs.nixlore.dev>
+In-Reply-To: <302259@nixpkgs.nixlore.dev>
+References: <302259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302259/commits/e3d5ff883248ec99433441afa8bbe9fab6708ccb
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the [`idris2-nvim`](https://github.com/ShinKage/idris2-nvim) plugin. This similarly named plugin is distinct from `idris-vim` (a plugin for Idris 1) and `idris2-vim` (an older plugin for Idris2). This newer plugin uses the Idris 2 language server.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  7 +++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302259
-base-commit: bea21e5fa998eab952d8c1419b0ea89d7e6d6f24
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index dce8a6d05300..63423c295d5b 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4701,6 +4701,18 @@ final: prev:
+     meta.homepage = "https://github.com/idris-hackers/idris-vim/";
+   };
+ 
++  idris2-nvim = buildVimPlugin {
++    pname = "idris2-nvim";
++    version = "2023-09-05";
++    src = fetchFromGitHub {
++      owner = "ShinKage";
++      repo = "idris2-nvim";
++      rev = "8bff02984a33264437e70fd9fff4359679d910da";
++      sha256 = "sha256-guEmds98XEBKuJVdB+rQB01G+RmnQaG+RTjM6smccAI=";
++    };
++    meta.homepage = "https://github.com/ShinKage/idris2-nvim/";
++  };
++
+   idris2-vim = buildVimPlugin {
+     pname = "idris2-vim";
+     version = "2020-11-26";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 17d0214df96a..381c9e4a80d8 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -723,6 +723,13 @@
+     src = "${hurl.src}/contrib/vim";
+   };
+ 
++  idris2-nvim = super.idris2-nvim.overrideAttrs {
++    dependencies = with self; [ nui-nvim nvim-lspconfig ];
++
++    doInstallCheck = true;
++    nvimRequireCheck = "idris2";
++  };
++
+   image-nvim = super.image-nvim.overrideAttrs {
+     dependencies = with self; [
+       nvim-treesitter
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 735a74026e20..4551751a5bf8 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -393,6 +393,7 @@ https://github.com/anuvyklack/hydra.nvim/,HEAD,
+ https://github.com/mboughaba/i3config.vim/,,
+ https://github.com/cocopon/iceberg.vim/,,
+ https://github.com/idris-hackers/idris-vim/,,
++https://github.com/ShinKage/idris2-nvim/,,
+ https://github.com/edwinb/idris2-vim/,,
+ https://github.com/3rd/image.nvim/,HEAD,
+ https://github.com/samodostal/image.nvim/,HEAD,samodostal-image-nvim

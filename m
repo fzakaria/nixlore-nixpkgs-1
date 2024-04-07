@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph (cython failure)
-Date: Sun, 07 Apr 2024 14:47:27 +0000
-Message-ID: <302224.c2041494105@nixpkgs.nixlore.dev>
-In-Reply-To: <302224@nixpkgs.nixlore.dev>
-References: <302224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ulauncher: 5.15.6 -> 5.15.7
+Date: Sun, 07 Apr 2024 14:50:03 +0000
+Message-ID: <302289.r1985112159@nixpkgs.nixlore.dev>
+In-Reply-To: <302289@nixpkgs.nixlore.dev>
+References: <302289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302224#issuecomment-2041494105
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302289#pullrequestreview-1985112159
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't sound like https://tracker.ceph.com/issues/63591. Please open an upstream issue.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

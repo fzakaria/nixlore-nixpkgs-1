@@ -1,15 +1,19 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] clickhouse: add patch for CVE-2024-22412
-Date: Sun, 07 Apr 2024 20:57:55 +0000
-Message-ID: <302126.c2041607114@nixpkgs.nixlore.dev>
-In-Reply-To: <302126@nixpkgs.nixlore.dev>
-References: <302126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 3.102.10 -> 3.102.14
+Date: Sun, 07 Apr 2024 20:58:56 +0000
+Message-ID: <302401.r1985251590@nixpkgs.nixlore.dev>
+In-Reply-To: <302401@nixpkgs.nixlore.dev>
+References: <302401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302126#issuecomment-2041607114
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302401#pullrequestreview-1985251590
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if you did that already, but it might be worth bringing up PR with this change directly to clickhouse repository
+Approved.
+
+LGTM - built and tested
+
+Reviewed-by: jshcmpbll <jshcmpbll@users.noreply.github.com>

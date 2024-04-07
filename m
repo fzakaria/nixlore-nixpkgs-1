@@ -1,19 +1,35 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: otel-desktop-viewer
-Date: Sun, 07 Apr 2024 14:59:24 +0000
-Message-ID: <301925.c2041497575@nixpkgs.nixlore.dev>
-In-Reply-To: <301925@nixpkgs.nixlore.dev>
-References: <301925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] litehtml: 0.6 -> 0.9; qtcreator: 12.0.2 -> 13.0.0
+Date: Sun, 07 Apr 2024 15:13:31 +0000
+Message-ID: <301882.c2041501632@nixpkgs.nixlore.dev>
+In-Reply-To: <301882@nixpkgs.nixlore.dev>
+References: <301882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301925#issuecomment-2041497575
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301882#issuecomment-2041501632
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @seh,
+Result of `nixpkgs-review pr 301882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It seems the error comes from the Go module `github.com/shoenig/go-m1cpu` used by otel-desktop-viewer which is using the version `0.1.4`. I think the version `0.1.5` or higher will solve this issue.
+  6 packages marked as broken and skipped:
 
-Sadly I don't have any MacOS device to debug this. You can try to clone the repository, update the module and apply the patch in the derivation.
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages_6.mivisionx
+- rocmPackages_6.mivisionx-cpu
+- rocmPackages_6.mivisionx-hip
+
+  3 packages failed to build:
+
+- rocmPackages_5.mivisionx (rocmPackages_5.mivisionx-hip)
+- rocmPackages_5.mivisionx-cpu
+- rocmPackages_5.mivisionx-opencl
+
+  2 packages built:
+
+- litehtml
+- qtcreator

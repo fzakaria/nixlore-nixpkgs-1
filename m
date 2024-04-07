@@ -1,15 +1,36 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "philipp-baumann" <philipp-baumann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages.arrow: workaround to reduce future`arrow-cpp` mismatches and fix build for `darwin`
-Date: Sun, 07 Apr 2024 10:22:23 +0000
-Message-ID: <294933.c2041408518@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 10:26:09 +0000
+Message-ID: <294933.c2041409540@nixpkgs.nixlore.dev>
 In-Reply-To: <294933@nixpkgs.nixlore.dev>
 References: <294933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#issuecomment-2041408518
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294933#issuecomment-2041409540
+X-GitHub-Login: philipp-baumann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah I get it. It's probably ahead of CRAN, likely synced with arrow-cpp. So indeed probably the best solution. Because it's part of the arrow-cpp repo, we dont have to check hash, correct? Minimal maintenance achieved.
+> It's a bit dissastifying to accept that the hash is going to break as part of the automatic update in future. It might be preferable to just accept that we can't syncronise with CRAN for this package in a sensible way and do:
+> 
+> ```
+>      arrow = old.arrow.overrideAttrs (attrs: {
+>       src = pkgs.arrow-cpp.src;
+>       prePatch = "cd r";
+>       postPatch = ''
+>         patchShebangs configure
+>       '';
+>       buildInputs = attrs.buildInputs ++ [
+>         pkgs.arrow-cpp
+>       ];
+>     });
+> ```
+> 
+> Then we won't have any regular breakages.
+
+If the versions don't match (only if arrow-cpp major version > major rPackages.arrow, we will have breakages, won't we? This will terminate the build process:
+
+https://github.com/apache/arrow/blob/6aa33210ecd9773f18ceb775306b79de132b6c6f/r/configure#L191-L192
+via calling this script via `Rscript`
+https://github.com/apache/arrow/blob/6aa33210ecd9773f18ceb775306b79de132b6c6f/r/tools/check-versions.R#L23-L35

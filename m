@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.auth0-python: fix build
-Date: Sat, 06 Apr 2024 18:16:03 +0000
-Message-ID: <288048.merged.1712427363@nixpkgs.nixlore.dev>
-In-Reply-To: <288048@nixpkgs.nixlore.dev>
-References: <288048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mihomo: init
+Date: Sun, 07 Apr 2024 00:19:06 +0000
+Message-ID: <287966.c2041249404@nixpkgs.nixlore.dev>
+In-Reply-To: <287966@nixpkgs.nixlore.dev>
+References: <287966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288048
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287966#issuecomment-2041249404
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c884064d1b78742a760c28787b6e61786adc64b.
+Hi, I got here from the release-notes because I didn't find anything that looks like a "rule-based proxy in Go" at the linked repo: [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo).  
+The repo description is "A simple Python Pydantic model for Honkai: Star Rail parsed data from the Mihomo API."
+
+I don't understand Chinese so maybe one of the other links in the PR clarifies this, but are the release notes correct?  
+Can they be improved because the current situation is confusing.

@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "stupidcomputer" <stupidcomputer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pybind11: 2.11.1 -> 2.12.0
-Date: Sat, 06 Apr 2024 20:43:26 +0000
-Message-ID: <299864.merged.1712436206@nixpkgs.nixlore.dev>
-In-Reply-To: <299864@nixpkgs.nixlore.dev>
-References: <299864@nixpkgs.nixlore.dev>
+Subject: Re: gparted: doesn't work on plasma 6 wayland session
+Date: Sun, 07 Apr 2024 02:46:17 +0000
+Message-ID: <299729.c2041285076@nixpkgs.nixlore.dev>
+In-Reply-To: <299729@nixpkgs.nixlore.dev>
+References: <299729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299864
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299729#issuecomment-2041285076
+X-GitHub-Login: stupidcomputer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4eae5f9e9e6b0fa3cce720349048db47136565cd.
+I found [this](https://bbs.archlinux.org/viewtopic.php?id=283330) Arch BBS thread that might be related. In it, it says to put `GDK_BACKEND=x11` in your environment. Does that work?

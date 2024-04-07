@@ -1,23 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "CodeWitchBella" <CodeWitchBella@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.velbus-aio: 2024.4.0 -> 2024.4.1
-Date: Sun, 07 Apr 2024 23:00:24 +0000
-Message-ID: <302448.c2041636448@nixpkgs.nixlore.dev>
-In-Reply-To: <302448@nixpkgs.nixlore.dev>
-References: <302448@nixpkgs.nixlore.dev>
+Subject: Package request: winterjs
+Date: Sun, 07 Apr 2024 23:01:57 +0000
+Message-ID: <302450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302448#issuecomment-2041636448
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302450
+X-GitHub-Login: CodeWitchBella
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302448` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  5 packages built:
+WinterJS is blazing-fast JavaScript server that runs Service Workers scripts according to the [Winter Community Group specification](https://wintercg.org/).
 
-- home-assistant-component-tests.velbus
-- python311Packages.velbus-aio
-- python311Packages.velbus-aio.dist
-- python312Packages.velbus-aio
-- python312Packages.velbus-aio.dist
+**Metadata**
+
+* homepage URL: https://github.com/wasmerio/winterjs
+* source URL: https://github.com/wasmerio/winterjs
+* license: MIT
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302450

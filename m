@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.numbaWithCuda: 0.59.0 -> 0.59.1
-Date: Sun, 07 Apr 2024 10:39:55 +0000
-Message-ID: <302309.patch.3a7a7a685a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <302309@nixpkgs.nixlore.dev>
-References: <302309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
+Date: Sun, 07 Apr 2024 10:46:02 +0000
+Message-ID: <302300.c2041425478@nixpkgs.nixlore.dev>
+In-Reply-To: <302300@nixpkgs.nixlore.dev>
+References: <302300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302309/commits/3a7a7a685a9e848817cdbaa5313b987da6bdf86f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#issuecomment-2041425478
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numba/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+First breakage I found is that images from `make-disk-image.nix` are broken, seeing stuff like this in the buildlog:
 
-diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-index b0ca879248e8..2df58149ba4a 100644
---- a/pkgs/development/python-modules/numba/default.nix
-+++ b/pkgs/development/python-modules/numba/default.nix
-@@ -32,7 +32,7 @@ let
- in buildPythonPackage rec {
-   # Using an untagged version, with numpy 1.25 support, when it's released
-   # also drop the versioneer patch in postPatch
--  version = "0.59.0";
-+  version = "0.59.1";
-   pname = "numba";
-   pyproject = true;
- 
-@@ -54,7 +54,7 @@ in buildPythonPackage rec {
-     # use `forceFetchGit = true;`.` If in the future we'll observe the hash
-     # changes too often, we can always use forceFetchGit, and inject the
-     # relevant strings ourselves, using `sed` commands, in extraPostFetch.
--    hash = "sha256-wd4TujPhV2Jy/HUUXLHAlcbVFm4gfQNWxWFXD+jeZC4=";
-+    hash = "sha256-4udpgLLHbHNtxPiYVkj+gxAjTWV3ClZOv98Y313/qbc=";
-   };
- 
-   postPatch = ''
+```
+[    0.255498] Invalid ELF header magic: != ELF
+[    0.256614] Invalid ELF header magic: != ELF
+insmod: can't insert '/nix/store/aq5nbyxd3zsi51z1bahfq2ja07ssivqx-linux-6.1.84-shrunk/lib/module[    0.258685] Invalid ELF header magic: != ELF
+s/6.1.84/kernel/[    0.259465] Invalid ELF header magic: != ELF
+```
+
+Taking a look.
+
+EDIT: so the problem appears to be busybox not supporting zstd-compressed modules. Gonna check if there are usable patches out there, otherwise I'll see if I can get kmod into the image builder.

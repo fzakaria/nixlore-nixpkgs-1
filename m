@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proto: init at 0.32.2
-Date: Sun, 07 Apr 2024 03:41:15 +0000
-Message-ID: <301492.merged.1712461275@nixpkgs.nixlore.dev>
-In-Reply-To: <301492@nixpkgs.nixlore.dev>
-References: <301492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnetCorePackages.dotnet_9.vmr: 9.0.0-preview.1 -> 9.0.0-preview.2
+Date: Sun, 07 Apr 2024 06:02:22 +0000
+Message-ID: <301546.r1984852309@nixpkgs.nixlore.dev>
+In-Reply-To: <301546@nixpkgs.nixlore.dev>
+References: <301546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301492
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301546#pullrequestreview-1984852309
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f84fef171d6deb2f140959829fa8808429602cf.
+Approved.
+
+Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ZLUDA: init at 3
-Date: Sun, 07 Apr 2024 20:59:13 +0000
-Message-ID: <288644.rc1555085550@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 21:04:02 +0000
+Message-ID: <288644.rc1555086367@nixpkgs.nixlore.dev>
 In-Reply-To: <288644.patch.9f27b3505322@nixpkgs.nixlore.dev>
 References: <288644@nixpkgs.nixlore.dev> <288644.patch.9f27b3505322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1555085550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1555086367
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/zl/zluda/package.nix b/pkgs/by-name/zl/zluda/package.nix
 > @@ -0,0 +1,79 @@
 > [...]
-> +      --replace-fail 'vergen(Config::default())' 'Some(())'
-> +  '';
-> +  env.VERGEN_GIT_SHA = "1b9ba2b2333746c5e2b05a2bf24fa6ec3828dcdf-nix";
-> +
-> +  preInstall = ''
-> +    mkdir -p $out/lib/
-> +    find target/release/ -maxdepth 1 -type l -name '*.so*' -exec \
-> +      cp --recursive --no-clobber --target-directory=$out/lib/ {} +
+> +    python3
+> +    cargo
+> +    rustc
+> +    cmake
+> +    clang
+> +    zlib
+> +    libxml2
+> +    libedit
 
-(not a change request)
-
-- Do buildRustPackage/cargo setup hooks not install these automatically?
-- Do we need `--recursive` for *.so*`?..
+Did you mean for these three to be in `buildInputs`?

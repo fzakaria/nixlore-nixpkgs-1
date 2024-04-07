@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Electron updates 2024-04-03
-Date: Sun, 07 Apr 2024 18:23:59 +0000
-Message-ID: <301327.merged.1712514239@nixpkgs.nixlore.dev>
-In-Reply-To: <301327@nixpkgs.nixlore.dev>
-References: <301327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: make getOutput work again
+Date: Sun, 07 Apr 2024 18:25:52 +0000
+Message-ID: <301180.c2041554548@nixpkgs.nixlore.dev>
+In-Reply-To: <301180@nixpkgs.nixlore.dev>
+References: <301180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301327
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301180#issuecomment-2041554548
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 866e36b5c0df7c9d4a99dbc50d46a1f4d1e543ff.
+Testing in https://hercules-ci.com/github/SomeoneSerge/nixpkgs-cuda-ci/jobs/10443. I see that stuff like opencv and blender builds alright

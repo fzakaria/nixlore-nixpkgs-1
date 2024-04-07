@@ -1,15 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pwndbg: 2022.12.19 -> 2024.02.14
-Date: Sun, 07 Apr 2024 16:44:05 +0000
-Message-ID: <302057.c2041526017@nixpkgs.nixlore.dev>
-In-Reply-To: <302057@nixpkgs.nixlore.dev>
-References: <302057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-oxide: 0.0.6 -> 0.0.16
+Date: Sun, 07 Apr 2024 16:56:08 +0000
+Message-ID: <302380.r1985130971@nixpkgs.nixlore.dev>
+In-Reply-To: <302380@nixpkgs.nixlore.dev>
+References: <302380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302057#issuecomment-2041526017
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302380#pullrequestreview-1985130971
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Decided on going with patching out support for RISC-V architectures for the time being so that we don't need to wait for capstone 5, as done in https://github.com/NixOS/nixpkgs/pull/222046.
+Approved.
+
+Reviewed-by: linsui <linsui@users.noreply.github.com>

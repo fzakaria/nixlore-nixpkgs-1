@@ -1,21 +1,19 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "gou4shi1" <gou4shi1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xorg.*: update, add update script
-Date: Thu, 04 Apr 2024 23:47:34 +0000
-Message-ID: <293704.c2038457896@nixpkgs.nixlore.dev>
-In-Reply-To: <293704@nixpkgs.nixlore.dev>
-References: <293704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat-uos: init at 1.0.0.238
+Date: Sun, 07 Apr 2024 07:24:32 +0000
+Message-ID: <293730.c2041348761@nixpkgs.nixlore.dev>
+In-Reply-To: <293730@nixpkgs.nixlore.dev>
+References: <293730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293704#issuecomment-2038457896
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293730#issuecomment-2041348761
+X-GitHub-Login: gou4shi1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to add latest releases.
+> > Failed to input chinese with `fcitix-5` + `i3`
+> 
+> I have tried to fix this by adding `qt5compat` into dependency. Can you verify whether this fix works for you?
 
-Of note: xorg-server has security updates: https://lists.x.org/archives/xorg-announce/2024-April/003497.html. xwayland counterpart updated in #301455 
-
-If needed, xorg-server can be updated in a separate PR directly to master.
-
-cc @vcunat
+It was caused by the lack of `QT_IM_MODULE` in my `~/.profile`, I have fixed it, thanks.

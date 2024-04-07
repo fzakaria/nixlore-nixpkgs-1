@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [Backport release-23.11] telegram-desktop: 4.14.9 -> 4.16.1
-Date: Sun, 07 Apr 2024 18:39:15 +0000
-Message-ID: <301616.c2041557791@nixpkgs.nixlore.dev>
-In-Reply-To: <301616@nixpkgs.nixlore.dev>
-References: <301616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erg: 0.6.33 -> 0.6.34
+Date: Sun, 07 Apr 2024 19:51:31 +0000
+Message-ID: <301584.merged.1712519491@nixpkgs.nixlore.dev>
+In-Reply-To: <301584@nixpkgs.nixlore.dev>
+References: <301584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301616#issuecomment-2041557791
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301584
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failing build is https://hydra.nixos.org/build/255601766/nixlog/1, and the exact problem is `No space left on device`, so a transient error. I think the solution is to ask whoever has the privilege to restart the affected builds?
+Merged into master as 7feb69e10527655647fe211ff9872cf14ab56b9a.

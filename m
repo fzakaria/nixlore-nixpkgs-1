@@ -1,27 +1,52 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.12 -> 1.5.16
-Date: Sun, 07 Apr 2024 13:53:17 +0000
-Message-ID: <302129.rc1554980600@nixpkgs.nixlore.dev>
-In-Reply-To: <302129.rc1554635097@nixpkgs.nixlore.dev>
-References: <302129@nixpkgs.nixlore.dev> <302129.rc1554635097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] {asymptote,texlive.bin.xindy}: build binaries without docs and other tex files
+Date: Sun, 07 Apr 2024 13:55:10 +0000
+Message-ID: <302353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302129#discussion_r1554980600
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302353
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
-> @@ -133,8 +124,13 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
-> [...]
->      pytestCheckHook
-> +    pytest-asyncio
-> +    pytest-cov
->      pytest-django
->      pytest-factoryboy
-> +    pytest-html
-> +    pytest-xdist
-> +    mock
+## Description of changes
+Avoid building docs and other tex files that are already shipped by TeX Live for asymptote and xindy.
 
-Turns out we should use the second option according to what I read. I pushed an implementation accordingly
+This is a not-so-elegant optimisation: it ensures that all TeX Live binaries can be built separately from the combined schemes, to facilitate testing, and *marginally* speeding up evaluation (edit: eval improvement is small).
+
+I wasn't taking this idea seriously until tests timed out while building asymptote https://github.com/NixOS/nixpkgs/pull/299583/checks?check_run_id=23519603102
+Testing texlive shouldn't require rebuilding asymptote!
+
+## Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [X] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302353
+base-commit: 19081514c247fbe95d0cd9094e530cafd43dbe7f

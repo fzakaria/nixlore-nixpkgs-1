@@ -1,15 +1,15 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph (cython failure)
-Date: Sun, 07 Apr 2024 15:03:46 +0000
-Message-ID: <302224.c2041498899@nixpkgs.nixlore.dev>
-In-Reply-To: <302224@nixpkgs.nixlore.dev>
-References: <302224@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Binance
+Date: Sun, 07 Apr 2024 15:10:36 +0000
+Message-ID: <302179.closed.1712502636@nixpkgs.nixlore.dev>
+In-Reply-To: <302179@nixpkgs.nixlore.dev>
+References: <302179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302224#issuecomment-2041498899
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302179
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda: I am getting a 404 when I try and create an account on their issue tracker. Does anyone reading have an existing account?
+Closed as not planned.

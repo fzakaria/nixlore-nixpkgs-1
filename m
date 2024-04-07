@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stylance-cli: init at 0.3.0
-Date: Sat, 06 Apr 2024 14:43:58 +0000
-Message-ID: <290782.merged.1712414638@nixpkgs.nixlore.dev>
-In-Reply-To: <290782@nixpkgs.nixlore.dev>
-References: <290782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-23.11] forgejo: 1.20.6-1 -> 1.20.6-1-unstable-2024-02-22
+Date: Sun, 07 Apr 2024 14:26:00 +0000
+Message-ID: <290725.c2041488172@nixpkgs.nixlore.dev>
+In-Reply-To: <290725@nixpkgs.nixlore.dev>
+References: <290725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290782
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290725#issuecomment-2041488172
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00138f7fd7bbe0918a6d8cd8edd8294d881b390d.
+oh no.
+
+I am only just noticing that this PR didn't update the `src.hash` 🫠

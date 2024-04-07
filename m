@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wasmer: 4.2.7 -> 4.3.0
-Date: Sun, 07 Apr 2024 06:49:17 +0000
-Message-ID: <301987.c2041339769@nixpkgs.nixlore.dev>
-In-Reply-To: <301987@nixpkgs.nixlore.dev>
-References: <301987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero-gui: 0.18.3.2 -> 0.18.3.3
+Date: Sun, 07 Apr 2024 07:33:59 +0000
+Message-ID: <301678.c2041351349@nixpkgs.nixlore.dev>
+In-Reply-To: <301678@nixpkgs.nixlore.dev>
+References: <301678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301987#issuecomment-2041339769
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301678#issuecomment-2041351349
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't compile on aarch64-darwin?
+Not in the last update...

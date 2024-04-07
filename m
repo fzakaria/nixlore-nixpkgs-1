@@ -1,24 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vpochapuis" <vpochapuis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.arviz: 0.17.1 -> 0.18.0
-Date: Sun, 07 Apr 2024 09:36:40 +0000
-Message-ID: <301743.c2041388905@nixpkgs.nixlore.dev>
-In-Reply-To: <301743@nixpkgs.nixlore.dev>
-References: <301743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldproxy: init at 0.31.4
+Date: Sun, 07 Apr 2024 09:40:10 +0000
+Message-ID: <301890.c2041391918@nixpkgs.nixlore.dev>
+In-Reply-To: <301890@nixpkgs.nixlore.dev>
+References: <301890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301743#issuecomment-2041388905
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301890#issuecomment-2041391918
+X-GitHub-Login: vpochapuis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301743` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Welcome aboard.
 
-  6 packages built:
+Thank you !!
+I have learnt quite a lot with this PR and you guided me well.
 
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
+Have a great day!

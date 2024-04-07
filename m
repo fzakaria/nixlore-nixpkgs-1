@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tochiaha" <Tochiaha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.nbformat: 5.10.3 -> 5.10.4
-Date: Sun, 07 Apr 2024 06:47:45 +0000
-Message-ID: <302273.patch.d5fd532b0be0@nixpkgs.nixlore.dev>
-In-Reply-To: <302273@nixpkgs.nixlore.dev>
-References: <302273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thc-secure-delete: init at 3.1.1
+Date: Sun, 07 Apr 2024 06:49:22 +0000
+Message-ID: <302269.c2041339788@nixpkgs.nixlore.dev>
+In-Reply-To: <302269@nixpkgs.nixlore.dev>
+References: <302269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302273/commits/d5fd532b0be00fa7b96aa45d0c04ad1e66648a91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#issuecomment-2041339788
+X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nbformat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The latest change was already 5 years ago. Do you really want it (for a good reason)? After reading the readme I think `shred` (installed on NixOS by default) should cover its use cases.
 
-diff --git a/pkgs/development/python-modules/nbformat/default.nix b/pkgs/development/python-modules/nbformat/default.nix
-index 8207fd2eaef8..d60f076041c2 100644
---- a/pkgs/development/python-modules/nbformat/default.nix
-+++ b/pkgs/development/python-modules/nbformat/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "nbformat";
--  version = "5.10.3";
-+  version = "5.10.4";
-   format = "pyproject";
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YO1ekQ73xiZLh9ZE8naxtJ4kARkw3u9UYFGI3eshFoU=";
-+    hash = "sha256-MiFosU+Tel0RNimI7KwqSVLT2OOiy+sjGVhGMSJtWzo=";
-   };
- 
-   nativeBuildInputs = [
+does shred really cover all its use cases, i know srm is already packaged but what about sdmem sfill and sswap they apply different techniques though compared to shred.

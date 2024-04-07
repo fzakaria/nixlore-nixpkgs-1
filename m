@@ -1,16 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cmake: add __structuredAttrs support to setup hooks
-Date: Sun, 07 Apr 2024 13:43:50 +0000
-Message-ID: <299622.c2041476333@nixpkgs.nixlore.dev>
-In-Reply-To: <299622@nixpkgs.nixlore.dev>
-References: <299622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dlang dstep: init at 1.0.4
+Date: Sun, 07 Apr 2024 13:48:37 +0000
+Message-ID: <299797.r1985100988@nixpkgs.nixlore.dev>
+In-Reply-To: <299797@nixpkgs.nixlore.dev>
+References: <299797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299622#issuecomment-2041476333
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299797#pullrequestreview-1985100988
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bad thought crossed my mind:
-shellcheck is a Haskell program. It then brings an indirect dependency for the CI.
+Approved.
+
+thank you for converting to a source build!
+
+Reviewed-by: symphorien <symphorien@users.noreply.github.com>

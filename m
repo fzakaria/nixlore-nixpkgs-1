@@ -1,26 +1,15 @@
-From: "dchambers" <dchambers@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: Add needed rocm libraries to rocmPath
-Date: Sun, 07 Apr 2024 18:12:25 +0000
-Message-ID: <297447.c2041549524@nixpkgs.nixlore.dev>
-In-Reply-To: <297447@nixpkgs.nixlore.dev>
-References: <297447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] include-what-you-use: 0.21 -> 0.22
+Date: Sun, 07 Apr 2024 21:44:55 +0000
+Message-ID: <297417.merged.1712526295@nixpkgs.nixlore.dev>
+In-Reply-To: <297417@nixpkgs.nixlore.dev>
+References: <297417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297447#issuecomment-2041549524
-X-GitHub-Login: dchambers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297417
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks so much @abysssol, that did it! :tada:
-
-In case any other NixOS noobs come this way in the future, here's the config I added to my `configuration.nix` to make this work:
-
-```nix
-  nixpkgs.overlays = [
-    (final: prev: {
-      ollama = prev.ollama.override { acceleration = "rocm"; };
-    })
-  ];
-
-```
+Merged into master as f6ed1c3cb61f99478efa3e6f5ec8a8bc4d8ec6fe.

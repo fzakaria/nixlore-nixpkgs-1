@@ -1,19 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Thu, 04 Apr 2024 02:39:43 +0000
-Message-ID: <296461.rc1550791480@nixpkgs.nixlore.dev>
-In-Reply-To: <296461.rc1550191779@nixpkgs.nixlore.dev>
-References: <296461@nixpkgs.nixlore.dev> <296461.rc1550191779@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 14:39:30 +0000
+Message-ID: <296461.rc1554988720@nixpkgs.nixlore.dev>
+In-Reply-To: <296461.rc1549126877@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev> <296461.rc1549126877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1550791480
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1554988720
+X-GitHub-Login: EricTheMagician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libsolv-with-conda/package.nix b/pkgs/by-name/li/libsolv-with-conda/package.nix
+> diff --git a/pkgs/by-name/li/libmamba/package.nix b/pkgs/by-name/li/libmamba/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    rev = "${pname}-${version}";
+> +    hash = "sha256-HfmvLi9IBWlaGAn2Ej4Bnm4b3l19jEXwNl5IUkdVxi0=";
+> +  };
+> +  nativeBuildInputs = [
+> +    cmake
+> +    python3
+> +  ];
+> +  propagatedBuildInputs = [
 
-Doing `libsolv-with-conda = libsolv.override { ... }` from `all-packages.nix` would work. The only difference is that the `.override` interface. With the current approach you can do `libsolv-with-conda.override (old: { libsolv = old.libsolv.override { withConda = false; }; })`, whereas if you put it in `all-packages.nix` you could do `libsolv-with-conda.override { withConda = false; }`.
+I don't agree with putting things in `outputs.dev`
 
-I think the latter would be better, but I don't think it's that important for now, either seems fine to me.
+So I just did the way I should have done it in the first place: I replaced `propagatedBuildInputs` with `buildInputs`.
+For `libmambapy` , I added the needed packages in `buildInputs` and noticed that there were a couple that I could remove.
+
+They are ultimately different packages, so they could eventually evolve differently and I think this is the best approach long term.

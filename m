@@ -1,19 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release 23.11]: dl-librescore: 0.34.47 -> 0.35.7
-Date: Sun, 07 Apr 2024 07:41:15 +0000
-Message-ID: <302279.c2041353119@nixpkgs.nixlore.dev>
-In-Reply-To: <302279@nixpkgs.nixlore.dev>
-References: <302279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl-lsp: init at 0.8.3
+Date: Sun, 07 Apr 2024 07:42:44 +0000
+Message-ID: <302286.c2041353483@nixpkgs.nixlore.dev>
+In-Reply-To: <302286@nixpkgs.nixlore.dev>
+References: <302286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302279#issuecomment-2041353119
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302286#issuecomment-2041353483
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dl-librescore
+Duplicate? https://github.com/NixOS/nixpkgs/pull/302285

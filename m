@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] difftastic: 0.56.1 -> 0.57.0
-Date: Sun, 07 Apr 2024 03:05:35 +0000
-Message-ID: <300910.r1984831977@nixpkgs.nixlore.dev>
-In-Reply-To: <300910@nixpkgs.nixlore.dev>
-References: <300910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qt6: 6.6.3 -> 6.7.0
+Date: Sun, 07 Apr 2024 06:36:26 +0000
+Message-ID: <300933.c2041336948@nixpkgs.nixlore.dev>
+In-Reply-To: <300933@nixpkgs.nixlore.dev>
+References: <300933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300910#pullrequestreview-1984831977
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300933#issuecomment-2041336948
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+pyqt6-webengine isn't happy, will look at it more tomorrow

@@ -1,65 +1,292 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv.darwin: bootstrap darwin using updated tools (resurrected)
-Date: Sun, 07 Apr 2024 16:35:33 +0000
-Message-ID: <302387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv.darwin: bootstrap darwin using updated tools
+Date: Sun, 07 Apr 2024 16:35:34 +0000
+Message-ID: <302387.patch.8e7f7b4fa067@nixpkgs.nixlore.dev>
+In-Reply-To: <302387@nixpkgs.nixlore.dev>
+References: <302387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302387/commits/8e7f7b4fa06751ae42c9daa728a7de9d818aa479
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resurrection of #301252. All credits go to annalee.
-
-## Description of changes
-
 - update the hashes and tools needed to extract the bootstrap-tools archive
 - unify the x64 and aarch64 unpack process
-
-- second try of https://github.com/NixOS/nixpkgs/pull/295558 but after xz downgrade to 5.4.2
-- considered downgrading xz further for tools to 5.2.5 so not have to update again as 5.4.2 has commits from malicious committer but stuck with xz version in nixpkgs
-- considered using zstd / gzip for compression of tarball / unpack.nar but nix doesn't support gz for nar files
-
-tools from:
-- https://hydra.nixos.org/build/255282138
-- https://hydra.nixos.org/build/255281731
-
-testing:
-```
-maintainers/scripts/bootstrap-files/refresh-tarballs.bash --targets=aarch64-apple-darwin,x86_64-apple-darwin
-for sys in aarch64 x86_64; nix-build  -A stdenv --system ${sys}-darwin
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../bootstrap-files/aarch64-apple-darwin.nix  | 30 ++++++----
+ .../bootstrap-files/x86_64-apple-darwin.nix   | 30 ++++++----
+ pkgs/stdenv/darwin/default.nix                | 27 ++++-----
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix   |  4 +-
+ .../darwin/unpack-bootstrap-tools-aarch64.sh  | 57 -------------------
+ pkgs/stdenv/darwin/unpack-bootstrap-tools.sh  | 54 ------------------
+ 6 files changed, 53 insertions(+), 149 deletions(-)
+ delete mode 100644 pkgs/stdenv/darwin/unpack-bootstrap-tools-aarch64.sh
+ delete mode 100644 pkgs/stdenv/darwin/unpack-bootstrap-tools.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302387
-base-commit: cea802fc743e22cb17f515618da2c3c046aba416
+diff --git a/pkgs/stdenv/darwin/bootstrap-files/aarch64-apple-darwin.nix b/pkgs/stdenv/darwin/bootstrap-files/aarch64-apple-darwin.nix
+index 8fd3537fa78a..c3f2d8839547 100644
+--- a/pkgs/stdenv/darwin/bootstrap-files/aarch64-apple-darwin.nix
++++ b/pkgs/stdenv/darwin/bootstrap-files/aarch64-apple-darwin.nix
+@@ -1,12 +1,22 @@
+-let
+-  fetch = { file, sha256, executable ? true }: import <nix/fetchurl.nix> {
+-    url = "http://tarballs.nixos.org/stdenv-darwin/aarch64/20acd4c4f14040485f40e55c0a76c186aa8ca4f3/${file}";
+-    inherit sha256 executable;
+-  }; in
++# Autogenerated by maintainers/scripts/bootstrap-files/refresh-tarballs.bash as:
++# $ ./refresh-tarballs.bash --targets=aarch64-apple-darwin
++#
++# Metadata:
++# - nixpkgs revision: d03a4482228d4d6dbd2d4b425b6dfcd49ebe765f
++# - hydra build: https://hydra.nixos.org/job/nixpkgs/trunk/stdenvBootstrapTools.aarch64-apple-darwin.build/latest
++# - resolved hydra build: https://hydra.nixos.org/build/255282138
++# - instantiated derivation: /nix/store/cahnprnkg9z2aij3hj4rkbkc4l8190mf-stdenv-bootstrap-tools.drv
++# - output directory: /nix/store/zxxcz7sza5ypy061rsg7cmr7h0a96hbb-stdenv-bootstrap-tools
++# - build time: Wed, 03 Apr 2024 07:59:44 +0000
+ {
+-  sh = fetch { file = "sh"; sha256 = "17m3xrlbl99j3vm7rzz3ghb47094dyddrbvs2a6jalczvmx7spnj"; };
+-  bzip2 = fetch { file = "bzip2"; sha256 = "1khs8s5klf76plhlvlc1ma838r8pc1qigk9f5bdycwgbn0nx240q"; };
+-  mkdir = fetch { file = "mkdir"; sha256 = "1m9nk90paazl93v43myv2ay68c1arz39pqr7lk5ddbgb177hgg8a"; };
+-  cpio = fetch { file = "cpio"; sha256 = "17pxq61yjjvyd738fy9f392hc9cfzkl612sdr9rxr3v0dgvm8y09"; };
+-  tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "1v2332k33akm6mrm4bj749rxnnmc2pkbgcslmd0bbkf76bz2ildy"; executable = false; };
++  bootstrapTools = import <nix/fetchurl.nix> {
++    url = "http://tarballs.nixos.org/stdenv/aarch64-apple-darwin/d03a4482228d4d6dbd2d4b425b6dfcd49ebe765f/bootstrap-tools.tar.xz";
++    hash = "sha256-a37OgMdTHjFyKs4UTxoD7zx6Te3A7zsSjhbFHzbNxQ8=";
++  };
++  unpack = import <nix/fetchurl.nix> {
++    url = "http://tarballs.nixos.org/stdenv/aarch64-apple-darwin/d03a4482228d4d6dbd2d4b425b6dfcd49ebe765f/unpack.nar.xz";
++    hash = "sha256-XCVy6TMDJ1DKFnhIT1NHzdQUjY/TPKLV67Zi/ANIpms=";
++    name = "unpack";
++    unpack = true;
++  };
+ }
+diff --git a/pkgs/stdenv/darwin/bootstrap-files/x86_64-apple-darwin.nix b/pkgs/stdenv/darwin/bootstrap-files/x86_64-apple-darwin.nix
+index aed2285d8936..bbef3ec3345b 100644
+--- a/pkgs/stdenv/darwin/bootstrap-files/x86_64-apple-darwin.nix
++++ b/pkgs/stdenv/darwin/bootstrap-files/x86_64-apple-darwin.nix
+@@ -1,12 +1,22 @@
+-let
+-  fetch = { file, sha256, executable ? true }: import <nix/fetchurl.nix> {
+-    url = "http://tarballs.nixos.org/stdenv-darwin/x86_64/c253216595572930316f2be737dc288a1da22558/${file}";
+-    inherit sha256 executable;
+-  }; in
++# Autogenerated by maintainers/scripts/bootstrap-files/refresh-tarballs.bash as:
++# $ ./refresh-tarballs.bash --targets=x86_64-apple-darwin
++#
++# Metadata:
++# - nixpkgs revision: d03a4482228d4d6dbd2d4b425b6dfcd49ebe765f
++# - hydra build: https://hydra.nixos.org/job/nixpkgs/trunk/stdenvBootstrapTools.x86_64-apple-darwin.build/latest
++# - resolved hydra build: https://hydra.nixos.org/build/255281731
++# - instantiated derivation: /nix/store/44wnr0ikrbcxkakfqhhm2cz6gsh6wjni-stdenv-bootstrap-tools.drv
++# - output directory: /nix/store/lsl9rl3zj9nr318w471vvmlvxzj21b2k-stdenv-bootstrap-tools
++# - build time: Wed, 03 Apr 2024 07:56:15 +0000
+ {
+-  sh = fetch { file = "sh"; sha256 = "sha256-igMAVEfumFv/LUNTGfNi2nSehgTNIP4Sg+f3L7u6SMA="; };
+-  bzip2 = fetch { file = "bzip2"; sha256 = "sha256-K3rhkJZipudT1Jgh+l41Y/fNsMkrPtiAsNRDha/lpZI="; };
+-  mkdir = fetch { file = "mkdir"; sha256 = "sha256-VddFELwLDJGNADKB1fWwWPBtIAlEUgJv2hXRmC4NEeM="; };
+-  cpio = fetch { file = "cpio"; sha256 = "sha256-SWkwvLaFyV44kLKL2nx720SvcL4ej/p2V/bX3uqAGO0="; };
+-  tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "sha256-kRC/bhCmlD4L7KAvJQgcukk7AinkMz4IwmG1rqlh5tA="; executable = false; };
++  bootstrapTools = import <nix/fetchurl.nix> {
++    url = "http://tarballs.nixos.org/stdenv/x86_64-apple-darwin/d03a4482228d4d6dbd2d4b425b6dfcd49ebe765f/bootstrap-tools.tar.xz";
++    hash = "sha256-3OBigzlbu/Z6g8r7hsOWg95HTv7IJw9Nvbamwvw+88w=";
++  };
++  unpack = import <nix/fetchurl.nix> {
++    url = "http://tarballs.nixos.org/stdenv/x86_64-apple-darwin/d03a4482228d4d6dbd2d4b425b6dfcd49ebe765f/unpack.nar.xz";
++    hash = "sha256-93GK8LjjgUBknxsylfGVr0DG4AbWVIQEIWrwxhDW07k=";
++    name = "unpack";
++    unpack = true;
++  };
+ }
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index c0b6694bfd4e..1786fce83a1f 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -52,10 +52,17 @@ let
+     inherit system;
+ 
+     name = "bootstrap-tools";
+-    builder = bootstrapFiles.sh; # Not a filename! Attribute 'sh' on bootstrapFiles
+-    args = if localSystem.isAarch64 then [ ./unpack-bootstrap-tools-aarch64.sh ] else [ ./unpack-bootstrap-tools.sh ];
++    builder = "${bootstrapFiles.unpack}/bin/bash";
+ 
+-    inherit (bootstrapFiles) mkdir bzip2 cpio tarball;
++    args = [
++      "${bootstrapFiles.unpack}/bootstrap-tools-unpack.sh"
++        bootstrapFiles.bootstrapTools
++    ];
++
++    PATH = lib.makeBinPath [
++      (placeholder "out")
++      bootstrapFiles.unpack
++    ];
+ 
+     __impureHostDeps = commonImpureHostDeps;
+   } // lib.optionalAttrs config.contentAddressedByDefault {
+@@ -226,20 +233,10 @@ in
+       ccWrapperStdenv = self.stdenv;
+ 
+       bash = bootstrapTools;
+-
+       coreutils = bootstrapTools;
++      cpio = bootstrapTools;
+       gnugrep = bootstrapTools;
+-
+-      # Either pbzx or Libsystem is required from bootstrap tools (one is used building the other).
+-      pbzx = if localSystem.isAarch64 then bootstrapTools else super.pbzx;
+-      cpio = self.stdenv.mkDerivation {
+-        name = "bootstrap-stage0-cpio";
+-        buildCommand = ''
+-          mkdir -p $out/bin
+-          ln -s ${bootstrapFiles.cpio} $out/bin/cpio
+-        '';
+-        passthru.isFromBootstrapFiles = true;
+-      };
++      pbzx = bootstrapTools;
+ 
+       darwin = super.darwin.overrideScope (selfDarwin: superDarwin: {
+         # Prevent CF from being propagated to the initial stdenv. Packages that require it
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index 1783ac7a535a..bacad15a68bc 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -395,8 +395,7 @@ rec {
+   };
+ 
+   # The ultimate test: bootstrap a whole stdenv from the tools specified above and get a package set out of it
+-  # TODO: uncomment once https://github.com/NixOS/nixpkgs/issues/222717 is resolved
+-  /*
++  # eg: nix-build -A freshBootstrapTools.test-pkgs.stdenv
+   test-pkgs = import test-pkgspath {
+     # if the bootstrap tools are for another platform, we should be testing
+     # that platform.
+@@ -406,5 +405,4 @@ rec {
+         args' = args // { inherit bootstrapFiles; };
+       in (import (test-pkgspath + "/pkgs/stdenv/darwin") args');
+   };
+-  */
+ }
+diff --git a/pkgs/stdenv/darwin/unpack-bootstrap-tools-aarch64.sh b/pkgs/stdenv/darwin/unpack-bootstrap-tools-aarch64.sh
+deleted file mode 100644
+index 4bb84f6409cb..000000000000
+--- a/pkgs/stdenv/darwin/unpack-bootstrap-tools-aarch64.sh
++++ /dev/null
+@@ -1,57 +0,0 @@
+-set -euo pipefail
+-
+-# Unpack the bootstrap tools tarball.
+-echo Unpacking the bootstrap tools...
+-$mkdir $out
+-$bzip2 -d < $tarball | (cd $out && $cpio -i)
+-
+-export PATH=$out/bin
+-
+-# Fix codesign wrapper paths
+-sed -i \
+-  -e "1c\
+-#!$out/bin/bash" \
+-  -e "s|[^( ]*\bsigtool\b|$out/bin/sigtool|g" \
+-  $out/bin/codesign
+-
+-updateInstallName() {
+-  local path="$1"
+-
+-  cp "$path" "$path.new"
+-  install_name_tool -id "$path" "$path.new"
+-  # workaround for https://github.com/NixOS/nixpkgs/issues/294518
+-  # libc++.1.0.dylib contains wrong LC_RPATH
+-  if [[ ${path} == *libc++.1.0.dylib ]]; then
+-    install_name_tool -add_rpath @loader_path/.. "${path}.new"
+-  fi
+-  codesign -f -i "$(basename "$path")" -s - "$path.new"
+-  mv -f "$path.new" "$path"
+-}
+-
+-find $out
+-
+-ln -s bash $out/bin/sh
+-ln -s bzip2 $out/bin/bunzip2
+-
+-find $out/lib -type f -name '*.dylib' -print0 | while IFS= read -r -d $'\0' lib; do
+-  updateInstallName "$lib"
+-done
+-
+-# Provide a gunzip script.
+-cat > $out/bin/gunzip <<EOF
+-#!$out/bin/sh
+-exec $out/bin/gzip -d "\$@"
+-EOF
+-chmod +x $out/bin/gunzip
+-
+-# Provide fgrep/egrep.
+-echo "#! $out/bin/sh" > $out/bin/egrep
+-echo "exec $out/bin/grep -E \"\$@\"" >> $out/bin/egrep
+-echo "#! $out/bin/sh" > $out/bin/fgrep
+-echo "exec $out/bin/grep -F \"\$@\"" >> $out/bin/fgrep
+-
+-cat >$out/bin/dsymutil << EOF
+-#!$out/bin/sh
+-EOF
+-
+-chmod +x $out/bin/egrep $out/bin/fgrep $out/bin/dsymutil
+diff --git a/pkgs/stdenv/darwin/unpack-bootstrap-tools.sh b/pkgs/stdenv/darwin/unpack-bootstrap-tools.sh
+deleted file mode 100644
+index 37beeaf28f94..000000000000
+--- a/pkgs/stdenv/darwin/unpack-bootstrap-tools.sh
++++ /dev/null
+@@ -1,54 +0,0 @@
+-set -e
+-
+-# Unpack the bootstrap tools tarball.
+-echo Unpacking the bootstrap tools...
+-$mkdir $out
+-$bzip2 -d < $tarball | (cd $out && $cpio -i)
+-
+-# Set the ELF interpreter / RPATH in the bootstrap binaries.
+-echo Patching the tools...
+-
+-export PATH=$out/bin
+-
+-for i in $out/bin/*; do
+-  if ! test -L $i; then
+-    echo patching $i
+-    install_name_tool -add_rpath $out/lib $i || true
+-  fi
+-done
+-
+-for i in $out/lib/*.dylib $out/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation; do
+-  if test ! -L "$i" -a "$i" != "$out/lib/libSystem*.dylib"; then
+-    echo "Patching $i"
+-
+-    id=$(otool -D "$i" | tail -n 1)
+-    install_name_tool -id "$(dirname $i)/$(basename $id)" $i
+-
+-    libs=$(otool -L "$i" | tail -n +2 | grep -v libSystem | cat)
+-    if [ -n "$libs" ]; then
+-      install_name_tool -add_rpath $out/lib $i
+-    fi
+-  fi
+-done
+-
+-ln -s bash $out/bin/sh
+-ln -s bzip2 $out/bin/bunzip2
+-
+-# Provide a gunzip script.
+-cat > $out/bin/gunzip <<EOF
+-#!$out/bin/sh
+-exec $out/bin/gzip -d "\$@"
+-EOF
+-chmod +x $out/bin/gunzip
+-
+-# Provide fgrep/egrep.
+-echo "#! $out/bin/sh" > $out/bin/egrep
+-echo "exec $out/bin/grep -E \"\$@\"" >> $out/bin/egrep
+-echo "#! $out/bin/sh" > $out/bin/fgrep
+-echo "exec $out/bin/grep -F \"\$@\"" >> $out/bin/fgrep
+-
+-cat >$out/bin/dsymutil << EOF
+-#!$out/bin/sh
+-EOF
+-
+-chmod +x $out/bin/egrep $out/bin/fgrep $out/bin/dsymutil

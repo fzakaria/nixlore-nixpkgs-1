@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-jsonschema: 0.28.0 -> 0.28.1
-Date: Sun, 07 Apr 2024 14:37:25 +0000
-Message-ID: <302215.merged.1712500645@nixpkgs.nixlore.dev>
-In-Reply-To: <302215@nixpkgs.nixlore.dev>
-References: <302215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: 2.11.0 -> 2.11.1
+Date: Sun, 07 Apr 2024 14:38:35 +0000
+Message-ID: <302219.r1985109723@nixpkgs.nixlore.dev>
+In-Reply-To: <302219@nixpkgs.nixlore.dev>
+References: <302219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302219#pullrequestreview-1985109723
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02f3a4437f92f9b8bf421cee3adadddeb91ff53e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

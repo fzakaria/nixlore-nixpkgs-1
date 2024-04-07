@@ -1,41 +1,17 @@
-From: "emilylange" <git@emilylange.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixosTests.forgejo: test /api/forgejo/v1/version
-Date: Sun, 07 Apr 2024 14:58:32 +0000
-Message-ID: <302370.patch.ad4f5f1ff227@nixpkgs.nixlore.dev>
-In-Reply-To: <302370@nixpkgs.nixlore.dev>
-References: <302370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.herepy: 3.6.1 -> 3.6.2
+Date: Sun, 07 Apr 2024 14:58:38 +0000
+Message-ID: <302332.r1985113534@nixpkgs.nixlore.dev>
+In-Reply-To: <302332@nixpkgs.nixlore.dev>
+References: <302332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302370/commits/ad4f5f1ff227c98569731eedebd83ec375b97dec
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302332#pullrequestreview-1985113534
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We forgot to set two version related ldflags in our packaging and this
-should prevent this from going unnoticed again.
+Approved.
 
-Further details are in dab7aa20ed898ed1264edbc7f1ae241427cc3ba6.
-
-(cherry picked from commit 680bc07727ccc10448e4f16c8b7e61cd41c475b0)
----
- nixos/tests/forgejo.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
-index 6acd6acb50fa..b14df0a2c74f 100644
---- a/nixos/tests/forgejo.nix
-+++ b/nixos/tests/forgejo.nix
-@@ -108,6 +108,12 @@ let
- 
-         assert "BEGIN PGP PUBLIC KEY BLOCK" in server.succeed("curl http://localhost:3000/api/v1/signing-key.gpg")
- 
-+        api_version = json.loads(server.succeed("curl http://localhost:3000/api/forgejo/v1/version")).get("version")
-+        assert "development" != api_version and "-gitea-" in api_version, (
-+            "/api/forgejo/v1/version should not return 'development' "
-+            + f"but should contain a gitea compatibility version string. Got '{api_version}' instead."
-+        )
-+
-         server.succeed(
-             "curl --fail http://localhost:3000/user/sign_up | grep 'Registration is disabled. "
-             + "Please contact your site administrator.'"
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

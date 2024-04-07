@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inochi-creator: init at 0.8.4, inochi-session: init at 0.8.3
-Date: Sun, 07 Apr 2024 13:41:52 +0000
-Message-ID: <288841.rc1554978585@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 13:44:11 +0000
+Message-ID: <288841.rc1554979037@nixpkgs.nixlore.dev>
 In-Reply-To: <288841.rc1553821099@nixpkgs.nixlore.dev>
 References: <288841@nixpkgs.nixlore.dev> <288841.rc1553821099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#discussion_r1554978585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288841#discussion_r1554979037
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,14 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  inherit (callPackages ../applications/misc/inochi2d { })
 
-Oh, yeah that's a neat pattern. I don't see a reason why we wouldn't be able to put the creator and session into separate files though:
-
-```Nix
-let
-  mkGeneric = builderArgs: callPackage ./generic.nix { inherit builderArgs; };
-in
-{
-  inochi-creator = import ./creator.nix;
-  inochi-session = import ./session.nix;
-}
-```
+Ah, wait the files need some generic deps such as lib and stdenv. Those would have to be passed explicitly (wouldn't be the end of the world) or I think you could just callPackage rather than import. The second callPackage should override the override functions I think?

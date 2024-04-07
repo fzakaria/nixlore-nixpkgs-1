@@ -1,15 +1,16 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "michojel" <michojel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: lua51Packages.nvim-spectre
-Date: Tue, 02 Apr 2024 12:54:09 +0000
-Message-ID: <266244.closed.1712062449@nixpkgs.nixlore.dev>
-In-Reply-To: <266244@nixpkgs.nixlore.dev>
-References: <266244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 4.9.0.0 -> 4.10.0.0
+Date: Sun, 07 Apr 2024 17:39:34 +0000
+Message-ID: <266365.c2041541062@nixpkgs.nixlore.dev>
+In-Reply-To: <266365@nixpkgs.nixlore.dev>
+References: <266365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266244
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266365#issuecomment-2041541062
+X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I've tested all newer versions and the only one working for me is 4.9.1.0 (tested on nixos-23.11, Gnome 45, X11). Here's the PR: #302394
+I'd appreciate your review.

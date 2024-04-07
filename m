@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [23.11] Kernel updates for 2024-04-04
-Date: Sun, 07 Apr 2024 21:26:05 +0000
-Message-ID: <301641.rc1555089520@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 21:28:50 +0000
+Message-ID: <301641.rc1555090029@nixpkgs.nixlore.dev>
 In-Reply-To: <301641.rc1555087298@nixpkgs.nixlore.dev>
 References: <301641@nixpkgs.nixlore.dev> <301641.rc1555087298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301641#discussion_r1555089520
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301641#discussion_r1555090029
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -    then linuxKernel.packages.linux_6_7
 > -    else linuxKernel.packages.linux_6_1;
 
-Oh I see what you mean, apologies!
-Looks like the issue got fixed on master though. Will look tomorrow what exactly we need to backport.
+Thanks, that's great!
+
+I created https://github.com/NixOS/nixpkgs/issues/302432 for visibility, so other possibly affected folks can look up the recent issues and find it easily.

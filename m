@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentelemetry-collector: 0.96.0 -> 0.97.0
-Date: Sun, 07 Apr 2024 02:26:45 +0000
-Message-ID: <302244.patch.3c70755cd37a@nixpkgs.nixlore.dev>
-In-Reply-To: <302244@nixpkgs.nixlore.dev>
-References: <302244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 124.0.1-1 -> 124.0.2-1
+Date: Sun, 07 Apr 2024 02:26:58 +0000
+Message-ID: <302231.r1984820415@nixpkgs.nixlore.dev>
+In-Reply-To: <302231@nixpkgs.nixlore.dev>
+References: <302231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302244/commits/3c70755cd37a01d22a74370455a2b90df446140f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302231#pullrequestreview-1984820415
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/opentelemetry-collector/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/default.nix b/pkgs/tools/misc/opentelemetry-collector/default.nix
-index fb718c567c62..d8a42d82ed34 100644
---- a/pkgs/tools/misc/opentelemetry-collector/default.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/default.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule rec {
-   pname = "opentelemetry-collector";
--  version = "0.96.0";
-+  version = "0.97.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector";
-     rev = "v${version}";
--    hash = "sha256-/QGRxQRkVXuP3H6AWSqc1U7sA1n0jTNYLa+gQA25Q5M=";
-+    hash = "sha256-0zTEaSylZEU7mCCrMf9aV8V0MMD4Au4y0zacWSLcujg=";
-   };
-   # there is a nested go.mod
-   sourceRoot = "${src.name}/cmd/otelcorecol";
--  vendorHash = "sha256-n548376djwz4Qd9vlid0V9Dr9trLb09gKOP4J+9Znp4=";
-+  vendorHash = "sha256-/8WxTtTTuwdPP/4Bix8d9nkR/w6MDKLyumv4KBx5VqU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Diff LGTM. Builds + runs fine so far, Linux x86-64 on SwayWM.
+![image](https://github.com/NixOS/nixpkgs/assets/938744/0062a60b-774c-4f09-83ba-d5760be6388e)
+
+Reviewed-by: jchv <jchv@users.noreply.github.com>

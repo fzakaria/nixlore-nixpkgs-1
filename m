@@ -1,25 +1,17 @@
-From: "RSWilli" <RSWilli@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unknown Display 31" detected in latest kernel+wayland+nvidia
-Date: Sun, 07 Apr 2024 21:19:42 +0000
-Message-ID: <302059.c2041612702@nixpkgs.nixlore.dev>
-In-Reply-To: <302059@nixpkgs.nixlore.dev>
-References: <302059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] mozillavpn: 2.20.0 -> 2.21.0
+Date: Sun, 07 Apr 2024 21:20:55 +0000
+Message-ID: <302416.r1985254378@nixpkgs.nixlore.dev>
+In-Reply-To: <302416@nixpkgs.nixlore.dev>
+References: <302416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302059#issuecomment-2041612702
-X-GitHub-Login: RSWilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302416#pullrequestreview-1985254378
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Update: I tried out the following, as mentioned in the linked issue:
-> 
-> ```
->   boot.kernelParams = [
->     "initcall_blacklist=simpledrm_platform_driver_init"
->   ];
-> ```
-> 
-> And this seems to solve it. Although this way I didn't see any kernel logs on boot, which had me concerned for a second.
+Approved.
 
-Update on this: I had to revert to an older generation because Helldivers 2 did not start through steam. May be unrelated, but without this param the kernel logs were showing up again on boot. Not sure what's going on there
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

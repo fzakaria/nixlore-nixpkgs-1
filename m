@@ -1,63 +1,53 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "phijor" <phijor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] local-ai: use makeLibraryPath for LD_LIBRARY_PATH
-Date: Sun, 07 Apr 2024 13:40:13 +0000
-Message-ID: <302350.patch.28358e396b6c@nixpkgs.nixlore.dev>
-In-Reply-To: <302350@nixpkgs.nixlore.dev>
-References: <302350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.Agda: Split outputs to reduce closure size
+Date: Sun, 07 Apr 2024 13:40:31 +0000
+Message-ID: <302351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302350/commits/28358e396b6c147eb30b4a54b5aec1f68c2d40fd
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302351
+X-GitHub-Login: phijor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/local-ai/package.nix | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+After enabling a separate binary output for the `Agda` Haskell package, the new `bin` output measures ~100MiB, compared to the ~4.5GiB before. Using it in `agdaWithPackages` reduces the closure size of an Agda installation from ~5GiB to ~3GiB.  The remaining space is taken up mostly by the GHC backend.
 
-diff --git a/pkgs/by-name/lo/local-ai/package.nix b/pkgs/by-name/lo/local-ai/package.nix
-index d3b317a867ae..aadca32a3198 100644
---- a/pkgs/by-name/lo/local-ai/package.nix
-+++ b/pkgs/by-name/lo/local-ai/package.nix
-@@ -1,6 +1,7 @@
- { config
- , stdenv
- , lib
-+, addDriverRunpath
- , fetchpatch
- , fetchFromGitHub
- , protobuf
-@@ -472,19 +473,19 @@ let
- 
-     # patching rpath with patchelf doens't work. The execuable
-     # raises an segmentation fault
--    postFixup = ''
--      wrapProgram $out/bin/${pname} \
--    '' + lib.optionalString with_cublas ''
--      --prefix LD_LIBRARY_PATH : "${lib.getLib libcublas}/lib:${cuda_cudart}/lib:/run/opengl-driver/lib" \
--    '' + lib.optionalString with_clblas ''
--      --prefix LD_LIBRARY_PATH : "${clblast}/lib:${ocl-icd}/lib" \
--    '' + lib.optionalString with_openblas ''
--      --prefix LD_LIBRARY_PATH : "${openblas}/lib" \
--    '' + lib.optionalString with_tts ''
--      --prefix LD_LIBRARY_PATH : "${piper-phonemize}/lib" \
--    '' + ''
--      --prefix PATH : "${ffmpeg}/bin"
--    '';
-+    postFixup =
-+      let
-+        LD_LIBRARY_PATH = [ ]
-+          ++ lib.optionals with_cublas [ (lib.getLib libcublas) cuda_cudart addDriverRunpath.driverLink ]
-+          ++ lib.optionals with_clblas [ clblast ocl-icd ]
-+          ++ lib.optionals with_openblas [ openblas ]
-+          ++ lib.optionals with_tts [ piper-phonemize ];
-+      in
-+      ''
-+        wrapProgram $out/bin/${pname} \
-+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath LD_LIBRARY_PATH}" \
-+        --prefix PATH : "${ffmpeg}/bin"
-+      '';
- 
-     passthru.local-packages = {
-       inherit
+With this change, derivations depending on `haskellPackages.Agda` directly need to pick the right (binary) output.  This concerns in particular `emacsPackages.agda2-mode`.
+
+This is an attempt to resolve #285261.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302351
+base-commit: dc1f25d115c40dc5dfa8da480a429c5ef7a2ed7b

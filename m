@@ -1,25 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
-Date: Sun, 07 Apr 2024 21:39:59 +0000
-Message-ID: <302427.c2041617614@nixpkgs.nixlore.dev>
-In-Reply-To: <302427@nixpkgs.nixlore.dev>
-References: <302427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unicurses: 2.1.3 -> 3.0.0
+Date: Sun, 07 Apr 2024 21:40:46 +0000
+Message-ID: <302101.c2041617800@nixpkgs.nixlore.dev>
+In-Reply-To: <302101@nixpkgs.nixlore.dev>
+References: <302101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#issuecomment-2041617614
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302101#issuecomment-2041617800
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302427` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- ocamlPackages.torch
-
-  3 packages built:
-
-- in-formant
-- libtorch-bin
-- libtorch-bin.dev
+This package received an automatic update shortly after you made this PR, which has now been merged

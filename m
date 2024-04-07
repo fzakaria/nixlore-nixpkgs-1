@@ -1,50 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] home-assistant: 2024.4.0 -> 2024.4.1
-Date: Sun, 07 Apr 2024 00:36:13 +0000
-Message-ID: <302221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.systembridgemodels: 4.0.3 -> 4.0.4
+Date: Sun, 07 Apr 2024 00:36:14 +0000
+Message-ID: <302221.patch.2bfd6be5c0c9@nixpkgs.nixlore.dev>
+In-Reply-To: <302221@nixpkgs.nixlore.dev>
+References: <302221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302221/commits/2bfd6be5c0c937fee42977d2d54d8b746c752f20
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2024.4.1
 https://github.com/timmo001/system-bridge-models/releases/tag/4.0.4
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/systembridgemodels/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302221
-base-commit: 600b15aea1b36eeb43833a50b0e96579147099ff
+diff --git a/pkgs/development/python-modules/systembridgemodels/default.nix b/pkgs/development/python-modules/systembridgemodels/default.nix
+index ee7945ee20b9..82d581ff3e1e 100644
+--- a/pkgs/development/python-modules/systembridgemodels/default.nix
++++ b/pkgs/development/python-modules/systembridgemodels/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "systembridgemodels";
+-  version = "4.0.3";
++  version = "4.0.4";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -18,12 +18,12 @@ buildPythonPackage rec {
+     owner = "timmo001";
+     repo = "system-bridge-models";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5rbj58E8iDu2Rjf0k9Y1UoF3hbN7ntkx6dm20HYpw6I=";
++    hash = "sha256-iFJ95ouhfbaC0D2Gkc1KO+JueYTFTOj1unnYSDyPAe8=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace systembridgemodels/_version.py \
+-      --replace-fail ", dev=0" ""
++      --replace-fail ", dev=1" ""
+   '';
+ 
+   nativeBuildInputs = [

@@ -1,31 +1,15 @@
-From: "AveryLychee" <AveryLychee@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please remove maintainer Avery Lychee
-Date: Sun, 07 Apr 2024 00:47:15 +0000
-Message-ID: <302222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero-cli: 0.18.3.2 -> 0.18.3.3
+Date: Sun, 07 Apr 2024 00:48:32 +0000
+Message-ID: <302158.closed.1712450912@nixpkgs.nixlore.dev>
+In-Reply-To: <302158@nixpkgs.nixlore.dev>
+References: <302158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302222
-X-GitHub-Login: AveryLychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302158
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I became marked as a maintainer on the package `treesheets` many years ago, 
-but since then I have changed careers and have slowly stopped using nixos as much. 
-I don't currently have git installed (and I don't really remember how to use it)
- Please remove me from the maintainer list
-
-I am in the maintainer list as follows:
-```
-  avery = {
-    email = "averyl+nixos@protonmail.com";
-    github = "AveryLychee";
-    githubId = 9147625;
-    name = "Avery Lychee";
-  };
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302222
+Closed without merging.

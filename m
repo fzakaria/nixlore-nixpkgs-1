@@ -1,67 +1,93 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] home-assistant-custom-components.yassi: init at 0.4.0b2
-Date: Sun, 07 Apr 2024 06:32:49 +0000
-Message-ID: <302272.patch.27e3a0231b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python311Packages.midea-beautiful-air: init at 0.10.4
+Date: Sun, 07 Apr 2024 06:32:50 +0000
+Message-ID: <302272.patch.bb9b157eb7d8@nixpkgs.nixlore.dev>
 In-Reply-To: <302272@nixpkgs.nixlore.dev>
 References: <302272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302272/commits/27e3a0231b0644630b2917f9a5a73cffc484b26d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302272/commits/bb9b157eb7d857a69361e77626bc3d4f2957bfd4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beta because stable versions are broken-ish.
 ---
- .../custom-components/default.nix             |  2 ++
- .../custom-components/yassi/default.nix       | 29 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/yassi/default.nix
+ .../midea-beautiful-air/default.nix           | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/midea-beautiful-air/default.nix
 
-diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-index 449c5ee0eb06..768c13b12b35 100644
---- a/pkgs/servers/home-assistant/custom-components/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/default.nix
-@@ -35,4 +35,6 @@
-   smartthinq-sensors = callPackage ./smartthinq-sensors {};
- 
-   waste_collection_schedule = callPackage ./waste_collection_schedule {};
-+
-+  yassi = callPackage ./yassi {};
- }
-diff --git a/pkgs/servers/home-assistant/custom-components/yassi/default.nix b/pkgs/servers/home-assistant/custom-components/yassi/default.nix
+diff --git a/pkgs/development/python-modules/midea-beautiful-air/default.nix b/pkgs/development/python-modules/midea-beautiful-air/default.nix
 new file mode 100644
-index 000000000000..1d414487e338
+index 000000000000..aad82049890b
 --- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/yassi/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/midea-beautiful-air/default.nix
+@@ -0,0 +1,54 @@
 +{ lib
-+, buildHomeAssistantComponent
++, buildPythonPackage
 +, fetchFromGitHub
-+, pysmartthings
++, setuptools
++, cryptography
++, requests
++, pytestCheckHook
++, pytest-socket
++, requests-mock
 +}:
 +
-+buildHomeAssistantComponent rec {
-+  owner = "samuelspagl";
-+  domain = "samsung_soundbar";
-+  version = "0.4.0b2";
++buildPythonPackage rec {
++  pname = "midea-beautiful-air";
++  version = "0.10.4";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    inherit owner;
-+    repo = "ha_samsung_soundbar";
-+    rev = version;
-+    hash = "sha256-htAUCQe8mpk+GFwxXkPVnWS0m3mZd2hUt+f4qES+W4U=";
++    owner = "nbogojevic";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-1IOv9K8f69iRpYaCx3k0smVrCKPmDxlT/1uVoTyvIjU=";
 +  };
 +
-+  propagatedBuildInputs = [ pysmartthings ];
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    cryptography
++    requests
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-socket
++    requests-mock
++  ];
++
++  disabledTestPaths = [
++    # tests optional dependencies + network
++    "tests/test_cli.py"
++  ];
++
++  pythonImportsCheck = [ "midea_beautiful" ];
 +
 +  meta = with lib; {
-+    description = "A HomeAssistant integration for Samsung Soundbars";
-+    homepage = "https://ha-samsung-soundbar.vercel.app/";
-+    changelog = "https://github.com/samuelspagl/ha_samsung_soundbar/releases/tag/${version}";
++    description = "Python client for accessing Midea air conditioners and dehumidifiers (Midea, Comfee, Inventor EVO) via local network";
++    homepage = "https://github.com/nbogojevic/midea-beautiful-air";
++    changelog = "https://github.com/nbogojevic/midea-beautiful-air/releases/tag/v${version}";
 +    maintainers = with maintainers; [ k900 ];
-+    # https://github.com/samuelspagl/ha_samsung_soundbar/issues/31
-+    license = licenses.unfree;
++    mainProgram = "midea-beautiful-air-cli";
++    license = licenses.mit;
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a1a62a2c0976..ccddbdb50c2d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7337,6 +7337,8 @@ self: super: with self; {
+ 
+   microsoft-kiota-serialization-text = callPackage ../development/python-modules/microsoft-kiota-serialization-text { };
+ 
++  midea-beautiful-air = callPackage ../development/python-modules/midea-beautiful-air { };
++
+   midiutil = callPackage ../development/python-modules/midiutil { };
+ 
+   mido = callPackage ../development/python-modules/mido { };

@@ -1,19 +1,20 @@
-From: "sudosubin" <sudosubin@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-jsonschema: 0.28.0 -> 0.28.1
-Date: Sun, 07 Apr 2024 03:36:32 +0000
-Message-ID: <302215.r1984836807@nixpkgs.nixlore.dev>
-In-Reply-To: <302215@nixpkgs.nixlore.dev>
-References: <302215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _86Box: reformat according to RFC166, 4.1 -> 4.1.1
+Date: Sun, 07 Apr 2024 03:38:23 +0000
+Message-ID: <302256.c2041296779@nixpkgs.nixlore.dev>
+In-Reply-To: <302256@nixpkgs.nixlore.dev>
+References: <302256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302215#pullrequestreview-1984836807
-X-GitHub-Login: sudosubin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302256#issuecomment-2041296779
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 302256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks :)
+  2 packages built:
 
-Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>
+- _86Box
+- _86Box-with-roms

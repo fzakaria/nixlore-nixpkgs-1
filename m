@@ -1,25 +1,23 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: use makeShellWrapper instead to wrap program to support command line options
-Date: Sun, 07 Apr 2024 03:44:55 +0000
-Message-ID: <300443.rc1554809325@nixpkgs.nixlore.dev>
-In-Reply-To: <300443.rc1553466932@nixpkgs.nixlore.dev>
-References: <300443@nixpkgs.nixlore.dev> <300443.rc1553466932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: don't add kio's KCMs to systemsettings
+Date: Sun, 07 Apr 2024 05:33:47 +0000
+Message-ID: <300241.rc1554819461@nixpkgs.nixlore.dev>
+In-Reply-To: <300241.patch.15f795e391c7@nixpkgs.nixlore.dev>
+References: <300241@nixpkgs.nixlore.dev> <300241.patch.15f795e391c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300443#discussion_r1554809325
-X-GitHub-Login: pokon548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300241#discussion_r1554819461
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/qq/default.nix b/pkgs/applications/networking/instant-messengers/qq/default.nix
-> @@ -77,7 +78,8 @@ stdenv.mkDerivation {
->        --replace "/usr/share" "$out/share"
->      makeWrapper $out/opt/QQ/qq $out/bin/qq \
->        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
-> -      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+> diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+> @@ -170,7 +170,7 @@ in {
+>          breeze.qt5
+>          plasma-integration.qt5
+>          pkgs.plasma5Packages.kwayland-integration
+> -        pkgs.plasma5Packages.kio
+> +        (pkgs.plasma5Packages.kio.override { withoutKcms = true; })
 
-> Then you are editing nothing in this PR. `makeWrapper` and `makeShellWrapper` are the same thing.
-
-You remind me that I find this situation on `nixpak` environment. Maybe this case is only reproducible if there is only limited env. Will try to reproduce and see the result
+Maybe we should flip the flag here? I think nixpkgs generally tends to prefer `withFoo` options to `withoutFoo`.

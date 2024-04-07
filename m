@@ -1,40 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pysnmp-lextudio: 6.0.11 -> 6.1.2
-Date: Sun, 07 Apr 2024 10:51:18 +0000
-Message-ID: <302311.patch.f9232aa717f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pysmi-lextudio: 1.3.3 -> 1.4.3
+Date: Sun, 07 Apr 2024 10:51:19 +0000
+Message-ID: <302311.patch.6a2f5cb76456@nixpkgs.nixlore.dev>
 In-Reply-To: <302311@nixpkgs.nixlore.dev>
 References: <302311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302311/commits/f9232aa717f53da48739edc5c1897657e33c998a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302311/commits/6a2f5cb76456ff330a011621693075b2ec25d7cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lextudio/pysnmp/blob/refs/tags/v6.1.2/CHANGES.txt
+https://github.com/lextudio/pysmi/blob/v1.4.3/CHANGES.rst
 ---
- pkgs/development/python-modules/pysnmp-lextudio/default.nix | 4 ++--
+ pkgs/development/python-modules/pysmi-lextudio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pysnmp-lextudio/default.nix b/pkgs/development/python-modules/pysnmp-lextudio/default.nix
-index ef50f244a430..2f921aa8039a 100644
---- a/pkgs/development/python-modules/pysnmp-lextudio/default.nix
-+++ b/pkgs/development/python-modules/pysnmp-lextudio/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/pysmi-lextudio/default.nix b/pkgs/development/python-modules/pysmi-lextudio/default.nix
+index 1ca9e1bd02c9..184c8a8bd8f2 100644
+--- a/pkgs/development/python-modules/pysmi-lextudio/default.nix
++++ b/pkgs/development/python-modules/pysmi-lextudio/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "pysnmp-lextudio";
--  version = "6.0.11";
-+  version = "6.1.2";
+   pname = "pysmi-lextudio";
+-  version = "1.3.3";
++  version = "1.4.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.7";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "lextudio";
-     repo = "pysnmp";
+     repo = "pysmi";
      rev = "refs/tags/v${version}";
--    hash = "sha256-h/FxiGjBZqO82omkVqz+fws398Iz1EkHbZPMYIzG+t0=";
-+    hash = "sha256-iVej39OmTPiZL11+IetnqHaxFAhZ/YR7tjiRoc7pu8U=";
+-    hash = "sha256-GApjr7KUd7KkdxsbLTzFNdWWol7b/8udrY9q/lls2ro=";
++    hash = "sha256-JrWVoK7fqESUIJeprjB28iaqOEWgsTpTqUEmSZp9XDk=";
    };
  
    nativeBuildInputs = [

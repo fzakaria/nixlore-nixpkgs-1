@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.django-countries: 7.5.1 -> 7.6.1
-Date: Sun, 07 Apr 2024 16:27:13 +0000
-Message-ID: <302315.c2041521972@nixpkgs.nixlore.dev>
-In-Reply-To: <302315@nixpkgs.nixlore.dev>
-References: <302315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-unfmt: init at 0.3.3
+Date: Sun, 07 Apr 2024 16:28:13 +0000
+Message-ID: <302384.c2041522207@nixpkgs.nixlore.dev>
+In-Reply-To: <302384@nixpkgs.nixlore.dev>
+References: <302384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302315#issuecomment-2041521972
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302384#issuecomment-2041522207
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Untested revert in #302385
+@Aleksanaa ty for the quick review :3
+
+Addressed your comments with latest force push.

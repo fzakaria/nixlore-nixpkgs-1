@@ -1,15 +1,15 @@
-From: "willmorong" <willmorong@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spectacle not working
-Date: Sun, 07 Apr 2024 23:26:48 +0000
-Message-ID: <302002.c2041643567@nixpkgs.nixlore.dev>
-In-Reply-To: <302002@nixpkgs.nixlore.dev>
-References: <302002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.qcs-api-client: 0.23.1 -> 0.23.3
+Date: Sun, 07 Apr 2024 23:38:50 +0000
+Message-ID: <301753.closed.1712533130@nixpkgs.nixlore.dev>
+In-Reply-To: <301753@nixpkgs.nixlore.dev>
+References: <301753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302002#issuecomment-2041643567
-X-GitHub-Login: willmorong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301753
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same here, latest nixos
+Closed without merging.

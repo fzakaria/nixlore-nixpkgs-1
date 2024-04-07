@@ -1,27 +1,19 @@
-From: "EricTheMagician" <EricTheMagician@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add the conda package manager
-Date: Sun, 07 Apr 2024 14:52:00 +0000
-Message-ID: <296461.rc1554991071@nixpkgs.nixlore.dev>
-In-Reply-To: <296461.rc1549126877@nixpkgs.nixlore.dev>
-References: <296461@nixpkgs.nixlore.dev> <296461.rc1549126877@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 14:58:30 +0000
+Message-ID: <296461.r1985113513@nixpkgs.nixlore.dev>
+In-Reply-To: <296461@nixpkgs.nixlore.dev>
+References: <296461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#discussion_r1554991071
-X-GitHub-Login: EricTheMagician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296461#pullrequestreview-1985113513
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libmamba/package.nix b/pkgs/by-name/li/libmamba/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    rev = "${pname}-${version}";
-> +    hash = "sha256-HfmvLi9IBWlaGAn2Ej4Bnm4b3l19jEXwNl5IUkdVxi0=";
-> +  };
-> +  nativeBuildInputs = [
-> +    cmake
-> +    python3
-> +  ];
-> +  propagatedBuildInputs = [
+Approved.
 
-Do you have an example that I could look at?
+Thanks, I think this looks great. I'll wait for Ofborg and for potential objections and merge tomorrow
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>

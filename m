@@ -1,33 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] kdePackages.akonadi-search: move corrosion to nativeBuildInputs
+Subject: [PATCH 2/2] _86Box: 4.1 -> 4.1.1
 Date: Sun, 07 Apr 2024 02:58:42 +0000
-Message-ID: <302255.patch.448d90fc1306@nixpkgs.nixlore.dev>
-In-Reply-To: <302255@nixpkgs.nixlore.dev>
-References: <302255@nixpkgs.nixlore.dev>
+Message-ID: <302256.patch.b17d1291408e@nixpkgs.nixlore.dev>
+In-Reply-To: <302256@nixpkgs.nixlore.dev>
+References: <302256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302255/commits/448d90fc1306cd5d18c5f69b449571952091c048
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302256/commits/b17d1291408e093831c7e47d85cf0118b445ff6c
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/gear/akonadi-search/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/applications/emulators/86box/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/kde/gear/akonadi-search/default.nix b/pkgs/kde/gear/akonadi-search/default.nix
-index 3cc1a01bd878..7e3527f9e41f 100644
---- a/pkgs/kde/gear/akonadi-search/default.nix
-+++ b/pkgs/kde/gear/akonadi-search/default.nix
-@@ -26,8 +26,9 @@ mkKdeDerivation rec {
-   extraNativeBuildInputs = [
-     rustPlatform.cargoSetupHook
-     cargo
-+    corrosion
-     rustc
-   ];
+diff --git a/pkgs/applications/emulators/86box/default.nix b/pkgs/applications/emulators/86box/default.nix
+index e509bd9bff9e..1e9b887d2d6a 100644
+--- a/pkgs/applications/emulators/86box/default.nix
++++ b/pkgs/applications/emulators/86box/default.nix
+@@ -29,13 +29,13 @@
  
--  extraBuildInputs = [corrosion xapian];
-+  extraBuildInputs = [xapian];
- }
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "86Box";
+-  version = "4.1";
++  version = "4.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "86Box";
+     repo = "86Box";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-JYOJFXiUTLRs6AEMYNx88PwcVw13ChQzV1ZE5OtX6Ds=";
++    hash = "sha256-ioE0EVIXv/biXXvLqwhmtZ/RJM0nLqcE+i+CU+WXBY4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -86,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+       owner = "86Box";
+       repo = "roms";
+       rev = "v${finalAttrs.version}";
+-      hash = "sha256-1HtoizO0QIGNjQTW0clzRp40h1ulw55+iTYz12UJSms=";
++      hash = "sha256-58nNTOLund/KeDlNwzwwihjFVigs/P0K8SN07zExE2c=";
+     };
+   };
+ 

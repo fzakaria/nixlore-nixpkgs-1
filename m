@@ -1,53 +1,140 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "hellwolf" <hellwolf@freehell.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] insync-nautilus: init at 3.8.7.50516
-Date: Sun, 07 Apr 2024 20:49:55 +0000
-Message-ID: <302422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] insync: include emblem-icons
+Date: Sun, 07 Apr 2024 20:49:56 +0000
+Message-ID: <302422.patch.1d0d67d4d4ce@nixpkgs.nixlore.dev>
+In-Reply-To: <302422@nixpkgs.nixlore.dev>
+References: <302422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302422/commits/1d0d67d4d4ce6b36d0d679560f9583bd6b4cf417
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-insync-nautilus: initial package
-
-This package allows nautilus file manager to show insync emblems of syncing status:
-
-![image](https://github.com/NixOS/nixpkgs/assets/186660/a8b0fea1-538e-4ef6-ad62-9c556f029355)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- insync-emblem-icons is included, which is used by other insync
+  pakcages.
 ---
+ pkgs/by-name/in/insync/package.nix | 73 +++++++++++++++++-------------
+ 1 file changed, 41 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302422
-base-commit: 9c1dbc6076d59e38c3bb2125f7dd8a60b345960a
+diff --git a/pkgs/by-name/in/insync/package.nix b/pkgs/by-name/in/insync/package.nix
+index b8206c38ce90..7ec64182f947 100644
+--- a/pkgs/by-name/in/insync/package.nix
++++ b/pkgs/by-name/in/insync/package.nix
+@@ -6,7 +6,6 @@
+ , autoPatchelfHook
+ , dpkg
+ , nss
+-, cacert
+ , alsa-lib
+ , libvorbis
+ , libdrm
+@@ -22,36 +21,24 @@ let
+   # Find a binary from https://www.insynchq.com/downloads/linux#ubuntu.
+   version = "3.8.7.50516";
+   ubuntu-dist = "mantic_amd64";
+-  meta = with lib; {
+-    platforms = ["x86_64-linux"];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ hellwolf ];
+-    homepage = "https://www.insynchq.com";
+-    description = "Google Drive sync and backup with multiple account support";
+-    longDescription = ''
+-     Insync is a commercial application that syncs your Drive files to your
+-     computer.  It has more advanced features than Google's official client
+-     such as multiple account support, Google Doc conversion, symlink support,
+-     and built in sharing.
+-
+-     There is a 15-day free trial, and it is a paid application after that.
+-
+-     Known bug(s):
+-
+-     1) Currently the system try icon does not render correctly.
+-    '';
+-    mainProgram = "insync";
+-  };
+-
++  insyncDeb = (fetchurl {
++    urls = [
++      "https://cdn.insynchq.com/builds/linux/insync_${version}-${ubuntu-dist}.deb"
++      "https://web.archive.org/web/20240409080945/https://cdn.insynchq.com/builds/linux/insync_${version}-${ubuntu-dist}.deb"
++    ];
++    hash = "sha256-U7BcgghbdR7r9WiZpEOka+BzXwnxrzL6p4imGESuB/k=";
++  });
++  insyncEmblemIconsDeb = (fetchurl {
++    urls = [
++      "https://cdn.insynchq.com/builds/linux/insync-emblem-icons_${version}_all.deb"
++      "https://web.archive.org/web/20240409081214/https://cdn.insynchq.com/builds/linux/insync-emblem-icons_${version}_all.deb"
++    ];
++    hash = "sha256-uALaIxETEEkjDTx331uIsb4VswWk2K0dGuDMYH8v5U8=";
++  });
+   insync-pkg = stdenvNoCC.mkDerivation {
+     name = "${pname}-pkg-${version}";
+-    inherit version meta;
+ 
+-    src = fetchurl {
+-      url = "https://cdn.insynchq.com/builds/linux/insync_${version}-${ubuntu-dist}.deb";
+-      sha256 = "sha256-U7BcgghbdR7r9WiZpEOka+BzXwnxrzL6p4imGESuB/k=";
+-    };
++    srcs = [ insyncDeb insyncEmblemIconsDeb ];
+ 
+     nativeBuildInputs = [
+       dpkg
+@@ -71,7 +58,8 @@ let
+     ];
+ 
+     unpackPhase = ''
+-      dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner
++      dpkg-deb --fsys-tarfile ${insyncDeb} | tar -x --no-same-permissions --no-same-owner
++      dpkg-deb --fsys-tarfile ${insyncEmblemIconsDeb} | tar -x --no-same-permissions --no-same-owner
+     '';
+ 
+     installPhase = ''
+@@ -88,8 +76,7 @@ let
+   };
+ 
+ in buildFHSEnv {
+-  name = pname;
+-  inherit meta;
++  inherit pname version;
+ 
+   targetPkgs = pkgs: with pkgs; [
+     libudev0-shim
+@@ -97,7 +84,7 @@ in buildFHSEnv {
+   ];
+ 
+   extraInstallCommands = ''
+-    cp -rsHf "${insync-pkg}"/share $out
++    cp -rsHf "${insync-pkg}"/share $out/
+   '';
+ 
+   runScript = writeShellScript "insync-wrapper.sh" ''
+@@ -119,4 +106,26 @@ in buildFHSEnv {
+   unshareCgroup = false;
+ 
+   dieWithParent = true;
++
++  meta = with lib; {
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = licenses.unfree;
++    maintainers = with maintainers; [ hellwolf ];
++    homepage = "https://www.insynchq.com";
++    description = "Google Drive sync and backup with multiple account support";
++    longDescription = ''
++     Insync is a commercial application that syncs your Drive files to your
++     computer.  It has more advanced features than Google's official client
++     such as multiple account support, Google Doc conversion, symlink support,
++     and built in sharing.
++
++     There is a 15-day free trial, and it is a paid application after that.
++
++     Known bug(s):
++
++     1) Currently the system try icon does not render correctly.
++    '';
++    mainProgram = "insync";
++  };
+ }

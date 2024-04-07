@@ -1,105 +1,49 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [23.11] kernel: zfs broken on non-x86_64
-Date: Sun, 07 Apr 2024 21:28:09 +0000
-Message-ID: <302432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.Rarr: fix build
+Date: Sun, 07 Apr 2024 21:28:25 +0000
+Message-ID: <302433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302432
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302433
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of e38d7cb66ea4f7a0eb6681920615dfcc30fc2920 `pkgs.zfs.latestCompatibleLinuxPackages` on 23.11 is broken on aarch64.
+## Description of changes
 
-I believe this is because https://github.com/NixOS/nixpkgs/pull/301641 bumps the required version to 6.6, but the constraint in `zfs/stable.nix` is `<6.2`:
+Add missing sysdeps
 
-https://github.com/NixOS/nixpkgs/blob/e38d7cb66ea4f7a0eb6681920615dfcc30fc2920/pkgs/os-specific/linux/zfs/stable.nix#L18-L23
+## Things done
 
-Maintainers are [aware of it](https://github.com/NixOS/nixpkgs/pull/301641#discussion_r1555089520), registering the issue here for visibility.
-
-log output
-```
-[motiejus@fwminex:~/code/config]$ nom build .#nixosConfigurations.fra1-a.config.system.build.toplevel
-Using saved setting for 'extra-experimental-features = nix-command flakes' from ~/.local/share/nix/trusted-settings.json.
-Using saved setting for 'trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=' from ~/.local/share/nix/trusted-settings.json.
-Using saved setting for 'trusted-substituters = https://cache.nixos.org/' from ~/.local/share/nix/trusted-settings.json.
-error:
-       … while calling the 'derivationStrict' builtin
-
-         at /builtin/derivation.nix:9:12: (source not available)
-
-       … while evaluating derivation 'nixos-system-fra1-a-23.11.20240406.e38d7cb'
-         whose name attribute is located at /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/pkgs/stdenv/generic/make-derivation.nix:348:7
-
-       … while evaluating attribute 'buildCommand' of derivation 'nixos-system-fra1-a-23.11.20240406.e38d7cb'
-
-         at /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/nixos/modules/system/activation/top-level.nix:53:5:
-
-           52|     passAsFile = [ "extraDependencies" ];
-           53|     buildCommand = systemBuilder;
-             |     ^
-           54|
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Package ‘zfs-kernel-2.2.3-6.6.25’ in /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/pkgs/os-specific/linux/zfs/generic.nix:213 is marked as broken, refusing to evaluate.
-
-       a) To temporarily allow broken packages, you can use an environment variable
-          for a single invocation of the nix tools.
-
-            $ export NIXPKGS_ALLOW_BROKEN=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowBroken = true; }
-       in configuration.nix to override this.
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowBroken = true; }
-       to ~/.config/nixpkgs/config.nix.
-┏━ 1 Errors: 
-┃ error:
-┃        … while calling the 'derivationStrict' builtin
-┃ 
-┃          at /builtin/derivation.nix:9:12: (source not available)
-┃ 
-┃        … while evaluating derivation 'nixos-system-fra1-a-23.11.20240406.e38d7cb'
-┃          whose name attribute is located at /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/pkgs/stdenv/generic/make-derivation.nix:348:7
-┃ 
-┃        … while evaluating attribute 'buildCommand' of derivation 'nixos-system-fra1-a-23.11.20240406.e38d7cb'
-┃ 
-┃          at /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/nixos/modules/system/activation/top-level.nix:53:5:
-┃ 
-┃            52|     passAsFile = [ "extraDependencies" ];
-┃            53|     buildCommand = systemBuilder;
-┃              |     ^
-┃            54|
-┃ 
-┃        (stack trace truncated; use '--show-trace' to show the full trace)
-┃ 
-┃        error: Package ‘zfs-kernel-2.2.3-6.6.25’ in /nix/store/6nfpbajyzwxq6wrhn20l13rhckhv26rc-source/pkgs/os-specific/linux/zfs/generic.nix:213 is marked a…
-┃ 
-┃        a) To temporarily allow broken packages, you can use an environment variable
-┃           for a single invocation of the nix tools.
-┃ 
-┃             $ export NIXPKGS_ALLOW_BROKEN=1
-┃ 
-┃           Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-┃                 then pass `--impure` in order to allow use of environment variables.
-┃ 
-┃        b) For `nixos-rebuild` you can set
-┃          { nixpkgs.config.allowBroken = true; }
-┃        in configuration.nix to override this.
-┃ 
-┃        c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-┃          { allowBroken = true; }
-┃        to ~/.config/nixpkgs/config.nix.
-┣━━━                                                             
-┗━ ∑ ⚠ Exited with 1 errors reported by nix at 23:59:20 after 22s
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/302432
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302433
+base-commit: b7ea13261af642a2d4f7a19a8e938c53a946fd47

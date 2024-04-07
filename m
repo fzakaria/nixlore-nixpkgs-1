@@ -1,17 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] markdown-oxide: 0.0.6 -> 0.0.16
-Date: Sun, 07 Apr 2024 16:56:08 +0000
-Message-ID: <302380.r1985130971@nixpkgs.nixlore.dev>
-In-Reply-To: <302380@nixpkgs.nixlore.dev>
-References: <302380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "Unwrap python scripts when building an environment"
+Date: Sun, 07 Apr 2024 16:57:02 +0000
+Message-ID: <302385.c2041529460@nixpkgs.nixlore.dev>
+In-Reply-To: <302385@nixpkgs.nixlore.dev>
+References: <302385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302380#pullrequestreview-1985130971
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302385#issuecomment-2041529460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: linsui <linsui@users.noreply.github.com>
+With just the first revert gobject-introspection didn't want to build and complained about missing python packages, so I assume we also need to revert the other python changes. As they wheren't done in proper commits, I needed to split the commit a bit.

@@ -1,29 +1,21 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
-Date: Sun, 07 Apr 2024 07:20:59 +0000
-Message-ID: <300402.c2041347798@nixpkgs.nixlore.dev>
-In-Reply-To: <300402@nixpkgs.nixlore.dev>
-References: <300402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] guitarix: 0.44.1 -> 0.46.0
+Date: Sun, 07 Apr 2024 10:20:39 +0000
+Message-ID: <300108.r1984964360@nixpkgs.nixlore.dev>
+In-Reply-To: <300108@nixpkgs.nixlore.dev>
+References: <300108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#issuecomment-2041347798
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300108#pullrequestreview-1984964360
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ncfavier re: audio
+Approved.
 
-I compared my Steam directory vs. the vanilla DF data directory, and there's barely any sound in vanilla compared to the Steam version. It's the same way in 50.11 too. Strange about song_game.ogg not playing though...it plays on prior versions like 0.47.05.
+I get two non-critical errors on startup, but the same errors appear with guitarix 0.44.1, so it's not relevant to this pull request.
 
-I assume your menu looks like this?
+![image](https://github.com/NixOS/nixpkgs/assets/590517/010b4086-cb0b-499c-9c10-6ee43065ae24)
 
-![Screenshot_20240407_001626](https://github.com/NixOS/nixpkgs/assets/369111/8b250fba-fe7c-47c6-97f6-6691d0c3f7e3)
-
-If I export `NIXPKGS_DF_OPTS=fmod` then the menu finally says:
-
-![Screenshot_20240407_001540](https://github.com/NixOS/nixpkgs/assets/369111/87bccae4-8b04-41b8-bb69-13871b464b02)
-
-Yet there's no audio at all... a couple friends with some non-NixOS linux setups will try it and see if it's broken without the packaging. Or worst case, I can do a qemu vm or something.
-
-re: `double free or corruption (out)` I haven't reproduced this, although I _have_ seen division by zero errors when using dfhack on exit; it was enough to force an `exit 0` from the `expect` scripts after it prints what we expect, because exiting can be slightly broken in general...
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>

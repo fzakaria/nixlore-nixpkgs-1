@@ -1,15 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] texlive.bin.core: patch ttfdump buffer overflow, CVE 2024-25262
-Date: Sun, 07 Apr 2024 12:48:58 +0000
-Message-ID: <299583.c2041460169@nixpkgs.nixlore.dev>
-In-Reply-To: <299583@nixpkgs.nixlore.dev>
-References: <299583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 261 -> 263
+Date: Sun, 07 Apr 2024 12:59:33 +0000
+Message-ID: <300021.c2041462810@nixpkgs.nixlore.dev>
+In-Reply-To: <300021@nixpkgs.nixlore.dev>
+References: <300021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299583#issuecomment-2041460169
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300021#issuecomment-2041462810
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl the tests are passing (x86_64-darwin failed only because of timeout), this can be merged
+That failure is happening on master as well https://hydra.nixos.org/build/255480862

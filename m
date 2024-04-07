@@ -1,48 +1,31 @@
-From: "roger" <rogerduran@gmail.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] flyctl: 0.1.148 -> 0.2.6
-Date: Sun, 07 Apr 2024 23:10:32 +0000
-Message-ID: <302454.patch.dec0f97a1394@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] flyctl: build with go 1.21
+Date: Sun, 07 Apr 2024 23:10:33 +0000
+Message-ID: <302454.patch.7371f7af93e2@nixpkgs.nixlore.dev>
 In-Reply-To: <302454@nixpkgs.nixlore.dev>
 References: <302454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302454/commits/dec0f97a1394afcadc361682f26ca84c9557acdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302454/commits/7371f7af93e2b022d521a665239316de13f125bf
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched to buildGo122Module, flyctl now depends on go >= 1.21.7
-
-(cherry picked from commit 2da65488de2d6876f0592e07a6167818d8c03cc7)
 ---
- pkgs/development/web/flyctl/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/web/flyctl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index adfe24fb7bcc..b84f502592a4 100644
+index b84f502592a4..2fe8d4cc7f69 100644
 --- a/pkgs/development/web/flyctl/default.nix
 +++ b/pkgs/development/web/flyctl/default.nix
-@@ -1,17 +1,17 @@
--{ lib, buildGoModule, fetchFromGitHub, testers, flyctl, installShellFiles }:
-+{ lib, buildGo122Module, fetchFromGitHub, testers, flyctl, installShellFiles }:
+@@ -1,6 +1,6 @@
+-{ lib, buildGo122Module, fetchFromGitHub, testers, flyctl, installShellFiles }:
++{ lib, buildGoModule, fetchFromGitHub, testers, flyctl, installShellFiles }:
  
--buildGoModule rec {
-+buildGo122Module rec {
+-buildGo122Module rec {
++buildGoModule rec {
    pname = "flyctl";
--  version = "0.1.148";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-zvSnIM+fRJqVvPYXiV/HBF3Qgpv4yhPyhp6rGhjEoPU=";
-+    hash = "sha256-A0mlfTeAAeMvmzIvWGALmvMGtGOgVU3X9kvSyrvtK54=";
-   };
- 
--  vendorHash = "sha256-gcrqd8QKJY6cxw7fbrxzd5Om3I99RAMWs2q9Mu7ID2A=";
-+  vendorHash = "sha256-9l9zft37cGqVp6SBCc4bQcyNLpzSrLDbC++0ywkpDYU=";
- 
-   subPackages = [ "." ];
+   version = "0.2.6";
  

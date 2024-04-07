@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "vpochapuis" <vpochapuis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.arviz: 0.17.1 -> 0.18.0
-Date: Sun, 07 Apr 2024 08:51:00 +0000
-Message-ID: <301743.c2041373515@nixpkgs.nixlore.dev>
-In-Reply-To: <301743@nixpkgs.nixlore.dev>
-References: <301743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldproxy: init at 0.31.4
+Date: Sun, 07 Apr 2024 08:51:03 +0000
+Message-ID: <301890.rc1554850280@nixpkgs.nixlore.dev>
+In-Reply-To: <301890.rc1554812770@nixpkgs.nixlore.dev>
+References: <301890@nixpkgs.nixlore.dev> <301890.rc1554812770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301743#issuecomment-2041373515
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301890#discussion_r1554850280
+X-GitHub-Login: vpochapuis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301743` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ld/ldproxy/package.nix b/pkgs/by-name/ld/ldproxy/package.nix
+> @@ -0,0 +1,36 @@
+> +{ lib, rustPlatform, fetchFromGitHub, pkg-config, udev, stdenv }:
+
+Potentially fixed in 0cd4466c2521dbdc3f6d6da63416985877e4c403

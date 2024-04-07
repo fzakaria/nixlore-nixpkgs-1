@@ -1,15 +1,17 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 23.11.1.2711 -> 24.3.2.23
-Date: Sun, 07 Apr 2024 17:42:08 +0000
-Message-ID: <301642.c2041541643@nixpkgs.nixlore.dev>
-In-Reply-To: <301642@nixpkgs.nixlore.dev>
-References: <301642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 2568 -> 2589
+Date: Sun, 07 Apr 2024 18:24:45 +0000
+Message-ID: <301582.r1985148381@nixpkgs.nixlore.dev>
+In-Reply-To: <301582@nixpkgs.nixlore.dev>
+References: <301582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301642#issuecomment-2041541643
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301582#pullrequestreview-1985148381
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle oh, interesting! I had no intent to duplicate, haven't seen your PR
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jupyterhub: 4.1.3 -> 4.1.5
-Date: Sun, 07 Apr 2024 12:30:00 +0000
-Message-ID: <302052.merged.1712493000@nixpkgs.nixlore.dev>
-In-Reply-To: <302052@nixpkgs.nixlore.dev>
-References: <302052@nixpkgs.nixlore.dev>
+Subject: Re: Package request: intel-undervolt
+Date: Sun, 07 Apr 2024 12:36:22 +0000
+Message-ID: <301938.c2041456630@nixpkgs.nixlore.dev>
+In-Reply-To: <301938@nixpkgs.nixlore.dev>
+References: <301938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302052
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301938#issuecomment-2041456630
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec1598a86273b5dd170f1146c6ef1eee19d891a8.
+Or you can just use substitureinplace if its just a couple pf replacements. Whichever you find the most useful, that or a patch.
+
+I was saying that if you package it, start small with something you find useful, you can always add more onto it later. Its always easier to get smaller PRs merged , so this will be short and swee for you.

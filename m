@@ -1,26 +1,55 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "DADA30000" <DADA30000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
-Date: Sun, 07 Apr 2024 10:46:02 +0000
-Message-ID: <302300.c2041425478@nixpkgs.nixlore.dev>
-In-Reply-To: <302300@nixpkgs.nixlore.dev>
-References: <302300@nixpkgs.nixlore.dev>
+Subject: Sound suddenly disappears (maybe kernel driver bug?)
+Date: Sun, 07 Apr 2024 10:48:52 +0000
+Message-ID: <302310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#issuecomment-2041425478
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302310
+X-GitHub-Login: DADA30000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First breakage I found is that images from `make-disk-image.nix` are broken, seeing stuff like this in the buildlog:
+### Describe the bug
+I have an issue, where sound can just suddenly disappear, and when I try to kill pipewire process, it just hangs in D state (uninterruptible sleep), mostly it happens in osu!lazer, but it can also happen randomly sometimes, there wasn't such issue when I was on arch, so I thought I need to report it here before reporting it to kernel bugtracker.
+Also tried reporting on pipewire gitlab: https://gitlab.freedesktop.org/pipewire/pipewire/-/issues/3926
+Oh and also I get this in dmesg when I kill pipewire: `[  225.681143] usb 4-3: timeout: still 1 active urbs on EP #2`
+And this was happening on both LTS and latest kernel
 
+### Steps To Reproduce
+Easiest way to reproduce the behavior:
+1. Download 20-30 or more beatmaps in osu!lazer
+2. Go into beatmap selection screen
+3. No sound
+
+### Expected behavior
+Sound should not disappear
+
+### Additional context
+Any other information can be found in that pipewire issue
+
+### Metadata
+
+
+```console
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.3, NixOS, 24.05 (Uakari), 24.05.20240403.fd281bd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/n2g5cqwv8qf5p6vjxny6pg3blbdij12k-source`
+ 
 ```
-[    0.255498] Invalid ELF header magic: != ELF
-[    0.256614] Invalid ELF header magic: != ELF
-insmod: can't insert '/nix/store/aq5nbyxd3zsi51z1bahfq2ja07ssivqx-linux-6.1.84-shrunk/lib/module[    0.258685] Invalid ELF header magic: != ELF
-s/6.1.84/kernel/[    0.259465] Invalid ELF header magic: != ELF
-```
 
-Taking a look.
+---
 
-EDIT: so the problem appears to be busybox not supporting zstd-compressed modules. Gonna check if there are usable patches out there, otherwise I'll see if I can get kmod into the image builder.
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302310

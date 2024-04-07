@@ -1,49 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.django-countries: 7.5.1 -> 7.6.1
-Date: Sun, 07 Apr 2024 11:05:50 +0000
-Message-ID: <302315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.django-countries: 7.5.1 -> 7.6.1
+Date: Sun, 07 Apr 2024 11:05:51 +0000
+Message-ID: <302315.patch.e0346dd599e3@nixpkgs.nixlore.dev>
+In-Reply-To: <302315@nixpkgs.nixlore.dev>
+References: <302315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302315/commits/e0346dd599e347db345e09361c1af8d4c29559bc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/SmileyChris/django-countries/blob/v7.6.1/CHANGES.rst
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django-countries/default.nix    | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302315
-base-commit: 509577b789ace4002c516ceef38e0aabd88651be
+diff --git a/pkgs/development/python-modules/django-countries/default.nix b/pkgs/development/python-modules/django-countries/default.nix
+index 95da90866e65..69262c084062 100644
+--- a/pkgs/development/python-modules/django-countries/default.nix
++++ b/pkgs/development/python-modules/django-countries/default.nix
+@@ -2,10 +2,10 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ 
+-# build
++# build-system
+ , setuptools
+ 
+-# propagates
++# dependencies
+ , asgiref
+ , typing-extensions
+ 
+@@ -19,21 +19,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-countries";
+-  version = "7.5.1";
+-  format = "pyproject";
++  version = "7.6.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SmileyChris";
+     repo = "django-countries";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-se6s0sgIfMLW0sIMp/3vK4KdDPQ5ahg6OQCDAs4my4M=";
++    hash = "sha256-IR9cJbDVkZrcF3Ti70mV8VeXINQDK8OpwUTWVjD4Zn0=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     asgiref
+     typing-extensions
+   ];

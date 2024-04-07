@@ -1,17 +1,25 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefoxpwa : No such file or directory (os error 2)
-Date: Sun, 07 Apr 2024 21:37:51 +0000
-Message-ID: <302431.c2041617134@nixpkgs.nixlore.dev>
-In-Reply-To: <302431@nixpkgs.nixlore.dev>
-References: <302431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
+Date: Sun, 07 Apr 2024 21:39:59 +0000
+Message-ID: <302427.c2041617614@nixpkgs.nixlore.dev>
+In-Reply-To: <302427@nixpkgs.nixlore.dev>
+References: <302427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302431#issuecomment-2041617134
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#issuecomment-2041617614
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In case it helps, here is the structure of the PWA profile : 
+Result of `nixpkgs-review pr 302427` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-![image](https://github.com/NixOS/nixpkgs/assets/464782/7d1b9c67-3e70-49be-ac9c-cf442f4bb08e)
+  1 package failed to build:
+
+- ocamlPackages.torch
+
+  3 packages built:
+
+- in-formant
+- libtorch-bin
+- libtorch-bin.dev

@@ -1,27 +1,19 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefly-iii: init at 6.1.13, nixos/firefly-iii: init
-Date: Sun, 07 Apr 2024 07:30:23 +0000
-Message-ID: <302136.rc1554835865@nixpkgs.nixlore.dev>
-In-Reply-To: <302136.rc1554828424@nixpkgs.nixlore.dev>
-References: <302136@nixpkgs.nixlore.dev> <302136.rc1554828424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-lines: 0.4.36 -> 0.4.37
+Date: Sun, 07 Apr 2024 07:33:04 +0000
+Message-ID: <302226.c2041351033@nixpkgs.nixlore.dev>
+In-Reply-To: <302226@nixpkgs.nixlore.dev>
+References: <302226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1554835865
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302226#issuecomment-2041351033
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    runHook preInstall
-> +    mkdir -p $out
-> +    cp -r * $out/
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru = {
-> +    phpPackage = phpPackage;
+Result of `nixpkgs-review pr 302226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Made this change.
+  1 package built:
+
+- cargo-llvm-lines

@@ -1,24 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cuda-modules: apply lessons learned from cross-compilation attempts
-Date: Sun, 07 Apr 2024 17:41:09 +0000
-Message-ID: <301416.rc1555017517@nixpkgs.nixlore.dev>
-In-Reply-To: <301416.rc1552478420@nixpkgs.nixlore.dev>
-References: <301416@nixpkgs.nixlore.dev> <301416.rc1552478420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [23.11] Backport Electron updates, init electron_29, init electron_28-bin, init electron_29-bin
+Date: Sun, 07 Apr 2024 18:23:39 +0000
+Message-ID: <301322.merged.1712514219@nixpkgs.nixlore.dev>
+In-Reply-To: <301322@nixpkgs.nixlore.dev>
+References: <301322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#discussion_r1555017517
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301322
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/default.nix b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/default.nix
-> @@ -0,0 +1,7 @@
-> +# Internal hook, used by cudatoolkit and cuda redist packages
-> +# to accommodate automatic CUDAToolkit_ROOT construction
-> +{ makeSetupHook }:
-> +makeSetupHook {
-> +  name = "mark-for-cudatoolkit-root";
-> +  substitutions.logFromSetupHook = ../utilities/log-from-setup-hook.sh;
-
-Interesting. I would expect `autoFixElfFiles` adding `logFromSetupHook` to its `propagatedBuildInputs` to be sufficient. I wonder why that fails
+Merged into release-23.11 as c30e9aa8d7e490924218e0d89c497a5ac99f87a9.

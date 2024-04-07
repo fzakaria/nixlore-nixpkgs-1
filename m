@@ -1,15 +1,15 @@
-From: "dylan-gonzalez" <dylan-gonzalez@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Binance
-Date: Sun, 07 Apr 2024 04:33:24 +0000
-Message-ID: <302179.c2041306830@nixpkgs.nixlore.dev>
-In-Reply-To: <302179@nixpkgs.nixlore.dev>
-References: <302179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hwi: 2.4.0 -> 3.0.0
+Date: Sun, 07 Apr 2024 04:33:37 +0000
+Message-ID: <302240.merged.1712464417@nixpkgs.nixlore.dev>
+In-Reply-To: <302240@nixpkgs.nixlore.dev>
+References: <302240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302179#issuecomment-2041306830
-X-GitHub-Login: dylan-gonzalez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302240
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[binance was removed](https://github.com/NixOS/nixpkgs/commit/6114bc2b0a9a8c626a8137df5128058fe7a4d4c6) due to its dependence on an outdated version of electron.
+Merged into master as 7f57e821d3eea14985a6b94479f34039057d6982.

@@ -1,15 +1,17 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Bump all* JDK packages
-Date: Sun, 07 Apr 2024 07:27:12 +0000
-Message-ID: <286267.c2041349433@nixpkgs.nixlore.dev>
-In-Reply-To: <286267@nixpkgs.nixlore.dev>
-References: <286267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yquake2*: add desktop item
+Date: Sun, 07 Apr 2024 18:13:13 +0000
+Message-ID: <286107.r1985143082@nixpkgs.nixlore.dev>
+In-Reply-To: <286107@nixpkgs.nixlore.dev>
+References: <286107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267#issuecomment-2041349433
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286107#pullrequestreview-1985143082
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Infinidoge , sorry for the ping. Just wanted to ask whether you are still working on this?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

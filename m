@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: bustle (rust) to replace pkgs.bustle
-Date: Sun, 07 Apr 2024 00:41:58 +0000
-Message-ID: <292187.c2041254507@nixpkgs.nixlore.dev>
-In-Reply-To: <292187@nixpkgs.nixlore.dev>
-References: <292187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpustat: init at 0.1.5
+Date: Sun, 07 Apr 2024 03:09:41 +0000
+Message-ID: <292338.r1984832864@nixpkgs.nixlore.dev>
+In-Reply-To: <292338@nixpkgs.nixlore.dev>
+References: <292338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292187#issuecomment-2041254507
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292338#pullrequestreview-1984832864
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added to #291339
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

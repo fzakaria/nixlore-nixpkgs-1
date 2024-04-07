@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snippetexpander: 1.0.1 -> 1.0.2
-Date: Sun, 07 Apr 2024 16:06:41 +0000
-Message-ID: <300050.c2041516502@nixpkgs.nixlore.dev>
-In-Reply-To: <300050@nixpkgs.nixlore.dev>
-References: <300050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 8.6.0 -> 8.7.1
+Date: Sun, 07 Apr 2024 16:15:14 +0000
+Message-ID: <299580.c2041518787@nixpkgs.nixlore.dev>
+In-Reply-To: <299580@nixpkgs.nixlore.dev>
+References: <299580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300050#issuecomment-2041516502
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299580#issuecomment-2041518787
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1577
+Ok given there is also https://github.com/curl/curl/issues/13248 I will deal with the rustls-ffi upgrade once this PR reaches master. It will be less annoying to work on it and given the curl + Rustls backend is not accessible via a direct pkgs attribute it should not bother too many people.

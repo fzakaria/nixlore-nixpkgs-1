@@ -1,49 +1,60 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-cli: 0.12.8 -> 0.13.2
-Date: Sun, 07 Apr 2024 21:53:41 +0000
-Message-ID: <302437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-cli: 0.12.8 -> 0.13.2
+Date: Sun, 07 Apr 2024 21:53:42 +0000
+Message-ID: <302437.patch.b60a810408b7@nixpkgs.nixlore.dev>
+In-Reply-To: <302437@nixpkgs.nixlore.dev>
+References: <302437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302437/commits/b60a810408b7271e8d676b62a35127f91a70b522
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #293753
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/signal-cli/default.nix      | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302437
-base-commit: f6ed1c3cb61f99478efa3e6f5ec8a8bc4d8ec6fe
+diff --git a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
+index 2f62a08f4625..792b51ef4715 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-cli/default.nix
+@@ -1,13 +1,13 @@
+-{ stdenv, lib, fetchurl, makeWrapper, openjdk17_headless, libmatthew_java, dbus, dbus_java }:
++{ stdenv, lib, fetchurl, makeWrapper, openjdk21_headless, libmatthew_java, dbus, dbus_java }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "signal-cli";
+-  version = "0.12.8";
++  version = "0.13.2";
+ 
+   # Building from source would be preferred, but is much more involved.
+   src = fetchurl {
+     url = "https://github.com/AsamK/signal-cli/releases/download/v${version}/signal-cli-${version}.tar.gz";
+-    hash = "sha256-jBz1D1Uz3z+QYj+zAOrbSIkZZeKWSwU3/pHI+sDjJHw=";
++    hash = "sha256-5+pIkRdcFWTNmsSN2tHSy6XMQfUpGSddGsdw5guWzjA=";
+   };
+ 
+   buildInputs = lib.optionals stdenv.isLinux [ libmatthew_java dbus dbus_java ];
+@@ -18,15 +18,15 @@ stdenv.mkDerivation rec {
+     cp -r lib $out/lib
+     cp bin/signal-cli $out/bin/signal-cli
+   '' + (if stdenv.isLinux then ''
+-    makeWrapper ${openjdk17_headless}/bin/java $out/bin/signal-cli \
+-      --set JAVA_HOME "${openjdk17_headless}" \
++    makeWrapper ${openjdk21_headless}/bin/java $out/bin/signal-cli \
++      --set JAVA_HOME "${openjdk21_headless}" \
+       --add-flags "-classpath '$out/lib/*:${libmatthew_java}/lib/jni'" \
+       --add-flags "-Djava.library.path=${libmatthew_java}/lib/jni:${dbus_java}/share/java/dbus:$out/lib" \
+       --add-flags "org.asamk.signal.Main"
+   '' else ''
+     wrapProgram $out/bin/signal-cli \
+-      --prefix PATH : ${lib.makeBinPath [ openjdk17_headless ]} \
+-      --set JAVA_HOME ${openjdk17_headless}
++      --prefix PATH : ${lib.makeBinPath [ openjdk21_headless ]} \
++      --set JAVA_HOME ${openjdk21_headless}
+   '');
+ 
+   # Execution in the macOS (10.13) sandbox fails with

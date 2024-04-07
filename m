@@ -1,54 +1,88 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] _86Box: reformat according to RFC166, 4.1 -> 4.1.1
-Date: Sun, 07 Apr 2024 02:58:40 +0000
-Message-ID: <302256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] corrosion: 0.4.7 -> 0.4.8
+Date: Sun, 07 Apr 2024 02:58:41 +0000
+Message-ID: <302255.patch.6d02782ebf32@nixpkgs.nixlore.dev>
+In-Reply-To: <302255@nixpkgs.nixlore.dev>
+References: <302255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302256
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302255/commits/6d02782ebf32989005ef097263379a9408c1dfe1
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-I was a bit slow to respond to the r-ryantm update at #297673, and it became stale. Sorry!
+Diff: https://github.com/corrosion-rs/corrosion/compare/v0.4.7...v0.4.8
 
-Reformats the 86Box derivation using `nixfmt-rfc-style` and updates it from 4.1 to 4.1.1. The formatting update isn't strictly necessary, but I already have my editor configured to use `nixfmt-rfc-style`, so it was legitimately more work to not do it for me. I can revert it if desired. (It does seem like there is some precedent for this, in fact I pulled the commit description "reformat according to RFC166" from recently merged commits.)
-
-86Box 4.1.1 release announcement: https://86box.net/2024/03/20/86box-v4-1-1.html
-
-86Box 4.1.1 release notes: https://github.com/86Box/86Box/releases/tag/v4.1.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/corrosion-rs/corrosion/blob/v0.4.8/RELEASES.md
 ---
+ .../build-managers/corrosion/default.nix      | 35 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302256
-base-commit: e7e9d851d56319b600bbcd587eeadd78ffa662cb
+diff --git a/pkgs/development/tools/build-managers/corrosion/default.nix b/pkgs/development/tools/build-managers/corrosion/default.nix
+index 22222a8f88cf..c452e9aa4f5b 100644
+--- a/pkgs/development/tools/build-managers/corrosion/default.nix
++++ b/pkgs/development/tools/build-managers/corrosion/default.nix
+@@ -3,40 +3,49 @@
+ , fetchFromGitHub
+ , cargo
+ , cmake
+-, rustPlatform
+ , rustc
+ , libiconv
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "corrosion";
+-  version = "0.4.7";
++  version = "0.4.8";
+ 
+   src = fetchFromGitHub {
+     owner = "corrosion-rs";
+     repo = "corrosion";
+     rev = "v${version}";
+-    hash = "sha256-6jjcBBc1gtMG2sYppOIRa/tYjmUgW4kFxAuoGj7Tpgw=";
+-  };
+-
+-  cargoRoot = "generator";
+-
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    sourceRoot = "${src.name}/${cargoRoot}";
+-    name = "${pname}-${version}";
+-    hash = "sha256-M5Wnx+SfVvdhC5bHVZa0Di2up3Qt5z1jog8yxIKvG/Y=";
++    hash = "sha256-ChoeN7qQRR1YmYYvPdJVJ2SVGTDGlM7PsN9jzFjQEyU=";
+   };
+ 
+   buildInputs = lib.optional stdenv.isDarwin libiconv;
+ 
+   nativeBuildInputs = [
+     cmake
+-    rustPlatform.cargoSetupHook
+     cargo
+     rustc
+   ];
+ 
++  doCheck = true;
++
++  checkPhase = let
++    excludedTests = [
++      "cbindgen_rust2cpp_build"
++      "cbindgen_rust2cpp_run_cpp-exe"
++      "hostbuild_build"
++      "hostbuild_run_rust-host-program"
++      "parse_target_triple_build"
++      "rustup_proxy_build"
++    ];
++    excludedTestsRegex = lib.concatStringsSep "|" excludedTests;
++  in ''
++    runHook preCheck
++
++    ctest -E "${excludedTestsRegex}"
++
++    runHook postCheck
++  '';
++
+   meta = with lib; {
+     description = "Tool for integrating Rust into an existing CMake project";
+     homepage = "https://github.com/corrosion-rs/corrosion";

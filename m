@@ -1,15 +1,22 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] slack: 4.36.140 -> 4.37.94
-Date: Sun, 07 Apr 2024 23:02:30 +0000
-Message-ID: <302430.merged.1712530950@nixpkgs.nixlore.dev>
-In-Reply-To: <302430@nixpkgs.nixlore.dev>
-References: <302430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.4.1 -> 6.4.2
+Date: Sun, 07 Apr 2024 23:02:54 +0000
+Message-ID: <302447.c2041637102@nixpkgs.nixlore.dev>
+In-Reply-To: <302447@nixpkgs.nixlore.dev>
+References: <302447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302430
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302447#issuecomment-2041637102
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 053ca46068a9a092c8909dd4daa7a099b16e4d91.
+Result of `nixpkgs-review pr 302447` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- armitage
+- metasploit
+- msfpc
+- social-engineer-toolkit

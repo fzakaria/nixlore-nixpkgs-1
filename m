@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes-helm-mapkubeapis: init at 0.4.1
-Date: Sun, 07 Apr 2024 02:40:31 +0000
-Message-ID: <301933.c2041283869@nixpkgs.nixlore.dev>
-In-Reply-To: <301933@nixpkgs.nixlore.dev>
-References: <301933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace wrapGAppsHook with wrapGAppsHook4 for gtk4 apps
+Date: Sun, 07 Apr 2024 03:12:37 +0000
+Message-ID: <301865.c2041291185@nixpkgs.nixlore.dev>
+In-Reply-To: <301865@nixpkgs.nixlore.dev>
+References: <301865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301933#issuecomment-2041283869
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301865#issuecomment-2041291185
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3759
+Merging this. Hope I'm not making the world explode

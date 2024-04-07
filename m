@@ -1,31 +1,57 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
-Date: Sun, 07 Apr 2024 18:43:00 +0000
-Message-ID: <302300.rc1555028278@nixpkgs.nixlore.dev>
-In-Reply-To: <302300.patch.378177d2693b@nixpkgs.nixlore.dev>
-References: <302300@nixpkgs.nixlore.dev> <302300.patch.378177d2693b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tqsl: 2.6.5 -> 2.7.2
+Date: Sun, 07 Apr 2024 18:47:36 +0000
+Message-ID: <302404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#discussion_r1555028278
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302404
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -868,11 +868,12 @@ let
-> [...]
-> -      ZRAM           = module;
-> -      ZRAM_WRITEBACK = option yes;
-> -      ZSWAP          = option yes;
-> -      ZPOOL          = yes;
-> -      ZBUD           = option yes;
-> +      ZRAM               = module;
-> +      ZRAM_WRITEBACK     = option yes;
-> +      ZRAM_DEF_COMP_ZSTD = whenAtLeast "5.11" yes;
+## Description of changes
+tqsl: 2.6.5 -> 2.7.2
+- add new required dependency sqlite3
+- [release notes](https://www.arrl.org/files/file/LoTW%20Instructions/TrustedQSL-2-7-2-release.pdf)
 
-```suggestion
-      ZRAM_DEF_COMP_ZSTD = whenAtLeast "5.11" yes;
-      ZSWAP_COMPRESSOR_DEFAULT_ZSTD = whenAtLeast "5.19" yes;
-```
-If you select `zstd` as the default compressor for Zram, perhaps you should do the same for Zswap (for the sake of consistency).
+Closes https://github.com/NixOS/nixpkgs/issues/280407
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Pinging maintainer: @dpflug
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302404
+base-commit: 274e6aa01f2c2266e1cd8debdb82863cd83e2ff7

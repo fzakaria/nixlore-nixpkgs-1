@@ -1,27 +1,44 @@
-From: "dylan-gonzalez" <dylan-gonzalez@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pynmeagps: init at 1.0.35
-Date: Sun, 07 Apr 2024 13:57:14 +0000
-Message-ID: <302260.rc1554981320@nixpkgs.nixlore.dev>
-In-Reply-To: <302260.rc1554962252@nixpkgs.nixlore.dev>
-References: <302260@nixpkgs.nixlore.dev> <302260.rc1554962252@nixpkgs.nixlore.dev>
+Subject: fheroes2 builds fine on Apple Silicon Macs but the platform is not enabled in the formula
+Date: Sun, 07 Apr 2024 13:57:45 +0000
+Message-ID: <302354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302260#discussion_r1554981320
-X-GitHub-Login: dylan-gonzalez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302354
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pynmeagps/default.nix b/pkgs/development/python-modules/pynmeagps/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "pynmeagps";
-> +  version = "1.0.35";
-> +  format = "pyproject";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "semuconsulting";
-> +    repo = pname;
+See https://github.com/ihhub/fheroes2/issues/2752
 
-is that the standard?
+I think we should just add "aarch64-darwin" into the platforms list?
+
+```
+package.meta.platforms = [
+           "aarch64-linux"
+           "armv5tel-linux"
+           "armv6l-linux"
+           "armv7a-linux"
+           "armv7l-linux"
+           "i686-linux"
+           "loongarch64-linux"
+           "m68k-linux"
+           "microblaze-linux"
+           "microblazeel-linux"
+           "mips-linux"
+           "mips64-linux"
+           "mips64el-linux"
+           "mipsel-linux"
+           "powerpc64-linux"
+           "powerpc64le-linux"
+           "riscv32-linux"
+           "riscv64-linux"
+           "s390-linux"
+           "s390x-linux"
+           "x86_64-linux"
+         ]
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302354

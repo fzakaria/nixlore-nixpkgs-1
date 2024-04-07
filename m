@@ -1,17 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RSWilli" <RSWilli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
-Date: Sun, 07 Apr 2024 21:19:07 +0000
-Message-ID: <302300.c2041612555@nixpkgs.nixlore.dev>
-In-Reply-To: <302300@nixpkgs.nixlore.dev>
-References: <302300@nixpkgs.nixlore.dev>
+Subject: Re: Unknown Display 31" detected in latest kernel+wayland+nvidia
+Date: Sun, 07 Apr 2024 21:19:42 +0000
+Message-ID: <302059.c2041612702@nixpkgs.nixlore.dev>
+In-Reply-To: <302059@nixpkgs.nixlore.dev>
+References: <302059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#issuecomment-2041612555
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302059#issuecomment-2041612702
+X-GitHub-Login: RSWilli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Taking a look.
+> Update: I tried out the following, as mentioned in the linked issue:
+> 
+> ```
+>   boot.kernelParams = [
+>     "initcall_blacklist=simpledrm_platform_driver_init"
+>   ];
+> ```
+> 
+> And this seems to solve it. Although this way I didn't see any kernel logs on boot, which had me concerned for a second.
 
-Have a fix locally now, but I'm too tired now to push, will try to get to it tomorrow.
+Update on this: I had to revert to an older generation because Helldivers 2 did not start through steam. May be unrelated, but without this param the kernel logs were showing up again on boot. Not sure what's going on there

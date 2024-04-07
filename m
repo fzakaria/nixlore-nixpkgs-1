@@ -1,43 +1,55 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-desktop: 4.16.1 -> 4.16.4
-Date: Sun, 07 Apr 2024 20:31:34 +0000
-Message-ID: <302418.patch.1b37ca192776@nixpkgs.nixlore.dev>
-In-Reply-To: <302418@nixpkgs.nixlore.dev>
-References: <302418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thc-secure-delete: init at 3.1.1
+Date: Sun, 07 Apr 2024 20:31:40 +0000
+Message-ID: <302269.rc1555081808@nixpkgs.nixlore.dev>
+In-Reply-To: <302269.patch.597b156b0166@nixpkgs.nixlore.dev>
+References: <302269@nixpkgs.nixlore.dev> <302269.patch.597b156b0166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302418/commits/1b37ca192776e7379b642d345ef4dbfd54b63c77
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#discussion_r1555081808
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.16.1...v4.16.4
+> diff --git a/pkgs/by-name/th/thc-secure-delete/package.nix b/pkgs/by-name/th/thc-secure-delete/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    repo = "thc-secure-delete";
+> +    rev = "v${version}";
+> +    hash = "sha256-hvWuxFkzhOSCplPtyjRtn36bIk6KdPBcpr3lAmiAyfE=";
+> +  };
+> +
+> +  build-systems = [ pkg-config ];
+> +
+> +  installPhase = ''
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.16.4
-(cherry picked from commit 8cbbf9a73caeb8f04c794ce4e18ff1ac739060f4)
----
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If you are overriding `configurePhase`, `buildPhase`, `checkPhase`, `installPhase` or any other phase, you should not forget about explicitly running pre and post-phase hooks like [their](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L953) [original](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1008) [definitions](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1037) [do](https://github.com/NixOS/nixpkgs/blob/d71a03ad695407dd482ead32d3eddff50092a1c3/pkgs/stdenv/generic/setup.sh#L1078).
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 4e598b5edd15..b5984367c224 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -63,14 +63,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "4.16.1";
-+  version = "4.16.4";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-sb7BpEIjSJS4ntv8s0RSJAj4BhTgHF7fEei5QXl60mA=";
-+    hash = "sha256-WBLDsUUEbyn6/NqdbfaUKhoH0T/c9k6lKCy23WPRuqk=";
-   };
- 
-   patches = [
+It is generally expected that an appropriate pre-phase hook (e.g. `preBuild`) hook will run at the beginning of a phase (e.g. `buildPhase`) and post-phase hook (e.g. `postBuild`) will run at the end. Hooks are normally ran as a part of a phase so if you override a phase as a whole, you will need to add `runHook hookName` calls (e.g. `runHook preBuild`) manually.
+
+Having phases run pre/post-phase hooks is important because many setup hooks insert their own code into them – omitting a hook might therefore prevent some setup hooks required for proper functionality of a package from running. Additionally, hooks are often inserted by developers into the package expression and by users when overriding a package using `overrideAttrs`. Not running them can thus cause confusion why their code is not executed.
+
+## Examples
+
+### Before
+
+```nix
+  installPhase = ''
+    your commands
+  '';
+```
+
+### After
+
+```nix
+  installPhase = ''
+    runHook preInstall
+
+    your commands
+
+    runHook postInstall
+  '';
+```
+
+Source: https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/missing-phase-hooks.md

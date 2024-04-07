@@ -1,20 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charm-freeze: init at 0.1.4
-Date: Sat, 06 Apr 2024 15:33:44 +0000
-Message-ID: <299189.r1984576410@nixpkgs.nixlore.dev>
-In-Reply-To: <299189@nixpkgs.nixlore.dev>
-References: <299189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vzic: init at 0-unstable-2024-06-04
+Date: Sun, 07 Apr 2024 01:27:18 +0000
+Message-ID: <299093.c2041265930@nixpkgs.nixlore.dev>
+In-Reply-To: <299093@nixpkgs.nixlore.dev>
+References: <299093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299189#pullrequestreview-1984576410
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299093#issuecomment-2041265930
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Could you update to `0.1.6` which was out three days ago? Others lgtm
-(If you don't have time, I'd be okay with merging it. Also squash your commit if you decide to update in this PR.)
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3758

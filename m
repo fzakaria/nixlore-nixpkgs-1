@@ -1,31 +1,16 @@
-From: "Vilsol" <me@vil.so>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnomeExtensions: openweather-refined rename
-Date: Sun, 07 Apr 2024 02:57:23 +0000
-Message-ID: <302252.patch.fd5ab1756f30@nixpkgs.nixlore.dev>
-In-Reply-To: <302252@nixpkgs.nixlore.dev>
-References: <302252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 124.0.1-1 -> 124.0.2-1
+Date: Sun, 07 Apr 2024 02:57:52 +0000
+Message-ID: <302231.c2041287675@nixpkgs.nixlore.dev>
+In-Reply-To: <302231@nixpkgs.nixlore.dev>
+References: <302231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302252/commits/fd5ab1756f3029a2effa27de38ee4e60557cdfbe
-X-GitHub-Login: Vilsol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302231#issuecomment-2041287675
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/extensionRenames.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-index b3aaf3fa1588..944f87c3b156 100644
---- a/pkgs/desktops/gnome/extensions/extensionRenames.nix
-+++ b/pkgs/desktops/gnome/extensions/extensionRenames.nix
-@@ -17,6 +17,8 @@
-   "batime@martin.zurowietz.de" = "battery-time";
-   "batterytime@typeof.pw" = "battery-time-2";
- 
-+  "openweather-extension@penguin-teal.github.io" = "openweather-refined";
-+
-   # ############################################################################
-   # These are conflicts for older extensions (i.e. they don't support the latest GNOME version).
-   # Make sure to move them up once they are updated
+Successfully created backport PR for `release-23.11`:
+- #302253

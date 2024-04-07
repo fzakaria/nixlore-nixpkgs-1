@@ -1,43 +1,122 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evdi: 1.14.1-unstable-2024-01-30 -> 1.14.4
-Date: Sun, 07 Apr 2024 15:09:22 +0000
-Message-ID: <299660.c2041500476@nixpkgs.nixlore.dev>
-In-Reply-To: <299660@nixpkgs.nixlore.dev>
-References: <299660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.composable_kernel: compress output
+Date: Sun, 07 Apr 2024 15:29:24 +0000
+Message-ID: <299589.c2041506045@nixpkgs.nixlore.dev>
+In-Reply-To: <299589@nixpkgs.nixlore.dev>
+References: <299589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299660#issuecomment-2041500476
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299589#issuecomment-2041506045
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299660` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I have a working version with the `-compress` option for `clang-offload-bundler` now, so this is ready for review again.
 
-3 packages marked as broken and skipped:
+Result of `nixpkgs-review pr 299589` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- linuxKernel.packages.linux_6_7.evdi
-- linuxKernel.packages.linux_6_7_hardened.evdi
-- linuxPackages_6_7_hardened.evdi
+  11 packages marked as broken and skipped:
 
-19 packages built:
+- rocmPackages.llvm.flang
+- rocmPackages.llvm.flang.doc
+- rocmPackages.llvm.flang.info
+- rocmPackages.llvm.flang.man
+- rocmPackages.llvm.libclc
+- rocmPackages.migraphx
+- rocmPackages.mivisionx
+- rocmPackages.mivisionx-cpu
+- rocmPackages.mivisionx-hip
+- rocmPackages.rdc
+- rocmPackages.rdc.doc
 
-- linuxKernel.packages.linux_4_19.evdi
-- linuxPackages_4_19_hardened.evdi (linuxKernel.packages.linux_4_19_hardened.evdi)
-- linuxKernel.packages.linux_5_10.evdi
-- linuxPackages_5_10_hardened.evdi (linuxKernel.packages.linux_5_10_hardened.evdi)
-- linuxKernel.packages.linux_5_15.evdi
-- linuxPackages_5_15_hardened.evdi (linuxKernel.packages.linux_5_15_hardened.evdi)
-- linuxKernel.packages.linux_5_4.evdi
-- linuxPackages_5_4_hardened.evdi (linuxKernel.packages.linux_5_4_hardened.evdi)
-- linuxKernel.packages.linux_6_1.evdi
-- linuxPackages_6_1_hardened.evdi (linuxKernel.packages.linux_6_1_hardened.evdi)
-- linuxPackages.evdi (linuxKernel.packages.linux_6_6.evdi)
-- linuxPackages_hardened.evdi (linuxPackages_6_6_hardened.evdi)
-- linuxPackages_latest.evdi (linuxKernel.packages.linux_6_8.evdi)
-- linuxPackages_latest-libre.evdi (linuxKernel.packages.linux_latest_libre.evdi)
-- linuxPackages-libre.evdi (linuxKernel.packages.linux_libre.evdi)
-- linuxPackages_lqx.evdi (linuxKernel.packages.linux_lqx.evdi)
-- linuxPackages_xanmod.evdi (linuxKernel.packages.linux_xanmod.evdi)
-- linuxPackages_xanmod_latest.evdi (linuxKernel.packages.linux_xanmod_latest.evdi ,linuxPackages_xanmod_stable.evdi)
-- linuxPackages_zen.evdi (linuxKernel.packages.linux_zen.evdi)
+  88 packages built:
+
+- blender-hip
+- rocmPackages.clang-ocl
+- rocmPackages.clr
+- rocmPackages.clr.icd
+- rocmPackages.composable_kernel
+- rocmPackages.half
+- rocmPackages.hip-common
+- rocmPackages.hipblas
+- rocmPackages.hipcc
+- rocmPackages.hipcub
+- rocmPackages.hipfft
+- rocmPackages.hipfort
+- rocmPackages.hipify
+- rocmPackages.hiprand
+- rocmPackages.hipsolver
+- rocmPackages.hipsparse
+- rocmPackages.hsa-amd-aqlprofile-bin
+- rocmPackages.llvm.bintools
+- rocmPackages.llvm.clang
+- rocmPackages.llvm.clang-tools-extra
+- rocmPackages.llvm.clang-tools-extra.doc
+- rocmPackages.llvm.clang-tools-extra.info
+- rocmPackages.llvm.clang-tools-extra.man
+- rocmPackages.llvm.clang-unwrapped
+- rocmPackages.llvm.clang-unwrapped.doc
+- rocmPackages.llvm.clang-unwrapped.info
+- rocmPackages.llvm.clang-unwrapped.man
+- rocmPackages.llvm.compiler-rt
+- rocmPackages.llvm.libc
+- rocmPackages.llvm.libc.doc
+- rocmPackages.llvm.libcxx
+- rocmPackages.llvm.libcxx.doc
+- rocmPackages.llvm.libcxxabi
+- rocmPackages.llvm.libunwind
+- rocmPackages.llvm.libunwind.doc
+- rocmPackages.llvm.lld
+- rocmPackages.llvm.lld.doc
+- rocmPackages.llvm.lldb
+- rocmPackages.llvm.lldb.doc
+- rocmPackages.llvm.lldb.info
+- rocmPackages.llvm.lldb.man
+- rocmPackages.llvm.llvm
+- rocmPackages.llvm.llvm.doc
+- rocmPackages.llvm.llvm.info
+- rocmPackages.llvm.llvm.man
+- rocmPackages.llvm.mlir
+- rocmPackages.llvm.openmp
+- rocmPackages.llvm.openmp.doc
+- rocmPackages.llvm.openmp.info
+- rocmPackages.llvm.openmp.man
+- rocmPackages.llvm.polly
+- rocmPackages.llvm.polly.doc
+- rocmPackages.llvm.polly.info
+- rocmPackages.llvm.polly.man
+- rocmPackages.llvm.pstl
+- rocmPackages.llvm.rocmClangStdenv
+- rocmPackages.miopen
+- rocmPackages.rccl
+- rocmPackages.rocalution
+- rocmPackages.rocblas
+- rocmPackages.rocdbgapi
+- rocmPackages.rocdbgapi.doc
+- rocmPackages.rocfft
+- rocmPackages.rocgdb
+- rocmPackages.rocm-cmake
+- rocmPackages.rocm-comgr
+- rocmPackages.rocm-core
+- rocmPackages.rocm-device-libs
+- rocmPackages.rocm-runtime
+- rocmPackages.rocm-smi
+- rocmPackages.rocm-thunk
+- rocmPackages.rocminfo
+- rocmPackages.rocmlir
+- rocmPackages.rocmlir-rock
+- rocmPackages.rocmlir.external
+- rocmPackages.rocprim
+- rocmPackages.rocprofiler
+- rocmPackages.rocr-debug-agent
+- rocmPackages.rocsolver
+- rocmPackages.rocsparse
+- rocmPackages.rocthrust
+- rocmPackages.roctracer
+- rocmPackages.rocwmma
+- rocmPackages.rpp (rocmPackages.rpp-hip)
+- rocmPackages.rpp-cpu
+- rocmPackages.rpp-opencl
+- rocmPackages.tensile
+- rocmPackages.tensile.dist

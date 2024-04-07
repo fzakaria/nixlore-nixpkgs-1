@@ -1,41 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pysmi-lextudio: 1.3.3 -> 1.4.3
-Date: Sun, 07 Apr 2024 10:51:19 +0000
-Message-ID: <302311.patch.6a2f5cb76456@nixpkgs.nixlore.dev>
-In-Reply-To: <302311@nixpkgs.nixlore.dev>
-References: <302311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: reference 32-bit binaries only if multiArch
+Date: Sun, 07 Apr 2024 10:54:36 +0000
+Message-ID: <302172.rc1554942217@nixpkgs.nixlore.dev>
+In-Reply-To: <302172.patch.9bcd91ba09db@nixpkgs.nixlore.dev>
+References: <302172@nixpkgs.nixlore.dev> <302172.patch.9bcd91ba09db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302311/commits/6a2f5cb76456ff330a011621693075b2ec25d7cd
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302172#discussion_r1554942217
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lextudio/pysmi/blob/v1.4.3/CHANGES.rst
----
- pkgs/development/python-modules/pysmi-lextudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -18,6 +18,7 @@
+>  , passthru ? {}
+>  , extraPreBwrapCmds ? ""
+>  , extraBwrapArgs ? []
+> +, multiArch ? false # Whether to include 32bit packages
 
-diff --git a/pkgs/development/python-modules/pysmi-lextudio/default.nix b/pkgs/development/python-modules/pysmi-lextudio/default.nix
-index 1ca9e1bd02c9..184c8a8bd8f2 100644
---- a/pkgs/development/python-modules/pysmi-lextudio/default.nix
-+++ b/pkgs/development/python-modules/pysmi-lextudio/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pysmi-lextudio";
--  version = "1.3.3";
-+  version = "1.4.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "lextudio";
-     repo = "pysmi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GApjr7KUd7KkdxsbLTzFNdWWol7b/8udrY9q/lls2ro=";
-+    hash = "sha256-JrWVoK7fqESUIJeprjB28iaqOEWgsTpTqUEmSZp9XDk=";
-   };
- 
-   nativeBuildInputs = [
+If we're lifting this up to the wrapper, could you remove the default from the builder? That way it's clear where it's declared.

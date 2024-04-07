@@ -1,15 +1,15 @@
 From: "w1kee" <w1kee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: RD image overlaps OS image
-Date: Sun, 07 Apr 2024 14:57:26 +0000
-Message-ID: <295660.c2041497034@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 15:06:29 +0000
+Message-ID: <295660.c2041499746@nixpkgs.nixlore.dev>
 In-Reply-To: <295660@nixpkgs.nixlore.dev>
 References: <295660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295660#issuecomment-2041497034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295660#issuecomment-2041499746
 X-GitHub-Login: w1kee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it's not "overlays" but "overlaps"
+have you got any updates? i am facing the same error message.

@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] igir: 2.6.1 -> 2.6.2
-Date: Sun, 07 Apr 2024 13:07:34 +0000
-Message-ID: <302338.patch.f2f227bc4e03@nixpkgs.nixlore.dev>
-In-Reply-To: <302338@nixpkgs.nixlore.dev>
-References: <302338@nixpkgs.nixlore.dev>
+Subject: texlive: deprecate texlive.combine and other improvements for 24.11
+Date: Sun, 07 Apr 2024 13:10:39 +0000
+Message-ID: <302339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302338/commits/f2f227bc4e03d2d3eb7fd5732dcdf02fd9e756f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302339
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Successor of #250243. Now that `texlive.withPackages` has been tested for a while, I'd like to make a further round of improvements to `texlive`, and deprecate `texlive.combine`.
 
-diff --git a/pkgs/by-name/ig/igir/package.nix b/pkgs/by-name/ig/igir/package.nix
-index 49c2b854f623..488febb21a59 100644
---- a/pkgs/by-name/ig/igir/package.nix
-+++ b/pkgs/by-name/ig/igir/package.nix
-@@ -10,16 +10,16 @@
- 
- buildNpmPackage rec {
-   pname = "igir";
--  version = "2.6.1";
-+  version = "2.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "emmercm";
-     repo = "igir";
-     rev = "v${version}";
--    hash = "sha256-0z+0/kRlHkUU3UijTru1sO+8u69cqsQbf06xjXJSb+A=";
-+    hash = "sha256-bJPUGB9fyeOb5W9EzQldh4rRJQBat58MgjjfS1qh66w=";
-   };
- 
--  npmDepsHash = "sha256-r1LCSEijj9kc+MdV9r8XWxG9dEm7Tot34mitrq3ykrM=";
-+  npmDepsHash = "sha256-q8gpx5zwiO/7ZBB/YruhCUgukp71sfJju8nmF6SwTrc=";
- 
-   # I have no clue why I have to do this
-   postPatch = ''
+The plan:
+- `texlive.withPackages` improvements
+  - [x] replace `buildEnv` with `mkDerivation (finalAttrs: { ... })`: adding docs becomes `texliveSmall.overrideAttrs { withDocs = true; }`, other customisations become possible via `preConfigure` etc. hooks (#312945)
+  - [ ] deprecate `texlive.combine`, temporary `texliveSmall.__overrideTeXConfig`
+  - [x] build formats in their own derivations (#291396)
+- `buildTeXLivePackage` improvements
+  - [ ] build TeX Live packages with `mkDerivation (finalAttrs: { ... })` too, so that overriding can be done via `.overrideAttrs` (requires fine tuning `tlpdb.nix` before stabilising)
+  - [x] export top level `texlivePackages` so that all containers are built by Hydra, including docs, and packages appear in search (#289854)
+  - [ ] add tlcontrib (#300695)
+  - [ ] ...add setup hooks, so that packages can be added as build inputs without the overhead of `withPackages` (sketched in #251434, but takes finessing around using package sets consistently)
+
+Then right after 24.05, I'll start working on a better way of building the binaries in order to make overrides easy (mostly, make switching between TL 2023 and 2024 easy).
+
+### Notify maintainers
+
+@veprbl
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302339

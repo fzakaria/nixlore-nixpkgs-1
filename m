@@ -1,17 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] [Backport release-23.11] telegram-desktop: 4.14.9 -> 4.16.1
-Date: Sun, 07 Apr 2024 18:35:50 +0000
-Message-ID: <301616.c2041557067@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 18:39:15 +0000
+Message-ID: <301616.c2041557791@nixpkgs.nixlore.dev>
 In-Reply-To: <301616@nixpkgs.nixlore.dev>
 References: <301616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301616#issuecomment-2041557067
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301616#issuecomment-2041557791
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that Hydra started to fail while building Telegram for `x86_64-linux` about 3 days ago, before this backport was merged. Should I file a separate issue for it?
-
-Sadly I can't build it myself (4GB of RAM and 3GB of swap, 4-threaded CPU) to check it out, but a different fella said that they succeeded on a more powerful machine.
+The failing build is https://hydra.nixos.org/build/255601766/nixlog/1, and the exact problem is `No space left on device`, so a transient error. I think the solution is to ask whoever has the privilege to restart the affected builds?

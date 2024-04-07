@@ -1,21 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayshot 1.3.0 -> 1.3.1
-Date: Sun, 07 Apr 2024 10:27:08 +0000
-Message-ID: <302017.r1984965509@nixpkgs.nixlore.dev>
-In-Reply-To: <302017@nixpkgs.nixlore.dev>
-References: <302017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fileSystems: add enable option
+Date: Sun, 07 Apr 2024 12:00:44 +0000
+Message-ID: <301915.c2041446305@nixpkgs.nixlore.dev>
+In-Reply-To: <301915@nixpkgs.nixlore.dev>
+References: <301915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302017#pullrequestreview-1984965509
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301915#issuecomment-2041446305
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package looks good functionality-wise.
+It would probably be better to filter the attrs out in the option's `apply` function, so that this implicitly works on all modules consuming the `fileSystems` config, rather than having to modify each one with `enable` checks. (Though, also, all modules should probably be using `config.system.build.fileSystems` rather than `config.fileSystems`?)
 
-Please squash your commits together into the following two chunks:
-* `maintainers: add id3v1669`
-* `wayshot: 1.3.0 -> 1.3.1`
-
-Also, you can pass arguments to `cargo test` via `checkFlags = [ ... ];`. Maybe that can be used to skip only the tests that are actually broken?
+That said, I'm hesitant about this because I don't particularly see the use case or motivation. Most modules with and `enable` option require the user to explicitly set it to true for the thing to work. There are exceptions to this, but that's not particularly common and it's usually for good reason.

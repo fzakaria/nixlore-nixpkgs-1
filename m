@@ -1,26 +1,15 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.11] Kernel updates for 2024-04-04
-Date: Sun, 07 Apr 2024 21:28:50 +0000
-Message-ID: <301641.rc1555090029@nixpkgs.nixlore.dev>
-In-Reply-To: <301641.rc1555087298@nixpkgs.nixlore.dev>
-References: <301641@nixpkgs.nixlore.dev> <301641.rc1555087298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.django-webpack-loader: 3.0.1 -> 3.1.0
+Date: Sun, 07 Apr 2024 23:38:16 +0000
+Message-ID: <301558.merged.1712533096@nixpkgs.nixlore.dev>
+In-Reply-To: <301558@nixpkgs.nixlore.dev>
+References: <301558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301641#discussion_r1555090029
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301558
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/stable.nix b/pkgs/os-specific/linux/zfs/stable.nix
-> @@ -20,9 +20,7 @@ callPackage ./generic.nix args {
->      then kernel.kernelOlder "6.8"
->      else kernel.kernelOlder "6.2";
->  
-> -  latestCompatibleLinuxPackages = if stdenv'.isx86_64 || removeLinuxDRM
-> -    then linuxKernel.packages.linux_6_7
-> -    else linuxKernel.packages.linux_6_1;
-
-Thanks, that's great!
-
-I created https://github.com/NixOS/nixpkgs/issues/302432 for visibility, so other possibly affected folks can look up the recent issues and find it easily.
+Merged into master as df847cbacce1e041d3bf87d1a47ecce9cd368519.

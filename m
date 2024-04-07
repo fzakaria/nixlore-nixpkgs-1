@@ -1,30 +1,19 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "sudosubin" <sudosubin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: NixOS options for pam_umask
-Date: Sun, 07 Apr 2024 03:33:18 +0000
-Message-ID: <302262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-jsonschema: 0.28.0 -> 0.28.1
+Date: Sun, 07 Apr 2024 03:36:32 +0000
+Message-ID: <302215.r1984836807@nixpkgs.nixlore.dev>
+In-Reply-To: <302215@nixpkgs.nixlore.dev>
+References: <302215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302262
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302215#pullrequestreview-1984836807
+X-GitHub-Login: sudosubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are no module options to configure [pam_umask](https://linux.die.net/man/8/pam_umask).
+Approved.
 
-I think the interface should be to have `security.pam.services.<name>.umask` as an attribute set of the options provided by `pam_umask`.
+Thanks :)
 
-For example,
-```nix
-security.pam.services.sshd.umask = {
-  umask = "0022";
-  debug = true;
-};
-```
-Would produce the following line in `/etc/pam.d/sshd`,
-```
-session optional pam_umask.so umask=0022 debug
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302262
+Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>

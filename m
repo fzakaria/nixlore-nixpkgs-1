@@ -1,78 +1,24 @@
-From: "I-Al-Istannen" <I-Al-Istannen@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jreleaser-cli: init at 1.13.1
-Date: Sun, 07 Apr 2024 16:12:52 +0000
-Message-ID: <301914.c2041518210@nixpkgs.nixlore.dev>
-In-Reply-To: <301914@nixpkgs.nixlore.dev>
-References: <301914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: re-add meta.repository (resurrected)
+Date: Sun, 07 Apr 2024 16:22:04 +0000
+Message-ID: <301947.rc1555005353@nixpkgs.nixlore.dev>
+In-Reply-To: <301947.patch.16139a4b97bb@nixpkgs.nixlore.dev>
+References: <301947@nixpkgs.nixlore.dev> <301947.patch.16139a4b97bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301914#issuecomment-2041518210
-X-GitHub-Login: I-Al-Istannen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301947#discussion_r1555005353
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I spent way too long on this and I don't see a faithful way to package it from source. It builds with the nixpkgs gradle (and 18 GB of disk space) well enough, but the build requires a `.git` folder to be deterministic (as build times and revision are based on the latest git commit). Sadly, the `leaveDotGit` from `fetchFromGitHub` or `fetchgit` is not reproducible, so the hash changes whenever GitHub or nix makes as a change to the .git folder.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -454,6 +464,15 @@ let
+>        hasOutput = out: builtins.elem out outputs;
+>      in
+>      {
+> +      # get the default value for the meta.repository field.
+> +      # the fetchFrom* fetchers set src.meta.homepage
+> +      # NOTE: this will fail if src fails to eval, in that case either set meta.repository manually to prevent this default from being evaluated, or just make sure src doesn't fail to eval.
 
-So I would still propose packaging the final jar file.
-
-Would be this otherwise.
-```nix
-{ lib, stdenv, fetchFromGitHub, makeWrapper, jre, gradle, git }:
-let
-  version = "1.11.0";
-
-  jarfile = stdenv.mkDerivation {
-    name = "jreleaser-jarfile";
-    inherit version;
-
-    src = fetchFromGitHub {
-      owner = "jreleaser";
-      repo = "jreleaser";
-      rev = "v${version}";
-      hash = "sha256-qsFQUZ8cui1dWIRxplhR8I79q1hW8IuINTQFroBBTS4=";
-      leaveDotGit = true;
-    };
-
-    nativeBuildInputs = [ gradle git ];
-
-    buildPhase = ''
-      git config --add safe.directory $src
-      gradle -Prelease=true -PreproducibleBuild=true build -S
-    '';
-
-    installPhase = ''
-      cp plugins/jreleaser-tool-provider/build/libs/jreleaser-tool-provider-${version}.jar "$out"
-    '';
-
-    outputHashAlgo = "sha256";
-    outputHashMode = "flat";
-    outputHash = "sha256-BPJbIQnwMivec5yTy3gYu1q0NaZoQgjYynzg3cHneuM=";
-  };
-in
-stdenv.mkDerivation rec {
-  pname = "jreleaser-cli";
-  inherit version;
-
-  nativeBuildInputs = [ makeWrapper ];
-
-  dontUnpack = true;
-
-  installPhase = ''
-    mkdir -p $out/share/java/ $out/bin/
-    cp ${jarfile} $out/share/java/${pname}.jar
-
-    makeWrapper ${jre}/bin/java $out/bin/${pname} \
-      --add-flags "-jar $out/share/java/${pname}.jar"
-  '';
-
-  meta = with lib; {
-    homepage = "https://jreleaser.org/";
-    description = "Release projects quickly and easily";
-    sourceProvenance = with sourceTypes; [ binaryBytecode ];
-    license = licenses.asl20;
-    maintainers = with maintainers; [ i-al-istannen ];
-    mainProgram = "jreleaser-cli";
-  };
-}
-```
+Have you tried `builtins.tryEval` to catch the `src` evaluation errors and just put nothing in it?

@@ -1,15 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/plasma6: don't add kio's KCMs to systemsettings
-Date: Sun, 07 Apr 2024 17:16:14 +0000
-Message-ID: <300241.r1985135151@nixpkgs.nixlore.dev>
-In-Reply-To: <300241@nixpkgs.nixlore.dev>
-References: <300241@nixpkgs.nixlore.dev>
+Date: Sun, 07 Apr 2024 17:23:44 +0000
+Message-ID: <300241.rc1555014840@nixpkgs.nixlore.dev>
+In-Reply-To: <300241.rc1555013704@nixpkgs.nixlore.dev>
+References: <300241@nixpkgs.nixlore.dev> <300241.rc1555013704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300241#pullrequestreview-1985135151
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300241#discussion_r1555014840
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/libraries/kde-frameworks/kio/default.nix b/pkgs/development/libraries/kde-frameworks/kio/default.nix
+> @@ -29,7 +30,11 @@ mkDerivation {
+>    separateDebugInfo = true;
+>    patches = [
+>      ./0001-Remove-impure-smbd-search-path.patch
+> - ];
+> +  ];
+> +  postPatch = lib.optionalString withKcms ''
+> +    substituteInPlace src/CMakeLists.txt \
+
+bruh 😂

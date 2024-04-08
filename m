@@ -1,47 +1,82 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lazygit: init
-Date: Mon, 08 Apr 2024 12:42:47 +0000
-Message-ID: <302559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lazygit: init
+Date: Mon, 08 Apr 2024 12:42:48 +0000
+Message-ID: <302559.patch.89db988ed239@nixpkgs.nixlore.dev>
+In-Reply-To: <302559@nixpkgs.nixlore.dev>
+References: <302559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302559/commits/89db988ed2399c9970dffae03e50fa9f13e9690a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Update nixos/modules/programs/lazygit.nix
 
-## Things done
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update nixos/modules/programs/lazygit.nix
 
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/programs/lazygit.nix | 37 ++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 nixos/modules/programs/lazygit.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302559
-base-commit: acfc5c448ef2d7565d969d499e6ad80c6881ea0c
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index b361e9ee5e41..c982382101eb 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -212,6 +212,7 @@
+   ./programs/kbdlight.nix
+   ./programs/kclock.nix
+   ./programs/kdeconnect.nix
++  ./programs/lazygit.nix
+   ./programs/less.nix
+   ./programs/liboping.nix
+   ./programs/light.nix
+diff --git a/nixos/modules/programs/lazygit.nix b/nixos/modules/programs/lazygit.nix
+new file mode 100644
+index 000000000000..3e36a0e0c4a8
+--- /dev/null
++++ b/nixos/modules/programs/lazygit.nix
+@@ -0,0 +1,37 @@
++{ config, lib, pkgs, ... }:
++
++let
++  cfg = config.programs.lazygit;
++
++  settingsFormat = pkgs.formats.yaml { };
++in
++{
++  options.programs.lazygit = {
++    enable = lib.mkEnableOption "lazygit, a simple terminal UI for git commands";
++
++    package = lib.mkPackageOption pkgs "lazygit" { };
++
++    settings = lib.mkOption {
++      inherit (settingsFormat) type;
++      default = { };
++      description = ''
++        Lazygit configuration.
++
++        See https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md for documentation.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment = {
++      systemPackages = [ cfg.package ];
++      etc = lib.mkIf (cfg.settings != { }) {
++        "xdg/lazygit/config.yml".source = settingsFormat.generate "lazygit-config.yml" cfg.settings;
++      };
++    };
++  };
++
++  meta = {
++    maintainers = with lib.maintainers; [ linsui ];
++  };
++}

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "krovuxdev" <krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden.webvault: 2024.3.0 -> 2024.3.1
-Date: Mon, 08 Apr 2024 18:19:35 +0000
-Message-ID: <302389.c2043396219@nixpkgs.nixlore.dev>
-In-Reply-To: <302389@nixpkgs.nixlore.dev>
-References: <302389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sss_code: init at 0.2.0
+Date: Mon, 08 Apr 2024 18:20:51 +0000
+Message-ID: <302495.c2043398272@nixpkgs.nixlore.dev>
+In-Reply-To: <302495@nixpkgs.nixlore.dev>
+References: <302495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302389#issuecomment-2043396219
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302495#issuecomment-2043398272
+X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test vaultwarden
+@Aleksanaa Hello, thank you for bringing it to my attention. Could you please review my commits to see if they are okay?

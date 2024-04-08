@@ -1,15 +1,27 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thc-secure-delete: init at 3.1.1
-Date: Mon, 08 Apr 2024 10:32:02 +0000
-Message-ID: <302269.c2042402884@nixpkgs.nixlore.dev>
-In-Reply-To: <302269@nixpkgs.nixlore.dev>
-References: <302269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon-rs: 0.6.1 -> 0.6.2
+Date: Mon, 08 Apr 2024 10:33:16 +0000
+Message-ID: <302514.rc1555597562@nixpkgs.nixlore.dev>
+In-Reply-To: <302514.rc1555500535@nixpkgs.nixlore.dev>
+References: <302514@nixpkgs.nixlore.dev> <302514.rc1555500535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#issuecomment-2042402884
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302514#discussion_r1555597562
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes: #268796
+> diff --git a/pkgs/applications/virtualization/conmon-rs/default.nix b/pkgs/applications/virtualization/conmon-rs/default.nix
+> @@ -7,19 +7,19 @@
+> [...]
+> +  version = "0.6.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "containers";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-B8uloch+ucOLIIR64GE5Z8ahe2NLqPmDGcugQVSqpl4=";
+> +    sha256 = "sha256-+htd9RJGSFzzyEQSBJGIzurQDQgpJ+sJHLPe3aPH0cg=";
+
+Fixed as suggested :+1:

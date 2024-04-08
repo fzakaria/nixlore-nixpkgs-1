@@ -1,19 +1,24 @@
-From: "Peefy" <Peefy@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
-Date: Mon, 08 Apr 2024 12:19:49 +0000
-Message-ID: <302488.c2042602432@nixpkgs.nixlore.dev>
-In-Reply-To: <302488@nixpkgs.nixlore.dev>
-References: <302488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] omniorbpy: move to python-modules
+Date: Mon, 08 Apr 2024 12:20:42 +0000
+Message-ID: <302139.c2042605064@nixpkgs.nixlore.dev>
+In-Reply-To: <302139@nixpkgs.nixlore.dev>
+References: <302139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#issuecomment-2042602432
-X-GitHub-Login: Peefy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302139#issuecomment-2042605064
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think one can manually trigger this check.
-> 
-> You might want to `git fetch origin master:master`, `git rebase origin/master` and then `git push --force-with-lease` to trigger a re-run of all CI.
+Result of `nixpkgs-review pr 302139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you! I trigger the CI and it is still failed.
+  6 packages built:
+
+- python311Packages.omniorb
+- python311Packages.omniorbpy
+- python311Packages.omniorbpy.dev
+- python312Packages.omniorb
+- python312Packages.omniorbpy
+- python312Packages.omniorbpy.dev

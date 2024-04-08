@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-tools.synadm: 0.45 -> 0.46
-Date: Mon, 08 Apr 2024 13:02:20 +0000
-Message-ID: <302160.c2042704020@nixpkgs.nixlore.dev>
-In-Reply-To: <302160@nixpkgs.nixlore.dev>
-References: <302160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 7.7.0 -> 7.8.0
+Date: Mon, 08 Apr 2024 13:03:35 +0000
+Message-ID: <302235.r1986393123@nixpkgs.nixlore.dev>
+In-Reply-To: <302235@nixpkgs.nixlore.dev>
+References: <302235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302160#issuecomment-2042704020
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302235#pullrequestreview-1986393123
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #302566
+Approved.
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>

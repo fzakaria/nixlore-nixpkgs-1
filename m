@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sss_code: init at 0.2.0
-Date: Mon, 08 Apr 2024 16:57:25 +0000
-Message-ID: <302495.rc1556152042@nixpkgs.nixlore.dev>
-In-Reply-To: <302495.rc1556091994@nixpkgs.nixlore.dev>
-References: <302495@nixpkgs.nixlore.dev> <302495.rc1556091994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] clickhouse: add patch for CVE-2024-22412
+Date: Mon, 08 Apr 2024 17:00:12 +0000
+Message-ID: <302126.c2043244765@nixpkgs.nixlore.dev>
+In-Reply-To: <302126@nixpkgs.nixlore.dev>
+References: <302126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302495#discussion_r1556152042
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302126#issuecomment-2043244765
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sss/package.nix b/pkgs/by-name/ss/sss/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "SergioRibera";
-> +    repo = "sss";
-> +    rev = "cacc7488e303af1be3b57019ccd65d32912abb3a";
-> +    hash = "sha256-vB4qCLeysFYc2UwrMwj8Q/nLyygocXNN6IIP9xY1fgI=";
-> +  };
-> +
-> +  cargoHash = "sha256-u4unjl5Wm7Ak+JeQixweteVSk3Mc4ITXka5VhjqsRbA=";
-
-You should only write one, and it should be `cargoLock`.
+Please update PR from master, let pipelines pass and I'd approve it

@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [23.11] Backport Electron updates
-Date: Mon, 08 Apr 2024 18:14:34 +0000
-Message-ID: <302411.c2043388304@nixpkgs.nixlore.dev>
-In-Reply-To: <302411@nixpkgs.nixlore.dev>
-References: <302411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden.webvault: 2024.3.0 -> 2024.3.1
+Date: Mon, 08 Apr 2024 18:19:35 +0000
+Message-ID: <302389.c2043396219@nixpkgs.nixlore.dev>
+In-Reply-To: <302389@nixpkgs.nixlore.dev>
+References: <302389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302411#issuecomment-2043388304
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302389#issuecomment-2043396219
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build electron_28
+@ofborg test vaultwarden

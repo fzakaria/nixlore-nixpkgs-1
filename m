@@ -1,27 +1,27 @@
 From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sbomnix: 1.4.5 -> 1.6.1
-Date: Mon, 08 Apr 2024 09:26:31 +0000
-Message-ID: <299429.rc1555510815@nixpkgs.nixlore.dev>
-In-Reply-To: <299429.rc1553793772@nixpkgs.nixlore.dev>
-References: <299429@nixpkgs.nixlore.dev> <299429.rc1553793772@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 09:27:04 +0000
+Message-ID: <299429.rc1555511525@nixpkgs.nixlore.dev>
+In-Reply-To: <299429.rc1553795253@nixpkgs.nixlore.dev>
+References: <299429@nixpkgs.nixlore.dev> <299429.rc1553795253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429#discussion_r1555510815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429#discussion_r1555511525
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqliteschema/default.nix b/pkgs/development/python-modules/sqliteschema/default.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/development/python-modules/dfdiskcache/default.nix b/pkgs/development/python-modules/dfdiskcache/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +  propagatedBuildInputs = [
-> +    mbstrdecoder
-> +    tabledata
-> +    typepy
-> +  ];
 > +
-> +  pythonImportsCheck = [ "sqliteschema" ];
-> +  doCheck = false;
+> +  preCheck = ''
+> +    # Needed for Permission denied: '/homeless-shelter'
+> +    export HOME=$(mktemp -d)
+> +  '';
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
 
-Added a comment [here](https://github.com/NixOS/nixpkgs/blob/d0533394380c21ab7a09918729e7297268944ab7/pkgs/development/python-modules/sqliteschema/default.nix#L31-L32) to explain why the tests are not run. The reason is, enabling tests would trigger infinite recursion due to circular dependency between `sqliteschema` and `simplesqlite`.
+Fixed in https://github.com/NixOS/nixpkgs/pull/299429/commits/672238a89d2b499612ece9dcf53df01ab9d6ad19

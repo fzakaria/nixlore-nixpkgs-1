@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] telegram-desktop: 4.16.1 -> 4.16.4
-Date: Mon, 08 Apr 2024 00:39:22 +0000
-Message-ID: <302418.merged.1712536762@nixpkgs.nixlore.dev>
-In-Reply-To: <302418@nixpkgs.nixlore.dev>
-References: <302418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whitesur-icon-theme: 2023-01-08 -> 2024-04-08
+Date: Mon, 08 Apr 2024 00:39:39 +0000
+Message-ID: <302421.merged.1712536779@nixpkgs.nixlore.dev>
+In-Reply-To: <302421@nixpkgs.nixlore.dev>
+References: <302421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302418
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302421
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 49a274e415934becde4248b0e05a60f9bffde4b4.
+Merged into master as a5e8374392d3fe8abed070dcef6365633e4eb3f1.

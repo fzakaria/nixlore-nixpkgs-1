@@ -1,16 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
-Date: Mon, 08 Apr 2024 20:14:14 +0000
-Message-ID: <300051.c2043563319@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 21:13:10 +0000
+Message-ID: <300051.c2043651124@nixpkgs.nixlore.dev>
 In-Reply-To: <300051@nixpkgs.nixlore.dev>
 References: <300051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#issuecomment-2043563319
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#issuecomment-2043651124
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there is doubt and nobody will test it soon, I think it's better to just take it out for now and maybe make this it's own seperate issue if anything.
-Delaying a package multiple people are waiting for, for an edge case being potentially broken doesn't seem like the right move.
+not sure if installing the native messaging host is an edge case, as its literally a requirement to use the app in combination with the browsers. but feel free to merge it if you feel that its still a edge condition. 
+
+And for darwin it was suggested how to handle that.

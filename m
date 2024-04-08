@@ -1,27 +1,18 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spectral-language-server: init at 1.0.8
-Date: Mon, 08 Apr 2024 05:38:16 +0000
-Message-ID: <301730.rc1555246654@nixpkgs.nixlore.dev>
-In-Reply-To: <301730.rc1555241504@nixpkgs.nixlore.dev>
-References: <301730@nixpkgs.nixlore.dev> <301730.rc1555241504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.arviz: 0.17.1 -> 0.18.0
+Date: Mon, 08 Apr 2024 05:43:31 +0000
+Message-ID: <301743.c2041907788@nixpkgs.nixlore.dev>
+In-Reply-To: <301743@nixpkgs.nixlore.dev>
+References: <301743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301730#discussion_r1555246654
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301743#issuecomment-2041907788
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spectral-language-server/package.nix b/pkgs/by-name/sp/spectral-language-server/package.nix
-> @@ -0,0 +1,93 @@
-> [...]
-> +  # Instead of the build script that spectral-language-server provides (ref: https://github.com/luizcorreia/spectral-language-server/blob/master/script/vscode-spectral-build.sh), we build vscode-spectral manually.
-> +  vscodeSpectral = buildNpmPackage rec {
-> +    pname = "vscode-spectral";
-> +    version = "1.1.2";
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "stoplightio";
-> +      repo = pname;
+> I don't think this is specific to this PR but it seems that typing_extensions is missing from the dep list even though it's present in requirements.txt;
 
-It was really educational. Thank you!
+Thanks for signaling this. Indeed it seems to be a mistake.
+I added it.

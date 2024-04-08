@@ -1,22 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
-Date: Mon, 08 Apr 2024 08:18:41 +0000
-Message-ID: <302488.rc1555410186@nixpkgs.nixlore.dev>
-In-Reply-To: <302488.rc1555366077@nixpkgs.nixlore.dev>
-References: <302488@nixpkgs.nixlore.dev> <302488.rc1555366077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pupdate: 3.9.1 -> 3.10.1
+Date: Mon, 08 Apr 2024 08:20:53 +0000
+Message-ID: <302462.merged.1712564453@nixpkgs.nixlore.dev>
+In-Reply-To: <302462@nixpkgs.nixlore.dev>
+References: <302462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#discussion_r1555410186
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302462
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -15324,6 +15324,12 @@
->      githubId = 1368952;
->      name = "Pedro Lara Campos";
->    };
-> +  peefy = {
-
-Thanks! Please reword it to `maintainers: add peefy` though, as per the [convention](https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers)
+Merged into master as ece43f6c362d56ad4fef5a464494310748cfe3bd.

@@ -1,15 +1,22 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Peefy" <Peefy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure in Haskell libraries using -fplugin flag
-Date: Mon, 08 Apr 2024 08:09:56 +0000
-Message-ID: <302464.c2042122729@nixpkgs.nixlore.dev>
-In-Reply-To: <302464@nixpkgs.nixlore.dev>
-References: <302464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
+Date: Mon, 08 Apr 2024 08:12:54 +0000
+Message-ID: <302488.rc1555402949@nixpkgs.nixlore.dev>
+In-Reply-To: <302488.rc1555366077@nixpkgs.nixlore.dev>
+References: <302488@nixpkgs.nixlore.dev> <302488.rc1555366077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302464#issuecomment-2042122729
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#discussion_r1555402949
+X-GitHub-Login: Peefy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s unsatisfying and maybe something we should have a regression test for.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -15324,6 +15324,12 @@
+>      githubId = 1368952;
+>      name = "Pedro Lara Campos";
+>    };
+> +  peefy = {
+
+fixed. PTAL

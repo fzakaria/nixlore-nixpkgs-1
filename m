@@ -1,56 +1,52 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sommelier: 104.0 -> 123.0
-Date: Mon, 08 Apr 2024 21:31:47 +0000
-Message-ID: <302679.patch.6977f6b20373@nixpkgs.nixlore.dev>
-In-Reply-To: <302679@nixpkgs.nixlore.dev>
-References: <302679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pyright: repackage using buildNpmPackage
+Date: Mon, 08 Apr 2024 21:35:57 +0000
+Message-ID: <302680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302679/commits/6977f6b20373c232228429e055b6856c89ccf180
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302680
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/sommelier/default.nix       | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/window-managers/sommelier/default.nix b/pkgs/applications/window-managers/sommelier/default.nix
-index 12c2e5da1b98..f0b940776128 100644
---- a/pkgs/applications/window-managers/sommelier/default.nix
-+++ b/pkgs/applications/window-managers/sommelier/default.nix
-@@ -1,21 +1,28 @@
--{ lib, stdenv, fetchzip, meson, ninja, pkg-config, wayland-scanner
-+{ lib, stdenv, fetchzip
-+, meson, ninja, pkg-config, python3, python3Packages, wayland-scanner
- , libxkbcommon, mesa, pixman, xorg, wayland, gtest
- }:
- 
- stdenv.mkDerivation {
-   pname = "sommelier";
--  version = "104.0";
-+  version = "123.0";
- 
-   src = fetchzip rec {
-     url = "https://chromium.googlesource.com/chromiumos/platform2/+archive/${passthru.rev}/vm_tools/sommelier.tar.gz";
--    passthru.rev = "af5434fd9903936a534e1316cbd22361e67949ec";
-+    passthru.rev = "1abc91204f35cde76db37853ff3643c5cdb607e6";
-     stripRoot = false;
--    sha256 = "LungQqHQorHIKpye2SDBLuMHPt45C1cPYcs9o5Hc3cw=";
-+    sha256 = "Wa30MU7iK1Y7pKNeC+FPFXDwDxFLWOZPG4jkm8cnWeg=";
-   };
- 
--  nativeBuildInputs = [ meson ninja pkg-config wayland-scanner ];
-+  nativeBuildInputs = [
-+    meson ninja pkg-config python3 python3Packages.jinja2 wayland-scanner
-+  ];
-   buildInputs = [ libxkbcommon mesa pixman wayland xorg.libxcb ];
- 
-+  preConfigure = ''
-+    patchShebangs gen-shim.py
-+  '';
-+
-   doCheck = true;
-   nativeCheckInputs = [ gtest ];
- 
+Repackages nodePackages.pyright to be built using buildNpmPackage as per the suggestion in https://github.com/NixOS/nixpkgs/issues/229475
+
+## Things done
+
+Moved pyright to pkgs/by-name/py/pyright and removed it from node-packages.json.
+Had to include package.json and package-lock.json  to include `glob` and `jsonc-parser` build deps.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302680
+base-commit: 3610489cd2578b6cd598611695fa00f9a7e67164

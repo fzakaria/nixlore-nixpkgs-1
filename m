@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.qcs-api-client: 0.23.1 -> 0.24.1
-Date: Mon, 08 Apr 2024 11:07:22 +0000
-Message-ID: <302383.closed.1712574442@nixpkgs.nixlore.dev>
-In-Reply-To: <302383@nixpkgs.nixlore.dev>
-References: <302383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
+Date: Mon, 08 Apr 2024 11:09:48 +0000
+Message-ID: <302488.c2042470873@nixpkgs.nixlore.dev>
+In-Reply-To: <302488@nixpkgs.nixlore.dev>
+References: <302488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302383
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#issuecomment-2042470873
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm not entirely sure why `ofborg-eval-lib-tests` fails. But judging from the log, it doesn't seem to be related to the contents of this PR.

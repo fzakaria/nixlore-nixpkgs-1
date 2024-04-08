@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptouch-print: 1.4.3 -> 1.5-unstable-2024-02-11
-Date: Mon, 08 Apr 2024 17:31:31 +0000
-Message-ID: <300353.c2043296674@nixpkgs.nixlore.dev>
-In-Reply-To: <300353@nixpkgs.nixlore.dev>
-References: <300353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] akkoma: 3.11.0 -> 3.12.1
+Date: Mon, 08 Apr 2024 18:10:48 +0000
+Message-ID: <300343.c2043383465@nixpkgs.nixlore.dev>
+In-Reply-To: <300343@nixpkgs.nixlore.dev>
+References: <300343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300353#issuecomment-2043296674
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300343#issuecomment-2043383465
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1581
+@tcmal It looks like you omitted your earlier changes to the module test from the PR, which means that the upload base URL is no longer being set: <https://github.com/NixOS/nixpkgs/compare/eb01e4856cdf2212ef95c89a00f39ed969e5bd9b..5116d02ba03cdc8b0d033cb7b1825b5a7fb5d190#diff-9a3a1a75457221f8bb90ae13db288c63d6b452bb58e332abc52203504372f70d>

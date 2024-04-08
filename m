@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-pillow: 10.2.0.20240311 -> 10.2.0.20240331
-Date: Mon, 08 Apr 2024 00:00:26 +0000
-Message-ID: <298585.merged.1712534426@nixpkgs.nixlore.dev>
-In-Reply-To: <298585@nixpkgs.nixlore.dev>
-References: <298585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan3: 3.2.0 -> 3.3.0
+Date: Mon, 08 Apr 2024 04:32:01 +0000
+Message-ID: <298669.c2041843206@nixpkgs.nixlore.dev>
+In-Reply-To: <298669@nixpkgs.nixlore.dev>
+References: <298669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298585
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298669#issuecomment-2041843206
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcea707ef05100126d1f69aaa571714878d22895.
+I dropped the botan 2.19.4 update, as I'm not able to test this on MacOS.

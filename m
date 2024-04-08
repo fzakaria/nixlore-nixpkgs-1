@@ -1,31 +1,59 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] diffoscope: update doc2txt comment
-Date: Mon, 08 Apr 2024 13:06:55 +0000
-Message-ID: <302569.patch.9e2322eb1014@nixpkgs.nixlore.dev>
-In-Reply-To: <302569@nixpkgs.nixlore.dev>
-References: <302569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
+Date: Mon, 08 Apr 2024 13:07:36 +0000
+Message-ID: <302570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302569/commits/9e2322eb1014a9d9c1766841d415aa9faf964a7a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/diffoscope/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 725c27920c4d..2d1db6ef434a 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -216,7 +216,7 @@ python3.pkgs.buildPythonApplication rec {
-       h5py
-       pdfminer-six
-       r2pipe
--      # docx2txt, breaks the tests.
-+      # docx2txt, nixpkgs packages another project named the same, which does not work
-     ])
-     # oggvideotools is broken on Darwin, please put it back when it will be fixed?
-     ++ lib.optionals stdenv.isLinux [ oggvideotools ]
+To complement the existing `jotta-cli` package, add a NixOS module with a user service that runs `jottad`. The module also adds `jotta-cli` to system packages. See https://github.com/NixOS/nixpkgs/issues/300063.
+
+## Things done
+
+- Checklist for new NixOS modules
+  - [x] module path fits the guidelines
+  - [x] module tests succeed on x86_64-linux
+  - [x] options have appropriate types
+  - [x] options have default
+  - [x] options have example
+  - [x] options have descriptions
+  - [x] No unneeded package is added to `environment.systemPackages`
+  - [x] `meta.maintainers` is set
+  - [x] module documentation is declared in `meta.doc`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302570
+base-commit: 8185fd1a96289f3978c4e381dc79347ba0451f03

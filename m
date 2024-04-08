@@ -1,30 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.reuse: add changelog to meta
-Date: Mon, 08 Apr 2024 09:16:43 +0000
-Message-ID: <302524.patch.3b704f5dd3c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.reuse: refactor
+Date: Mon, 08 Apr 2024 09:16:44 +0000
+Message-ID: <302524.patch.c37239431b6f@nixpkgs.nixlore.dev>
 In-Reply-To: <302524@nixpkgs.nixlore.dev>
 References: <302524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302524/commits/3b704f5dd3c90cb6b9b2b3e7f5eb441df52575a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302524/commits/c37239431b6fb7d7a4379d26096ddd84da13cc12
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/reuse/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/reuse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/reuse/default.nix b/pkgs/development/python-modules/reuse/default.nix
-index b0d992083001..ef3dbfc9123e 100644
+index ef3dbfc9123e..c8f2d72a06d1 100644
 --- a/pkgs/development/python-modules/reuse/default.nix
 +++ b/pkgs/development/python-modules/reuse/default.nix
-@@ -46,6 +46,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A tool for compliance with the REUSE Initiative recommendations";
-     homepage = "https://github.com/fsfe/reuse-tool";
-+    changelog = "https://github.com/fsfe/reuse-tool/blob/v${version}/CHANGELOG.md";
-     license = with licenses; [ asl20 cc-by-sa-40 cc0 gpl3Plus ];
-     maintainers = with maintainers; [ FlorianFranzen Luflosi ];
-     mainProgram = "reuse";
+@@ -13,7 +13,7 @@
+ buildPythonPackage rec {
+   pname = "reuse";
+   version = "3.0.2";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "fsfe";
+@@ -22,11 +22,11 @@ buildPythonPackage rec {
+     hash = "sha256-ZYmQtJ503HDmu+Cd6IxOrCcOVH+CcFnFe3oe6PqvcE0=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     binaryornot
+     boolean-py
+     debian

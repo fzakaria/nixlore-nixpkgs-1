@@ -1,27 +1,23 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
-Date: Mon, 08 Apr 2024 05:54:24 +0000
-Message-ID: <302488.rc1555257026@nixpkgs.nixlore.dev>
-In-Reply-To: <302488@nixpkgs.nixlore.dev>
-References: <302488@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: motif
+Date: Mon, 08 Apr 2024 05:57:42 +0000
+Message-ID: <302449.c2041921675@nixpkgs.nixlore.dev>
+In-Reply-To: <302449@nixpkgs.nixlore.dev>
+References: <302449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#discussion_r1555257026
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302449#issuecomment-2041921675
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kc/kcl/package.nix b/pkgs/by-name/kc/kcl/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  ldflags = [
-> +    "-X=kcl-lang.io/cli/pkg/version.version=${version}"
-> +  ];
-> +
-> +  subPackages = [ "cmd/kcl" ];
-> +
-> +  meta = with lib; {
-> +    description = "The KCL Command Line Interface (CLI";
+hydra agrees: https://hydra.nixos.org/job/nixpkgs/trunk/motif.x86_64-darwin/all
 
-Missing `)` :smiley_cat:
+Looks like `motif` broke around Nov 2023. Possibly after `clang-16` update?
+
+```
+TextF.c:9352:13: error: call to undeclared function '_Xwcscpy'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+            wcscpy(wc, call_data->text->string.wide_char);
+            ^
+```

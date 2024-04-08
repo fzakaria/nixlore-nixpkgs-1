@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.django-webpack-loader: 3.0.1 -> 3.1.0
-Date: Sun, 07 Apr 2024 23:38:16 +0000
-Message-ID: <301558.merged.1712533096@nixpkgs.nixlore.dev>
-In-Reply-To: <301558@nixpkgs.nixlore.dev>
-References: <301558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [Backport release-23.11] telegram-desktop: 4.14.9 -> 4.16.1
+Date: Mon, 08 Apr 2024 00:39:46 +0000
+Message-ID: <301616.c2041673178@nixpkgs.nixlore.dev>
+In-Reply-To: <301616@nixpkgs.nixlore.dev>
+References: <301616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301558
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301616#issuecomment-2041673178
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df847cbacce1e041d3bf87d1a47ecce9cd368519.
+> I see that Hydra started to fail while building Telegram for `x86_64-linux` about 3 days ago, before this backport was merged. Should I file a separate issue for it?
+> 
+> Sadly I can't build it myself (4GB of RAM and 3GB of swap, 4-threaded CPU) to check it out, but a different fella said that they succeeded on a more powerful machine.
+
+Should be fixed by https://github.com/NixOS/nixpkgs/pull/302418

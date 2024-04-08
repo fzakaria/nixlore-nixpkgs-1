@@ -1,51 +1,45 @@
-From: "luishfonseca" <luishfonseca@users.noreply.github.com>
+From: =?utf-8?q?Lu=C3=ADs_Fonseca?= <luis@lhf.pt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zfs: Install zfs udev rules on stage1
-Date: Mon, 08 Apr 2024 01:21:53 +0000
-Message-ID: <302466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zfs: install zfs udev rules on stage1
+Date: Mon, 08 Apr 2024 01:21:54 +0000
+Message-ID: <302466.patch.38b68216a50f@nixpkgs.nixlore.dev>
+In-Reply-To: <302466@nixpkgs.nixlore.dev>
+References: <302466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302466/commits/38b68216a50fa6b80c93361c6438bb2cd7aa37c3
 X-GitHub-Login: luishfonseca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZFS udev rules were not being installed on initrd, this caused /dev/zvol paths to be missing on stage1
-
-## Description of changes
-
-Installs ZFS udev rules and dependencies on initrd.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Install zfs udev rules on initrd, so that /dev/zvol gets populated.
 ---
+ nixos/modules/tasks/filesystems/zfs.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302466
-base-commit: c5707d8602df948cbc4b11ad3c6737a4a49cc6be
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index d11424c11c81..a3e332acbda9 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -576,6 +576,8 @@ in
+             copy_bin_and_libs ${cfgZfs.package}/sbin/zfs
+             copy_bin_and_libs ${cfgZfs.package}/sbin/zdb
+             copy_bin_and_libs ${cfgZfs.package}/sbin/zpool
++            copy_bin_and_libs ${cfgZfs.package}/lib/udev/vdev_id
++            copy_bin_and_libs ${cfgZfs.package}/lib/udev/zvol_id
+           '';
+         extraUtilsCommandsTest =
+           mkIf (!config.boot.initrd.systemd.enable) ''
+@@ -632,7 +634,12 @@ in
+             zfs = "${cfgZfs.package}/sbin/zfs";
+             awk = "${pkgs.gawk}/bin/awk";
+           };
++          storePaths = [
++            "${cfgZfs.package}/lib/udev/vdev_id"
++            "${cfgZfs.package}/lib/udev/zvol_id"
++          ];
+         };
++        services.udev.packages = [cfgZfs.package]; # to hook zvol naming, in stage 1
+       };
+ 
+       systemd.shutdownRamfs.contents."/etc/systemd/system-shutdown/zpool".source = pkgs.writeShellScript "zpool-sync-shutdown" ''

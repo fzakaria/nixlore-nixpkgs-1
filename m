@@ -1,28 +1,29 @@
-From: "henrirosten" <henrirosten@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sbomnix: 1.4.5 -> 1.6.1
-Date: Mon, 08 Apr 2024 11:41:50 +0000
-Message-ID: <299429.rc1555680321@nixpkgs.nixlore.dev>
-In-Reply-To: <299429.rc1553802123@nixpkgs.nixlore.dev>
-References: <299429@nixpkgs.nixlore.dev> <299429.rc1553802123@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 12:08:46 +0000
+Message-ID: <299429.rc1555711817@nixpkgs.nixlore.dev>
+In-Reply-To: <299429.patch.f823ca3236d0@nixpkgs.nixlore.dev>
+References: <299429@nixpkgs.nixlore.dev> <299429.patch.f823ca3236d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429#discussion_r1555680321
-X-GitHub-Login: henrirosten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429#discussion_r1555711817
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sbomnix/default.nix b/pkgs/tools/security/sbomnix/default.nix
-> @@ -1,53 +1,85 @@
+> diff --git a/pkgs/development/python-modules/dfdiskcache/default.nix b/pkgs/development/python-modules/dfdiskcache/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
+> +, typing-extensions
+> +, pytestCheckHook
+> +}:
 > +
-> +    wrapProgram $out/bin/nix_outdated \
-> +        --prefix PATH : ${lib.makeBinPath [nix-visualize]}
-> +
-> +    wrapProgram $out/bin/provenance \
-> +        --prefix PATH : ${lib.makeBinPath [nix]}
-> +
-> +  '';
+> +buildPythonPackage rec {
+> +  pname = "df-diskcache";
+> +  version = "0.0.2";
+> +  format = "pyproject";
 
-I would tend to agree with @flokli here. 
-@SuperSandro2000: let me know if you insist having this the way you proposed and I'll change it.
+```suggestion
+  pyproject = true;
+```

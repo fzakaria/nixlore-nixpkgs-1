@@ -1,31 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "korrat" <korrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencomposite: unstable-2024-03-04 -> xrGetSystem-regression-unstable-2024-03-04
-Date: Mon, 08 Apr 2024 17:50:18 +0000
-Message-ID: <302625.patch.876b7f05eefe@nixpkgs.nixlore.dev>
-In-Reply-To: <302625@nixpkgs.nixlore.dev>
-References: <302625@nixpkgs.nixlore.dev>
+Subject: Update request: pijul 1.0.0-beta.8 1.0.0-beta.9
+Date: Mon, 08 Apr 2024 17:52:09 +0000
+Message-ID: <302626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302625/commits/876b7f05eefe94bb6a1a9ace655d6f6a6a0378f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302626
+X-GitHub-Login: korrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencomposite/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Package name: pijul
+- Latest released version: 1.0.0-beta.9
+- Current version on the unstable channel: 1.0.0-beta.8
+- Current version on the stable/release channel: 1.0.0-beta.7
 
-diff --git a/pkgs/by-name/op/opencomposite/package.nix b/pkgs/by-name/op/opencomposite/package.nix
-index dff4e5988cda..70c11e48f0e4 100644
---- a/pkgs/by-name/op/opencomposite/package.nix
-+++ b/pkgs/by-name/op/opencomposite/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation {
-   pname = "opencomposite";
--  version = "unstable-2024-03-04";
-+  version = "xrGetSystem-regression-unstable-2024-03-04";
- 
-   src = fetchFromGitLab {
-     owner = "znixian";
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+- @FlorentBecker 
+- @dywedir
+- @fabianhjr 
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302626

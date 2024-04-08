@@ -1,12 +1,12 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: fix systemd-boot security warnings
-Date: Mon, 08 Apr 2024 18:37:50 +0000
-Message-ID: <300673.rc1556261947@nixpkgs.nixlore.dev>
-In-Reply-To: <300673.patch.8ee9b79cc41e@nixpkgs.nixlore.dev>
-References: <300673@nixpkgs.nixlore.dev> <300673.patch.8ee9b79cc41e@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 18:38:56 +0000
+Message-ID: <300673.rc1556262784@nixpkgs.nixlore.dev>
+In-Reply-To: <300673.rc1556261947@nixpkgs.nixlore.dev>
+References: <300673@nixpkgs.nixlore.dev> <300673.rc1556261947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300673#discussion_r1556261947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300673#discussion_r1556262784
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        for (@superOptions) {
 > +            if ($_ =~ /fmask|dmask/) {
 
-```suggestion
-            if ($_ =~ /fmask|dmask|umask/) {
-```
+Oh I guess that can't occur there, never mind.

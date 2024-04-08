@@ -1,25 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: fix systemd-boot security warnings
-Date: Mon, 08 Apr 2024 19:42:03 +0000
-Message-ID: <300673.rc1556359200@nixpkgs.nixlore.dev>
-In-Reply-To: <300673.rc1556329174@nixpkgs.nixlore.dev>
-References: <300673@nixpkgs.nixlore.dev> <300673.rc1556329174@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 19:43:31 +0000
+Message-ID: <300673.c2043521368@nixpkgs.nixlore.dev>
+In-Reply-To: <300673@nixpkgs.nixlore.dev>
+References: <300673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300673#discussion_r1556359200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300673#issuecomment-2043521368
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-> @@ -453,6 +453,17 @@ sub in {
->          }
->      }
->  
-> +    # Preserve umask (fmask, dmask) settings for vfat filesystems.
-> +    # (The default is to mount these world-readable, but that's a security risk
-> +    # for the EFI System Partition.)
-> +    if ($fsType eq "vfat") {
+> Diff lgtm. A release note may be needed.
 
-What do you have in mind? And, can we do that in a follow-up PR?
+I consider this a bugfix for a regression since release-23.11, and I want to backport it to release-23.11. Not sure how a release note fits in there.

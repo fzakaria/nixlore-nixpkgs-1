@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rain: 1.8.3 -> 1.8.4
-Date: Mon, 08 Apr 2024 22:12:17 +0000
-Message-ID: <302685.patch.26a431eee6b3@nixpkgs.nixlore.dev>
-In-Reply-To: <302685@nixpkgs.nixlore.dev>
-References: <302685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/samba: migrate to structural settings (RFC42)
+Date: Mon, 08 Apr 2024 22:16:56 +0000
+Message-ID: <302681.rc1556483930@nixpkgs.nixlore.dev>
+In-Reply-To: <302681.patch.30198722d156@nixpkgs.nixlore.dev>
+References: <302681@nixpkgs.nixlore.dev> <302681.patch.30198722d156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302685/commits/26a431eee6b3ac12fbca2d2bc1029aa0c185935a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302681#discussion_r1556483930
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rain/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/network-filesystems/samba.md b/nixos/modules/services/network-filesystems/samba.md
+> @@ -0,0 +1,35 @@
+> [...]
+> +{
+> +  services.samba = {
+> +    enable = true;
+> +    openFirewall = true;
+> +    settings = {
+> +      public = {
+> +        path = "/public";
+> +        "read only" = true;
 
-diff --git a/pkgs/development/tools/rain/default.nix b/pkgs/development/tools/rain/default.nix
-index 6d1d165bc81f..d520a9489174 100644
---- a/pkgs/development/tools/rain/default.nix
-+++ b/pkgs/development/tools/rain/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "rain";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "aws-cloudformation";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-l5Exm31pQlmYh9VizdrARFgtIxb48ALR1IYaNFfCMWk=";
-+    sha256 = "sha256-jn2DeVs9orJZOJjHUwNV1qDL1bVjQ0etlCYlcZE9cqY=";
-   };
- 
--  vendorHash = "sha256-PjdM52qCR7zVjQDRWwGXcJwqLYUt9LTi9SX85A4z2SA=";
-+  vendorHash = "sha256-jMgM6ZjQpK8rmDZUzVxDPoJWyWNkvNnvXwKNTHzc080=";
- 
-   subPackages = [ "cmd/rain" ];
- 
+```suggestion
+        "read only" = "yes";
+```

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vzic: init at 0-unstable-2024-06-04
-Date: Sun, 07 Apr 2024 01:27:18 +0000
-Message-ID: <299093.c2041265930@nixpkgs.nixlore.dev>
-In-Reply-To: <299093@nixpkgs.nixlore.dev>
-References: <299093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charm-freeze: init at 0.1.4
+Date: Mon, 08 Apr 2024 09:28:03 +0000
+Message-ID: <299189.merged.1712568483@nixpkgs.nixlore.dev>
+In-Reply-To: <299189@nixpkgs.nixlore.dev>
+References: <299189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299093#issuecomment-2041265930
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299189
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3758
+Merged into master as fa8453e38fb632ccf3fa5c76dcbc195ea01cd33f.

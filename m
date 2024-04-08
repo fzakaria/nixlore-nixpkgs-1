@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] matrix-synapse-tools.synadm: 0.45 -> 0.46
-Date: Mon, 08 Apr 2024 13:06:24 +0000
-Message-ID: <302566.merged.1712581584@nixpkgs.nixlore.dev>
-In-Reply-To: <302566@nixpkgs.nixlore.dev>
-References: <302566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/outline: fix s3 storage
+Date: Mon, 08 Apr 2024 13:06:27 +0000
+Message-ID: <302567.merged.1712581587@nixpkgs.nixlore.dev>
+In-Reply-To: <302567@nixpkgs.nixlore.dev>
+References: <302567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302566
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302567
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4b9648b82d292b77e6ac689e4db176333c88b4e4.
+Merged into master as 215d144f770a25713d82552c9543c738f819a173.

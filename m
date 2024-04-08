@@ -1,19 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan3: 3.2.0 -> 3.3.0
-Date: Mon, 08 Apr 2024 10:18:42 +0000
-Message-ID: <298669.r1986012378@nixpkgs.nixlore.dev>
-In-Reply-To: <298669@nixpkgs.nixlore.dev>
-References: <298669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] use botan3 in more places
+Date: Mon, 08 Apr 2024 10:48:15 +0000
+Message-ID: <298670.c2042432551@nixpkgs.nixlore.dev>
+In-Reply-To: <298670@nixpkgs.nixlore.dev>
+References: <298670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298669#pullrequestreview-1986012378
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298670#issuecomment-2042432551
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Apologies for the delay on this @thillux and thanks for re-activating and splitting the original PR into this PR and #302530.
-
-Reviewed-by: afh <afh@users.noreply.github.com>
+* https://github.com/rnpgp/rnp main already supports botan3
+* monotone will likely never support botan3
+* softhsm currently does not support botan3, see e.g. https://github.com/opendnssec/SoftHSMv2/issues/719
+* qownnotes currently does not work with botan3 https://github.com/pbek/QOwnNotes/issues/2786
+* biboumi does not support botan3, even in upstream git

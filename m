@@ -1,17 +1,15 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onnxruntime: fix build with cudaSupport
-Date: Sun, 07 Apr 2024 14:47:53 +0000
-Message-ID: <293768.rc1554990376@nixpkgs.nixlore.dev>
-In-Reply-To: <293768.rc1554988920@nixpkgs.nixlore.dev>
-References: <293768@nixpkgs.nixlore.dev> <293768.rc1554988920@nixpkgs.nixlore.dev>
+Subject: Re: Segfault when loading a package in R on Mac M1
+Date: Mon, 08 Apr 2024 07:46:33 +0000
+Message-ID: <293777.c2042078229@nixpkgs.nixlore.dev>
+In-Reply-To: <293777@nixpkgs.nixlore.dev>
+References: <293777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293768#discussion_r1554990376
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293777#issuecomment-2042078229
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnxruntime/default.nix b/pkgs/development/python-modules/onnxruntime/default.nix
-
-That has been fixed in #291874. Here's a rebased version https://github.com/autrimpo/nixpkgs/commit/05dedd387f3e8f40f1e9470a1eab51d67aea4ce7
+Do you have it set in `.Rprofile`?

@@ -1,36 +1,72 @@
 From: "Tasia Iso" <tasiaiso@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tasiaiso
-Date: Mon, 08 Apr 2024 18:08:03 +0000
-Message-ID: <302628.patch.db348bfdc920@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tildefriends: init at 0.0.17
+Date: Mon, 08 Apr 2024 18:08:04 +0000
+Message-ID: <302628.patch.a16ad4a96dec@nixpkgs.nixlore.dev>
 In-Reply-To: <302628@nixpkgs.nixlore.dev>
 References: <302628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302628/commits/db348bfdc92022f6403711bb3d139f454d287699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302628/commits/a16ad4a96dec7c6f807be21d98150a1805062ab0
 X-GitHub-Login: tasiaiso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ti/tildefriends/package.nix | 47 ++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tildefriends/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5566ed09a27a..fe94f25d4523 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19462,6 +19462,13 @@
-     githubId = 506181;
-     name = "Peter Marheine";
-   };
-+  tasiaiso = {
-+    email = "tasiaiso@proton.me";
-+    matrix = "@tasiaiso:kitsunes.club";
-+    github = "tasiaiso";
-+    githubId = 164172552;
-+    name = "Tasia Iso";
+diff --git a/pkgs/by-name/ti/tildefriends/package.nix b/pkgs/by-name/ti/tildefriends/package.nix
+new file mode 100644
+index 000000000000..2cc95db79fec
+--- /dev/null
++++ b/pkgs/by-name/ti/tildefriends/package.nix
+@@ -0,0 +1,47 @@
++{ lib
++, stdenv
++, fetchFromGitea
++, gnumake
++, openssl
++, which
++}:
++
++stdenv.mkDerivation rec {
++  pname = "tildefriends";
++  version = "0.0.17";
++
++  src = fetchFromGitea {
++    domain = "dev.tildefriends.net";
++    owner = "cory";
++    repo = "tildefriends";
++    rev = "v${version}";
++    hash = "sha256-Wc9MvafA2rPmjnRvmMB3qmRyDQNhF688weKItHw3E8I=";
 +  };
-   tasmo = {
-     email = "tasmo@tasmo.de";
-     github = "tasmo";
++
++  nativeBuildInputs = [
++    gnumake
++    openssl
++    which
++  ];
++
++  buildPhase = ''
++    make -j $NIX_BUILD_CORES release
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++
++    cp -r out/release/* $out/bin
++  '';
++
++  doCheck = false;
++
++  meta = {
++    homepage = "https://tildefriends.net";
++    description = "Make apps and friends from the comfort of your web browser.";
++    mainProgram = "tildefriends";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ tasiaiso ];
++    platforms = lib.platforms.all;
++  };
++}

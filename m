@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] matrix-synapse-tools.synadm: 0.45 -> 0.46
-Date: Mon, 08 Apr 2024 13:02:19 +0000
-Message-ID: <302566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse-tools.synadm: 0.45 -> 0.46
+Date: Mon, 08 Apr 2024 13:02:20 +0000
+Message-ID: <302566.patch.fa2eb43f16ad@nixpkgs.nixlore.dev>
+In-Reply-To: <302566@nixpkgs.nixlore.dev>
+References: <302566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302566/commits/fa2eb43f16ad0a45503d55b245a798897e06cf02
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #302160.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8f604a4e4a8fe830516c1e667268cc382c4a24d1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/302566
-base-commit: 6201acb99fcb686ed0157219aca1530599d5e502
+ pkgs/servers/matrix-synapse/tools/synadm.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/tools/synadm.nix b/pkgs/servers/matrix-synapse/tools/synadm.nix
+index e69319477493..8805e2a0bd43 100644
+--- a/pkgs/servers/matrix-synapse/tools/synadm.nix
++++ b/pkgs/servers/matrix-synapse/tools/synadm.nix
+@@ -6,12 +6,12 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "synadm";
+-  version = "0.45";
++  version = "0.46";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-KstWVSU0IE1ncfIkIH1QsaQc/Yfs2lF+6+5x9zw9cA8=";
++    hash = "sha256-Wz5ZpaDJIb7k5ZpvIUd/YGrLJwjDwRaS8Tb3FTd2kZU=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [

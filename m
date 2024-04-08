@@ -1,27 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pwndbg: 2022.12.19 -> 2024.02.14
-Date: Mon, 08 Apr 2024 07:54:32 +0000
-Message-ID: <302057.rc1555379576@nixpkgs.nixlore.dev>
-In-Reply-To: <302057.rc1555373636@nixpkgs.nixlore.dev>
-References: <302057@nixpkgs.nixlore.dev> <302057.rc1555373636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.crytic-compile: 0.3.6 -> 0.3.7
+Date: Mon, 08 Apr 2024 07:57:16 +0000
+Message-ID: <302475.r1985699887@nixpkgs.nixlore.dev>
+In-Reply-To: <302475@nixpkgs.nixlore.dev>
+References: <302475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302057#discussion_r1555379576
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302475#pullrequestreview-1985699887
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwndbg/default.nix b/pkgs/development/python-modules/pwndbg/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    hash = "sha256-/pDo2J5EtpWWCurD7H34AlTlQi7WziIRRxHxGm3K2yk=";
-> +  };
-> +
-> +  nativeBuildInputs = [ poetry-core pythonRelaxDepsHook ];
-> +  pythonRelaxDeps = true;
-> +
-> +  patches = [
-> +    ./0001-disable-architectures-requiring-capstone-5.patch
+Approved.
 
-Woop Woop!!
+Reviewed-by: hellwolf <hellwolf@users.noreply.github.com>

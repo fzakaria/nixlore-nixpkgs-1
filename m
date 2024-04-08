@@ -1,52 +1,65 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_git: update to 19.0.0-unstable-2024-04-07
-Date: Mon, 08 Apr 2024 04:29:53 +0000
-Message-ID: <302489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_git: update to 19.0.0-unstable-2024-04-07
+Date: Mon, 08 Apr 2024 04:29:54 +0000
+Message-ID: <302489.patch.e9c656afe4cf@nixpkgs.nixlore.dev>
+In-Reply-To: <302489@nixpkgs.nixlore.dev>
+References: <302489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302489/commits/e9c656afe4cf5aff1f37c9e10ae21bbcae497188
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates LLVM's git package set to 19.0.0-unstable-2024-04-07 (https://github.com/llvm/llvm-project/commit/cebf77fb936a7270c7e3fa5c4a7e76216321d385).
-
-This PR will kick off the start of my proactive approach to LLVM updating. My goal is by the time LLVM 19 is released (July according to their release schedule), we can get the release out in two days.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin (tested by wegank)
-  - [x] aarch64-darwin (tested by wegank)
-  - [x] pkgsStatic, pkgsCross.wasi32 (tested by wegank)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/git/compiler-rt/default.nix | 2 ++
+ pkgs/development/compilers/llvm/git/default.nix             | 6 +++---
+ pkgs/development/compilers/llvm/git/llvm/default.nix        | 4 ----
+ 3 files changed, 5 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302489
-base-commit: 90d0d40c04ff788a34d1e9d614b7a07ecb01377d
+diff --git a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+index f51316beb570..606ae2868893 100644
+--- a/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/git/compiler-rt/default.nix
+@@ -81,6 +81,8 @@ stdenv.mkDerivation {
+     # `COMPILER_RT_DEFAULT_TARGET_ONLY` does not apply to Darwin:
+     # https://github.com/llvm/llvm-project/blob/27ef42bec80b6c010b7b3729ed0528619521a690/compiler-rt/cmake/base-config-ix.cmake#L153
+     "-DCOMPILER_RT_ENABLE_IOS=OFF"
++  ] ++ lib.optionals (lib.versionAtLeast version "19" && stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13") [
++    "-DSANITIZER_MIN_OSX_VERSION=10.10"
+   ];
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/compilers/llvm/git/default.nix b/pkgs/development/compilers/llvm/git/default.nix
+index bd21a75b8c2f..06da0b3b6a3c 100644
+--- a/pkgs/development/compilers/llvm/git/default.nix
++++ b/pkgs/development/compilers/llvm/git/default.nix
+@@ -19,9 +19,9 @@
+ # LLVM release information; specify one of these but not both:
+ , gitRelease ? {
+     version = "19.0.0-git";
+-    rev = "65058a8d732c3c41664a4dad1a1ae2a504d5c98e";
+-    rev-version = "19.0.0-unstable-2024-03-16";
+-    sha256 = "sha256-xV33kx/8OZ2KLtaz25RmudDrlIX7nScauTykf87jyTE=";
++    rev = "cebf77fb936a7270c7e3fa5c4a7e76216321d385";
++    rev-version = "19.0.0-unstable-2024-04-07";
++    sha256 = "sha256-616tscgsiFgHQcXW4KzK5srrudYizQFnJVM6K0qRf+I=";
+ }
+   # i.e.:
+   # {
+diff --git a/pkgs/development/compilers/llvm/git/llvm/default.nix b/pkgs/development/compilers/llvm/git/llvm/default.nix
+index 670171a707f9..a9987ab2426d 100644
+--- a/pkgs/development/compilers/llvm/git/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/git/llvm/default.nix
+@@ -214,10 +214,6 @@ stdenv.mkDerivation (rec {
+     # TODO(@rrbutani): fix/follow-up
+     substituteInPlace unittests/TargetParser/Host.cpp \
+       --replace "getMacOSHostVersion" "DISABLED_getMacOSHostVersion"
+-
+-    # This test fails with a `dysmutil` crash; have not yet dug into what's
+-    # going on here (TODO(@rrbutani)).
+-    rm test/tools/dsymutil/ARM/obfuscated.test
+   '' + ''
+     # FileSystem permissions tests fail with various special bits
+     substituteInPlace unittests/Support/CMakeLists.txt \

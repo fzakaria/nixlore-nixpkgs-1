@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-23.11] forgejo: 1.20.6-1 -> 1.20.6-1-unstable-2024-02-22
-Date: Sun, 07 Apr 2024 14:26:00 +0000
-Message-ID: <290725.c2041488172@nixpkgs.nixlore.dev>
-In-Reply-To: <290725@nixpkgs.nixlore.dev>
-References: <290725@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Megasync_and_megacmd_refuse_to_build,_because_package_?= =?utf-8?q?=E2=80=98freeimage-unstable-2021-11-01=E2=80=99_is_marked_as_in?= =?utf-8?q?secure?=
+Date: Mon, 08 Apr 2024 00:43:34 +0000
+Message-ID: <290949.closed.1712537014@nixpkgs.nixlore.dev>
+In-Reply-To: <290949@nixpkgs.nixlore.dev>
+References: <290949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290725#issuecomment-2041488172
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290949
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh no.
-
-I am only just noticing that this PR didn't update the `src.hash` 🫠
+Closed.

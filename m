@@ -1,59 +1,40 @@
-From: "anatawa12" <anatawa12@icloud.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] vrc-get: 1.5.2 -> 1.8.0
-Date: Mon, 08 Apr 2024 05:59:24 +0000
-Message-ID: <302500.patch.adae70b64598@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python312Packages.pysnmp-lextudio: 6.0.11 -> 6.1.2
+Date: Mon, 08 Apr 2024 05:59:25 +0000
+Message-ID: <302500.patch.f9232aa717f5@nixpkgs.nixlore.dev>
 In-Reply-To: <302500@nixpkgs.nixlore.dev>
 References: <302500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/adae70b64598469854bde3407167432a6d42a16d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/f9232aa717f53da48739edc5c1897657e33c998a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/lextudio/pysnmp/blob/refs/tags/v6.1.2/CHANGES.txt
 ---
- pkgs/tools/misc/vrc-get/default.nix | 21 ++++++++-------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/pysnmp-lextudio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/vrc-get/default.nix b/pkgs/tools/misc/vrc-get/default.nix
-index e89d4d475834..140fba5c11f3 100644
---- a/pkgs/tools/misc/vrc-get/default.nix
-+++ b/pkgs/tools/misc/vrc-get/default.nix
-@@ -1,28 +1,23 @@
--{ fetchFromGitHub, lib, rustPlatform, pkg-config, openssl, stdenv, Security, SystemConfiguration }:
-+{ fetchCrate, lib, rustPlatform, pkg-config, stdenv, Security, SystemConfiguration }:
+diff --git a/pkgs/development/python-modules/pysnmp-lextudio/default.nix b/pkgs/development/python-modules/pysnmp-lextudio/default.nix
+index ef50f244a430..2f921aa8039a 100644
+--- a/pkgs/development/python-modules/pysnmp-lextudio/default.nix
++++ b/pkgs/development/python-modules/pysnmp-lextudio/default.nix
+@@ -17,14 +17,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "vrc-get";
--  version = "1.5.2";
-+  version = "1.8.0";
+ buildPythonPackage rec {
+   pname = "pysnmp-lextudio";
+-  version = "6.0.11";
++  version = "6.1.2";
+   pyproject = true;
  
--  src = fetchFromGitHub {
--    owner = "anatawa12";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-DTiYyTZKYNprQSsAjHmpGdnS6dkXa3hSRGmIiLT/xr8=";
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-+xbHw1DpFmapjsFoUvxUqTok8TKMebMw3gYjO/rx/iU=";
+   src = fetchFromGitHub {
+     owner = "lextudio";
+     repo = "pysnmp";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-h/FxiGjBZqO82omkVqz+fws398Iz1EkHbZPMYIzG+t0=";
++    hash = "sha256-iVej39OmTPiZL11+IetnqHaxFAhZ/YR7tjiRoc7pu8U=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
-+  buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
--  # Make openssl-sys use pkg-config.
--  OPENSSL_NO_VENDOR = 1;
--
--  cargoHash = "sha256-4bhle98/zfw1uGNx+m1/4H9n63DnIezg/ZdV+zj0JNA=";
-+  cargoHash = "sha256-iuLhDcii+wXDNUsUMo8lj4kfJve5RAz7FT5Pxs9yFPQ=";
- 
-   meta = with lib; {
-     description = "Command line client of VRChat Package Manager, the main feature of VRChat Creator Companion (VCC)";
--    homepage = "https://github.com/anatawa12/vrc-get";
-+    homepage = "https://github.com/vrc-get/vrc-get";
-     license = licenses.mit;
-     maintainers = with maintainers; [ bddvlpr ];
-     mainProgram = "vrc-get";
+   nativeBuildInputs = [

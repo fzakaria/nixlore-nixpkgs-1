@@ -1,56 +1,24 @@
-From: "abysssol" <abysssol@pm.me>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ollama: add options to override `HOME` and `OLLAMA_MODELS`
-Date: Mon, 08 Apr 2024 02:01:26 +0000
-Message-ID: <302474.patch.18a5476aa777@nixpkgs.nixlore.dev>
-In-Reply-To: <302474@nixpkgs.nixlore.dev>
-References: <302474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiramisu: 2.0.20211107 -> 2.0-unstable-2023-03-29
+Date: Mon, 08 Apr 2024 02:04:49 +0000
+Message-ID: <302397.rc1555151194@nixpkgs.nixlore.dev>
+In-Reply-To: <302397.rc1555088057@nixpkgs.nixlore.dev>
+References: <302397@nixpkgs.nixlore.dev> <302397.rc1555088057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302474/commits/18a5476aa7779b916e588e99fb438c631a464d77
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302397#discussion_r1555151194
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/ollama.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/tiramisu/default.nix b/pkgs/applications/misc/tiramisu/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "tiramisu";
+> -  version = "2.0.20211107";
+> +  version = "unstable-2023-03-29";
 
-diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-index 7a5661510e25..30c2b26d8322 100644
---- a/nixos/modules/services/misc/ollama.nix
-+++ b/nixos/modules/services/misc/ollama.nix
-@@ -15,6 +15,22 @@ in
-     services.ollama = {
-       enable = lib.mkEnableOption "ollama server for local large language models";
-       package = lib.mkPackageOption pkgs "ollama" { };
-+      home = lib.mkOption {
-+        type = types.str;
-+        default = "%S/ollama";
-+        example = "/home/foo";
-+        description = ''
-+          The home directory that the ollama service is started in.
-+        '';
-+      };
-+      models = lib.mkOption {
-+        type = types.str;
-+        default = "%S/ollama/models";
-+        example = "/path/to/ollama/models";
-+        description = ''
-+          The directory that the ollama service will read models from and download new models to.
-+        '';
-+      };
-       listenAddress = lib.mkOption {
-         type = types.str;
-         default = "127.0.0.1:11434";
-@@ -58,8 +74,8 @@ in
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-       environment = cfg.environmentVariables // {
--        HOME = "%S/ollama";
--        OLLAMA_MODELS = "%S/ollama/models";
-+        HOME = cfg.home;
-+        OLLAMA_MODELS = cfg.models;
-         OLLAMA_HOST = cfg.listenAddress;
-       };
-       serviceConfig = {
+"2.0.20211107-unstable-2023-03-29" seems kind of confusing with two dates and all.
+Will "2.0-unstable-2023-03-29" suffice?

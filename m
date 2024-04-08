@@ -1,27 +1,21 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ZLUDA: init at 3
-Date: Mon, 08 Apr 2024 04:08:58 +0000
-Message-ID: <288644.rc1555199445@nixpkgs.nixlore.dev>
-In-Reply-To: <288644.rc1512944699@nixpkgs.nixlore.dev>
-References: <288644@nixpkgs.nixlore.dev> <288644.rc1512944699@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 11:44:24 +0000
+Message-ID: <288644.c2042534302@nixpkgs.nixlore.dev>
+In-Reply-To: <288644@nixpkgs.nixlore.dev>
+References: <288644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#discussion_r1555199445
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#issuecomment-2042534302
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zl/zluda/package.nix b/pkgs/by-name/zl/zluda/package.nix
-> @@ -40,16 +40,28 @@ rustPlatform.buildRustPackage rec {
-> [...]
->  
-> +  # vergen panics if the .git directory isn't present
-> +  # Disable vergen and manually set env
-> +  postPatch = ''
-> +    substituteInPlace zluda/build.rs \
-> +      --replace-fail 'vergen(Config::default())' 'Some(())'
-> +    '';
-> +  env.VERGEN_GIT_SHA = "1b9ba2b2333746c5e2b05a2bf24fa6ec3828dcdf-nix";
+Result of `nixpkgs-review pr 288644` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`src.rev` sounds good.
+  1 package failed to build:
+
+- zluda
+
+EDIT: Ignore this, it was a timeout

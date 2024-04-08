@@ -1,234 +1,457 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] cudaPackages.markForCudatoolkitRoot: rewrite and rename
-Date: Mon, 08 Apr 2024 23:45:28 +0000
-Message-ID: <302694.patch.0f937f13888c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] cudaPackages.setupCuda: rename hook directory/source to match name
+Date: Mon, 08 Apr 2024 23:45:29 +0000
+Message-ID: <302694.patch.050cd19fa779@nixpkgs.nixlore.dev>
 In-Reply-To: <302694@nixpkgs.nixlore.dev>
 References: <302694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302694/commits/0f937f13888c3c010b0cc2ac7a21327d39866b01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302694/commits/050cd19fa7794292befdfb7a8361558bf5a1d13d
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/aliases.nix     |  3 +
- .../cuda-modules/cudatoolkit/default.nix      |  4 +-
- .../generic-builders/manifest.nix             |  4 +-
- .../cuda-modules/setup-hooks/extension.nix    |  2 +-
- .../default.nix                               |  4 --
- .../mark-for-cudatoolkit-root-hook.sh         | 25 --------
- .../mark-for-cudatoolkit-root/default.nix     |  7 ++
- .../mark-for-cudatoolkit-root.sh              | 64 +++++++++++++++++++
- .../nvidia-optical-flow-sdk/default.nix       |  2 +-
- 9 files changed, 80 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/default.nix
- delete mode 100644 pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/mark-for-cudatoolkit-root-hook.sh
- create mode 100644 pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/default.nix
- create mode 100644 pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/mark-for-cudatoolkit-root.sh
+ pkgs/development/cuda-modules/aliases.nix     |   3 +
+ .../cuda-modules/cuda/overrides.nix           |   4 +-
+ .../cuda-modules/cudatoolkit/default.nix      |   4 +-
+ .../cuda-modules/saxpy/default.nix            |   1 -
+ .../auto-add-cuda-compat-runpath/default.nix  |   2 +-
+ .../cuda-modules/setup-hooks/extension.nix    |   2 +-
+ .../mark-for-cudatoolkit-root.sh              |   4 +-
+ .../setup-hooks/setup-cuda-hook/default.nix   |  16 ---
+ .../setup-cuda-hook/setup-cuda-hook.sh        | 122 ------------------
+ .../setup-hooks/setup-cuda/default.nix        |  16 +++
+ .../setup-hooks/setup-cuda/setup-cuda.sh      | 122 ++++++++++++++++++
+ .../nvidia-optical-flow-sdk/default.nix       |   2 +-
+ 12 files changed, 150 insertions(+), 148 deletions(-)
+ delete mode 100644 pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/default.nix
+ delete mode 100644 pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/setup-cuda-hook.sh
+ create mode 100644 pkgs/development/cuda-modules/setup-hooks/setup-cuda/default.nix
+ create mode 100644 pkgs/development/cuda-modules/setup-hooks/setup-cuda/setup-cuda.sh
 
 diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
-index 36dd07d773bd..4818b2efd253 100644
+index 4818b2efd253..23c400b75bbf 100644
 --- a/pkgs/development/cuda-modules/aliases.nix
 +++ b/pkgs/development/cuda-modules/aliases.nix
-@@ -15,4 +15,7 @@ in
-   autoAddOpenGLRunpathHook =
-     mkRenamed "autoAddOpenGLRunpathHook" "pkgs.autoAddDriverRunpath"
-       final.pkgs.autoAddDriverRunpath; # Added 2024-03-30
-+  markForCudatoolkitRootHook =
-+    mkRenamed "markForCudatoolkitRootHook" "cudaPackages.markForCudatoolkitRoot"
-+      final.markForCudatoolkitRoot; # Added 2024-04-19
+@@ -18,4 +18,7 @@ in
+   markForCudatoolkitRootHook =
+     mkRenamed "markForCudatoolkitRootHook" "cudaPackages.markForCudatoolkitRoot"
+       final.markForCudatoolkitRoot; # Added 2024-04-19
++  setupCudaHook =
++    mkRenamed "setupCudaHook" "setupCuda"
++      final.setupCuda; # Added 2024-04-19
  }
+diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+index 5d23d8f7f2a1..7be87ba808e3 100644
+--- a/pkgs/development/cuda-modules/cuda/overrides.nix
++++ b/pkgs/development/cuda-modules/cuda/overrides.nix
+@@ -170,7 +170,7 @@ filterAndCreateOverrides {
+       backendStdenv,
+       cuda_cudart,
+       lib,
+-      setupCudaHook,
++      setupCuda,
+     }:
+     prevAttrs: {
+       # Patch the nvcc.profile.
+@@ -214,7 +214,7 @@ filterAndCreateOverrides {
+       # `propagatedNativeBuildInputs`, it stops being propagated to downstream packages during their build because
+       # setup hooks in `propagatedNativeBuildInputs` are not designed to affect the runtime or build environment of
+       # dependencies; they are only meant to affect the build environment of the package that directly includes them.
+-      propagatedBuildInputs = (prevAttrs.propagatedBuildInputs or [ ]) ++ [ setupCudaHook ];
++      propagatedBuildInputs = (prevAttrs.propagatedBuildInputs or [ ]) ++ [ setupCuda ];
+ 
+       postInstall =
+         (prevAttrs.postInstall or "")
 diff --git a/pkgs/development/cuda-modules/cudatoolkit/default.nix b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-index e5606f939512..e9d0eb3b331b 100644
+index e9d0eb3b331b..a9689d347cd2 100644
 --- a/pkgs/development/cuda-modules/cudatoolkit/default.nix
 +++ b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-@@ -20,7 +20,7 @@
-   libkrb5,
-   krb5,
-   makeWrapper,
--  markForCudatoolkitRootHook,
-+  markForCudatoolkitRoot,
-   ncurses5,
-   numactl,
-   nss,
-@@ -77,7 +77,7 @@ backendStdenv.mkDerivation rec {
-       addOpenGLRunpath
-       autoPatchelfHook
-       autoAddDriverRunpath
--      markForCudatoolkitRootHook
-+      markForCudatoolkitRoot
+@@ -28,7 +28,7 @@
+   perl,
+   python3, # FIXME: CUDAToolkit 10 may still need python27
+   pulseaudio,
+-  setupCudaHook,
++  setupCuda,
+   stdenv,
+   backendStdenv, # E.g. gcc11Stdenv, set in extension.nix
+   unixODBC,
+@@ -81,7 +81,7 @@ backendStdenv.mkDerivation rec {
      ]
      ++ lib.optionals (lib.versionOlder version "11") [ libsForQt5.wrapQtAppsHook ]
      ++ lib.optionals (lib.versionAtLeast version "11.8") [ qt6Packages.wrapQtAppsHook ];
-diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-index 006abb456cdc..0af4be9c7adb 100644
---- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
-+++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-@@ -7,7 +7,7 @@
-   fetchurl,
-   lib,
-   lndir,
--  markForCudatoolkitRootHook,
-+  markForCudatoolkitRoot,
-   flags,
-   stdenv,
-   # Builder-specific arguments
-@@ -200,7 +200,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-       # directory to the rpath of all ELF binaries.
-       # Check e.g. with `patchelf --print-rpath path/to/my/binary
-       autoAddDriverRunpath
--      markForCudatoolkitRootHook
-+      markForCudatoolkitRoot
-     ]
-     # autoAddCudaCompatRunpath depends on cuda_compat and would cause
-     # infinite recursion if applied to `cuda_compat` itself (beside the fact
+-  propagatedBuildInputs = [ setupCudaHook ];
++  propagatedBuildInputs = [ setupCuda ];
+   buildInputs =
+     lib.optionals (lib.versionOlder version "11") [
+       libsForQt5.qt5.qtwebengine
+diff --git a/pkgs/development/cuda-modules/saxpy/default.nix b/pkgs/development/cuda-modules/saxpy/default.nix
+index a36cec3e692b..6c682722d05c 100644
+--- a/pkgs/development/cuda-modules/saxpy/default.nix
++++ b/pkgs/development/cuda-modules/saxpy/default.nix
+@@ -15,7 +15,6 @@ let
+     cudatoolkit
+     flags
+     libcublas
+-    setupCudaHook
+     ;
+   inherit (lib) getDev getLib getOutput;
+ in
+diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-add-cuda-compat-runpath/default.nix b/pkgs/development/cuda-modules/setup-hooks/auto-add-cuda-compat-runpath/default.nix
+index 6541cf0fb335..d25fc5da53c5 100644
+--- a/pkgs/development/cuda-modules/setup-hooks/auto-add-cuda-compat-runpath/default.nix
++++ b/pkgs/development/cuda-modules/setup-hooks/auto-add-cuda-compat-runpath/default.nix
+@@ -1,4 +1,4 @@
+-# autoAddCudaCompatRunpath hook must be added AFTER `setupCudaHook`. Both
++# autoAddCudaCompatRunpath hook must be added AFTER `setupCuda`. Both
+ # hooks prepend a path with `libcuda.so` to the `DT_RUNPATH` section of
+ # patched elf files, but `cuda_compat` path must take precedence (otherwise,
+ # it doesn't have any effect) and thus appear first. Meaning this hook must be
 diff --git a/pkgs/development/cuda-modules/setup-hooks/extension.nix b/pkgs/development/cuda-modules/setup-hooks/extension.nix
-index f1e771c1f326..f9c40204a125 100644
+index f9c40204a125..a3e8ae02ce8e 100644
 --- a/pkgs/development/cuda-modules/setup-hooks/extension.nix
 +++ b/pkgs/development/cuda-modules/setup-hooks/extension.nix
 @@ -1,5 +1,5 @@
  final: _: {
    autoAddCudaCompatRunpath = final.callPackage ./auto-add-cuda-compat-runpath { };
--  markForCudatoolkitRootHook = final.callPackage ./mark-for-cudatoolkit-root-hook { };
-+  markForCudatoolkitRoot = final.callPackage ./mark-for-cudatoolkit-root { };
-   setupCudaHook = final.callPackage ./setup-cuda-hook { };
+   markForCudatoolkitRoot = final.callPackage ./mark-for-cudatoolkit-root { };
+-  setupCudaHook = final.callPackage ./setup-cuda-hook { };
++  setupCuda = final.callPackage ./setup-cuda { };
  }
-diff --git a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/default.nix b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/default.nix
+diff --git a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/mark-for-cudatoolkit-root.sh b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/mark-for-cudatoolkit-root.sh
+index 83af888d72b9..a08c8be82300 100644
+--- a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/mark-for-cudatoolkit-root.sh
++++ b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/mark-for-cudatoolkit-root.sh
+@@ -18,7 +18,7 @@ markForCUDAToolkit_ROOTGuard() {
+     local reason=""
+ 
+     # This hook is meant only to add a stub file to the nix-support directory of the package including it in its
+-    # nativeBuildInputs, so that the setup hook propagated by cuda_nvcc, setup-cuda-hook, can detect it and add the
++    # nativeBuildInputs, so that the setup hook propagated by cuda_nvcc, setup-cuda, can detect it and add the
+     # package to the CUDA toolkit root. Therefore, since it only modifies the package being built and will not be
+     # propagated, it should only ever be included in nativeBuildInputs.
+     if (( ${hostOffset:?} == -1 && ${targetOffset:?} == 0)); then
+@@ -53,7 +53,7 @@ markForCUDAToolkit_ROOT() {
+         return 0
+     fi
+ 
+-    # Always create the file, even if it's empty, since setup-cuda-hook relies on its existence.
++    # Always create the file, even if it's empty, since setup-cuda relies on its existence.
+     # However, only populate it if strictDeps is not set.
+     touch "$markerPath"
+     if [[ -z "${strictDeps-}" ]]; then
+diff --git a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/default.nix b/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/default.nix
 deleted file mode 100644
-index 86ff28d6c41a..000000000000
---- a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/default.nix
+index 3a062f1bfebf..000000000000
+--- a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/default.nix
 +++ /dev/null
-@@ -1,4 +0,0 @@
--# Internal hook, used by cudatoolkit and cuda redist packages
--# to accommodate automatic CUDAToolkit_ROOT construction
--{ makeSetupHook }:
--makeSetupHook { name = "mark-for-cudatoolkit-root-hook"; } ./mark-for-cudatoolkit-root-hook.sh
-diff --git a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/mark-for-cudatoolkit-root-hook.sh b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/mark-for-cudatoolkit-root-hook.sh
+@@ -1,16 +0,0 @@
+-# Currently propagated by cuda_nvcc or cudatoolkit, rather than used directly
+-{ backendStdenv, makeSetupHook }:
+-let
+-  inherit (backendStdenv) cc;
+-in
+-makeSetupHook {
+-  name = "setup-cuda-hook";
+-  substitutions = {
+-    # Required in addition to ccRoot as otherwise bin/gcc is looked up
+-    # when building CMakeCUDACompilerId.cu
+-    ccFullPath = "${cc}/bin/${cc.targetPrefix}c++";
+-    # Point NVCC at a compatible compiler
+-    ccRoot = "${cc}";
+-    setupCudaHook = placeholder "out";
+-  };
+-} ./setup-cuda-hook.sh
+diff --git a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/setup-cuda-hook.sh b/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/setup-cuda-hook.sh
 deleted file mode 100644
-index 0abd651005c6..000000000000
---- a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root-hook/mark-for-cudatoolkit-root-hook.sh
+index 6e57c7b1072e..000000000000
+--- a/pkgs/development/cuda-modules/setup-hooks/setup-cuda-hook/setup-cuda-hook.sh
 +++ /dev/null
-@@ -1,25 +0,0 @@
+@@ -1,122 +0,0 @@
 -# shellcheck shell=bash
 -
--(( ${hostOffset:?} == -1 && ${targetOffset:?} == 0)) || return 0
+-# Only run the hook from nativeBuildInputs
+-(( "$hostOffset" == -1 && "$targetOffset" == 0)) || return 0
 -
--echo "Sourcing mark-for-cudatoolkit-root-hook" >&2
+-guard=Sourcing
+-reason=
 -
--markForCUDAToolkit_ROOT() {
--    mkdir -p "${prefix:?}/nix-support"
--    local markerPath="$prefix/nix-support/include-in-cudatoolkit-root"
+-[[ -n ${cudaSetupHookOnce-} ]] && guard=Skipping && reason=" because the hook has been propagated more than once"
 -
--    # Return early if the file already exists.
--    [[ -f "$markerPath" ]] && return 0
+-if (( "${NIX_DEBUG:-0}" >= 1 )) ; then
+-    echo "$guard hostOffset=$hostOffset targetOffset=$targetOffset setup-cuda-hook$reason" >&2
+-else
+-    echo "$guard setup-cuda-hook$reason" >&2
+-fi
 -
--    # Always create the file, even if it's empty, since setup-cuda-hook relies on its existence.
--    # However, only populate it if strictDeps is not set.
--    touch "$markerPath"
+-[[ "$guard" = Sourcing ]] || return 0
 -
--    # Return early if strictDeps is set.
--    [[ -n "${strictDeps-}" ]] && return 0
+-declare -g cudaSetupHookOnce=1
+-declare -Ag cudaHostPathsSeen=()
+-declare -Ag cudaOutputToPath=()
 -
--    # Populate the file with the package name and output.
--    echo "${pname:?}-${output:?}" > "$markerPath"
+-extendcudaHostPathsSeen() {
+-    (( "${NIX_DEBUG:-0}" >= 1 )) && echo "extendcudaHostPathsSeen $1" >&2
+-
+-    local markerPath="$1/nix-support/include-in-cudatoolkit-root"
+-    [[ ! -f "${markerPath}" ]] && return 0
+-    [[ -v cudaHostPathsSeen[$1] ]] && return 0
+-
+-    cudaHostPathsSeen["$1"]=1
+-
+-    # E.g. cuda_cudart-lib
+-    local cudaOutputName
+-    # Fail gracefully if the file is empty.
+-    # One reason the file may be empty: the package was built with strictDeps set, but the current build does not have
+-    # strictDeps set.
+-    read -r cudaOutputName < "$markerPath" || return 0
+-
+-    [[ -z "$cudaOutputName" ]] && return 0
+-
+-    local oldPath="${cudaOutputToPath[$cudaOutputName]-}"
+-    [[ -n "$oldPath" ]] && echo "extendcudaHostPathsSeen: warning: overwriting $cudaOutputName from $oldPath to $1" >&2
+-    cudaOutputToPath["$cudaOutputName"]="$1"
 -}
+-addEnvHooks "$targetOffset" extendcudaHostPathsSeen
 -
--fixupOutputHooks+=(markForCUDAToolkit_ROOT)
-diff --git a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/default.nix b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/default.nix
+-setupCUDAToolkit_ROOT() {
+-    (( "${NIX_DEBUG:-0}" >= 1 )) && echo "setupCUDAToolkit_ROOT: cudaHostPathsSeen=${!cudaHostPathsSeen[*]}" >&2
+-
+-    for path in "${!cudaHostPathsSeen[@]}" ; do
+-        addToSearchPathWithCustomDelimiter ";" CUDAToolkit_ROOT "$path"
+-        if [[ -d "$path/include" ]] ; then
+-            addToSearchPathWithCustomDelimiter ";" CUDAToolkit_INCLUDE_DIR "$path/include"
+-        fi
+-    done
+-
+-    export cmakeFlags+=" -DCUDAToolkit_INCLUDE_DIR=$CUDAToolkit_INCLUDE_DIR -DCUDAToolkit_ROOT=$CUDAToolkit_ROOT"
+-}
+-preConfigureHooks+=(setupCUDAToolkit_ROOT)
+-
+-setupCUDAToolkitCompilers() {
+-    echo Executing setupCUDAToolkitCompilers >&2
+-
+-    if [[ -n "${dontSetupCUDAToolkitCompilers-}" ]] ; then
+-        return 0
+-    fi
+-
+-    # Point NVCC at a compatible compiler
+-
+-    # For CMake-based projects:
+-    # https://cmake.org/cmake/help/latest/module/FindCUDA.html#input-variables
+-    # https://cmake.org/cmake/help/latest/envvar/CUDAHOSTCXX.html
+-    # https://cmake.org/cmake/help/latest/variable/CMAKE_CUDA_HOST_COMPILER.html
+-
+-    export cmakeFlags+=" -DCUDA_HOST_COMPILER=@ccFullPath@"
+-    export cmakeFlags+=" -DCMAKE_CUDA_HOST_COMPILER=@ccFullPath@"
+-
+-    # For non-CMake projects:
+-    # We prepend --compiler-bindir to nvcc flags.
+-    # Downstream packages can override these, because NVCC
+-    # uses the last --compiler-bindir it gets on the command line.
+-    # FIXME: this results in "incompatible redefinition" warnings.
+-    # https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#compiler-bindir-directory-ccbin
+-    if [ -z "${CUDAHOSTCXX-}" ]; then
+-      export CUDAHOSTCXX="@ccFullPath@";
+-    fi
+-
+-    export NVCC_PREPEND_FLAGS+=" --compiler-bindir=@ccRoot@/bin"
+-
+-    # NOTE: We set -Xfatbin=-compress-all, which reduces the size of the compiled
+-    #   binaries. If binaries grow over 2GB, they will fail to link. This is a problem for us, as
+-    #   the default set of CUDA capabilities we build can regularly cause this to occur (for
+-    #   example, with Magma).
+-    #
+-    # @SomeoneSerge: original comment was made by @ConnorBaker in .../cudatoolkit/common.nix
+-    if [[ -z "${dontCompressFatbin-}" ]]; then
+-        export NVCC_PREPEND_FLAGS+=" -Xfatbin=-compress-all"
+-    fi
+-}
+-preConfigureHooks+=(setupCUDAToolkitCompilers)
+-
+-propagateCudaLibraries() {
+-    (( "${NIX_DEBUG:-0}" >= 1 )) && echo "propagateCudaLibraries: cudaPropagateToOutput=$cudaPropagateToOutput cudaHostPathsSeen=${!cudaHostPathsSeen[*]}" >&2
+-
+-    [[ -z "${cudaPropagateToOutput-}" ]] && return 0
+-
+-    mkdir -p "${!cudaPropagateToOutput}/nix-support"
+-    # One'd expect this should be propagated-bulid-build-deps, but that doesn't seem to work
+-    echo "@setupCudaHook@" >> "${!cudaPropagateToOutput}/nix-support/propagated-native-build-inputs"
+-
+-    local propagatedBuildInputs=( "${!cudaHostPathsSeen[@]}" )
+-    for output in $(getAllOutputNames) ; do
+-        if [[ ! "$output" = "$cudaPropagateToOutput" ]] ; then
+-            propagatedBuildInputs+=( "${!output}" )
+-        fi
+-        break
+-    done
+-
+-    # One'd expect this should be propagated-host-host-deps, but that doesn't seem to work
+-    printWords "${propagatedBuildInputs[@]}" >> "${!cudaPropagateToOutput}/nix-support/propagated-build-inputs"
+-}
+-postFixupHooks+=(propagateCudaLibraries)
+diff --git a/pkgs/development/cuda-modules/setup-hooks/setup-cuda/default.nix b/pkgs/development/cuda-modules/setup-hooks/setup-cuda/default.nix
 new file mode 100644
-index 000000000000..6ca396c01300
+index 000000000000..528439a62725
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/default.nix
-@@ -0,0 +1,7 @@
-+# Internal hook, used by cudatoolkit and cuda redist packages
-+# to accommodate automatic CUDAToolkit_ROOT construction
-+{ makeSetupHook }:
++++ b/pkgs/development/cuda-modules/setup-hooks/setup-cuda/default.nix
+@@ -0,0 +1,16 @@
++# Currently propagated by cuda_nvcc or cudatoolkit, rather than used directly
++{ backendStdenv, makeSetupHook }:
++let
++  inherit (backendStdenv) cc;
++in
 +makeSetupHook {
-+  name = "mark-for-cudatoolkit-root";
-+  substitutions.logFromSetupHook = ../utilities/log-from-setup-hook.sh;
-+} ./mark-for-cudatoolkit-root.sh
-diff --git a/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/mark-for-cudatoolkit-root.sh b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/mark-for-cudatoolkit-root.sh
++  name = "setup-cuda";
++  substitutions = {
++    # Required in addition to ccRoot as otherwise bin/gcc is looked up
++    # when building CMakeCUDACompilerId.cu
++    ccFullPath = "${cc}/bin/${cc.targetPrefix}c++";
++    # Point NVCC at a compatible compiler
++    ccRoot = "${cc}";
++    setupCuda = placeholder "out";
++  };
++} ./setup-cuda.sh
+diff --git a/pkgs/development/cuda-modules/setup-hooks/setup-cuda/setup-cuda.sh b/pkgs/development/cuda-modules/setup-hooks/setup-cuda/setup-cuda.sh
 new file mode 100644
-index 000000000000..83af888d72b9
+index 000000000000..2c7aa7d4c11d
 --- /dev/null
-+++ b/pkgs/development/cuda-modules/setup-hooks/mark-for-cudatoolkit-root/mark-for-cudatoolkit-root.sh
-@@ -0,0 +1,64 @@
++++ b/pkgs/development/cuda-modules/setup-hooks/setup-cuda/setup-cuda.sh
+@@ -0,0 +1,122 @@
 +# shellcheck shell=bash
 +
-+# shellcheck disable=SC1091
-+source "@logFromSetupHook@"
++# Only run the hook from nativeBuildInputs
++(( "$hostOffset" == -1 && "$targetOffset" == 0)) || return 0
 +
-+# Guard helper function
-+# Returns 0 (success) if the hook should be run, 1 (failure) otherwise.
-+# This allows us to use short-circuit evaluation to avoid running the hook when it shouldn't be.
-+markForCUDAToolkit_ROOTGuard() {
-+    log() {
-+        logFromSetupHook \
-+            "${1:?}" \
-+            "mark-for-cudatoolkit-root" \
-+            "markForCUDAToolkit_ROOTGuard" \
-+            "${2:?}"
-+    }
-+    local guard="Skipping"
-+    local reason=""
++guard=Sourcing
++reason=
 +
-+    # This hook is meant only to add a stub file to the nix-support directory of the package including it in its
-+    # nativeBuildInputs, so that the setup hook propagated by cuda_nvcc, setup-cuda-hook, can detect it and add the
-+    # package to the CUDA toolkit root. Therefore, since it only modifies the package being built and will not be
-+    # propagated, it should only ever be included in nativeBuildInputs.
-+    if (( ${hostOffset:?} == -1 && ${targetOffset:?} == 0)); then
-+        guard="Sourcing"
-+        reason="because the hook is in nativeBuildInputs relative to the package being built"
-+    fi
++[[ -n ${cudaSetupOnce-} ]] && guard=Skipping && reason=" because the hook has been propagated more than once"
 +
-+    log "INFO" "$guard $reason"
++if (( "${NIX_DEBUG:-0}" >= 1 )) ; then
++    echo "$guard hostOffset=$hostOffset targetOffset=$targetOffset setup-cuda$reason" >&2
++else
++    echo "$guard setup-cuda$reason" >&2
++fi
 +
-+    # Recall that test commands return 0 for success and 1 for failure.
-+    [[ "$guard" == Sourcing ]]
-+    return $?
++[[ "$guard" = Sourcing ]] || return 0
++
++declare -g cudaSetupOnce=1
++declare -Ag cudaHostPathsSeen=()
++declare -Ag cudaOutputToPath=()
++
++extendcudaHostPathsSeen() {
++    (( "${NIX_DEBUG:-0}" >= 1 )) && echo "extendcudaHostPathsSeen $1" >&2
++
++    local markerPath="$1/nix-support/include-in-cudatoolkit-root"
++    [[ ! -f "${markerPath}" ]] && return 0
++    [[ -v cudaHostPathsSeen[$1] ]] && return 0
++
++    cudaHostPathsSeen["$1"]=1
++
++    # E.g. cuda_cudart-lib
++    local cudaOutputName
++    # Fail gracefully if the file is empty.
++    # One reason the file may be empty: the package was built with strictDeps set, but the current build does not have
++    # strictDeps set.
++    read -r cudaOutputName < "$markerPath" || return 0
++
++    [[ -z "$cudaOutputName" ]] && return 0
++
++    local oldPath="${cudaOutputToPath[$cudaOutputName]-}"
++    [[ -n "$oldPath" ]] && echo "extendcudaHostPathsSeen: warning: overwriting $cudaOutputName from $oldPath to $1" >&2
++    cudaOutputToPath["$cudaOutputName"]="$1"
 +}
++addEnvHooks "$targetOffset" extendcudaHostPathsSeen
 +
-+# Guard against calling the hook at the wrong time.
-+markForCUDAToolkit_ROOTGuard || return 0
++setupCUDAToolkit_ROOT() {
++    (( "${NIX_DEBUG:-0}" >= 1 )) && echo "setupCUDAToolkit_ROOT: cudaHostPathsSeen=${!cudaHostPathsSeen[*]}" >&2
 +
-+markForCUDAToolkit_ROOT() {
-+    log() {
-+        logFromSetupHook \
-+            "${1:?}" \
-+            "mark-for-cudatoolkit-root" \
-+            "markForCUDAToolkit_ROOT" \
-+            "${2:?}"
-+    }
-+    log "INFO" "Running on ${prefix:?}"
++    for path in "${!cudaHostPathsSeen[@]}" ; do
++        addToSearchPathWithCustomDelimiter ";" CUDAToolkit_ROOT "$path"
++        if [[ -d "$path/include" ]] ; then
++            addToSearchPathWithCustomDelimiter ";" CUDAToolkit_INCLUDE_DIR "$path/include"
++        fi
++    done
 +
-+    local markerPath="$prefix/nix-support/include-in-cudatoolkit-root"
-+    mkdir -p "$(dirname "$markerPath")"
-+    if [[ -f "$markerPath" ]]; then
-+        log "DEBUG" "$markerPath exists, skipping"
++    export cmakeFlags+=" -DCUDAToolkit_INCLUDE_DIR=$CUDAToolkit_INCLUDE_DIR -DCUDAToolkit_ROOT=$CUDAToolkit_ROOT"
++}
++preConfigureHooks+=(setupCUDAToolkit_ROOT)
++
++setupCUDAToolkitCompilers() {
++    echo Executing setupCUDAToolkitCompilers >&2
++
++    if [[ -n "${dontSetupCUDAToolkitCompilers-}" ]] ; then
 +        return 0
 +    fi
 +
-+    # Always create the file, even if it's empty, since setup-cuda-hook relies on its existence.
-+    # However, only populate it if strictDeps is not set.
-+    touch "$markerPath"
-+    if [[ -z "${strictDeps-}" ]]; then
-+        log "DEBUG" "Populating $markerPath"
-+        echo "${pname:?}-${output:?}" > "$markerPath"
++    # Point NVCC at a compatible compiler
++
++    # For CMake-based projects:
++    # https://cmake.org/cmake/help/latest/module/FindCUDA.html#input-variables
++    # https://cmake.org/cmake/help/latest/envvar/CUDAHOSTCXX.html
++    # https://cmake.org/cmake/help/latest/variable/CMAKE_CUDA_HOST_COMPILER.html
++
++    export cmakeFlags+=" -DCUDA_HOST_COMPILER=@ccFullPath@"
++    export cmakeFlags+=" -DCMAKE_CUDA_HOST_COMPILER=@ccFullPath@"
++
++    # For non-CMake projects:
++    # We prepend --compiler-bindir to nvcc flags.
++    # Downstream packages can override these, because NVCC
++    # uses the last --compiler-bindir it gets on the command line.
++    # FIXME: this results in "incompatible redefinition" warnings.
++    # https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html#compiler-bindir-directory-ccbin
++    if [ -z "${CUDAHOSTCXX-}" ]; then
++      export CUDAHOSTCXX="@ccFullPath@";
++    fi
++
++    export NVCC_PREPEND_FLAGS+=" --compiler-bindir=@ccRoot@/bin"
++
++    # NOTE: We set -Xfatbin=-compress-all, which reduces the size of the compiled
++    #   binaries. If binaries grow over 2GB, they will fail to link. This is a problem for us, as
++    #   the default set of CUDA capabilities we build can regularly cause this to occur (for
++    #   example, with Magma).
++    #
++    # @SomeoneSerge: original comment was made by @ConnorBaker in .../cudatoolkit/common.nix
++    if [[ -z "${dontCompressFatbin-}" ]]; then
++        export NVCC_PREPEND_FLAGS+=" -Xfatbin=-compress-all"
 +    fi
 +}
-+fixupOutputHooks+=(markForCUDAToolkit_ROOT)
++preConfigureHooks+=(setupCUDAToolkitCompilers)
++
++propagateCudaLibraries() {
++    (( "${NIX_DEBUG:-0}" >= 1 )) && echo "propagateCudaLibraries: cudaPropagateToOutput=$cudaPropagateToOutput cudaHostPathsSeen=${!cudaHostPathsSeen[*]}" >&2
++
++    [[ -z "${cudaPropagateToOutput-}" ]] && return 0
++
++    mkdir -p "${!cudaPropagateToOutput}/nix-support"
++    # One'd expect this should be propagated-bulid-build-deps, but that doesn't seem to work
++    echo "@setupCuda@" >> "${!cudaPropagateToOutput}/nix-support/propagated-native-build-inputs"
++
++    local propagatedBuildInputs=( "${!cudaHostPathsSeen[@]}" )
++    for output in $(getAllOutputNames) ; do
++        if [[ ! "$output" = "$cudaPropagateToOutput" ]] ; then
++            propagatedBuildInputs+=( "${!output}" )
++        fi
++        break
++    done
++
++    # One'd expect this should be propagated-host-host-deps, but that doesn't seem to work
++    printWords "${propagatedBuildInputs[@]}" >> "${!cudaPropagateToOutput}/nix-support/propagated-build-inputs"
++}
++postFixupHooks+=(propagateCudaLibraries)
 diff --git a/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix b/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix
-index 813821bfb71c..45cf041f7d45 100644
+index 45cf041f7d45..68a8a3d21f03 100644
 --- a/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix
 +++ b/pkgs/development/libraries/nvidia-optical-flow-sdk/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+@@ -18,7 +18,7 @@ stdenv.mkDerivation {
+     cp -R * $out/include
+   '';
+ 
+-  # Makes setupCudaHook propagate nvidia-optical-flow-sdk together with cuda
++  # Makes setupCuda propagate nvidia-optical-flow-sdk together with cuda
    # packages. Currently used by opencv4.cxxdev, hopefully can be removed in the
    # future
    nativeBuildInputs = [
--    cudaPackages.markForCudatoolkitRootHook
-+    cudaPackages.markForCudatoolkitRoot
-   ];
- 
-   meta = with lib; {

@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] krelay: 0.0.9 -> 0.0.10
-Date: Mon, 08 Apr 2024 05:59:42 +0000
-Message-ID: <302500.patch.af8030df0d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] signalbackup-tools: 20240328-1 -> 20240406
+Date: Mon, 08 Apr 2024 05:59:43 +0000
+Message-ID: <302500.patch.b60754f02f52@nixpkgs.nixlore.dev>
 In-Reply-To: <302500@nixpkgs.nixlore.dev>
 References: <302500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/af8030df0d13003ea036683e196be4a116048df1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/b60754f02f52dd33ed5ff7e1f4c75d9916bef996
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/krelay/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/krelay/default.nix b/pkgs/applications/networking/cluster/krelay/default.nix
-index 554c2717f31d..5515d10dfd99 100644
---- a/pkgs/applications/networking/cluster/krelay/default.nix
-+++ b/pkgs/applications/networking/cluster/krelay/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+index 7af592f0a8a1..42f979df17e1 100644
+--- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoModule rec {
-   pname = "krelay";
--  version = "0.0.9";
-+  version = "0.0.10";
+ stdenv.mkDerivation rec {
+   pname = "signalbackup-tools";
+-  version = "20240328-1";
++  version = "20240406";
  
    src = fetchFromGitHub {
-     owner = "knight42";
+     owner = "bepaald";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-8UMbSsZzk9GPQR+d8ybqRQa1ouL6h8nzk/O7j0jJyk4=";
-+    hash = "sha256-1sAkNueP8qGwPwdX0oSJfB/oGvna6+G8Cay+3vGJ2IE=";
+     rev = version;
+-    hash = "sha256-oEwWbTs8Orpo+qRCKVvkeJYEob8O/qkKmv/iA5JUpfQ=";
++    hash = "sha256-Yc6QlEtN73zy3onckxC80QOmSrW5MPn4+rnWE7WEPug=";
    };
  
--  vendorHash = "sha256-vaWdJyPOLsrLrhipBvUCOHo/TjnJz4Qpvj3lvUPHomU=";
-+  vendorHash = "sha256-iv0OJLhIZpdem2/JFirJnvmU44ylTomgB8UqCGqHbwA=";
- 
-   subPackages = [ "cmd/client" ];
- 
+   postPatch = ''

@@ -1,17 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.vscoq-language-server:_2.0.3_?= =?utf-8?q?=E2=86=92_2.1.2?=
-Date: Mon, 08 Apr 2024 17:19:53 +0000
-Message-ID: <301195.r1987001705@nixpkgs.nixlore.dev>
-In-Reply-To: <301195@nixpkgs.nixlore.dev>
-References: <301195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: improve "enable" descriptions
+Date: Mon, 08 Apr 2024 17:26:40 +0000
+Message-ID: <301325.c2043288770@nixpkgs.nixlore.dev>
+In-Reply-To: <301325@nixpkgs.nixlore.dev>
+References: <301325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301195#pullrequestreview-1987001705
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301325#issuecomment-2043288770
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: CohenCyril <CohenCyril@users.noreply.github.com>
+Rebased to resolve conflict. I plan to merge after the CI run.

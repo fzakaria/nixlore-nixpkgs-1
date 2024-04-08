@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thc-secure-delete: init at 3.1.1
-Date: Mon, 08 Apr 2024 08:14:42 +0000
-Message-ID: <302269.r1985733658@nixpkgs.nixlore.dev>
-In-Reply-To: <302269@nixpkgs.nixlore.dev>
-References: <302269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.xorgserver: 21.1.11 -> 21.1.12 (security)
+Date: Mon, 08 Apr 2024 08:15:48 +0000
+Message-ID: <302503.c2042134109@nixpkgs.nixlore.dev>
+In-Reply-To: <302503@nixpkgs.nixlore.dev>
+References: <302503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#pullrequestreview-1985733658
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302503#issuecomment-2042134109
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+No idea about the [darwin error](https://github.com/NixOS/nixpkgs/pull/302503/checks?check_run_id=23551354784).  I wouldn't expect it to be a regression, but I don't have a good way to check at hand.

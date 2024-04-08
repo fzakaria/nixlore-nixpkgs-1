@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vercel-pkg_33.6.1_=E2=86=92_33.7.0?=
-Date: Mon, 08 Apr 2024 18:58:08 +0000
-Message-ID: <302547.closed.1712602688@nixpkgs.nixlore.dev>
-In-Reply-To: <302547@nixpkgs.nixlore.dev>
-References: <302547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio: 2024-03-26T22-10-45Z -> 2024-04-06T05-26-02Z
+Date: Mon, 08 Apr 2024 18:59:07 +0000
+Message-ID: <302229.merged.1712602747@nixpkgs.nixlore.dev>
+In-Reply-To: <302229@nixpkgs.nixlore.dev>
+References: <302229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302547
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302229
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as ec46fade087870ff77b8d3156cae3b6a5e397e6b.

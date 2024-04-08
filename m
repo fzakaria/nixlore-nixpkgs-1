@@ -1,15 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 12.80 -> 12.82
-Date: Mon, 08 Apr 2024 12:50:42 +0000
-Message-ID: <299728.c2042675453@nixpkgs.nixlore.dev>
-In-Reply-To: <299728@nixpkgs.nixlore.dev>
-References: <299728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pybibget: init at 0.1.0
+Date: Mon, 08 Apr 2024 14:19:22 +0000
+Message-ID: <300039.c2042882547@nixpkgs.nixlore.dev>
+In-Reply-To: <300039@nixpkgs.nixlore.dev>
+References: <300039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299728#issuecomment-2042675453
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300039#issuecomment-2042882547
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build exiftool
+@ofborg build python311Packages.pybibget python312Packages.pybibget

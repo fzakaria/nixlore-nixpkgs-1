@@ -1,18 +1,27 @@
-From: "dchambers" <dchambers@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: Add needed rocm libraries to rocmPath
-Date: Mon, 08 Apr 2024 05:23:22 +0000
-Message-ID: <297447.c2041887784@nixpkgs.nixlore.dev>
-In-Reply-To: <297447@nixpkgs.nixlore.dev>
-References: <297447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luau-lsp: init at 1.28.1
+Date: Mon, 08 Apr 2024 08:24:18 +0000
+Message-ID: <297426.rc1555417274@nixpkgs.nixlore.dev>
+In-Reply-To: <297426.rc1554560120@nixpkgs.nixlore.dev>
+References: <297426@nixpkgs.nixlore.dev> <297426.rc1554560120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297447#issuecomment-2041887784
-X-GitHub-Login: dchambers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297426#discussion_r1555417274
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @dchambers I'm not sure if I'm missing some important context or something, but shouldn't the nixos service be the most convenient way to use ollama?
-> 
+> diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  # Build fails if this is false
+> +  dontUseCmakeConfigure = true;
+> +
+> +  nativeBuildInputs = [ cmake ]
+> +    ++ lib.optional stdenv.isLinux gcc9;
 
-Nice, I had no idea you could do that! Thanks again for your help @abysssol :bow:
+What's the error? Has upstream maybe a fix for that already or it is a one line fix? Does upstream set Werror? I think it does. We want to patch that out to prevent unforeseen breakages in the future and reduce the chore on us https://github.com/JohnnyMorganz/luau-lsp/blob/131653d303ea89f183659d81e45babeb59f9f794/CMakeLists.txt#L76

@@ -1,25 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] llvmPackages_{9,12,13,14,15,16,17,18,git}.clang: fix libLTO.dylib path
-Date: Mon, 08 Apr 2024 21:05:35 +0000
-Message-ID: <302481.rc1556430452@nixpkgs.nixlore.dev>
-In-Reply-To: <302481.rc1556171123@nixpkgs.nixlore.dev>
-References: <302481@nixpkgs.nixlore.dev> <302481.rc1556171123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: exclude patch of removed tests
+Date: Mon, 08 Apr 2024 21:39:18 +0000
+Message-ID: <302544.c2043686085@nixpkgs.nixlore.dev>
+In-Reply-To: <302544@nixpkgs.nixlore.dev>
+References: <302544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302481#discussion_r1556430452
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302544#issuecomment-2043686085
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
-> @@ -63,6 +63,10 @@ let
->        (cd tools && ln -s ../../clang-tools-extra extra)
->      '' + lib.optionalString stdenv.hostPlatform.isMusl ''
->        sed -i -e 's/lgcc_s/lgcc_eh/' lib/Driver/ToolChains/*.cpp
-> +    '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +      # Make sure clang passes the correct location of libLTO to ld64
-> +      substituteInPlace clang/lib/Driver/ToolChains/Darwin.cpp \
-> +        --replace-fail 'StringRef P = llvm::sys::path::parent_path(D.Dir);' 'StringRef P = "${lib.getLib libllvm}";'
+Result of `nixpkgs-review pr 302544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It’s unconditional now. I also moved it to `postPatch`. Clang 16 already correctly had it there. Now they all should.
+  1 package built:
+
+- electron_28

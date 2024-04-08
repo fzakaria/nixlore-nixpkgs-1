@@ -1,32 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Vasissualiyp" <Vasissualiyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] wivrn: init at 0.15
-Date: Mon, 08 Apr 2024 15:06:06 +0000
-Message-ID: <299830.rc1556006197@nixpkgs.nixlore.dev>
-In-Reply-To: <299830@nixpkgs.nixlore.dev>
-References: <299830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pybibget: init at 0.1.0
+Date: Mon, 08 Apr 2024 15:18:45 +0000
+Message-ID: <300039.c2043035465@nixpkgs.nixlore.dev>
+In-Reply-To: <300039@nixpkgs.nixlore.dev>
+References: <300039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299830#discussion_r1556006197
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300039#issuecomment-2043035465
+X-GitHub-Login: Vasissualiyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +    cmake
-> +    cudaPackages.cuda_nvcc
-> +    git
-> +    pkg-config
-> +    python3
-> +  ];
-> +
-> +  buildInputs = [
-
-needs `libGL` to support GL ES clients
-
-StereoKit error:
-```
-[SK info] Couldn't load required extension [XR_KHR_opengl_es_enable]
-```
+The package is at the correct location now. Checked the compiled binaries - they work

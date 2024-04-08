@@ -1,19 +1,25 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] ZFS latestCompatibleLinuxPackages fixes, zfs: 2.1.14 -> 2.1.15
-Date: Mon, 08 Apr 2024 11:25:44 +0000
-Message-ID: <302540.r1986139277@nixpkgs.nixlore.dev>
-In-Reply-To: <302540@nixpkgs.nixlore.dev>
-References: <302540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.reuse: refactor
+Date: Mon, 08 Apr 2024 11:27:31 +0000
+Message-ID: <302524.c2042503761@nixpkgs.nixlore.dev>
+In-Reply-To: <302524@nixpkgs.nixlore.dev>
+References: <302524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302540#pullrequestreview-1986139277
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302524#issuecomment-2042503761
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 302524` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM.
+  7 packages built:
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+- amberol
+- reuse (python311Packages.reuse)
+- reuse.dist (python311Packages.reuse.dist)
+- python312Packages.reuse
+- python312Packages.reuse.dist
+- sbomnix
+- sbomnix.dist

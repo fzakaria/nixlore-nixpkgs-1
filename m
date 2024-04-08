@@ -1,15 +1,15 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains.jdk: add updateScript and a test
-Date: Mon, 08 Apr 2024 08:24:19 +0000
-Message-ID: <301653.c2042150483@nixpkgs.nixlore.dev>
-In-Reply-To: <301653@nixpkgs.nixlore.dev>
-References: <301653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xss-lock: restart if xss-lock exits
+Date: Mon, 08 Apr 2024 08:48:03 +0000
+Message-ID: <301904.merged.1712566083@nixpkgs.nixlore.dev>
+In-Reply-To: <301904@nixpkgs.nixlore.dev>
+References: <301904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301653#issuecomment-2042150483
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301904
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good! But is there a way to test it manually? I use idea, can I somehow test it with it?
+Merged into master as e8c20054642ca5fb5f2d69b1f7265980ace1a6a7.

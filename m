@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: update to 50
-Date: Mon, 08 Apr 2024 07:58:28 +0000
-Message-ID: <300402.c2042101196@nixpkgs.nixlore.dev>
-In-Reply-To: <300402@nixpkgs.nixlore.dev>
-References: <300402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] haskellPackages: update stackage and hackage
+Date: Mon, 08 Apr 2024 08:01:00 +0000
+Message-ID: <300455.c2042106194@nixpkgs.nixlore.dev>
+In-Reply-To: <300455@nixpkgs.nixlore.dev>
+References: <300455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300402#issuecomment-2042101196
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300455#issuecomment-2042106194
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran all the wrapper scripts through a pretty strict shellcheck pass.
+@jluttine So, would it be okay for you if we marked Carp broken for the time being?

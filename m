@@ -1,15 +1,17 @@
-From: "glostis" <glostis@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amphetype could not find Qt platform plugin "xcb" in ""
-Date: Mon, 08 Apr 2024 11:01:11 +0000
-Message-ID: <301819.c2042456226@nixpkgs.nixlore.dev>
-In-Reply-To: <301819@nixpkgs.nixlore.dev>
-References: <301819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
+Date: Mon, 08 Apr 2024 11:07:37 +0000
+Message-ID: <301845.r1986106065@nixpkgs.nixlore.dev>
+In-Reply-To: <301845@nixpkgs.nixlore.dev>
+References: <301845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301819#issuecomment-2042456226
-X-GitHub-Login: glostis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845#pullrequestreview-1986106065
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works like a charm, many thanks for your fix :heart:
+Approved.
+
+Reviewed-by: msanft <msanft@users.noreply.github.com>

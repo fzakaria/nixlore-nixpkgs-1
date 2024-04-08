@@ -1,19 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botan2: 2.19.3 -> 2.19.4
-Date: Mon, 08 Apr 2024 23:28:22 +0000
-Message-ID: <302530.r1987717499@nixpkgs.nixlore.dev>
-In-Reply-To: <302530@nixpkgs.nixlore.dev>
-References: <302530@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_kodi_20.5_=E2=86=92_21.0?=
+Date: Mon, 08 Apr 2024 23:48:49 +0000
+Message-ID: <302082.c2043878882@nixpkgs.nixlore.dev>
+In-Reply-To: <302082@nixpkgs.nixlore.dev>
+References: <302082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302530#pullrequestreview-1987717499
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302082#issuecomment-2043878882
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+upstream released new version!
 
-`nixpkgs-review` happy, nixos x86_64 (but didn't build past webkitgtk - too big) and reveals no new failures, macos 12 x86_64. Built `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` variants.
+unfortunately something was changed in the build system since the last beta so i will need to figure out and update
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+seems like some `java` dependencies are trying to be downloaded by `cmake` now but i didn't get a chance to really look into it yet
+
+hopefully soon

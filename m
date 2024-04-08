@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_lightningcss_1.24.0_=E2=86=92_1.24.1?=
-Date: Sat, 06 Apr 2024 20:46:21 +0000
-Message-ID: <296639.c2041201687@nixpkgs.nixlore.dev>
-In-Reply-To: <296639@nixpkgs.nixlore.dev>
-References: <296639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolvconf: add option "trust-ad" when `useLocalResolver` is enabled
+Date: Mon, 08 Apr 2024 08:17:01 +0000
+Message-ID: <296584.c2042136365@nixpkgs.nixlore.dev>
+In-Reply-To: <296584@nixpkgs.nixlore.dev>
+References: <296584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296639#issuecomment-2041201687
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296584#issuecomment-2042136365
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/parcel-bundler/lightningcss/pull/713 should fix it for further releases. For this particular 1.24.1 release, I added a patch to automatically patch the source, see https://github.com/NixOS/nixpkgs/pull/302174
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1580

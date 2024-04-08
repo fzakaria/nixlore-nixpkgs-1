@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Peefy" <Peefy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1123 -> 3.0.1124
-Date: Mon, 08 Apr 2024 11:11:44 +0000
-Message-ID: <302543.c2042474530@nixpkgs.nixlore.dev>
-In-Reply-To: <302543@nixpkgs.nixlore.dev>
-References: <302543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
+Date: Mon, 08 Apr 2024 11:11:52 +0000
+Message-ID: <302488.c2042474739@nixpkgs.nixlore.dev>
+In-Reply-To: <302488@nixpkgs.nixlore.dev>
+References: <302488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302543#issuecomment-2042474530
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#issuecomment-2042474739
+X-GitHub-Login: Peefy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I'm not entirely sure why `ofborg-eval-lib-tests` fails. But judging from the log, it doesn't seem to be related to the contents of this PR.
 
-  4 packages built:
-
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+Thank you! Can we retry it `ofborg-eval-lib-tests`? Perhaps it was an occasional mistake? 🤔

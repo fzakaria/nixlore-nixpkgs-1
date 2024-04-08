@@ -1,15 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "npatsakula" <npatsakula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] clickhouse: add patch for CVE-2024-22412
-Date: Mon, 08 Apr 2024 20:35:16 +0000
-Message-ID: <302126.merged.1712608516@nixpkgs.nixlore.dev>
-In-Reply-To: <302126@nixpkgs.nixlore.dev>
-References: <302126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
+Date: Mon, 08 Apr 2024 21:00:34 +0000
+Message-ID: <302427.c2043634225@nixpkgs.nixlore.dev>
+In-Reply-To: <302427@nixpkgs.nixlore.dev>
+References: <302427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302126
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#issuecomment-2043634225
+X-GitHub-Login: npatsakula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d7329da4b1cd24f4383455071346f4f81b7becba.
+Hello @pinpox!
+
+I've tested new version with hash from this PR on `x86_64` (linux + CPU), so maybe we can mark checkbox as completed:
+https://github.com/NixOS/nixpkgs/pull/302184
+
+Also I need to mention that 2.2.2 has support of `aarch64` Darwin and it would be great to add that to this PR.
+
+@junjihashimoto, it seems that I need to close my PR as a duplicate.

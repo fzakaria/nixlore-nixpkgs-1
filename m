@@ -1,67 +1,38 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] home-assistant-custom-components.yassi: init at 0.4.0b2
-Date: Mon, 08 Apr 2024 05:59:47 +0000
-Message-ID: <302500.patch.27e3a0231b06@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] oksh: 7.4 -> 7.5
+Date: Mon, 08 Apr 2024 05:59:48 +0000
+Message-ID: <302500.patch.2a7d4668b25a@nixpkgs.nixlore.dev>
 In-Reply-To: <302500@nixpkgs.nixlore.dev>
 References: <302500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/27e3a0231b0644630b2917f9a5a73cffc484b26d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/2a7d4668b25a5e3f0545e6950662b05a49bd9211
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Beta because stable versions are broken-ish.
 ---
- .../custom-components/default.nix             |  2 ++
- .../custom-components/yassi/default.nix       | 29 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/yassi/default.nix
+ pkgs/shells/oksh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-index 449c5ee0eb06..768c13b12b35 100644
---- a/pkgs/servers/home-assistant/custom-components/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/default.nix
-@@ -35,4 +35,6 @@
-   smartthinq-sensors = callPackage ./smartthinq-sensors {};
+diff --git a/pkgs/shells/oksh/default.nix b/pkgs/shells/oksh/default.nix
+index 4c309ad30614..0be401c0a1f2 100644
+--- a/pkgs/shells/oksh/default.nix
++++ b/pkgs/shells/oksh/default.nix
+@@ -2,13 +2,13 @@
  
-   waste_collection_schedule = callPackage ./waste_collection_schedule {};
-+
-+  yassi = callPackage ./yassi {};
- }
-diff --git a/pkgs/servers/home-assistant/custom-components/yassi/default.nix b/pkgs/servers/home-assistant/custom-components/yassi/default.nix
-new file mode 100644
-index 000000000000..1d414487e338
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/yassi/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildHomeAssistantComponent
-+, fetchFromGitHub
-+, pysmartthings
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "samuelspagl";
-+  domain = "samsung_soundbar";
-+  version = "0.4.0b2";
-+
-+  src = fetchFromGitHub {
-+    inherit owner;
-+    repo = "ha_samsung_soundbar";
-+    rev = version;
-+    hash = "sha256-htAUCQe8mpk+GFwxXkPVnWS0m3mZd2hUt+f4qES+W4U=";
-+  };
-+
-+  propagatedBuildInputs = [ pysmartthings ];
-+
-+  meta = with lib; {
-+    description = "A HomeAssistant integration for Samsung Soundbars";
-+    homepage = "https://ha-samsung-soundbar.vercel.app/";
-+    changelog = "https://github.com/samuelspagl/ha_samsung_soundbar/releases/tag/${version}";
-+    maintainers = with maintainers; [ k900 ];
-+    # https://github.com/samuelspagl/ha_samsung_soundbar/issues/31
-+    license = licenses.unfree;
-+  };
-+}
+ stdenv.mkDerivation rec {
+   pname = "oksh";
+-  version = "7.4";
++  version = "7.5";
+ 
+   src = fetchFromGitHub {
+     owner = "ibara";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-QkWUTqFoEA+XZv0EAHnDtkm9xI+NlQcNqicCvCtXJYc=";
++    sha256 = "sha256-r75jjH1E7/36b0ebjsZK7rAuOHEyaIta5Bi8nB4zVjo=";
+   };
+ 
+   strictDeps = true;

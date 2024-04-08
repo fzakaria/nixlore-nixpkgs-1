@@ -1,40 +1,37 @@
-From: "Korrat" <korrat@protonmail.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pijul: 1.0.0-beta.8 -> 1.0.0-beta.9
-Date: Mon, 08 Apr 2024 18:41:31 +0000
-Message-ID: <302637.patch.6950a432991a@nixpkgs.nixlore.dev>
-In-Reply-To: <302637@nixpkgs.nixlore.dev>
-References: <302637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srs: init at 5.0-r2
+Date: Mon, 08 Apr 2024 18:41:38 +0000
+Message-ID: <302611.c2043429847@nixpkgs.nixlore.dev>
+In-Reply-To: <302611@nixpkgs.nixlore.dev>
+References: <302611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302637/commits/6950a432991aec84ea2af883ef57c839eb3fb10f
-X-GitHub-Login: korrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302611#issuecomment-2043429847
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/pijul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This package is a little strange and asks for a folder structure to run the program, does it makes sense that I add this helper tool srs-setup?
 
-diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
-index d8be3e9023cc..bb6e7aeb9114 100644
---- a/pkgs/applications/version-management/pijul/default.nix
-+++ b/pkgs/applications/version-management/pijul/default.nix
-@@ -13,14 +13,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "pijul";
--  version = "1.0.0-beta.8";
-+  version = "1.0.0-beta.9";
- 
-   src = fetchCrate {
-     inherit version pname;
--    hash = "sha256-BQic+E+SOfZYHJcYMaUmfjlIfop0YcVcASSjtnRtwD4=";
-+    hash = "sha256-jy0mzgLw9iWuoWe2ictMTL3cHnjJ5kzs6TAK+pdm28g=";
-   };
- 
--  cargoHash = "sha256-D5P9pizerJiZK4UhCKEY1DXvaBMiWBXGu6Azlv6AjQA=";
-+  cargoHash = "sha256-iXGvb4qmZK7Sjbf/Jkyzj+nhpZFV3ngjtJfz6x/8z2s=";
- 
-   doCheck = false;
-   nativeBuildInputs = [ installShellFiles pkg-config ];
+Basically it creates the directory from where you can run the software. @oluceps
+```
+ setup-script = writeShellScript "srs-setup" ''
+          config_folder=$1
+          if [ -z $config_folder ]; then
+            config_folder=srs_default
+          fi
+          mkdir -p $config_folder
+          cp -r @out@/conf $config_folder/conf 
+          cp -r @out@/objs $config_folder/objs
+          cp -r @out@/etc $config_folder/etc
+          ln -s @out@/bin/srs $config_folder/srs
+          chmod -R +w $config_folder
+        ''; 
+  in
+    ''
+      makeWrapper $out/objs/srs $out/bin/srs
+      sed -e "s^@out@^$out^g" < ${setup-script} > $out/bin/srs-setup
+      chmod +x $out/bin/srs-setup
+    '';
+```

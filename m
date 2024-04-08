@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.javaobj-py3: 0.4.3 -> 0.4.4
-Date: Mon, 08 Apr 2024 02:21:23 +0000
-Message-ID: <302478.patch.bb7feffcafed@nixpkgs.nixlore.dev>
-In-Reply-To: <302478@nixpkgs.nixlore.dev>
-References: <302478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.xmlschema: 3.0.2 -> 3.2.1
+Date: Mon, 08 Apr 2024 02:27:03 +0000
+Message-ID: <302402.r1985350529@nixpkgs.nixlore.dev>
+In-Reply-To: <302402@nixpkgs.nixlore.dev>
+References: <302402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302478/commits/bb7feffcafedf050b3da2bd224fbe438fa11f028
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302402#pullrequestreview-1985350529
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/javaobj-py3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/javaobj-py3/default.nix b/pkgs/development/python-modules/javaobj-py3/default.nix
-index 1d8566a6f326..2c303784a87a 100644
---- a/pkgs/development/python-modules/javaobj-py3/default.nix
-+++ b/pkgs/development/python-modules/javaobj-py3/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "javaobj-py3";
--  version = "0.4.3";
-+  version = "0.4.4";
-   format = "setuptools";
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "38f74db3a57e9998a9774e3614afb95cb396f139f29b3fdb130c5af554435259";
-+    sha256 = "sha256-5OMlfvLPgaMzl4ek1c+STlTJHwlacj9tJYTa5h1Dlu0=";
-   };
- 
-   propagatedBuildInputs = [ numpy ];
+LGTM
+
+Result of nixpkgs-review pr 302402 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  39 packages built:
+
+- banking
+- cve-bin-tool
+- cve-bin-tool.dist
+- home-assistant-component-tests.fints
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- pretix
+- pretix.dist
+- python311Packages.fints
+- python311Packages.fints.dist
+- python311Packages.pysaml2
+- python311Packages.pysaml2.dist
+- python311Packages.reqif
+- python311Packages.reqif.dist
+- python311Packages.sepaxml
+- python311Packages.sepaxml.dist
+- python311Packages.xmlschema
+- python311Packages.xmlschema.dist
+- python312Packages.fints
+- python312Packages.fints.dist
+- python312Packages.pysaml2
+- python312Packages.pysaml2.dist
+- python312Packages.reqif
+- python312Packages.reqif.dist
+- python312Packages.sepaxml
+- python312Packages.sepaxml.dist
+- python312Packages.xmlschema
+- python312Packages.xmlschema.dist
+- strictdoc
+- strictdoc.dist
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>

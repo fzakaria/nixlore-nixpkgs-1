@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-problem-detector: 0.8.16 -> 0.8.18
-Date: Mon, 08 Apr 2024 20:11:04 +0000
-Message-ID: <302655.patch.366251726eff@nixpkgs.nixlore.dev>
-In-Reply-To: <302655@nixpkgs.nixlore.dev>
-References: <302655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] pdf-sign: fix version name, simplify installPhase, move to pkgs/by-name
+Date: Mon, 08 Apr 2024 20:11:48 +0000
+Message-ID: <302654.c2043559479@nixpkgs.nixlore.dev>
+In-Reply-To: <302654@nixpkgs.nixlore.dev>
+References: <302654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302655/commits/366251726eff7eb3473186ac9eed671c254687b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302654#issuecomment-2043559479
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/node-problem-detector/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'd like to backport this, because it's a bit annoying that repology shows `0-unstable-2023-08-08` as a more outdated version than `unstable-2023-08-08`
 
-diff --git a/pkgs/applications/networking/cluster/node-problem-detector/default.nix b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-index 168f331378a6..449691f6dd85 100644
---- a/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-+++ b/pkgs/applications/networking/cluster/node-problem-detector/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "node-problem-detector";
--  version = "0.8.16";
-+  version = "0.8.18";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-tuukO7y+aqgu/f1DBZNUkElRTbEeZn+zkfixnFwWWwY=";
-+    sha256 = "sha256-/AfEnYBoCFc/XP5U6oxGDFU63q8llaeR91OPzZU7zm8=";
-   };
- 
-   vendorHash = null;
+https://repology.org/project/pdf-sign/versions

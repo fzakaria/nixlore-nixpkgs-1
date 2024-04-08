@@ -1,12 +1,12 @@
 From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/42] linuxKernel.kernels.linux_lqx: 6.6.10-lqx1 -> 6.6.11-lqx1
-Date: Mon, 08 Apr 2024 14:36:49 +0000
-Message-ID: <302588.patch.d1f3fdd13dd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/42] linuxKernel.kernels.linux_zen: 6.7-zen2 -> 6.7-zen3
+Date: Mon, 08 Apr 2024 14:36:50 +0000
+Message-ID: <302588.patch.9bf9eba0040c@nixpkgs.nixlore.dev>
 In-Reply-To: <302588@nixpkgs.nixlore.dev>
 References: <302588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302588/commits/d1f3fdd13dd0196dd290349993eb614992ea76fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302588/commits/9bf9eba0040c5d7b46ae4abf259517bc7f0a9bb8
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index c835487ed95c..9d7b12b08e45 100644
+index 9d7b12b08e45..54aa1df85b4a 100644
 --- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -11,9 +11,9 @@ let
+@@ -5,8 +5,8 @@ let
+   # ./update-zen.py zen
+   zenVariant = {
+     version = "6.7"; #zen
+-    suffix = "zen2"; #zen
+-    sha256 = "1f50s9zjxrhq656h88b89hdccxp68xczw2w3nd0nx8p7ipxa7agn"; #zen
++    suffix = "zen3"; #zen
++    sha256 = "0iflyip1a70i7bhll5bpls513g3q1hwsi1irm42rmjsysh4fb188"; #zen
+     isLqx = false;
    };
    # ./update-zen.py lqx
-   lqxVariant = {
--    version = "6.6.10"; #lqx
-+    version = "6.6.11"; #lqx
-     suffix = "lqx1"; #lqx
--    sha256 = "1rfia3cbs81gjvr8r1w4kgi3ghr3plqyzaiglifbdr1zkxjias44"; #lqx
-+    sha256 = "0vsfpbkkj73hcncrihviqbmy20id1hx08c537by1a6hfc0f9y55z"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {

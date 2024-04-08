@@ -1,20 +1,17 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.9.5 -> 0.9.6
-Date: Mon, 08 Apr 2024 18:47:57 +0000
-Message-ID: <302603.c2043443403@nixpkgs.nixlore.dev>
-In-Reply-To: <302603@nixpkgs.nixlore.dev>
-References: <302603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srs: init at 5.0-r2
+Date: Mon, 08 Apr 2024 18:49:40 +0000
+Message-ID: <302611.c2043447074@nixpkgs.nixlore.dev>
+In-Reply-To: <302611@nixpkgs.nixlore.dev>
+References: <302611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302603#issuecomment-2043443403
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302611#issuecomment-2043447074
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> does it makes sense that I add this helper tool src-setup?
 
-  2 packages built:
-
-- fastly
-- viceroy
+This packaging work is great enough I think, introducing extra dependence in the package is unnecessary, maybe the work that creates dir structure could be done by a nixos module or systemd service later, to make this more easy to use.

@@ -1,53 +1,55 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/image/repart: assert maximum label length
-Date: Mon, 08 Apr 2024 14:44:37 +0000
-Message-ID: <302590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd-lib: include GPTMaxLabelLength constant
+Date: Mon, 08 Apr 2024 14:44:38 +0000
+Message-ID: <302590.patch.4c397ea6de1d@nixpkgs.nixlore.dev>
+In-Reply-To: <302590@nixpkgs.nixlore.dev>
+References: <302590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302590/commits/4c397ea6de1d93dc90e8ff7757eaf3b47428b851
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maximum label length is specified by UEFI and enforced/asserted by systemd-repart. This let's evaluation fail already and give the user some more information about what's wrong.
-
-Also warn when the suggested label length is exceeded. This serves as a safety mechanism for using systemd-sysupdate style A/B updates where the version number is encoded in the label and might not be incrementable when the maximum label size is reached.
-
-This assertion is already present in the systemd-repart module: https://github.com/NixOS/nixpkgs/pull/291825
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/systemd-lib.nix                    | 5 +++++
+ nixos/modules/system/boot/systemd/repart.nix | 6 +++---
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302590
-base-commit: c083bc2a45d3bb00d320f6851b33d71117b624c5
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 832160111da4..b67495609ff5 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -525,4 +525,9 @@ in rec {
+       )}
+     '';
+ 
++  # The maximum number of characters allowed in a GPT partition label. This
++  # limit is specified by UEFI and enforced by systemd-repart.
++  # Corresponds to GPT_LABEL_MAX from systemd's gpt.h.
++  GPTMaxLabelLength = 36;
++
+ }
+diff --git a/nixos/modules/system/boot/systemd/repart.nix b/nixos/modules/system/boot/systemd/repart.nix
+index 6cc387cb6f43..7771f5fe0678 100644
+--- a/nixos/modules/system/boot/systemd/repart.nix
++++ b/nixos/modules/system/boot/systemd/repart.nix
+@@ -13,14 +13,14 @@ let
+ 
+   partitionAssertions = lib.mapAttrsToList (fileName: definition:
+     let
+-      maxLabelLength = 36; # GPT_LABEL_MAX defined in systemd's gpt.h
++      inherit (utils.systemdUtils.lib) GPTMaxLabelLength;
+       labelLength = builtins.stringLength definition.Label;
+     in
+     {
+-      assertion = definition ? Label -> maxLabelLength >= labelLength;
++      assertion = definition ? Label -> GPTMaxLabelLength >= labelLength;
+       message = ''
+         The partition label '${definition.Label}' defined for '${fileName}' is ${toString labelLength}
+-        characters long, but the maximum label length supported by systemd is ${toString maxLabelLength}.
++        characters long, but the maximum label length supported by systemd is ${toString GPTMaxLabelLength}.
+       '';
+     }
+   ) cfg.partitions;

@@ -1,19 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scalafix: 0.10.0 -> 0.12.0
-Date: Mon, 08 Apr 2024 20:14:04 +0000
-Message-ID: <301909.r1987305350@nixpkgs.nixlore.dev>
-In-Reply-To: <301909@nixpkgs.nixlore.dev>
-References: <301909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-ptb: 0.0.76 -> 0.0.77
+Date: Mon, 08 Apr 2024 20:18:47 +0000
+Message-ID: <302000.closed.1712607527@nixpkgs.nixlore.dev>
+In-Reply-To: <302000@nixpkgs.nixlore.dev>
+References: <302000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301909#pullrequestreview-1987305350
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302000
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Commit message should match the pull request title.
-
-Apart from that: tested and works fine.
+Closed without merging.

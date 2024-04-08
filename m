@@ -1,19 +1,19 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rocblas times out on hydra
-Date: Mon, 08 Apr 2024 10:25:28 +0000
-Message-ID: <301937.c2042391075@nixpkgs.nixlore.dev>
-In-Reply-To: <301937@nixpkgs.nixlore.dev>
-References: <301937@nixpkgs.nixlore.dev>
+Subject: Re: Package request: intel-undervolt
+Date: Mon, 08 Apr 2024 10:28:16 +0000
+Message-ID: <301938.c2042396128@nixpkgs.nixlore.dev>
+In-Reply-To: <301938@nixpkgs.nixlore.dev>
+References: <301938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301937#issuecomment-2042391075
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301938#issuecomment-2042396128
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The build is quite flaky recently, yes. Sometimes it fails, sometimes it succeeds: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.rocmPackages.rocblas.x86_64-linux/all When I looked last week I think I saw more timeouts than now.
-> 
-> My guess is that it times out because `composable_kernel` is not cached, and that this issue will go away once #299589 is merged.
+Yes, i think it would make sense to patch it.
 
-Are you sure that that is actually the cause? It looks like that sometimes hydra is a little slower at building the package, and it exceeds the two hours timeout. Raising the hydra timeout should be enough to always fix these kind of build failures.
+There should be a create script as well for the config right ? You just have to make sure that it does the right thing too.
+
+If its seamless for the user for the config to be created and put in his home, then i think its the best behavior possible

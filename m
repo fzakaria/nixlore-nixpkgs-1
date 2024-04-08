@@ -1,49 +1,167 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "name_snrl" <Demogorgon-74@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] where-is-my-sddm-theme: refactoring
-Date: Mon, 08 Apr 2024 20:35:18 +0000
-Message-ID: <302661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] where-is-my-sddm-theme: refactoring
+Date: Mon, 08 Apr 2024 20:35:19 +0000
+Message-ID: <302661.patch.7ce82795e387@nixpkgs.nixlore.dev>
+In-Reply-To: <302661@nixpkgs.nixlore.dev>
+References: <302661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302661/commits/7ce82795e38712c551f170ca367b5e20f6aba45c
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Move to pkgs/by-name. Add qt5 variant.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../wh/where-is-my-sddm-theme/package.nix     | 70 +++++++++++++++++++
+ .../themes/where-is-my-sddm-theme/default.nix | 50 -------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 70 insertions(+), 52 deletions(-)
+ create mode 100644 pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+ delete mode 100644 pkgs/data/themes/where-is-my-sddm-theme/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302661
-base-commit: 4cba8b53da471aea2ab2b0c1f30a81e7c451f4b6
+diff --git a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+new file mode 100644
+index 000000000000..e15ab121a41f
+--- /dev/null
++++ b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  formats,
++  stdenvNoCC,
++  fetchFromGitHub,
++  qt6,
++  libsForQt5,
++  variants ? [ "qt6" ],
++  /*
++    An example of how you can override the background on the NixOS logo
++
++      environment.systemPackages = [
++        (pkgs.where-is-my-sddm-theme.override {
++          themeConfig.General = {
++            background = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
++            backgroundMode = "none";
++          };
++        })
++      ];
++  */
++  themeConfig ? null,
++}:
++
++let
++  user-cfg = (formats.ini { }).generate "theme.conf.user" themeConfig;
++  validVariants = [
++    "qt5"
++    "qt6"
++  ];
++in
++
++lib.checkListOfEnum "where-is-my-sddm-theme: variant" validVariants variants
++
++stdenvNoCC.mkDerivation rec {
++  pname = "where-is-my-sddm-theme";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "stepanzubkov";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-/D3i4QcE5+GbiAw32bFYJ7UxW/5NAl9FqQfiQc4akzI=";
++  };
++
++  propagatedUserEnvPkgs =
++    [ ]
++    ++ lib.optional (lib.elem "qt5" variants) [ libsForQt5.qtgraphicaleffects ]
++    ++ lib.optional (lib.elem "qt6" variants) [ qt6.qt5compat ];
++
++  installPhase =
++    ''
++      mkdir -p $out/share/sddm/themes/
++    ''
++    + lib.optionalString (lib.elem "qt6" variants) ''
++      cp -r where_is_my_sddm_theme/ $out/share/sddm/themes/
++    ''
++    + lib.optionalString (lib.elem "qt5" variants) ''
++      cp -r where_is_my_sddm_theme_qt5/ $out/share/sddm/themes/
++    ''
++    + lib.optionalString (lib.isAttrs themeConfig) ''
++      ln -sf ${user-cfg} $out/share/sddm/themes/where_is_my_sddm_theme/theme.conf.user
++    '';
++
++  meta = with lib; {
++    description = "The most minimalistic SDDM theme among all themes";
++    homepage = "https://github.com/stepanzubkov/where-is-my-sddm-theme";
++    license = licenses.mit;
++    maintainers = with maintainers; [ name-snrl ];
++  };
++}
+diff --git a/pkgs/data/themes/where-is-my-sddm-theme/default.nix b/pkgs/data/themes/where-is-my-sddm-theme/default.nix
+deleted file mode 100644
+index d55279dd33ce..000000000000
+--- a/pkgs/data/themes/where-is-my-sddm-theme/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{ lib
+-, formats
+-, stdenvNoCC
+-, fetchFromGitHub
+-, qtgraphicaleffects
+-  /* An example of how you can override the background on the NixOS logo
+-  *
+-  *  environment.systemPackages = [
+-  *    (pkgs.where-is-my-sddm-theme.override {
+-  *      themeConfig.General = {
+-  *        background = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
+-  *        backgroundMode = "none";
+-  *      };
+-  *    })
+-  *  ];
+-  */
+-, themeConfig ? null
+-}:
+-
+-let
+-  user-cfg = (formats.ini { }).generate "theme.conf.user" themeConfig;
+-in
+-
+-stdenvNoCC.mkDerivation rec {
+-  pname = "where-is-my-sddm-theme";
+-  version = "1.8.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "stepanzubkov";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-/D3i4QcE5+GbiAw32bFYJ7UxW/5NAl9FqQfiQc4akzI=";
+-  };
+-
+-  propagatedUserEnvPkgs = [ qtgraphicaleffects ];
+-
+-  installPhase = ''
+-    mkdir -p $out/share/sddm/themes/
+-    cp -r where_is_my_sddm_theme/ $out/share/sddm/themes/
+-  '' + lib.optionalString (lib.isAttrs themeConfig) ''
+-    ln -sf ${user-cfg} $out/share/sddm/themes/where_is_my_sddm_theme/theme.conf.user
+-  '';
+-
+-  meta = with lib; {
+-    description = "The most minimalistic SDDM theme among all themes";
+-    homepage = "https://github.com/stepanzubkov/where-is-my-sddm-theme";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ name-snrl ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e82227fd83fd..b38be7cb9510 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25134,8 +25134,6 @@ with pkgs;
+ 
+   whereami = callPackage ../development/libraries/whereami { };
+ 
+-  where-is-my-sddm-theme = libsForQt5.callPackage ../data/themes/where-is-my-sddm-theme { };
+-
+   wildmidi = callPackage ../development/libraries/wildmidi {
+     inherit (darwin.apple_sdk.frameworks) OpenAL;
+   };

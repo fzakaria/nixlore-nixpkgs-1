@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mopidy-jellyfin: 1.0.4 -> 1.0.5
-Date: Mon, 08 Apr 2024 09:47:04 +0000
-Message-ID: <302532.patch.4400b2687033@nixpkgs.nixlore.dev>
-In-Reply-To: <302532@nixpkgs.nixlore.dev>
-References: <302532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
+Date: Mon, 08 Apr 2024 09:47:54 +0000
+Message-ID: <302488.rc1555540048@nixpkgs.nixlore.dev>
+In-Reply-To: <302488.patch.b3d5ac6dfa27@nixpkgs.nixlore.dev>
+References: <302488@nixpkgs.nixlore.dev> <302488.patch.b3d5ac6dfa27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302532/commits/4400b26870334dae814be7d6e886ba45bde7dc5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#discussion_r1555540048
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mopidy/jellyfin.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/kc/kcl-cli/package.nix b/pkgs/by-name/kc/kcl-cli/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-ZjEMgQukhBGY3LWqsGmLj3lKfLtNNaQugQs0cSLMb80=";
+> +  };
+> +
+> +  vendorHash = "sha256-jmqKMB85HxAlwH7FVjHrLCZQYuAJrguRfzIz1yMypjw=";
+> +
+> +  ldflags = [
+> +    "-X=kcl-lang.io/cli/pkg/version.version=${version}"
 
-diff --git a/pkgs/applications/audio/mopidy/jellyfin.nix b/pkgs/applications/audio/mopidy/jellyfin.nix
-index d7d808cf685d..932983aa4dda 100644
---- a/pkgs/applications/audio/mopidy/jellyfin.nix
-+++ b/pkgs/applications/audio/mopidy/jellyfin.nix
-@@ -2,12 +2,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "mopidy-jellyfin";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "Mopidy-Jellyfin";
--    sha256 = "ny0u6HdOlZCsmIzZuQ1rql+bvHU3xkh8IdwhJVHNH9c=";
-+    sha256 = "sha256-cZliraTxTAJ2dXaxttWI3x4wCkmEhEo33GTNtAYwgTc=";
-   };
- 
-   propagatedBuildInputs = [ mopidy python3Packages.unidecode python3Packages.websocket-client ];
+```suggestion
+    "-X=kcl-lang.io/cli/pkg/version.version=${finalAttrs.version}"
+```
+Think you missed that here.

@@ -1,22 +1,25 @@
-From: "npatsakula" <npatsakula@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
-Date: Mon, 08 Apr 2024 21:00:34 +0000
-Message-ID: <302427.c2043634225@nixpkgs.nixlore.dev>
-In-Reply-To: <302427@nixpkgs.nixlore.dev>
-References: <302427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] llvmPackages_{9,12,13,14,15,16,17,18,git}.clang: fix libLTO.dylib path
+Date: Mon, 08 Apr 2024 21:05:35 +0000
+Message-ID: <302481.rc1556430452@nixpkgs.nixlore.dev>
+In-Reply-To: <302481.rc1556171123@nixpkgs.nixlore.dev>
+References: <302481@nixpkgs.nixlore.dev> <302481.rc1556171123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#issuecomment-2043634225
-X-GitHub-Login: npatsakula
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302481#discussion_r1556430452
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @pinpox!
+> diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
+> @@ -63,6 +63,10 @@ let
+>        (cd tools && ln -s ../../clang-tools-extra extra)
+>      '' + lib.optionalString stdenv.hostPlatform.isMusl ''
+>        sed -i -e 's/lgcc_s/lgcc_eh/' lib/Driver/ToolChains/*.cpp
+> +    '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      # Make sure clang passes the correct location of libLTO to ld64
+> +      substituteInPlace clang/lib/Driver/ToolChains/Darwin.cpp \
+> +        --replace-fail 'StringRef P = llvm::sys::path::parent_path(D.Dir);' 'StringRef P = "${lib.getLib libllvm}";'
 
-I've tested new version with hash from this PR on `x86_64` (linux + CPU), so maybe we can mark checkbox as completed:
-https://github.com/NixOS/nixpkgs/pull/302184
-
-Also I need to mention that 2.2.2 has support of `aarch64` Darwin and it would be great to add that to this PR.
-
-@junjihashimoto, it seems that I need to close my PR as a duplicate.
+It’s unconditional now. I also moved it to `postPatch`. Clang 16 already correctly had it there. Now they all should.

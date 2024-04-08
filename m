@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "henrirosten" <henrirosten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bubblewrap: 0.8.0 -> 0.9.0
-Date: Mon, 08 Apr 2024 06:19:40 +0000
-Message-ID: <299352.c2041947191@nixpkgs.nixlore.dev>
-In-Reply-To: <299352@nixpkgs.nixlore.dev>
-References: <299352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sbomnix: 1.4.5 -> 1.6.1
+Date: Mon, 08 Apr 2024 09:23:08 +0000
+Message-ID: <299429.rc1555506282@nixpkgs.nixlore.dev>
+In-Reply-To: <299429.rc1553793432@nixpkgs.nixlore.dev>
+References: <299429@nixpkgs.nixlore.dev> <299429.rc1553793432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299352#issuecomment-2041947191
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299429#discussion_r1555506282
+X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To whoever is testing this, please make sure you test fhsenvs like Steam.
+> diff --git a/pkgs/development/python-modules/sqliteschema/default.nix b/pkgs/development/python-modules/sqliteschema/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +, tabledata
+> +, typepy
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "sqliteschema";
+> +  version = "1.4.0";
+> +  format = "setuptools";
+
+Fixed in https://github.com/NixOS/nixpkgs/commit/b70f1456dbff1d409d6bfdac072b87b52456c0d0

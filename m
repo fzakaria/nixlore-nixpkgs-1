@@ -1,22 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/gnome: make wrapGAppsHook4 more discoverable
-Date: Mon, 08 Apr 2024 15:50:08 +0000
-Message-ID: <302599.rc1556070743@nixpkgs.nixlore.dev>
-In-Reply-To: <302599.rc1556068847@nixpkgs.nixlore.dev>
-References: <302599@nixpkgs.nixlore.dev> <302599.rc1556068847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: support using system fonts in Steam interface
+Date: Mon, 08 Apr 2024 15:51:46 +0000
+Message-ID: <302591.c2043108751@nixpkgs.nixlore.dev>
+In-Reply-To: <302591@nixpkgs.nixlore.dev>
+References: <302591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302599#discussion_r1556070743
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302591#issuecomment-2043108751
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
-> @@ -62,6 +62,18 @@ In the rare case you need to use icons from dependencies (e.g. when an app force
->  
->  To avoid costly file system access when locating icons, GTK, [as well as Qt](https://woboq.com/blog/qicon-reads-gtk-icon-cache-in-qt57.html), can rely on `icon-theme.cache` files from the themes' top-level directories. These files are generated using `gtk-update-icon-cache`, which is expected to be run whenever an icon is added or removed to an icon theme (typically an application icon into `hicolor` theme) and some programs do indeed run this after icon installation. However, since packages are installed into their own prefix by Nix, this would lead to conflicts. For that reason, `gtk3` provides a [setup hook](#ssec-gnome-hooks-gtk-drop-icon-theme-cache) that will clean the file from installation. Since most applications only ship their own icon that will be loaded on start-up, it should not affect them too much. On the other hand, icon themes are much larger and more widely used so we need to cache them. Because we recommend installing icon themes globally, we will generate the cache files from all packages in a profile using a NixOS module. You can enable the cache generation using `gtk.iconCache.enable` option if your desktop environment does not already do that.
->  
-> +It's also worth noting that some GTK4 packages rely on `gtk-update-icon-cache` to generate icon theme cache in Meson build scripts. They can be replaced with `gtk4-update-icon-cache` in GTK4 package, without adding GTK3 to `nativeBuildInputs`. This is usually something like:
+In comparison, noto and source han have 62 and 111 MB respectively.
+I guess this is because they are packaged as TTC files, which will include a lot of variants.
+I already use Source Han Sans on my system, but for other users that may be a lot to ask in terms of closure size increase...
 
-Okay. Dropping this commit as of now.
+Does wenquanyi lack any code points that I didn't notice?
+If so, maybe we can explore some way to create a "minimal" version of one of those packages.

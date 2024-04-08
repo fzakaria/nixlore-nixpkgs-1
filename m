@@ -1,39 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.django-auth-ldap: 4.7.0 -> 4.8.0
-Date: Mon, 08 Apr 2024 16:59:48 +0000
-Message-ID: <302616.patch.d66664a435ff@nixpkgs.nixlore.dev>
-In-Reply-To: <302616@nixpkgs.nixlore.dev>
-References: <302616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep: 1.66.2 -> 1.67.0
+Date: Mon, 08 Apr 2024 17:02:09 +0000
+Message-ID: <302596.c2043248202@nixpkgs.nixlore.dev>
+In-Reply-To: <302596@nixpkgs.nixlore.dev>
+References: <302596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302616/commits/d66664a435ff09c31e4140ff200d87ea6b82244e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302596#issuecomment-2043248202
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-auth-ldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+$ uname -srm
+Linux 5.15.86 aarch64
 
-diff --git a/pkgs/development/python-modules/django-auth-ldap/default.nix b/pkgs/development/python-modules/django-auth-ldap/default.nix
-index 3983cf3f3661..b2f5fa74b41c 100644
---- a/pkgs/development/python-modules/django-auth-ldap/default.nix
-+++ b/pkgs/development/python-modules/django-auth-ldap/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-auth-ldap";
--  version = "4.7.0";
-+  version = "4.8.0";
-   format = "pyproject";
- 
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jeplN2uLL6G+7lI0h2DjCC5kKTmlA4y+iBpeY4G2W4o=";
-+    hash = "sha256-YEJQk43cn9phnyR8elmwsvBuU6fT9GoVbyiqMN1xpzg=";
-   };
- 
-   nativeBuildInputs = [
+$ nix --extra-experimental-features "nix-command flakes" build github:06kellyjac/nixpkgs/semgrep_update#semgrep
+
+$ ./result/bin/semgrep --help
+Usage: semgrep [OPTIONS] COMMAND [ARGS]...
+
+  To get started quickly, run `semgrep scan --config auto`
+
+  Run `semgrep SUBCOMMAND --help` for more information on each subcommand
+
+  If no subcommand is passed, will run `scan` subcommand by default
+
+Options:
+  -h, --help  Show this message and exit.
+
+Commands:
+  ci                   The recommended way to run semgrep in CI
+  install-semgrep-pro  Install the Semgrep Pro Engine
+  login                Obtain and save credentials for semgrep.dev
+  logout               Remove locally stored credentials to semgrep.dev
+  lsp                  Start the Semgrep LSP server (useful for IDEs)
+  publish              Upload rule to semgrep.dev
+  scan                 Run semgrep rules on files
+  show                 Show various information about Semgrep
+
+$ ./result/bin/semgrep scan --metrics=off --config 'r/generic.unicode.security.bidi.contains-bidirectional-characters'
+METRICS: Using configs from the Registry (like --config=p/ci) reports pseudonymous rule metrics to semgrep.dev.
+To disable Registry rule metrics, use "--metrics=off".
+Using configs only from local files (like --config=xyz.yml) does not enable metrics.
+
+More information: https://semgrep.dev/docs/metrics
+
+
+
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 42 files (only git-tracked) with 1 Code rule:
+
+  CODE RULES
+  Scanning 1 file.
+
+  SUPPLY CHAIN RULES
+
+  No rules to run.
+
+
+  PROGRESS
+
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00                                                          
+
+
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+Ran 1 rule on 1 file: 0 findings.
+
+✨ If Semgrep missed a finding, please send us feedback to let us know!
+    See https://semgrep.dev/docs/reporting-false-negatives/
+
+```

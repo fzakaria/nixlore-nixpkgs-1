@@ -1,21 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl-impersonate: 0.5.4 -> 0.6.1
-Date: Mon, 08 Apr 2024 17:10:32 +0000
-Message-ID: <301840.c2043262703@nixpkgs.nixlore.dev>
-In-Reply-To: <301840@nixpkgs.nixlore.dev>
-References: <301840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: rename `lib.licenses.apsl{10,20}` -> `lib.licenses.apple-psl{10,20}`
+Date: Mon, 08 Apr 2024 17:26:13 +0000
+Message-ID: <301930.c2043287976@nixpkgs.nixlore.dev>
+In-Reply-To: <301930@nixpkgs.nixlore.dev>
+References: <301930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301840#issuecomment-2043262703
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301930#issuecomment-2043287976
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- curl-impersonate
-- curl-impersonate-chrome
-- curl-impersonate-ff
+Please squash the commits switching packages to the new name into the commit where it was renamed, and move the commits changing to asl20 so that they happen before the rename, so we don't cause bisection annoyances.

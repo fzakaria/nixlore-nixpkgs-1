@@ -1,82 +1,51 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/image/repart: assert maximum label length
-Date: Mon, 08 Apr 2024 14:44:39 +0000
-Message-ID: <302590.patch.ad19cee09cca@nixpkgs.nixlore.dev>
-In-Reply-To: <302590@nixpkgs.nixlore.dev>
-References: <302590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/steam: support using system fonts in Steam interface
+Date: Mon, 08 Apr 2024 14:46:14 +0000
+Message-ID: <302591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302590/commits/ad19cee09cca703b4da9e084fffec2fab8b55f02
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302591
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maximum label length is specified by UEFI and enforced/asserted by
-systemd-repart. This lets evaluation fail already and give the user
-some more information about what's wrong.
+## Description of changes
 
-Also warn when the suggested label length is exceeded. This serves as a
-safety mechanism for using systemd-sysupdate style A/B updates where the
-version number is encoded in the label and might not be incrementable
-when the maximum label size is reached.
+Without this fix, all Chinese and Japanese text in the Steam interface display as boxes ("tofu").
+
+As we use the existing fonts on the system, this avoids closure impact.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/image/repart.nix | 38 ++++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
 
-diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-index 1a43297f4b43..569d4a4b0021 100644
---- a/nixos/modules/image/repart.nix
-+++ b/nixos/modules/image/repart.nix
-@@ -6,6 +6,8 @@
- let
-   cfg = config.image.repart;
- 
-+  inherit (utils.systemdUtils.lib) GPTMaxLabelLength;
-+
-   partitionOptions = {
-     options = {
-       storePaths = lib.mkOption {
-@@ -224,6 +226,42 @@ in
- 
-   config = {
- 
-+    assertions = lib.mapAttrsToList (fileName: partitionConfig:
-+      let
-+        inherit (partitionConfig) repartConfig;
-+        labelLength = builtins.stringLength repartConfig.Label;
-+      in
-+      {
-+        assertion = repartConfig ? Label -> GPTMaxLabelLength >= labelLength;
-+        message = ''
-+          The partition label '${repartConfig.Label}'
-+          defined for '${fileName}' is ${toString labelLength} characters long,
-+          but the maximum label length supported by UEFI is ${toString
-+          GPTMaxLabelLength}.
-+        '';
-+      }
-+    ) cfg.partitions;
-+
-+    warnings = lib.filter (v: v != null) (lib.mapAttrsToList (fileName: partitionConfig:
-+      let
-+        inherit (partitionConfig) repartConfig;
-+        suggestedMaxLabelLength = GPTMaxLabelLength - 2;
-+        labelLength = builtins.stringLength repartConfig.Label;
-+      in
-+        if (repartConfig ? Label && labelLength >= suggestedMaxLabelLength) then ''
-+          The partition label '${repartConfig.Label}'
-+          defined for '${fileName}' is ${toString labelLength} characters long.
-+          The suggested maximum label length is ${toString
-+          suggestedMaxLabelLength}.
-+
-+          If you use sytemd-sysupdate style A/B updates, this might
-+          not leave enough space to increment the version number included in
-+          the label in a future release. For example, if your label is
-+          ${toString GPTMaxLabelLength} characters long (the maximum enforced by UEFI) and
-+          you're at version 9, you cannot increment this to 10.
-+        '' else null
-+    ) cfg.partitions);
-+
-     image.repart =
-       let
-         version = config.image.repart.version;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302591
+base-commit: f21243c8dd6f5b88f66f9e35f9db121811cb2fec

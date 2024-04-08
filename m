@@ -1,38 +1,20 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/samba: only create /etc/samba/smb.conf when samba is enabled
-Date: Mon, 08 Apr 2024 19:38:32 +0000
-Message-ID: <302645.patch.46db91c0d789@nixpkgs.nixlore.dev>
-In-Reply-To: <302645@nixpkgs.nixlore.dev>
-References: <302645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] freetube: 0.19.2 -> 0.20.0
+Date: Mon, 08 Apr 2024 19:41:05 +0000
+Message-ID: <302646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302645/commits/46db91c0d789d62d5e44e9ef01f97b12f465c33e
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302646
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/network-filesystems/samba.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #301533.
 
-diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-index 66ef3f14ed70..c70d0cf7beac 100644
---- a/nixos/modules/services/network-filesystems/samba.nix
-+++ b/nixos/modules/services/network-filesystems/samba.nix
-@@ -201,14 +201,10 @@ in
-               message   = "If samba.nsswins is enabled, then samba.enableWinbindd must also be enabled";
-             }
-           ];
--        # Always provide a smb.conf to shut up programs like smbclient and smbspool.
--        environment.etc."samba/smb.conf".source = mkOptionDefault (
--          if cfg.enable then configFile
--          else pkgs.writeText "smb-dummy.conf" "# Samba is disabled."
--        );
-       }
- 
-       (mkIf cfg.enable {
-+        environment.etc."samba/smb.conf".source = configFile;
- 
-         system.nssModules = optional cfg.nsswins samba;
-         system.nssDatabases.hosts = optional cfg.nsswins "wins";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302646
+base-commit: e98a93171cab502fbc01e92505fa315e89e39264

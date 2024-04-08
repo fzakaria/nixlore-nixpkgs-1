@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-canary: 0.0.326 -> 0.0.336
-Date: Mon, 08 Apr 2024 20:17:24 +0000
-Message-ID: <302213.closed.1712607444@nixpkgs.nixlore.dev>
-In-Reply-To: <302213@nixpkgs.nixlore.dev>
-References: <302213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] nghttp2: backport the fix for CVE-2024-28182
+Date: Mon, 08 Apr 2024 20:33:46 +0000
+Message-ID: <302390.merged.1712608426@nixpkgs.nixlore.dev>
+In-Reply-To: <302390@nixpkgs.nixlore.dev>
+References: <302390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302213
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302390
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-23.11 as 0a5c0b3b6d1936f869b130b4082cfce8571091fc.

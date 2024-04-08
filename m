@@ -1,67 +1,104 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] nixos/davfs2: remove lib.mdDoc (no-op)
-Date: Mon, 08 Apr 2024 22:38:25 +0000
-Message-ID: <302689.patch.6cbffaae4c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/davfs2: remove top-level `with lib;`
+Date: Mon, 08 Apr 2024 22:38:26 +0000
+Message-ID: <302689.patch.0ac090f91af8@nixpkgs.nixlore.dev>
 In-Reply-To: <302689@nixpkgs.nixlore.dev>
 References: <302689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302689/commits/6cbffaae4c1505719e8a1427f6bf846ddad17774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302689/commits/0ac090f91af885eee5d10e6fb0c3acb82ff1350f
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/network-filesystems/davfs2.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../services/network-filesystems/davfs2.nix   | 29 +++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
 diff --git a/nixos/modules/services/network-filesystems/davfs2.nix b/nixos/modules/services/network-filesystems/davfs2.nix
-index 586ee9a8dc39..0f45786a4be2 100644
+index 0f45786a4be2..56302f2f22b6 100644
 --- a/nixos/modules/services/network-filesystems/davfs2.nix
 +++ b/nixos/modules/services/network-filesystems/davfs2.nix
-@@ -23,7 +23,7 @@ in
-     enable = mkOption {
-       type = types.bool;
-       default = false;
--      description = lib.mdDoc ''
-+      description = ''
-         Whether to enable davfs2.
-       '';
-     };
-@@ -31,7 +31,7 @@ in
-     davUser = mkOption {
-       type = types.str;
-       default = "davfs2";
--      description = lib.mdDoc ''
-+      description = ''
-         When invoked by root the mount.davfs daemon will run as this user.
-         Value must be given as name, not as numerical id.
-       '';
-@@ -40,7 +40,7 @@ in
-     davGroup = mkOption {
-       type = types.str;
-       default = "davfs2";
--      description = lib.mdDoc ''
-+      description = ''
-         The group of the running mount.davfs daemon. Ordinary users must be
-         member of this group in order to mount a davfs2 file system. Value must
-         be given as name, not as numerical id.
-@@ -55,7 +55,7 @@ in
-         proxy foo.bar:8080
-         use_locks 0
-       '';
--      description = lib.mdDoc ''
-+      description = ''
-         Extra lines appended to the configuration of davfs2.
-         See {manpage}`davfs2.conf(5)` for available settings.
+@@ -1,35 +1,34 @@
+ { config, lib, pkgs, ... }:
  
-@@ -77,7 +77,7 @@ in
-           use_locks = 0;
-         }
-       '';
--      description = lib.mdDoc ''
-+      description = ''
-         Extra settings appended to the configuration of davfs2.
-         See {manpage}`davfs2.conf(5)` for available settings.
-       ''  ;
+-with lib;
+-
+ let
+   toStr = value:
+     if true == value then "yes"
+     else if false == value then "no"
+     else toString value;
+ 
++  inherit (lib.attrsets) mapAttrsToList optionalAttrs;
++  inherit (lib.lists) optional;
++  inherit (lib.modules) mkIf;
++  inherit (lib.options) literalExpression mkEnableOption mkOption;
++  inherit (lib.strings) concatLines;
++  inherit (lib.types) lines str submodule;
++
+   cfg = config.services.davfs2;
+   format = pkgs.formats.toml { };
+   configFile = let
+     settings = mapAttrsToList (n: v: "${n} = ${toStr v}") cfg.settings;
+   in pkgs.writeText "davfs2.conf" ''
+-    ${concatStringsSep "\n" settings}
++    ${concatLines settings}
+     ${cfg.extraConfig}
+   '';
+ in
+ {
+ 
+   options.services.davfs2 = {
+-    enable = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        Whether to enable davfs2.
+-      '';
+-    };
++    enable = mkEnableOption "davfs2";
+ 
+     davUser = mkOption {
+-      type = types.str;
++      type = str;
+       default = "davfs2";
+       description = ''
+         When invoked by root the mount.davfs daemon will run as this user.
+@@ -38,7 +37,7 @@ in
+     };
+ 
+     davGroup = mkOption {
+-      type = types.str;
++      type = str;
+       default = "davfs2";
+       description = ''
+         The group of the running mount.davfs daemon. Ordinary users must be
+@@ -48,7 +47,7 @@ in
+     };
+ 
+     extraConfig = mkOption {
+-      type = types.lines;
++      type = lines;
+       default = "";
+       example = ''
+         kernel_fs coda
+@@ -66,7 +65,7 @@ in
+     };
+ 
+     settings = mkOption {
+-      type = types.submodule {
++      type = submodule {
+         freeformType = format.type;
+       };
+       default = {};
+@@ -86,7 +85,7 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    warnings = lib.optional (cfg.extraConfig != "") ''
++    warnings = optional (cfg.extraConfig != "") ''
+       services.davfs2.extraConfig will be deprecated in future releases;
+       please use services.davfs2.settings instead.
+     '';

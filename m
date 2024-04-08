@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reuse: 3.0.1 -> 3.0.2
-Date: Mon, 08 Apr 2024 09:23:02 +0000
-Message-ID: <302525.patch.9b71e6a1a758@nixpkgs.nixlore.dev>
-In-Reply-To: <302525@nixpkgs.nixlore.dev>
-References: <302525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.2.3-unstable-2024-02-11 -> 1.2.3-2
+Date: Mon, 08 Apr 2024 09:29:38 +0000
+Message-ID: <302519.c2042285176@nixpkgs.nixlore.dev>
+In-Reply-To: <302519@nixpkgs.nixlore.dev>
+References: <302519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302525/commits/9b71e6a1a758a805b48ca7b9d34100c2a7a44e4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302519#issuecomment-2042285176
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/reuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 302519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/reuse/default.nix b/pkgs/development/python-modules/reuse/default.nix
-index ee96a52fc0eb..b0d992083001 100644
---- a/pkgs/development/python-modules/reuse/default.nix
-+++ b/pkgs/development/python-modules/reuse/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "reuse";
--  version = "3.0.1";
-+  version = "3.0.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "fsfe";
-     repo = "reuse-tool";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hDvOT9BP/E95FTa8rvtdxQoEDYgfMAkCSbX5KKV3qbQ=";
-+    hash = "sha256-ZYmQtJ503HDmu+Cd6IxOrCcOVH+CcFnFe3oe6PqvcE0=";
-   };
- 
-   nativeBuildInputs = [
+  3 packages built:
+
+- rustdesk-flutter
+- rustdesk-flutter.debug
+- rustdesk-flutter.pubcache

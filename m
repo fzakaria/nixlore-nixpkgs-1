@@ -1,15 +1,15 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ollama: allow default environment variables to be overriden
-Date: Mon, 08 Apr 2024 02:10:50 +0000
-Message-ID: <301461.closed.1712542250@nixpkgs.nixlore.dev>
-In-Reply-To: <301461@nixpkgs.nixlore.dev>
-References: <301461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update to latest
+Date: Mon, 08 Apr 2024 02:15:14 +0000
+Message-ID: <301509.c2041744509@nixpkgs.nixlore.dev>
+In-Reply-To: <301509@nixpkgs.nixlore.dev>
+References: <301509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301461
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301509#issuecomment-2041744509
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build wrangler

@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] rockcraft: 1.2.2 -> 1.2.3
-Date: Mon, 08 Apr 2024 05:59:56 +0000
-Message-ID: <302500.patch.e9ae20a072de@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] johnny-reborn-engine: 0.34 -> 0.45
+Date: Mon, 08 Apr 2024 05:59:57 +0000
+Message-ID: <302500.patch.92efa5ab5992@nixpkgs.nixlore.dev>
 In-Reply-To: <302500@nixpkgs.nixlore.dev>
 References: <302500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/e9ae20a072de8acfe034f60c5bc56ffa0c3bc450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/92efa5ab5992f1b799fe25a733a54e6e153c3395
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ro/rockcraft/package.nix | 4 ++--
+ pkgs/applications/misc/johnny-reborn/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
-index cd2ded12564f..e1b29f50061b 100644
---- a/pkgs/by-name/ro/rockcraft/package.nix
-+++ b/pkgs/by-name/ro/rockcraft/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/applications/misc/johnny-reborn/default.nix b/pkgs/applications/misc/johnny-reborn/default.nix
+index c2329e2c26f2..db8eec95f2b1 100644
+--- a/pkgs/applications/misc/johnny-reborn/default.nix
++++ b/pkgs/applications/misc/johnny-reborn/default.nix
+@@ -6,13 +6,13 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "rockcraft";
--  version = "1.2.2";
-+  version = "1.2.3";
+ stdenv.mkDerivation rec {
+   pname = "johnny-reborn-engine";
+-  version = "0.34";
++  version = "0.45";
  
    src = fetchFromGitHub {
-     owner = "canonical";
-     repo = "rockcraft";
-     rev = "refs/tags/${version}";
--    hash = "sha256-f6qLvk5cebHjZx51nJYYAwILGCTyj6FKlb3HGt6iz4M=";
-+    hash = "sha256-Qk7Fi4I/5TCf9llGTsTBQsAxUkeVmAlH6tFNYMsyZ1c=";
+     owner = "xesf";
+     repo = "jc_reborn";
+     rev = "v${version}";
+-    hash = "sha256-JXaYSHpow7Pzy+ATEinET9ffvPIkOmlylnerZJnMUjY=";
++    hash = "sha256-PDh2RKdvm4LkDKi963CB5RiraWcS3FED6ug8T1J65GM=";
    };
  
-   postPatch = ''
+   buildInputs = [ SDL2 ];

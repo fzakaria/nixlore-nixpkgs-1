@@ -1,13 +1,13 @@
-From: "arduano" <arduano@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] spectral-language-server: init at 1.0.8
-Date: Mon, 08 Apr 2024 05:29:28 +0000
-Message-ID: <301730.rc1555241504@nixpkgs.nixlore.dev>
-In-Reply-To: <301730.patch.ef0d7b755bbf@nixpkgs.nixlore.dev>
-References: <301730@nixpkgs.nixlore.dev> <301730.patch.ef0d7b755bbf@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 05:38:16 +0000
+Message-ID: <301730.rc1555246654@nixpkgs.nixlore.dev>
+In-Reply-To: <301730.rc1555241504@nixpkgs.nixlore.dev>
+References: <301730@nixpkgs.nixlore.dev> <301730.rc1555241504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301730#discussion_r1555241504
-X-GitHub-Login: arduano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301730#discussion_r1555246654
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      owner = "stoplightio";
 > +      repo = pname;
 
-```suggestion
-      repo = "vscode-spectral";
-```
-backrefrencing pname is discouraged, see https://github.com/NixOS/nixpkgs/issues/277994
+It was really educational. Thank you!

@@ -1,17 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tiramisu: 2.0.20211107 -> 2.0-unstable-2023-03-29
-Date: Mon, 08 Apr 2024 01:58:28 +0000
-Message-ID: <302397.c2041731837@nixpkgs.nixlore.dev>
-In-Reply-To: <302397@nixpkgs.nixlore.dev>
-References: <302397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pynitrokey: unbreak
+Date: Mon, 08 Apr 2024 01:59:07 +0000
+Message-ID: <302148.c2041732366@nixpkgs.nixlore.dev>
+In-Reply-To: <302148@nixpkgs.nixlore.dev>
+References: <302148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302397#issuecomment-2041731837
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302148#issuecomment-2041732366
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there are only 5 PRs merged, if we find specific PRs that users need then its feasible to go via fetchpatch,
+Thanks for this fix and thanks for adding yourself as a maintainer!
 
-also maybe ping upstream for a realease ?
+Tested functionality with Nitrokey 3C-NFC, Build and all functionality is working for me.
+
+p.s. apologies on accidentally closing, it was a mis-click.

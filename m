@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] moar: 1.23.9 -> 1.23.10
-Date: Mon, 08 Apr 2024 05:59:44 +0000
-Message-ID: <302500.patch.8ec55befcfc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] nvc: 1.11.3 -> 1.12.0
+Date: Mon, 08 Apr 2024 05:59:45 +0000
+Message-ID: <302500.patch.d72909008d10@nixpkgs.nixlore.dev>
 In-Reply-To: <302500@nixpkgs.nixlore.dev>
 References: <302500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/8ec55befcfc1bc969e56fc829eb51c3a0fea8d46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/d72909008d10860adb7b1b9b0449da5e82ed358a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/moar/default.nix | 4 ++--
+ pkgs/applications/science/electronics/nvc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
-index 85eefe9f36eb..d8972a89912e 100644
---- a/pkgs/tools/misc/moar/default.nix
-+++ b/pkgs/tools/misc/moar/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/science/electronics/nvc/default.nix b/pkgs/applications/science/electronics/nvc/default.nix
+index 48c9b17816e9..d14aa3b6fab3 100644
+--- a/pkgs/applications/science/electronics/nvc/default.nix
++++ b/pkgs/applications/science/electronics/nvc/default.nix
+@@ -15,13 +15,13 @@
  
- buildGoModule rec {
-   pname = "moar";
--  version = "1.23.9";
-+  version = "1.23.10";
+ stdenv.mkDerivation rec {
+   pname = "nvc";
+-  version = "1.11.3";
++  version = "1.12.0";
  
    src = fetchFromGitHub {
-     owner = "walles";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-qpbsNHIWiYTa5kt0GTybnWiSnUdPYIeFYsWXinYjtQA=";
-+    hash = "sha256-ue/ZcIIJJAxUMhsEA3FtrkE5mgtiY626b+GmX62Q8dM=";
+     owner = "nickg";
+     repo = "nvc";
+     rev = "r${version}";
+-    hash = "sha256-Z4YxXPf8uKlASSK9v6fbtHtkUibc9EeA4i+3kD/vBmY=";
++    hash = "sha256-7g4Ki5lhmX/13XCv0on1PgvEthCTfe9wh8EFjMcP1+c=";
    };
  
-   vendorHash = "sha256-1u/2OlMX2FuZaxWnpU4n5r/4xKe+rK++GoCJiSq/BdE=";
+   nativeBuildInputs = [

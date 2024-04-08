@@ -1,81 +1,49 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semgrep: 1.66.2 -> 1.67.0
-Date: Mon, 08 Apr 2024 17:02:09 +0000
-Message-ID: <302596.c2043248202@nixpkgs.nixlore.dev>
-In-Reply-To: <302596@nixpkgs.nixlore.dev>
-References: <302596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ark-pixel-font: 2023.11.26 -> 2024.04.05
+Date: Mon, 08 Apr 2024 17:03:25 +0000
+Message-ID: <302617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302596#issuecomment-2043248202
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302617
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ uname -srm
-Linux 5.15.86 aarch64
+## Description of changes
 
-$ nix --extra-experimental-features "nix-command flakes" build github:06kellyjac/nixpkgs/semgrep_update#semgrep
+Update ark-pixel-font to [2024.04.05](https://github.com/TakWolf/ark-pixel-font/releases/tag/2024.04.05), fixes the [build failure](https://hydra.nixos.org/build/255583858)
 
-$ ./result/bin/semgrep --help
-Usage: semgrep [OPTIONS] COMMAND [ARGS]...
+## Things done
 
-  To get started quickly, run `semgrep scan --config auto`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  Run `semgrep SUBCOMMAND --help` for more information on each subcommand
+---
 
-  If no subcommand is passed, will run `scan` subcommand by default
+Add a :+1: [reaction] to [pull requests you find important].
 
-Options:
-  -h, --help  Show this message and exit.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Commands:
-  ci                   The recommended way to run semgrep in CI
-  install-semgrep-pro  Install the Semgrep Pro Engine
-  login                Obtain and save credentials for semgrep.dev
-  logout               Remove locally stored credentials to semgrep.dev
-  lsp                  Start the Semgrep LSP server (useful for IDEs)
-  publish              Upload rule to semgrep.dev
-  scan                 Run semgrep rules on files
-  show                 Show various information about Semgrep
-
-$ ./result/bin/semgrep scan --metrics=off --config 'r/generic.unicode.security.bidi.contains-bidirectional-characters'
-METRICS: Using configs from the Registry (like --config=p/ci) reports pseudonymous rule metrics to semgrep.dev.
-To disable Registry rule metrics, use "--metrics=off".
-Using configs only from local files (like --config=xyz.yml) does not enable metrics.
-
-More information: https://semgrep.dev/docs/metrics
-
-
-
-┌─────────────┐
-│ Scan Status │
-└─────────────┘
-  Scanning 42 files (only git-tracked) with 1 Code rule:
-
-  CODE RULES
-  Scanning 1 file.
-
-  SUPPLY CHAIN RULES
-
-  No rules to run.
-
-
-  PROGRESS
-
-  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00                                                          
-
-
-┌──────────────┐
-│ Scan Summary │
-└──────────────┘
-
-(need more rules? `semgrep login` for additional free Semgrep Registry rules)
-
-Ran 1 rule on 1 file: 0 findings.
-
-✨ If Semgrep missed a finding, please send us feedback to let us know!
-    See https://semgrep.dev/docs/reporting-false-negatives/
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302617
+base-commit: 179fb3425c35eecbf7ea2237b145ecaafa89f2f1

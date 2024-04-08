@@ -1,37 +1,27 @@
-From: "wrenix" <wrenix@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gnomeExtentions.caffeine_52_=E2=86=92_53?=
-Date: Mon, 08 Apr 2024 07:49:14 +0000
-Message-ID: <302516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pwndbg: 2022.12.19 -> 2024.02.14
+Date: Mon, 08 Apr 2024 07:49:50 +0000
+Message-ID: <302057.rc1555373636@nixpkgs.nixlore.dev>
+In-Reply-To: <302057.patch.d06a34e95d07@nixpkgs.nixlore.dev>
+References: <302057@nixpkgs.nixlore.dev> <302057.patch.d06a34e95d07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302516
-X-GitHub-Login: wrenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302057#discussion_r1555373636
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name:
-- Latest released version:
+> diff --git a/pkgs/development/python-modules/pwndbg/default.nix b/pkgs/development/python-modules/pwndbg/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    hash = "sha256-/pDo2J5EtpWWCurD7H34AlTlQi7WziIRRxHxGm3K2yk=";
+> +  };
+> +
+> +  nativeBuildInputs = [ poetry-core pythonRelaxDepsHook ];
+> +  pythonRelaxDeps = true;
+> +
+> +  patches = [
+> +    ./0001-disable-architectures-requiring-capstone-5.patch
 
-- Current version on the unstable channel:
-- Current version on the stable/release channel:
-
-- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@emanueleperuffo
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302516
+capstone5 is on master, patch is not needed :)

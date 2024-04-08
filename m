@@ -1,51 +1,46 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conmon-rs: 0.6.1 -> 0.6.2
-Date: Mon, 08 Apr 2024 07:30:49 +0000
-Message-ID: <302514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conmon-rs: 0.6.1 -> 0.6.2
+Date: Mon, 08 Apr 2024 07:30:50 +0000
+Message-ID: <302514.patch.69a76a7dd5f1@nixpkgs.nixlore.dev>
+In-Reply-To: <302514@nixpkgs.nixlore.dev>
+References: <302514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302514/commits/69a76a7dd5f1c7efecc863795bb83cc745f06cf6
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to the latest release.
-
-cc @NixOS/podman
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
+ pkgs/applications/virtualization/conmon-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302514
-base-commit: f8212ecc4393acb7970de913ee35051818d20986
+diff --git a/pkgs/applications/virtualization/conmon-rs/default.nix b/pkgs/applications/virtualization/conmon-rs/default.nix
+index 7599c5eb6652..3a8c5a559323 100644
+--- a/pkgs/applications/virtualization/conmon-rs/default.nix
++++ b/pkgs/applications/virtualization/conmon-rs/default.nix
+@@ -7,19 +7,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "conmon-rs";
+-  version = "0.6.1";
++  version = "0.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-B8uloch+ucOLIIR64GE5Z8ahe2NLqPmDGcugQVSqpl4=";
++    hash = "sha256-+htd9RJGSFzzyEQSBJGIzurQDQgpJ+sJHLPe3aPH0cg=";
+   };
+ 
+   nativeBuildInputs = [ capnproto protobuf ];
+   doCheck = false;
+ 
+-  cargoHash = "sha256-hEhAnNppiyY6EcdHfri534ih8VUfpT7lO9L4mFJ6Caw=";
++  cargoHash = "sha256-CcWji/qMd7eX0O3cR9/FLID17WpSfz4kEAhDgKb3jds=";
+ 
+   meta = with lib; {
+     description = "An OCI container runtime monitor written in Rust";

@@ -1,21 +1,25 @@
-From: "phijor" <phijor@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.Agda: Split outputs to reduce closure size
-Date: Mon, 08 Apr 2024 17:15:29 +0000
-Message-ID: <302351.c2043270370@nixpkgs.nixlore.dev>
-In-Reply-To: <302351@nixpkgs.nixlore.dev>
-References: <302351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] llvmPackages_{9,12,13,14,15,16,17,18,git}.clang: fix libLTO.dylib path
+Date: Mon, 08 Apr 2024 17:16:45 +0000
+Message-ID: <302481.rc1556171123@nixpkgs.nixlore.dev>
+In-Reply-To: <302481@nixpkgs.nixlore.dev>
+References: <302481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302351#issuecomment-2043270370
-X-GitHub-Login: phijor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302481#discussion_r1556171123
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All tests seem to pass; I'll mark this PR as ready for review. This is my first time working on code that a lot of packages depend on, so any feedback and comments are appreciated.
+> diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
+> @@ -63,6 +63,10 @@ let
+>        (cd tools && ln -s ../../clang-tools-extra extra)
+>      '' + lib.optionalString stdenv.hostPlatform.isMusl ''
+>        sed -i -e 's/lgcc_s/lgcc_eh/' lib/Driver/ToolChains/*.cpp
+> +    '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+> +      # Make sure clang passes the correct location of libLTO to ld64
+> +      substituteInPlace clang/lib/Driver/ToolChains/Darwin.cpp \
+> +        --replace-fail 'StringRef P = llvm::sys::path::parent_path(D.Dir);' 'StringRef P = "${lib.getLib libllvm}";'
 
-I have used this successfully locally for Agda development with Neovim + [cornelis](https://github.com/isovector/cornelis).  Can anyone who uses `emacsPackages.agda-mode` and/or `vimPackages.vim-agda` confirm that I didn't break editor integration?
-
-> I believe I very much like this, thank you for your work :-), but can probably only test on Saturday.
-
-Thank you, I'd appreciate that a lot!
+Shouldn't this be unconditional, so that Linux users catch it if the replacement starts failing?

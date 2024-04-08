@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qmplay2: 24.04.02 -> 24.04.07
-Date: Mon, 08 Apr 2024 20:20:07 +0000
-Message-ID: <302658.patch.99b27274c3d9@nixpkgs.nixlore.dev>
-In-Reply-To: <302658@nixpkgs.nixlore.dev>
-References: <302658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/samba: only create /etc/samba/smb.conf when samba is enabled
+Date: Mon, 08 Apr 2024 20:21:38 +0000
+Message-ID: <302645.rc1556394139@nixpkgs.nixlore.dev>
+In-Reply-To: <302645.patch.46db91c0d789@nixpkgs.nixlore.dev>
+References: <302645@nixpkgs.nixlore.dev> <302645.patch.46db91c0d789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302658/commits/99b27274c3d9f387907f1848ed0ef19eaa01da66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302645#discussion_r1556394139
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/qmplay2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+> @@ -201,14 +201,14 @@ in
+> [...]
+> +      }
+> +
+> +      (mkIf cfg.enable {
+>          # Always provide a smb.conf to shut up programs like smbclient and smbspool.
+>          environment.etc."samba/smb.conf".source = mkOptionDefault (
+>            if cfg.enable then configFile
+>            else pkgs.writeText "smb-dummy.conf" "# Samba is disabled."
+>          );
 
-diff --git a/pkgs/applications/video/qmplay2/default.nix b/pkgs/applications/video/qmplay2/default.nix
-index bc92499e75ea..167b5e8601e2 100644
---- a/pkgs/applications/video/qmplay2/default.nix
-+++ b/pkgs/applications/video/qmplay2/default.nix
-@@ -26,14 +26,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qmplay2";
--  version = "24.04.02";
-+  version = "24.04.07";
- 
-   src = fetchFromGitHub {
-     owner = "zaps166";
-     repo = "QMPlay2";
-     rev = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-eJWXTcJU24QzPChFTKbvNcuL9UpIQD8rFzd5h591tjg=";
-+    hash = "sha256-WIDGApvl+aaB3Vdv0sHY+FHWqzreWWd3/xOLV11YfxM=";
-   };
- 
-   nativeBuildInputs = [
+I don't think this change was erroneous, after all if we remove the new duplicate `cfg.enable` we end up with an incorrect comment
+```suggestion
+        environment.etc."samba/smb.conf".source = mkOptionDefault configFile;
+```
+
+This suggest to me that 7435db4f898233f9615b7818c07bbbcf30d44d63 was a fix for dead-code due to incorrect nesting.

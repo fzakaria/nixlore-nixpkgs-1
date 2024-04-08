@@ -1,53 +1,74 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/matrix-synapse: don't use `services.postgresql.initialScript` in setup example
-Date: Mon, 08 Apr 2024 14:25:41 +0000
-Message-ID: <302586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/matrix-synapse: don't use `services.postgresql.initialScript` in setup example
+Date: Mon, 08 Apr 2024 14:25:42 +0000
+Message-ID: <302586.patch.a3d3cdf5d9fc@nixpkgs.nixlore.dev>
+In-Reply-To: <302586@nixpkgs.nixlore.dev>
+References: <302586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302586/commits/a3d3cdf5d9fcfc086f7f83c4e9a4833f0e24e111
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 Closes #285688
 
-This is misleading because `initialScript` will only be executed at the *very first* run of postgresql. I.e. when deploying synapse to a server with an existing postgresql, this won't work.
+This is misleading because `initialScript` will only be executed at the
+*very first* run of postgresql. I.e. when deploying synapse to a server
+with an existing postgresql, this won't work.
 
-We don't have a good way of automatically provisioning databases _declaratively_, so for now just explain what needs to be done here and leave it to the user how to include this into their deployment.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We don't have a good way of automatically provisioning databases
+_declaratively_, so for now just explain what needs to be done here and
+leave it to the user how to include this into their deployment.
 ---
+ nixos/modules/services/matrix/synapse.md | 29 +++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302586
-base-commit: e329e2ed05c26fdb0a03169bf3cffef029d2eaa3
+diff --git a/nixos/modules/services/matrix/synapse.md b/nixos/modules/services/matrix/synapse.md
+index 7f6587ce09df..0ce13550d5b2 100644
+--- a/nixos/modules/services/matrix/synapse.md
++++ b/nixos/modules/services/matrix/synapse.md
+@@ -18,7 +18,27 @@ around Matrix.
+ 
+ [Synapse](https://github.com/element-hq/synapse) is
+ the reference homeserver implementation of Matrix from the core development
+-team at matrix.org. The following configuration example will set up a
++team at matrix.org.
++
++Before deploying synapse server, a postgresql database must be set up.
++For that, please make sure that postgresql is running and the following
++SQL statements to create a user & database called `matrix-synapse` were
++executed before synapse starts up:
++
++```sql
++CREATE ROLE "matrix-synapse";
++CREATE DATABASE "matrix-synapse" WITH OWNER "matrix-synapse"
++  TEMPLATE template0
++  LC_COLLATE = "C"
++  LC_CTYPE = "C";
++```
++
++Usually, it's sufficient to do this once manually before
++continuing with the installation.
++
++Please make sure to set a different password.
++
++The following configuration example will set up a
+ synapse server for the `example.org` domain, served from
+ the host `myhostname.example.org`. For more information,
+ please refer to the
+@@ -41,13 +61,6 @@ in {
+   networking.firewall.allowedTCPPorts = [ 80 443 ];
+ 
+   services.postgresql.enable = true;
+-  services.postgresql.initialScript = pkgs.writeText "synapse-init.sql" ''
+-    CREATE ROLE "matrix-synapse" WITH LOGIN PASSWORD 'synapse';
+-    CREATE DATABASE "matrix-synapse" WITH OWNER "matrix-synapse"
+-      TEMPLATE template0
+-      LC_COLLATE = "C"
+-      LC_CTYPE = "C";
+-  '';
+ 
+   services.nginx = {
+     enable = true;

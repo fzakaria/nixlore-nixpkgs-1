@@ -1,21 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: support using system fonts in Steam interface
-Date: Mon, 08 Apr 2024 16:53:27 +0000
-Message-ID: <302591.c2043229078@nixpkgs.nixlore.dev>
-In-Reply-To: <302591@nixpkgs.nixlore.dev>
-References: <302591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srs: init at 5.0-r2
+Date: Mon, 08 Apr 2024 16:55:18 +0000
+Message-ID: <302611.c2043232380@nixpkgs.nixlore.dev>
+In-Reply-To: <302611@nixpkgs.nixlore.dev>
+References: <302611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302591#issuecomment-2043229078
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302611#issuecomment-2043232380
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also it seems that it is not completely impossible to load Chinese fonts. Some Chinese users reported that they were once able to load the system's Chinese fonts correctly, although some games were still missing fonts. But after recent update it's broken again. This problem may be caused by steam incompatible with variable fonts.
+Result of `nixpkgs-review pr 302611` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The workaround they mentioned earlier is consistent with the changes you made in this PR: adding (non-variable) Chinese fonts to extraPackages.
+  1 package built:
 
-I don't currently have steam installed on my computer, so I'm sorry I can't help you.
-
-CC @A1ca7raz @ocfox @yilozt @oxalica @LostAttractor for reporting font problems in NixOS Chinese group.
+- srs

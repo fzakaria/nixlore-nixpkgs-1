@@ -1,28 +1,36 @@
-From: "Hrishikesh Barman" <oss@geekodour.org>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] fixup! goose: update test skip list with newer tests
-Date: Mon, 08 Apr 2024 02:47:20 +0000
-Message-ID: <302481.patch.43487d0f4b75@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] firefox-unwrapped: 124.0.2 -> 125.0
+Date: Mon, 08 Apr 2024 02:47:21 +0000
+Message-ID: <302481.patch.789f7bb88151@nixpkgs.nixlore.dev>
 In-Reply-To: <302481@nixpkgs.nixlore.dev>
 References: <302481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302481/commits/43487d0f4b75e94fdb7a6da6083d4a7fc2655c53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302481/commits/789f7bb881514e28597fea17a219628b250928ca
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.mozilla.org/en-US/firefox/125.0/releasenotes/
 ---
- pkgs/tools/misc/goose/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/goose/default.nix b/pkgs/tools/misc/goose/default.nix
-index 4113e539dc1e..aec189dc528c 100644
---- a/pkgs/tools/misc/goose/default.nix
-+++ b/pkgs/tools/misc/goose/default.nix
-@@ -48,5 +48,3 @@ buildGoModule rec {
-     mainProgram = "goose";
-   };
- }
--
--
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 98a4f48085e9..5923a42fbd9b 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "124.0.2";
++    version = "125.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "8cf340de6e34812f8ae3363265859a263330af770d981c3dd1ca1e7e0cfe513604d3e68184d4aa1446569aefbdf359d561fbc200faf19a5ed020a1709d9ef10e";
++      sha512 = "c520070e5a8872f3df4f5e35b9a605eef95f61254f6242040f02b2b68d6c8eef993885a18144353326a7488ac27115fa4ad2ef5615885e5155ab3f8194a61977";
+     };
+ 
+     extraPatches = [

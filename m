@@ -1,53 +1,66 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.local_luftdaten: init at 2.3.1
-Date: Mon, 08 Apr 2024 18:56:52 +0000
-Message-ID: <302639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.local_luftdaten: init at 2.3.1
+Date: Mon, 08 Apr 2024 18:56:53 +0000
+Message-ID: <302639.patch.882998059247@nixpkgs.nixlore.dev>
+In-Reply-To: <302639@nixpkgs.nixlore.dev>
+References: <302639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302639/commits/88299805924758ab57a999d4a58a6f45f8005f06
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Custom component for Home Assistant that integrates your (own) local Luftdaten sensor (air quality/particle sensor) without using the cloud.
-
-![image](https://github.com/NixOS/nixpkgs/assets/131599/f9e86dff-60af-4223-9f1a-fa0de3da2f0a)
-
-works for me.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Custom component for Home Assistant that integrates your (own) local
+Luftdaten sensor (air quality/particle sensor) without using the cloud.
 ---
+ .../custom-components/default.nix             |  2 ++
+ .../local_luftdaten/default.nix               | 25 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/local_luftdaten/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302639
-base-commit: 2f8b02e883d104a3ffe609a8627e4e3d56174c2b
+diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
+index a0946898b28d..aba723d24bc4 100644
+--- a/pkgs/servers/home-assistant/custom-components/default.nix
++++ b/pkgs/servers/home-assistant/custom-components/default.nix
+@@ -20,6 +20,8 @@
+ 
+   homematicip_local = callPackage ./homematicip_local { };
+ 
++  local_luftdaten = callPackage ./local_luftdaten { };
++
+   localtuya = callPackage ./localtuya {};
+ 
+   midea-air-appliances-lan = callPackage ./midea-air-appliances-lan {};
+diff --git a/pkgs/servers/home-assistant/custom-components/local_luftdaten/default.nix b/pkgs/servers/home-assistant/custom-components/local_luftdaten/default.nix
+new file mode 100644
+index 000000000000..10a75e14ab70
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/local_luftdaten/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildHomeAssistantComponent
++, fetchFromGitHub
++}:
++
++buildHomeAssistantComponent rec {
++  owner = "lichtteil";
++  domain = "local_luftdaten";
++  version = "2.3.1";
++
++  src = fetchFromGitHub {
++    owner = "lichtteil";
++    repo = "local_luftdaten";
++    rev = version;
++    hash = "sha256-68clZgS7Qo62srcZWD3Un9BnNSwQUBr4Z5oBMTC9m8o=";
++  };
++
++  meta = with lib; {
++    changelog = "https://github.com/lichtteil/local_luftdaten/releases/tag/${version}";
++    description = "Custom component for Home Assistant that integrates your (own) local Luftdaten sensor (air quality/particle sensor) without using the cloud";
++    homepage = "https://github.com/lichtteil/local_luftdaten";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}

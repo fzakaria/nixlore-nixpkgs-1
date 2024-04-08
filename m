@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xed: 2022.08.11 -> 2024.02.22
-Date: Sun, 07 Apr 2024 23:19:16 +0000
-Message-ID: <298840.c2041641556@nixpkgs.nixlore.dev>
-In-Reply-To: <298840@nixpkgs.nixlore.dev>
-References: <298840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-pillow: 10.2.0.20240311 -> 10.2.0.20240331
+Date: Mon, 08 Apr 2024 00:00:26 +0000
+Message-ID: <298585.merged.1712534426@nixpkgs.nixlore.dev>
+In-Reply-To: <298585@nixpkgs.nixlore.dev>
+References: <298585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298840#issuecomment-2041641556
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298585
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should `meta.broken` be expanded to include aarch64-darwin? Or should perhaps meta.platforms more strict?
+Merged into master as fcea707ef05100126d1f69aaa571714878d22895.

@@ -1,17 +1,18 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svdtools: 0.3.11 -> 0.3.14
-Date: Mon, 08 Apr 2024 13:57:10 +0000
-Message-ID: <301934.r1986534023@nixpkgs.nixlore.dev>
-In-Reply-To: <301934@nixpkgs.nixlore.dev>
-References: <301934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spectral-language-server: init at 1.0.8
+Date: Mon, 08 Apr 2024 14:04:03 +0000
+Message-ID: <301730.r1985912415@nixpkgs.nixlore.dev>
+In-Reply-To: <301730@nixpkgs.nixlore.dev>
+References: <301730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301934#pullrequestreview-1986534023
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301730#pullrequestreview-1985912415
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Thanks for your contribution!
+ I left some comments, could you take a look at them?

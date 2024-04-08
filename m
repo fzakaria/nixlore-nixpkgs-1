@@ -1,34 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv.darwin: bootstrap darwin using updated tools (resurrected)
-Date: Mon, 08 Apr 2024 12:01:02 +0000
-Message-ID: <302387.c2042564258@nixpkgs.nixlore.dev>
-In-Reply-To: <302387@nixpkgs.nixlore.dev>
-References: <302387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/stdenv: document prefixKey more precisely
+Date: Mon, 08 Apr 2024 12:04:35 +0000
+Message-ID: <302535.rc1555705945@nixpkgs.nixlore.dev>
+In-Reply-To: <302535.patch.7b2fede7ae54@nixpkgs.nixlore.dev>
+References: <302535@nixpkgs.nixlore.dev> <302535.patch.7b2fede7ae54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302387#issuecomment-2042564258
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302535#discussion_r1555705945
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @lovesegfault for tools update (thanks!): info here https://github.com/NixOS/nixpkgs/pull/302387#issuecomment-2041524685
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -797,15 +797,15 @@ A shell array containing additional arguments passed to the configure script. Yo
+>  
+>  ##### `dontAddPrefix` {#var-stdenv-dontAddPrefix}
+>  
+> -By default, the flag `--prefix=$prefix` is added to the configure flags. If this is undesirable, set this variable to true.
+> +By default, the flag set by a combination of [`prefixKey`](#var-stdenv-prefixKey) and [`prefix`](#var-stdenv-prefix) is added to the configure flags. If this is undesirable, set this variable to true.
 
-no xz backdoors in this round:
-
+```suggestion
+By default, `./configure` is passed the concatenation of [`prefixKey`](#var-stdenv-prefixKey) and [`prefix`](#var-stdenv-prefix) on the command line. Disable this by setting `dontAddPrefix` to `true`.
 ```
-$ git checkout d03a4482228d4d6dbd2d4b425b6dfcd49ebe765f
-HEAD is now at d03a4482228d
 
-$ nix-build -A freshBootstrapTools.bootstrapFiles
-/nix/store/38ivab6cy7awrz8ni7csm78wyyvzly7f-unpack
-$ /nix/store/38ivab6cy7awrz8ni7csm78wyyvzly7f-unpack/bin/xz --version
-xz (XZ Utils) 5.4.6
-liblzma 5.4.6
-
-$ nix-build -A freshBootstrapTools.bootstrapFiles --argstr system x86_64-darwin
-/nix/store/xy5swsli302v0c0qzwfbh31y24dbjpkw-unpack
-$ /nix/store/xy5swsli302v0c0qzwfbh31y24dbjpkw-unpack/bin/xz --version
-xz (XZ Utils) 5.4.6
-liblzma 5.4.6
-```
+Otherwise it's not clear what that "combination" is.

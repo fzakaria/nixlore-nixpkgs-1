@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix venv creation in Python environments
-Date: Sun, 07 Apr 2024 16:27:21 +0000
-Message-ID: <297628.rc1555006082@nixpkgs.nixlore.dev>
-In-Reply-To: <297628.rc1555005523@nixpkgs.nixlore.dev>
-References: <297628@nixpkgs.nixlore.dev> <297628.rc1555005523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-dash-n-grab: 0.5.2 -> 0.6.0
+Date: Mon, 08 Apr 2024 00:24:08 +0000
+Message-ID: <297872.merged.1712535848@nixpkgs.nixlore.dev>
+In-Reply-To: <297872@nixpkgs.nixlore.dev>
+References: <297872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297628#discussion_r1555006082
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297872
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-> @@ -35,14 +35,22 @@ let
-> [...]
->            for prg in *; do
->              if [ -f "$prg" ]; then
->                rm -f "$out/bin/$prg"
->                if [ -x "$prg" ]; then
-> -                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPREFIX "$out" --set NIX_PYTHONEXECUTABLE ${pythonExecutable} --set NIX_PYTHONPATH ${pythonPath} ${lib.optionalString (!permitUserSite) ''--set PYTHONNOUSERSITE "true"''} ${lib.concatStringsSep " " makeWrapperArgs}
-> +                if [ -f ".$prg-wrapped" ]; then
-> +                  echo "#!${pythonExecutable}" > "$out/bin/$prg"
-> +                  sed -e '1d' -e '3d' ".$prg-wrapped" >> "$out/bin/$prg"
-
-revert in #302385
+Merged into master as 182ee4fb372d9928b3de477569fd2f1e8d41dd9c.

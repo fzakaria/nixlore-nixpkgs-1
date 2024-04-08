@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_vercel-pkg_33.6.1_=E2=86=92_33.7.0?=
-Date: Mon, 08 Apr 2024 14:10:06 +0000
-Message-ID: <302547.c2042860594@nixpkgs.nixlore.dev>
-In-Reply-To: <302547@nixpkgs.nixlore.dev>
-References: <302547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.mkdocstrings: 0.24.2 -> 0.24.3
+Date: Mon, 08 Apr 2024 14:10:53 +0000
+Message-ID: <302537.r1986569750@nixpkgs.nixlore.dev>
+In-Reply-To: <302537@nixpkgs.nixlore.dev>
+References: <302537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302547#issuecomment-2042860594
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302537#pullrequestreview-1986569750
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't find a maintainer.
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/6dc6e56ed4781661407e0536ae385cc2919049ca/pkgs/by-name/ve/vercel-pkg/package.nix#L73
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

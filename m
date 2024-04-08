@@ -1,12 +1,12 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
-Date: Mon, 08 Apr 2024 16:44:47 +0000
-Message-ID: <301845.rc1556138777@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 16:44:48 +0000
+Message-ID: <301845.rc1556138791@nixpkgs.nixlore.dev>
 In-Reply-To: <301845.patch.b0fbe664b2c9@nixpkgs.nixlore.dev>
 References: <301845@nixpkgs.nixlore.dev> <301845.patch.b0fbe664b2c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845#discussion_r1556138777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845#discussion_r1556138791
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix b/pkgs/by-name/th/thcrap-steam-proton-wrapper/package.nix
 > @@ -0,0 +1,47 @@
 > [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  makeWrapper,
-> +  bash,
-> +  subversion,
-> +  gnome,
-> +}:
-> +stdenv.mkDerivation {
+> +  src = fetchFromGitHub {
+> +    owner = "tactikauan";
+> +    repo = "thcrap-steam-proton-wrapper";
+> +    rev = "2b636c3f5f1ce1b9b41f731aa9397aa68d2ce66b";
+> +    sha256 = "sha256-J2O8F75NMdsxSaNVr8zLf+vLEJE6CHqWQIIscuuJZ3o=";
+> +  };
+> +
+> +  buildInputs = [subversion];
 
 ```suggestion
-{ lib
-, stdenv
-, fetchFromGitHub
-, makeWrapper
-, bash
-, subversion
-, gnome
-}:
-
-stdenv.mkDerivation {
+  buildInputs = [ subversion ];
 ```

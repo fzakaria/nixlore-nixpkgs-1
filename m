@@ -1,26 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.rasterio: don't propagate setuptools
-Date: Mon, 08 Apr 2024 10:35:16 +0000
-Message-ID: <302154.c2042408394@nixpkgs.nixlore.dev>
-In-Reply-To: <302154@nixpkgs.nixlore.dev>
-References: <302154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon-rs: 0.6.1 -> 0.6.2
+Date: Mon, 08 Apr 2024 10:44:08 +0000
+Message-ID: <302514.r1986061584@nixpkgs.nixlore.dev>
+In-Reply-To: <302514@nixpkgs.nixlore.dev>
+References: <302514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302154#issuecomment-2042408394
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302514#pullrequestreview-1986061584
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302154` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
-
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "krovuxdev" <krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] insync-nautilus: init at 3.8.7.50516
-Date: Mon, 08 Apr 2024 19:21:29 +0000
-Message-ID: <302422.c2043492996@nixpkgs.nixlore.dev>
-In-Reply-To: <302422@nixpkgs.nixlore.dev>
-References: <302422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sss_code: init at 0.2.0
+Date: Mon, 08 Apr 2024 19:26:39 +0000
+Message-ID: <302495.c2043499299@nixpkgs.nixlore.dev>
+In-Reply-To: <302495@nixpkgs.nixlore.dev>
+References: <302495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302422#issuecomment-2043492996
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302495#issuecomment-2043499299
+X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Just to be clear, is it about the "insync-nautilus: init at x.y.z" ?
-> 
-> Exactly, both PR and commit title should be `insync-nautilus: init at 3.8.7.50516`. Thanks a lot!
+> The maintainer addition commit message is specified in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.
 
-done
+Ok, thank you, and now please, review my commits to see if they are correct

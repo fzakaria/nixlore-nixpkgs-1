@@ -1,15 +1,15 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devcontainer: init at 0.58.0
-Date: Mon, 08 Apr 2024 22:30:37 +0000
-Message-ID: <301313.c2043746557@nixpkgs.nixlore.dev>
-In-Reply-To: <301313@nixpkgs.nixlore.dev>
-References: <301313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: make getOutput work again
+Date: Mon, 08 Apr 2024 22:36:52 +0000
+Message-ID: <301180.c2043753508@nixpkgs.nixlore.dev>
+In-Reply-To: <301180@nixpkgs.nixlore.dev>
+References: <301180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301313#issuecomment-2043746557
-X-GitHub-Login: Rucadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301180#issuecomment-2043753508
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@WolfangAukang could you approve the PR if it is ok for you?
+@ConnorBaker I just found `magma` failing to compile as well, complaining about missing `nvcc` when `cudaSupport = true`.

@@ -1,49 +1,58 @@
-From: "somasis" <somasis@users.noreply.github.com>
+From: "Kylie McClain" <kylie@somas.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nasin-nanpa: 2.5.1 -> 3.1.0
-Date: Mon, 08 Apr 2024 18:26:58 +0000
-Message-ID: <302633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nasin-nanpa: 2.5.1 -> 3.1.0
+Date: Mon, 08 Apr 2024 18:26:59 +0000
+Message-ID: <302633.patch.375b4e2f8e7f@nixpkgs.nixlore.dev>
+In-Reply-To: <302633@nixpkgs.nixlore.dev>
+References: <302633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302633/commits/375b4e2f8e7ff216bf3d613ea74ff7f426b4bffe
 X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ETBCOR/nasin-nanpa/releases/tag/n3.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/nasin-nanpa/default.nix | 23 ++++++-----------------
+ 1 file changed, 6 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302633
-base-commit: cbfbeb308c2147a7d88edb6b5dc2db16d2994a06
+diff --git a/pkgs/data/fonts/nasin-nanpa/default.nix b/pkgs/data/fonts/nasin-nanpa/default.nix
+index cd05c667a248..339c89dd9b0b 100644
+--- a/pkgs/data/fonts/nasin-nanpa/default.nix
++++ b/pkgs/data/fonts/nasin-nanpa/default.nix
+@@ -2,29 +2,18 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "nasin-nanpa";
+-  version = "2.5.1";
++  version = "3.1.0";
+ 
+-  srcs = [
+-    (fetchurl {
+-      name = "nasin-nanpa.otf";
+-      url = "https://github.com/ETBCOR/nasin-nanpa/releases/download/n${version}/nasin-nanpa-${version}.otf";
+-      hash = "sha256-++uOrqFzQ6CB/OPEmBivpjMfAtFk3PSsCNpFBjOtGEg=";
+-    })
+-    (fetchurl {
+-      name = "nasin-nanpa-lasina-kin.otf";
+-      url = "https://github.com/ETBCOR/nasin-nanpa/releases/download/n${version}/nasin-nanpa-${version}-lasina-kin.otf";
+-      hash = "sha256-4WIX74y2O4NaKi/JQrgTbOxlKDQKJ/F9wkQuoOdWuTI=";
+-    })
+-  ];
++  src = fetchurl {
++    url = "https://github.com/ETBCOR/nasin-nanpa/releases/download/n${version}/nasin-nanpa-${version}.otf";
++    hash = "sha256-remTvvOt7kpvTdq9H8tFI2yU+BtqePXlDDLQv/jtETU=";
++  };
+ 
+   dontUnpack = true;
+ 
+   installPhase = ''
+     mkdir -p $out/share/fonts/opentype
+-    for src in $srcs; do
+-        file=$(stripHash $src)
+-        cp $src $out/share/fonts/opentype/$file
+-    done
++    cp $src $out/share/fonts/opentype/nasin-nanpa.otf
+   '';
+ 
+   meta = with lib; {

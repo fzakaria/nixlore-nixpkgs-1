@@ -1,69 +1,68 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Hrishikesh Barman" <oss@geekodour.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] qt: convert warnings to throw
-Date: Mon, 08 Apr 2024 02:47:18 +0000
-Message-ID: <302481.patch.57834828340e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] goose: update test skip list with newer tests
+Date: Mon, 08 Apr 2024 02:47:19 +0000
+Message-ID: <302481.patch.9ba7ce51e223@nixpkgs.nixlore.dev>
 In-Reply-To: <302481@nixpkgs.nixlore.dev>
 References: <302481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302481/commits/57834828340ec803c2ba5ee15461b2548270f41b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302481/commits/9ba7ce51e223433f265b1673fd308838c7bfe93d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/default.nix | 6 ++----
- pkgs/top-level/qt5-packages.nix             | 6 ++----
- pkgs/top-level/qt6-packages.nix             | 6 ++----
- 3 files changed, 6 insertions(+), 12 deletions(-)
+fixes #302629
 
-diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index 96741ee8ae67..6604596fe468 100644
---- a/pkgs/development/libraries/qt-6/default.nix
-+++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -203,10 +203,8 @@ let
-           } ./hooks/qmake-hook.sh)
-         { };
-     } // lib.optionalAttrs config.allowAliases {
--      # Convert to a throw on 03-01-2023 and backport the change.
--      # Warnings show up in various cli tool outputs, throws do not.
--      # Remove completely before 24.05
--      overrideScope' = lib.warnIf (lib.isInOldestRelease 2311) "qt6 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
-+      # Remove completely before 24.11
-+      overrideScope' = builtins.throw "qt6 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\".";
-     };
+After updating from `3.15.0 -> 3.19.2` build for `goose` was failing.
+This was due to the tests failing esp on integration tests which
+required the docker darmon to be running.
+
+Tests with similar nature were already skipped, but on the upgraded
+version newer integration tests were added. This change adds these
+changes to the test skip list aswell.
+
+Skip following tests which require a docker daemon to be running
+- TestLockModeAdvisorySession
+- TestDialectStore
+- TestGoMigrationStats
+- TestPostgresSessionLocker
+
+Links:
+- Commit adding the new integration tests: https://github.com/pressly/goose/commit/b2c483ada4b3450f4b95396455aaae33c42d2b78
+---
+ pkgs/tools/misc/goose/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/goose/default.nix b/pkgs/tools/misc/goose/default.nix
+index b80efbaccd39..4113e539dc1e 100644
+--- a/pkgs/tools/misc/goose/default.nix
++++ b/pkgs/tools/misc/goose/default.nix
+@@ -18,7 +18,7 @@ buildGoModule rec {
+   proxyVendor = true;
+   vendorHash = "sha256-aoBxReKRk7dkFR/fJ5uHDZrJRGutLTU2BhDWCTBN2BA=";
  
-   baseScope = makeScopeWithSplicing' {
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index 791df02b6998..331c97d5a4d3 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -293,9 +293,7 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
+-  # end-to-end tests require a docker daemon
++  # skipping: end-to-end tests require a docker daemon
+   postPatch = ''
+     rm -r tests/e2e
+     rm -r tests/gomigrations
+@@ -32,8 +32,10 @@ buildGoModule rec {
+   ];
  
-   yuview = callPackage ../applications/video/yuview { };
- }) // lib.optionalAttrs pkgs.config.allowAliases {
--  # Convert to a throw on 01-01-2023.
--  # Warnings show up in various cli tool outputs, throws do not.
--  # Remove completely before 24.05
--  overrideScope' = lib.warn "libsForQt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
-+  # Remove completely before 24.11
-+  overrideScope' = builtins.throw "libsForQt5 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\".";
- }));
+   checkFlags = [
+-    # these also require a docker daemon
+-    "-skip=TestClickUpDown|TestClickHouseFirstThree"
++    # NOTE:
++    # - skipping: these also require a docker daemon
++    # - these are for go tests that live outside of the /tests directory
++    "-skip=TestClickUpDown|TestClickHouseFirstThree|TestLockModeAdvisorySession|TestDialectStore|TestGoMigrationStats|TestPostgresSessionLocker"
+   ];
+ 
+   doCheck = !stdenv.isDarwin;
+@@ -46,3 +48,5 @@ buildGoModule rec {
+     mainProgram = "goose";
+   };
  }
-diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index eb04beaef279..aab679783224 100644
---- a/pkgs/top-level/qt6-packages.nix
-+++ b/pkgs/top-level/qt6-packages.nix
-@@ -115,9 +115,7 @@ makeScopeWithSplicing' {
-   wayqt = callPackage ../development/libraries/wayqt { };
- 
-   } // lib.optionalAttrs pkgs.config.allowAliases {
--    # Convert to a throw on 01-01-2023.
--    # Warnings show up in various cli tool outputs, throws do not.
--    # Remove completely before 24.05
--    overrideScope' = lib.warn "qt6Packages now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
-+    # Remove completely before 24.11
-+    overrideScope' = builtins.throw "qt6Packages now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\".";
-   });
- }
++
++

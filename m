@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] signalbackup-tools: 20240328-1 -> 20240406
-Date: Mon, 08 Apr 2024 05:59:43 +0000
-Message-ID: <302500.patch.b60754f02f52@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] moar: 1.23.9 -> 1.23.10
+Date: Mon, 08 Apr 2024 05:59:44 +0000
+Message-ID: <302500.patch.8ec55befcfc1@nixpkgs.nixlore.dev>
 In-Reply-To: <302500@nixpkgs.nixlore.dev>
 References: <302500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/b60754f02f52dd33ed5ff7e1f4c75d9916bef996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/8ec55befcfc1bc969e56fc829eb51c3a0fea8d46
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
+ pkgs/tools/misc/moar/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 7af592f0a8a1..42f979df17e1 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
+index 85eefe9f36eb..d8972a89912e 100644
+--- a/pkgs/tools/misc/moar/default.nix
++++ b/pkgs/tools/misc/moar/default.nix
 @@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20240328-1";
-+  version = "20240406";
+ buildGoModule rec {
+   pname = "moar";
+-  version = "1.23.9";
++  version = "1.23.10";
  
    src = fetchFromGitHub {
-     owner = "bepaald";
+     owner = "walles";
      repo = pname;
-     rev = version;
--    hash = "sha256-oEwWbTs8Orpo+qRCKVvkeJYEob8O/qkKmv/iA5JUpfQ=";
-+    hash = "sha256-Yc6QlEtN73zy3onckxC80QOmSrW5MPn4+rnWE7WEPug=";
+     rev = "v${version}";
+-    hash = "sha256-qpbsNHIWiYTa5kt0GTybnWiSnUdPYIeFYsWXinYjtQA=";
++    hash = "sha256-ue/ZcIIJJAxUMhsEA3FtrkE5mgtiY626b+GmX62Q8dM=";
    };
  
-   postPatch = ''
+   vendorHash = "sha256-1u/2OlMX2FuZaxWnpU4n5r/4xKe+rK++GoCJiSq/BdE=";

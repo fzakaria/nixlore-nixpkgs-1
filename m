@@ -1,55 +1,66 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] offat: format with nixfmt
-Date: Mon, 08 Apr 2024 11:43:55 +0000
-Message-ID: <302549.patch.24115d03314b@nixpkgs.nixlore.dev>
-In-Reply-To: <302549@nixpkgs.nixlore.dev>
-References: <302549@nixpkgs.nixlore.dev>
+Subject: gitnuro: missing libGL at runtime
+Date: Mon, 08 Apr 2024 11:44:19 +0000
+Message-ID: <302550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302549/commits/24115d03314b2545e081bf8412df7203321fadee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302550
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/of/offat/package.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+### Describe the bug
+Gitnuro crashes immediately with a missing libGL error at runtime.
 
-diff --git a/pkgs/by-name/of/offat/package.nix b/pkgs/by-name/of/offat/package.nix
-index b74095834b61..145ab32a1bbf 100644
---- a/pkgs/by-name/of/offat/package.nix
-+++ b/pkgs/by-name/of/offat/package.nix
-@@ -1,6 +1,7 @@
--{ lib
--, fetchFromGitHub
--, python3
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -17,9 +18,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   sourceRoot = "${src.name}/src";
- 
--  build-system = with python3.pkgs; [
--    poetry-core
--  ];
-+  build-system = with python3.pkgs; [ poetry-core ];
- 
-   dependencies = with python3.pkgs; [
-     aiohttp
-@@ -45,9 +44,7 @@ python3.pkgs.buildPythonApplication rec {
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "offat"
--  ];
-+  pythonImportsCheck = [ "offat" ];
- 
-   meta = with lib; {
-     description = "Tool to test APIs for prevalent vulnerabilities";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix run nixpkgs#gitnuro`
+
+```
+After reading prefs, got 3 tabs
+TabViewModel - Trying to open repository /home/phillip/Dokumente/Git/KeyToXml
+TabViewModel - Trying to open repository /home/phillip/Dokumente/Git/compix
+TabViewModel - Trying to open repository /home/phillip/Dokumente/Git/NixOps
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Exception in thread "main" java.lang.UnsatisfiedLinkError: /home/phillip/.skiko/f45c402aa4e9af92056695052a7d660cade0c952f4f82227886405caa27ebdf4/libskiko-linux-x64.so: libGL.so.1: cannot open shared object file: No such file or directory
+```
+(and a long java trace to follow)
+
+### Expected behavior
+LibGL should be found and gitnuro should not crash
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Still works in NixOS 23.05
+
+### Notify maintainers
+@zendo
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.78, NixOS, 23.11 (Tapir), 23.11.20240311.ddcd759`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(phillip): `"nixpkgs"`
+ - nixpkgs: `/home/phillip/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302550

@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] johnny-reborn-engine: 0.34 -> 0.45
-Date: Mon, 08 Apr 2024 05:59:57 +0000
-Message-ID: <302500.patch.92efa5ab5992@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] rabbit: 1.0.1 -> 1.0.2
+Date: Mon, 08 Apr 2024 05:59:58 +0000
+Message-ID: <302500.patch.2f3595f76591@nixpkgs.nixlore.dev>
 In-Reply-To: <302500@nixpkgs.nixlore.dev>
 References: <302500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/92efa5ab5992f1b799fe25a733a54e6e153c3395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/2f3595f7659192d93eeada43ba146efec8431c48
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/johnny-reborn/default.nix | 4 ++--
+ pkgs/by-name/ra/rabbit/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/johnny-reborn/default.nix b/pkgs/applications/misc/johnny-reborn/default.nix
-index c2329e2c26f2..db8eec95f2b1 100644
---- a/pkgs/applications/misc/johnny-reborn/default.nix
-+++ b/pkgs/applications/misc/johnny-reborn/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/ra/rabbit/package.nix b/pkgs/by-name/ra/rabbit/package.nix
+index 1ae11cb48371..60923f6bbc01 100644
+--- a/pkgs/by-name/ra/rabbit/package.nix
++++ b/pkgs/by-name/ra/rabbit/package.nix
+@@ -5,14 +5,14 @@
  
- stdenv.mkDerivation rec {
-   pname = "johnny-reborn-engine";
--  version = "0.34";
-+  version = "0.45";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "rabbit";
+-  version = "1.0.1";
++  version = "1.0.2";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "xesf";
-     repo = "jc_reborn";
-     rev = "v${version}";
--    hash = "sha256-JXaYSHpow7Pzy+ATEinET9ffvPIkOmlylnerZJnMUjY=";
-+    hash = "sha256-PDh2RKdvm4LkDKi963CB5RiraWcS3FED6ug8T1J65GM=";
+     owner = "natarajan-chidambaram";
+     repo = "RABBIT";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-E4eUnkKn73MqBFHACdRVFjyUbee+ZJvhP+UYnvHTGdc=";
++    hash = "sha256-5ItoWjPpAbQFM6+B+1CvZe5r5rZXQ8pWj7gRIKGX8ZA=";
    };
  
-   buildInputs = [ SDL2 ];
+   pythonRelaxDeps = true;

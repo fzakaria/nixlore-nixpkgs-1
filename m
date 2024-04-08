@@ -1,20 +1,27 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtorch-bin: 2.0.0 -> 2.2.2
-Date: Mon, 08 Apr 2024 08:32:05 +0000
-Message-ID: <302427.c2042170639@nixpkgs.nixlore.dev>
-In-Reply-To: <302427@nixpkgs.nixlore.dev>
-References: <302427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.2.3-unstable-2024-02-11 -> 1.2.3-2
+Date: Mon, 08 Apr 2024 08:34:07 +0000
+Message-ID: <302519.rc1555438824@nixpkgs.nixlore.dev>
+In-Reply-To: <302519.rc1555421227@nixpkgs.nixlore.dev>
+References: <302519@nixpkgs.nixlore.dev> <302519.rc1555421227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302427#issuecomment-2042170639
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302519#discussion_r1555438824
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [](https://github.com/Mic92/nixpkgs-review)
-> 1 package failed to build:
-> 
->     * ocamlPackages.torch
+> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+> @@ -41,30 +41,29 @@
+> [...]
+>    };
+>  
+>    strictDeps = true;
+>  
+>    # Configure the Flutter/Dart build
+>    sourceRoot = "${src.name}/flutter";
+> -  # curl https://raw.githubusercontent.com/rustdesk/rustdesk/16db977fd81e14af62ec5ac7760a7661a5c24be8/flutter/pubspec.lock | yq
+> +  # curl https://raw.githubusercontent.com/rustdesk/rustdesk/1.2.3-1/flutter/pubspec.lock | yq
 
-Hm, not sure wahat to do about the ocaml package. @bcdarwin could you take a look?
+Thanks :)

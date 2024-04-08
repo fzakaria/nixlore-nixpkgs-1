@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conmon-rs: 0.6.1 -> 0.6.2
-Date: Mon, 08 Apr 2024 21:56:17 +0000
-Message-ID: <302514.merged.1712613377@nixpkgs.nixlore.dev>
-In-Reply-To: <302514@nixpkgs.nixlore.dev>
-References: <302514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden.webvault: 2024.3.0 -> 2024.3.1
+Date: Mon, 08 Apr 2024 22:06:07 +0000
+Message-ID: <302389.c2043719430@nixpkgs.nixlore.dev>
+In-Reply-To: <302389@nixpkgs.nixlore.dev>
+References: <302389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302514
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302389#issuecomment-2043719430
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df9cbff98f8e624172ee601a6fd8e3b0d1800d02.
+When directly visiting the registration page, the page title is not updated anymore. I am not to much bothered with that and just changed the test.

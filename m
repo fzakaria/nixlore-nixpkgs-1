@@ -1,38 +1,27 @@
-From: "Aidan Gauland" <aidalgol@fastmail.net>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroic: 2.14.0 -> 2.14.1
-Date: Mon, 08 Apr 2024 05:08:13 +0000
-Message-ID: <302493.patch.f601f6b835ff@nixpkgs.nixlore.dev>
-In-Reply-To: <302493@nixpkgs.nixlore.dev>
-References: <302493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
+Date: Mon, 08 Apr 2024 05:09:24 +0000
+Message-ID: <302488.rc1555229688@nixpkgs.nixlore.dev>
+In-Reply-To: <302488.r1985451410@nixpkgs.nixlore.dev>
+References: <302488@nixpkgs.nixlore.dev> <302488.r1985451410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302493/commits/f601f6b835ff67b95fd34b02163cf4df3b2f86ce
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#discussion_r1555229688
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/heroic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/kc/kcl/package.nix b/pkgs/by-name/kc/kcl/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +  subPackages = [ "cmd/kcl" ];
+> +
+> +  meta = with lib; {
+> +    description = "The KCL Command Line Interface (CLI";
+> +    homepage = "https://github.com/kcl-lang/cli";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ ];
 
-diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
-index c48c4aa452c5..cf85c5ddc5ee 100644
---- a/pkgs/games/heroic/default.nix
-+++ b/pkgs/games/heroic/default.nix
-@@ -17,13 +17,13 @@
- let appName = "heroic";
- in stdenv.mkDerivation rec {
-   pname = "heroic-unwrapped";
--  version = "2.14.0";
-+  version = "2.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "Heroic-Games-Launcher";
-     repo = "HeroicGamesLauncher";
-     rev = "v${version}";
--    hash = "sha256-EARNmvzOOE/AAQKqiXZhhCf2A/j9Cn2BRV9Yc0ezKfE=";
-+    hash = "sha256-AnyltqNP+XyVzgCobM3g6DIXntD3spKecYtCRx+8oic=";
-   };
- 
-   offlineCache = fetchYarnDeps {
+Consider [adding yourself as a maintainer](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md). Otherwise, lgtm.

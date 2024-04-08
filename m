@@ -1,43 +1,17 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos-lsp: 0.1.16 -> 0.1.17
-Date: Mon, 08 Apr 2024 12:09:56 +0000
-Message-ID: <302554.patch.f3d439a25791@nixpkgs.nixlore.dev>
-In-Reply-To: <302554@nixpkgs.nixlore.dev>
-References: <302554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "Unwrap python scripts when building an environment"
+Date: Mon, 08 Apr 2024 12:13:03 +0000
+Message-ID: <302385.c2042588150@nixpkgs.nixlore.dev>
+In-Reply-To: <302385@nixpkgs.nixlore.dev>
+References: <302385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302554/commits/f3d439a25791c0b79038aebf3dcd3c0e1e1a35c3
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302385#issuecomment-2042588150
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/tekumara/typos-lsp/releases/tag/v0.1.17
----
- pkgs/by-name/ty/typos-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> If only two packages are broken it might make more sense to workaround the issue and properly fix it?
 
-diff --git a/pkgs/by-name/ty/typos-lsp/package.nix b/pkgs/by-name/ty/typos-lsp/package.nix
-index f8944452b4f4..821c169cad7d 100644
---- a/pkgs/by-name/ty/typos-lsp/package.nix
-+++ b/pkgs/by-name/ty/typos-lsp/package.nix
-@@ -4,16 +4,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "typos-lsp";
--  version = "0.1.16";
-+  version = "0.1.17";
- 
-   src = fetchFromGitHub {
-     owner = "tekumara";
-     repo = "typos-lsp";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-wXwdAPaj2dY6R6rUl/3WGeUwV+/waQdHv1dmzTqFNow=";
-+    hash = "sha256-Q/V9WabxtsUQ69r7qHzslko8anWyuB3VqVRQJ6gl9O8=";
-   };
- 
--  cargoHash = "sha256-qXQPxMlBwLb2NVae+vKZPzufNrQeuz0cAdMflpsjDf4=";
-+  cargoHash = "sha256-Rus79FpYBgz1CPK4n805Au0ncom8rhD3zD82a2DyR3k=";
- 
-   # fix for compilation on aarch64
-   # see https://github.com/NixOS/nixpkgs/issues/145726
+I think the unwrap logic is doing not always true assumptions and is currently hit or miss and can cause random breakages in undefined places.

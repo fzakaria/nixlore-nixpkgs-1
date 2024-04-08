@@ -1,19 +1,17 @@
-From: "gou4shi1" <gou4shi1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat-uos: init at 1.0.0.238
-Date: Sun, 07 Apr 2024 07:24:32 +0000
-Message-ID: <293730.c2041348761@nixpkgs.nixlore.dev>
-In-Reply-To: <293730@nixpkgs.nixlore.dev>
-References: <293730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xorg.*: update, add update script
+Date: Mon, 08 Apr 2024 01:59:45 +0000
+Message-ID: <293704.c2041732856@nixpkgs.nixlore.dev>
+In-Reply-To: <293704@nixpkgs.nixlore.dev>
+References: <293704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293730#issuecomment-2041348761
-X-GitHub-Login: gou4shi1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293704#issuecomment-2041732856
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Failed to input chinese with `fcitix-5` + `i3`
-> 
-> I have tried to fix this by adding `qt5compat` into dependency. Can you verify whether this fix works for you?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It was caused by the lack of `QT_IM_MODULE` in my `~/.profile`, I have fixed it, thanks.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3763

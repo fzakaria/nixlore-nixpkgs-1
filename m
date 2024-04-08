@@ -1,27 +1,37 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "wrenix" <wrenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pwndbg: 2022.12.19 -> 2024.02.14
-Date: Mon, 08 Apr 2024 07:45:22 +0000
-Message-ID: <302057.rc1555367445@nixpkgs.nixlore.dev>
-In-Reply-To: <302057.rc1555237396@nixpkgs.nixlore.dev>
-References: <302057@nixpkgs.nixlore.dev> <302057.rc1555237396@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gnomeExtentions.caffeine_52_=E2=86=92_53?=
+Date: Mon, 08 Apr 2024 07:49:14 +0000
+Message-ID: <302516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302057#discussion_r1555367445
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302516
+X-GitHub-Login: wrenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pwndbg/default.nix b/pkgs/development/python-modules/pwndbg/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    # This revision relies on the package being imported from within GDB, which
-> +    # won't work with pythonImportsCheck.
-> +    pythonImportsCheck = [ ];
-> +  });
-> +in
-> +buildPythonPackage rec {
-> +  pname = "pwndbg";
-> +  version = "2024.02.14 ";
+- Package name:
+- Latest released version:
 
-Oopsie
+- Current version on the unstable channel:
+- Current version on the stable/release channel:
+
+- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@emanueleperuffo
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302516

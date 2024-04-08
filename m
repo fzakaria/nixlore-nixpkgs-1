@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thc-secure-delete: init at 3.1.1
+Subject: [PATCH 085/100] Merge pull request #282912 from phaer/healthchecks-update
 Date: Mon, 08 Apr 2024 06:00:34 +0000
-Message-ID: <302269.rc1555261245@nixpkgs.nixlore.dev>
-In-Reply-To: <302269.patch.597b156b0166@nixpkgs.nixlore.dev>
-References: <302269@nixpkgs.nixlore.dev> <302269.patch.597b156b0166@nixpkgs.nixlore.dev>
+Message-ID: <302500.patch.0f3f375722ce@nixpkgs.nixlore.dev>
+In-Reply-To: <302500@nixpkgs.nixlore.dev>
+References: <302500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302269#discussion_r1555261245
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302500/commits/0f3f375722ce5cf3ae908ec7f02d38b52696c55b
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thc-secure-delete/package.nix b/pkgs/by-name/th/thc-secure-delete/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    hash = "sha256-hvWuxFkzhOSCplPtyjRtn36bIk6KdPBcpr3lAmiAyfE=";
-> +  };
-> +
-> +  build-systems = [ pkg-config ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-
-Remove this, it's not needed.
+[nixlore: commit 0f3f375722ce5cf3ae908ec7f02d38b52696c55b is a merge and has no patch of its own.]

@@ -1,81 +1,27 @@
-From: "krovuxdev" <62192487+krovuxdev@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sss_code: init at 0.2.0
-Date: Mon, 08 Apr 2024 05:15:47 +0000
-Message-ID: <302495.patch.1cdf8509e6e7@nixpkgs.nixlore.dev>
-In-Reply-To: <302495@nixpkgs.nixlore.dev>
-References: <302495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pwndbg: 2022.12.19 -> 2024.02.14
+Date: Mon, 08 Apr 2024 05:18:45 +0000
+Message-ID: <302057.rc1555235451@nixpkgs.nixlore.dev>
+In-Reply-To: <302057@nixpkgs.nixlore.dev>
+References: <302057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302495/commits/1cdf8509e6e75fc60370d535b44d3a6f675443bf
-X-GitHub-Login: krovuxdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302057#discussion_r1555235451
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sss_code: init at 0.2.0
+> diff --git a/pkgs/development/python-modules/pwndbg/0001-disable-architectures-requiring-capstone-5.patch b/pkgs/development/python-modules/pwndbg/0001-disable-architectures-requiring-capstone-5.patch
+> @@ -0,0 +1,29 @@
+> [...]
+> +@@ -39,8 +39,9 @@ CapstoneArch = {
+> +     "powerpc": CS_ARCH_PPC,
+> +     "mips": CS_ARCH_MIPS,
+> +     "sparc": CS_ARCH_SPARC,
+> +-    "rv32": CS_ARCH_RISCV,
+> +-    "rv64": CS_ARCH_RISCV,
+> ++    # Specify a number that doesn't map to a Capstone constant.
+> ++    "rv32": 99999,
 
-sss_code: init at 0.2.0
-
-sss_code: init at 0.2.0
----
- pkgs/by-name/ss/sss_code/package.nix | 51 ++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ss/sss_code/package.nix
-
-diff --git a/pkgs/by-name/ss/sss_code/package.nix b/pkgs/by-name/ss/sss_code/package.nix
-new file mode 100644
-index 000000000000..5e0b35de75c5
---- /dev/null
-+++ b/pkgs/by-name/ss/sss_code/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  fontconfig,
-+  libiconv,
-+  stdenv,
-+  libxcb,
-+  lib,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "sss_code";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "SergioRibera";
-+    repo = "sss";
-+    rev = "sss_code/v${version}";
-+    hash = "sha256-AmJFAwHfG4R2iRz9zNeZsVFLptVy499ozQ7jgwnevOo=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+
-+  cargoHash = "sha256-qeDZgrGPSz+wXolZeVb2FFHjLzl1+vjzMN/3NCgaf/s=";
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "sss_code"
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.buildPlatform.isDarwin [ libiconv ];
-+
-+  buildInputs = [
-+    fontconfig
-+    libxcb
-+  ];
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Libraries and tools for building screenshots in a high-performance image format";
-+    mainProgram = "sss_code";
-+    homepage = "https://github.com/SergioRibera/sss";
-+    license = with licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with maintainers; [ krovuxdev ];
-+  };
-+}
+Can't wait for this to work!

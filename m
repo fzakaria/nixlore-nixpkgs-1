@@ -1,15 +1,15 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild: Don't search for config when using list-generations
-Date: Mon, 08 Apr 2024 14:32:44 +0000
-Message-ID: <302267.c2042914745@nixpkgs.nixlore.dev>
-In-Reply-To: <302267@nixpkgs.nixlore.dev>
-References: <302267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkpd2: 1.0.0 -> 2.0.3
+Date: Mon, 08 Apr 2024 14:33:21 +0000
+Message-ID: <302504.c2042916280@nixpkgs.nixlore.dev>
+In-Reply-To: <302504@nixpkgs.nixlore.dev>
+References: <302504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302267#issuecomment-2042914745
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302504#issuecomment-2042916280
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you using flakes for your configuration?
+@GrahamcOfBorg eval

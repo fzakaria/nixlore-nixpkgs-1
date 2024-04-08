@@ -1,39 +1,27 @@
-From: "Konstantin Alekseev" <mail@kalekseev.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.ms-python.vscode-pylance: switch to pyright package
-Date: Mon, 08 Apr 2024 21:35:59 +0000
-Message-ID: <302680.patch.90ace4082995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyright: repackage using buildNpmPackage
+Date: Mon, 08 Apr 2024 21:37:37 +0000
+Message-ID: <302680.rc1556453930@nixpkgs.nixlore.dev>
 In-Reply-To: <302680@nixpkgs.nixlore.dev>
 References: <302680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302680/commits/90ace408299576948f20a0e27f6910ec669940ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302680#discussion_r1556453930
 X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/ms-python.vscode-pylance/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/py/pyright/package.json b/pkgs/by-name/py/pyright/package.json
+> @@ -0,0 +1,49 @@
+> [...]
+> +        "fsevents": "~2.3.3"
+> +    },
+> +    "devDependencies": {
+> +        "@types/node": "^17.0.45",
+> +        "copy-webpack-plugin": "^11.0.0",
+> +        "esbuild-loader": "^3.2.0",
+> +        "glob": "^7.2.3",
+> +        "jsonc-parser": "^3.2.1",
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-index b06922a90c5b..c5ae57e0f63b 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.vscode-pylance/default.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  nodePackages,
-+  pyright,
-   vscode-utils,
- }:
- 
-@@ -12,7 +12,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-     hash = "sha256-xJU/j5r/Idp/0VorEfciT4SFKRBpMCv9Z0LKO/++1Gk=";
-   };
- 
--  buildInputs = [ nodePackages.pyright ];
-+  buildInputs = [ pyright ];
- 
-   meta = {
-     changelog = "https://marketplace.visualstudio.com/items/ms-python.vscode-pylance/changelog";
+Are there any other ways to add these build deps without including updated package(-lock).json files?

@@ -1,97 +1,80 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] nixos/samba: add documentation
-Date: Mon, 08 Apr 2024 21:48:13 +0000
-Message-ID: <302681.patch.30198722d156@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] nixos/samba: reorganize and rename module options
+Date: Mon, 08 Apr 2024 21:48:14 +0000
+Message-ID: <302681.patch.495517c29f94@nixpkgs.nixlore.dev>
 In-Reply-To: <302681@nixpkgs.nixlore.dev>
 References: <302681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302681/commits/30198722d156ecc0e7514e72d56b9c3e3463569e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302681/commits/495517c29f94192b632d008fac15f84a5b0bb6de
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2411.section.md   |  2 +-
- .../services/network-filesystems/samba.md     | 41 +++++++++++++++++++
- .../services/network-filesystems/samba.nix    |  5 +++
- 3 files changed, 47 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/network-filesystems/samba.md
+ .../services/network-filesystems/samba.nix       | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index dc39f2539f7c..6163e0723dee 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -328,7 +328,7 @@
- 
- - The `replay-sorcery` package and module was removed as it unmaintained upstream. Consider using `gpu-screen-recorder` or `obs-studio` instead.
- 
--- To follow [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) a few options of `samba` have been moved from `extraConfig` to the new freeform option `settings` and renamed, e.g.:
-+- To follow [RFC 0042](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) a few options of `samba` have been moved from `extraConfig` and `configText` to the new freeform option `settings` and renamed, e.g.:
-   - `services.samba.invalidUsers` to `services.samba.settings.global."invalid users"`
-   - `services.samba.securityType` to `services.samba.settings.global."security type"`
-   - `services.samba.shares` to `services.samba.settings`
-diff --git a/nixos/modules/services/network-filesystems/samba.md b/nixos/modules/services/network-filesystems/samba.md
-new file mode 100644
-index 000000000000..229320220974
---- /dev/null
-+++ b/nixos/modules/services/network-filesystems/samba.md
-@@ -0,0 +1,41 @@
-+# Samba {#module-services-samba}
-+
-+[Samba](https://www.samba.org/), a SMB/CIFS file, print, and login server for Unix.
-+
-+## Basic Usage {#module-services-samba-basic-usage}
-+
-+A minimal configuration looks like this:
-+
-+```nix
-+{
-+  services.samba.enable = true;
-+}
-+```
-+
-+This configuration automatically enables `smbd`, `nmbd` and `winbindd` services by default.
-+
-+## Configuring {#module-services-samba-configuring}
-+
-+Samba configuration is located in the `/etc/samba/smb.conf` file.
-+
-+### File share {#module-services-samba-configuring-file-share}
-+
-+This configuration will configure Samba to serve a `public` file share
-+which is read-only and accessible without authentication:
-+
-+```nix
-+{
-+  services.samba = {
-+    enable = true;
-+    settings = {
-+      "public" = {
-+        "path" = "/public";
-+        "read only" = "yes";
-+        "browseable" = "yes";
-+        "guest ok" = "yes";
-+        "comment" = "Public samba share.";
-+      };
-+    };
-+  };
-+}
-+```
 diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-index ace16420231f..fdd9dc0b014a 100644
+index fdd9dc0b014a..6e1c6f7b3c3e 100644
 --- a/nixos/modules/services/network-filesystems/samba.nix
 +++ b/nixos/modules/services/network-filesystems/samba.nix
-@@ -42,6 +42,11 @@ let
- in
+@@ -16,7 +16,7 @@ let
+   daemonService = appName: args:
+     { description = "Samba Service Daemon ${appName}";
  
- {
-+  meta = {
-+    doc = ./samba.md;
-+    maintainers = [ lib.maintainers.anthonyroussel ];
-+  };
-+
-   imports = [
-     (mkRemovedOptionModule [ "services" "samba" "defaultShare" ] "")
-     (mkRemovedOptionModule [ "services" "samba" "syncPasswordsByPam" ] "This option has been removed by upstream, see https://bugzilla.samba.org/show_bug.cgi?id=10669#c10")
+-      after = [ (mkIf (cfg.enableNmbd && "${appName}" == "smbd") "samba-nmbd.service") "network.target" ];
++      after = [ (mkIf (cfg.nmbd.enable && "${appName}" == "smbd") "samba-nmbd.service") "network.target" ];
+       requiredBy = [ "samba.target" ];
+       partOf = [ "samba.target" ];
+ 
+@@ -63,6 +63,8 @@ in
+     (lib.mkRenamedOptionModule [ "services" "samba" "securityType" ] [ "services" "samba" "settings" "global" "security type" ])
+     (lib.mkRenamedOptionModule [ "services" "samba" "shares" ] [ "services" "samba" "settings" ])
+ 
++    (lib.mkRenamedOptionModule [ "services" "samba" "enableWinbindd" ] [ "services" "samba" "winbindd" "enable" ])
++    (lib.mkRenamedOptionModule [ "services" "samba" "enableNmbd" ] [ "services" "samba" "nmbd" "enable" ])
+   ];
+ 
+   ###### interface
+@@ -96,7 +98,7 @@ in
+         '';
+       };
+ 
+-      enableNmbd = mkOption {
++      nmbd.enable = mkOption {
+         type = types.bool;
+         default = true;
+         description = ''
+@@ -106,7 +108,7 @@ in
+         '';
+       };
+ 
+-      enableWinbindd = mkOption {
++      winbindd.enable = mkOption {
+         type = types.bool;
+         default = true;
+         description = ''
+@@ -164,8 +166,8 @@ in
+ 
+   config = mkMerge
+     [ { assertions =
+-          [ { assertion = cfg.nsswins -> cfg.enableWinbindd;
+-              message   = "If samba.nsswins is enabled, then samba.enableWinbindd must also be enabled";
++          [ { assertion = cfg.nsswins -> cfg.winbindd.enable;
++              message   = "If services.samba.nsswins is enabled, then services.samba.winbindd.enable must also be enabled";
+             }
+           ];
+       }
+@@ -192,8 +194,8 @@ in
+           # for correct use with systemd
+           services = {
+             samba-smbd = daemonService "smbd" "";
+-            samba-nmbd = mkIf cfg.enableNmbd (daemonService "nmbd" "");
+-            samba-winbindd = mkIf cfg.enableWinbindd (daemonService "winbindd" "");
++            samba-nmbd = mkIf cfg.nmbd.enable (daemonService "nmbd" "");
++            samba-winbindd = mkIf cfg.winbindd.enable (daemonService "winbindd" "");
+           };
+           tmpfiles.rules = [
+             "d /var/lock/samba - - - - -"

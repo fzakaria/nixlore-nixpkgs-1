@@ -1,15 +1,26 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.neorg: init at 8.4.0-1
-Date: Mon, 08 Apr 2024 10:33:49 +0000
-Message-ID: <302442.c2042405909@nixpkgs.nixlore.dev>
-In-Reply-To: <302442@nixpkgs.nixlore.dev>
-References: <302442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rasterio: don't propagate setuptools
+Date: Mon, 08 Apr 2024 10:35:16 +0000
+Message-ID: <302154.c2042408394@nixpkgs.nixlore.dev>
+In-Reply-To: <302154@nixpkgs.nixlore.dev>
+References: <302154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302442#issuecomment-2042405909
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302154#issuecomment-2042408394
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently `neorg` has a `nvim-nio ~> 1.7` constraint, which means it won't work with version 1.9 and beyond.
+Result of `nixpkgs-review pr 302154` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist
+- python312Packages.osmnx
+- python312Packages.osmnx.dist
+- python312Packages.rasterio
+- python312Packages.rasterio.dist

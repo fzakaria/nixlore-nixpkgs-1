@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos: fix systemd-boot security warnings
-Date: Mon, 08 Apr 2024 19:43:52 +0000
-Message-ID: <300673.rc1556360861@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 19:44:19 +0000
+Message-ID: <300673.rc1556361282@nixpkgs.nixlore.dev>
 In-Reply-To: <300673.rc1556329174@nixpkgs.nixlore.dev>
 References: <300673@nixpkgs.nixlore.dev> <300673.rc1556329174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300673#discussion_r1556360861
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300673#discussion_r1556361282
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # for the EFI System Partition.)
 > +    if ($fsType eq "vfat") {
 
-In what way is the condition strange?
+vfat doesn't necessarily mean EFI partition. Also do partitions in other formats need this feature?

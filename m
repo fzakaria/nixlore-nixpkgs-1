@@ -1,8 +1,8 @@
 From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pynitrokey: unbreak
-Date: Mon, 08 Apr 2024 01:59:08 +0000
-Message-ID: <302148.closed.1712541548@nixpkgs.nixlore.dev>
+Date: Mon, 08 Apr 2024 01:59:17 +0000
+Message-ID: <302148.reopened.1712541557@nixpkgs.nixlore.dev>
 In-Reply-To: <302148@nixpkgs.nixlore.dev>
 References: <302148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

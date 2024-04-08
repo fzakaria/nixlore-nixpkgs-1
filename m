@@ -1,37 +1,50 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fix GTK4 apps relying on gtk-update-icon-cache
-Date: Mon, 08 Apr 2024 15:37:27 +0000
-Message-ID: <302605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] imagemagick: 7.1.1-29 -> 7.1.1-30
+Date: Mon, 08 Apr 2024 15:44:51 +0000
+Message-ID: <302606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302605
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302606
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/301865 made it so that the GTK 3 dependency is not needed in Nixpkgs but it should really be fixed upstream so that we can clean up the expressions and other parties can also benefit. [Example of upstream MR](https://gitlab.gnome.org/GNOME/swell-foop/-/merge_requests/34)
+## Description of changes
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-29...7.1.1-30
 
-The following apps are affected
+Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
 
-- [ ] [`hydrapaper`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/hy/hydrapaper/package.nix) cc @lachrymaLF
-- [ ] [`passes`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/pa/passes/package.nix) cc @fgaz
-- [ ] [`glide-media-player`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/gl/glide-media-player/package.nix) cc @Aleksanaa
-- [ ] [`smile`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name/sm/smile/package.nix) cc @koppor
-- [ ] [`confy`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/misc/confy/default.nix) cc @michaelgrahamevans
-- [ ] [`gnome-builder`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/gnome-builder/default.nix) cc @bobby285271, @hedning, @jtojnar, @dasj19, @amaxine ([`meson.post_install()` will not be sufficient](https://gitlab.gnome.org/GNOME/gnome-builder/-/merge_requests/609))
-- [ ] [`wike`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/misc/wike/default.nix) cc @samalws
-- [ ] [`parlatype`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/audio/parlatype/default.nix) cc @alexshpilkin, @melchips
-- [ ] [`gnome-frog`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/misc/gnome-frog/default.nix) cc @foo-dogsquared
-- [ ] #309704
-- [ ] [`eartag`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/audio/eartag/default.nix) cc @foo-dogsquared
-- [x] [`torrential`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/networking/p2p/torrential/default.nix) cc @xiorcale, @davidak, @bobby285271 (https://github.com/davidmhewitt/torrential/pull/201)
-- [ ] [`blanket`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/audio/blanket/default.nix) cc @onny
-- [x] [`gnome-sound-recorder`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/desktops/gnome/apps/gnome-sound-recorder/default.nix) cc @bobby285271, @hedning, @jtojnar, @dasj19, @amaxine (https://gitlab.gnome.org/World/vocalis/-/commit/16f76bb39c31f733d27af47e58fa4aeddc5504f3)
-- [ ] [`blackbox-terminal`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix) cc @chuangzhu, @linsui
-- [ ] [`gabutdm`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/networking/gabutdm/default.nix) cc @Aleksanaa
-- [ ] [`giara`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/networking/giara/default.nix) cc @dasj19
-- [x] [`video-trimmer`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/video/video-trimmer/default.nix) cc @doronbehar (https://gitlab.gnome.org/YaLTeR/video-trimmer/-/merge_requests/12)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/302605
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302606
+base-commit: f682fc1115301f70586f107573d2e4705cb238dd

@@ -1,15 +1,15 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kak-lsp: 15.0.1 -> 16.0.0
-Date: Sun, 07 Apr 2024 01:27:03 +0000
-Message-ID: <290304.c2041265864@nixpkgs.nixlore.dev>
-In-Reply-To: <290304@nixpkgs.nixlore.dev>
-References: <290304@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_threema-desktop_1.2.31=E2=86=92_1.2.40?=
+Date: Mon, 08 Apr 2024 07:16:13 +0000
+Message-ID: <290159.c2042025301@nixpkgs.nixlore.dev>
+In-Reply-To: <290159@nixpkgs.nixlore.dev>
+References: <290159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290304#issuecomment-2041265864
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290159#issuecomment-2042025301
+X-GitHub-Login: WitteShadovv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Closing since #300592 has been merged, which supersedes it)
+@WolfangAukang I tested it and was successfully able to build and start the version (version 2.5.2 Lütispitz) as defined in your rewrite. Thanks!

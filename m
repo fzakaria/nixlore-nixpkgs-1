@@ -1,53 +1,38 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/resolvconf: fix useLocalResolver when IPv6 is enabled
-Date: Mon, 08 Apr 2024 15:47:34 +0000
-Message-ID: <302608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/resolvconf: fix useLocalResolver when IPv6 is enabled
+Date: Mon, 08 Apr 2024 15:47:35 +0000
+Message-ID: <302608.patch.eb91bc05bd9d@nixpkgs.nixlore.dev>
+In-Reply-To: <302608@nixpkgs.nixlore.dev>
+References: <302608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302608/commits/eb91bc05bd9ded4807a42255820a03b61d1f3f21
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+resolvconf.conf is a shell script and unlike resolv.conf, multiple
+nameservers are specified by space separating them instead of adding
+multiple lines.
 
-## Description of changes
-
-resolvconf.conf is a shell script and unlike resolv.conf, multiple nameservers are specified by space separating them instead of adding multiple lines.
-
-Fixes #296159
-
-I haven't got time to test this yet.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: fc060cc3cb1ceb1825cc015abd16dc0fce326836
 ---
+ nixos/modules/config/resolvconf.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302608
-base-commit: 0f5ae24dfb2cc81a25734c77ed8fc1e66aaba155
+diff --git a/nixos/modules/config/resolvconf.nix b/nixos/modules/config/resolvconf.nix
+index 3b8cc0cb8f42..4318dc8528a0 100644
+--- a/nixos/modules/config/resolvconf.nix
++++ b/nixos/modules/config/resolvconf.nix
+@@ -27,9 +27,7 @@ let
+       resolv_conf_options='${concatStringsSep " " resolvconfOptions}'
+     '' + optionalString cfg.useLocalResolver ''
+       # This hosts runs a full-blown DNS resolver.
+-      name_servers='127.0.0.1'
+-    '' + optionalString (cfg.useLocalResolver && config.networking.enableIPv6) ''
+-      name_servers='::1'
++      name_servers='127.0.0.1${optionalString config.networking.enableIPv6 " ::1"}'
+     '' + cfg.extraConfig;
+ 
+ in

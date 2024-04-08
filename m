@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-openssl: init at 1.2.0
-Date: Mon, 08 Apr 2024 08:25:40 +0000
-Message-ID: <299626.merged.1712564740@nixpkgs.nixlore.dev>
-In-Reply-To: <299626@nixpkgs.nixlore.dev>
-References: <299626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papers: init at 45.0-unstable-2024-03-27
+Date: Mon, 08 Apr 2024 11:11:02 +0000
+Message-ID: <299579.c2042473059@nixpkgs.nixlore.dev>
+In-Reply-To: <299579@nixpkgs.nixlore.dev>
+References: <299579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299626
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299579#issuecomment-2042473059
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd6225747f7b5ccd8c0d1aacfb61a17f7ecc34d2.
+> Can you clean up the history especially squash the review commits?
+> 
+> @ofborg eval
+
+Of course ! Just done it now

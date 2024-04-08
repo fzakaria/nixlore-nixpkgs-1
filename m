@@ -1,15 +1,26 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tomb,win-pvdrivers,tomcat,axis2,jetty: use stdenvNoCC
-Date: Mon, 08 Apr 2024 12:34:03 +0000
-Message-ID: <302557.c2042631514@nixpkgs.nixlore.dev>
-In-Reply-To: <302557@nixpkgs.nixlore.dev>
-References: <302557@nixpkgs.nixlore.dev>
+Subject: IPX suport is broken in dosbox-x on Apple Silicon without --disable-shared configure key
+Date: Mon, 08 Apr 2024 12:41:17 +0000
+Message-ID: <302558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302557#issuecomment-2042631514
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302558
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tomb win-pvdrivers tomcat9 tomcat10 axis2 jetty
+See https://github.com/joncampbell123/dosbox-x/issues/995
+
+Fix:
+
+```
+    (pkgs.dosbox-x.overrideAttrs (oldAttrs: rec {
+      # needed for IPX to work
+      # see https://github.com/joncampbell123/dosbox-x/issues/995#issuecomment-473715542
+      configureFlags = oldAttrs.configureFlags ++ [ "--disable-shared" ];
+    }))
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302558

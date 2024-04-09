@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/yubikey-agent: update doc ref to pinentry
-Date: Tue, 09 Apr 2024 08:54:22 +0000
-Message-ID: <301392.merged.1712652862@nixpkgs.nixlore.dev>
-In-Reply-To: <301392@nixpkgs.nixlore.dev>
-References: <301392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gembro: init at unstable-2022-01-25
+Date: Tue, 09 Apr 2024 10:16:14 +0000
+Message-ID: <301308.rc1557385432@nixpkgs.nixlore.dev>
+In-Reply-To: <301308.patch.4dbea6faaa24@nixpkgs.nixlore.dev>
+References: <301308@nixpkgs.nixlore.dev> <301308.patch.4dbea6faaa24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301392
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301308#discussion_r1557385432
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 550f705f42361b8cba8e41f8d8133c0258bd854c.
+> diff --git a/pkgs/by-name/ge/gembro/package.nix b/pkgs/by-name/ge/gembro/package.nix
+> @@ -0,0 +1,25 @@
+> +{lib, fetchFromSourcehut, buildGoModule}:
+> +
+> +buildGoModule rec {
+> +  pname = "gembro";
+> +  version = "unstable-2022-01-25";
+
+```suggestion
+  version = "0-unstable-2022-01-25";
+```

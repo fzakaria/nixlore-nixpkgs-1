@@ -1,62 +1,40 @@
-From: "Thomas Watson" <twatson52@icloud.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] quartus-prime-lite: make usable under emulation
+Subject: [PATCH 00/16] haskellPackages: update stackage and hackage
 Date: Tue, 09 Apr 2024 20:57:40 +0000
-Message-ID: <302931.patch.95be92447eed@nixpkgs.nixlore.dev>
-In-Reply-To: <302931@nixpkgs.nixlore.dev>
-References: <302931@nixpkgs.nixlore.dev>
+Message-ID: <302932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302931/commits/95be92447eedda62416e21caa10e2b3f4e397ea8
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302932
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/quartus-prime/default.nix |  4 ++--
- pkgs/applications/editors/quartus-prime/quartus.nix | 10 ++++++++++
- 2 files changed, 12 insertions(+), 2 deletions(-)
+### This Merge
 
-diff --git a/pkgs/applications/editors/quartus-prime/default.nix b/pkgs/applications/editors/quartus-prime/default.nix
-index 679a9ffbd2a1..b08bd7a6b365 100644
---- a/pkgs/applications/editors/quartus-prime/default.nix
-+++ b/pkgs/applications/editors/quartus-prime/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildFHSEnv, callPackage, makeDesktopItem, writeScript, runtimeShell
--, runCommand, quartus-prime-lite
-+, runCommand, unstick, quartus-prime-lite
- , supportedDevices ? [ "Arria II" "Cyclone V" "Cyclone IV" "Cyclone 10 LP" "MAX II/V" "MAX 10 FPGA" ]
--, unwrapped ? callPackage ./quartus.nix { inherit supportedDevices; }
-+, unwrapped ? callPackage ./quartus.nix { inherit unstick supportedDevices withQuesta; }
- }:
- 
- let
-diff --git a/pkgs/applications/editors/quartus-prime/quartus.nix b/pkgs/applications/editors/quartus-prime/quartus.nix
-index e20b86c089f1..5b9a9dc879fc 100644
---- a/pkgs/applications/editors/quartus-prime/quartus.nix
-+++ b/pkgs/applications/editors/quartus-prime/quartus.nix
-@@ -76,14 +76,24 @@ in stdenv.mkDerivation rec {
-       "questa_fe"
-     ] ++ (lib.attrValues unsupportedDeviceIds);
-   in ''
-+      echo "setting up installer..."
-       ${lib.concatMapStringsSep "\n" copyInstaller installers}
-       ${lib.concatMapStringsSep "\n" copyComponent components}
- 
-+      echo "executing installer..."
-+      # "Could not load seccomp program: Invalid argument" might occur if unstick
-+      # itself is compiled for x86_64 instead of the non-x86 host. In that case,
-+      # override the input.
-       unstick $TEMP/${(builtins.head installers).name} \
-         --disable-components ${lib.concatStringsSep "," disabledComponents} \
-         --mode unattended --installdir $out --accept_eula 1
- 
-+      echo "cleaning up..."
-       rm -r $out/uninstall $out/logs
-+
-+      # replace /proc pentium check with a true statement. this allows usage under emulation.
-+      substituteInPlace $out/quartus/adm/qenv.sh \
-+        --replace-fail 'grep sse /proc/cpuinfo > /dev/null 2>&1' ':'
-     '';
- 
-   meta = with lib; {
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #300455. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302932
+base-commit: 063e9a4bea79fc1a84211d37639a26b55d0828aa

@@ -1,26 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pop-icon-theme: 3.3.0 -> 3.5.0
-Date: Tue, 09 Apr 2024 10:48:04 +0000
-Message-ID: <302666.c2044698362@nixpkgs.nixlore.dev>
-In-Reply-To: <302666@nixpkgs.nixlore.dev>
-References: <302666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge: 1.6.4 -> 1.6.6
+Date: Tue, 09 Apr 2024 10:50:30 +0000
+Message-ID: <302669.r1988727614@nixpkgs.nixlore.dev>
+In-Reply-To: <302669@nixpkgs.nixlore.dev>
+References: <302669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302666#issuecomment-2044698362
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302669#pullrequestreview-1988727614
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302666` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+LGTM
 
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-files
-- cosmic-icons
-- cosmic-settings
-- cosmic-store
-- cosmic-term
-- pop-icon-theme
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

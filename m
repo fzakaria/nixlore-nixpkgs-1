@@ -1,29 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "networkhermit" <networkhermit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Francis: init at 1.1.0
-Date: Tue, 09 Apr 2024 10:35:54 +0000
-Message-ID: <298182.rc1557412109@nixpkgs.nixlore.dev>
-In-Reply-To: <298182.patch.0759a5cffee1@nixpkgs.nixlore.dev>
-References: <298182@nixpkgs.nixlore.dev> <298182.patch.0759a5cffee1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] procps: 3.3.17 -> 4.0.4
+Date: Tue, 09 Apr 2024 13:29:29 +0000
+Message-ID: <298505.c2045184408@nixpkgs.nixlore.dev>
+In-Reply-To: <298505@nixpkgs.nixlore.dev>
+References: <298505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298182#discussion_r1557412109
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298505#issuecomment-2045184408
+X-GitHub-Login: networkhermit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/francis/package.nix b/pkgs/by-name/fr/francis/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +
-> +  cmakeFlags = [
-> +    # fix can't find Qt6QmlCompilerPlusPrivate
-> +    "-DQT_NO_FIND_QMLSC=TRUE"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Francis uses the well-known pomodoro technique to help you get more productive";
+Hope this can be merged into 24.05:
 
-```suggestion
-    description = "Using the well-known pomodoro technique to help you get more productive";
+```console
+❯ sysctl --dry-run --system
+sysctl: unrecognized option '--dry-run'
 ```
+
+Other distros have already use the newer version.

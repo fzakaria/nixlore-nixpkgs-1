@@ -1,51 +1,66 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plasma6: better way to install kio5 plugins
-Date: Tue, 09 Apr 2024 05:46:39 +0000
-Message-ID: <302758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plasma6: better way to install kio5 plugins
+Date: Tue, 09 Apr 2024 05:46:40 +0000
+Message-ID: <302758.patch.f18f62d23af7@nixpkgs.nixlore.dev>
+In-Reply-To: <302758@nixpkgs.nixlore.dev>
+References: <302758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302758/commits/f18f62d23af7f1c9f742033617d115e01fe8c807
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This should _for sure_ avoid pulling in unnecessary bits.
-
-Also saves a rebuild.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/desktop-managers/plasma6.nix  | 12 +++++++++++-
+ .../libraries/kde-frameworks/kio/default.nix         |  5 -----
+ 2 files changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302758
-base-commit: 74d037199265a2ac9c408b489eb71be36a179ea8
+diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+index 796870aab125..923dc2f1d173 100644
+--- a/nixos/modules/services/desktop-managers/plasma6.nix
++++ b/nixos/modules/services/desktop-managers/plasma6.nix
+@@ -170,7 +170,17 @@ in {
+         breeze.qt5
+         plasma-integration.qt5
+         pkgs.plasma5Packages.kwayland-integration
+-        (pkgs.plasma5Packages.kio.override { withKcms = false; })
++        (
++          # Only symlink the KIO plugins, so we don't accidentally pull any services
++          # like KCMs or kcookiejar
++          let
++            kioPluginPath = "${pkgs.plasma5Packages.qtbase.qtPluginPrefix}/kf5/kio";
++            inherit (pkgs.plasma5Packages) kio;
++          in pkgs.runCommand "kio5-plugins-only" {} ''
++            mkdir -p $out/${kioPluginPath}
++            ln -s ${kio}/${kioPluginPath}/* $out/${kioPluginPath}
++          ''
++        )
+         kio-extras-kf5
+       ]
+       # Optional hardware support features
+diff --git a/pkgs/development/libraries/kde-frameworks/kio/default.nix b/pkgs/development/libraries/kde-frameworks/kio/default.nix
+index 871b6a1f11cf..522c27bf56eb 100644
+--- a/pkgs/development/libraries/kde-frameworks/kio/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kio/default.nix
+@@ -6,7 +6,6 @@
+   kdbusaddons, ki18n, kiconthemes, kitemviews, kjobwidgets, knotifications,
+   kservice, ktextwidgets, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui,
+   qtbase, qtscript, qtx11extras, solid, kcrash, kded,
+-  withKcms ? true
+ }:
+ 
+ mkDerivation {
+@@ -31,10 +30,6 @@ mkDerivation {
+   patches = [
+     ./0001-Remove-impure-smbd-search-path.patch
+   ];
+-  postPatch = lib.optionalString (!withKcms) ''
+-    substituteInPlace src/CMakeLists.txt \
+-      --replace-fail "add_subdirectory(kcms)" ""
+-  '';
+   meta = {
+     homepage = "https://api.kde.org/frameworks/kio/html/";
+   };

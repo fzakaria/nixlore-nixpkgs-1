@@ -1,25 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pymodbus: 3.6.6 -> 3.6.7
-Date: Tue, 09 Apr 2024 17:17:23 +0000
-Message-ID: <302867.c2045725086@nixpkgs.nixlore.dev>
-In-Reply-To: <302867@nixpkgs.nixlore.dev>
-References: <302867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.molecule: 24.2.0 -> 24.2.1
+Date: Tue, 09 Apr 2024 17:19:34 +0000
+Message-ID: <302864.r1989683975@nixpkgs.nixlore.dev>
+In-Reply-To: <302864@nixpkgs.nixlore.dev>
+References: <302864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302867#issuecomment-2045725086
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302864#pullrequestreview-1989683975
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  7 packages built:
-
-- expliot
-- expliot.dist
-- home-assistant-component-tests.modbus
-- python311Packages.pymodbus
-- python311Packages.pymodbus.dist
-- python312Packages.pymodbus
-- python312Packages.pymodbus.dist
+Reviewed-by: dawidd6 <dawidd6@users.noreply.github.com>

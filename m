@@ -1,38 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.yt-dlp: 2024.3.10 -> 2024.4.9
-Date: Tue, 09 Apr 2024 22:42:59 +0000
-Message-ID: <302958.patch.3d3adf621495@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.yt-dlp: refactor
+Date: Tue, 09 Apr 2024 22:43:00 +0000
+Message-ID: <302958.patch.fa8cdc5b59c2@nixpkgs.nixlore.dev>
 In-Reply-To: <302958@nixpkgs.nixlore.dev>
 References: <302958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302958/commits/3d3adf621495a29ae18c3476a51c5f8b1b40e45b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302958/commits/fa8cdc5b59c28a37f350a13e69b63fee95a64d07
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/yt-dlp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index 03998332eda2..1908ce9dbd32 100644
+index 1908ce9dbd32..9844e1399f1e 100644
 --- a/pkgs/tools/misc/yt-dlp/default.nix
 +++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -25,13 +25,13 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2024.3.10";
-+  version = "2024.4.9";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-bnTLFKadvrhyyO9OC4u+0u6EbsYzUTzzEkp0wfrtwHs=";
-+    hash = "sha256-fukFcrTTE7WCuZyJ5OzPd5tX/1TtwzGHPGs/unf6qLA=";
+@@ -34,11 +34,11 @@ buildPythonPackage rec {
+     hash = "sha256-fukFcrTTE7WCuZyJ5OzPd5tX/1TtwzGHPGs/unf6qLA=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     hatchling
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     brotli
+     certifi
+     mutagen
+@@ -86,6 +86,7 @@ buildPythonPackage rec {
+       youtube-dl is released to the public domain, which means
+       you can modify it, redistribute it or use it however you like.
+     '';
++    changelog = "https://github.com/yt-dlp/yt-dlp/releases/tag/${version}";
+     license = licenses.unlicense;
+     maintainers = with maintainers; [ mkg20001 SuperSandro2000 marsam ];
+     mainProgram = "yt-dlp";

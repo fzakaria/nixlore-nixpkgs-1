@@ -1,26 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_9: remove due to age
-Date: Tue, 09 Apr 2024 05:36:38 +0000
-Message-ID: <302750.c2044182918@nixpkgs.nixlore.dev>
-In-Reply-To: <302750@nixpkgs.nixlore.dev>
-References: <302750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.kservice: handle sycoca disappearing better
+Date: Tue, 09 Apr 2024 05:38:14 +0000
+Message-ID: <302756.merged.1712641094@nixpkgs.nixlore.dev>
+In-Reply-To: <302756@nixpkgs.nixlore.dev>
+References: <302756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302750#issuecomment-2044182918
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302756
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`xeus-cling` isn't compatible with recent versions of LLVM yet, so probably should be marked as broken. Or there's a simple fix, from jupyter-xeus/xeus-cling#513:
-
-```
-  postPatch = ''
-    substituteInPlace src/xmagics/executable.cpp \
-      --replace "getDataLayout" "getDataLayoutString"
-    substituteInPlace src/xmagics/execution.cpp \
-      --replace "simplisticCastAs" "castAs"
-    substituteInPlace src/xmime_internal.hpp \
-      --replace "code.str()" "code.str().str()"
-  '';
-```
+Merged into master as 52edad5c8ae24fd6abadcb172e6a74aea42a8ff0.

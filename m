@@ -1,29 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Add beforeApply option attribute
-Date: Tue, 09 Apr 2024 21:52:43 +0000
-Message-ID: <302905.rc1558340087@nixpkgs.nixlore.dev>
-In-Reply-To: <302905.patch.d8616a1f44ae@nixpkgs.nixlore.dev>
-References: <302905@nixpkgs.nixlore.dev> <302905.patch.d8616a1f44ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cling: add a smoke test
+Date: Tue, 09 Apr 2024 21:53:40 +0000
+Message-ID: <302949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302905#discussion_r1558340087
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302949
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -807,6 +807,9 @@ let
->  
->      in warnDeprecation opt //
->        { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-> +        # The merged value before applying the options `apply` function to it.
-> +        # In general though, `apply` should not be used, it's an anti-pattern.
-> +        beforeApply = res.mergedValue;
+## Description of changes
 
-This adds the cost of a whole attribute to every option, but delivers almost no value in almost all cases.
-Also it doesn't fully solve the problem. What if `opt.beforeApply` is wrong, and a non-trivial number of modules relies on `opt.beforeApply`? `mkOption { modifyBeforeApply = f; }`? `opt.beforeModifyApply`?
+This adds a simple smoke check to Cling, testing basic code running functionality. This is the code I usually run by hand to test things are working.
 
-I think at some point we just have to admit that modules aren't fit for certain options or option trees anymore.
-What if instead of an option tree or `submodule`, we could have a `types.adapter`, which transforms all definitions arbitrarily, transforms the returned `config` and `options` arbitrarily, and can be implemented in whichever way the use case demands?
-That way we don't have to further bloat the module system with mostly unnecessary attributes, and actually do a better job at being compatible.
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302949
+base-commit: 6271b14d3982aca7a4c8cd9683762b67e3a87349

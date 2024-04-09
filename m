@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_9: remove due to age
-Date: Tue, 09 Apr 2024 06:24:07 +0000
-Message-ID: <302750.c2044233485@nixpkgs.nixlore.dev>
-In-Reply-To: <302750@nixpkgs.nixlore.dev>
-References: <302750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yyjson: 0.8.0 -> 0.9.0
+Date: Tue, 09 Apr 2024 06:28:43 +0000
+Message-ID: <302727.merged.1712644123@nixpkgs.nixlore.dev>
+In-Reply-To: <302727@nixpkgs.nixlore.dev>
+References: <302727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302750#issuecomment-2044233485
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302727
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build xeus-cling xeus-cling.passthru.tests
+Merged into master as d177c294d848209498acfc14964d35d50f6a914f.

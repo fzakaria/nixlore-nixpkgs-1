@@ -1,42 +1,69 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cling: add a smoke test
-Date: Tue, 09 Apr 2024 21:53:40 +0000
-Message-ID: <302949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cling: add a smoke test
+Date: Tue, 09 Apr 2024 21:53:41 +0000
+Message-ID: <302949.patch.46f5689c73b2@nixpkgs.nixlore.dev>
+In-Reply-To: <302949@nixpkgs.nixlore.dev>
+References: <302949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302949/commits/46f5689c73b2b00a91ac26aed92a4ec9057ff3d2
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds a simple smoke check to Cling, testing basic code running functionality. This is the code I usually run by hand to test things are working.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/302949
-base-commit: 6271b14d3982aca7a4c8cd9683762b67e3a87349
+ .../interpreters/cling/default.nix            | 40 ++++++++++++++++---
+ 1 file changed, 35 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
+index a5a3de81bd5a..2f3327b0554a 100644
+--- a/pkgs/development/interpreters/cling/default.nix
++++ b/pkgs/development/interpreters/cling/default.nix
+@@ -155,11 +155,41 @@ let
+ 
+ in
+ 
+-runCommand "cling-${unwrapped.version}" {
++stdenv.mkDerivation {
++  pname = "cling";
++  version = unwrapped.version;
++
+   nativeBuildInputs = [ makeWrapper ];
+   inherit unwrapped flags;
+   inherit (unwrapped) meta;
+-} ''
+-  makeWrapper $unwrapped/bin/cling $out/bin/cling \
+-    --add-flags "$flags"
+-''
++
++  dontUnpack = true;
++  dontConfigure = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    makeWrapper $unwrapped/bin/cling $out/bin/cling \
++      --add-flags "$flags"
++
++    runHook postBuild
++  '';
++
++  doCheck = true;
++  checkPhase = ''
++    runHook preCheck
++
++    output=$($out/bin/cling <<EOF
++    #include <iostream>
++    std::cout << "hello world" << std::endl
++    EOF
++    )
++
++    echo "$output" | grep -q "Type C++ code and press enter to run it"
++    echo "$output" | grep -q "hello world"
++
++    runHook postCheck
++  '';
++
++  dontInstall = true;
++}

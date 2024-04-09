@@ -1,17 +1,15 @@
-From: "ashuramaruzxc" <ashuramaruzxc@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03
-Date: Tue, 09 Apr 2024 07:02:09 +0000
-Message-ID: <301845.c2044280328@nixpkgs.nixlore.dev>
-In-Reply-To: <301845@nixpkgs.nixlore.dev>
-References: <301845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_7: init at 7.0
+Date: Tue, 09 Apr 2024 07:36:51 +0000
+Message-ID: <301855.merged.1712648211@nixpkgs.nixlore.dev>
+In-Reply-To: <301855@nixpkgs.nixlore.dev>
+References: <301855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301845#issuecomment-2044280328
-X-GitHub-Login: ashuramaruzxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301855
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ashuramaruzxc You'll want to reword `format: use nixfmt-rfc-style instead of alejandra` into `thcrap-steam-proton-wrapper: init at 0-unstable-2024-04-03`
-
-Sorry, my bad, used commit message from the zsh history, noticed it right immediately, fixed...
+Merged into master as a2e234a97f9488f563ced4fe3356c7ee7868c697.

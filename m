@@ -1,49 +1,62 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ferium: fix Darwin build
-Date: Tue, 09 Apr 2024 11:01:33 +0000
-Message-ID: <302811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ferium: fix Darwin build
+Date: Tue, 09 Apr 2024 11:01:34 +0000
+Message-ID: <302811.patch.275734e04cca@nixpkgs.nixlore.dev>
+In-Reply-To: <302811@nixpkgs.nixlore.dev>
+References: <302811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302811/commits/275734e04cca7fdf76eeb7f6fa2a539eef8bb762
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix Darwin build of ferium.
-Closes https://github.com/NixOS/nixpkgs/issues/302803
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/ferium/default.nix   | 13 ++++++++++---
+ pkgs/top-level/all-packages.nix |  2 +-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302811
-base-commit: 5312af4f900617e16ae836ec0013f6762ba0db04
+diff --git a/pkgs/games/ferium/default.nix b/pkgs/games/ferium/default.nix
+index 2f98970c7065..f5958fec8671 100644
+--- a/pkgs/games/ferium/default.nix
++++ b/pkgs/games/ferium/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchFromGitHub, rustPlatform, Security, installShellFiles }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, Security
++, SystemConfiguration
++, installShellFiles
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ferium";
+@@ -8,10 +15,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "gorilla-devs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-tYRs6HfFTdUZqWal9pLZ0uUNCPr3+zQz5JV2ohOLIP8=";
++    hash = "sha256-tYRs6HfFTdUZqWal9pLZ0uUNCPr3+zQz5JV2ohOLIP8=";
+   };
+ 
+-  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
++  buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+ 
+   cargoHash = "sha256-5ClBS42hWw3ULEG1Qn+fiM6dvJ+xS4Dusy3BCj5Cvbg=";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6fdde2f5bd88..f5f4334ae6b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36998,7 +36998,7 @@ with pkgs;
+   fairymax = callPackage ../games/fairymax { };
+ 
+   ferium = callPackage ../games/ferium {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
+ 
+   fheroes2 = callPackage ../games/fheroes2 { };

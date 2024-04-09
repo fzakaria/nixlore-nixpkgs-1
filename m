@@ -1,51 +1,290 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] ethercat: Kernel module, documentation, NixOS module and VM test
-Date: Tue, 09 Apr 2024 22:48:59 +0000
-Message-ID: <302959@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] ethercat: package kernel module
+Date: Tue, 09 Apr 2024 22:49:00 +0000
+Message-ID: <302959.patch.0d357dde6274@nixpkgs.nixlore.dev>
+In-Reply-To: <302959@nixpkgs.nixlore.dev>
+References: <302959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959/commits/0d357dde62749df591aa188833b2c1f599e9d2d2
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR packages the kernel modules, documentation and SystemD unit file of the IgH Ethercat master.
-
-See also: https://github.com/NixOS/nixpkgs/issues/274191
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/et/ethercat/kernel.nix  | 199 +++++++++++++++++++++++++++
+ pkgs/by-name/et/ethercat/package.nix |  24 +++-
+ pkgs/top-level/linux-kernels.nix     |   2 +
+ 3 files changed, 224 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/et/ethercat/kernel.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302959
-base-commit: c4435d0b4d8da77240a0904c57e3c6cad6eed485
+diff --git a/pkgs/by-name/et/ethercat/kernel.nix b/pkgs/by-name/et/ethercat/kernel.nix
+new file mode 100644
+index 000000000000..5a4dc072329a
+--- /dev/null
++++ b/pkgs/by-name/et/ethercat/kernel.nix
+@@ -0,0 +1,199 @@
++{
++  autoreconfHook,
++  pkg-config,
++  stdenv,
++  pkgs,
++  lib,
++  kernel,
++}:
++let
++  deviceKernelCompatabilities = {
++    "6.6" = [ "igc" ];
++    "6.4" = [
++      "e100"
++      "igc"
++    ];
++    "6.1" = [
++      "8139too"
++      "bcmgenet"
++      "e100"
++      # "e1000" # Is broken
++      "e1000e"
++      "igb"
++      # "igc" # Is broken
++      "r8169"
++    ];
++    "5.15" = [
++      "8139too"
++      "e100"
++      "e1000"
++      "e1000e"
++      "igb"
++      "r8169"
++    ];
++    "5.14" = [
++      "8139too"
++      "bcmgenet"
++      "e100"
++      "e1000"
++      "e1000e"
++      "igb"
++      "igc"
++      "r8169"
++    ];
++    "5.10" = [
++      "8139too"
++      "bcmgenet"
++      "e100"
++      "e1000"
++      "e1000e"
++      "igb"
++      "r8169"
++    ];
++    "5.4" = [
++      "e100"
++      "e1000e"
++    ];
++    "4.19" = [ "igb" ];
++    "4.4" = [
++      "8139too"
++      "e100"
++      "e1000"
++      "e1000e"
++      "igb"
++      "r8169"
++    ];
++    "3.18" = [ "igb" ];
++    "3.16" = [
++      "8139too"
++      "e100"
++      "e1000"
++      "e1000e"
++      "r8169"
++    ];
++    "3.14" = [
++      "8139too"
++      "e100"
++      "e1000"
++      "e1000e"
++      "r8169"
++    ];
++    "3.12" = [
++      "8139too"
++      "e100"
++      "e1000"
++      "e1000e"
++      "r8169"
++    ];
++    "3.10" = [
++      "8139too"
++      "e100"
++      "e1000"
++      "e1000e"
++      "r8169"
++    ];
++    "3.8" = [
++      "8139too"
++      "e100"
++      "e1000"
++      "e1000e"
++      "r8169"
++    ];
++    "3.6" = [
++      "8139too"
++      "e100"
++      "e1000"
++      "e1000e"
++      "r8169"
++    ];
++    "3.4" = [
++      "8139too"
++      "e100"
++      "e1000"
++      "e1000e"
++      "r8169"
++    ];
++    "3.2" = [
++      "8139too"
++      "e1000e"
++      "r8169"
++    ];
++    "3.0" = [
++      "8139too"
++      "e100"
++      "e1000"
++    ];
++  };
++
++  kernelVersionMajorMinor = builtins.concatStringsSep "." (
++    lib.lists.take 2 (builtins.splitVersion kernel.version)
++  );
++
++  supportedDrivers = deviceKernelCompatabilities.${kernelVersionMajorMinor};
++in
++stdenv.mkDerivation (
++  finalAttrs:
++  (
++    with pkgs.ethercat;
++    {
++      inherit version;
++      inherit src;
++      inherit meta;
++    }
++    // {
++      pname = "ethercat-kernel";
++
++      separateDebugInfo = true;
++      hardeningDisable = [
++        "pic"
++        "format"
++      ];
++
++      nativeBuildInputs = [
++        autoreconfHook
++        pkg-config
++        kernel.moduleBuildDependencies
++      ];
++
++      enableParallelBuilding = true;
++
++      makeFlags = [
++        "KERNELRELEASE=${kernel.modDirVersion}"
++        "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++        "INSTALL_MOD_PATH=$(out)"
++      ];
++
++      configureFlags = [
++        # Components
++        "--enable-tool=no"
++        "--enable-userlib=no"
++        "--enable-kernel=yes"
++
++        # Features
++        "--enable-eoe=yes"
++        "--enable-cycles=yes"
++        "--enable-rtmutex=yes"
++        "--enable-hrtimer=yes"
++        "--enable-regalias=yes"
++        "--enable-refclkop=yes"
++        "--enable-tty=no" # Is broken
++        "--enable-wildcards"
++
++        # Devices
++        "--enable-generic"
++        "--enable-ccat"
++
++        # Kernel
++        "--with-linux-dir=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++
++        # Debugging
++        "--enable-debug-if=yes"
++        "--enable-debug-ring=no" # Is broken
++      ] ++ builtins.map (driver: "--enable-${driver}=yes") supportedDrivers;
++
++      buildFlags = [ "modules" ];
++
++      installTargets = [ "modules_install" ];
++    }
++  )
++)
+diff --git a/pkgs/by-name/et/ethercat/package.nix b/pkgs/by-name/et/ethercat/package.nix
+index 0ecf05010013..ee919ae4d9ec 100644
+--- a/pkgs/by-name/et/ethercat/package.nix
++++ b/pkgs/by-name/et/ethercat/package.nix
+@@ -5,6 +5,7 @@
+   stdenv,
+   fetchFromGitLab,
+   gitUpdater,
++  pkg-config,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ethercat";
+@@ -24,9 +25,30 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
+ 
++  outputs = [
++    "bin"
++    "dev"
++  ];
++
+   configureFlags = [
++    # Components
++    "--enable-tool=yes"
+     "--enable-userlib=yes"
+     "--enable-kernel=no"
++
++    # Features
++    "--enable-eoe=yes"
++    "--enable-cycles=yes"
++    "--enable-rtmutex=yes"
++    "--enable-hrtimer=yes"
++    "--enable-regalias=yes"
++    "--enable-refclkop=yes"
++    "--enable-tty=no" # Is broken in Kernel 6.6
++    "--enable-wildcards"
++
++    # Debugging
++    "--enable-debug-if=yes"
++    "--enable-debug-ring=yes"
+   ];
+ 
+   passthru.updateScript = gitUpdater { };
+@@ -37,6 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://gitlab.com/etherlab.org/ethercat/-/blob/${finalAttrs.version}/NEWS";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ stv0g ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = platforms.linux;
+   };
+ })
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 25459aef3509..3256365288ce 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -357,6 +357,8 @@ in {
+ 
+     dpdk-kmods = callPackage ../os-specific/linux/dpdk-kmods { };
+ 
++    ethercat = callPackage ../by-name/et/ethercat/kernel.nix {};
++
+     exfat-nofuse = if lib.versionOlder kernel.version "5.8" then callPackage ../os-specific/linux/exfat { } else null;
+ 
+     evdi = callPackage ../os-specific/linux/evdi { };

@@ -1,29 +1,24 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pingtunnel: init at 2.8
-Date: Tue, 09 Apr 2024 17:16:30 +0000
-Message-ID: <295638.rc1558043803@nixpkgs.nixlore.dev>
-In-Reply-To: <295638.rc1557698571@nixpkgs.nixlore.dev>
-References: <295638@nixpkgs.nixlore.dev> <295638.rc1557698571@nixpkgs.nixlore.dev>
+Subject: Re: `<name>` as prefix in `types.attrsOf types.submodule` is often unhelpful
+Date: Tue, 09 Apr 2024 17:47:08 +0000
+Message-ID: <295872.c2045774732@nixpkgs.nixlore.dev>
+In-Reply-To: <295872@nixpkgs.nixlore.dev>
+References: <295872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295638#discussion_r1558043803
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295872#issuecomment-2045774732
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pingtunnel/package.nix b/pkgs/by-name/pi/pingtunnel/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    hash = "sha256-qkIeE6gNBUUd5/IhcKhDmXZbzeSTR0r6qCAK/Nz7Kew=";
-> +  };
-> +
-> +  vendorHash = "sha256-SkBHFvQn3Q6fl/d1npEspTYhq1YrnusXNWr/Ky4bv64=";
-> +
-> +  ldflags = [ "-s" "-w" ];
-> +
-> +  postInstall = "mv $out/bin/cmd $out/bin/pingtunnel";
+The pattern that has established itself is to add -`With` variants, in this case `attrsOfWith`, which takes an attribute set with more arguments. In this case it could be
 
-> Have you tried `subPackages = ["pingtunnel"];`?
+```nix
+attrsOfWith {
+  elemType = ...;
+  metaName = ...;
+}
+```
 
-This will report `stat /build/source/pingtunnel: directory not found`
+I'd be in favor of adding something like this :)

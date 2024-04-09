@@ -1,15 +1,39 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] warp-terminal: 0.2024.03.26.08.02.stable_02 -> 0.2024.04.02.08.02.stable_01
-Date: Tue, 09 Apr 2024 21:43:26 +0000
-Message-ID: <302933.c2046097950@nixpkgs.nixlore.dev>
-In-Reply-To: <302933@nixpkgs.nixlore.dev>
-References: <302933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] sourcehut.*: update all packages
+Date: Tue, 09 Apr 2024 21:46:48 +0000
+Message-ID: <302939.c2046101747@nixpkgs.nixlore.dev>
+In-Reply-To: <302939@nixpkgs.nixlore.dev>
+References: <302939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302933#issuecomment-2046097950
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302939#issuecomment-2046101747
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The automated backport failed in #302079 because #300326 was not backported so something like `git cherry-pick -x 4844f7dad30a6b8f7aa39ab709c306e5b5fe0945 7872e50e11b94fc42c14dae8fb22f9ea16a63921` should do the trick
+Result of `nixpkgs-review pr 302939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages built:
+
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pagessrht
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist

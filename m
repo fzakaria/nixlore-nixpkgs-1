@@ -1,17 +1,49 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yabridge is incompatible with wine 9.5
-Date: Tue, 09 Apr 2024 15:36:23 +0000
-Message-ID: <300755.c2045502536@nixpkgs.nixlore.dev>
-In-Reply-To: <300755@nixpkgs.nixlore.dev>
-References: <300755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: introduce types.hexStr
+Date: Tue, 09 Apr 2024 16:43:15 +0000
+Message-ID: <301039.rc1557985818@nixpkgs.nixlore.dev>
+In-Reply-To: <301039.rc1551047599@nixpkgs.nixlore.dev>
+References: <301039@nixpkgs.nixlore.dev> <301039.rc1551047599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/300755#issuecomment-2045502536
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301039#discussion_r1557985818
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -373,6 +373,14 @@ rec {
+>        merge = mergeEqualOption;
+>      };
+>  
+> +    hex = mkOptionType {
+> +      name = "hex";
+> +      description = "hexadecimal number";
+> +      descriptionClass = "noun";
+> +      check = x: str.check x && builtins.match "[0-9a-fA-F]+" x != null;
 
-https://discourse.nixos.org/t/lmms-vst-plugins/42985/3
+Counterexample for the "laws":
+
+```nix
+aType = coercedTo hexStr (v: { base16 = v; }) attrs;
+bType = coercedTo base64Str (v: { base64 = v; }) attrs;
+# counterexample for "laws"
+aValues = ["0000"];
+```
+
+Specifically,the definition is valid for both types, swapping the either runs a different coercion ie the inequalityj
+```nix
+(either bType aType).merge aValues
+  != (either aType bType).merge aValues
+```
+
+Counterexample for allowing prefix later, reusing the types:
+
+```nix
+values = ["0x00"];
+
+```
+
+
+This causes `(either aType bType).merge` to return `{ base16 = ... }` instead the current `{ base64 = ... }` attrset.

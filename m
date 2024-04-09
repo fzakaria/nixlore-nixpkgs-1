@@ -1,15 +1,15 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] charm-freeze: 0.1.4 -> 0.1.6
-Date: Tue, 09 Apr 2024 11:25:37 +0000
-Message-ID: <302810.c2044817765@nixpkgs.nixlore.dev>
-In-Reply-To: <302810@nixpkgs.nixlore.dev>
-References: <302810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn: allow install without node
+Date: Tue, 09 Apr 2024 11:26:22 +0000
+Message-ID: <302696.c2044821750@nixpkgs.nixlore.dev>
+In-Reply-To: <302696@nixpkgs.nixlore.dev>
+References: <302696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302810#issuecomment-2044817765
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302696#issuecomment-2044821750
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you so much!
+@GrahamcOfBorg eval

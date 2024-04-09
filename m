@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.arviz: 0.17.1 -> 0.18.0
-Date: Tue, 09 Apr 2024 21:50:36 +0000
-Message-ID: <301743.rc1558338068@nixpkgs.nixlore.dev>
-In-Reply-To: <301743.patch.b993e9c7b3d3@nixpkgs.nixlore.dev>
-References: <301743@nixpkgs.nixlore.dev> <301743.patch.b993e9c7b3d3@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 22:19:30 +0000
+Message-ID: <301743.rc1558362405@nixpkgs.nixlore.dev>
+In-Reply-To: <301743.rc1558338068@nixpkgs.nixlore.dev>
+References: <301743@nixpkgs.nixlore.dev> <301743.rc1558338068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301743#discussion_r1558338068
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301743#discussion_r1558362405
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 >      scipy
 >      setuptools
 
-Suspicious! There's no `build-system` argument and we're propagating `packagin` and `setuptools` without any comments as to why
+Yes. I think that this derivation was written this way is because all dependencies (even `setuptools`) are listed in [requirement.txt](https://github.com/arviz-devs/arviz/blob/v0.18.0/setup.py).

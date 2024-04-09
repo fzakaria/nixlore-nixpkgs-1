@@ -1,41 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ring-doorbell: 0.8.10 -> 0.8.11
-Date: Tue, 09 Apr 2024 09:01:39 +0000
-Message-ID: <302793.patch.fa6c71dcb060@nixpkgs.nixlore.dev>
-In-Reply-To: <302793@nixpkgs.nixlore.dev>
-References: <302793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: better way to install kio5 plugins
+Date: Tue, 09 Apr 2024 09:03:23 +0000
+Message-ID: <302758.rc1557266357@nixpkgs.nixlore.dev>
+In-Reply-To: <302758.patch.f18f62d23af7@nixpkgs.nixlore.dev>
+References: <302758@nixpkgs.nixlore.dev> <302758.patch.f18f62d23af7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302793/commits/fa6c71dcb060c7b8a64b9807cd99616d95f2e2d1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302758#discussion_r1557266357
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tchellomello/python-ring-doorbell/releases/tag/0.8.11
----
- pkgs/development/python-modules/ring-doorbell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+> @@ -170,7 +170,17 @@ in {
+> [...]
+> -        (pkgs.plasma5Packages.kio.override { withKcms = false; })
+> +        (
+> +          # Only symlink the KIO plugins, so we don't accidentally pull any services
+> +          # like KCMs or kcookiejar
+> +          let
+> +            kioPluginPath = "${pkgs.plasma5Packages.qtbase.qtPluginPrefix}/kf5/kio";
+> +            inherit (pkgs.plasma5Packages) kio;
+> +          in pkgs.runCommand "kio-plugins-only" {} ''
 
-diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
-index 68c0ba09b160..1ef168dbe476 100644
---- a/pkgs/development/python-modules/ring-doorbell/default.nix
-+++ b/pkgs/development/python-modules/ring-doorbell/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "ring-doorbell";
--  version = "0.8.10";
-+  version = "0.8.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "ring_doorbell";
-     inherit version;
--    hash = "sha256-MKN38SqSn97SF9Y7IzNO6PHsbExjRNXph0Pp1mTNjVI=";
-+    hash = "sha256-XygVfIf6zlKy2kv/9TKLG8MpYX4YnzYIKiSG7nP5YI8=";
-   };
- 
-   build-system = [ poetry-core ];
+```suggestion
+          in pkgs.runCommand "plasma5-kio-plugins-only" {} ''
+```

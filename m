@@ -1,31 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piv-agent: init at 0.21.0
-Date: Tue, 09 Apr 2024 09:27:39 +0000
-Message-ID: <302264.rc1557309193@nixpkgs.nixlore.dev>
-In-Reply-To: <302264.patch.110961b41048@nixpkgs.nixlore.dev>
-References: <302264@nixpkgs.nixlore.dev> <302264.patch.110961b41048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] insync-nautilus: init at 3.8.7.50516
+Date: Tue, 09 Apr 2024 09:28:06 +0000
+Message-ID: <302422.rc1557309954@nixpkgs.nixlore.dev>
+In-Reply-To: <302422.rc1557282353@nixpkgs.nixlore.dev>
+References: <302422@nixpkgs.nixlore.dev> <302422.rc1557282353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302264#discussion_r1557309193
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302422#discussion_r1557309954
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/piv-agent/package.nix b/pkgs/by-name/pi/piv-agent/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/by-name/in/insync/package.nix b/pkgs/by-name/in/insync/package.nix
+> @@ -22,36 +21,18 @@ let
 > [...]
-> +
-> +  buildInputs =
-> +    if stdenv.isDarwin
-> +    then [ darwin.apple_sdk.frameworks.PCSC ]
-> +    else [ pcsclite ];
-> +
-> +  meta = with lib; {
-> +    description = "An SSH and GPG agent which you can use with your PIV hardware security device (e.g. a Yubikey";
+> -
+> -     1) Currently the system try icon does not render correctly.
+> -    '';
+> -    mainProgram = "insync";
+> -  };
+> -
+> +  insyncDeb = (fetchurl {
+> +    url = "https://web.archive.org/web/20240409080945/https://cdn.insynchq.com/builds/linux/insync_${version}-${ubuntu-dist}.deb";
 
-```suggestion
-    description = "An SSH and GPG agent which you can use with your PIV hardware security device (e.g. a Yubikey)";
-```
-
-Please enclose the brackets AHHHHHHHH
+Now I understand.

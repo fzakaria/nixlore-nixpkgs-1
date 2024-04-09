@@ -1,15 +1,19 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.Rhisat2: fix build
-Date: Tue, 09 Apr 2024 21:58:29 +0000
-Message-ID: <302192.c2046114119@nixpkgs.nixlore.dev>
-In-Reply-To: <302192@nixpkgs.nixlore.dev>
-References: <302192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] offat: 0.16.0 -> 0.17.0
+Date: Tue, 09 Apr 2024 22:06:39 +0000
+Message-ID: <302549.r1990226255@nixpkgs.nixlore.dev>
+In-Reply-To: <302549@nixpkgs.nixlore.dev>
+References: <302549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302192#issuecomment-2046114119
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302549#pullrequestreview-1990226255
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah, we should try to fix it here. Probably those command line options dont make sense on aarch.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

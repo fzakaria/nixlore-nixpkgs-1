@@ -1,15 +1,25 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tlemotlemo" <tlemotlemo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rfc: 0.2.6 -> 1.0.0
-Date: Tue, 09 Apr 2024 06:43:12 +0000
-Message-ID: <302690.c2044256160@nixpkgs.nixlore.dev>
-In-Reply-To: <302690@nixpkgs.nixlore.dev>
-References: <302690@nixpkgs.nixlore.dev>
+Subject: Package request: postybirb-plus
+Date: Tue, 09 Apr 2024 06:43:20 +0000
+Message-ID: <302767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302690#issuecomment-2044256160
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302767
+X-GitHub-Login: tlemotlemo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+**Project description**
+
+Utility for publishing images to multiple art sites at once.
+
+**Metadata**
+
+* homepage URL: https://www.postybirb.com/
+* source URL: https://github.com/mvdicarlo/postybirb-plus
+* license: BSD 3-Clause License
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302767

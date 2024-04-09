@@ -1,63 +1,117 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python311Packages.ailment: format with nixfmt
-Date: Tue, 09 Apr 2024 21:05:37 +0000
-Message-ID: <302936.patch.8849930598be@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python311Packages.angr: format with nixfmt
+Date: Tue, 09 Apr 2024 21:05:38 +0000
+Message-ID: <302936.patch.376df0333ec9@nixpkgs.nixlore.dev>
 In-Reply-To: <302936@nixpkgs.nixlore.dev>
 References: <302936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302936/commits/8849930598beb4472597c133cd31812f96768a00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302936/commits/376df0333ec979a2735856e1429c4d2fb01b6b89
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ailment/default.nix        | 25 ++++++++-----------
- 1 file changed, 10 insertions(+), 15 deletions(-)
+ .../python-modules/angr/default.nix           | 77 +++++++++----------
+ 1 file changed, 37 insertions(+), 40 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
-index ac1080abb4f8..c01ea491bcd3 100644
---- a/pkgs/development/python-modules/ailment/default.nix
-+++ b/pkgs/development/python-modules/ailment/default.nix
-@@ -1,9 +1,10 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index 1f7a3d275c38..5b2d7bd54684 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -1,37 +1,38 @@
 -{ lib
+-, stdenv
+-, ailment
+-, archinfo
 -, buildPythonPackage
+-, cachetools
+-, capstone
+-, cffi
+-, claripy
+-, cle
+-, cppheaderparser
+-, dpkt
 -, fetchFromGitHub
+-, gitpython
+-, itanium-demangler
+-, mulpyplexer
+-, nampa
+-, networkx
+-, progressbar2
+-, protobuf
+-, psutil
+-, pycparser
+-, pyformlang
 -, pythonOlder
+-, pythonRelaxDepsHook
 -, pyvex
+-, rich
+-, rpyc
 -, setuptools
+-, sortedcontainers
+-, sqlalchemy
+-, sympy
+-, unicorn
+-, unique-log-filter
 +{
 +  lib,
++  stdenv,
++  ailment,
++  archinfo,
 +  buildPythonPackage,
++  cachetools,
++  capstone,
++  cffi,
++  claripy,
++  cle,
++  cppheaderparser,
++  dpkt,
 +  fetchFromGitHub,
++  gitpython,
++  itanium-demangler,
++  mulpyplexer,
++  nampa,
++  networkx,
++  progressbar2,
++  protobuf,
++  psutil,
++  pycparser,
++  pyformlang,
 +  pythonOlder,
++  pythonRelaxDepsHook,
 +  pyvex,
++  rich,
++  rpyc,
 +  setuptools,
++  sortedcontainers,
++  sqlalchemy,
++  sympy,
++  unicorn,
++  unique-log-filter,
  }:
  
  buildPythonPackage rec {
-@@ -20,20 +21,14 @@ buildPythonPackage rec {
-     hash = "sha256-ue780bhPpxv7Bnx9PX+HdQt3gcDSvTvK0FLPMopXQRY=";
+@@ -48,9 +49,7 @@ buildPythonPackage rec {
+     hash = "sha256-9NLQtwakM041yNY/mb9WbSGC1Q8AHHkiqqjf5bZUOlI=";
    };
  
--  build-system = [
--    setuptools
+-  pythonRelaxDeps = [
+-    "capstone"
 -  ];
-+  build-system = [ setuptools ];
++  pythonRelaxDeps = [ "capstone" ];
  
--  dependencies = [
--    pyvex
--  ];
-+  dependencies = [ pyvex ];
+   build-system = [
+     pythonRelaxDepsHook
+@@ -88,9 +87,7 @@ buildPythonPackage rec {
+   ];
  
-   # Tests depend on angr (possibly a circular dependency)
-   doCheck = false;
+   passthru.optional-dependencies = {
+-    AngrDB = [
+-      sqlalchemy
+-    ];
++    AngrDB = [ sqlalchemy ];
+   };
  
--  pythonImportsCheck = [
--    "ailment"
--  ];
-+  pythonImportsCheck = [ "ailment" ];
- 
-   meta = with lib; {
-     description = "The angr Intermediate Language";
+   setupPyBuildFlags = lib.optionals stdenv.isLinux [

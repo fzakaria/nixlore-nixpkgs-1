@@ -1,51 +1,47 @@
-From: "icewind1991" <icewind1991@users.noreply.github.com>
+From: "Robin Appelman" <robin@icewind.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: use initdbArgs in example postgresql upgrade script
-Date: Tue, 09 Apr 2024 12:40:22 +0000
-Message-ID: <302823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: use initdbArgs in example postgresql upgrade script
+Date: Tue, 09 Apr 2024 12:40:23 +0000
+Message-ID: <302823.patch.a3184ef2bfd7@nixpkgs.nixlore.dev>
+In-Reply-To: <302823@nixpkgs.nixlore.dev>
+References: <302823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302823/commits/a3184ef2bfd74597e656519b4199833ba27b7898
 X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 it's likely that the configured initdbArgs will still be relevant after the upgrade.
-
-## Description of changes
-
-Adding the `initdbArgs` to the example upgrade script will hopefully prevent users from unexpectedly "loosing" the db options set during upgrade
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/postgresql.md | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302823
-base-commit: a76c4553d7e741e17f289224eda135423de0491d
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index 8a587832cd8c..961f37cb84ac 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -196,6 +196,7 @@ For an upgrade, a script like this can be used to simplify the process:
+       newPostgres = pkgs.postgresql_13.withPackages (pp: [
+         # pp.plv8
+       ]);
++      cfg = config.services.postgresql;
+     in pkgs.writeScriptBin "upgrade-pg-cluster" ''
+       set -eux
+       # XXX it's perhaps advisable to stop all services that depend on postgresql
+@@ -205,12 +206,12 @@ For an upgrade, a script like this can be used to simplify the process:
+ 
+       export NEWBIN="${newPostgres}/bin"
+ 
+-      export OLDDATA="${config.services.postgresql.dataDir}"
+-      export OLDBIN="${config.services.postgresql.package}/bin"
++      export OLDDATA="${cfg.dataDir}"
++      export OLDBIN="${cfg.package}/bin"
+ 
+       install -d -m 0700 -o postgres -g postgres "$NEWDATA"
+       cd "$NEWDATA"
+-      sudo -u postgres $NEWBIN/initdb -D "$NEWDATA"
++      sudo -u postgres $NEWBIN/initdb -D "$NEWDATA" ${builtins.concatStringsSep " " cfg.initdbArgs}
+ 
+       sudo -u postgres $NEWBIN/pg_upgrade \
+         --old-datadir "$OLDDATA" --new-datadir "$NEWDATA" \

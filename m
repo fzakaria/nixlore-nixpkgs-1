@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lubelogger: 1.2.9 -> 1.3.0
-Date: Tue, 09 Apr 2024 03:55:37 +0000
-Message-ID: <302741.patch.1300357c0f77@nixpkgs.nixlore.dev>
-In-Reply-To: <302741@nixpkgs.nixlore.dev>
-References: <302741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: support using system fonts in Steam interface
+Date: Tue, 09 Apr 2024 03:55:40 +0000
+Message-ID: <302591.c2044104047@nixpkgs.nixlore.dev>
+In-Reply-To: <302591@nixpkgs.nixlore.dev>
+References: <302591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302741/commits/1300357c0f77a91788a6fda65f82c76c495bcc42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302591#issuecomment-2044104047
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lubelogger/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It does not eval for me on 0c165dec843e9aa71379c4928df273b5ea8b7df7. Is the steam module tested?
 
-diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
-index 72bef4a340af..e7526a74b671 100644
---- a/pkgs/by-name/lu/lubelogger/package.nix
-+++ b/pkgs/by-name/lu/lubelogger/package.nix
-@@ -6,13 +6,13 @@
- 
- buildDotnetModule rec {
-   pname = "lubelogger";
--  version = "1.2.9";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "hargata";
-     repo = "lubelog";
-     rev = "v${version}";
--    hash = "sha256-bzCPoWgI7JA5dEYKl2m1ZzNPXxNRAzZz1lFa7fVCkNw=";
-+    hash = "sha256-L2iimh1weZ2f1mh42ahJVZLnemY3kFGK19jLyhcktjI=";
-   };
- 
-   projectFile = "CarCareTracker.sln";
+```
+error:
+       … while calling the 'head' builtin
+
+         at /nix/store/j0dd6cvy5nfv70v5nvsx0glrfc2is0k6-source/lib/attrsets.nix:1541:11:
+
+         1540|         || pred here (elemAt values 1) (head values) then
+         1541|           head values
+             |           ^
+         1542|         else
+
+       … while evaluating the attribute 'value'
+
+         at /nix/store/j0dd6cvy5nfv70v5nvsx0glrfc2is0k6-source/lib/modules.nix:809:9:
+
+          808|     in warnDeprecation opt //
+          809|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |         ^
+          810|         inherit (res.defsFinal') highestPrio;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: attempt to call something which is not a function but a list
+
+       at /nix/store/j0dd6cvy5nfv70v5nvsx0glrfc2is0k6-source/pkgs/games/steam/fhsenv.nix:47:8:
+
+           46|     sqlite
+           47|   ] ++ extraPkgs pkgs;
+             |        ^
+           48|
+
+```

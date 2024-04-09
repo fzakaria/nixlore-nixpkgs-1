@@ -1,49 +1,103 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "Qubasa" <consulting@qube.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Maintainer renamed: luis -> qubasa.
-Date: Tue, 09 Apr 2024 12:57:45 +0000
-Message-ID: <302828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Maintainer renamed: luis -> qubasa. Removed vacant package rmount
+Date: Tue, 09 Apr 2024 12:57:46 +0000
+Message-ID: <302828.patch.30756bb4ff30@nixpkgs.nixlore.dev>
+In-Reply-To: <302828@nixpkgs.nixlore.dev>
+References: <302828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302828/commits/30756bb4ff30a1f0cdd45fa280bc36a7c08b7ae9
 X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I renamed myself on Github and this is my change reflecting that in the maintainers list.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                      | 12 ++++++------
+ pkgs/by-name/im/imhex/package.nix                    |  2 +-
+ .../compilers/kaitai-struct-compiler/default.nix     |  2 +-
+ pkgs/development/tools/analysis/hopper/default.nix   |  1 -
+ pkgs/tools/filesystems/rmount/default.nix            |  2 +-
+ 5 files changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302828
-base-commit: e6136044a93c3fac6b48f41223ae3f710096bd36
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4d9715f9784b..c61e34c7a705 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11761,12 +11761,6 @@
+     githubId = 5767106;
+     name = "Lukas Schmidt";
+   };
+-  luis = {
+-    email = "luis.nixos@gmail.com";
+-    github = "Luis-Hebendanz";
+-    githubId = 22085373;
+-    name = "Luis Hebendanz";
+-  };
+   luisdaranda = {
+     email = "luisdomingoaranda@gmail.com";
+     github = "propet";
+@@ -16300,6 +16294,12 @@
+     matrix = "@quantenzitrone:matrix.org";
+     name = "quantenzitrone";
+   };
++  qubasa = {
++    email = "consulting@qube.email";
++    github = "Qubasa";
++    githubId = 22085373;
++    name = "Luis Hebendanz";
++  };
+   queezle = {
+     email = "git@queezle.net";
+     github = "queezle42";
+diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+index 7ee075ae1888..5ff609bd3189 100644
+--- a/pkgs/by-name/im/imhex/package.nix
++++ b/pkgs/by-name/im/imhex/package.nix
+@@ -93,7 +93,7 @@ stdenv.mkDerivation rec {
+     description = "Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM";
+     homepage = "https://github.com/WerWolv/ImHex";
+     license = with licenses; [ gpl2Only ];
+-    maintainers = with maintainers; [ luis kashw2 cafkafk ];
++    maintainers = with maintainers; [ kashw2 cafkafk ];
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/compilers/kaitai-struct-compiler/default.nix b/pkgs/development/compilers/kaitai-struct-compiler/default.nix
+index 7d34bb312cf4..2fd4fba11e3b 100644
+--- a/pkgs/development/compilers/kaitai-struct-compiler/default.nix
++++ b/pkgs/development/compilers/kaitai-struct-compiler/default.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     description =
+       "Compiler to generate binary data parsers in C++ / C# / Go / Java / JavaScript / Lua / Perl / PHP / Python / Ruby ";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ luis ];
++    maintainers = with maintainers; [ qubasa ];
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
+index d7b519b04c34..2d2804603346 100644
+--- a/pkgs/development/tools/analysis/hopper/default.nix
++++ b/pkgs/development/tools/analysis/hopper/default.nix
+@@ -68,7 +68,6 @@ stdenv.mkDerivation rec {
+     description = "A macOS and Linux Disassembler";
+     license = licenses.unfree;
+     maintainers = with maintainers; [
+-      luis
+       Enteee
+     ];
+     platforms = platforms.linux;
+diff --git a/pkgs/tools/filesystems/rmount/default.nix b/pkgs/tools/filesystems/rmount/default.nix
+index ec4bb1392712..257db9af80f6 100644
+--- a/pkgs/tools/filesystems/rmount/default.nix
++++ b/pkgs/tools/filesystems/rmount/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Luis-Hebendanz/rmount";
+     description = "Remote mount utility which parses a json file";
+     license = licenses.mit;
+-    maintainers = [ maintainers.luis ];
++    maintainers = [ maintainers.qubasa ];
+     platforms = platforms.linux;
+     mainProgram = "rmount";
+   };

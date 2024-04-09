@@ -1,19 +1,27 @@
-From: "jrick" <jrick@users.noreply.github.com>
+From: "anonrig" <anonrig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: add openssh as input and fix path to the ssh(1) executable
-Date: Tue, 09 Apr 2024 00:55:52 +0000
-Message-ID: <297154.c2043948387@nixpkgs.nixlore.dev>
-In-Reply-To: <297154@nixpkgs.nixlore.dev>
-References: <297154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ada-url: init at 2.7.7
+Date: Tue, 09 Apr 2024 03:51:15 +0000
+Message-ID: <297294.rc1556835137@nixpkgs.nixlore.dev>
+In-Reply-To: <297294.patch.9e0fe5df005b@nixpkgs.nixlore.dev>
+References: <297294@nixpkgs.nixlore.dev> <297294.patch.9e0fe5df005b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297154#issuecomment-2043948387
-X-GitHub-Login: jrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297294#discussion_r1556835137
+X-GitHub-Login: anonrig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we want to run all of the regression tests then we would need openssh as a build input.
+> diff --git a/pkgs/by-name/ad/ada-url/conditional-dl.patch b/pkgs/by-name/ad/ada-url/conditional-dl.patch
+> @@ -0,0 +1,20 @@
+> [...]
+> + # Expand relative path. This is important if the provided path contains a tilde (~)
+> + get_filename_component(CPM_DOWNLOAD_LOCATION ${CPM_DOWNLOAD_LOCATION} ABSOLUTE)
+> + 
+> +-file(DOWNLOAD
+> +-     https://github.com/cpm-cmake/CPM.cmake/releases/download/v${CPM_DOWNLOAD_VERSION}/CPM.cmake
+> +-     ${CPM_DOWNLOAD_LOCATION} EXPECTED_HASH SHA256=${CPM_HASH_SUM}
+> +-)
+> ++if(NOT (EXISTS ${CPM_DOWNLOAD_LOCATION}))
 
-That said, I don't see checks being disabled and was quite curious why they were passing.  According to the logs nothing is being tested! The regress directories are being entered by make, but no tests are ran.  I'm unsure if this is expected or a issue with the got-portable port.
-
-(I also imagine it would not be very useful to drop in a different ssh implementation, since got is developed on openbsd and built with openssh in mind.  Some of the features rely on openssh-specific behaviors and flags.)
+@lemire should we fix this on Ada?

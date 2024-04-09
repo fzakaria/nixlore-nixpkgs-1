@@ -1,19 +1,27 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
-Date: Tue, 09 Apr 2024 06:59:11 +0000
-Message-ID: <302488.r1988251495@nixpkgs.nixlore.dev>
-In-Reply-To: <302488@nixpkgs.nixlore.dev>
-References: <302488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.2.7 -> 3.3.0
+Date: Tue, 09 Apr 2024 07:03:49 +0000
+Message-ID: <302490.rc1557049574@nixpkgs.nixlore.dev>
+In-Reply-To: <302490.rc1555723318@nixpkgs.nixlore.dev>
+References: <302490@nixpkgs.nixlore.dev> <302490.rc1555723318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#pullrequestreview-1988251495
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302490#discussion_r1557049574
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
+> @@ -20,20 +20,17 @@
+> [...]
+> +    hash = "sha256-c5nppnCMMtZ4pypjIZ6W8jvgviM25Q/RNISY0HBB35A=";
+>    };
+>  
+>    nativeBuildInputs = [ perl ];
+>  
+>    patches = [
+> -    # https://github.com/WayneD/rsync/issues/511#issuecomment-1774612577
+> -    # original source: https://build.opensuse.org/package/view_file/network/rsync/rsync-fortified-strlcpy-fix.patch?expand=1&rev=3f8dd2f4a404c96c0f69176e60893714
 
-Thank you!
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+I think `configure.ac-fix-failing...` patch is being applied.

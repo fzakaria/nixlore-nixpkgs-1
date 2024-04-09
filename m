@@ -1,51 +1,91 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dosbox-x: Get Darwin icon working
-Date: Tue, 09 Apr 2024 14:47:18 +0000
-Message-ID: <302846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dosbox-x: Get Darwin icon working
+Date: Tue, 09 Apr 2024 14:47:19 +0000
+Message-ID: <302846.patch.adbdc6020070@nixpkgs.nixlore.dev>
+In-Reply-To: <302846@nixpkgs.nixlore.dev>
+References: <302846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302846/commits/adbdc6020070af3846e7365d00a1ee5e4b8659e7
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #302674
-
-CC @pshirshov for testing
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emulators/dosbox-x/default.nix            | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302846
-base-commit: 2d295d752ee3cb9704681b1c912f56baa2b1ba0f
+diff --git a/pkgs/applications/emulators/dosbox-x/default.nix b/pkgs/applications/emulators/dosbox-x/default.nix
+index c499c69e5442..7ec2b8df3b71 100644
+--- a/pkgs/applications/emulators/dosbox-x/default.nix
++++ b/pkgs/applications/emulators/dosbox-x/default.nix
+@@ -10,6 +10,7 @@
+ , fluidsynth
+ , freetype
+ , glib
++, libicns
+ , libpcap
+ , libpng
+ , libslirp
+@@ -18,6 +19,7 @@
+ , makeWrapper
+ , ncurses
+ , pkg-config
++, python3
+ , SDL2
+ , SDL2_net
+ , testers
+@@ -36,12 +38,29 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-EcAp7KyqXdBACEbPgkM1INoKeGVo7hMDUx97y2RcX+k=";
+   };
+ 
++  # sips is unavailable in sandbox, replacing with imagemagick breaks build due to wrong Foundation propagation(?) so don't generate resolution variants
++  # iconutil is unavailable, replace with png2icns from libicns
++  # Patch bad hardcoded compiler
++  # Don't mess with codesign, doesn't seem to work?
++  postPatch = ''
++    substituteInPlace Makefile.am \
++      --replace-fail 'sips' '## sips' \
++      --replace-fail 'iconutil -c icns -o contrib/macos/dosbox.icns src/dosbox.iconset' 'png2icns contrib/macos/dosbox.icns contrib/macos/dosbox-x.png' \
++      --replace-fail 'g++' "$CXX" \
++      --replace-fail 'codesign' '## codesign'
++  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    patchShebangs appbundledeps.py
++  '';
++
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+     makeWrapper
+     pkg-config
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    libicns
++    python3
+   ];
+ 
+   buildInputs = [
+@@ -75,9 +94,22 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   hardeningDisable = [ "format" ]; # https://github.com/joncampbell123/dosbox-x/issues/4436
+ 
++  # Build optional App Bundle target, which needs at least one arch-suffixed binary
++  postBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    cp src/dosbox-x src/dosbox-x-$(uname -m)
++    make dosbox-x.app
++  '';
++
+   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     wrapProgram $out/bin/dosbox-x \
+       --prefix PATH : ${lib.makeBinPath [ yad ]}
++  ''
++  # Install App Bundle, wrap regular binary into bundle's binary to get the icon working
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir $out/Applications
++    mv dosbox-x.app $out/Applications/
++    mv $out/bin/dosbox-x $out/Applications/dosbox-x.app/Contents/MacOS/dosbox-x
++    makeWrapper $out/Applications/dosbox-x.app/Contents/MacOS/dosbox-x $out/bin/dosbox-x
+   '';
+ 
+   passthru.tests.version = testers.testVersion {

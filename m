@@ -1,15 +1,44 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] warp-terminal: 0.2024.03.26.08.02.stable_02 -> 0.2024.04.02.08.02.stable_01
-Date: Tue, 09 Apr 2024 21:20:05 +0000
-Message-ID: <302933.c2046070399@nixpkgs.nixlore.dev>
-In-Reply-To: <302933@nixpkgs.nixlore.dev>
-References: <302933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.angr: 9.2.97 -> 9.2.98
+Date: Tue, 09 Apr 2024 21:21:30 +0000
+Message-ID: <302936.c2046072035@nixpkgs.nixlore.dev>
+In-Reply-To: <302936@nixpkgs.nixlore.dev>
+References: <302936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302933#issuecomment-2046070399
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302936#issuecomment-2046072035
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source PR seems to have been squash merged but there is a patch from a previous PR that is missing, the expected commits seem to be 4844f7dad30a6b8f7aa39ab709c306e5b5fe0945 7872e50e11b94fc42c14dae8fb22f9ea16a63921
+Result of `nixpkgs-review pr 302936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  26 packages built:
+
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist
+- python312Packages.ailment
+- python312Packages.ailment.dist
+- python312Packages.archinfo
+- python312Packages.archinfo.dist
+- python312Packages.claripy
+- python312Packages.claripy.dist
+- python312Packages.cle
+- python312Packages.cle.dist
+- python312Packages.pyvex
+- python312Packages.pyvex.dist

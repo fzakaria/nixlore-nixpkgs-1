@@ -1,63 +1,98 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.meshtastic: 2.3.3 -> 2.3.4
-Date: Tue, 09 Apr 2024 21:23:11 +0000
-Message-ID: <302941.patch.b36107b4fdf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.meshtastic:format with nixfmt
+Date: Tue, 09 Apr 2024 21:23:12 +0000
+Message-ID: <302941.patch.bdac71697566@nixpkgs.nixlore.dev>
 In-Reply-To: <302941@nixpkgs.nixlore.dev>
 References: <302941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302941/commits/b36107b4fdf288f5b287e0a019e8605605e29baf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302941/commits/bdac71697566f7d5d09ed70670684accab6464b2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/meshtastic/python/releases/tag/2.3.4
 ---
- .../python-modules/meshtastic/default.nix        | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../python-modules/meshtastic/default.nix     | 51 +++++++++----------
+ 1 file changed, 23 insertions(+), 28 deletions(-)
 
 diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
-index bc00d859f6b8..e169b2d07075 100644
+index e169b2d07075..7fab04572aa6 100644
 --- a/pkgs/development/python-modules/meshtastic/default.nix
 +++ b/pkgs/development/python-modules/meshtastic/default.nix
-@@ -21,7 +21,7 @@
+@@ -1,22 +1,23 @@
+-{ lib
+-, bleak
+-, buildPythonPackage
+-, dotmap
+-, fetchFromGitHub
+-, pexpect
+-, protobuf
+-, pygatt
+-, pypubsub
+-, pyqrcode
+-, pyserial
+-, pytap2
+-, pytestCheckHook
+-, pythonOlder
+-, pyyaml
+-, requests
+-, setuptools
+-, tabulate
+-, timeago
++{
++  lib,
++  bleak,
++  buildPythonPackage,
++  dotmap,
++  fetchFromGitHub,
++  pexpect,
++  protobuf,
++  pygatt,
++  pypubsub,
++  pyqrcode,
++  pyserial,
++  pytap2,
++  pytestCheckHook,
++  pythonOlder,
++  pyyaml,
++  requests,
++  setuptools,
++  tabulate,
++  timeago,
+ }:
  
  buildPythonPackage rec {
-   pname = "meshtastic";
--  version = "2.3.3";
-+  version = "2.3.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "meshtastic";
-     repo = "Meshtastic-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-kydZgOiQHDovQ5RwyLru2nyHoCEVZClq8wJit/mnbvU=";
-+    hash = "sha256-WxiddF1n9lyxKkZk1MU40NzLh6goLVs81mbJZ3F33R8=";
+@@ -33,9 +34,7 @@ buildPythonPackage rec {
+     hash = "sha256-WxiddF1n9lyxKkZk1MU40NzLh6goLVs81mbJZ3F33R8=";
    };
  
-   build-system = [
-@@ -74,13 +74,17 @@ buildPythonPackage rec {
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     bleak
+@@ -54,9 +53,7 @@ buildPythonPackage rec {
+   ];
+ 
+   passthru.optional-dependencies = {
+-    tunnel = [
+-      pytap2
+-    ];
++    tunnel = [ pytap2 ];
+   };
+ 
+   nativeCheckInputs = [
+@@ -68,9 +65,7 @@ buildPythonPackage rec {
+     export PATH="$PATH:$out/bin";
+   '';
+ 
+-  pythonImportsCheck = [
+-    "meshtastic"
+-  ];
++  pythonImportsCheck = [ "meshtastic" ];
  
    disabledTests = [
      # TypeError
--    "test_main_info"
--    "test_main_support"
-+    "test_main_info_with_seriallog_output_txt"
-+    "test_main_info_with_seriallog_stdout"
-     "test_main_info_with_tcp_interfa"
-+    "test_main_info"
-     "test_main_no_proto"
--    "test_main_info_with_seriallog_stdout"
--    "test_main_info_with_seriallog_output_txt"
-+    "test_main_support"
-+    "test_MeshInterface"
-+    "test_message_to_json_shows_all"
-+    "test_SerialInterface_single_port"
-     "test_support_info"
-+    "test_TCPInterface"
-   ];
- 
-   meta = with lib; {

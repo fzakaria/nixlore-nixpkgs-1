@@ -1,103 +1,77 @@
-From: "Qubasa" <consulting@qube.email>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Maintainer renamed: luis -> qubasa. Removed vacant package rmount
-Date: Tue, 09 Apr 2024 12:57:46 +0000
-Message-ID: <302828.patch.30756bb4ff30@nixpkgs.nixlore.dev>
-In-Reply-To: <302828@nixpkgs.nixlore.dev>
-References: <302828@nixpkgs.nixlore.dev>
+Subject: nixos/calibre-web: broken with `packaging<24,>=21 not satisfied by version 24.0`
+Date: Tue, 09 Apr 2024 12:59:09 +0000
+Message-ID: <302829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302828/commits/30756bb4ff30a1f0cdd45fa280bc36a7c08b7ae9
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302829
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                      | 12 ++++++------
- pkgs/by-name/im/imhex/package.nix                    |  2 +-
- .../compilers/kaitai-struct-compiler/default.nix     |  2 +-
- pkgs/development/tools/analysis/hopper/default.nix   |  1 -
- pkgs/tools/filesystems/rmount/default.nix            |  2 +-
- 5 files changed, 9 insertions(+), 10 deletions(-)
+### Describe the bug
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4d9715f9784b..c61e34c7a705 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11761,12 +11761,6 @@
-     githubId = 5767106;
-     name = "Lukas Schmidt";
-   };
--  luis = {
--    email = "luis.nixos@gmail.com";
--    github = "Luis-Hebendanz";
--    githubId = 22085373;
--    name = "Luis Hebendanz";
--  };
-   luisdaranda = {
-     email = "luisdomingoaranda@gmail.com";
-     github = "propet";
-@@ -16300,6 +16294,12 @@
-     matrix = "@quantenzitrone:matrix.org";
-     name = "quantenzitrone";
-   };
-+  qubasa = {
-+    email = "consulting@qube.email";
-+    github = "Qubasa";
-+    githubId = 22085373;
-+    name = "Luis Hebendanz";
-+  };
-   queezle = {
-     email = "git@queezle.net";
-     github = "queezle42";
-diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-index 7ee075ae1888..5ff609bd3189 100644
---- a/pkgs/by-name/im/imhex/package.nix
-+++ b/pkgs/by-name/im/imhex/package.nix
-@@ -93,7 +93,7 @@ stdenv.mkDerivation rec {
-     description = "Hex Editor for Reverse Engineers, Programmers and people who value their retinas when working at 3 AM";
-     homepage = "https://github.com/WerWolv/ImHex";
-     license = with licenses; [ gpl2Only ];
--    maintainers = with maintainers; [ luis kashw2 cafkafk ];
-+    maintainers = with maintainers; [ kashw2 cafkafk ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/development/compilers/kaitai-struct-compiler/default.nix b/pkgs/development/compilers/kaitai-struct-compiler/default.nix
-index 7d34bb312cf4..2fd4fba11e3b 100644
---- a/pkgs/development/compilers/kaitai-struct-compiler/default.nix
-+++ b/pkgs/development/compilers/kaitai-struct-compiler/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-     description =
-       "Compiler to generate binary data parsers in C++ / C# / Go / Java / JavaScript / Lua / Perl / PHP / Python / Ruby ";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ luis ];
-+    maintainers = with maintainers; [ qubasa ];
-     platforms = platforms.unix;
-   };
- }
-diff --git a/pkgs/development/tools/analysis/hopper/default.nix b/pkgs/development/tools/analysis/hopper/default.nix
-index d7b519b04c34..2d2804603346 100644
---- a/pkgs/development/tools/analysis/hopper/default.nix
-+++ b/pkgs/development/tools/analysis/hopper/default.nix
-@@ -68,7 +68,6 @@ stdenv.mkDerivation rec {
-     description = "A macOS and Linux Disassembler";
-     license = licenses.unfree;
-     maintainers = with maintainers; [
--      luis
-       Enteee
-     ];
-     platforms = platforms.linux;
-diff --git a/pkgs/tools/filesystems/rmount/default.nix b/pkgs/tools/filesystems/rmount/default.nix
-index ec4bb1392712..257db9af80f6 100644
---- a/pkgs/tools/filesystems/rmount/default.nix
-+++ b/pkgs/tools/filesystems/rmount/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/Luis-Hebendanz/rmount";
-     description = "Remote mount utility which parses a json file";
-     license = licenses.mit;
--    maintainers = [ maintainers.luis ];
-+    maintainers = [ maintainers.qubasa ];
-     platforms = platforms.linux;
-     mainProgram = "rmount";
-   };
+The nixos module `services.calibre-web` is not working.
+
+### Steps To Reproduce
+
+1. Use config
+```nix
+    services.calibre-web = {
+      enable = true;
+      options = {
+        calibreLibrary = "/some/path";
+      };
+    };
+```
+Result:
+```
+error: builder for '/nix/store/zd9jwfszimkf68y0mddvfmrdwlm7yrar-python3.11-limits-3.9.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > adding 'limits-3.9.0.dist-info/top_level.txt'
+       > adding 'limits-3.9.0.dist-info/RECORD'
+       > removing build/bdist.linux-x86_64/wheel
+       > Successfully built limits-3.9.0-py3-none-any.whl
+       > Finished creating a wheel...
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for limits-3.9.0-py3-none-any.whl
+       >   - packaging<24,>=21 not satisfied by version 24.0
+       For full logs, run 'nix log /nix/store/zd9jwfszimkf68y0mddvfmrdwlm7yrar-python3.11-limits-3.9.0.drv'.
+error: 1 dependencies of derivation '/nix/store/k58dhfby0280gkpgi3967060r3ph9sgq-python3.11-flask-limiter-3.5.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/w4p7xjppx0f227b25mssx6r2n4qf910j-calibre-web-0.6.21.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/saxrws3vr9lp3s1nil1bvyzkp2r9qq7v-unit-calibre-web.service.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/y3fynnzkisa4bzx284fb46b8a18apcl2-system-units.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/avzrbh61fsrsqlrargghpf3y7qk9czaz-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/xqfy2hqwl913dg2m24lxx8vfx4kl0qhq-nixos-system-dewey-24.05.20240403.fd281bd.drv' failed to build
+```
+### Expected behavior
+
+It should work
+
+### Notify maintainers
+
+@pborzenkov
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.12, NixOS, 24.05 (Uakari), 24.05.20240403.fd281bd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/n2g5cqwv8qf5p6vjxny6pg3blbdij12k-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302829

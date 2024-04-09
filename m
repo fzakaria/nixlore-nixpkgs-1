@@ -1,39 +1,33 @@
-From: "toastal" <toastal@posteo.net>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_zfs=5Funstable:_2.2.3-unstable-2024-03-30_=E2=86=92?= =?utf-8?q?_2.2.3-unstable-2024-04-09?=
-Date: Tue, 09 Apr 2024 07:49:40 +0000
-Message-ID: <302778.patch.634308e6f59f@nixpkgs.nixlore.dev>
-In-Reply-To: <302778@nixpkgs.nixlore.dev>
-References: <302778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayfarer: init at 1.2.4
+Date: Tue, 09 Apr 2024 07:50:05 +0000
+Message-ID: <302772.rc1557140807@nixpkgs.nixlore.dev>
+In-Reply-To: <302772.patch.2f318100a667@nixpkgs.nixlore.dev>
+References: <302772@nixpkgs.nixlore.dev> <302772.patch.2f318100a667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302778/commits/634308e6f59fb71b1f8a2c8b04f0fd3415f35bcb
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302772#discussion_r1557140807
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/wa/wayfarer/package.nix b/pkgs/by-name/wa/wayfarer/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Screen recorder for GNOME / Wayland / pipewire";
+> +    homepage = "https://github.com/stronnag/wayfarer";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ fgaz ];
+> +    mainProgram = "wayfarer";
+> +    platforms = platforms.all;
 
-diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-index 786df2273522..c8db9c5c5df9 100644
---- a/pkgs/os-specific/linux/zfs/unstable.nix
-+++ b/pkgs/os-specific/linux/zfs/unstable.nix
-@@ -22,13 +22,13 @@ callPackage ./generic.nix args {
-   # IMPORTANT: Always use a tagged release candidate or commits from the
-   # zfs-<version>-staging branch, because this is tested by the OpenZFS
-   # maintainers.
--  version = "2.2.3-unstable-2024-03-30";
--  rev = "deb7a84231aff8d772bb4ce9fa486d1886f1a2b6";
-+  version = "2.2.3-unstable-2024-04-09";
-+  rev = "28520cad2500b60ce8653e431990e33f77ff08f7";
- 
-   isUnstable = true;
-   tests = [
-     nixosTests.zfs.unstable
-   ];
- 
--  hash = "sha256-d9ZoUFuHPmJmIBbJKENVTCTJ5U3As+3NYHk9ghWxCCA=";
-+  hash = "sha256-lGoiTmCWOxqACSYY0WA0gN6CN/1FyYhSVHmtYC1Izhg=";
- }
+I'd suggest
+
+```suggestion
+    platforms = subtractLists platforms.darwin platforms.unix;
+```
+
+here, as this is targeting mutter and linux streaming stack (which can also possibly be found on other unixes, though). Building on darwin will not be useful at all.

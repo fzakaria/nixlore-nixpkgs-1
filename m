@@ -1,29 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sst: init at 0.0.246
-Date: Tue, 09 Apr 2024 10:23:03 +0000
-Message-ID: <300478.rc1557394627@nixpkgs.nixlore.dev>
-In-Reply-To: <300478.patch.e0e6cefba89a@nixpkgs.nixlore.dev>
-References: <300478@nixpkgs.nixlore.dev> <300478.patch.e0e6cefba89a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages.autoAddX: Deprecate
+Date: Tue, 09 Apr 2024 10:40:38 +0000
+Message-ID: <300321.rc1557418288@nixpkgs.nixlore.dev>
+In-Reply-To: <300321.patch.52eb8850b82e@nixpkgs.nixlore.dev>
+References: <300321@nixpkgs.nixlore.dev> <300321.patch.52eb8850b82e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300478#discussion_r1557394627
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300321#discussion_r1557418288
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sst/package.nix b/pkgs/by-name/ss/sst/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
-> +
-> +  CGO_ENABLED = 0;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/sst/ion";
-> +    description = "Ion is a new engine for deploying SST apps. It uses Pulumi and Terraform, as opposed to CDK and CloudFormation..";
+> diff --git a/pkgs/development/cuda-modules/setup-hooks/extension.nix b/pkgs/development/cuda-modules/setup-hooks/extension.nix
+> @@ -1,10 +1,5 @@
+>  final: _: {
+> -  # TODO:
 
-```suggestion
-    description = "Ion is a new engine for deploying SST apps using Pulumi and Terraform";
-```
+Don't we want to deprecate `cudaPackages.autoFixElfFiles` too?

@@ -1,39 +1,49 @@
-From: "Julie B." <no-reply@bbjubjub.fr>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphicsmagick: include pkg-config among nativeBuildInputs
-Date: Tue, 09 Apr 2024 08:13:32 +0000
-Message-ID: <302786.patch.e0220f20738a@nixpkgs.nixlore.dev>
-In-Reply-To: <302786@nixpkgs.nixlore.dev>
-References: <302786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.google-cloud-securitycenter: 1.30.0 -> 1.30.1
+Date: Tue, 09 Apr 2024 08:14:42 +0000
+Message-ID: <302787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302786/commits/e0220f20738af90450ffd7baccca301b9f18a4ba
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302787
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is necessary in order to enable SVG support.
----
- pkgs/by-name/gr/graphicsmagick/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-securitycenter-v1.30.1/packages/google-cloud-securitycenter/CHANGELOG.md
 
-diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
-index fb6a9fbd29af..1bed406de757 100644
---- a/pkgs/by-name/gr/graphicsmagick/package.nix
-+++ b/pkgs/by-name/gr/graphicsmagick/package.nix
-@@ -15,6 +15,7 @@
- , libwebp
- , libxml2
- , nukeReferences
-+, pkg-config
- , quantumdepth ? 8
- , runCommand
- , stdenv
-@@ -50,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     nukeReferences
-+    pkg-config
-     xz
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302787
+base-commit: 34cb5b90f18a0f9a679dc6af43997682185d4d9e

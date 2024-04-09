@@ -1,15 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pop-icon-theme: 3.3.0 -> 3.5.0
-Date: Tue, 09 Apr 2024 10:51:25 +0000
-Message-ID: <302666.merged.1712659885@nixpkgs.nixlore.dev>
-In-Reply-To: <302666@nixpkgs.nixlore.dev>
-References: <302666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbclPackages.nyxt: 3.11.5 -> 3.11.6
+Date: Tue, 09 Apr 2024 10:51:41 +0000
+Message-ID: <302809.c2044703960@nixpkgs.nixlore.dev>
+In-Reply-To: <302809@nixpkgs.nixlore.dev>
+References: <302809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302666
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302809#issuecomment-2044703960
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25f58a5349027a051558409b1b39e2c957498830.
+Result of `nixpkgs-review pr 302809` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- nyxt
+- sbclPackages.nyxt

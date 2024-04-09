@@ -1,15 +1,17 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glsl_analyzer: init at 1.4.5
-Date: Mon, 08 Apr 2024 15:09:01 +0000
-Message-ID: <295076.c2043014128@nixpkgs.nixlore.dev>
-In-Reply-To: <295076@nixpkgs.nixlore.dev>
-References: <295076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] gauge: add plugin support
+Date: Tue, 09 Apr 2024 10:36:51 +0000
+Message-ID: <295283.c2044681085@nixpkgs.nixlore.dev>
+In-Reply-To: <295283@nixpkgs.nixlore.dev>
+References: <295283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295076#issuecomment-2043014128
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295283#issuecomment-2044681085
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't figure out what the fix might be, sorry, and didn't keep the error around long enough to file a primary bug against the `zig` derivation.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3768

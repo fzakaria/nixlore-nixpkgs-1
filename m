@@ -1,46 +1,66 @@
-From: "clkamp" <clkamp@users.noreply.github.com>
+From: =?utf-8?q?Christian_L=C3=BCtke_Stetzkamp?= <christian@lkamp.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] justbuild: Fix build
-Date: Tue, 09 Apr 2024 18:07:47 +0000
-Message-ID: <302892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] justbuild: Fix build
+Date: Tue, 09 Apr 2024 18:07:48 +0000
+Message-ID: <302892.patch.5c0117766630@nixpkgs.nixlore.dev>
+In-Reply-To: <302892@nixpkgs.nixlore.dev>
+References: <302892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302892/commits/5c0117766630ac7ec5929b47ec3f5d2f0eba87b6
 X-GitHub-Login: clkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ju/justbuild/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302892
-base-commit: fb158384bd7efb5fbad6fb1633dabfdb4718f7d1
+diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
+index 42510b0ade0b..550aa3349735 100644
+--- a/pkgs/by-name/ju/justbuild/package.nix
++++ b/pkgs/by-name/ju/justbuild/package.nix
+@@ -11,7 +11,7 @@
+   openssl,
+ 
+   pkg-config,
+-  protobuf_23,
++  protobuf_24,
+   grpc,
+   pandoc,
+   python3,
+@@ -75,19 +75,21 @@ stdenv.mkDerivation rec {
+     grpc
+     libgit2
+     openssl
+-    # Using protobuf 23 because this is the same version upstream currently
+-    # uses for bundled builds
++    # Using protobuf 24 because the current version of grpc is build using
++    # protobuf 24 and therefore the older protobuf version causes errors
++    # during build.
++    # Upstream currently uses protobuf 23 for bundled builds
+     # For future updates: The currently used version can be found in the file
+     # etc/repos.json: https://github.com/just-buildsystem/justbuild/blob/master/etc/repos.json
+     # under the key .repositories.protobuf
+-    protobuf_23
++    protobuf_24
+     python3
+   ];
+ 
+   postPatch = ''
+     sed -ie 's|\./bin/just-mr.py|${python3}/bin/python3 ./bin/just-mr.py|' bin/bootstrap.py
+     sed -ie 's|#!/usr/bin/env python3|#!${python3}/bin/python3|' bin/parallel-bootstrap-traverser.py
+-    jq '.repositories.protobuf.pkg_bootstrap.local_path = "${protobuf_23}"' etc/repos.json > etc/repos.json.patched
++    jq '.repositories.protobuf.pkg_bootstrap.local_path = "${protobuf_24}"' etc/repos.json > etc/repos.json.patched
+     mv etc/repos.json.patched etc/repos.json
+     jq '.repositories.com_github_grpc_grpc.pkg_bootstrap.local_path = "${grpc}"' etc/repos.json > etc/repos.json.patched
+     mv etc/repos.json.patched etc/repos.json
+@@ -170,7 +172,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = true; # last successful build 2024-01-26
++    broken = stdenv.isDarwin;
+     description = "a generic build tool";
+     homepage = "https://github.com/just-buildsystem/justbuild";
+     license = licenses.asl20;

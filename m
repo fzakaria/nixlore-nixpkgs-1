@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: Expose the unpatched kernel
-Date: Tue, 09 Apr 2024 19:23:36 +0000
-Message-ID: <299736.c2045910116@nixpkgs.nixlore.dev>
-In-Reply-To: <299736@nixpkgs.nixlore.dev>
-References: <299736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.2.1 -> 2.2.2
+Date: Tue, 09 Apr 2024 21:26:52 +0000
+Message-ID: <299607.merged.1712698012@nixpkgs.nixlore.dev>
+In-Reply-To: <299607@nixpkgs.nixlore.dev>
+References: <299607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299736#issuecomment-2045910116
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299607
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative PR touching the module system: #302905
+Merged into master as c0ed389f10d9f4780286e279af28f9cc2b6332fd.

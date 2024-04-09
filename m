@@ -1,16 +1,15 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 23.12.1 -> 24.04
-Date: Tue, 09 Apr 2024 05:13:36 +0000
-Message-ID: <302013.c2044161654@nixpkgs.nixlore.dev>
-In-Reply-To: <302013@nixpkgs.nixlore.dev>
-References: <302013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 24.0.3 -> 24.0.4
+Date: Tue, 09 Apr 2024 06:45:12 +0000
+Message-ID: <301941.c2044258582@nixpkgs.nixlore.dev>
+In-Reply-To: <301941@nixpkgs.nixlore.dev>
+References: <301941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302013#issuecomment-2044161654
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301941#issuecomment-2044258582
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@donovanglover this seems unrelated to this PR, but looks to be https://github.com/RustPython/Parser/pull/111
-Should I just apply that patch?
+It was actually a bug in meson that triggers in mesa. Here is a fix: https://github.com/NixOS/nixpkgs/pull/299031/commits/e3f6f5742facac13428354c6fca13abac32738e1 will make it a PR.

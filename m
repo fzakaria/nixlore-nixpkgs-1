@@ -1,55 +1,113 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pymodbus: refactor
-Date: Tue, 09 Apr 2024 16:13:21 +0000
-Message-ID: <302867.patch.6748f9d67df2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pymodbus: format with nixfmt
+Date: Tue, 09 Apr 2024 16:13:22 +0000
+Message-ID: <302867.patch.c0154061868b@nixpkgs.nixlore.dev>
 In-Reply-To: <302867@nixpkgs.nixlore.dev>
 References: <302867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302867/commits/6748f9d67df2f1867aa0921214ecbe0bbb33cf6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302867/commits/c0154061868b5d3ad04c024375235cf89c9ed35a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymodbus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pymodbus/default.nix       | 65 +++++++++----------
+ 1 file changed, 31 insertions(+), 34 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index 11fc12454cf3..9615efa81751 100644
+index 9615efa81751..f85b893c24bb 100644
 --- a/pkgs/development/python-modules/pymodbus/default.nix
 +++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   version = "3.6.7";
-   pyproject = true;
+@@ -1,20 +1,21 @@
+-{ lib
+-, aiohttp
+-, buildPythonPackage
+-, click
+-, fetchFromGitHub
+-, prompt-toolkit
+-, pygments
+-, pyserial
+-, pytest-asyncio
+-, pytest-xdist
+-, pytestCheckHook
+-, pythonOlder
+-, redis
+-, setuptools
+-, sqlalchemy
+-, twisted
+-, typer
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  click,
++  fetchFromGitHub,
++  prompt-toolkit,
++  pygments,
++  pyserial,
++  pytest-asyncio,
++  pytest-xdist,
++  pytestCheckHook,
++  pythonOlder,
++  redis,
++  setuptools,
++  sqlalchemy,
++  twisted,
++  typer,
+ }:
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "pymodbus-dev";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+@@ -36,9 +37,7 @@ buildPythonPackage rec {
        --replace-fail "--cov-report html " ""
    '';
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-   ];
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
  
-@@ -85,7 +85,6 @@ buildPythonPackage rec {
+   passthru.optional-dependencies = {
+     repl = [
+@@ -48,9 +47,7 @@ buildPythonPackage rec {
+       pygments
+       click
+     ] ++ typer.optional-dependencies.all;
+-    serial = [
+-      pyserial
+-    ];
++    serial = [ pyserial ];
+   };
+ 
+   nativeCheckInputs = [
+@@ -70,18 +67,18 @@ buildPythonPackage rec {
+     popd
+   '';
+ 
+-  pythonImportsCheck = [
+-    "pymodbus"
+-  ];
++  pythonImportsCheck = [ "pymodbus" ];
+ 
+-  disabledTests = [
+-    # Tests often hang
+-    "test_connected"
+-  ] ++ lib.optionals (lib.versionAtLeast aiohttp.version "3.9.0") [
+-    "test_split_serial_packet"
+-    "test_serial_poll"
+-    "test_simulator"
+-  ];
++  disabledTests =
++    [
++      # Tests often hang
++      "test_connected"
++    ]
++    ++ lib.optionals (lib.versionAtLeast aiohttp.version "3.9.0") [
++      "test_split_serial_packet"
++      "test_serial_poll"
++      "test_simulator"
++    ];
  
    meta = with lib; {
      description = "Python implementation of the Modbus protocol";
--    mainProgram = "pymodbus.simulator";
-     longDescription = ''
-       Pymodbus is a full Modbus protocol implementation using twisted,
-       torndo or asyncio for its asynchronous communications core. It can
-@@ -96,5 +95,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/pymodbus-dev/pymodbus/releases/tag/v${version}";
-     license = with licenses; [ bsd3 ];
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "pymodbus.simulator";
-   };
- }

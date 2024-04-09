@@ -1,39 +1,36 @@
 From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] gnomeExtensions.arcmenu: 52 -> 55
-Date: Tue, 09 Apr 2024 16:01:11 +0000
-Message-ID: <302860.patch.71842a22b33a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] gnomeExtensions.pop-shell: set `passthru.updateScript`
+Date: Tue, 09 Apr 2024 16:01:12 +0000
+Message-ID: <302860.patch.b50ce1f5d2b9@nixpkgs.nixlore.dev>
 In-Reply-To: <302860@nixpkgs.nixlore.dev>
 References: <302860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302860/commits/71842a22b33ae021e9624b60490b5c8f87868962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302860/commits/b50ce1f5d2b9e5f12ee4c09859c72f3cdd43bd05
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/arcmenu/ArcMenu/-/compare/v52...v55
 ---
- pkgs/desktops/gnome/extensions/arcmenu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/extensions/pop-shell/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/arcmenu/default.nix b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-index a4e1fea6931c..9e0747ad876b 100644
---- a/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-+++ b/pkgs/desktops/gnome/extensions/arcmenu/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+index 2c383b45f48d..d5cf2c21ef6a 100644
+--- a/pkgs/desktops/gnome/extensions/pop-shell/default.nix
++++ b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, glib, gjs, typescript }:
++{ stdenv, lib, fetchFromGitHub, glib, gjs, typescript, unstableGitUpdater }:
  
  stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-arcmenu";
--  version = "52";
-+  version = "55";
- 
-   src = fetchFromGitLab {
-     owner = "arcmenu";
-     repo = "ArcMenu";
-     rev = "v${version}";
--    sha256 = "sha256-nZRdNkS4JfSwtqQsROKa1+eqcgwMQwVsqgeWVPpZIi0=";
-+    sha256 = "sha256-xLKvcrZkqcj7aHiv9JumLWSP5LbajITAyopCIwGqpkE=";
+   pname = "gnome-shell-extension-pop-shell";
+@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+   passthru = {
+     extensionUuid = "pop-shell@system76.com";
+     extensionPortalSlug = "pop-shell";
++    updateScript = unstableGitUpdater { };
    };
  
-   patches = [
+   postPatch = ''

@@ -1,15 +1,17 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pwm-lpss` and `pwm-lpss-platform` kernel modules missing
-Date: Tue, 09 Apr 2024 07:57:21 +0000
-Message-ID: <293223.c2044376803@nixpkgs.nixlore.dev>
-In-Reply-To: <293223@nixpkgs.nixlore.dev>
-References: <293223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pylint: 3.0.3 -> 3.1.0
+Date: Tue, 09 Apr 2024 14:57:51 +0000
+Message-ID: <293087.c2045394749@nixpkgs.nixlore.dev>
+In-Reply-To: <293087@nixpkgs.nixlore.dev>
+References: <293087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293223#issuecomment-2044376803
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293087#issuecomment-2045394749
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glad I wasn't the only one profiting from this change. ;)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/build-fails-on-hydra-but-not-locally-whats-going-on/43063/1

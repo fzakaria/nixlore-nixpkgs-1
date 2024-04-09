@@ -1,15 +1,27 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-flutter: 1.2.3-unstable-2024-02-11 -> 1.2.3-2
-Date: Tue, 09 Apr 2024 08:36:14 +0000
-Message-ID: <302519.merged.1712651774@nixpkgs.nixlore.dev>
-In-Reply-To: <302519@nixpkgs.nixlore.dev>
-References: <302519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] insync-nautilus: init at 3.8.7.50516
+Date: Tue, 09 Apr 2024 09:08:22 +0000
+Message-ID: <302422.rc1557274520@nixpkgs.nixlore.dev>
+In-Reply-To: <302422.rc1557019953@nixpkgs.nixlore.dev>
+References: <302422@nixpkgs.nixlore.dev> <302422.rc1557019953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302519
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302422#discussion_r1557274520
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1e4c7a12aba0223e1f19757e1483d848f578ebe.
+> diff --git a/pkgs/by-name/in/insync-nautilus/package.nix b/pkgs/by-name/in/insync-nautilus/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out
+> +    cp -R usr/share $out/
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+
+Ah, I thought it contained Binary code. It's fine as it is now though.

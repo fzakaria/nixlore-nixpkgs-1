@@ -1,15 +1,24 @@
-From: "nyadiia" <nyadiia@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Mplab X IDE: init at 6.15
-Date: Tue, 09 Apr 2024 13:26:41 +0000
-Message-ID: <301317.c2045178666@nixpkgs.nixlore.dev>
-In-Reply-To: <301317@nixpkgs.nixlore.dev>
-References: <301317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: make getOutput work again
+Date: Tue, 09 Apr 2024 14:36:44 +0000
+Message-ID: <301180.c2045344079@nixpkgs.nixlore.dev>
+In-Reply-To: <301180@nixpkgs.nixlore.dev>
+References: <301180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301317#issuecomment-2045178666
-X-GitHub-Login: nyadiia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301180#issuecomment-2045344079
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i was thinking about something like this, like in the nixos module  being able to change what version everything is but i wanted to do it in a more "nix way". these regressions are actually why i'm packaging 6.15 instead of 6.20 because the latter will not detect compilers ( even on a windows system ). passing in the version and hash seems like a good idea though, i'll see if i can try to implement that.
+```
+nix-repl> { inherit (pkgs.lib.last pkgs.cudaPackages.nccl.nativeBuildInputs) outputSpecified outputName pname; }
+{ outputName = "dev"; outputSpecified = true; pname = "cuda_nvcc"; }
+nix-repl> { inherit (pkgs.lib.last pkgs.magma.nativeBuildInputs) outputSpecified outputName pname; }
+{ outputName = "dev"; outputSpecified = true; pname = "cuda_nvcc"; }
+```
+
+Something - maybe mkDerivation, maybe the splicing mechanism - replaces `cuda_nvcc` in `nativeBuildInputs` with `getDev cuda_nvcc`. I'd say the obvious thing is to add "`${!outputBin}`" to `${!outputDev}/nix-support/propagated-build-inputs`.
+
+This is the same as removing `propagatedBuildOutputs = false`. I suppose we'll run into cyclic references when we do?

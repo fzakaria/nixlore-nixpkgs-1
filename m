@@ -1,16 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meilisearch: 1.6.2 -> 1.7.3
-Date: Mon, 08 Apr 2024 18:02:05 +0000
-Message-ID: <298307.c2043351613@nixpkgs.nixlore.dev>
-In-Reply-To: <298307@nixpkgs.nixlore.dev>
-References: <298307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Francis: init at 1.1.0
+Date: Tue, 09 Apr 2024 10:35:54 +0000
+Message-ID: <298182.rc1557412109@nixpkgs.nixlore.dev>
+In-Reply-To: <298182.patch.0759a5cffee1@nixpkgs.nixlore.dev>
+References: <298182@nixpkgs.nixlore.dev> <298182.patch.0759a5cffee1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298307#issuecomment-2043351613
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298182#discussion_r1557412109
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, i usually dont check darwin because this is a server package. Now im guessing people use it on darwin for the local dev env.
-I need to make an update soon, ill try to check darwin.
+> diff --git a/pkgs/by-name/fr/francis/package.nix b/pkgs/by-name/fr/francis/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  cmakeFlags = [
+> +    # fix can't find Qt6QmlCompilerPlusPrivate
+> +    "-DQT_NO_FIND_QMLSC=TRUE"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Francis uses the well-known pomodoro technique to help you get more productive";
+
+```suggestion
+    description = "Using the well-known pomodoro technique to help you get more productive";
+```

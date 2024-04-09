@@ -1,43 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.zha-quirks: 0.0.113 -> 0.0.114
-Date: Tue, 09 Apr 2024 22:36:01 +0000
-Message-ID: <302957.patch.eeccc816beac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.zha-quirks: format with nixfmt
+Date: Tue, 09 Apr 2024 22:36:02 +0000
+Message-ID: <302957.patch.502eff17df7a@nixpkgs.nixlore.dev>
 In-Reply-To: <302957@nixpkgs.nixlore.dev>
 References: <302957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302957/commits/eeccc816beac68967b4b8d53f87f0ba813cc19b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302957/commits/502eff17df7a26851269acf7be27db508e801063
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zha-device-handlers/compare/refs/tags/0.0.113...0.0.114
-
-Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.114
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/zha-quirks/default.nix     | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 7652eee0350c..19320204ddb2 100644
+index 19320204ddb2..03413fc6f1fc 100644
 --- a/pkgs/development/python-modules/zha-quirks/default.nix
 +++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -11,7 +11,7 @@
+@@ -1,12 +1,13 @@
+-{ lib
+-, aiohttp
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pytest-asyncio
+-, pytestCheckHook
+-, pythonOlder
+-, setuptools
+-, zigpy
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++  zigpy,
+ }:
  
  buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "0.0.113";
-+  version = "0.0.114";
-   pyproject = true;
+@@ -29,9 +30,7 @@ buildPythonPackage rec {
+       --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
+   '';
  
-   disabled = pythonOlder "3.12";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Th0JF7sauDhFIZH7BY4STgJZ2o+zqQmtUqNLNeaB6As=";
-+    hash = "sha256-FipD4VCz2/FYlf17+q7LTej9ZtT72/R4ELkAQtw7RvE=";
-   };
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
  
-   postPatch = ''
+   dependencies = [
+     aiohttp
+@@ -50,9 +49,7 @@ buildPythonPackage rec {
+     "test_smart_air_sensor"
+   ];
+ 
+-  pythonImportsCheck = [
+-    "zhaquirks"
+-  ];
++  pythonImportsCheck = [ "zhaquirks" ];
+ 
+   meta = with lib; {
+     description = "ZHA Device Handlers are custom quirks implementations for Zigpy";

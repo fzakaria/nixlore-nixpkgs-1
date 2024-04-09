@@ -1,15 +1,15 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0 -> 2.0.0-unstable-2024-09-29
-Date: Mon, 08 Apr 2024 17:54:04 +0000
-Message-ID: <283813.c2043334273@nixpkgs.nixlore.dev>
-In-Reply-To: <283813@nixpkgs.nixlore.dev>
-References: <283813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cling, xeus-cling: vendor llvm
+Date: Tue, 09 Apr 2024 01:50:17 +0000
+Message-ID: <283989.c2043999404@nixpkgs.nixlore.dev>
+In-Reply-To: <283989@nixpkgs.nixlore.dev>
+References: <283989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283813#issuecomment-2043334273
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-2043999404
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it seems that visual mark does not work well under Wayland for some reason. Perhaps we should not add `qtwayland` for now.
+Okay, turned out to be easier than I thought to fix the flags up. https://github.com/NixOS/nixpkgs/pull/284865 is ready for review now.

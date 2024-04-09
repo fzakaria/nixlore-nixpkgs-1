@@ -1,17 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
-Date: Tue, 09 Apr 2024 07:51:09 +0000
-Message-ID: <302759.c2044366665@nixpkgs.nixlore.dev>
-In-Reply-To: <302759@nixpkgs.nixlore.dev>
-References: <302759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.deepdiff: 6.7.1 -> 7.0.1
+Date: Tue, 09 Apr 2024 07:52:47 +0000
+Message-ID: <302731.r1988365904@nixpkgs.nixlore.dev>
+In-Reply-To: <302731@nixpkgs.nixlore.dev>
+References: <302731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#issuecomment-2044366665
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302731#pullrequestreview-1988365904
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kalekseev Nice, thanks for working on this! 
-
-The current implementation, using node2nix has the benefit of automatically updating the hashes. Could we do the same here? i.e. update them in updateScript?
+Duplicate of #302722

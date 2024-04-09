@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miriway: unstable-2024-04-02 -> unstable-2024-04-04
-Date: Tue, 09 Apr 2024 13:17:24 +0000
-Message-ID: <302632.merged.1712668644@nixpkgs.nixlore.dev>
-In-Reply-To: <302632@nixpkgs.nixlore.dev>
-References: <302632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.moto: 5.0.3 -> 5.0.5; python311Packages.py-partiql-parser: 0.5.1 -> 0.5.4
+Date: Tue, 09 Apr 2024 13:19:05 +0000
+Message-ID: <302806.c2045163647@nixpkgs.nixlore.dev>
+In-Reply-To: <302806@nixpkgs.nixlore.dev>
+References: <302806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302632
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302806#issuecomment-2045163647
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 384d967657a533a3d1795ee7f8e1556081e23abc.
+Please retarget to `staging` since this PR causes mass rebuild.

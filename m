@@ -1,83 +1,51 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] sourcehut.gitsrht: 0.85.7 -> 0.85.9
-Date: Tue, 09 Apr 2024 21:14:39 +0000
-Message-ID: <302939.patch.d551b6f3b38f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] sourcehut.hgsrht: 0.32.4 -> 0.33.0
+Date: Tue, 09 Apr 2024 21:14:40 +0000
+Message-ID: <302939.patch.b28aab03da43@nixpkgs.nixlore.dev>
 In-Reply-To: <302939@nixpkgs.nixlore.dev>
 References: <302939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302939/commits/d551b6f3b38fc44525db72ce150e0e1d8ae9c6a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302939/commits/b28aab03da4354c533535e58c826aa05c16fc0be
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sourcehut/git.nix         | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/applications/version-management/sourcehut/hg.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/git.nix b/pkgs/applications/version-management/sourcehut/git.nix
-index aeda66fc51e9..d7ffc0e2cf83 100644
---- a/pkgs/applications/version-management/sourcehut/git.nix
-+++ b/pkgs/applications/version-management/sourcehut/git.nix
-@@ -13,28 +13,28 @@
- , setuptools
+diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
+index b4219b0a8396..3e7e1f55c65a 100644
+--- a/pkgs/applications/version-management/sourcehut/hg.nix
++++ b/pkgs/applications/version-management/sourcehut/hg.nix
+@@ -14,8 +14,8 @@
  }:
- let
--  version = "0.85.7";
--  gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; };
-+  version = "0.85.9";
-+  gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.42"; };
  
-   src = fetchFromSourcehut {
+ let
+-  version = "0.32.4";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.20"; };
++  version = "0.33.0";
++  gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.45"; };
+ 
+   pyproject = true;
+ 
+@@ -25,7 +25,7 @@ let
      owner = "~sircmpwn";
-     repo = "git.sr.ht";
+     repo = "hg.sr.ht";
      rev = version;
--    hash = "sha256-jkESrrVE+0O2g64zzPOpqhl8DpvmosQvuF0s6Xd+lbM=";
-+    hash = "sha256-tmbBw6x3nqN9nRIR3xOXQ+L5EACXLQYLXQYK3lsOsAI=";
+-    hash = "sha256-mYkA44c9wy/Iy1h1lXkVpc9gN7rQXFm4T3YBlQ1Dj60=";
++    hash = "sha256-+BYeE+8dXY/MLLYyBBLD+eKqmrPiKyyCGIZLkCPzNYM=";
+     vc = "hg";
    };
  
-   gitApi = buildGoModule ({
+@@ -33,7 +33,7 @@ let
      inherit src version;
-     pname = "gitsrht-api";
+     pname = "hgsrht-api";
      modRoot = "api";
--    vendorHash = "sha256-yWVpldqwpEZmeI18tvdIgof8GgSFEP70c8T5XDkryn0=";
-+    vendorHash = "sha256-4KwnUi6ILUagMDXzuBG9CRT2N8uyjvRM74TwJqIzicc=";
+-    vendorHash = "sha256-vuOYpnF3WjA6kOe9MVSuVMhJBQqCmIex+QUBJrP+VDs=";
++    vendorHash = "sha256-K+KMhcvkG/qeQTnlHS4xhLCcvBQNNp2DcScJPm8Dbic=";
    } // gqlgen);
  
-   gitDispatch = buildGoModule ({
-     inherit src version;
-     pname = "gitsrht-dispatch";
-     modRoot = "gitsrht-dispatch";
--    vendorHash = "sha256-yWVpldqwpEZmeI18tvdIgof8GgSFEP70c8T5XDkryn0=";
-+    vendorHash = "sha256-4KwnUi6ILUagMDXzuBG9CRT2N8uyjvRM74TwJqIzicc=";
- 
-     postPatch = ''
-       substituteInPlace gitsrht-dispatch/main.go \
-@@ -46,7 +46,7 @@ let
-     inherit src version;
-     pname = "gitsrht-keys";
-     modRoot = "gitsrht-keys";
--    vendorHash = "sha256-yWVpldqwpEZmeI18tvdIgof8GgSFEP70c8T5XDkryn0=";
-+    vendorHash = "sha256-4KwnUi6ILUagMDXzuBG9CRT2N8uyjvRM74TwJqIzicc=";
- 
-     postPatch = ''
-       substituteInPlace gitsrht-keys/main.go \
-@@ -58,7 +58,7 @@ let
-     inherit src version;
-     pname = "gitsrht-shell";
-     modRoot = "gitsrht-shell";
--    vendorHash = "sha256-yWVpldqwpEZmeI18tvdIgof8GgSFEP70c8T5XDkryn0=";
-+    vendorHash = "sha256-4KwnUi6ILUagMDXzuBG9CRT2N8uyjvRM74TwJqIzicc=";
- 
-     postPatch = ''
-       substituteInPlace gitsrht-shell/main.go \
-@@ -70,7 +70,7 @@ let
-     inherit src version;
-     pname = "gitsrht-update-hook";
-     modRoot = "gitsrht-update-hook";
--    vendorHash = "sha256-yWVpldqwpEZmeI18tvdIgof8GgSFEP70c8T5XDkryn0=";
-+    vendorHash = "sha256-4KwnUi6ILUagMDXzuBG9CRT2N8uyjvRM74TwJqIzicc=";
- 
-     postPatch = ''
-       substituteInPlace gitsrht-update-hook/main.go \
+   hgsrht-keys = buildGoModule {

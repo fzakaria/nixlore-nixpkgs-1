@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] replaceVars: init
-Date: Tue, 09 Apr 2024 15:48:41 +0000
-Message-ID: <301350.c2045529602@nixpkgs.nixlore.dev>
-In-Reply-To: <301350@nixpkgs.nixlore.dev>
-References: <301350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-games: init at 1.10.2
+Date: Tue, 09 Apr 2024 15:53:23 +0000
+Message-ID: <301397.c2045538681@nixpkgs.nixlore.dev>
+In-Reply-To: <301397@nixpkgs.nixlore.dev>
+References: <301397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#issuecomment-2045529602
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301397#issuecomment-2045538681
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> **Has a name that reflects its main use case.** The name I initially chose, `substituteAttrs`, didn't hit this mark. Perhaps `substituteInPatch` might.
-
-I don't think it should be named for its main use case, but rather for what it does. It doesn't do anything specific to patching, so I don't think `substituteInPatch` is a good name, I'm in favor of keeping it as `substituteAttrs`.
+I don't quite understand how it remains binary compatible with rofi. For example, rofi and rofi-wayland are currently incompatible, so all libraries written in C need to be built again with rofi-wayland instead of rofi as a dependency. But this package does not introduce any additional dependencies. The rofi-mode it relies on also doesn't seem to have anything to do with a build of rofi.

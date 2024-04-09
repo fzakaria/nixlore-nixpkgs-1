@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: Fix build on MIPS
-Date: Tue, 09 Apr 2024 21:19:29 +0000
-Message-ID: <302859.merged.1712697569@nixpkgs.nixlore.dev>
-In-Reply-To: <302859@nixpkgs.nixlore.dev>
-References: <302859@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tests/k3s: can't run tests: error: 'k3s_1_24' has been removed from nixpkgs as it has reached end of life
+Date: Tue, 09 Apr 2024 21:19:51 +0000
+Message-ID: <302883.c2046070147@nixpkgs.nixlore.dev>
+In-Reply-To: <302883@nixpkgs.nixlore.dev>
+References: <302883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302859
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302883#issuecomment-2046070147
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efda7967c237383926f1fb51d75d20ad3ffea82b.
+@bbigras Can I close this?

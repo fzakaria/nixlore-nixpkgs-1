@@ -1,19 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osm2world: init at unstable-2024-02-25
-Date: Tue, 09 Apr 2024 12:35:36 +0000
-Message-ID: <302303.r1988924465@nixpkgs.nixlore.dev>
-In-Reply-To: <302303@nixpkgs.nixlore.dev>
-References: <302303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.idris2-nvim: init at 2023-09-05
+Date: Tue, 09 Apr 2024 12:37:50 +0000
+Message-ID: <302259.rc1557563011@nixpkgs.nixlore.dev>
+In-Reply-To: <302259.rc1557379774@nixpkgs.nixlore.dev>
+References: <302259@nixpkgs.nixlore.dev> <302259.rc1557379774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302303#pullrequestreview-1988924465
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302259#discussion_r1557563011
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+> @@ -723,6 +723,10 @@
+>      src = "${hurl.src}/contrib/vim";
+>    };
+>  
+> +  idris2-nvim = super.idris2-nvim.overrideAttrs {
+> +    dependencies = with self; [ nui-nvim nvim-lspconfig ];
+> +  };
 
-not a maven expert but doesn't look to wrong to me
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+hehe that's why I asked. My goal is to run more and more upstream tests for neovim plugins. 
+In absence of those or as a quick hack, the `nvimRequireCheck` is hepful  and already  helped find missing depenencies like that.

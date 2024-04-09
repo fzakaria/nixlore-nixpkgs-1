@@ -1,56 +1,107 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "dramforever" <dramforever@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linuxManualConfig: Use a pure-Nix readConfig
-Date: Tue, 09 Apr 2024 10:10:57 +0000
-Message-ID: <302802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxManualConfig: Use a pure-Nix readConfig
+Date: Tue, 09 Apr 2024 10:10:58 +0000
+Message-ID: <302802.patch.b80b496d47df@nixpkgs.nixlore.dev>
+In-Reply-To: <302802@nixpkgs.nixlore.dev>
+References: <302802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302802/commits/b80b496d47df93ec46e5eb722bbdcdd273a1cd33
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Use a pure-Nix implementation to parse the configfile so that IFD can be
 avoided in many cases.
-
-The original decade-old readConfig function uses a bash script and requires an
-IFD even when readFile would suffice. This is really unnecessary for many uses
-of linuxManualConfig.
-
-I'm not sure whether this is a good way to do it. Please advise on code organization and whether the interface should work like this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../linux/kernel/manual-config.nix            | 21 +++++++--------
+ pkgs/os-specific/linux/kernel/read-config.nix | 26 +++++++++++++++++++
+ 2 files changed, 36 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/kernel/read-config.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302802
-base-commit: f7638fc0a00244711bfa173b363e2701a2f446a1
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index baf0231f13e1..1ab253b0af6b 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -8,15 +8,7 @@ let
+   lib_ = lib;
+   stdenv_ = stdenv;
+ 
+-  readConfig = configfile: import (runCommand "config.nix" {} ''
+-    echo "{" > "$out"
+-    while IFS='=' read key val; do
+-      [ "x''${key#CONFIG_}" != "x$key" ] || continue
+-      no_firstquote="''${val#\"}";
+-      echo '  "'"$key"'" = "'"''${no_firstquote%\"}"'";' >> "$out"
+-    done < "${configfile}"
+-    echo "}" >> $out
+-  '').outPath;
++  readConfig = import ./read-config.nix { inherit lib; };
+ in lib.makeOverridable ({
+   # The kernel version
+   version,
+@@ -35,7 +27,7 @@ in lib.makeOverridable ({
+   configfile,
+   # Manually specified nixexpr representing the config
+   # If unspecified, this will be autodetected from the .config
+-  config ? lib.optionalAttrs allowImportFromDerivation (readConfig configfile),
++  config ? null,
+   # Custom seed used for CONFIG_GCC_PLUGIN_RANDSTRUCT if enabled. This is
+   # automatically extended with extra per-version and per-config values.
+   randstructSeed ? "",
+@@ -57,6 +49,13 @@ let
+   inherit (lib)
+     hasAttr getAttr optional optionals optionalString optionalAttrs maintainers platforms;
+ 
++  canReadConfig = allowImportFromDerivation || (builtins.getContext (builtins.toString configfile)) == {};
++
++  configReal =
++    if config == null
++    then optionalAttrs canReadConfig (readConfig configfile)
++    else config;
++
+   drvAttrs = config_: kernelConf: kernelPatches: configfile:
+     let
+       config = let attrName = attr: "CONFIG_" + attr; in {
+@@ -372,7 +371,7 @@ in
+ assert lib.versionOlder version "5.8" -> libelf != null;
+ assert lib.versionAtLeast version "5.8" -> elfutils != null;
+ 
+-stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPatches configfile) // {
++stdenv.mkDerivation ((drvAttrs configReal stdenv.hostPlatform.linux-kernel kernelPatches configfile) // {
+   pname = "linux";
+   inherit version;
+ 
+diff --git a/pkgs/os-specific/linux/kernel/read-config.nix b/pkgs/os-specific/linux/kernel/read-config.nix
+new file mode 100644
+index 000000000000..19543a04aa79
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/read-config.nix
+@@ -0,0 +1,26 @@
++# Parse Kconfig .config file as an attrset
++
++{ lib }:
++
++configfile:
++
++let
++  configRegex = "(CONFIG_[^.]+)=(([^\"]*)|(\".*\"))";
++  process = line:
++    let
++      matches = lib.strings.match configRegex line;
++      name = lib.elemAt matches 0;
++      valSimple = lib.elemAt matches 2;
++      valQuoted = lib.elemAt matches 3;
++      value =
++        if valSimple == null
++        then lib.strings.fromJSON valQuoted
++        else valSimple;
++    in
++      if matches == null
++      then [ ]
++      else [ { inherit name value; } ];
++
++  lines = lib.strings.splitString "\n" (lib.readFile configfile);
++in
++  lib.listToAttrs (lib.lists.concatMap process lines)

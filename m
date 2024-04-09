@@ -1,57 +1,48 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] sourcehut.pagessrht: 0.15.4 -> 0.15.7
-Date: Tue, 09 Apr 2024 21:14:45 +0000
-Message-ID: <302939.patch.608544faef8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] sourcehut.pastesrht: 0.15.2 -> 0.15.4
+Date: Tue, 09 Apr 2024 21:14:46 +0000
+Message-ID: <302939.patch.37737d1606da@nixpkgs.nixlore.dev>
 In-Reply-To: <302939@nixpkgs.nixlore.dev>
 References: <302939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302939/commits/608544faef8b658b4a27a6fc1523fd5eba3d5b0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302939/commits/37737d1606da39847d34bc3d3b802008d9623b9d
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/sourcehut/pages.nix           | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/applications/version-management/sourcehut/paste.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/pages.nix b/pkgs/applications/version-management/sourcehut/pages.nix
-index 54b202756309..5fc140548dc7 100644
---- a/pkgs/applications/version-management/sourcehut/pages.nix
-+++ b/pkgs/applications/version-management/sourcehut/pages.nix
-@@ -6,21 +6,25 @@
+diff --git a/pkgs/applications/version-management/sourcehut/paste.nix b/pkgs/applications/version-management/sourcehut/paste.nix
+index f8d4f27a7ddc..b7e662492896 100644
+--- a/pkgs/applications/version-management/sourcehut/paste.nix
++++ b/pkgs/applications/version-management/sourcehut/paste.nix
+@@ -12,21 +12,21 @@
+ }:
  
- buildGoModule (rec {
-   pname = "pagessrht";
--  version = "0.15.4";
-+  version = "0.15.7";
+ let
+-  version = "0.15.2";
+-  gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.20"; };
++  version = "0.15.4";
++  gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.45"; };
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "pages.sr.ht";
+     repo = "paste.sr.ht";
      rev = version;
--    hash = "sha256-3kdQVIL7xaIPu2elxj1k+4/y75bd+OKP5+VPSniF7w8=";
-+    hash = "sha256-Lobuf12ybSO7Y4ztOLMFW0dmPFaBSEPCy4Nmh89tylI=";
+-    hash = "sha256-ZZzcd14Jbo1MfET7B56X/fl9xWXpCJ8TuKrGVgJwZfQ=";
++    hash = "sha256-M38hAMRdMzcqxJv7j7foOIYEImr/ZYz/lbYOF9R9g2M=";
    };
  
-   postPatch = ''
-     substituteInPlace Makefile \
-       --replace "all: server" ""
-+
-+    # fix build failure due to unused import
-+    substituteInPlace server.go \
-+      --replace-warn '	"fmt"' ""
-   '';
- 
--  vendorHash = "sha256-DP+6rxjiXzs0RbSuMD20XwO/+v7QXCNgXj2LxZ96lWE=";
-+  vendorHash = "sha256-9hpOkP6AYSZe7MW1mrwFEKq7TvVt6OcF6eHWY4jARuU=";
- 
-   postInstall = ''
-     mkdir -p $out/share/sql/
-@@ -36,4 +40,4 @@ buildGoModule (rec {
-   };
-   # There is no ./loaders but this does not cause troubles
-   # to go generate
--} // import ./fix-gqlgen-trimpath.nix { inherit unzip; })
-+} // import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.42"; })
+   pastesrht-api = buildGoModule ({
+     inherit src version;
+     pname = "pastesrht-api";
+     modRoot = "api";
+-    vendorHash = "sha256-jiE73PUPSHxtWp7XBdH4mJw95pXmZjCl4tk2wQUf2M4=";
++    vendorHash = "sha256-vt5nSPcx+Y/SaWcqjV38DTL3ZtzmdjbkJYMv5Fhhnq4=";
+   } // gqlgen);
+ in
+ buildPythonPackage rec {

@@ -1,33 +1,35 @@
-From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awslimitchecker: ignore PytestRemovedIn8Warning
-Date: Tue, 09 Apr 2024 12:12:45 +0000
-Message-ID: <302820.patch.1746ce9f9fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <302820@nixpkgs.nixlore.dev>
-References: <302820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.google-generativeai: 0.4.1 -> 0.5.0
+Date: Tue, 09 Apr 2024 12:12:46 +0000
+Message-ID: <302788.c2045012764@nixpkgs.nixlore.dev>
+In-Reply-To: <302788@nixpkgs.nixlore.dev>
+References: <302788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302820/commits/1746ce9f9fe35fe23ea67214beca34e3cd7913ab
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302788#issuecomment-2045012764
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/awslimitchecker/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 302788` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/awslimitchecker/default.nix b/pkgs/tools/admin/awslimitchecker/default.nix
-index cc492ed065d3..548bf69e6f07 100644
---- a/pkgs/tools/admin/awslimitchecker/default.nix
-+++ b/pkgs/tools/admin/awslimitchecker/default.nix
-@@ -34,6 +34,10 @@ python3Packages.buildPythonApplication rec {
- 
-   pytestFlagsArray = [
-     "awslimitchecker/tests"
-+
-+    # Upstream did not adapt to pytest 8 yet.
-+    "-W"
-+    "ignore::pytest.PytestRemovedIn8Warning"
-   ];
- 
-   disabledTestPaths = [
+  17 packages built:
+
+- home-assistant-component-tests.google_generative_ai_conversation
+- python311Packages.google-generativeai
+- python311Packages.google-generativeai.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python312Packages.google-generativeai
+- python312Packages.google-generativeai.dist
+- python312Packages.llama-index-embeddings-gemini
+- python312Packages.llama-index-embeddings-gemini.dist
+- python312Packages.llama-index-embeddings-google
+- python312Packages.llama-index-embeddings-google.dist
+- python312Packages.llama-index-vector-stores-google
+- python312Packages.llama-index-vector-stores-google.dist

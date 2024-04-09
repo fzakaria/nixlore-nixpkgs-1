@@ -1,17 +1,29 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] electron: exclude patch of removed tests
-Date: Tue, 09 Apr 2024 23:31:53 +0000
-Message-ID: <302961.r1990432266@nixpkgs.nixlore.dev>
-In-Reply-To: <302961@nixpkgs.nixlore.dev>
-References: <302961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tensordict: 0.3.1 -> 0.3.2
+Date: Tue, 09 Apr 2024 23:33:06 +0000
+Message-ID: <302951.c2046198406@nixpkgs.nixlore.dev>
+In-Reply-To: <302951@nixpkgs.nixlore.dev>
+References: <302951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302961#pullrequestreview-1990432266
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302951#issuecomment-2046198406
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 302951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+  6 packages failed to build:
+
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  2 packages built:
+
+- python311Packages.tensordict
+- python311Packages.tensordict.dist

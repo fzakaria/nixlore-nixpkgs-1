@@ -1,24 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.options.filterOptions
-Date: Tue, 09 Apr 2024 17:40:53 +0000
-Message-ID: <295337.c2045763741@nixpkgs.nixlore.dev>
-In-Reply-To: <295337@nixpkgs.nixlore.dev>
-References: <295337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] snipe-it: 6.2.2 -> 6.3.2; move to pkgs/by-name
+Date: Tue, 09 Apr 2024 19:37:14 +0000
+Message-ID: <295062.merged.1712691434@nixpkgs.nixlore.dev>
+In-Reply-To: <295062@nixpkgs.nixlore.dev>
+References: <295062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295337#issuecomment-2045763741
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295062
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a potentially cleaner alternative: If you create a submodule of all the options that you want to generate documentation for, you can use `options.my.submodule.type.getSubOptions [ "my" "submodule" ]`, e.g. for [`services.maubot.settings`](https://github.com/NixOS/nixpkgs/blob/13cc5799321ebb1636e9df71cf592a239a62e81b/nixos/modules/services/matrix/maubot.nix#L118-L127):
-
-```nix
-pkgs.nixosOptionsDoc {
-  options = options.services.maubot.settings.type.getSubOptions [ ];
-  # ...;
-}
-```
-
-You can change the `[ ]` to `[ "my" "submodule" ]` to generate the prefixed options instead if desired.
+Merged into release-23.11 as eb81b98121b9b5006f93409d1f91664cd1bea3d0.

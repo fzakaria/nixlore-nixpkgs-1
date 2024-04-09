@@ -1,51 +1,31 @@
-From: "Jack-Works" <Jack-Works@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [darwin] Build failure: ferium
-Date: Tue, 09 Apr 2024 10:14:56 +0000
-Message-ID: <302803@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_freeplane_1.11.8_=E2=86=92_1.11.12?=
+Date: Tue, 09 Apr 2024 10:15:54 +0000
+Message-ID: <302804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302803
-X-GitHub-Login: Jack-Works
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302804
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+- Package name: freeplane
+- Latest released version: 1.11.12
+- Current version on the unstable channel: 1.11.8
+- Current version on the stable/release channel: 1.9.14
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Steps to reproduce the behavior:
-1. build ferium
+**Notify maintainers**
 
-### Build log
-```
-   Compiling ferium v4.5.2 (/private/tmp/nix-build-ferium-4.5.2.drv-0/source)
-error: linking with `/nix/store/s7lwib0lr80bqq0k43vd1ihr63yc6yql-clang-wrapper-16.0.6/bin/cc` failed: exit status: 1
-  |
-  = note: env -u IPHONEOS_DEPLOYMENT_TARGET -u TVOS_DEPLOYMENT_TARGET LC_ALL="C" PATH="/nix/store/43qif8k96xlyfra17029qs2nxhwv9nw1-rustc-1.76.0/lib>
-  = note: ld: framework not found SystemConfiguration
-          clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
+@charles-dyfis-net
 
+Changelog: https://www.freeplane.org/info/history/history_en.txt
 
-error: could not compile `ferium` (bin "ferium") due to 1 previous error
-```
-### Additional context
+-----
 
-### Notify maintainers
+Note for maintainers: Please tag this issue in your PR.
 
-cc @leo60228 @soupglasses thanks!
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.3.0, macOS 14.3.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.21.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -54,4 +34,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/302803
+GitHub: https://github.com/NixOS/nixpkgs/issues/302804

@@ -1,28 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: introduce types.hexStr
-Date: Tue, 09 Apr 2024 13:23:11 +0000
-Message-ID: <301039.rc1557624375@nixpkgs.nixlore.dev>
-In-Reply-To: <301039.rc1551047599@nixpkgs.nixlore.dev>
-References: <301039@nixpkgs.nixlore.dev> <301039.rc1551047599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nekoray: init at 3.26
+Date: Tue, 09 Apr 2024 13:46:34 +0000
+Message-ID: <300794.r1989088282@nixpkgs.nixlore.dev>
+In-Reply-To: <300794@nixpkgs.nixlore.dev>
+References: <300794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301039#discussion_r1557624375
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300794#pullrequestreview-1989088282
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -373,6 +373,14 @@ rec {
->        merge = mergeEqualOption;
->      };
->  
-> +    hex = mkOptionType {
-> +      name = "hex";
-> +      description = "hexadecimal number";
-> +      descriptionClass = "noun";
-> +      check = x: str.check x && builtins.match "[0-9a-fA-F]+" x != null;
+Approved.
 
-> That would require that for all `a` in `aValues`, `! bType.check a`, which isn't the case.
+Tested basic functionality. Looks good.
 
-This is rather off-topic for this PR, but what's a valid counterexample?
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

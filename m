@@ -1,30 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nemu: init at 3.3.1
-Date: Tue, 09 Apr 2024 07:12:59 +0000
-Message-ID: <302407.rc1557065736@nixpkgs.nixlore.dev>
-In-Reply-To: <302407.patch.5005f0f0b29c@nixpkgs.nixlore.dev>
-References: <302407@nixpkgs.nixlore.dev> <302407.patch.5005f0f0b29c@nixpkgs.nixlore.dev>
+Subject: Re: fheroes2 builds fine on Apple Silicon Macs but the platform is not enabled in the formula
+Date: Tue, 09 Apr 2024 07:17:44 +0000
+Message-ID: <302354.closed.1712647064@nixpkgs.nixlore.dev>
+In-Reply-To: <302354@nixpkgs.nixlore.dev>
+References: <302354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302407#discussion_r1557065736
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302354
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nemu/package.nix b/pkgs/by-name/ne/nemu/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    ncurses
-> +    openssl
-> +    sqlite
-> +  ];
-> +
-> +  meta = {
-> +    description = "Ncurses UI for QEMU";
-> +    homepage = "https://github.com/nemuTUI/nemu";
-
-```suggestion
-    homepage = "https://github.com/nemuTUI/nemu";
-    changelog = ...
-```
+Closed.

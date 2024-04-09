@@ -1,15 +1,31 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-autoinherit: Init 0.1.4
-Date: Tue, 09 Apr 2024 08:08:01 +0000
-Message-ID: <298011.closed.1712650081@nixpkgs.nixlore.dev>
-In-Reply-To: <298011@nixpkgs.nixlore.dev>
-References: <298011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve: add updateScript
+Date: Tue, 09 Apr 2024 12:20:47 +0000
+Message-ID: <297627.rc1557541862@nixpkgs.nixlore.dev>
+In-Reply-To: <297627.patch.e11b9dd5fda5@nixpkgs.nixlore.dev>
+References: <297627@nixpkgs.nixlore.dev> <297627.patch.e11b9dd5fda5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298011
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297627#discussion_r1557541862
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+> @@ -252,7 +256,28 @@ buildFHSEnv {
+> [...]
+>    }";
+>  
+> -  passthru = { inherit davinci; };
+> +  passthru = {
+> +    inherit davinci;
+> +    updateScript = lib.getExe (writeShellApplication {
+> +      name = "update-davinci-resolve";
+> +      runtimeInputs = [ curl jq yq common-updater-scripts ];
+
+```suggestion
+      runtimeInputs = [ curl jq common-updater-scripts ];
+```
+
+yq doesn’t seem to be used (some in top-level fn args)

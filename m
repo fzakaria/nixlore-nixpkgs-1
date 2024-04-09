@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.clarifai: 10.2.1 -> 10.3.0
-Date: Tue, 09 Apr 2024 08:21:05 +0000
-Message-ID: <302783.c2044421936@nixpkgs.nixlore.dev>
-In-Reply-To: <302783@nixpkgs.nixlore.dev>
-References: <302783@nixpkgs.nixlore.dev>
+Subject: Re: dbus-broker fails to start
+Date: Tue, 09 Apr 2024 08:24:43 +0000
+Message-ID: <302771.c2044428839@nixpkgs.nixlore.dev>
+In-Reply-To: <302771@nixpkgs.nixlore.dev>
+References: <302771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302783#issuecomment-2044421936
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302771#issuecomment-2044428839
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.clarifai
-- python311Packages.clarifai.dist
-- python312Packages.clarifai
-- python312Packages.clarifai.dist
+These errors persist after boot (and `sudo reboot` itself also complains about dbus).

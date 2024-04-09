@@ -1,15 +1,19 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "hertrste" <hertrste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyprland: 0.37.1 -> 0.38.1; hyprcursor: 0.1.5 -> 0.1.6; hyprlandPlugins.hy3: 0.36.0-unstable-2024-03-06 -> 0.38.0
-Date: Tue, 09 Apr 2024 09:36:06 +0000
-Message-ID: <301899.c2044568922@nixpkgs.nixlore.dev>
-In-Reply-To: <301899@nixpkgs.nixlore.dev>
-References: <301899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/test-driver: Add Junit XML report creation
+Date: Tue, 09 Apr 2024 09:38:29 +0000
+Message-ID: <301772.c2044573282@nixpkgs.nixlore.dev>
+In-Reply-To: <301772@nixpkgs.nixlore.dev>
+References: <301772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301899#issuecomment-2044568922
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301772#issuecomment-2044573282
+X-GitHub-Login: hertrste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM now
+I have refactored the logging facilities to simply allow new loggers and composing them. I have also separated the concerns of logging to the terminal and the old XML creation.
+
+I would argue against using external logging libraries because of our special requirements regarding the subtest and nested calls. Further, I want to avoid changing the existing log output as people may rely on it.
+
+Please have another look.

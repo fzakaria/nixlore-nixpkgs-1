@@ -1,54 +1,76 @@
 From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.py-partiql-parser: 0.5.1 -> 0.5.4
-Date: Tue, 09 Apr 2024 10:30:15 +0000
-Message-ID: <302806.patch.e7175bb727ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.moto: 5.0.3 -> 5.0.5
+Date: Tue, 09 Apr 2024 10:30:16 +0000
+Message-ID: <302806.patch.f0eac23a1c9f@nixpkgs.nixlore.dev>
 In-Reply-To: <302806@nixpkgs.nixlore.dev>
 References: <302806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302806/commits/e7175bb727accdab6105f2b08bfa4735af537f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302806/commits/f0eac23a1c9f168798818321b61dedcc7e906fae
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getmoto/py-partiql-parser/blob/0.5.4/CHANGELOG.md
+https://github.com/getmoto/moto/blob/5.0.5/CHANGELOG.md
 ---
- .../python-modules/py-partiql-parser/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/moto/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-partiql-parser/default.nix b/pkgs/development/python-modules/py-partiql-parser/default.nix
-index 9289ae14f69a..95cfa9e9c9b7 100644
---- a/pkgs/development/python-modules/py-partiql-parser/default.nix
-+++ b/pkgs/development/python-modules/py-partiql-parser/default.nix
-@@ -3,13 +3,13 @@
- , fetchFromGitHub
- , pytestCheckHook
- , pythonOlder
--, setuptools
-+, hatchling
- , sure
- }:
+diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
+index b8f7b60c9798..a329d6aea971 100644
+--- a/pkgs/development/python-modules/moto/default.nix
++++ b/pkgs/development/python-modules/moto/default.nix
+@@ -18,6 +18,7 @@
+ , xmltodict
+ 
+ # optional-dependencies
++, antlr4-python3-runtime
+ , aws-xray-sdk
+ , cfn-lint
+ , flask
+@@ -25,6 +26,7 @@
+ , docker
+ , graphql-core
+ , joserfc
++, jsonpath-ng
+ , jsondiff
+ , multipart
+ , openapi-spec-validator
+@@ -41,17 +43,17 @@
  
  buildPythonPackage rec {
-   pname = "py-partiql-parser";
--  version = "0.5.1";
-+  version = "0.5.4";
+   pname = "moto";
+-  version = "5.0.3";
++  version = "5.0.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-     owner = "getmoto";
-     repo = "py-partiql-parser";
-     rev = "refs/tags/${version}";
--    hash = "sha256-BPap4f9ro269K50qpVlTiEPNyyMCvBHCr2obuSfuNos=";
-+    hash = "sha256-BSqc3xibStb3J6Rua4dDp/eRD5/ns/dU1vGa4vL1Cyo=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-BwrC7fia167ihTRIHOaOLzRMimqP7+xUJ+6g1Zm/29s=";
++    hash = "sha256-Lqyi33dY9oaN9CC/ByXNC5PZhwlgbx+4sjQ7W9yCLZE=";
    };
  
 -  nativeBuildInputs = [
--    setuptools
 +  build-system = [
-+    hatchling
+     setuptools
    ];
  
-   nativeCheckInputs = [
+@@ -70,6 +72,7 @@ buildPythonPackage rec {
+   passthru.optional-dependencies = {
+     # non-exhaustive list of extras, that was cobbled together for testing
+     all = [
++      antlr4-python3-runtime
+       aws-xray-sdk
+       cfn-lint
+       docker
+@@ -78,6 +81,7 @@ buildPythonPackage rec {
+       graphql-core
+       joserfc
+       jsondiff
++      jsonpath-ng
+       multipart
+       openapi-spec-validator
+       pyparsing

@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tegola: 0.19.0 -> 0.20.0
-Date: Tue, 09 Apr 2024 10:27:13 +0000
-Message-ID: <302483.c2044665667@nixpkgs.nixlore.dev>
-In-Reply-To: <302483@nixpkgs.nixlore.dev>
-References: <302483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rasterio: don't propagate setuptools
+Date: Tue, 09 Apr 2024 10:31:12 +0000
+Message-ID: <302154.c2044672210@nixpkgs.nixlore.dev>
+In-Reply-To: <302154@nixpkgs.nixlore.dev>
+References: <302154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302483#issuecomment-2044665667
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302154#issuecomment-2044672210
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/geospatial
+@l0b0 , all tests are passing now.

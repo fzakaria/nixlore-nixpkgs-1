@@ -1,17 +1,16 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "slotThe" <slotThe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dockerRegistry: add `configFile` option
-Date: Tue, 09 Apr 2024 05:01:49 +0000
-Message-ID: <301815.r1988109095@nixpkgs.nixlore.dev>
-In-Reply-To: <301815@nixpkgs.nixlore.dev>
-References: <301815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: 23.12.1 -> 24.04
+Date: Tue, 09 Apr 2024 05:13:36 +0000
+Message-ID: <302013.c2044161654@nixpkgs.nixlore.dev>
+In-Reply-To: <302013@nixpkgs.nixlore.dev>
+References: <302013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301815#pullrequestreview-1988109095
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302013#issuecomment-2044161654
+X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+@donovanglover this seems unrelated to this PR, but looks to be https://github.com/RustPython/Parser/pull/111
+Should I just apply that patch?

@@ -1,34 +1,51 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update fetchzip docs, add examples and follow conventions
-Date: Tue, 09 Apr 2024 08:00:09 +0000
-Message-ID: <302692.rc1557157813@nixpkgs.nixlore.dev>
-In-Reply-To: <302692.patch.e67c738314a9@nixpkgs.nixlore.dev>
-References: <302692@nixpkgs.nixlore.dev> <302692.patch.e67c738314a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.aws-sam-translator: 1.86.0 -> 1.87.0
+Date: Tue, 09 Apr 2024 08:07:15 +0000
+Message-ID: <302782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302692#discussion_r1557157813
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302782
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/fetchers.chapter.md b/doc/build-helpers/fetchers.chapter.md
-> @@ -519,15 +519,80 @@ See [](#chap-pkgs-fetchers-caveats) for more details on how to work with the `ha
->  
->  ## `fetchzip` {#sec-pkgs-fetchers-fetchzip}
->  
-> -Downloads content from a given URL (which is assumed to be an archive), and decompresses the archive for you, making files and directories directly accessible.
-> +Returns a [fixed-output derivation](https://nixos.org/manual/nix/stable/glossary.html#gloss-fixed-output-derivation) which downloads content from a given URL (assumed to be an archive), and decompresses the content for you, making files and directories directly accessible.
->  `fetchzip` can only be used with archives.
+Diff: https://github.com/aws/serverless-application-model/compare/refs/tags/v1.86.0...v1.87.0
 
-Would be interesting to know what kind of archives are supported upfront.
+Changelog: https://github.com/aws/serverless-application-model/releases/tag/v1.87.0
 
-- https://github.com/nixos/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L1040
+## Description of changes
 
-just from looking in the source I'd say:
+## Things done
 
-*.tar.xz, *.tar.lzma, *.txz, *.tar, *.tar.*, *.tgz, *.tbz2 and *.tbz
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-So for me it looks like *.zip file is actually not supported by default. (Saw you linked to stdenv section below)
+---
 
-Maybe we could make the sentence below stand out more, so it is more obvious which formats are supported?
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302782
+base-commit: 34cb5b90f18a0f9a679dc6af43997682185d4d9e

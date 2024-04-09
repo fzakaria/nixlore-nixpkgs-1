@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `<name>` as prefix in `types.attrsOf types.submodule` is often unhelpful
-Date: Tue, 09 Apr 2024 18:32:33 +0000
-Message-ID: <295872.c2045842051@nixpkgs.nixlore.dev>
-In-Reply-To: <295872@nixpkgs.nixlore.dev>
-References: <295872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 7.0.2 -> 7.1.0
+Date: Tue, 09 Apr 2024 19:37:18 +0000
+Message-ID: <295615.c2045927919@nixpkgs.nixlore.dev>
+In-Reply-To: <295615@nixpkgs.nixlore.dev>
+References: <295615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295872#issuecomment-2045842051
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295615#issuecomment-2045927919
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah. I think `metaName` would be fine because the true meaning of meta is the only one that makes sense here. Can't immediately think of a better alternative that would not be more confusing, but I'm open to alternatives (definitely not `nameName` though!).
+> Do you think that we should try to get 7.1 merged first and then work on 7.1.1 after?
+
+I think this is best for now.

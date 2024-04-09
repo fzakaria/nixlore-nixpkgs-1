@@ -1,25 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "0xbe7a" <0xbe7a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] justbuild: Fix build
-Date: Tue, 09 Apr 2024 19:16:30 +0000
-Message-ID: <302892.rc1558168192@nixpkgs.nixlore.dev>
-In-Reply-To: <302892.patch.5c0117766630@nixpkgs.nixlore.dev>
-References: <302892@nixpkgs.nixlore.dev> <302892.patch.5c0117766630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pferd: 3.5.0 -> 3.5.1
+Date: Tue, 09 Apr 2024 19:16:49 +0000
+Message-ID: <302898.r1989983862@nixpkgs.nixlore.dev>
+In-Reply-To: <302898@nixpkgs.nixlore.dev>
+References: <302898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302892#discussion_r1558168192
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302898#pullrequestreview-1989983862
+X-GitHub-Login: 0xbe7a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/justbuild/package.nix b/pkgs/by-name/ju/justbuild/package.nix
-> @@ -170,7 +172,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    meta = with lib; {
-> -    broken = true; # last successful build 2024-01-26
-> +    broken = stdenv.isDarwin;
+Approved.
 
-```suggestion
-    platforms = platforms.linux;
-```
+Reviewed-by: 0xbe7a <0xbe7a@users.noreply.github.com>

@@ -1,31 +1,20 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "imrying" <imrying@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/repart-image: supply explicit --architecture to repart
-Date: Mon, 08 Apr 2024 13:57:39 +0000
-Message-ID: <301581.rc1555893397@nixpkgs.nixlore.dev>
-In-Reply-To: <301581.rc1555775541@nixpkgs.nixlore.dev>
-References: <301581@nixpkgs.nixlore.dev> <301581.rc1555775541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luneta: init at 0.7.4
+Date: Tue, 09 Apr 2024 07:30:00 +0000
+Message-ID: <301615.c2044325886@nixpkgs.nixlore.dev>
+In-Reply-To: <301615@nixpkgs.nixlore.dev>
+References: <301615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301581#discussion_r1555893397
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301615#issuecomment-2044325886
+X-GitHub-Login: imrying
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
-> @@ -41,6 +41,25 @@
->  }:
->  
->  let
-> +  systemdArch = let
-> +    inherit (stdenvNoCC) hostPlatform;
-> +  in
-> +    if hostPlatform.isAarch32 then "arm"
+Works for me.
+Result of `nixpkgs-review pr 301615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-repart uses this table to identify architectures: https://github.com/systemd/systemd/blob/main/src/basic/architecture.c#L142
+  1 package built:
 
-Docs are here: https://www.freedesktop.org/software/systemd/man/latest/systemd-repart.html#--architecture=ARCH
-
-These identifiers are slightly different than other formats we have in lib (e.g. linuxArch, qemuArch, ubootArch). The most notable difference is `x86_64` vs `x86-64`.
-
-I'd be happy to move this to `lib/systems/default` and that's a refactor we can easily do.
+- luneta

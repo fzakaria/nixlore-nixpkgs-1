@@ -1,13 +1,13 @@
-From: "lemire" <lemire@users.noreply.github.com>
+From: "genevieve-me" <genevieve-me@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ada-url: init at 2.7.7
-Date: Tue, 09 Apr 2024 04:08:26 +0000
-Message-ID: <297294.rc1556851094@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 04:15:56 +0000
+Message-ID: <297294.rc1556857873@nixpkgs.nixlore.dev>
 In-Reply-To: <297294.rc1556835137@nixpkgs.nixlore.dev>
 References: <297294@nixpkgs.nixlore.dev> <297294.rc1556835137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297294#discussion_r1556851094
-X-GitHub-Login: lemire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297294#discussion_r1556857873
+X-GitHub-Login: genevieve-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-)
 > ++if(NOT (EXISTS ${CPM_DOWNLOAD_LOCATION}))
 
-CPM has regular releases and  [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake/releases/tag/v0.39.0) has a recent update. I don't know if the latest release would solve the problem that this patch solves. If not, the proper action would be to submit a patch to CPM.
-
-Modifying CPM.cmake ourselves is not a good idea. We should rely on releases.
+This is not the "main" CPM.cmake file, but a variation on their provided `get_cpm.cmake` script. However, I have still filed https://github.com/cpm-cmake/CPM.cmake/issues/554 and if they approve such a change I can also send a patch to ada-url to update their cmake file.

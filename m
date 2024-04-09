@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-docs-theme: 2024.3 -> 2024.4
-Date: Tue, 09 Apr 2024 19:41:53 +0000
-Message-ID: <302869.merged.1712691713@nixpkgs.nixlore.dev>
-In-Reply-To: <302869@nixpkgs.nixlore.dev>
-References: <302869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Drop infinisil as maintainer from most packages
+Date: Tue, 09 Apr 2024 19:42:44 +0000
+Message-ID: <302858.rc1558197123@nixpkgs.nixlore.dev>
+In-Reply-To: <302858.rc1558194694@nixpkgs.nixlore.dev>
+References: <302858@nixpkgs.nixlore.dev> <302858.rc1558194694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302869
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302858#discussion_r1558197123
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 580088dab167b6ba08e6783612c334c8e8ced9a2.
+> diff --git a/pkgs/tools/misc/ideviceinstaller/default.nix b/pkgs/tools/misc/ideviceinstaller/default.nix
+> @@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+>      '';
+>      license = licenses.gpl2Plus;
+>      platforms = platforms.unix;
+> -    maintainers = with maintainers; [ aristid infinisil ];
+> +    maintainers = [ aristid ];
+
+Oof this is the second instance of that, fixed!

@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] replaceVars: init
-Date: Tue, 09 Apr 2024 15:39:33 +0000
-Message-ID: <301350.rc1557876421@nixpkgs.nixlore.dev>
-In-Reply-To: <301350.rc1551025760@nixpkgs.nixlore.dev>
-References: <301350@nixpkgs.nixlore.dev> <301350.rc1551025760@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 15:43:00 +0000
+Message-ID: <301350.rc1557881168@nixpkgs.nixlore.dev>
+In-Reply-To: <301350.rc1550648649@nixpkgs.nixlore.dev>
+References: <301350@nixpkgs.nixlore.dev> <301350.rc1550648649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1557876421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1557881168
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/substitute/substitute-attrs.nix b/pkgs/build-support/substitute/substitute-attrs.nix
 > @@ -0,0 +1,40 @@
 > [...]
-> +  `substituteAll` but have fewer pitfalls.
+> +  { substituteAttrs }:
 > +
-> +  Attribute arguments:
+> +  substituteAttrs ./greeting.txt { world = "hello"; }
+> +  ```
 > +
-> +  - `srcOrAttrs`: either the path to the file to substitute, or an attrset that fits into `substitute`
-> +
-> +  - `attrs`: each entry in this set corresponds to a `--subst-var-by` entry in `substitute`.
-> +    See https://nixos.org/manual/nixpkgs/stable/#fun-substitute
+> +  See ../../test/substitute for tests
+> +*/
+> +srcOrAttrs: attrs:
 
-After reading [Philip's reply](https://github.com/NixOS/nixpkgs/pull/301350#issuecomment-2043165149), I'm convinced that `--subst-var-by` is better :)
+Oh actually [Philip's reply](https://github.com/NixOS/nixpkgs/pull/301350#issuecomment-2043165149) gives a good reason for wanting the currying: It keeps it very easy to use. So I think it's fine.
+
+If we need more flexibility in the future, we can introduce `substituteAttrsWith { ... }`. Having such -`With` variants is establishing itself as a pattern for taking an attribute set for more configurability.

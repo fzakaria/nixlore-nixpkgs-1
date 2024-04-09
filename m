@@ -1,39 +1,50 @@
-From: "ibbem" <ibbem@ibbem.net>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: Fix the `updateScript`
-Date: Tue, 09 Apr 2024 11:41:22 +0000
-Message-ID: <302817.patch.4b8939b1fe84@nixpkgs.nixlore.dev>
-In-Reply-To: <302817@nixpkgs.nixlore.dev>
-References: <302817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aws-encryption-sdk-cli: fix package build
+Date: Tue, 09 Apr 2024 11:49:31 +0000
+Message-ID: <302818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302817/commits/4b8939b1fe8435e434ec655e16f9b894cc8a4258
-X-GitHub-Login: ibbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302818
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All auto-update attempts by the R. RyanTM bot after 2023-06-26 failed
-with the error
-```
-update-source-version: error: Couldn't figure out where out where to patch in new version in 'oh-my-zsh'!
-```
-This is due to the removal of the `oh-my-zsh.rev` attribute in the last
-auto-update (54067c54a92e7c9f038478bbd5d4b2b65cc967f2).
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 93b9f596e395..e5ac2d3ed541 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -99,8 +99,7 @@ stdenv.mkDerivation rec {
-         nixpkgs="$(git rev-parse --show-toplevel)"
-         default_nix="$nixpkgs/pkgs/shells/zsh/oh-my-zsh/default.nix"
-         latestDate="$(curl -L -s https://api.github.com/repos/ohmyzsh/ohmyzsh/commits/$latestSha | jq '.commit.committer.date' | sed 's|"\(.*\)T.*|\1|g')"
--        update-source-version oh-my-zsh "$latestSha" --version-key=rev
--        update-source-version oh-my-zsh "$latestDate" --ignore-same-hash
-+        update-source-version oh-my-zsh "$latestDate" --rev="$latestSha"
-         nixfmt "$default_nix"
-       else
-         echo "${pname} is already up-to-date"
+- Fixes the [build failure](https://hydra.nixos.org/build/254992752) by ignoring a test failing with `PytestRemovedIn8Warning`, following the strategy of [other packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20pytest.PytestRemovedIn8Warning&type=code) handling this.
+- Adds `setuptools` to satisfy a missing dependency to `pkg_resources`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302818
+base-commit: c81c2414155adffb06d68b894f791dc243ecf2ae

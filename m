@@ -1,78 +1,87 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.google-generativeai: 0.4.1 -> 0.5.0
-Date: Tue, 09 Apr 2024 08:20:55 +0000
-Message-ID: <302788.patch.367f4a6a8d50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.google-generativeai: format with nixfmt
+Date: Tue, 09 Apr 2024 08:20:56 +0000
+Message-ID: <302788.patch.090ee63bebad@nixpkgs.nixlore.dev>
 In-Reply-To: <302788@nixpkgs.nixlore.dev>
 References: <302788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302788/commits/367f4a6a8d504c00f6a9623bac9f6b659f64102f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302788/commits/090ee63bebad38a16aaf4932d62001a612b37146
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/generative-ai-python/compare/refs/tags/v0.4.1...v0.5.0
-
-Changelog: https://github.com/google/generative-ai-python/releases/tag/v0.5.0
 ---
- .../google-generativeai/default.nix               | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../google-generativeai/default.nix           | 45 ++++++++-----------
+ 1 file changed, 19 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/development/python-modules/google-generativeai/default.nix b/pkgs/development/python-modules/google-generativeai/default.nix
-index dfcc2e06034a..4aa90adbb1f9 100644
+index 4aa90adbb1f9..a63b61ca09c2 100644
 --- a/pkgs/development/python-modules/google-generativeai/default.nix
 +++ b/pkgs/development/python-modules/google-generativeai/default.nix
-@@ -3,11 +3,12 @@
- , fetchFromGitHub
- , google-ai-generativelanguage
- , google-api-core
-+, google-api-python-client
- , google-auth
- , protobuf
-+, pydantic
- , pythonOlder
- , pythonRelaxDepsHook
+@@ -1,17 +1,18 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, google-ai-generativelanguage
+-, google-api-core
+-, google-api-python-client
+-, google-auth
+-, protobuf
 -, pydantic
- , setuptools
- , tqdm
- , typing-extensions
-@@ -15,7 +16,7 @@
+-, pythonOlder
+-, pythonRelaxDepsHook
+-, setuptools
+-, tqdm
+-, typing-extensions
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  google-ai-generativelanguage,
++  google-api-core,
++  google-api-python-client,
++  google-auth,
++  protobuf,
++  pydantic,
++  pythonOlder,
++  pythonRelaxDepsHook,
++  setuptools,
++  tqdm,
++  typing-extensions,
+ }:
  
  buildPythonPackage rec {
-   pname = "google-generativeai";
--  version = "0.4.1";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +25,7 @@ buildPythonPackage rec {
-     owner = "google";
-     repo = "generative-ai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+PRsxwy8Um6wCku9s7h8ERKEhcFsomEYAwYg+vpAGyg=";
-+    hash = "sha256-WFkzqsiYADrxVUHClBHY0+oYz2sF52DrVblHT+94QYw=";
+@@ -28,17 +29,11 @@ buildPythonPackage rec {
+     hash = "sha256-WFkzqsiYADrxVUHClBHY0+oYz2sF52DrVblHT+94QYw=";
    };
  
-   pythonRelaxDeps = [
-@@ -32,14 +33,18 @@ buildPythonPackage rec {
-   ];
+-  pythonRelaxDeps = [
+-    "google-ai-generativelanguage"
+-  ];
++  pythonRelaxDeps = [ "google-ai-generativelanguage" ];
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+-  nativeBuildInputs = [
 -    pythonRelaxDepsHook
-     setuptools
-   ];
+-  ];
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
  
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
    dependencies = [
      google-ai-generativelanguage
--    google-auth
-     google-api-core
-+    google-api-python-client
-+    google-auth
-     protobuf
-     pydantic
-     tqdm
+@@ -54,9 +49,7 @@ buildPythonPackage rec {
+   # Issue with the google.ai module. Check with the next release
+   doCheck = false;
+ 
+-  pythonImportsCheck = [
+-    "google.generativeai"
+-  ];
++  pythonImportsCheck = [ "google.generativeai" ];
+ 
+   meta = with lib; {
+     description = "Python client library for Google's large language model PaLM API";

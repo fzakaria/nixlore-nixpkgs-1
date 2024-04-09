@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden.webvault: 2024.3.0 -> 2024.3.1
-Date: Tue, 09 Apr 2024 03:49:54 +0000
-Message-ID: <302389.merged.1712634594@nixpkgs.nixlore.dev>
-In-Reply-To: <302389@nixpkgs.nixlore.dev>
-References: <302389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.71.0 -> 1.72.0
+Date: Tue, 09 Apr 2024 04:18:44 +0000
+Message-ID: <302528.r1988076074@nixpkgs.nixlore.dev>
+In-Reply-To: <302528@nixpkgs.nixlore.dev>
+References: <302528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302389
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302528#pullrequestreview-1988076074
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dca19054c663a0cf3b471be3c3079acfd623924.
+Approved.
+
+Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>

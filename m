@@ -1,39 +1,39 @@
 From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] gnomeExtensions.argos: unstable-2023-09-26 -> unstable-2024-04-03
-Date: Tue, 09 Apr 2024 16:01:16 +0000
-Message-ID: <302860.patch.26c3c7141e60@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] gnomeExtensions.impatience: 0.5.0 -> 0.5.1
+Date: Tue, 09 Apr 2024 16:01:17 +0000
+Message-ID: <302860.patch.7ef9b3fcaeba@nixpkgs.nixlore.dev>
 In-Reply-To: <302860@nixpkgs.nixlore.dev>
 References: <302860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302860/commits/26c3c7141e60caffd448b40101437c141b782bd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302860/commits/7ef9b3fcaeba9668e33ba49886ad299e4edac5e4
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/timbertson/gnome-shell-impatience/compare/refs/tags/version-0.5.0...version-0.5.1
 ---
- pkgs/desktops/gnome/extensions/argos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome/extensions/impatience/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/argos/default.nix b/pkgs/desktops/gnome/extensions/argos/default.nix
-index c0c95e5c2ffd..66c979bd54af 100644
---- a/pkgs/desktops/gnome/extensions/argos/default.nix
-+++ b/pkgs/desktops/gnome/extensions/argos/default.nix
+diff --git a/pkgs/desktops/gnome/extensions/impatience/default.nix b/pkgs/desktops/gnome/extensions/impatience/default.nix
+index 75d31f7c4ae3..8b1e24fd640e 100644
+--- a/pkgs/desktops/gnome/extensions/impatience/default.nix
++++ b/pkgs/desktops/gnome/extensions/impatience/default.nix
 @@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "argos";
--  version = "unstable-2023-09-26";
-+  version = "unstable-2024-04-03";
+   pname = "gnome-shell-extension-impatience";
+-  version = "0.5.0";
++  version = "0.5.1";
  
    src = fetchFromGitHub {
-     owner = "p-e-w";
-     repo = "argos";
--    rev = "adfaa31e8c08f7b59e9492891a7e6f753c29b35e";  # https://github.com/p-e-w/argos/pull/150
--    hash = "sha256-st8AeMRtkvM4M/Z70qopjw9Yx0t9l0DsUke4ClQtcBU=";
-+    rev = "0449229e11bc2bb5c66e6f1d8503635cdf276bcf";
-+    hash = "sha256-szBk3zW+HzfxTI34lLB1DFdnwZ3W+BgeVgDkwf0UzQU=";
+     owner = "timbertson";
+     repo = "gnome-shell-impatience";
+     rev = "refs/tags/version-${version}";
+-    hash = "sha256-qvRPdRxAxlylR+MRp8RLzkxIMulzxPSWbhOQ2qNuyt4=";
++    hash = "sha256-yBRnhdCDeA0bL+kkrmnIqyXAlhZzO2Vthc4Dnba80j4=";
    };
  
-   installPhase = ''
+   buildInputs = [

@@ -1,27 +1,27 @@
-From: "lemire" <lemire@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ada-url: init at 2.7.7
-Date: Tue, 09 Apr 2024 12:51:02 +0000
-Message-ID: <297294.rc1557579915@nixpkgs.nixlore.dev>
-In-Reply-To: <297294.rc1556835137@nixpkgs.nixlore.dev>
-References: <297294@nixpkgs.nixlore.dev> <297294.rc1556835137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fernglas: init at 0.2.1
+Date: Tue, 09 Apr 2024 20:56:19 +0000
+Message-ID: <297416.rc1558279943@nixpkgs.nixlore.dev>
+In-Reply-To: <297416.patch.a9a37884b41e@nixpkgs.nixlore.dev>
+References: <297416@nixpkgs.nixlore.dev> <297416.patch.a9a37884b41e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297294#discussion_r1557579915
-X-GitHub-Login: lemire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297416#discussion_r1558279943
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ad/ada-url/conditional-dl.patch b/pkgs/by-name/ad/ada-url/conditional-dl.patch
-> @@ -0,0 +1,20 @@
+> diff --git a/pkgs/by-name/fe/fernglas/package.nix b/pkgs/by-name/fe/fernglas/package.nix
+> @@ -0,0 +1,71 @@
 > [...]
-> + # Expand relative path. This is important if the provided path contains a tilde (~)
-> + get_filename_component(CPM_DOWNLOAD_LOCATION ${CPM_DOWNLOAD_LOCATION} ABSOLUTE)
-> + 
-> +-file(DOWNLOAD
-> +-     https://github.com/cpm-cmake/CPM.cmake/releases/download/v${CPM_DOWNLOAD_VERSION}/CPM.cmake
-> +-     ${CPM_DOWNLOAD_LOCATION} EXPECTED_HASH SHA256=${CPM_HASH_SUM}
-> +-)
-> ++if(NOT (EXISTS ${CPM_DOWNLOAD_LOCATION}))
+> +
+> +    FERNGLAS_VERSION=${version} FERNGLAS_COMMIT=${src.rev} node_modules/.bin/webpack
+> +    cp -r dist/ ../static
+> +
+> +    popd
+> +  '';
+> +
+> +  meta = with lib; {
 
-That would be fantastic!
+`mainProgram = "fernglas";`

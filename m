@@ -1,79 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.aws-sam-translator: format with nixfmt
-Date: Tue, 09 Apr 2024 08:07:18 +0000
-Message-ID: <302782.patch.2e81ae09e9f1@nixpkgs.nixlore.dev>
-In-Reply-To: <302782@nixpkgs.nixlore.dev>
-References: <302782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiolifx-themes: 0.4.14 -> 0.4.16
+Date: Tue, 09 Apr 2024 08:09:51 +0000
+Message-ID: <302780.c2044399571@nixpkgs.nixlore.dev>
+In-Reply-To: <302780@nixpkgs.nixlore.dev>
+References: <302780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302782/commits/2e81ae09e9f12c9c40fec0834aa6985637e1d6df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302780#issuecomment-2044399571
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../aws-sam-translator/default.nix            | 39 +++++++++----------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+Result of `nixpkgs-review pr 302780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
-index 2debc0b0248b..0d75d1cc889a 100644
---- a/pkgs/development/python-modules/aws-sam-translator/default.nix
-+++ b/pkgs/development/python-modules/aws-sam-translator/default.nix
-@@ -1,18 +1,19 @@
--{ lib
--, boto3
--, buildPythonPackage
--, fetchFromGitHub
--, jsonschema
--, parameterized
--, pydantic
--, pytest-env
--, pytest-rerunfailures
--, pytest-xdist
--, pytestCheckHook
--, pythonOlder
--, pyyaml
--, setuptools
--, typing-extensions
-+{
-+  lib,
-+  boto3,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  jsonschema,
-+  parameterized,
-+  pydantic,
-+  pytest-env,
-+  pytest-rerunfailures,
-+  pytest-xdist,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pyyaml,
-+  setuptools,
-+  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-@@ -34,9 +35,7 @@ buildPythonPackage rec {
-     rm pytest.ini
-   '';
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     boto3
-@@ -85,9 +84,7 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  pythonImportsCheck = [
--    "samtranslator"
--  ];
-+  pythonImportsCheck = [ "samtranslator" ];
- 
-   meta = with lib; {
-     description = "Python library to transform SAM templates into AWS CloudFormation templates";
+  5 packages built:
+
+- home-assistant-component-tests.lifx
+- python311Packages.aiolifx-themes
+- python311Packages.aiolifx-themes.dist
+- python312Packages.aiolifx-themes
+- python312Packages.aiolifx-themes.dist

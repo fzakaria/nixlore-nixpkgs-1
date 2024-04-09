@@ -1,13 +1,13 @@
-From: "bnlrnz" <bnlrnz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wlr-layout-ui: init at 1.4.7
-Date: Tue, 09 Apr 2024 18:12:17 +0000
-Message-ID: <301557.rc1558104481@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 18:14:54 +0000
+Message-ID: <301557.rc1558107196@nixpkgs.nixlore.dev>
 In-Reply-To: <301557.rc1554837179@nixpkgs.nixlore.dev>
 References: <301557@nixpkgs.nixlore.dev> <301557.rc1554837179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301557#discussion_r1558104481
-X-GitHub-Login: bnlrnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301557#discussion_r1558107196
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ bnlrnz ];
 > +    license = licenses.unfree;
 
-The author added a license. Is is necessary to get a new release or can I set the license for the older release?
+Also ask the author. If the number of contributors is limited, they can decide how to distribute legacy code (without violating the licenses of others).

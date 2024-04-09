@@ -1,48 +1,92 @@
 From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] ethercat: package SystemD unit file
-Date: Tue, 09 Apr 2024 22:49:01 +0000
-Message-ID: <302959.patch.7770c3caa708@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] ethercat: package documentation
+Date: Tue, 09 Apr 2024 22:49:02 +0000
+Message-ID: <302959.patch.7131e294e36e@nixpkgs.nixlore.dev>
 In-Reply-To: <302959@nixpkgs.nixlore.dev>
 References: <302959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959/commits/7770c3caa70891b186ce6386f0172269bf62c589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959/commits/7131e294e36e9cf17f2032eb1e4113b8568d6adc
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/et/ethercat/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/et/ethercat/package.nix | 42 ++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
 diff --git a/pkgs/by-name/et/ethercat/package.nix b/pkgs/by-name/et/ethercat/package.nix
-index ee919ae4d9ec..de80d14438a5 100644
+index de80d14438a5..3876412f69b0 100644
 --- a/pkgs/by-name/et/ethercat/package.nix
 +++ b/pkgs/by-name/et/ethercat/package.nix
-@@ -6,6 +6,7 @@
-   fetchFromGitLab,
+@@ -7,6 +7,13 @@
    gitUpdater,
    pkg-config,
-+  systemdMinimal,
+   systemdMinimal,
++  doxygen,
++  fig2dev,
++  python3,
++  inkscape,
++  graphviz,
++  texlive,
++  git,
  }:
  stdenv.mkDerivation (finalAttrs: {
    pname = "ethercat";
-@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-   ];
+@@ -17,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "ethercat";
+     rev = "refs/tags/${finalAttrs.version}";
+     hash = "sha256-NgRyvNvHy04jr7ieOscBYULRdWJ7YuHbuYbRrSfXYRU=";
++    fetchSubmodules = true;
++    leaveDotGit = true;
+   };
  
-+  buildInputs = [ systemdMinimal ];
-+
+   separateDebugInfo = true;
+@@ -31,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
    outputs = [
      "bin"
      "dev"
-@@ -36,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-userlib=yes"
-     "--enable-kernel=no"
++    "doc"
+   ];
  
-+    "--with-systemdsystemunitdir=$$out/lib/systemd/system"
+   configureFlags = [
+@@ -58,6 +68,38 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru.updateScript = gitUpdater { };
+ 
++  # See: https://gitlab.com/etherlab.org/ethercat/-/blob/6e8119b95563ba955954a68e5e2f4f3f861ac72e/.gitlab-ci.yml#L117
++  postPatch = ''
++    git show -s --format="\def\revision{%h}\def\gitversion{%(describe)}\def\gittag{%(describe:abbrev=0)}\def\gitauthor{%an}\def\isodate#1-#2-#3x{\day=#3 \month=#2 \year=#1}\isodate %csx" HEAD > documentation/git.tex
++  '';
 +
-     # Features
-     "--enable-eoe=yes"
-     "--enable-cycles=yes"
++  postInstall = ''
++    mkdir -p $doc
++
++    echo "Build Doxygen docs"
++    make doc
++    cp -r doxygen-output/html $doc/html
++
++    echo "Build Doxygen LaTeX docs"
++    make -C doxygen-output/latex
++    cp -r doxygen-output/latex/refman.pdf $doc/ethercat_ref.pdf
++
++    echo "Build LateX manual"
++    mkdir -p documentation/external
++    make -C documentation
++    make -C documentation index
++    make -C documentation
++
++    cp documentation/*.pdf $doc
++  '';
++
++  postFixup = ''
++    mv $out/{share,lib,etc} $bin
++    find $out
++    echo
++    find $bin
++  '';
++
+   meta = with lib; {
+     description = "IgH EtherCAT Master for Linux";
+     homepage = "https://etherlab.org/ethercat";

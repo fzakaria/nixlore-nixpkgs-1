@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-screen-recorder: unstable-2023-07-10 -> 6.0.6
-Date: Tue, 09 Apr 2024 08:12:15 +0000
-Message-ID: <275785.c2044404354@nixpkgs.nixlore.dev>
-In-Reply-To: <275785@nixpkgs.nixlore.dev>
-References: <275785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qemu: add rutabaga-gfx-ffi support (aka wayland/vulkan forwarding)
+Date: Tue, 09 Apr 2024 17:39:34 +0000
+Message-ID: <275820.closed.1712684374@nixpkgs.nixlore.dev>
+In-Reply-To: <275820@nixpkgs.nixlore.dev>
+References: <275820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275785#issuecomment-2044404354
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275820
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-crash on ffmpeg 6.0 fix in https://github.com/linuxdeepin/deepin-screen-recorder/pull/463
+Closed without merging.

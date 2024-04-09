@@ -1,36 +1,39 @@
 From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] gnomeExtensions.pop-shell: set `passthru.updateScript`
-Date: Tue, 09 Apr 2024 16:01:12 +0000
-Message-ID: <302860.patch.b50ce1f5d2b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] gnomeExtensions.pop-shell: unstable-2023-11-10 -> unstable-2024-04-04
+Date: Tue, 09 Apr 2024 16:01:13 +0000
+Message-ID: <302860.patch.c319cd2a7a43@nixpkgs.nixlore.dev>
 In-Reply-To: <302860@nixpkgs.nixlore.dev>
 References: <302860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302860/commits/b50ce1f5d2b9e5f12ee4c09859c72f3cdd43bd05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302860/commits/c319cd2a7a4378284b85e78738dc524236551f1a
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome/extensions/pop-shell/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnome/extensions/pop-shell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-index 2c383b45f48d..d5cf2c21ef6a 100644
+index d5cf2c21ef6a..cb4e9ff85caa 100644
 --- a/pkgs/desktops/gnome/extensions/pop-shell/default.nix
 +++ b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, glib, gjs, typescript }:
-+{ stdenv, lib, fetchFromGitHub, glib, gjs, typescript, unstableGitUpdater }:
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
    pname = "gnome-shell-extension-pop-shell";
-@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
-   passthru = {
-     extensionUuid = "pop-shell@system76.com";
-     extensionPortalSlug = "pop-shell";
-+    updateScript = unstableGitUpdater { };
+-  version = "unstable-2023-11-10";
++  version = "unstable-2024-04-04";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = "shell";
+-    rev = "aafc9458a47a68c396933c637de00421f5198a2a";
+-    hash = "sha256-74lZbEYHj7fufRSbuI2SN9rqbB3gpRa0V96qjAFc01s=";
++    rev = "cfa0c55e84b7ce339e5ce83832f76fee17e99d51";
++    hash = "sha256-IQJtTMYCkKyjqDKoR35qsgQkvXIrGLq+qtMDOTkvy08=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ glib gjs typescript ];

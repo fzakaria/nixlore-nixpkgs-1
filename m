@@ -1,17 +1,19 @@
-From: "bnjmnt4n" <bnjmnt4n@users.noreply.github.com>
+From: "LeonardAukea" <LeonardAukea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
-Date: Tue, 09 Apr 2024 08:13:12 +0000
-Message-ID: <284010.c2044406313@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 08:21:40 +0000
+Message-ID: <284010.c2044422996@nixpkgs.nixlore.dev>
 In-Reply-To: <284010@nixpkgs.nixlore.dev>
 References: <284010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-2044406313
-X-GitHub-Login: bnjmnt4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-2044422996
+X-GitHub-Login: LeonardAukea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It typically takes some time to land from master to other channels; you can look at https://nixpk.gs/pr-tracker.html?pr=284010 to see if it's landed.
+> > Should this package not be visible at https://search.nixos.org/packages now that it has been merged to master?
+> 
+> No, there is a delay between `master` and `nixos-unstable`. You can follow the progress of this PR [here](https://nixpk.gs/pr-tracker.html?pr=284010).
 
-(😆 looks like we made the same comment at around the same time)
+Thanks for the info :pray: I was not aware of the PR tracker. I suspected that there would be some sort of delay but 20h seemed rather long.

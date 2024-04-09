@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyberchef: 10.15.0 -> 10.15.1
-Date: Tue, 09 Apr 2024 18:17:56 +0000
-Message-ID: <302895.patch.9e08221de6a6@nixpkgs.nixlore.dev>
-In-Reply-To: <302895@nixpkgs.nixlore.dev>
-References: <302895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] GNOME: update extensions for v46
+Date: Tue, 09 Apr 2024 18:20:38 +0000
+Message-ID: <302860.rc1558112793@nixpkgs.nixlore.dev>
+In-Reply-To: <302860.rc1558036324@nixpkgs.nixlore.dev>
+References: <302860@nixpkgs.nixlore.dev> <302860.rc1558036324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302895/commits/9e08221de6a6136184b53d374e76367f0c4cdd80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302860#discussion_r1558112793
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/cyberchef/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnome/extensions/argos/default.nix b/pkgs/desktops/gnome/extensions/argos/default.nix
+> @@ -1,14 +1,19 @@
+> [...]
+> +  version = "unstable-2024-04-03";
+>  
+>    src = fetchFromGitHub {
+>      owner = "p-e-w";
+>      repo = "argos";
+> -    rev = "adfaa31e8c08f7b59e9492891a7e6f753c29b35e";  # https://github.com/p-e-w/argos/pull/150
+> -    hash = "sha256-st8AeMRtkvM4M/Z70qopjw9Yx0t9l0DsUke4ClQtcBU=";
+> +    rev = "0449229e11bc2bb5c66e6f1d8503635cdf276bcf";  # https://github.com/p-e-w/argos/pull/150
 
-diff --git a/pkgs/tools/misc/cyberchef/default.nix b/pkgs/tools/misc/cyberchef/default.nix
-index ee4c695a43e6..224d3ead7f3d 100644
---- a/pkgs/tools/misc/cyberchef/default.nix
-+++ b/pkgs/tools/misc/cyberchef/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cyberchef";
--  version = "10.15.0";
-+  version = "10.15.1";
- 
-   src = fetchzip {
-     url = "https://github.com/gchq/CyberChef/releases/download/v${version}/CyberChef_v${version}.zip";
--    sha256 = "sha256-QXVqFMG6NJeeTON7w+46MjWXs1bIRL2ji047IvHgvYI=";
-+    sha256 = "sha256-IJ3Id/Pn6KVBQwRFBpECDkeEXQ9J2WRK4NgeSqZoP8w=";
-     stripRoot = false;
-   };
- 
+All the relevant PRs are merged but there's no tagged release, I've updated the link to the GNOME 46 PR instead of the 45 one but if the preference is to just drop the link please let me know.

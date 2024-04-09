@@ -1,29 +1,53 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-x: Get Darwin icon working
-Date: Tue, 09 Apr 2024 15:56:06 +0000
-Message-ID: <302846.rc1557902320@nixpkgs.nixlore.dev>
-In-Reply-To: <302846.rc1557899398@nixpkgs.nixlore.dev>
-References: <302846@nixpkgs.nixlore.dev> <302846.rc1557899398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] GNOME: update extensions for v46
+Date: Tue, 09 Apr 2024 16:01:08 +0000
+Message-ID: <302860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302846#discussion_r1557902320
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302860
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/dosbox-x/default.nix b/pkgs/applications/emulators/dosbox-x/default.nix
-> @@ -75,9 +94,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->        --prefix PATH : ${lib.makeBinPath [ yad ]}
-> +  ''
-> +  # Install App Bundle, wrap regular binary into bundle's binary to get the icon working
-> +  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    mkdir $out/Applications
-> +    mv dosbox-x.app $out/Applications/
-> +    mv $out/bin/dosbox-x $out/Applications/dosbox-x.app/Contents/MacOS/dosbox-x
-> +    makeWrapper $out/Applications/dosbox-x.app/Contents/MacOS/dosbox-x $out/bin/dosbox-x
+## Description of changes
 
-Because a symlink doesn't get the icon working, due to how that stuff works on Darwin. :slightly_frowning_face: 
+Updates the GNOME extensions set in its entirety to bring in support for GNOME 46.
 
-And the issue report was specifically about the missing icon. This way, both `open -a /path/to/dosbox-x.app` and `dosbox-x` will have the icon.
+I've updated the `extensions.json` file with the `update-extensions.py` script, and `nix-update`'d the ones we build directly if there were compatible versions available.
+
+Opened as a separate PR as requested here: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-2045420740
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302860
+base-commit: 873bbd66c28f6a8de76d78c574fcbbe376961592

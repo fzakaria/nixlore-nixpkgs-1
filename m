@@ -1,24 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.idris2-nvim: init at 2023-09-05
-Date: Tue, 09 Apr 2024 12:29:36 +0000
-Message-ID: <302259.rc1557552605@nixpkgs.nixlore.dev>
-In-Reply-To: <302259.rc1557379774@nixpkgs.nixlore.dev>
-References: <302259@nixpkgs.nixlore.dev> <302259.rc1557379774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osm2world: init at unstable-2024-02-25
+Date: Tue, 09 Apr 2024 12:35:03 +0000
+Message-ID: <302303.c2045083020@nixpkgs.nixlore.dev>
+In-Reply-To: <302303@nixpkgs.nixlore.dev>
+References: <302303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302259#discussion_r1557552605
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302303#issuecomment-2045083020
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -723,6 +723,10 @@
->      src = "${hurl.src}/contrib/vim";
->    };
->  
-> +  idris2-nvim = super.idris2-nvim.overrideAttrs {
-> +    dependencies = with self; [ nui-nvim nvim-lspconfig ];
-> +  };
-
-Ah, of course, the additional check you requested I add did the sanity checking for me. nui is indeed required as of the current codebase. I'll open a PR upstream to tweak the README.
+@ofborg eval

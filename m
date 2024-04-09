@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: Expose the unpatched kernel
-Date: Tue, 09 Apr 2024 17:43:20 +0000
-Message-ID: <299736.c2045767535@nixpkgs.nixlore.dev>
-In-Reply-To: <299736@nixpkgs.nixlore.dev>
-References: <299736@nixpkgs.nixlore.dev>
+Subject: Re: gparted: doesn't work on plasma 6 wayland session
+Date: Tue, 09 Apr 2024 18:55:34 +0000
+Message-ID: <299729.c2045872570@nixpkgs.nixlore.dev>
+In-Reply-To: <299729@nixpkgs.nixlore.dev>
+References: <299729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299736#issuecomment-2045767535
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299729#issuecomment-2045872570
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, furthermore there's way more third-party uses, which we also can't break without deprecating it properly.
+Same error in sway. Setting GDK_BACKEND=x11 does not help

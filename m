@@ -1,27 +1,30 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: 3.2.7 -> 3.3.0
-Date: Tue, 09 Apr 2024 07:03:49 +0000
-Message-ID: <302490.rc1557049574@nixpkgs.nixlore.dev>
-In-Reply-To: <302490.rc1555723318@nixpkgs.nixlore.dev>
-References: <302490@nixpkgs.nixlore.dev> <302490.rc1555723318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nemu: init at 3.3.1
+Date: Tue, 09 Apr 2024 07:12:59 +0000
+Message-ID: <302407.rc1557065736@nixpkgs.nixlore.dev>
+In-Reply-To: <302407.patch.5005f0f0b29c@nixpkgs.nixlore.dev>
+References: <302407@nixpkgs.nixlore.dev> <302407.patch.5005f0f0b29c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302490#discussion_r1557049574
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302407#discussion_r1557065736
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
-> @@ -20,20 +20,17 @@
+> diff --git a/pkgs/by-name/ne/nemu/package.nix b/pkgs/by-name/ne/nemu/package.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +    hash = "sha256-c5nppnCMMtZ4pypjIZ6W8jvgviM25Q/RNISY0HBB35A=";
->    };
->  
->    nativeBuildInputs = [ perl ];
->  
->    patches = [
-> -    # https://github.com/WayneD/rsync/issues/511#issuecomment-1774612577
-> -    # original source: https://build.opensuse.org/package/view_file/network/rsync/rsync-fortified-strlcpy-fix.patch?expand=1&rev=3f8dd2f4a404c96c0f69176e60893714
+> +    ncurses
+> +    openssl
+> +    sqlite
+> +  ];
+> +
+> +  meta = {
+> +    description = "Ncurses UI for QEMU";
+> +    homepage = "https://github.com/nemuTUI/nemu";
 
-I think `configure.ac-fix-failing...` patch is being applied.
+```suggestion
+    homepage = "https://github.com/nemuTUI/nemu";
+    changelog = ...
+```

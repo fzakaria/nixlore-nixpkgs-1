@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: 3.6.2 -> 3.7.0
-Date: Tue, 09 Apr 2024 13:36:18 +0000
-Message-ID: <302790.merged.1712669778@nixpkgs.nixlore.dev>
-In-Reply-To: <302790@nixpkgs.nixlore.dev>
-References: <302790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cherrytree: 1.1.0 -> 1.1.2
+Date: Tue, 09 Apr 2024 13:37:05 +0000
+Message-ID: <302754.r1989064135@nixpkgs.nixlore.dev>
+In-Reply-To: <302754@nixpkgs.nixlore.dev>
+References: <302754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302790
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302754#pullrequestreview-1989064135
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 579e62c6c0925c3e510866815d084495829a18e4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,42 +1,31 @@
 From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] ethercat: fix hardcoded paths to kmod and iproute2 executables
-Date: Tue, 09 Apr 2024 22:49:06 +0000
-Message-ID: <302959.patch.798293f5ace1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] ethercat: use real version number in changelog link
+Date: Tue, 09 Apr 2024 22:49:07 +0000
+Message-ID: <302959.patch.b2a4c30a695f@nixpkgs.nixlore.dev>
 In-Reply-To: <302959@nixpkgs.nixlore.dev>
 References: <302959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959/commits/798293f5ace17edf134410775825098f659286fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302959/commits/b2a4c30a695f671775395b2786e66b754e2ceb68
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/et/ethercat/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/et/ethercat/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/et/ethercat/package.nix b/pkgs/by-name/et/ethercat/package.nix
-index 31f4aed1bfb5..3574d599fb5e 100644
---- a/pkgs/by-name/et/ethercat/package.nix
-+++ b/pkgs/by-name/et/ethercat/package.nix
-@@ -2,6 +2,8 @@
-   autoreconfHook,
-   callPackage,
-   git,
-+  iproute2,
-+  kmod,
-   lib,
-   systemdMinimal,
- 
-@@ -90,6 +92,10 @@ common.overrideAttrs (
- 
-     postFixup = ''
-       mv $out/{share,lib,etc} $bin
-+      sed -i \
-+        -e 's|=/sbin|=${kmod}/bin|' \
-+        -e 's|=/bin|=${iproute2}/bin|' \
-+        "$bin"/bin/ethercatctl
-     '';
-   }
- )
+diff --git a/pkgs/by-name/et/ethercat/common.nix b/pkgs/by-name/et/ethercat/common.nix
+index 06560e1f4a65..41d22d3b36c6 100644
+--- a/pkgs/by-name/et/ethercat/common.nix
++++ b/pkgs/by-name/et/ethercat/common.nix
+@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "IgH EtherCAT Master for Linux";
+     homepage = "https://etherlab.org/ethercat";
+-    changelog = "https://gitlab.com/etherlab.org/ethercat/-/blob/1.6-devel/NEWS";
++    changelog = "https://gitlab.com/etherlab.org/ethercat/-/blob/${finalAttrs.version}/NEWS";
+     license = lib.licenses.gpl2Plus;
+     maintainers = [ lib.maintainers.stv0g ];
+     platforms = lib.platforms.linux;

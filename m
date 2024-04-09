@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] s5: 0.1.12 -> 0.1.13
-Date: Tue, 09 Apr 2024 13:20:12 +0000
-Message-ID: <302648.r1989021883@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 13:20:19 +0000
+Message-ID: <302648.merged.1712668819@nixpkgs.nixlore.dev>
 In-Reply-To: <302648@nixpkgs.nixlore.dev>
 References: <302648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302648#pullrequestreview-1989021883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302648
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 35500f5f72c333ed6f88eb119b377bb27c96d458.

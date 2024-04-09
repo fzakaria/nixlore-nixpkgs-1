@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafka-cmak: init at 3.0.0.6
-Date: Tue, 09 Apr 2024 04:57:56 +0000
-Message-ID: <301475.c2044148623@nixpkgs.nixlore.dev>
-In-Reply-To: <301475@nixpkgs.nixlore.dev>
-References: <301475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ydiff: 1.2 -> 1.3
+Date: Tue, 09 Apr 2024 07:23:34 +0000
+Message-ID: <301550.c2044310447@nixpkgs.nixlore.dev>
+In-Reply-To: <301550@nixpkgs.nixlore.dev>
+References: <301550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301475#issuecomment-2044148623
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301550#issuecomment-2044310447
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 301550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1583
+  2 packages failed to build:
+
+- patroni
+- patroni.dist
+
+  4 packages built:
+
+- ydiff (python311Packages.ydiff)
+- ydiff.dist (python311Packages.ydiff.dist)
+- python312Packages.ydiff
+- python312Packages.ydiff.dist

@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.moto: 5.0.3 -> 5.0.5; python311Packages.py-partiql-parser: 0.5.1 -> 0.5.4
-Date: Tue, 09 Apr 2024 15:41:56 +0000
-Message-ID: <302806.rc1557879653@nixpkgs.nixlore.dev>
-In-Reply-To: <302806.rc1557629329@nixpkgs.nixlore.dev>
-References: <302806@nixpkgs.nixlore.dev> <302806.rc1557629329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mido: relax packaging dependency
+Date: Tue, 09 Apr 2024 15:49:26 +0000
+Message-ID: <302843.c2045531333@nixpkgs.nixlore.dev>
+In-Reply-To: <302843@nixpkgs.nixlore.dev>
+References: <302843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302806#discussion_r1557879653
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302843#issuecomment-2045531333
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py-partiql-parser/default.nix b/pkgs/development/python-modules/py-partiql-parser/default.nix
-> @@ -18,10 +19,11 @@ buildPythonPackage rec {
->      owner = "getmoto";
->      repo = "py-partiql-parser";
->      rev = "refs/tags/${version}";
-> -    hash = "sha256-BPap4f9ro269K50qpVlTiEPNyyMCvBHCr2obuSfuNos=";
-> +    hash = "sha256-BSqc3xibStb3J6Rua4dDp/eRD5/ns/dU1vGa4vL1Cyo=";
->    };
->  
->    nativeBuildInputs = [
-
-Applies to `moto` as well.
+@ofborg build python3Packages.mido

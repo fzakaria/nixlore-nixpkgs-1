@@ -1,51 +1,47 @@
-From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/autorandr: add --match-edid
-Date: Tue, 09 Apr 2024 20:46:12 +0000
-Message-ID: <302928.patch.0e4cd209a155@nixpkgs.nixlore.dev>
-In-Reply-To: <302928@nixpkgs.nixlore.dev>
-References: <302928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] etlegacy: fix binaries wrappers
+Date: Tue, 09 Apr 2024 20:47:20 +0000
+Message-ID: <302929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302928/commits/0e4cd209a155b3d1d84928275cb24436f43f1e3f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302929
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is useful when outputs change, but EDIDs do not. See [upstream PR][1]
-for more details.
+## Description of changes
 
-[1]: https://github.com/phillipberndt/autorandr/pull/293
+## Things done
 
-(cherry picked from commit dd1e21f39f07a43de49e90866869c23bad4cb31e)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/misc/autorandr.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-index aa96acb61306..22d1fb727477 100644
---- a/nixos/modules/services/misc/autorandr.nix
-+++ b/nixos/modules/services/misc/autorandr.nix
-@@ -260,6 +260,12 @@ in {
-         description = lib.mdDoc "Treat outputs as connected even if their lids are closed";
-       };
- 
-+      matchEdid = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = lib.mdDoc "Match displays based on edid instead of name";
-+      };
-+
-       hooks = mkOption {
-         type = hooksModule;
-         description = lib.mdDoc "Global hook scripts";
-@@ -351,7 +357,8 @@ in {
-             --batch \
-             --change \
-             --default ${cfg.defaultTarget} \
--            ${optionalString cfg.ignoreLid "--ignore-lid"}
-+            ${optionalString cfg.ignoreLid "--ignore-lid"} \
-+            ${optionalString cfg.matchEdid "--match-edid"}
-         '';
-         Type = "oneshot";
-         RemainAfterExit = false;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302929
+base-commit: 2d4c071fbe7399a7bd04479c6eaf88a18cef2ff1

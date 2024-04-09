@@ -1,21 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sponsorblock-minimal: replace sha256sum with nix store path
-Date: Tue, 09 Apr 2024 23:35:59 +0000
-Message-ID: <302938.c2046201079@nixpkgs.nixlore.dev>
-In-Reply-To: <302938@nixpkgs.nixlore.dev>
-References: <302938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] electron: exclude patch of removed tests
+Date: Tue, 09 Apr 2024 23:36:34 +0000
+Message-ID: <302961.merged.1712705794@nixpkgs.nixlore.dev>
+In-Reply-To: <302961@nixpkgs.nixlore.dev>
+References: <302961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302938#issuecomment-2046201079
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302961
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Would you like to add yourself as a maintainer? You don't need to do so, just if you want it.
-> 
-> I'd rather not: I'm not familiar with mpv's lua API to be able to maintain this plugin.
-> 
-> 
-
-I was talking about just the package, but it's OK, thanks for the contribution!
+Merged into release-23.11 as 1b2b853cd74e22399de39f9ddb5b77773238c7d3.

@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthingtray: 1.5.1 -> 1.5.2
-Date: Tue, 09 Apr 2024 16:59:32 +0000
-Message-ID: <302880.patch.aa9922919e82@nixpkgs.nixlore.dev>
-In-Reply-To: <302880@nixpkgs.nixlore.dev>
-References: <302880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 1.9.0 -> 1.10.0
+Date: Tue, 09 Apr 2024 17:05:35 +0000
+Message-ID: <302842.merged.1712682335@nixpkgs.nixlore.dev>
+In-Reply-To: <302842@nixpkgs.nixlore.dev>
+References: <302842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302880/commits/aa9922919e820d4a7d90563e683d3ec6256151b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302842
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/syncthingtray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/syncthingtray/default.nix b/pkgs/applications/misc/syncthingtray/default.nix
-index 3024cbc6aaf9..414606fa2084 100644
---- a/pkgs/applications/misc/syncthingtray/default.nix
-+++ b/pkgs/applications/misc/syncthingtray/default.nix
-@@ -34,14 +34,14 @@ https://github.com/NixOS/nixpkgs/issues/199596#issuecomment-1310136382 */
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.5.1";
-+  version = "1.5.2";
-   pname = "syncthingtray";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = "syncthingtray";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-6Q3nf6WjFgpBK7VR+ykmtIM68vwsmrYqmJPXsPpWjs4=";
-+    hash = "sha256-OjrkmpH9sVrO3M25PKj6jhmI2DmbP+/r4mOZ4BqE/1Y=";
-   };
- 
-   buildInputs = [
+Merged into master as 273f928b8d618e70389be9b64fd8234714026048.

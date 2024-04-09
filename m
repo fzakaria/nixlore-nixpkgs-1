@@ -1,43 +1,66 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1124 -> 3.0.1125
-Date: Tue, 09 Apr 2024 08:11:03 +0000
-Message-ID: <302784.patch.715f29e24753@nixpkgs.nixlore.dev>
-In-Reply-To: <302784@nixpkgs.nixlore.dev>
-References: <302784@nixpkgs.nixlore.dev>
+Subject: graphicsmagick: cannot convert from svg
+Date: Tue, 09 Apr 2024 08:12:00 +0000
+Message-ID: <302785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302784/commits/715f29e24753ff3b06ac64f9fc11ae1bd6906d99
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302785
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1124...3.0.1125
+### Describe the bug
+`gm convert` cannot process svg files despite the documentation advertising it can.
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1125/CHANGELOG.md
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix run nixpkgs#graphicsmagick convert test.svg test.png`
+2. `No decode delegate for this image format`
+
+### Expected behavior
+SVG should be supported
+
+### Additional context
+Introduced in https://github.com/NixOS/nixpkgs/pull/298535.
+
+Build logs:
+```
+checking for XML support ...
+checking for libxml-2.0... no
+checking libxml/parser.h usability... no
+checking libxml/parser.h presence... no
+checking for libxml/parser.h... no
+checking for xmlSAXVersion in -lxml2... yes
+checking for xmlParseChunk in -lxml2... yes
+checking for xmlCreatePushParserCtxt in -lxml2... yes
+checking if XML package is complete ... no -- some components failed test
+```
+
+### Notify maintainers
+
+@AndersonTorres 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[I] jub at hadron in ~
+ ↪ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.82, NixOS, 23.11 (Tapir), 23.11.20240322.56528ee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/etc/nix/channels/nixos`
+```
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index b570fa8541fe..5efe78255f18 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1124";
-+  version = "3.0.1125";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ubQI4+5WYj3zWikDaRMunyObxW6dqDxOQ4nTv/8/sv4=";
-+    hash = "sha256-4oof7FDgwTORGnaI+C5pTd1Fj5EgyBFfsVJPhRhu96o=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302785

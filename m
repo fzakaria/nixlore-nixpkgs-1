@@ -1,103 +1,51 @@
-From: "iko" <mail@iko.soy>
+From: "icewind1991" <icewind1991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pgroll: init at 0.5.0
-Date: Tue, 09 Apr 2024 12:39:54 +0000
-Message-ID: <302822.patch.0fb5cc005359@nixpkgs.nixlore.dev>
-In-Reply-To: <302822@nixpkgs.nixlore.dev>
-References: <302822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: use initdbArgs in example postgresql upgrade script
+Date: Tue, 09 Apr 2024 12:40:22 +0000
+Message-ID: <302823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302822/commits/0fb5cc0053599bfd54dcd95e21a848df996644a5
-X-GitHub-Login: iko-soy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302823
+X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgroll/package.nix        | 28 +++++++++++++++++++++++
- pkgs/development/tools/pgroll/default.nix | 28 -----------------------
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 28 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/by-name/pg/pgroll/package.nix
- delete mode 100644 pkgs/development/tools/pgroll/default.nix
+it's likely that the configured initdbArgs will still be relevant after the upgrade.
 
-diff --git a/pkgs/by-name/pg/pgroll/package.nix b/pkgs/by-name/pg/pgroll/package.nix
-new file mode 100644
-index 000000000000..d3670ef96d13
---- /dev/null
-+++ b/pkgs/by-name/pg/pgroll/package.nix
-@@ -0,0 +1,28 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+buildGoModule rec {
-+  pname = "pgroll";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "xataio";
-+    repo = "pgroll";
-+    rev = "v${version}";
-+    hash = "sha256-VYGwIJsPVilFxvglj+E7H9NpqUV1CV/ggBP3gFleWIA=";
-+  };
-+
-+  vendorHash = "sha256-Fz+o1jSoMfqKYo1I7VUFqbhBEgcoQEx7aYsmzCLsbnI=";
-+
-+  # Tests require a running docker daemon
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "PostgreSQL zero-downtime migrations made easy";
-+    license = licenses.asl20;
-+    homepage = "https://github.com/xataio/pgroll";
-+    maintainers = with maintainers; [ ilyakooo0 ];
-+  };
-+}
-diff --git a/pkgs/development/tools/pgroll/default.nix b/pkgs/development/tools/pgroll/default.nix
-deleted file mode 100644
-index d3670ef96d13..000000000000
---- a/pkgs/development/tools/pgroll/default.nix
-+++ /dev/null
-@@ -1,28 +0,0 @@
--{ buildGoModule
--, fetchFromGitHub
--, lib
--}:
--
--buildGoModule rec {
--  pname = "pgroll";
--  version = "0.5.0";
--
--  src = fetchFromGitHub {
--    owner = "xataio";
--    repo = "pgroll";
--    rev = "v${version}";
--    hash = "sha256-VYGwIJsPVilFxvglj+E7H9NpqUV1CV/ggBP3gFleWIA=";
--  };
--
--  vendorHash = "sha256-Fz+o1jSoMfqKYo1I7VUFqbhBEgcoQEx7aYsmzCLsbnI=";
--
--  # Tests require a running docker daemon
--  doCheck = false;
--
--  meta = with lib; {
--    description = "PostgreSQL zero-downtime migrations made easy";
--    license = licenses.asl20;
--    homepage = "https://github.com/xataio/pgroll";
--    maintainers = with maintainers; [ ilyakooo0 ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a0d59f09a08f..710ded329967 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19443,8 +19443,6 @@ with pkgs;
- 
-   pgcli = with pkgs.python3Packages; toPythonApplication pgcli;
- 
--  pgroll = callPackage ../development/tools/pgroll{ } ;
--
-   picotool = callPackage ../development/tools/picotool { };
- 
-   planus = callPackage ../development/tools/misc/planus { };
+## Description of changes
+
+Adding the `initdbArgs` to the example upgrade script will hopefully prevent users from unexpectedly "loosing" the db options set during upgrade
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302823
+base-commit: a76c4553d7e741e17f289224eda135423de0491d

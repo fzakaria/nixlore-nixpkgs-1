@@ -1,15 +1,29 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update to latest
-Date: Tue, 09 Apr 2024 09:27:11 +0000
-Message-ID: <301509.c2044552185@nixpkgs.nixlore.dev>
-In-Reply-To: <301509@nixpkgs.nixlore.dev>
-References: <301509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mini-calc: init at 2.12.2
+Date: Tue, 09 Apr 2024 10:07:50 +0000
+Message-ID: <301442.rc1557373689@nixpkgs.nixlore.dev>
+In-Reply-To: <301442.patch.c7956e0afb95@nixpkgs.nixlore.dev>
+References: <301442@nixpkgs.nixlore.dev> <301442.patch.c7956e0afb95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301509#issuecomment-2044552185
-X-GitHub-Login: gmemstr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301442#discussion_r1557373689
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I would love to, unfortunately [the package](https://github.com/cloudflare/workers-sdk) I *do* want to migrate uses pnpm which isn't natively supported https://github.com/NixOS/nixpkgs/issues/231513 (I guess we could vendor a lockfile, but I haven't gotten that far yet)
+> diff --git a/pkgs/by-name/mi/mini-calc/package.nix b/pkgs/by-name/mi/mini-calc/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +      sha256 = "sha256-1QN18LQFh8orh9DvgLBGAHimW/b/8HxbwtVD9s7mQaI=";
+> +    })
+> +  ];
+> +
+> +  meta = {
+> +    description = "A fully-featured minimalistic configurable calculator written in Rust";
+> +    changelog = "https://github.com/coco33920/calc/blob/${version}/CHANGELOG.md";
+> +    homepage = "calc.nwa2coco.fr";
+
+```suggestion
+    homepage = "https://calc.nwa2coco.fr";
+```

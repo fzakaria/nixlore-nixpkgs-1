@@ -1,98 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Kupac" <Kupac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.meshtastic:format with nixfmt
-Date: Tue, 09 Apr 2024 21:23:12 +0000
-Message-ID: <302941.patch.bdac71697566@nixpkgs.nixlore.dev>
-In-Reply-To: <302941@nixpkgs.nixlore.dev>
-References: <302941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.SpliceWiz: fix build
+Date: Tue, 09 Apr 2024 21:25:37 +0000
+Message-ID: <302942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302941/commits/bdac71697566f7d5d09ed70670684accab6464b2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302942
+X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/meshtastic/default.nix     | 51 +++++++++----------
- 1 file changed, 23 insertions(+), 28 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
-index e169b2d07075..7fab04572aa6 100644
---- a/pkgs/development/python-modules/meshtastic/default.nix
-+++ b/pkgs/development/python-modules/meshtastic/default.nix
-@@ -1,22 +1,23 @@
--{ lib
--, bleak
--, buildPythonPackage
--, dotmap
--, fetchFromGitHub
--, pexpect
--, protobuf
--, pygatt
--, pypubsub
--, pyqrcode
--, pyserial
--, pytap2
--, pytestCheckHook
--, pythonOlder
--, pyyaml
--, requests
--, setuptools
--, tabulate
--, timeago
-+{
-+  lib,
-+  bleak,
-+  buildPythonPackage,
-+  dotmap,
-+  fetchFromGitHub,
-+  pexpect,
-+  protobuf,
-+  pygatt,
-+  pypubsub,
-+  pyqrcode,
-+  pyserial,
-+  pytap2,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pyyaml,
-+  requests,
-+  setuptools,
-+  tabulate,
-+  timeago,
- }:
- 
- buildPythonPackage rec {
-@@ -33,9 +34,7 @@ buildPythonPackage rec {
-     hash = "sha256-WxiddF1n9lyxKkZk1MU40NzLh6goLVs81mbJZ3F33R8=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     bleak
-@@ -54,9 +53,7 @@ buildPythonPackage rec {
-   ];
- 
-   passthru.optional-dependencies = {
--    tunnel = [
--      pytap2
--    ];
-+    tunnel = [ pytap2 ];
-   };
- 
-   nativeCheckInputs = [
-@@ -68,9 +65,7 @@ buildPythonPackage rec {
-     export PATH="$PATH:$out/bin";
-   '';
- 
--  pythonImportsCheck = [
--    "meshtastic"
--  ];
-+  pythonImportsCheck = [ "meshtastic" ];
- 
-   disabledTests = [
-     # TypeError
+Fix build
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302942
+base-commit: efda7967c237383926f1fb51d75d20ad3ffea82b

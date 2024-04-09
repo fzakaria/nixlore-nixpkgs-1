@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Sublime syntax converter
-Date: Tue, 09 Apr 2024 19:01:09 +0000
-Message-ID: <286401.r1989943453@nixpkgs.nixlore.dev>
-In-Reply-To: <286401@nixpkgs.nixlore.dev>
-References: <286401@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.ghcjs.buildPackages.haskell.compiler.ghc{98,HEAD}
+Date: Tue, 09 Apr 2024 20:21:33 +0000
+Message-ID: <286397.c2045986851@nixpkgs.nixlore.dev>
+In-Reply-To: <286397@nixpkgs.nixlore.dev>
+References: <286397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286401#pullrequestreview-1989943453
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286397#issuecomment-2045986851
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One remark, but I'm unsure whether we want to add the sublime package at all as it seems unmaintained for a long time.
+#302887 fixes the cache problems with the newer emcsripten. We'll have to wait for #302552 which fixes an unrelated problem in LLVM for ghcjs.

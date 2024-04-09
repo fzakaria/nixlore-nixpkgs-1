@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.testrail-api: fix broken build
-Date: Tue, 09 Apr 2024 13:47:47 +0000
-Message-ID: <302594.merged.1712670467@nixpkgs.nixlore.dev>
-In-Reply-To: <302594@nixpkgs.nixlore.dev>
-References: <302594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goose: 3.15.0 -> 3.19.2
+Date: Tue, 09 Apr 2024 13:50:23 +0000
+Message-ID: <302629.merged.1712670623@nixpkgs.nixlore.dev>
+In-Reply-To: <302629@nixpkgs.nixlore.dev>
+References: <302629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302594
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302629
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0b8e023f6d5986bb76c2a8945c5de003470d85d.
+Merged into master as e641db7bca39979d92528578138bce677d82e6f7.

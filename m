@@ -1,32 +1,32 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-dev-tools: Allow skipping xdt-autogen
-Date: Tue, 09 Apr 2024 15:01:12 +0000
-Message-ID: <302848.patch.f77029273a39@nixpkgs.nixlore.dev>
-In-Reply-To: <302848@nixpkgs.nixlore.dev>
-References: <302848@nixpkgs.nixlore.dev>
+Subject: Package request: crealty-print
+Date: Tue, 09 Apr 2024 15:01:59 +0000
+Message-ID: <302849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302848/commits/f77029273a396f1444b2a67d75104d5da55051de
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302849
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful since Xfce likely starts porting stuff to meson
-but can still need xdt-csource for ui files.
----
- pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh b/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
-index 3abf3172ea66..05ddc6a172ff 100644
---- a/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
-+++ b/pkgs/desktops/xfce/core/xfce4-dev-tools/setup-hook.sh
-@@ -9,4 +9,6 @@ xdtAutogenPhase() {
-     NOCONFIGURE=1 xdt-autogen
- }
- 
--preConfigurePhases+=(xdtAutogenPhase)
-+if [ -z "${dontUseXdtAutogenPhase-}" ]; then
-+    preConfigurePhases+=(xdtAutogenPhase)
-+fi
+A cura slicer fork developed by Crealty optimized for their own 3D printers.
+
+**Metadata**
+
+* homepage URL: https://www.creality.com/pages/creality-print-software
+* source URL: https://github.com/CrealityOfficial/CrealityPrint
+* license: AGPL-3.0
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302849

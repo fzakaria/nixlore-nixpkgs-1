@@ -1,15 +1,19 @@
-From: "sinavir" <sinavir@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.12 -> 1.5.16
-Date: Tue, 09 Apr 2024 19:38:29 +0000
-Message-ID: <302129.c2045929486@nixpkgs.nixlore.dev>
-In-Reply-To: <302129@nixpkgs.nixlore.dev>
-References: <302129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.Rfastp: fix build
+Date: Tue, 09 Apr 2024 19:39:40 +0000
+Message-ID: <302206.r1990017623@nixpkgs.nixlore.dev>
+In-Reply-To: <302206@nixpkgs.nixlore.dev>
+References: <302206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302129#issuecomment-2045929486
-X-GitHub-Login: sinavir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302206#pullrequestreview-1990017623
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will do. It never failed on my comptuer.
+Approved.
+
+Builds and loads successfully, lgtm!
+
+Reviewed-by: b-rodrigues <b-rodrigues@users.noreply.github.com>

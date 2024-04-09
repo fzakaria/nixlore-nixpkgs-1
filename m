@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefly-iii: init at 6.1.13, nixos/firefly-iii: init
-Date: Tue, 09 Apr 2024 16:05:10 +0000
-Message-ID: <302136.rc1557916976@nixpkgs.nixlore.dev>
-In-Reply-To: <302136.patch.7531099464e3@nixpkgs.nixlore.dev>
-References: <302136@nixpkgs.nixlore.dev> <302136.patch.7531099464e3@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 16:11:29 +0000
+Message-ID: <302136.rc1557930593@nixpkgs.nixlore.dev>
+In-Reply-To: <302136.rc1557903740@nixpkgs.nixlore.dev>
+References: <302136@nixpkgs.nixlore.dev> <302136.rc1557903740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1557916976
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302136#discussion_r1557930593
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/firefly-iii.nix b/nixos/modules/services/web-apps/firefly-iii.nix
-> @@ -0,0 +1,356 @@
+> diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +  cfg = config.services.firefly-iii;
-> +  format = pkgs.formats.ini { };
+> +in
 > +
-> +  user = cfg.user;
-> +  group = cfg.group;
+> +stdenvNoCC.mkDerivation {
+> +  pname = "firefly-iii";
+> +  inherit version;
 > +
-> +  defaultUser = "firefly-iii";
-> +  defaultGroup = defaultUser;
+> +  src = fetchzip {
+> +    url = "https://github.com/firefly-iii/firefly-iii/releases/download/v${version}/FireflyIII-v${version}.zip";
 
-```suggestion
-```
-Please write this out explicit
+It used to be done using `composer`, but the author does not recommend it anymore. They recommend downloading from source now. (Source: https://docs.firefly-iii.org/how-to/firefly-iii/installation/self-managed/)

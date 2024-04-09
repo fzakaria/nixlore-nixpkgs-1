@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] replaceVars: init
-Date: Tue, 09 Apr 2024 15:35:32 +0000
-Message-ID: <301350.rc1557870432@nixpkgs.nixlore.dev>
-In-Reply-To: <301350.rc1550648649@nixpkgs.nixlore.dev>
-References: <301350@nixpkgs.nixlore.dev> <301350.rc1550648649@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 15:39:33 +0000
+Message-ID: <301350.rc1557876421@nixpkgs.nixlore.dev>
+In-Reply-To: <301350.rc1551025760@nixpkgs.nixlore.dev>
+References: <301350@nixpkgs.nixlore.dev> <301350.rc1551025760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1557870432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1557876421
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/substitute/substitute-attrs.nix b/pkgs/build-support/substitute/substitute-attrs.nix
 > @@ -0,0 +1,40 @@
 > [...]
-> +  { substituteAttrs }:
+> +  `substituteAll` but have fewer pitfalls.
 > +
-> +  substituteAttrs ./greeting.txt { world = "hello"; }
-> +  ```
+> +  Attribute arguments:
 > +
-> +  See ../../test/substitute for tests
-> +*/
-> +srcOrAttrs: attrs:
+> +  - `srcOrAttrs`: either the path to the file to substitute, or an attrset that fits into `substitute`
+> +
+> +  - `attrs`: each entry in this set corresponds to a `--subst-var-by` entry in `substitute`.
+> +    See https://nixos.org/manual/nixpkgs/stable/#fun-substitute
 
-I'd be in favor of using an attribute set instead of curried arguments, which also allows clearing up the src/attrs thing with separately named arguments.
+After reading [Philip's reply](https://github.com/NixOS/nixpkgs/pull/301350#issuecomment-2043165149), I'm convinced that `--subst-var-by` is better :)

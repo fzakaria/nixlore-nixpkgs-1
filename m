@@ -1,17 +1,26 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_9: remove due to age
-Date: Tue, 09 Apr 2024 05:33:49 +0000
-Message-ID: <302750.c2044180341@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 05:36:38 +0000
+Message-ID: <302750.c2044182918@nixpkgs.nixlore.dev>
 In-Reply-To: <302750@nixpkgs.nixlore.dev>
 References: <302750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302750#issuecomment-2044180341
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302750#issuecomment-2044182918
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM tho should verify xeus-cling builds
+`xeus-cling` isn't compatible with recent versions of LLVM yet, so probably should be marked as broken. Or there's a simple fix, from jupyter-xeus/xeus-cling#513:
 
-Yeah, I don't know anything about xeus-cling so someone who does know about it should look into it.
+```
+  postPatch = ''
+    substituteInPlace src/xmagics/executable.cpp \
+      --replace "getDataLayout" "getDataLayoutString"
+    substituteInPlace src/xmagics/execution.cpp \
+      --replace "simplisticCastAs" "castAs"
+    substituteInPlace src/xmime_internal.hpp \
+      --replace "code.str()" "code.str().str()"
+  '';
+```

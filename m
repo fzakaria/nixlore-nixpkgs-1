@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/ollama: add option to set environment variables
-Date: Mon, 08 Apr 2024 17:50:21 +0000
-Message-ID: <296353.c2043327963@nixpkgs.nixlore.dev>
-In-Reply-To: <296353@nixpkgs.nixlore.dev>
-References: <296353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel-doc: fix build
+Date: Tue, 09 Apr 2024 02:33:36 +0000
+Message-ID: <296071.c2044047160@nixpkgs.nixlore.dev>
+In-Reply-To: <296071@nixpkgs.nixlore.dev>
+References: <296071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296353#issuecomment-2043327963
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296071#issuecomment-2044047160
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pinging me, I was not aware of this PR!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3765

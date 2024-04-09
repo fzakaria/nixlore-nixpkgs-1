@@ -1,17 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sss_code: init at 0.2.0
-Date: Tue, 09 Apr 2024 05:15:30 +0000
-Message-ID: <302495.c2044163093@nixpkgs.nixlore.dev>
-In-Reply-To: <302495@nixpkgs.nixlore.dev>
-References: <302495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiramisu: 2.0.20211107 -> 2.0-unstable-2023-03-29
+Date: Tue, 09 Apr 2024 05:22:42 +0000
+Message-ID: <302397.rc1556918889@nixpkgs.nixlore.dev>
+In-Reply-To: <302397.rc1555088057@nixpkgs.nixlore.dev>
+References: <302397@nixpkgs.nixlore.dev> <302397.rc1555088057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302495#issuecomment-2044163093
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302397#discussion_r1556918889
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Aleksanaa, yes, that's why I'm using "main" instead of "sss_code/v0.1.8". As you mentioned, the "sss_code/v0.1.8" is quite old. Additionally, a friend advised me to use "main" because it represents the latest version. Remember, you advised me to change the rev to "sss_code" in package.nix.
+> diff --git a/pkgs/applications/misc/tiramisu/default.nix b/pkgs/applications/misc/tiramisu/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "tiramisu";
+> -  version = "2.0.20211107";
+> +  version = "unstable-2023-03-29";
 
-Yes, but `main` is not `0.1.8` as you wrote in the commit message. It is `0.1.8-unstable-2024-03-30`. And three months is not a long time interval. If you encounter a bug or build failure, you should use patches to backport a small part of the commit from main branch. Also using `Cargo.Lock` that is inconsistent with the author's source code will increase the probability of hidden bugs.
+I would say that 2.0.20240408-unstable is breaking a «should» and representing it as «_faking_ the upstream tag in _their_ date format» not «creating a downstream tag based on upstream tag and date». 
+
+2.0-unstable-X has the ordering drawbacks, although it might be irrelevant for the specific package.

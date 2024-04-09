@@ -1,15 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] Merge master into haskell-updates
-Date: Tue, 09 Apr 2024 20:57:46 +0000
-Message-ID: <302932.patch.db9e43b39579@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] haskell.compiler.ghcHEAD: 9.11.20240323 -> 9.11.20240410
+Date: Tue, 09 Apr 2024 20:57:47 +0000
+Message-ID: <302932.patch.07c5d2d3f960@nixpkgs.nixlore.dev>
 In-Reply-To: <302932@nixpkgs.nixlore.dev>
 References: <302932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302932/commits/db9e43b395799c455dd3fbd2670157683f4f3018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302932/commits/07c5d2d3f96037bab9524cfff6cf14cd784cb88a
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit db9e43b395799c455dd3fbd2670157683f4f3018 is a merge and has no patch of its own.]
+---
+ pkgs/development/compilers/ghc/head.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 30e8f4e1d991..73808dc431a9 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -1,7 +1,7 @@
+ import ./common-hadrian.nix {
+-  version = "9.11.20240323";
+-  rev = "8f7cfc7ee00978fda14f31ce4a56ad4639c07138";
+-  sha256 = "sha256-UFiZ8Vu45PZ1+QuyoruiXA6ksiFZImQvvsgC3kQCHak=";
++  version = "9.11.20240410";
++  rev = "1b1a92bd25c3f7249cf922c5dbf4415d2de44a36";
++  sha256 = "sha256-2HdhxhVrKn8c/ZOGYoYThqXpod2OPiGXgH+mAV69Ip0=";
+   # The STM benchmark contains chanbench.hs and ChanBench.hs causing a hash
+   # mismatch on case insensitive filesystems. See also
+   # https://gitlab.haskell.org/ghc/packages/stm/-/issues/2

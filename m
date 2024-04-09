@@ -1,18 +1,32 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.interactiveDisplay: add missing Rdep
+Subject: [PATCH 0/1] valkey: init at 7.2.5
 Date: Tue, 09 Apr 2024 21:00:10 +0000
-Message-ID: <302934@nixpkgs.nixlore.dev>
+Message-ID: <302935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302934
-X-GitHub-Login: Kupac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302935
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
 
-BiocManager is assumed to be installed , and is not listed as Imports for Bioconductor packages. That assumption is correct on non-nix systems, so probably not a bug.
+From: #[armijnhemel](https://github.com/armijnhemel) closes  https://github.com/NixOS/nixpkgs/issues/299796
+A little while ago Redis went closed source, so a community fork of Redis was launched: valkey. A release is expected soon.
+
+Although the name in the README says "PlaceholderKV" it is called "valkey":
+
+https://www.linuxfoundation.org/press/linux-foundation-launches-open-source-valkey-community
+
+Metadata
+
+homepage URL: https://github.com/valkey-io/valkey
+source URL: https://github.com/valkey-io/valkey
+license: bsd
+platforms: linux
+
+In general, this is a copy of the Redis package, however, one of the patches on the redis package was already applied on valkey, so only the jemalloc patch remains.
 
 ## Things done
 
@@ -35,7 +49,7 @@ BiocManager is assumed to be installed , and is not listed as Imports for Biocon
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -45,5 +59,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/302934
-base-commit: 8bbf176abf8bfdadf2f2f16403465e91571b6153
+GitHub: https://github.com/NixOS/nixpkgs/pull/302935
+base-commit: c0ee181ad574a92741cadc1d4741831ca5ed9f9c

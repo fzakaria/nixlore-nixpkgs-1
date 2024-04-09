@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpulsar: 3.5.0 -> 3.5.1
-Date: Tue, 09 Apr 2024 13:07:34 +0000
-Message-ID: <302671.r1988993368@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 13:07:39 +0000
+Message-ID: <302671.merged.1712668059@nixpkgs.nixlore.dev>
 In-Reply-To: <302671@nixpkgs.nixlore.dev>
 References: <302671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302671#pullrequestreview-1988993368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302671
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as cadec80f650f7fb506e09749f706b3ce4581e623.

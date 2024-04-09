@@ -1,17 +1,17 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redict: init at 7.3.0
-Date: Tue, 09 Apr 2024 10:07:41 +0000
-Message-ID: <300049.r1988654731@nixpkgs.nixlore.dev>
-In-Reply-To: <300049@nixpkgs.nixlore.dev>
-References: <300049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdhcoapp: init at 2.0.19
+Date: Tue, 09 Apr 2024 10:56:08 +0000
+Message-ID: <300051.c2044710412@nixpkgs.nixlore.dev>
+In-Reply-To: <300051@nixpkgs.nixlore.dev>
+References: <300051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300049#pullrequestreview-1988654731
-X-GitHub-Login: gmemstr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300051#issuecomment-2044710412
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> That's the reason why it was suggested to mark it as not supported / limit supported platform to linux for now, unless someone later on is willing to test/fix that.
 
-Reviewed-by: gmemstr <gmemstr@users.noreply.github.com>
+Yup, exactly what I meant as well.

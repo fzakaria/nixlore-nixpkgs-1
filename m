@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cling: cleanup, fix runtime error
-Date: Tue, 09 Apr 2024 09:16:56 +0000
-Message-ID: <302749.c2044529455@nixpkgs.nixlore.dev>
-In-Reply-To: <302749@nixpkgs.nixlore.dev>
-References: <302749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.mkdocstrings-python: 1.9.0 -> 1.9.2
+Date: Tue, 09 Apr 2024 09:17:01 +0000
+Message-ID: <302660.r1988541586@nixpkgs.nixlore.dev>
+In-Reply-To: <302660@nixpkgs.nixlore.dev>
+References: <302660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302749#issuecomment-2044529455
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302660#pullrequestreview-1988541586
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just ran the above on aarch64-darwin:
-```
-$ result/bin/cling
+Approved.
 
-****************** CLING ******************
-* Type C++ code and press enter to run it *
-*             Type .q to exit             *
-*******************************************
-[cling]$ #include <iostream>
-[cling]$ std::cout << "hi" << std::endl;
-hi
-[cling]$ .q
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] power-profiles-daemon: 0.20 -> 0.21
-Date: Tue, 09 Apr 2024 14:25:30 +0000
-Message-ID: <301466.merged.1712672730@nixpkgs.nixlore.dev>
-In-Reply-To: <301466@nixpkgs.nixlore.dev>
-References: <301466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mini-calc: init at 2.12.2
+Date: Tue, 09 Apr 2024 16:37:11 +0000
+Message-ID: <301442.r1989579854@nixpkgs.nixlore.dev>
+In-Reply-To: <301442@nixpkgs.nixlore.dev>
+References: <301442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301466
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301442#pullrequestreview-1989579854
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fc51da87a8f820b5114ddae6cc153660c66914a.
+Approved.
+
+Tested
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

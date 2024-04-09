@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: 566 -> 572
-Date: Tue, 09 Apr 2024 19:22:25 +0000
-Message-ID: <302904.patch.f5a9bae826a0@nixpkgs.nixlore.dev>
-In-Reply-To: <302904@nixpkgs.nixlore.dev>
-References: <302904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
+Date: Tue, 09 Apr 2024 19:22:59 +0000
+Message-ID: <302570.rc1558175302@nixpkgs.nixlore.dev>
+In-Reply-To: <302570.rc1557574775@nixpkgs.nixlore.dev>
+References: <302570@nixpkgs.nixlore.dev> <302570.rc1557574775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302904/commits/f5a9bae826a047bc16b39453aa7060905a8bd5e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570#discussion_r1558175302
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hydrus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/jotta-cli.md b/nixos/modules/services/networking/jotta-cli.md
+> @@ -0,0 +1,17 @@
+> +# Jottacloud Command-line Tool {#module-services-jotta-cli}
 
-diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-index d546baa98415..a1bcd07da5e1 100644
---- a/pkgs/applications/graphics/hydrus/default.nix
-+++ b/pkgs/applications/graphics/hydrus/default.nix
-@@ -12,14 +12,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "hydrus";
--  version = "566";
-+  version = "572";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0vz2UnfU7yZIy1S+KOXLFrlQDuPCbpSw1GYEK8YZ/Qc=";
-+    hash = "sha256-mLb4rUsoMDxl7lPrrRJq/bWSqZlgg94efHJzgykZJ/g=";
-   };
- 
-   nativeBuildInputs = [
+The reporter (of the issue that this PR comes from) read the Arch Linux instructions (probably in lack of anything for NixOS), which refers to a script for setting up a systemd unit that is bundled with the AUR package, which is not (and should not be) available in the Nixpkgs package. So mentioning something about the existence of this setting in the manual might address that for later users. On the other hand, if searching up options is a given, then I agree that there's not much special going on NixOS-wise here, and we can drop the docs.

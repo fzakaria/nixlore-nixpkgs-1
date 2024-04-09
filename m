@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_18: 18.1.1 -> 18.1.3
-Date: Tue, 09 Apr 2024 06:03:54 +0000
-Message-ID: <302738.c2044209520@nixpkgs.nixlore.dev>
-In-Reply-To: <302738@nixpkgs.nixlore.dev>
-References: <302738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npth: install npth-config binary
+Date: Tue, 09 Apr 2024 06:06:47 +0000
+Message-ID: <302574.c2044212858@nixpkgs.nixlore.dev>
+In-Reply-To: <302574@nixpkgs.nixlore.dev>
+References: <302574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302738#issuecomment-2044209520
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302574#issuecomment-2044212858
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, good to know. We can wait until after the release. I definitely don't have time myself to test those kinds of things.
+> Often we put -config binaries in a `dev` output. Is that worth doing here?
+
+I don't know if this implies other breaking changes. I'd prefer to leave it as is for now.

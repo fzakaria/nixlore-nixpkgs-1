@@ -1,28 +1,37 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mido: relax packaging dependency
-Date: Tue, 09 Apr 2024 14:28:35 +0000
-Message-ID: <302843.c2045321058@nixpkgs.nixlore.dev>
-In-Reply-To: <302843@nixpkgs.nixlore.dev>
-References: <302843@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_juce_7.0.10_=E2=86=92_7.0.11?=
+Date: Tue, 09 Apr 2024 14:32:05 +0000
+Message-ID: <302844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302843#issuecomment-2045321058
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302844
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: jusce
+- Latest released version: 7.0.11
+- Current version on the unstable channel: 7.0.10
+- Current version on the stable/release channel: 7.0.7
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-  10 packages built:
+**Notify maintainers**
 
-- cantoolz
-- cantoolz.dist
-- pianotrans
-- pianotrans.dist
-- python311Packages.mido
-- python311Packages.mido.dist
-- python311Packages.piano-transcription-inference
-- python311Packages.piano-transcription-inference.dist
-- python312Packages.mido
-- python312Packages.mido.dist
+@kashw2
+
+https://github.com/juce-framework/JUCE/releases/tag/7.0.11
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/302844

@@ -1,15 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.clarifai: 10.2.1 -> 10.3.0
-Date: Tue, 09 Apr 2024 12:45:54 +0000
-Message-ID: <302583.closed.1712666754@nixpkgs.nixlore.dev>
-In-Reply-To: <302583@nixpkgs.nixlore.dev>
-References: <302583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
+Date: Tue, 09 Apr 2024 12:46:39 +0000
+Message-ID: <302570.rc1557574272@nixpkgs.nixlore.dev>
+In-Reply-To: <302570.r1988947154@nixpkgs.nixlore.dev>
+References: <302570@nixpkgs.nixlore.dev> <302570.r1988947154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302583
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570#discussion_r1557574272
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -356,6 +356,7 @@ in
+>        rstudio-server = 324;
+>        localtimed = 325;
+>        automatic-timezoned = 326;
+> +      jotta-cli = 327;
+
+Please explain why we cannot auto allocate a user id.

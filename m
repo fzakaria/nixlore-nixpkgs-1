@@ -1,15 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] where-is-my-sddm-theme: fix qt5 variant and add qtsvg to qt6
-Date: Tue, 09 Apr 2024 06:56:47 +0000
-Message-ID: <302724.merged.1712645807@nixpkgs.nixlore.dev>
-In-Reply-To: <302724@nixpkgs.nixlore.dev>
-References: <302724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 5.1.1 -> 5.1.3
+Date: Tue, 09 Apr 2024 06:59:19 +0000
+Message-ID: <302764.c2044276668@nixpkgs.nixlore.dev>
+In-Reply-To: <302764@nixpkgs.nixlore.dev>
+References: <302764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302724
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302764#issuecomment-2044276668
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49b9f86991efba0880d0d737bec85da665bd4dd5.
+Result of `nixpkgs-review pr 302764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ugrep

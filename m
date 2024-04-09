@@ -1,30 +1,40 @@
-From: "Enter-tainer" <Enter-tainer@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.11 -> 0.11.12
-Date: Tue, 09 Apr 2024 15:00:24 +0000
-Message-ID: <302847.c2045401322@nixpkgs.nixlore.dev>
-In-Reply-To: <302847@nixpkgs.nixlore.dev>
-References: <302847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-dev-tools: Allow skipping xdt-autogen
+Date: Tue, 09 Apr 2024 15:01:11 +0000
+Message-ID: <302848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302847#issuecomment-2045401322
-X-GitHub-Login: Enter-tainer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302848
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nixpkgs on  mgt/typstyle-v0.11.12 [!] 
-❯ nix-build -A typstyle
-/nix/store/4m4zb5wi2hdsawba30jhgqflmww0gwmw-typstyle-0.11.12
+This is useful since Xfce likely starts porting stuff to meson but can still need xdt-csource for ui files.
 
-nixpkgs on  mgt/typstyle-v0.11.12 [!] 
-❯ /nix/store/4m4zb5wi2hdsawba30jhgqflmww0gwmw-typstyle-0.11.12/bin/typstyle --version
-typstyle 
-Version:             0.11.12
-Build Timestamp:     1980-01-01T00:00:00.000000000Z
-Build Git Describe:  VERGEN_IDEMPOTENT_OUTPUT
-Commit SHA:          VERGEN_IDEMPOTENT_OUTPUT
-Commit Date:         None
-Commit Branch:       None
-Cargo Target Triple: x86_64-unknown-linux-gnu
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302848
+base-commit: 6903f4b59c67ded1b356dde67a30a618989892ae

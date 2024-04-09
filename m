@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing-relay: 1.27.5 -> 1.27.6
-Date: Tue, 09 Apr 2024 16:40:20 +0000
-Message-ID: <302877.patch.3b30a5d345a3@nixpkgs.nixlore.dev>
-In-Reply-To: <302877@nixpkgs.nixlore.dev>
-References: <302877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxManualConfig: Use a pure-Nix readConfig
+Date: Tue, 09 Apr 2024 16:40:38 +0000
+Message-ID: <302802.c2045633001@nixpkgs.nixlore.dev>
+In-Reply-To: <302802@nixpkgs.nixlore.dev>
+References: <302802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302877/commits/3b30a5d345a3f9e9c8162ff6b67860f432a454d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302802#issuecomment-2045633001
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 80b62753f9a2..70c395066107 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -13,16 +13,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.27.5";
-+      version = "1.27.6";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-Fcsa6xE0i1iXFZ76L57OKKxDJ9stw6WnJL3PQOTr/QQ=";
-+        hash = "sha256-BZAje6dA3wmJ6feHWIYPPYTA3sp1WGwl4MjUJS7iZCo=";
-       };
- 
--      vendorHash = "sha256-CSI2Mnu3Da99cNE2s6HadTyxFVIbhXLOy3aykij1GLo=";
-+      vendorHash = "sha256-xVSSFFTqU7jww8YTeXKfa3096c2FmEgkcXvuqFHb12E=";
- 
-       nativeBuildInputs = lib.optionals stdenv.isDarwin [
-         # Recent versions of macOS seem to require binaries to be signed when
+I'm trying to look if there's a defined syntax for that, I don't know what the possibilities are. My code just strips the outer quotes and assumes there's none within.

@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] insync-nautilus: init at 3.8.7.50516
-Date: Tue, 09 Apr 2024 09:53:21 +0000
-Message-ID: <302422.c2044607204@nixpkgs.nixlore.dev>
-In-Reply-To: <302422@nixpkgs.nixlore.dev>
-References: <302422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] offat: 0.16.0 -> 0.17.0
+Date: Tue, 09 Apr 2024 10:10:33 +0000
+Message-ID: <302549.c2044638833@nixpkgs.nixlore.dev>
+In-Reply-To: <302549@nixpkgs.nixlore.dev>
+References: <302549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302422#issuecomment-2044607204
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302549#issuecomment-2044638833
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 302549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1584
+  2 packages built:
+
+- offat
+- offat.dist

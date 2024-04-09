@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.moto: 5.0.3 -> 5.0.5; python311Packages.py-partiql-parser: 0.5.1 -> 0.5.4
-Date: Tue, 09 Apr 2024 13:19:05 +0000
-Message-ID: <302806.c2045163647@nixpkgs.nixlore.dev>
-In-Reply-To: <302806@nixpkgs.nixlore.dev>
-References: <302806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s5: 0.1.12 -> 0.1.13
+Date: Tue, 09 Apr 2024 13:20:12 +0000
+Message-ID: <302648.r1989021883@nixpkgs.nixlore.dev>
+In-Reply-To: <302648@nixpkgs.nixlore.dev>
+References: <302648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302806#issuecomment-2045163647
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302648#pullrequestreview-1989021883
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please retarget to `staging` since this PR causes mass rebuild.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

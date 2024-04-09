@@ -1,37 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.molecule: 24.2.0 -> 24.2.1
-Date: Tue, 09 Apr 2024 16:11:56 +0000
-Message-ID: <302864.patch.4afc9675a9d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.molecule: refactor
+Date: Tue, 09 Apr 2024 16:11:57 +0000
+Message-ID: <302864.patch.97450273085f@nixpkgs.nixlore.dev>
 In-Reply-To: <302864@nixpkgs.nixlore.dev>
 References: <302864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302864/commits/4afc9675a9d86152a647d4b3ff40cf3298d9c606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302864/commits/97450273085fe430f796c63f6b6f1e64feea445a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/molecule/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/molecule/default.nix       | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
-index 309a3cdcfadf..7cdcb59f95e5 100644
+index 7cdcb59f95e5..bf6dc0448800 100644
 --- a/pkgs/development/python-modules/molecule/default.nix
 +++ b/pkgs/development/python-modules/molecule/default.nix
-@@ -21,12 +21,12 @@
+@@ -1,28 +1,30 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+-, testers
+ , ansible-compat
+ , ansible-core
++, buildPythonPackage
+ , click-help-colors
+ , enrich
++, fetchPypi
+ , jsonschema
+ , molecule
+-, withPlugins ? true, molecule-plugins
+ , packaging
+ , pluggy
++, pythonOlder
+ , rich
+ , setuptools
+ , setuptools-scm
+-, yamllint
++, testers
+ , wcmatch
+-, wheel
++, withPlugins ? true, molecule-plugins
++, yamllint
+ }:
  
  buildPythonPackage rec {
    pname = "molecule";
--  version = "24.2.0";
-+  version = "24.2.1";
-   format = "pyproject";
+   version = "24.2.1";
+-  format = "pyproject";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-R8mCp9Bdt4Rtp3/nFZ3rlG8myvsuOI/HGBK+AImkF3Y=";
-+    hash = "sha256-g1IrqpuRVg6phic8qxScORVpdunWEkVxciYyCTWtVuQ=";
-   };
- 
+@@ -32,7 +34,6 @@ buildPythonPackage rec {
    nativeBuildInputs = [
+     setuptools
+     setuptools-scm
+-    wheel
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -63,9 +64,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Molecule aids in the development and testing of Ansible roles";
+-    mainProgram = "molecule";
+     homepage = "https://github.com/ansible-community/molecule";
+-    maintainers = with maintainers; [ dawidd6 ];
++    changelog = "https://github.com/ansible/molecule/releases/tag/v${version}";
+     license = licenses.mit;
++    maintainers = with maintainers; [ dawidd6 ];
++    mainProgram = "molecule";
+   };
+ }

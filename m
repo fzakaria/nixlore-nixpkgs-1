@@ -1,29 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pytensor: 2.18.6 -> 2.20.0
-Date: Tue, 09 Apr 2024 07:05:24 +0000
-Message-ID: <294574.c2044284778@nixpkgs.nixlore.dev>
-In-Reply-To: <294574@nixpkgs.nixlore.dev>
-References: <294574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sunshine: init
+Date: Tue, 09 Apr 2024 07:06:06 +0000
+Message-ID: <294641.c2044285803@nixpkgs.nixlore.dev>
+In-Reply-To: <294641@nixpkgs.nixlore.dev>
+References: <294641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294574#issuecomment-2044284778
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294641#issuecomment-2044285803
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 294574` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > I would like to divide it into two module: `programs.sunshine` and `services.sunshine`. Some people(like me) may only want to start it manually form terminal unusually, instaed of a systemd service or `programs.sunshine` and `programs.sunshine.autoStart` like
+> > https://github.com/NixOS/nixpkgs/blob/0a5801395a69ae214be3faf5fc67e2a866ea4117/nixos/modules/programs/clash-verge.nix#L7
+> 
+> Fair ask -- this is not my use case, unfortunately -- not sure I'll have time to add/test it here. Could certainly be added with a later PR though.
 
-  4 packages failed to build:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-
-  4 packages built:
-
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
+At least please use `programs.sunshine` , or the later PR should add an alias for ranaming `services.sunshine` to `programs.sunshine`

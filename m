@@ -1,49 +1,64 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "name_snrl" <Demogorgon-74@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] where-is-my-sddm-theme: fix qt5 variant and add qtsvg to qt6
-Date: Tue, 09 Apr 2024 02:49:15 +0000
-Message-ID: <302724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] where-is-my-sddm-theme: fix qt5 variant and add qtsvg to qt6
+Date: Tue, 09 Apr 2024 02:49:16 +0000
+Message-ID: <302724.patch.23dec31e9850@nixpkgs.nixlore.dev>
+In-Reply-To: <302724@nixpkgs.nixlore.dev>
+References: <302724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302724/commits/23dec31e9850af3eb687e9dacb28ec9bb941dff7
 X-GitHub-Login: name-snrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Sleepless night, in #302661 I forgot about the configuration file. The `qt6.qtsvg` in the qt6 variant is needed for rendering pictures in the background, it doesn't work without it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../wh/where-is-my-sddm-theme/package.nix     | 30 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/302724
-base-commit: c42a5af24fad250bc3335c2ca896d49d4c825835
+diff --git a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+index e15ab121a41f..382f2bf25436 100644
+--- a/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
++++ b/pkgs/by-name/wh/where-is-my-sddm-theme/package.nix
+@@ -45,21 +45,31 @@ stdenvNoCC.mkDerivation rec {
+   propagatedUserEnvPkgs =
+     [ ]
+     ++ lib.optional (lib.elem "qt5" variants) [ libsForQt5.qtgraphicaleffects ]
+-    ++ lib.optional (lib.elem "qt6" variants) [ qt6.qt5compat ];
++    ++ lib.optional (lib.elem "qt6" variants) [
++      qt6.qt5compat
++      qt6.qtsvg
++    ];
+ 
+   installPhase =
+     ''
+       mkdir -p $out/share/sddm/themes/
+     ''
+-    + lib.optionalString (lib.elem "qt6" variants) ''
+-      cp -r where_is_my_sddm_theme/ $out/share/sddm/themes/
+-    ''
+-    + lib.optionalString (lib.elem "qt5" variants) ''
+-      cp -r where_is_my_sddm_theme_qt5/ $out/share/sddm/themes/
+-    ''
+-    + lib.optionalString (lib.isAttrs themeConfig) ''
+-      ln -sf ${user-cfg} $out/share/sddm/themes/where_is_my_sddm_theme/theme.conf.user
+-    '';
++    + lib.optionalString (lib.elem "qt6" variants) (
++      ''
++        cp -r where_is_my_sddm_theme/ $out/share/sddm/themes/
++      ''
++      + lib.optionalString (lib.isAttrs themeConfig) ''
++        ln -sf ${user-cfg} $out/share/sddm/themes/where_is_my_sddm_theme/theme.conf.user
++      ''
++    )
++    + lib.optionalString (lib.elem "qt5" variants) (
++      ''
++        cp -r where_is_my_sddm_theme_qt5/ $out/share/sddm/themes/
++      ''
++      + lib.optionalString (lib.isAttrs themeConfig) ''
++        ln -sf ${user-cfg} $out/share/sddm/themes/where_is_my_sddm_theme_qt5/theme.conf.user
++      ''
++    );
+ 
+   meta = with lib; {
+     description = "The most minimalistic SDDM theme among all themes";

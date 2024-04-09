@@ -1,19 +1,21 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Peefy" <Peefy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nemu: init at 3.3.1
+Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
 Date: Tue, 09 Apr 2024 06:54:59 +0000
-Message-ID: <302407.c2044271010@nixpkgs.nixlore.dev>
-In-Reply-To: <302407@nixpkgs.nixlore.dev>
-References: <302407@nixpkgs.nixlore.dev>
+Message-ID: <302488.c2044271003@nixpkgs.nixlore.dev>
+In-Reply-To: <302488@nixpkgs.nixlore.dev>
+References: <302488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302407#issuecomment-2044271010
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#issuecomment-2044271003
+X-GitHub-Login: Peefy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The diff looks good, but why is it failing to build?
+> Sorry, 1 more change:
+> 
+> PR and commit title now need to be `kcl-cli: ...`.
+> 
+> Then this is good to merge imo.
 
-I'm not exactly sure. We saw the same failure here: https://github.com/NixOS/nixpkgs/pull/302488
-
-Also, the Darwin build fails. I do not have a MacOS nor a BSD machine at hand to prove that the builds work for these platforms, and I'd rather not test it with ofborg in my development-build cycle. Do you have strong opinions against marking this broken for Darwin and BSD for the time being?
+Thank you! Fixed.

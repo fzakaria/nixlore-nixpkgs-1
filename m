@@ -1,33 +1,17 @@
-From: "khionu" <khionu@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: libfiveStudio
-Date: Tue, 09 Apr 2024 19:23:53 +0000
-Message-ID: <302906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crosvm: 122.1 -> 123.0
+Date: Tue, 09 Apr 2024 19:27:40 +0000
+Message-ID: <302679.r1989999790@nixpkgs.nixlore.dev>
+In-Reply-To: <302679@nixpkgs.nixlore.dev>
+References: <302679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302906
-X-GitHub-Login: khionu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302679#pullrequestreview-1989999790
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-libfive is a CAD a la Code library, and they have a GUI editor available called Studio.
-
-**Metadata**
-
-* homepage URL: https://libfive.com/studio/
-* source URL: https://github.com/libfive/libfive?tab=readme-ov-file#compiling-from-source
-* license: GPL2
-  - https://github.com/libfive/libfive?tab=readme-ov-file#license
-* platforms: linux, and darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/302906
+Reviewed-by: astro <astro@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "traverseda" <traverseda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bio-gappa: init at 0.8.4
-Date: Tue, 09 Apr 2024 12:30:49 +0000
-Message-ID: <295944.r1988913999@nixpkgs.nixlore.dev>
-In-Reply-To: <295944@nixpkgs.nixlore.dev>
-References: <295944@nixpkgs.nixlore.dev>
+Subject: Re: Gittyup: "Open repository" not working in KDE Plasma 6
+Date: Tue, 09 Apr 2024 12:32:49 +0000
+Message-ID: <295814.c2045079366@nixpkgs.nixlore.dev>
+In-Reply-To: <295814@nixpkgs.nixlore.dev>
+References: <295814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295944#pullrequestreview-1988913999
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295814#issuecomment-2045079366
+X-GitHub-Login: traverseda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash your commits.
+I'm pretty new to nix, I understand I'd need to use flakes to test that?

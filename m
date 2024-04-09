@@ -1,24 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `<name>` as prefix in `types.attrsOf types.submodule` is often unhelpful
-Date: Tue, 09 Apr 2024 17:47:08 +0000
-Message-ID: <295872.c2045774732@nixpkgs.nixlore.dev>
+Date: Tue, 09 Apr 2024 17:56:19 +0000
+Message-ID: <295872.c2045790709@nixpkgs.nixlore.dev>
 In-Reply-To: <295872@nixpkgs.nixlore.dev>
 References: <295872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295872#issuecomment-2045774732
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295872#issuecomment-2045790709
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pattern that has established itself is to add -`With` variants, in this case `attrsOfWith`, which takes an attribute set with more arguments. In this case it could be
-
+I think we can drop the `Of`, because we don't have a simply parameter for the type.
 ```nix
-attrsOfWith {
+attrsWith {
   elemType = ...;
-  metaName = ...;
+  ...
 }
 ```
 
-I'd be in favor of adding something like this :)
+Not sure about `metaName`. Does it only affect docs, or also the module argument?
+
+Context:
+- #177576

@@ -1,36 +1,51 @@
-From: "Connor Baker" <ConnorBaker01@Gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "cudaPackages: make getOutput work again"
-Date: Tue, 09 Apr 2024 14:42:19 +0000
-Message-ID: <302845.patch.e17ed6d75030@nixpkgs.nixlore.dev>
-In-Reply-To: <302845@nixpkgs.nixlore.dev>
-References: <302845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dosbox-x: Get Darwin icon working
+Date: Tue, 09 Apr 2024 14:47:18 +0000
+Message-ID: <302846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302845/commits/e17ed6d7503052ee89b040e5dd4de85597429e2c
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302846
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/cuda-modules/generic-builders/manifest.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-index 737c7cdaaab0..73c34b0c86ee 100644
---- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
-+++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
-@@ -308,6 +308,13 @@ backendStdenv.mkDerivation (finalAttrs: {
-   # Indeed, we want to do the opposite -- fat "out" outputs that contain all the other outputs.
-   propagatedBuildOutputs = false;
- 
-+  # By default, if the dev output exists it just uses that.
-+  # However, because we disabled propagatedBuildOutputs, dev doesn't contain libraries or
-+  # anything of the sort. To remedy this, we set outputSpecified to true, and use
-+  # outputsToInstall, which tells Nix which outputs to use when the package name is used
-+  # unqualified (that is, without an explicit output).
-+  outputSpecified = true;
-+
-   meta = {
-     description = "${redistribRelease.name}. By downloading and using the packages you accept the terms and conditions of the ${finalAttrs.meta.license.shortName}";
-     sourceProvenance = [ sourceTypes.binaryNativeCode ];
+Closes #302674
+
+CC @pshirshov for testing
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302846
+base-commit: 2d295d752ee3cb9704681b1c912f56baa2b1ba0f

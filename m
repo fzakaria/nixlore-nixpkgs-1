@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: 1.11.63 -> 1.11.64
-Date: Wed, 10 Apr 2024 17:54:49 +0000
-Message-ID: <302968.c2048147591@nixpkgs.nixlore.dev>
-In-Reply-To: <302968@nixpkgs.nixlore.dev>
-References: <302968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: avoid setuid issues
+Date: Wed, 10 Apr 2024 17:56:37 +0000
+Message-ID: <303049.c2048150368@nixpkgs.nixlore.dev>
+In-Reply-To: <303049@nixpkgs.nixlore.dev>
+References: <303049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302968#issuecomment-2048147591
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303049#issuecomment-2048150368
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #303168
+The tests failed for seemingly unrelated reasons, but are a good way to validate that `lxc` will continue to work as expected.

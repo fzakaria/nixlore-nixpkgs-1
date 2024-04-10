@@ -1,17 +1,24 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adventure-games-studio: init at 3.6.1.23
-Date: Wed, 10 Apr 2024 22:43:02 +0000
-Message-ID: <303177.c2048554275@nixpkgs.nixlore.dev>
-In-Reply-To: <303177@nixpkgs.nixlore.dev>
-References: <303177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _64gram: 1.1.16 -> 1.1.17
+Date: Wed, 10 Apr 2024 22:44:06 +0000
+Message-ID: <303071.c2048555178@nixpkgs.nixlore.dev>
+In-Reply-To: <303071@nixpkgs.nixlore.dev>
+References: <303071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303177#issuecomment-2048554275
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303071#issuecomment-2048555178
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it. Thanks for your input! Makes sense.
+```
+~
+❯ nix build github:NixOS/nixpkgs/pull/303071/head#_64gram
+error: hash mismatch in fixed-output derivation '/nix/store/dzhwj73277cvxd85h8ff1m6k7kn1pc8i-source.drv':
+         specified: sha256-QWHC1NAAKpH9zU7cplCW2rNYckY87bpU7MEZ1ytSi58=
+            got:    sha256-Q1WdPnOMTQgRKUthYJJyHuGWCP9u0lkIWxVXLIiGTBQ=
+error: 1 dependencies of derivation '/nix/store/p6lh96j17dbqmx4bdwgwjlq0rvhvr9kj-64gram-1.1.17.drv' failed to build
+```
 
-@ByteSudoer I think we should name this package `ags3`. The binary should probably still be `ags` for now, but when 4 comes out, we'll make it `ags3` and 4's package `ags`.
+Got this while trying to test it

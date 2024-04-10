@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: Raise individual test timeout to 240 seconds
-Date: Wed, 10 Apr 2024 06:29:23 +0000
-Message-ID: <295970.merged.1712730563@nixpkgs.nixlore.dev>
-In-Reply-To: <295970@nixpkgs.nixlore.dev>
-References: <295970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsd-finger: Add debian patches for IPv6
+Date: Wed, 10 Apr 2024 12:33:58 +0000
+Message-ID: <295979.r1991563547@nixpkgs.nixlore.dev>
+In-Reply-To: <295979@nixpkgs.nixlore.dev>
+References: <295979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295970
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295979#pullrequestreview-1991563547
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 413f485b23a76723c04d7e8195c26b3da41c0499.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

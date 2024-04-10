@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sev-snp-measure: init at 0.0.9
-Date: Wed, 10 Apr 2024 20:00:52 +0000
-Message-ID: <303158.c2048338627@nixpkgs.nixlore.dev>
-In-Reply-To: <303158@nixpkgs.nixlore.dev>
-References: <303158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garage: 0.9.4 -> 1.0.0
+Date: Wed, 10 Apr 2024 20:00:57 +0000
+Message-ID: <303152.c2048338758@nixpkgs.nixlore.dev>
+In-Reply-To: <303152@nixpkgs.nixlore.dev>
+References: <303152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303158#issuecomment-2048338627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303152#issuecomment-2048338758
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

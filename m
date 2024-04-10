@@ -1,51 +1,60 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guix: add patch for CVE-2024-27297
-Date: Wed, 10 Apr 2024 18:08:23 +0000
-Message-ID: <303170.patch.84205653423d@nixpkgs.nixlore.dev>
-In-Reply-To: <303170@nixpkgs.nixlore.dev>
-References: <303170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trafficserver: 9.2.3 -> 9.2.4
+Date: Wed, 10 Apr 2024 18:12:38 +0000
+Message-ID: <303171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303170/commits/84205653423d294966b6e9df1def66324a3ede7a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303171
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b0816236849483d6c2493fd876ac362580be52b3)
----
- pkgs/by-name/gu/guix/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
-index 6549a9b8e276..8f9e4e4836b9 100644
---- a/pkgs/by-name/gu/guix/package.nix
-+++ b/pkgs/by-name/gu/guix/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , autoreconfHook
- , disarchive
- , git
-@@ -43,6 +44,19 @@ stdenv.mkDerivation rec {
-     hash = "sha256-Q8dpy/Yy7wVEmsH6SMG6FSwzSUxqvH5HE3u6eyFJ+KQ=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2024-27297_1.patch";
-+      url = "https://git.savannah.gnu.org/cgit/guix.git/patch/?id=8f4ffb3fae133bb21d7991e97c2f19a7108b1143";
-+      hash = "sha256-xKo1h2uckC2pYHt+memekagfL6dWcF8gOnTOOW/wJUU=";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2024-27297_2.patch";
-+      url = "https://git.savannah.gnu.org/cgit/guix.git/patch/?id=ff1251de0bc327ec478fc66a562430fbf35aef42";
-+      hash = "sha256-f4KWDVrvO/oI+4SCUHU5GandkGtHrlaM1BWygM/Qlao=";
-+    })
-+  ];
-+
-   postPatch = ''
-     sed nix/local.mk -i -E \
-       -e "s|^sysvinitservicedir = .*$|sysvinitservicedir = $out/etc/init.d|" \
+Fixes CVE-2024-31309.
+https://lists.apache.org/thread/f9qh3g3jvy153wh82pz4onrfj1wh13kc
+
+Changes:
+https://raw.githubusercontent.com/apache/trafficserver/9.2.x/CHANGELOG-9.2.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- trafficserver
+- trafficserver.man
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303171
+base-commit: ddcd5f27629170e0f2d408a52ed6e90727f74de1

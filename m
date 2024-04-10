@@ -1,38 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql15JitPackages.lantern: 0.2.2 -> 0.2.3
-Date: Wed, 10 Apr 2024 03:10:51 +0000
-Message-ID: <302994.patch.c55add849b68@nixpkgs.nixlore.dev>
-In-Reply-To: <302994@nixpkgs.nixlore.dev>
-References: <302994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cling: add a smoke test
+Date: Wed, 10 Apr 2024 03:11:17 +0000
+Message-ID: <302949.rc1558777481@nixpkgs.nixlore.dev>
+In-Reply-To: <302949.patch.46f5689c73b2@nixpkgs.nixlore.dev>
+References: <302949@nixpkgs.nixlore.dev> <302949.patch.46f5689c73b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302994/commits/c55add849b686d9f6e168e9f54be5fe3e7aaaaa4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302949#discussion_r1558777481
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/lantern.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
+> @@ -155,11 +155,33 @@ let
+> [...]
+> +
+> +  dontUnpack = true;
+> +  dontConfigure = true;
+> +
+> +  buildPhase = ''
+> +    makeWrapper $unwrapped/bin/cling $out/bin/cling \
+> +      --add-flags "$flags"
+> +  '';
 
-diff --git a/pkgs/servers/sql/postgresql/ext/lantern.nix b/pkgs/servers/sql/postgresql/ext/lantern.nix
-index 2d30227ed5a5..1ff37ef1b494 100644
---- a/pkgs/servers/sql/postgresql/ext/lantern.nix
-+++ b/pkgs/servers/sql/postgresql/ext/lantern.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lantern";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "lanterndata";
-     repo = "lantern";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-crN1KEzhiRLhQbv2O1vvjtHDV41yLyrwDpHa7mUFW64=";
-+    hash = "sha256-viTI8hIdtoLefXyBPyFAKWr1suCvuU7rjXQOIZKLBHw=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+  buildPhase = ''
+    runHook preBuild
+
+    makeWrapper $unwrapped/bin/cling $out/bin/cling \
+      --add-flags "$flags"
+
+    runHook postBuild
+  '';
+```
+
+When a phase (like `installPhase`) is overridden, it should start with `runHook preInstall` and end with `runHook postInstall`.
+
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#new-packages

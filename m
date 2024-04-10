@@ -1,25 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin4: add darwin build
-Date: Wed, 10 Apr 2024 07:02:20 +0000
-Message-ID: <302812.rc1558950585@nixpkgs.nixlore.dev>
-In-Reply-To: <302812.rc1558257299@nixpkgs.nixlore.dev>
-References: <302812@nixpkgs.nixlore.dev> <302812.rc1558257299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sponsorblock-minimal: replace sha256sum with nix store path
+Date: Wed, 10 Apr 2024 07:03:16 +0000
+Message-ID: <302938.c2046670744@nixpkgs.nixlore.dev>
+In-Reply-To: <302938@nixpkgs.nixlore.dev>
+References: <302938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302812#discussion_r1558950585
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302938#issuecomment-2046670744
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
-> @@ -33,6 +34,15 @@ let
->      hash = yarnHash;
->    };
->  
-> +  # don't bother to test kerberos authentication
-> +  # skip tests on macOS which fail due to an error in keyring, see https://github.com/NixOS/nixpkgs/issues/281214
-> +  skippedTests = builtins.concatStringsSep "," ([
-> +    "browser.tests.test_kerberos_with_mocking" ] ++ lib.optionals stdenv.isDarwin [
+> The formatting doesn't comply with [RFC 166](https://github.com/NixOS/rfcs/blob/master/rfcs/0166-nix-formatting.md), however. Would you please reformat the file using `nixfmt-rfc-style`?
 
-Done.
+Ah, sorry missed that comment. Do we now reformat packages in each pull request? I would have expect this to be rather a big PR where we reformat larger parts of nixpkgs, followed by some CI check.

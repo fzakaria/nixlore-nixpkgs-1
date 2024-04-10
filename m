@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] element-desktop: 1.11.63 -> 1.11.64
-Date: Wed, 10 Apr 2024 20:53:12 +0000
-Message-ID: <303168.r1992655663@nixpkgs.nixlore.dev>
-In-Reply-To: <303168@nixpkgs.nixlore.dev>
-References: <303168@nixpkgs.nixlore.dev>
+Subject: Re: programs.fzf.enable breaks some bash completions
+Date: Wed, 10 Apr 2024 20:53:39 +0000
+Message-ID: <303195.c2048418490@nixpkgs.nixlore.dev>
+In-Reply-To: <303195@nixpkgs.nixlore.dev>
+References: <303195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303168#pullrequestreview-1992655663
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303195#issuecomment-2048418490
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Thanks for the report, I started a PR super-seeded by https://github.com/NixOS/nixpkgs/pull/303201 fixing this issue. As what I found this issue was already there previously but as most people didn't had the full integration enabled it didn't triggered the issue.

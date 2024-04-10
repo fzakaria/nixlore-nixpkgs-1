@@ -1,51 +1,39 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] netbird-ui: fix build failure
-Date: Wed, 10 Apr 2024 19:19:06 +0000
-Message-ID: <303184.patch.e0db4109f01c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] netbird-ui: 0.26.1 -> 0.26.2
+Date: Wed, 10 Apr 2024 19:19:07 +0000
+Message-ID: <303184.patch.cb18c518ade9@nixpkgs.nixlore.dev>
 In-Reply-To: <303184@nixpkgs.nixlore.dev>
 References: <303184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303184/commits/e0db4109f01cae89d7cc6901ee8d14c476251b1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303184/commits/cb18c518ade9c8e37b7c7f805cdb694cc7e31606
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 32f9f4626ca38383545e58d4ff58e2ba709e11bc)
+(cherry picked from commit 885d57f6d2d4028d4a41f194d9757bf5c48f8906)
 ---
- pkgs/tools/networking/netbird/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/netbird/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index aefad9c33537..8f92c4336a73 100644
+index 8f92c4336a73..b45a75944d4b 100644
 --- a/pkgs/tools/networking/netbird/default.nix
 +++ b/pkgs/tools/networking/netbird/default.nix
-@@ -73,9 +73,9 @@ buildGoModule rec {
-   postPatch = ''
-     # make it compatible with systemd's RuntimeDirectory
-     substituteInPlace client/cmd/root.go \
--      --replace 'unix:///var/run/netbird.sock' 'unix:///var/run/netbird/sock'
-+      --replace-fail 'unix:///var/run/netbird.sock' 'unix:///var/run/netbird/sock'
-     substituteInPlace client/ui/client_ui.go \
--      --replace 'unix:///var/run/netbird.sock' 'unix:///var/run/netbird/sock'
-+      --replace-fail 'unix:///var/run/netbird.sock' 'unix:///var/run/netbird/sock'
-   '';
+@@ -31,13 +31,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "netbird";
+-  version = "0.26.1";
++  version = "0.26.2";
  
-   postInstall = lib.concatStringsSep "\n"
-@@ -90,13 +90,13 @@ buildGoModule rec {
-       '')
-       modules) + lib.optionalString (stdenv.isLinux && ui) ''
-     mkdir -p $out/share/pixmaps
--    cp $src/client/ui/netbird-systemtray-default.png $out/share/pixmaps/netbird.png
-+    cp $src/client/ui/netbird-systemtray-connected.png $out/share/pixmaps/netbird.png
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-FZ6bPn4birCjvWm43clu3lAES38IooLP7PhUfRMO5+0=";
++    hash = "sha256-fnKrv8bMONZbZGZtCQUAeGo3OIvOIqLX3nvVfGhYoK8=";
+   };
  
-     mkdir -p $out/share/applications
-     cp $src/client/ui/netbird.desktop $out/share/applications/netbird.desktop
- 
-     substituteInPlace $out/share/applications/netbird.desktop \
--      --replace "Exec=/usr/bin/netbird-ui" "Exec=$out/bin/netbird-ui"
-+      --replace-fail "Exec=/usr/bin/netbird-ui" "Exec=$out/bin/netbird-ui"
-   '';
- 
-   passthru = {
+   vendorHash = "sha256-Zp8LAaADpSa/wfnLAQVJ8cG3bMkC7ZU1BT+Dz214c34=";

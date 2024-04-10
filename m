@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "krovuxdev" <krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtdev: 1.1.6 -> 1.1.7
-Date: Wed, 10 Apr 2024 00:19:51 +0000
-Message-ID: <302183.merged.1712708391@nixpkgs.nixlore.dev>
-In-Reply-To: <302183@nixpkgs.nixlore.dev>
-References: <302183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sss_code: init at 0.2.0
+Date: Wed, 10 Apr 2024 00:24:24 +0000
+Message-ID: <302495.c2046240575@nixpkgs.nixlore.dev>
+In-Reply-To: <302495@nixpkgs.nixlore.dev>
+References: <302495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302183
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302495#issuecomment-2046240575
+X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 576c1e31aab75d5e5a69b811ef069e8eb4579576.
+I've updated the version of `sss_code` and also changed the title of my PR. I'll create another PR for `sss_cli` shortly. Does that sound better?

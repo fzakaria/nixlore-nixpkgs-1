@@ -1,13 +1,13 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "wenjinnn" <wenjinnn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hiddify-next: init at 1.1.1
-Date: Wed, 10 Apr 2024 11:48:11 +0000
-Message-ID: <303085.rc1559298646@nixpkgs.nixlore.dev>
-In-Reply-To: <303085@nixpkgs.nixlore.dev>
-References: <303085@nixpkgs.nixlore.dev>
+Date: Wed, 10 Apr 2024 11:55:28 +0000
+Message-ID: <303085.rc1559308247@nixpkgs.nixlore.dev>
+In-Reply-To: <303085.rc1559298646@nixpkgs.nixlore.dev>
+References: <303085@nixpkgs.nixlore.dev> <303085.rc1559298646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303085#discussion_r1559298646
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303085#discussion_r1559308247
+X-GitHub-Login: wenjinnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    longDescription = ''
 > +      Multi-platform auto-proxy client, supporting Sing-box, X-ray, TUIC, Hysteria, Reality, Trojan, SSH etc. It’s an open-source, secure and ad-free.
 
-cc-by-nc-sa-40 is not an open source license. It's not approved by OSI nor FSF.
+you‘re right, I've simply copy the repo description. I'll fix it.

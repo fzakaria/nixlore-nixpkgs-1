@@ -1,17 +1,16 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidriff: init at 0.6.2
-Date: Wed, 10 Apr 2024 15:57:51 +0000
-Message-ID: <302963.rc1559711782@nixpkgs.nixlore.dev>
-In-Reply-To: <302963.rc1559104202@nixpkgs.nixlore.dev>
-References: <302963@nixpkgs.nixlore.dev> <302963.rc1559104202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: don't use `services.postgresql.initialScript` in setup example
+Date: Wed, 10 Apr 2024 16:27:28 +0000
+Message-ID: <302586.c2047995985@nixpkgs.nixlore.dev>
+In-Reply-To: <302586@nixpkgs.nixlore.dev>
+References: <302586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302963#discussion_r1559711782
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302586#issuecomment-2047995985
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyhidra/package.nix b/pkgs/by-name/py/pyhidra/package.nix
-
-done, thanks!
+We use ExecStartPre now to setup the database in our config, is this maybe something we also want to do in the upstream nixos module?
+https://git.clan.lol/clan/clan-core/pulls/1108/files line 69

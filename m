@@ -1,21 +1,29 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] firefox-{beta,devedition}{-bin}-unwrapped: 125.0b3 -> 125.0b9
+Subject: [PATCH 0/1] flint: remove mpir dependency
 Date: Wed, 10 Apr 2024 17:19:44 +0000
-Message-ID: <303159@nixpkgs.nixlore.dev>
+Message-ID: <303160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303159
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303160
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
 
+MPIR is no longer being maintained and its website no longer exists.
+
+Furthermore, flint can use GMP instead of MPIR.
+
+Note: as far as I can see from `flint`'s configure script, `--with-mpir` is an alias for `--with-gmp`, so it doesn't even make sense to specify both options, much less with different arguments.
+
+cc maintainers: @timokau @omasanori @7c6f434c @collares
+
 ## Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [X] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -43,5 +51,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/303159
-base-commit: ddcd5f27629170e0f2d408a52ed6e90727f74de1
+GitHub: https://github.com/NixOS/nixpkgs/pull/303160
+base-commit: 997cc15602d75b2ce2be08694b8b37f9b0cfc1bc

@@ -1,20 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mplayer: unstable-2022-02-03 -> 1.5
-Date: Wed, 10 Apr 2024 09:43:21 +0000
-Message-ID: <303030.rc1559154907@nixpkgs.nixlore.dev>
-In-Reply-To: <303030.rc1559058544@nixpkgs.nixlore.dev>
-References: <303030@nixpkgs.nixlore.dev> <303030.rc1559058544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bearer: 1.43.1 -> 1.43.2
+Date: Wed, 10 Apr 2024 09:46:38 +0000
+Message-ID: <302977.c2047052848@nixpkgs.nixlore.dev>
+In-Reply-To: <302977@nixpkgs.nixlore.dev>
+References: <302977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303030#discussion_r1559154907
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302977#issuecomment-2047052848
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
-> @@ -1,4 +1,4 @@
-> -{ config, lib, stdenv, fetchurl, fetchsvn, pkg-config, freetype, yasm, ffmpeg_4
-> +{ config, lib, stdenv, fetchurl, pkg-config, freetype, yasm, ffmpeg_4
+Result of `nixpkgs-review pr 302977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ffmpeg_5 can be done as part of different PR
+  1 package built:
+
+- bearer

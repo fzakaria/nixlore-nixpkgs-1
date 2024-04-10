@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "potjesoep" <potjesoep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goread: init at 1.6.4
+Subject: Re: Build failure: electron-unwrapped-28.2.10
 Date: Wed, 10 Apr 2024 20:00:16 +0000
-Message-ID: <303166.c2048337751@nixpkgs.nixlore.dev>
-In-Reply-To: <303166@nixpkgs.nixlore.dev>
-References: <303166@nixpkgs.nixlore.dev>
+Message-ID: <303189.c2048337740@nixpkgs.nixlore.dev>
+In-Reply-To: <303189@nixpkgs.nixlore.dev>
+References: <303189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303166#issuecomment-2048337751
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303189#issuecomment-2048337740
+X-GitHub-Login: potjesoep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'll want to rebase on the latest `master` -- there was an issue that broke ofborg's ability to evaluate Nixpkgs that has since been resolved. Sorry for the inconvenience!
+i have this issue as well, any reason you marked it as completed?

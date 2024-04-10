@@ -1,19 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-ai: 2.11.0 -> 2.12.3
-Date: Wed, 10 Apr 2024 12:09:24 +0000
-Message-ID: <302907.c2047377731@nixpkgs.nixlore.dev>
-In-Reply-To: <302907@nixpkgs.nixlore.dev>
-References: <302907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bearer: 1.43.1 -> 1.43.2
+Date: Wed, 10 Apr 2024 12:13:31 +0000
+Message-ID: <302977.merged.1712751211@nixpkgs.nixlore.dev>
+In-Reply-To: <302977@nixpkgs.nixlore.dev>
+References: <302977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302907#issuecomment-2047377731
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302977
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302907` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- local-ai
+Merged into master as 3ccec6fc4beac7d9aaf7f8130b226600dccc1773.

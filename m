@@ -1,15 +1,27 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilaway: unstable-2023-11-17 -> 0-unstable-2024-04-04
-Date: Wed, 10 Apr 2024 14:44:28 +0000
-Message-ID: <301990.merged.1712760268@nixpkgs.nixlore.dev>
-In-Reply-To: <301990@nixpkgs.nixlore.dev>
-References: <301990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: 23.12.1 -> 24.04
+Date: Wed, 10 Apr 2024 14:45:43 +0000
+Message-ID: <302013.rc1559582588@nixpkgs.nixlore.dev>
+In-Reply-To: <302013.patch.abd1c832fdad@nixpkgs.nixlore.dev>
+References: <302013@nixpkgs.nixlore.dev> <302013.patch.abd1c832fdad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302013#discussion_r1559582588
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1530c0622bd74bfbb93ab694f55b44551c84bc8c.
+> diff --git a/pkgs/development/python-modules/pip-system-certs/default.nix b/pkgs/development/python-modules/pip-system-certs/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    setuptools-scm
+> +    wheel
+> +    git-versioner
+> +  ];
+> +
+> +  buildInputs = [
+> +    wrapt
+> +  ];
+
+Where is this package `meta`?

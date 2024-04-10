@@ -1,27 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 23.12.1 -> 24.04
-Date: Wed, 10 Apr 2024 15:06:34 +0000
-Message-ID: <302013.rc1559622819@nixpkgs.nixlore.dev>
-In-Reply-To: <302013.rc1559582588@nixpkgs.nixlore.dev>
-References: <302013@nixpkgs.nixlore.dev> <302013.rc1559582588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: refactor to use systemd LoadCredential, Switch to systemd.tmpfiles.settings
+Date: Wed, 10 Apr 2024 15:31:59 +0000
+Message-ID: <301771.c2047869363@nixpkgs.nixlore.dev>
+In-Reply-To: <301771@nixpkgs.nixlore.dev>
+References: <301771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302013#discussion_r1559622819
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301771#issuecomment-2047869363
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pip-system-certs/default.nix b/pkgs/development/python-modules/pip-system-certs/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    setuptools-scm
-> +    wheel
-> +    git-versioner
-> +  ];
-> +
-> +  buildInputs = [
-> +    wrapt
-> +  ];
+> Test `When directory creation is disabled, the service should fail to start` can be removed. This property trivially holds true for all services that use dirs created via `systemd.tmpfiles` and doesn't need to be tested.
 
-Thanks for catching all these issues. Will be more careful next time
+Test removed!

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klee: 3.0 -> 3.1
-Date: Wed, 10 Apr 2024 03:12:48 +0000
-Message-ID: <302984.c2046469559@nixpkgs.nixlore.dev>
-In-Reply-To: <302984@nixpkgs.nixlore.dev>
-References: <302984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pomerium: 0.25.1 -> 0.25.2
+Date: Wed, 10 Apr 2024 03:16:54 +0000
+Message-ID: <302966.r1990732170@nixpkgs.nixlore.dev>
+In-Reply-To: <302966@nixpkgs.nixlore.dev>
+References: <302966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302984#issuecomment-2046469559
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302966#pullrequestreview-1990732170
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3769
+Reviewed-by: devusb <devusb@users.noreply.github.com>

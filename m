@@ -1,15 +1,18 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "thomascft" <thomascft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: don't depend on binutils for ghcjs platform
-Date: Wed, 10 Apr 2024 19:08:31 +0000
-Message-ID: <302552.merged.1712776111@nixpkgs.nixlore.dev>
-In-Reply-To: <302552@nixpkgs.nixlore.dev>
-References: <302552@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: electron-unwrapped-28.2.10
+Date: Wed, 10 Apr 2024 19:09:35 +0000
+Message-ID: <302457.c2048261123@nixpkgs.nixlore.dev>
+In-Reply-To: <302457@nixpkgs.nixlore.dev>
+References: <302457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302552
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302457#issuecomment-2048261123
+X-GitHub-Login: thomascft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e5064b957a8f75f44762e71018cbaf452675b83e.
+> The issue is still relevant for me
+
+The commit hasn't made it into nixpkgs-unstable or backports(?) yet. You can see the current status with this tool: https://nixpk.gs/pr-tracker.html?pr=302544
+In the meantime, try using the workaround mentioned above.

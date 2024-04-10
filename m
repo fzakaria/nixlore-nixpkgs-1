@@ -1,20 +1,27 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "samrose" <samrose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mplayer: unstable-2022-02-03 -> 1.5
-Date: Wed, 10 Apr 2024 13:16:08 +0000
-Message-ID: <303030.rc1559419973@nixpkgs.nixlore.dev>
-In-Reply-To: <303030.rc1559058544@nixpkgs.nixlore.dev>
-References: <303030@nixpkgs.nixlore.dev> <303030.rc1559058544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Supabase py
+Date: Wed, 10 Apr 2024 13:19:08 +0000
+Message-ID: <302714.rc1559424409@nixpkgs.nixlore.dev>
+In-Reply-To: <302714.rc1558361120@nixpkgs.nixlore.dev>
+References: <302714@nixpkgs.nixlore.dev> <302714.rc1558361120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303030#discussion_r1559419973
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302714#discussion_r1559424409
+X-GitHub-Login: samrose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
-> @@ -1,4 +1,4 @@
-> -{ config, lib, stdenv, fetchurl, fetchsvn, pkg-config, freetype, yasm, ffmpeg_4
-> +{ config, lib, stdenv, fetchurl, pkg-config, freetype, yasm, ffmpeg_4
+> diff --git a/pkgs/development/python-modules/supabase_auth/default.nix b/pkgs/development/python-modules/supabase_auth/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +, pkgs
+> +, python3Packages
+> +, fetchPypi
+> +, poetry-core
+> +}:
+> +
+> +python3Packages.buildPythonPackage rec {
+> +  pname = "gotrue";
 
-i am fine with doing it here: compile error was fixed here svn://svn.mplayerhq.hu/mplayer/trunk@38361 i tried it and it seems to work
+@risicle it's had a recent name change, but I guess we'd want to use the name as found pypi, so I'll revise. Thanks!

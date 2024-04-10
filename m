@@ -1,51 +1,63 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "Daniel Hill" <daniel@gluo.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Icecast: add test module and minor fix.
-Date: Wed, 10 Apr 2024 05:45:44 +0000
-Message-ID: <303027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] icecast: add nixosTest
+Date: Wed, 10 Apr 2024 05:45:45 +0000
+Message-ID: <303027.patch.a41f21b9411a@nixpkgs.nixlore.dev>
+In-Reply-To: <303027@nixpkgs.nixlore.dev>
+References: <303027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303027/commits/a41f21b9411a69816207398c692b4635b117a696
 X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a basic test, and a fix for an error triggered by missing hostname, someone more familiar with icecast should probably help make the test more robust and validate that empty host name works, but for now bad test in better than no test.
-
-CC: @jcumming
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix        |  1 +
+ nixos/tests/web-apps/icecast.nix | 25 +++++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 nixos/tests/web-apps/icecast.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303027
-base-commit: fc7dd824843b833a93fa2d70ab79f57a93d3c14b
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 6f78d68730c9..1ff1f1939049 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -393,6 +393,7 @@ in {
+   herbstluftwm = handleTest ./herbstluftwm.nix {};
+   homepage-dashboard = handleTest ./homepage-dashboard.nix {};
+   honk = runTest ./honk.nix;
++  icecast = handleTest ./web-apps/icecast.nix {};
+   installed-tests = pkgs.recurseIntoAttrs (handleTest ./installed-tests {});
+   invidious = handleTest ./invidious.nix {};
+   livebook-service = handleTest ./livebook-service.nix {};
+diff --git a/nixos/tests/web-apps/icecast.nix b/nixos/tests/web-apps/icecast.nix
+new file mode 100644
+index 000000000000..fb688e6eee03
+--- /dev/null
++++ b/nixos/tests/web-apps/icecast.nix
+@@ -0,0 +1,25 @@
++import ../make-test-python.nix ({ lib, pkgs, ... }: {
++  name = "icecast";
++
++  meta = with lib.maintainers; {
++    maintainers = [ ];
++  };
++
++  nodes.machine = { ... }: {
++    services.icecast = {
++      enable = true;
++      admin.password = "test";
++    };
++  };
++
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("icecast.service")
++    #machine.wait_until_succeeds("journalctl --since -1m --unit icecast --grep TODO")
++
++    with subtest("Home screen loads"):
++        machine.succeed(
++            "curl -sSfL http://[::]:8000"
++        )
++  '';
++})

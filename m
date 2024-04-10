@@ -1,95 +1,34 @@
-From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shanggu-fonts: init at 1.020
-Date: Wed, 10 Apr 2024 23:31:56 +0000
-Message-ID: <303242.patch.d8f6e7df5775@nixpkgs.nixlore.dev>
-In-Reply-To: <303242@nixpkgs.nixlore.dev>
-References: <303242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: fix Darwin builds
+Date: Wed, 10 Apr 2024 23:35:02 +0000
+Message-ID: <303228.c2048602080@nixpkgs.nixlore.dev>
+In-Reply-To: <303228@nixpkgs.nixlore.dev>
+References: <303228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303242/commits/d8f6e7df57751b43798510143b9cdd01f018ffef
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303228#issuecomment-2048602080
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shanggu-fonts/package.nix | 70 +++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/sh/shanggu-fonts/package.nix
+To give a little more background about what I'm fixing here, this is a truncated copy of the current build failure on macOS:
 
-diff --git a/pkgs/by-name/sh/shanggu-fonts/package.nix b/pkgs/by-name/sh/shanggu-fonts/package.nix
-new file mode 100644
-index 000000000000..f769087d4055
---- /dev/null
-+++ b/pkgs/by-name/sh/shanggu-fonts/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  p7zip,
-+}:
-+let
-+  version = "1.020";
-+
-+  source =
-+    with lib.attrsets;
-+    mapAttrs'
-+      (
-+        name: hash:
-+        nameValuePair (lib.strings.toLower name) (fetchurl {
-+          url = "https://github.com/GuiWonder/Shanggu/releases/download/${version}/Shanggu${name}TTCs.7z";
-+          inherit hash;
-+        })
-+      )
-+      {
-+        Mono = "sha256-PcP4zJk8pptuX9tchr4qOorqAvj8YMRBcVrtCbp/1Zo=";
-+        Round = "sha256-3wqMdnpdn4xpw7wO+QmIpl5/vZjQGgcfTMdtewK28B8=";
-+        Sans = "sha256-isRqIVcH24knPqPI+a+9CpxEKd+PG642giUS9+VbC60=";
-+        Serif = "sha256-k0I0NXStE1hcdOaOykuESy6sYqBHHaMaDxxr3tJUSYU=";
-+      };
-+in
-+stdenvNoCC.mkDerivation {
-+  pname = "shanggu-fonts";
-+  inherit version;
-+
-+  outputs = [ "out" ] ++ builtins.attrNames source;
-+
-+  nativeBuildInputs = [ p7zip ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+  '' + lib.strings.concatLines (
-+    lib.attrsets.mapAttrsToList (name: value: ''
-+      7z x ${value} -o${name}
-+    '') source
-+  ) + ''
-+    runHook postUnpack
-+  '';
-+
-+  installPhase =
-+    ''
-+      runHook preInstall
-+
-+      mkdir -p $out/share/fonts/truetype
-+    ''
-+    + lib.strings.concatLines (
-+      lib.lists.forEach (builtins.attrNames source) (
-+        name: (''
-+          install -Dm444 ${name}/*.ttc -t $'' + name + ''/share/fonts/truetype
-+          ln -s $'' + name + ''/share/fonts/truetype/*.ttc $out/share/fonts/truetype
-+          ''
-+        )
-+      )
-+    ) + ''
-+      runHook postInstall
-+    '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/GuiWonder/Shanggu";
-+    description = "Heritage glyph (old glyph) font based on Siyuan";
-+    license = licenses.ofl;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ Cryolitia ];
-+  };
-+}
+```
+❯ nix build github:NixOS/nixpkgs#trufflehog
+error: builder for '/nix/store/9wkchm574y5xmwhixba0lqfd62419g25-trufflehog-3.72.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/9aa5qlzam7s413avx7i526263mj828ca-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > Building subPackage .
+       > pkg/detectors/jdbc/sqlserver.go:9:2: cannot find module providing package github.com/microsoft/go-mssqldb: import lookup disabled by -mod=vendor
+       > pkg/detectors/sqlserver/sqlserver.go:11:2: cannot find module providing package github.com/microsoft/go-mssqldb/msdsn: import lookup disabled by -mod=vendor
+       For full logs, run 'nix log /nix/store/9wkchm574y5xmwhixba0lqfd62419g25-trufflehog-3.72.0.drv'.
+```
+
+It looks very similar to this earlier [build failure for Grafana](https://github.com/NixOS/nixpkgs/issues/273998)-- in fact it's the same dependencies that aren't vendored correctly, apparently due to some kind of case sensitivity issue.

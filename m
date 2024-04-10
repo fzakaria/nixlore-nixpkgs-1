@@ -1,32 +1,48 @@
-From: "Patrick Callahan" <patrick.callahan@roberthalf.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: fix Darwin builds
-Date: Wed, 10 Apr 2024 21:52:14 +0000
-Message-ID: <303228.patch.d43568d70292@nixpkgs.nixlore.dev>
-In-Reply-To: <303228@nixpkgs.nixlore.dev>
-References: <303228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.langchain-core: 0.1.40 -> 0.1.41, python312Packages.langsmith: 0.1.42 -> 0.1.45, python312Packages.langchain-community: 0.0.31 -> 0.0.32
+Date: Wed, 10 Apr 2024 21:54:13 +0000
+Message-ID: <303223.c2048499110@nixpkgs.nixlore.dev>
+In-Reply-To: <303223@nixpkgs.nixlore.dev>
+References: <303223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303228/commits/d43568d70292b6d5602f11d9ac6ea56719aae1fd
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303223#issuecomment-2048499110
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/trufflehog/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 303223` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index 336c304aa1fd..76e887824b53 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -17,7 +17,8 @@ buildGoModule rec {
-     hash = "sha256-2xgvXHeltoODr5Rok7yaUqdVcO2crtdPvvRrN+DDGr4=";
-   };
- 
--  vendorHash = "sha256-dQ/oKVy5RZ5R8cbNom1msSbuzrQ7VbtK7m+8aS33u7Y=";
-+  vendorHash = "sha256-zpHrwQ1egD2juWkQicHl2HVzXGr3DCmAyRdUgm5jdGg=";
-+  proxyVendor = true;
- 
-   ldflags = [
-     "-s"
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  6 packages failed to build:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+- python312Packages.langchain
+- python312Packages.langchain.dist
+
+  16 packages built:
+
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist

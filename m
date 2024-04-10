@@ -1,32 +1,31 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] check-cherry-picks.sh maintainer script: fix handling of cherry-pick-less branches
-Date: Wed, 10 Apr 2024 21:03:22 +0000
-Message-ID: <303211.patch.b612366abc32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] check-cherry-picks.sh maintainer script: add clarifying message regarding differences found
+Date: Wed, 10 Apr 2024 21:03:23 +0000
+Message-ID: <303211.patch.dc4f2184327d@nixpkgs.nixlore.dev>
 In-Reply-To: <303211@nixpkgs.nixlore.dev>
 References: <303211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303211/commits/b612366abc32edc61e86d0fcc0f4a08cabcf5212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303211/commits/dc4f2184327d7b04edda404fa8562ba5e3e17755
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/check-cherry-picks.sh | 3 +++
- 1 file changed, 3 insertions(+)
+ maintainers/scripts/check-cherry-picks.sh | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/maintainers/scripts/check-cherry-picks.sh b/maintainers/scripts/check-cherry-picks.sh
-index 082c33fe088a..6253b97f38d2 100755
+index 6253b97f38d2..e7ffe2bf4c73 100755
 --- a/maintainers/scripts/check-cherry-picks.sh
 +++ b/maintainers/scripts/check-cherry-picks.sh
-@@ -12,6 +12,9 @@ PICKABLE_BRANCHES=${PICKABLE_BRANCHES:-master staging release-??.?? staging-??.?
- problem=0
+@@ -60,6 +60,8 @@ while read new_commit_sha ; do
  
- while read new_commit_sha ; do
-+  if [ -z "$new_commit_sha" ] ; then
-+    continue  # skip empty lines
-+  fi
-   if [ "$GITHUB_ACTIONS" = 'true' ] ; then
-     echo "::group::Commit $new_commit_sha"
-   else
+           $range_diff_common --color
+ 
++          echo "Note this should not necessarily be treated as a hard fail, but a reviewer's attention should" \
++            "be drawn to it and github actions have no way of doing that but to raise a 'failure'"
+           problem=1
+         else
+           echo "  ✔ $original_commit_sha highly similar to $new_commit_sha"

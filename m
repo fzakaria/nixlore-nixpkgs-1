@@ -1,35 +1,66 @@
 From: "wenjin" <hewenjin94@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add wenjinnn
-Date: Wed, 10 Apr 2024 11:42:21 +0000
-Message-ID: <303085.patch.13616725a6a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hiddify-next: init at 1.1.1
+Date: Wed, 10 Apr 2024 11:42:22 +0000
+Message-ID: <303085.patch.32b565fabbf5@nixpkgs.nixlore.dev>
 In-Reply-To: <303085@nixpkgs.nixlore.dev>
 References: <303085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303085/commits/13616725a6a9bc7939b6cb047bf5ddb2b4f8f0c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303085/commits/32b565fabbf5c28cdf4df45460941cdbf0a67abe
 X-GitHub-Login: wenjinnn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+init with appimage version
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/hi/hiddify-next/package.nix | 40 ++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/hi/hiddify-next/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0054a65a2836..329a0b1f6d14 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21989,6 +21989,12 @@
-       fingerprint = "2145 955E 3F5E 0C95 3458  41B5 11F7 BAEA 8567 43FF";
-     }];
-   };
-+  wenjinnn = {
-+    name = "wenjin";
-+    email = "hewenjin94@outlook.com";
-+    github = "wenjinnn";
-+    githubId = 30885216;
+diff --git a/pkgs/by-name/hi/hiddify-next/package.nix b/pkgs/by-name/hi/hiddify-next/package.nix
+new file mode 100644
+index 000000000000..86211517172f
+--- /dev/null
++++ b/pkgs/by-name/hi/hiddify-next/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++}:
++let
++  pname = "hiddify-next";
++  version = "1.1.1";
++  src = fetchurl {
++    url = "https://github.com/hiddify/hiddify-next/releases/download/v${version}/Hiddify-Linux-x64.AppImage";
++    hash = "sha256-T4BWxhJ7q13KE1rvvFsnXhs2XVEmNkFTJbJ4e8PCg+0=";
 +  };
-   wenngle = {
-     name = "Zeke Stephens";
-     email = "zekestephens@gmail.com";
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraPkgs = pkgs: with pkgs; [ libepoxy ];
++  extraInstallCommands = ''
++    mv $out/bin/hiddify-next $out/bin/hiddify
++    install -Dm644 ${appimageContents}/hiddify.desktop $out/share/applications/hiddify.desktop
++    cp -a ${appimageContents}/usr/share/icons $out/share/
++
++    substituteInPlace $out/share/applications/hiddify.desktop \
++      --replace-quiet 'LD_LIBRARY_PATH=usr/lib ' ''''''
++  '';
++
++  meta = with lib; {
++    description = "Multi-platform auto-proxy client (appimage version)";
++    longDescription = ''
++      Multi-platform auto-proxy client, supporting Sing-box, X-ray, TUIC, Hysteria, Reality, Trojan, SSH etc.
++    '';
++    homepage = "https://github.com/hiddify/hiddify-next";
++    license = licenses.cc-by-nc-sa-40;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ wenjinnn ];
++    mainProgram = "hiddify";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++  };
++}

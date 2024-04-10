@@ -1,15 +1,17 @@
-From: "VeilSilence" <VeilSilence@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_xorg.xorgproto_2023.2_=E2=86=92_2024.1?=
-Date: Wed, 10 Apr 2024 15:31:16 +0000
-Message-ID: <302216.closed.1712763076@nixpkgs.nixlore.dev>
-In-Reply-To: <302216@nixpkgs.nixlore.dev>
-References: <302216@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: electron-unwrapped-28.2.10
+Date: Wed, 10 Apr 2024 15:35:57 +0000
+Message-ID: <302457.c2047877552@nixpkgs.nixlore.dev>
+In-Reply-To: <302457@nixpkgs.nixlore.dev>
+References: <302457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302216
-X-GitHub-Login: VeilSilence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302457#issuecomment-2047877552
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> How would I integrate your workaround with my setup?
+
+Well, you need to figure out which electron version is used by Obsidian and write another override for it. Or override it directly within Obsidian package. Or just switch to master, the workaround is not required there.

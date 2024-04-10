@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctranslate2: 4.1.1 -> 4.2.0
-Date: Wed, 10 Apr 2024 13:16:48 +0000
-Message-ID: <303100.r1991667271@nixpkgs.nixlore.dev>
-In-Reply-To: <303100@nixpkgs.nixlore.dev>
-References: <303100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn-berry: fix name
+Date: Wed, 10 Apr 2024 13:20:01 +0000
+Message-ID: <303076.merged.1712755201@nixpkgs.nixlore.dev>
+In-Reply-To: <303076@nixpkgs.nixlore.dev>
+References: <303076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303100#pullrequestreview-1991667271
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303076
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as c8beb5ccdb819be7d21b16d06d0142b19753a6c3.

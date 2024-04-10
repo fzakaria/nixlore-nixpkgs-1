@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] check-cherry-picks.sh maintainer script: fix handling of cherry-pick-less branches
-Date: Wed, 10 Apr 2024 21:58:38 +0000
-Message-ID: <303211.c2048504860@nixpkgs.nixlore.dev>
-In-Reply-To: <303211@nixpkgs.nixlore.dev>
-References: <303211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] check-cherry-picks.sh maintainer script: fix handling of cherry-pick-less branches
+Date: Wed, 10 Apr 2024 21:58:58 +0000
+Message-ID: <303229.r1992750200@nixpkgs.nixlore.dev>
+In-Reply-To: <303229@nixpkgs.nixlore.dev>
+References: <303229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303211#issuecomment-2048504860
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303229#pullrequestreview-1992750200
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.11 with exitcode 1
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

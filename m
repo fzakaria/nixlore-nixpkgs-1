@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] [backport release 23.11] linuxKernel.kernels.linux_zen: 6.6.1-zen1 -> 6.8.2-zen2, linuxKernel.kernels.linux_lqx: 6.5.11-lqx2 -> 6.7.11-lqx1
-Date: Wed, 10 Apr 2024 07:42:26 +0000
-Message-ID: <302588.merged.1712734946@nixpkgs.nixlore.dev>
-In-Reply-To: <302588@nixpkgs.nixlore.dev>
-References: <302588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbclPackages.nyxt: 3.11.5 -> 3.11.6
+Date: Wed, 10 Apr 2024 07:44:27 +0000
+Message-ID: <302809.merged.1712735067@nixpkgs.nixlore.dev>
+In-Reply-To: <302809@nixpkgs.nixlore.dev>
+References: <302809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302588
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302809
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 9e4aa0cc7de755110c244cb47ee53eca3fcf3360.
+Merged into master as d9f5e553517770352887c0a59ea72cd604dde593.

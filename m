@@ -1,23 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmid: 1.8.6 -> 2.0.2
-Date: Wed, 10 Apr 2024 16:00:42 +0000
-Message-ID: <302538.r1992122158@nixpkgs.nixlore.dev>
-In-Reply-To: <302538@nixpkgs.nixlore.dev>
-References: <302538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uboot: 2024.01 -> 2024.04
+Date: Wed, 10 Apr 2024 16:49:20 +0000
+Message-ID: <302138.c2048033494@nixpkgs.nixlore.dev>
+In-Reply-To: <302138@nixpkgs.nixlore.dev>
+References: <302138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302538#pullrequestreview-1992122158
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302138#issuecomment-2048033494
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Good reminder! I said I'd report back in the morning but then forgot about building it for other boards and testing 😅
 
-Result of `nixpkgs-review pr 302538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gmid
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Still need to verify on my Orange Pi 5 and NanoPC-T6.

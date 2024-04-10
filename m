@@ -1,50 +1,115 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] s3ql: 4.0.0 -> 5.1.3
-Date: Wed, 10 Apr 2024 10:10:27 +0000
-Message-ID: <303073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] s3ql: refactor
+Date: Wed, 10 Apr 2024 10:10:28 +0000
+Message-ID: <303073.patch.e30e8b374e2c@nixpkgs.nixlore.dev>
+In-Reply-To: <303073@nixpkgs.nixlore.dev>
+References: <303073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303073/commits/e30e8b374e2c9a14360a0eef31eb4807cb9f082e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/s3ql/s3ql/releases/tag/s3ql-5.1.3
-
-## Description of changes
-Fix build (https://hydra.nixos.org/build/255085966)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- switch to pytestCheckHook
+- adjust inputs
+- add pythonImportsCheck
+- specify license
+- add changelog
+- set build system
 ---
+ pkgs/tools/backup/s3ql/default.nix | 65 +++++++++++++++++++++++-------
+ 1 file changed, 50 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303073
-base-commit: 86a264e727e00d2884ef744568af171909efa744
+diff --git a/pkgs/tools/backup/s3ql/default.nix b/pkgs/tools/backup/s3ql/default.nix
+index e2e68109b801..6918528a1fae 100644
+--- a/pkgs/tools/backup/s3ql/default.nix
++++ b/pkgs/tools/backup/s3ql/default.nix
+@@ -1,36 +1,71 @@
+-{ lib, fetchFromGitHub, python3Packages, sqlite, which }:
++{ lib
++, fetchFromGitHub
++, python3
++, sqlite
++, which
++}:
+ 
+-python3Packages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "s3ql";
+   version = "4.0.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "s3ql";
++    repo = "s3ql";
+     rev = "refs/tags/release-${version}";
+-    sha256 = "sha256-7N09b7JwMPliuyv2fEy1gQYaFCMSSvajOBPhNL3DQsg=";
++    hash = "sha256-7N09b7JwMPliuyv2fEy1gQYaFCMSSvajOBPhNL3DQsg=";
+   };
+ 
+-  nativeCheckInputs = [ which ] ++ (with python3Packages; [ cython pytest pytest-trio ]);
+-  propagatedBuildInputs = with python3Packages; [
+-    sqlite apsw pycrypto requests defusedxml dugong
+-    google-auth google-auth-oauthlib trio pyfuse3
++  build-system = with python3.pkgs; [
++    setuptools
++  ];
++
++  nativeBuildInputs = [
++    which
++  ] ++ (with python3.pkgs; [
++    cython
++  ]);
++
++  propagatedBuildInputs = with python3.pkgs; [
++    apsw
++    cryptography
++    defusedxml
++    dugong
++    google-auth
++    google-auth-oauthlib
++    pyfuse3
++    requests
++    sqlite
++    trio
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    pytest-trio
++    pytestCheckHook
+   ];
+ 
+   preBuild = ''
+-    ${python3Packages.python.pythonOnBuildForHost.interpreter} ./setup.py build_cython build_ext --inplace
++    ${python3.pkgs.python.pythonOnBuildForHost.interpreter} ./setup.py build_cython build_ext --inplace
+   '';
+ 
+-  checkPhase = ''
+-    # Removing integration tests
+-    rm tests/t{4,5,6}_*
+-    pytest tests
++  preCheck = ''
++    export HOME=$(mktemp -d)
+   '';
+ 
++  pythonImportsCheck = [
++    "s3ql"
++  ];
++
++  pytestFlagsArray = [
++    "tests/"
++  ];
++
+   meta = with lib; {
+     description = "A full-featured file system for online data storage";
+     homepage = "https://github.com/s3ql/s3ql/";
+-    license = licenses.gpl3;
++    changelog = "https://github.com/s3ql/s3ql/releases/tag/s3ql-${version}";
++    license = licenses.gpl3Only;
+     maintainers = with maintainers; [ rushmorem ];
+     platforms = platforms.linux;
+   };

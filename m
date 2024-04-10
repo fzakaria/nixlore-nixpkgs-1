@@ -1,30 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.systembridgeconnector: 4.0.4 -> 4.1.2
-Date: Wed, 10 Apr 2024 00:00:41 +0000
-Message-ID: <302972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zram: add compression algorithms to option enum
+Date: Wed, 10 Apr 2024 00:04:02 +0000
+Message-ID: <302973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302972
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302973
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
-Diff: https://github.com/timmo001/system-bridge-connector/compare/refs/tags/4.0.4...4.1.2
 
-Changelog: https://github.com/timmo001/system-bridge-connector/releases/tag/4.1.2
+The `zramSwap.algorithm` option enum type is missing available compression algorithms. These options are available on a standard NixOS system, which can be seeing by running `cat /sys/devices/virtual/block/zram0/comp_algorithm`.
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
+  - [x] `sandbox = true`
 - [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
@@ -46,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/302972
-base-commit: 8be07263797a4276e4f21230510b0131c29b02b5
+GitHub: https://github.com/NixOS/nixpkgs/pull/302973
+base-commit: b6d85c936f8861cf2ce5221e1924dabfb096c34b

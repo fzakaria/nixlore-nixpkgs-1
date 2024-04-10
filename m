@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-graphviz: 0.1.6 -> 0.1.7
-Date: Wed, 10 Apr 2024 02:57:40 +0000
-Message-ID: <302989.patch.715191b91a0b@nixpkgs.nixlore.dev>
-In-Reply-To: <302989@nixpkgs.nixlore.dev>
-References: <302989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] sourcehut.*: update all packages
+Date: Wed, 10 Apr 2024 02:58:05 +0000
+Message-ID: <302939.c2046459262@nixpkgs.nixlore.dev>
+In-Reply-To: <302939@nixpkgs.nixlore.dev>
+References: <302939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302989/commits/715191b91a0b4d16692665b7f60c35f165b051df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302939#issuecomment-2046459262
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook-graphviz/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 302939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/mdbook-graphviz/default.nix b/pkgs/tools/text/mdbook-graphviz/default.nix
-index c854d4be35a0..060fd5871d1b 100644
---- a/pkgs/tools/text/mdbook-graphviz/default.nix
-+++ b/pkgs/tools/text/mdbook-graphviz/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-graphviz";
--  version = "0.1.6";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "dylanowen";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-WkjkQll5oETVADYpA8/CIZOJCBnfenGSy49sZ5nAQ+c=";
-+    hash = "sha256-FuAjuU4IXXuas+ubSuTMrZiYTGcZCuLTCSTJXtY2nlw=";
-   };
- 
--  cargoHash = "sha256-whBTPQGozPPTSdXuRx5wamc1yy/EC3wNShQGhRqdY9Y=";
-+  cargoHash = "sha256-d4s9wmjqMHjev1Y4nAobFnCc5NTdklXcs7XTRXFMEjU=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
- 
+  21 packages built:
+
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pagessrht
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist

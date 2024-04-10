@@ -1,85 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.dvc-render: format with nixfmt
-Date: Wed, 10 Apr 2024 22:48:22 +0000
-Message-ID: <303235.patch.871d80c872f6@nixpkgs.nixlore.dev>
-In-Reply-To: <303235@nixpkgs.nixlore.dev>
-References: <303235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.sqlmap: 1.8.3 -> 1.8.4
+Date: Wed, 10 Apr 2024 22:48:26 +0000
+Message-ID: <303234.c2048559073@nixpkgs.nixlore.dev>
+In-Reply-To: <303234@nixpkgs.nixlore.dev>
+References: <303234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303235/commits/871d80c872f66f18bbb7b6f0307097fa3f3bfbc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303234#issuecomment-2048559073
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dvc-render/default.nix     | 43 ++++++++-----------
- 1 file changed, 18 insertions(+), 25 deletions(-)
+Result of `nixpkgs-review pr 303234` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/dvc-render/default.nix b/pkgs/development/python-modules/dvc-render/default.nix
-index 23adab3c2ad3..2cab268fecf6 100644
---- a/pkgs/development/python-modules/dvc-render/default.nix
-+++ b/pkgs/development/python-modules/dvc-render/default.nix
-@@ -1,16 +1,17 @@
--{ lib
--, stdenv
--, buildPythonPackage
--, fetchFromGitHub
--, flatten-dict
--, funcy
--, matplotlib
--, tabulate
--, pytestCheckHook
--, pytest-mock
--, pytest-test-utils
--, pythonOlder
--, setuptools-scm
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  flatten-dict,
-+  funcy,
-+  matplotlib,
-+  tabulate,
-+  pytestCheckHook,
-+  pytest-mock,
-+  pytest-test-utils,
-+  pythonOlder,
-+  setuptools-scm,
- }:
- 
- buildPythonPackage rec {
-@@ -27,9 +28,7 @@ buildPythonPackage rec {
-     hash = "sha256-V4QVZu4PSOW9poT6YUWbgTjJpIJ8YUtGDAE4Ijgm5Ac=";
-   };
- 
--  build-system = [
--    setuptools-scm
--  ];
-+  build-system = [ setuptools-scm ];
- 
-   passthru.optional-dependencies = {
-     table = [
-@@ -47,17 +46,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-     pytest-mock
-     pytest-test-utils
--  ]
--  ++ passthru.optional-dependencies.table
--  ++ passthru.optional-dependencies.markdown;
-+  ] ++ passthru.optional-dependencies.table ++ passthru.optional-dependencies.markdown;
- 
--  disabledTestPaths = lib.optionals stdenv.isDarwin [
--    "tests/test_vega.py"
--  ];
-+  disabledTestPaths = lib.optionals stdenv.isDarwin [ "tests/test_vega.py" ];
- 
--  pythonImportsCheck = [
--    "dvc_render"
--  ];
-+  pythonImportsCheck = [ "dvc_render" ];
- 
-   meta = with lib; {
-     description = "Library for rendering DVC plots";
+  6 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- sqlmap (python311Packages.sqlmap)
+- sqlmap.dist (python311Packages.sqlmap.dist)
+- python312Packages.sqlmap
+- python312Packages.sqlmap.dist

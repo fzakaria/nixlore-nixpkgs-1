@@ -1,16 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcumgr-client: init at 0.0.4
-Date: Wed, 10 Apr 2024 02:22:25 +0000
-Message-ID: <301926.c2046341864@nixpkgs.nixlore.dev>
-In-Reply-To: <301926@nixpkgs.nixlore.dev>
-References: <301926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keydb: init at 6.3.4
+Date: Wed, 10 Apr 2024 06:04:12 +0000
+Message-ID: <301804.rc1558892774@nixpkgs.nixlore.dev>
+In-Reply-To: <301804.patch.b3642388fe18@nixpkgs.nixlore.dev>
+References: <301804@nixpkgs.nixlore.dev> <301804.patch.b3642388fe18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301926#issuecomment-2046341864
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301804#discussion_r1558892774
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #302983
+> diff --git a/pkgs/by-name/ke/keydb/package.nix b/pkgs/by-name/ke/keydb/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-j6qgK6P3Fv+b6k9jwKQ5zW7XLkKbXXcmHKBCQYvwEIU=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace deps/lua/src/Makefile \
+> +      --replace "ar rcu" "${stdenv.cc.targetPrefix}ar rcu"
+
+```suggestion
+      --replace-fail "ar rcu" "${stdenv.cc.targetPrefix}ar rcu"
+```
+
+`--replace` is deprecated.

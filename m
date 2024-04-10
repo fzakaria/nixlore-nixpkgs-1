@@ -1,29 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensordict: 0.3.1 -> 0.3.2
-Date: Wed, 10 Apr 2024 08:08:42 +0000
-Message-ID: <302951.c2046840229@nixpkgs.nixlore.dev>
-In-Reply-To: <302951@nixpkgs.nixlore.dev>
-References: <302951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyscard: 2.0.8 -> 2.0.9
+Date: Wed, 10 Apr 2024 08:09:19 +0000
+Message-ID: <303042.c2046842155@nixpkgs.nixlore.dev>
+In-Reply-To: <303042@nixpkgs.nixlore.dev>
+References: <303042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302951#issuecomment-2046840229
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303042#issuecomment-2046842155
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302951` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 303042` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  25 packages built:
 
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  2 packages built:
-
-- python311Packages.tensordict
-- python311Packages.tensordict.dist
+- electron-cash
+- electron-cash.dist
+- gen-oath-safe
+- python311Packages.emv
+- python311Packages.emv.dist
+- python311Packages.pysatochip
+- python311Packages.pysatochip.dist
+- python311Packages.pyscard
+- python311Packages.pyscard.dist
+- python311Packages.pysim
+- python311Packages.pysim.dist
+- python312Packages.emv
+- python312Packages.emv.dist
+- python312Packages.pysatochip
+- python312Packages.pysatochip.dist
+- python312Packages.pyscard
+- python312Packages.pyscard.dist
+- python312Packages.pysim
+- python312Packages.pysim.dist
+- yubikey-manager
+- yubikey-manager-qt
+- yubikey-manager.dist
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache

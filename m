@@ -1,94 +1,51 @@
-From: "gallexme" <gallexme@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/sddm: allow running on wayland without xserver enabled
-Date: Wed, 10 Apr 2024 12:17:01 +0000
-Message-ID: <291913.c2047392306@nixpkgs.nixlore.dev>
-In-Reply-To: <291913@nixpkgs.nixlore.dev>
-References: <291913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.24 -> 0.4.28
+Date: Wed, 10 Apr 2024 13:36:04 +0000
+Message-ID: <291705.c2047565793@nixpkgs.nixlore.dev>
+In-Reply-To: <291705@nixpkgs.nixlore.dev>
+References: <291705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291913#issuecomment-2047392306
-X-GitHub-Login: gallexme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291705#issuecomment-2047565793
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-breaks for me
-i only use
-```nix
-              xserver = {
-                # Enable the X11 windowing system.
-                enable = true;
-                # Enable the GNOME Desktop Environment.
-                # services.xserver.displayManager.lightdm = {enable = true;
-                # greeter.enable = false;
+Result of `nixpkgs-review pr 291705` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-                # };
+  6 packages marked as broken and skipped:
 
-                displayManager = {
-                  gdm = {
-                    enable = true;
-                    autoSuspend = false;
-                  };
-                };
-                desktopManager.gnome.enable = true;
+- libretranslate
+- libretranslate.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- tts
+- tts.dist
 
-                # services.xserver.displayManager.autoLogin.user = "moot";
-                # Configure keymap in X11
+  24 packages failed to build:
 
-                layout = "us";
-                xkbVariant = "";
-              };
-
-  services = {
-    xserver = {
-      # boot.initrd.kernelModules = ["amdgpu"];
-      videoDrivers = ["amdgpu"];
-      # videoDrivers = [
-      #   "modesetting"
-      # ];
-      xrandrHeads = [
-        "DP-2"
-        {
-          output = "DP-1";
-          primary = true;
-        }
-      ];
-      exportConfiguration = true;
-    };
-  };
-```
-+ hyprland
-```
- sudo nixos-rebuild boot --flake .    --show-trace   --max-jobs 2 --keep-going --cores 20  --option eval-cache false
-warning: Git tree '/home/moot/dev/depot_space' is dirty
-warning: input 'flake-utils' has an override for a non-existent input 'nixpkgs'
-warning: input 'mk-shell-bin' has an override for a non-existent input 'nixpkgs'
-error:
-       … while calling the 'seq' builtin
-
-         at /nix/store/skrr54jsvr8qdsfd1jghmylvbqkcajlp-source/lib/modules.nix:322:18:
-
-          321|         options = checked options;
-          322|         config = checked (removeAttrs config [ "_module" ]);
-             |                  ^
-          323|         _module = checked (config._module);
-
-       … while calling the 'throw' builtin
-
-         at /nix/store/skrr54jsvr8qdsfd1jghmylvbqkcajlp-source/lib/modules.nix:298:18:
-
-          297|                     ''
-          298|             else throw baseMsg
-             |                  ^
-          299|         else null;
-
-       error: The option `services.xserver.displayManager.sessionPackages' does not exist. Definition values:
-       - In `/nix/store/skrr54jsvr8qdsfd1jghmylvbqkcajlp-source/flake.nix':
-           {
-             _type = "if";
-             condition = false;
-             content = [
-               <derivation qtile-wayland-session>
-           ...
-```
-          repl is also broken any advice?
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib-bin
+- python311Packages.jaxlib-bin.dist
+- python311Packages.tensorflow-bin
+- python311Packages.tensorflow-bin.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python312Packages.jax
+- python312Packages.jax.dist
+- python312Packages.jaxlib-bin
+- python312Packages.jaxlib-bin.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

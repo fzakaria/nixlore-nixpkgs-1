@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo,clippy,rustc,rustfmt: 1.76.0 -> 1.77.1
-Date: Wed, 10 Apr 2024 08:43:04 +0000
-Message-ID: <298340.merged.1712738584@nixpkgs.nixlore.dev>
-In-Reply-To: <298340@nixpkgs.nixlore.dev>
-References: <298340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jaraco-abode: 5.1.0 -> 5.1.1
+Date: Wed, 10 Apr 2024 11:07:54 +0000
+Message-ID: <298519.r1991404868@nixpkgs.nixlore.dev>
+In-Reply-To: <298519@nixpkgs.nixlore.dev>
+References: <298519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298340
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298519#pullrequestreview-1991404868
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 936c4d759ab7f4db58ddb4d752e3b8df1cb55f79.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>

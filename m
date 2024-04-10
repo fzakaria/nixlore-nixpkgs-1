@@ -1,47 +1,123 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytorch-pfn-extras: fix build
-Date: Wed, 10 Apr 2024 15:49:21 +0000
-Message-ID: <303147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytorch-pfn-extras: fix build
+Date: Wed, 10 Apr 2024 15:49:22 +0000
+Message-ID: <303147.patch.3853200ec362@nixpkgs.nixlore.dev>
+In-Reply-To: <303147@nixpkgs.nixlore.dev>
+References: <303147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303147/commits/3853200ec36267b97eb2f6d98bf46d7d791bd2ff
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pytorch-pfn-extras/default.nix            | 60 +++++++++++--------
+ 1 file changed, 34 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303147
-base-commit: 5767a044edcd59bbac7b00709ae2012e6cd1eab4
+diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+index 2e3455b677e4..21da795609d9 100644
+--- a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
++++ b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
+@@ -1,15 +1,17 @@
+ { buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , lib
+-, setuptools
+ , numpy
+ , onnx
+ , packaging
+ , pytestCheckHook
++, pythonAtLeast
++, setuptools
++, stdenv
+ , torch
+ , torchvision
+ , typing-extensions
+-, pythonAtLeast
+ }:
+ 
+ buildPythonPackage rec {
+@@ -24,18 +26,27 @@ buildPythonPackage rec {
+     hash = "sha256-vSon/0GxQfaRtSPsQbYAvE3s/F0HEN59VpzE3w1PnVE=";
+   };
+ 
+-  nativeBuildInputs = [
++  patches = [
++    (fetchpatch {
++      name = "relax-setuptools.patch";
++      url = "https://github.com/pfnet/pytorch-pfn-extras/commit/96abe38c4baa6a144d604bdd4744c55627e55440.patch";
++      hash = "sha256-85UDGcgJyQS5gINbgpNM58b3XJGvf+ArtGhwJ5EXdhk=";
++    })
++  ];
++
++  build-system = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [ numpy packaging torch typing-extensions ];
++  dependencies = [ numpy packaging torch typing-extensions ];
+ 
+   nativeCheckInputs = [ onnx pytestCheckHook torchvision ];
+ 
+-  # ignore all pytest warnings
+-  preCheck = ''
+-    rm pytest.ini
+-  '';
++  pytestFlagsArray = [
++    # Requires CUDA access which is not possible in the nix environment.
++    "-m 'not gpu and not mpi'"
++    "-Wignore::DeprecationWarning"
++  ];
+ 
+   pythonImportsCheck = [ "pytorch_pfn_extras" ];
+ 
+@@ -45,31 +56,28 @@ buildPythonPackage rec {
+ 
+     # requires onnxruntime which was removed because of poor maintainability
+     # See https://github.com/NixOS/nixpkgs/pull/105951 https://github.com/NixOS/nixpkgs/pull/155058
++    "tests/pytorch_pfn_extras_tests/onnx_tests/test_annotate.py"
++    "tests/pytorch_pfn_extras_tests/onnx_tests/test_as_output.py"
+     "tests/pytorch_pfn_extras_tests/onnx_tests/test_export.py"
++    "tests/pytorch_pfn_extras_tests/onnx_tests/test_export_testcase.py"
++    "tests/pytorch_pfn_extras_tests/onnx_tests/test_lax.py"
++    "tests/pytorch_pfn_extras_tests/onnx_tests/test_load_model.py"
+     "tests/pytorch_pfn_extras_tests/onnx_tests/test_torchvision.py"
+     "tests/pytorch_pfn_extras_tests/onnx_tests/utils.py"
+-    "tests/pytorch_pfn_extras_tests/onnx_tests/test_lax.py"
+ 
+     # RuntimeError: No Op registered for Gradient with domain_version of 9
+     "tests/pytorch_pfn_extras_tests/onnx_tests/test_grad.py"
+-
+-    # Requires CUDA access which is not possible in the nix environment.
+-    "tests/pytorch_pfn_extras_tests/cuda_tests/test_allocator.py"
+-    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_batchnorm.py"
+-    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_conv.py"
+-    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_linear.py"
+-    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy.py"
+-    "tests/pytorch_pfn_extras_tests/profiler_tests/test_record.py"
+-    "tests/pytorch_pfn_extras_tests/runtime_tests/test_to.py"
+-    "tests/pytorch_pfn_extras_tests/handler_tests/test_handler.py"
+-    "tests/pytorch_pfn_extras_tests/test_reporter.py"
+-    "tests/pytorch_pfn_extras_tests/training_tests/test_trainer.py"
+-    "tests/pytorch_pfn_extras_tests/utils_tests/test_checkpoint.py"
+-    "tests/pytorch_pfn_extras_tests/utils_tests/test_comparer.py"
+-    "tests/pytorch_pfn_extras_tests/utils_tests/test_new_comparer.py"
+-  ] ++ lib.optionals (pythonAtLeast "3.11") [
+-    # Remove this when https://github.com/NixOS/nixpkgs/pull/259068 is merged
++  ] ++ lib.optionals (pythonAtLeast "3.12") [
++    # RuntimeError: Dynamo is not supported on Python 3.12+
+     "tests/pytorch_pfn_extras_tests/dynamo_tests/test_compile.py"
++    "tests/pytorch_pfn_extras_tests/test_ops/test_register.py"
++  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
++    # torch.distributed is not available on darwin
++    "tests/pytorch_pfn_extras_tests/training_tests/extensions_tests/test_sharded_snapshot.py"
++  ] ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    # RuntimeError: internal error
++    # convolution (e.g. F.conv3d) causes runtime error
++    "tests/pytorch_pfn_extras_tests/nn_tests/modules_tests/test_lazy_conv.py"
+   ];
+ 
+   meta = with lib; {

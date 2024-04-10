@@ -1,32 +1,52 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "Thatoo" <Thatoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: Fix check-by-name path
-Date: Wed, 10 Apr 2024 15:22:41 +0000
-Message-ID: <303141.patch.658206a8f78b@nixpkgs.nixlore.dev>
-In-Reply-To: <303141@nixpkgs.nixlore.dev>
-References: <303141@nixpkgs.nixlore.dev>
+Subject: Pulsar : could git-remote-https be broken?
+Date: Wed, 10 Apr 2024 15:23:00 +0000
+Message-ID: <303142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303141/commits/658206a8f78b2e7e6b949b61bfe39e43cfc015b1
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303142
+X-GitHub-Login: Thatoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was moved in https://github.com/NixOS/nixpkgs/pull/297901
----
- .github/CODEOWNERS | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+Install pulsar 109.0 on nixos stable
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 352212ba5100..1ea2bae9bd57 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -55,7 +55,7 @@
- /pkgs/pkgs-lib/formats/hocon                     @h7x4
- 
- # pkgs/by-name
--/pkgs/test/nixpkgs-check-by-name @infinisil
-+/pkgs/test/check-by-name @infinisil
- /pkgs/by-name/README.md @infinisil
- /pkgs/top-level/by-name-overlay.nix @infinisil
- /.github/workflows/check-by-name.yml @infinisil
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install pulsar 109.0 on nixos stable
+2. Connect to github
+3. Fetch
+4. error fatal : 'remote-https' seem to be a git command, but could not be executed. could git-remote-https be broken?
+
+### Expected behavior
+Be able to fetch pull and push
+
+
+### Notify maintainers
+@COLAMAroro 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.84, NixOS, 23.11 (Tapir), 23.11.20240406.e38d7cb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/303142

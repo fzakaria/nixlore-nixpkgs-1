@@ -1,19 +1,15 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "Peefy" <Peefy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaggle: 1.6.8 -> 1.6.11
-Date: Wed, 10 Apr 2024 07:39:02 +0000
-Message-ID: <302555.r1990994691@nixpkgs.nixlore.dev>
-In-Reply-To: <302555@nixpkgs.nixlore.dev>
-References: <302555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcl-cli: init at 0.8.5
+Date: Wed, 10 Apr 2024 07:53:24 +0000
+Message-ID: <302488.c2046794232@nixpkgs.nixlore.dev>
+In-Reply-To: <302488@nixpkgs.nixlore.dev>
+References: <302488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302555#pullrequestreview-1990994691
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302488#issuecomment-2046794232
+X-GitHub-Login: Peefy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: mbalatsko <mbalatsko@users.noreply.github.com>
+I have noticed that all the CI has been approved. Will it merge with the near future?

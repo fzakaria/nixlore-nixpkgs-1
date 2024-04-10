@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] quartus-prime-lite: misc. fixes and improvements
-Date: Wed, 10 Apr 2024 17:27:03 +0000
-Message-ID: <302931.merged.1712770023@nixpkgs.nixlore.dev>
-In-Reply-To: <302931@nixpkgs.nixlore.dev>
-References: <302931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] juce: 7.0.10 -> 7.0.11
+Date: Wed, 10 Apr 2024 17:31:10 +0000
+Message-ID: <302894.r1992314502@nixpkgs.nixlore.dev>
+In-Reply-To: <302894@nixpkgs.nixlore.dev>
+References: <302894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302931
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302894#pullrequestreview-1992314502
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0355aaa7d29f6e4c990a52c119766a09d3e4371c.
+Approved.
+
+lgtm, thanks
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

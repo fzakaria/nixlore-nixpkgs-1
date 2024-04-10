@@ -1,19 +1,22 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: include fonts from system
-Date: Wed, 10 Apr 2024 00:12:50 +0000
-Message-ID: <302862.c2046230738@nixpkgs.nixlore.dev>
-In-Reply-To: <302862@nixpkgs.nixlore.dev>
-References: <302862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deps: remove
+Date: Wed, 10 Apr 2024 00:14:45 +0000
+Message-ID: <302970.rc1558507471@nixpkgs.nixlore.dev>
+In-Reply-To: <302970.patch.b910c3146838@nixpkgs.nixlore.dev>
+References: <302970@nixpkgs.nixlore.dev> <302970.patch.b910c3146838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302862#issuecomment-2046230738
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302970#discussion_r1558507471
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested this PR. It evals and works for me. I have noto-fonts-cjk-* in system fonts and steam can correctly render Chinese characters now.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -151,6 +151,7 @@ mapAliases ({
+>    cadence = throw "cadence has been removed from nixpkgs, as it was archived upstream"; # Added 2023-10-28
+>    cask = emacs.pkgs.cask; # Added 2022-11-12
+>    canonicalize-jars-hook = stripJavaArchivesHook; # Added 2024-03-17
+> +  cargo-deps = throw "cargo-deps has been removed as the repository is deleted"; # Added 2024-04-09
 
-> It evals, but as I alluded to on the revert PR it turns out to not be a good solution. It just chooses a font at random without really respecting fontconfig.
-
-I think something is better than nothing though.
+Should we mention the [alternatives](https://crates.io/crates/cargo-deps#alternatives) in the readme?

@@ -1,17 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uboot: 2024.01 -> 2024.04
-Date: Wed, 10 Apr 2024 16:49:20 +0000
-Message-ID: <302138.c2048033494@nixpkgs.nixlore.dev>
-In-Reply-To: <302138@nixpkgs.nixlore.dev>
-References: <302138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: exclude patch of removed tests
+Date: Wed, 10 Apr 2024 16:52:07 +0000
+Message-ID: <302544.c2048038574@nixpkgs.nixlore.dev>
+In-Reply-To: <302544@nixpkgs.nixlore.dev>
+References: <302544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302138#issuecomment-2048033494
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302544#issuecomment-2048038574
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good reminder! I said I'd report back in the morning but then forgot about building it for other boards and testing 😅
-
-Still need to verify on my Orange Pi 5 and NanoPC-T6.
+@0xMiyu You might also find the PR tracker handy https://nixpk.gs/pr-tracker.html?pr=302544

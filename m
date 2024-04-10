@@ -1,39 +1,20 @@
-From: "Aditya" <adityayadav11082@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] _64gram: add nix-update-script
-Date: Wed, 10 Apr 2024 09:52:52 +0000
-Message-ID: <303071.patch.5deb1d364e08@nixpkgs.nixlore.dev>
-In-Reply-To: <303071@nixpkgs.nixlore.dev>
-References: <303071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] stats: 2.10.6 -> 2.10.7
+Date: Wed, 10 Apr 2024 09:58:42 +0000
+Message-ID: <303072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303071/commits/5deb1d364e08750871668322c4b39c4f7a750d21
-X-GitHub-Login: clot27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303072
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_6/_64gram/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #302962.
 
-diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index e8a28081c040..959a2ad5d17e 100644
---- a/pkgs/by-name/_6/_64gram/package.nix
-+++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , telegram-desktop
-+, nix-update-script
- }:
- 
- telegram-desktop.overrideAttrs (old: rec {
-@@ -17,6 +18,8 @@ telegram-desktop.overrideAttrs (old: rec {
-     hash = "sha256-QWHC1NAAKpH9zU7cplCW2rNYckY87bpU7MEZ1ytSi58=";
-   };
- 
-+  passthru.updateScript = nix-update-script {};
-+
-   meta = with lib; {
-     description = "An unofficial Telegram Desktop providing Windows 64bit build and extra features";
-     license = licenses.gpl3Only;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303072
+base-commit: b2cf36f43f9ef2ded5711b30b1f393ac423d8f72

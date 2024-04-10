@@ -1,20 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.11] python311Packages.notebook: 7.0.6 -> 7.0.8
-Date: Wed, 10 Apr 2024 20:18:02 +0000
-Message-ID: <303093.c2048367014@nixpkgs.nixlore.dev>
-In-Reply-To: <303093@nixpkgs.nixlore.dev>
-References: <303093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pylitterbot: 2023.4.9 -> 2023.4.11
+Date: Wed, 10 Apr 2024 20:18:17 +0000
+Message-ID: <303181.merged.1712780297@nixpkgs.nixlore.dev>
+In-Reply-To: <303181@nixpkgs.nixlore.dev>
+References: <303181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303093#issuecomment-2048367014
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303181
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please backport the 2 commits with `git cherry-pick -x ...` so the commit message contains the original commit hash (that's why the `Check cherry-picks` workflow is unhappy)? 
-
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes
-
-
-Also this has been flagged with the Security label and I'm not sure why. The changelog does not seem to mention a security issue https://github.com/jupyter/notebook/blob/v7.0.8/CHANGELOG.md and I cannot find something related to these versions in their [advisories](https://github.com/jupyter/notebook/security). Can you clarify? Thanks!
+Merged into home-assistant as 1611f089881a09f84ba1f210f62676a15cc7ce2a.

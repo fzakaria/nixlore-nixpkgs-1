@@ -1,15 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build anything from nixos-unstable if 'src' is a directory
-Date: Wed, 10 Apr 2024 07:46:04 +0000
-Message-ID: <302046.closed.1712735164@nixpkgs.nixlore.dev>
-In-Reply-To: <302046@nixpkgs.nixlore.dev>
-References: <302046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: refactor to use systemd LoadCredential, Switch to systemd.tmpfiles.settings
+Date: Wed, 10 Apr 2024 08:12:15 +0000
+Message-ID: <301771.rc1559033913@nixpkgs.nixlore.dev>
+In-Reply-To: <301771.rc1555539685@nixpkgs.nixlore.dev>
+References: <301771@nixpkgs.nixlore.dev> <301771.rc1555539685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302046
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301771#discussion_r1559033913
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -134,6 +134,17 @@ in
+>        description = lib.mdDoc "Whether all users can write to the consumption dir.";
+>      };
+>  
+> +    createDirs = mkOption {
+
+great, thanks for the feedback. I'll refactor the PR

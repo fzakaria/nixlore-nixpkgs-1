@@ -1,29 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mbalatsko" <mbalatsko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensordict: 0.3.1 -> 0.3.2
-Date: Wed, 10 Apr 2024 08:02:21 +0000
-Message-ID: <302951.c2046821526@nixpkgs.nixlore.dev>
-In-Reply-To: <302951@nixpkgs.nixlore.dev>
-References: <302951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.79 -> 1.34.81
+Date: Wed, 10 Apr 2024 08:04:43 +0000
+Message-ID: <303036.c2046828783@nixpkgs.nixlore.dev>
+In-Reply-To: <303036@nixpkgs.nixlore.dev>
+References: <303036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302951#issuecomment-2046821526
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303036#issuecomment-2046828783
+X-GitHub-Login: mbalatsko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 302951` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 303036` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages marked as broken and skipped:
+  6 packages failed to build:
 
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+- pacu
+- pacu.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.dsnap
+- python312Packages.dsnap.dist
 
-  2 packages built:
+  6 packages built:
 
-- python311Packages.tensordict
-- python311Packages.tensordict.dist
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

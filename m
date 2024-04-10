@@ -1,40 +1,39 @@
 From: "Aditya" <adityayadav11082@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] _64gram: 1.1.16 -> 1.1.17
-Date: Wed, 10 Apr 2024 09:52:51 +0000
-Message-ID: <303071.patch.85aed69b4754@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] _64gram: add nix-update-script
+Date: Wed, 10 Apr 2024 09:52:52 +0000
+Message-ID: <303071.patch.5deb1d364e08@nixpkgs.nixlore.dev>
 In-Reply-To: <303071@nixpkgs.nixlore.dev>
 References: <303071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303071/commits/85aed69b47548df827e7eb311147eb3e7ca1722c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303071/commits/5deb1d364e08750871668322c4b39c4f7a750d21
 X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/_6/_64gram/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/_6/_64gram/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
-index 58f6816bc027..e8a28081c040 100644
+index e8a28081c040..959a2ad5d17e 100644
 --- a/pkgs/by-name/_6/_64gram/package.nix
 +++ b/pkgs/by-name/_6/_64gram/package.nix
-@@ -6,7 +6,7 @@
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , telegram-desktop
++, nix-update-script
+ }:
  
  telegram-desktop.overrideAttrs (old: rec {
-   pname = "64gram";
--  version = "1.1.16";
-+  version = "1.1.17";
- 
-   src = fetchFromGitHub {
-     owner = "TDesktop-x64";
-@@ -14,7 +14,7 @@ telegram-desktop.overrideAttrs (old: rec {
-     rev = "v${version}";
- 
-     fetchSubmodules = true;
--    hash = "sha256-2IuNJleHtlkELcTHDwRT4pcDcDXSqM5YlLPGYiGT2TE=";
-+    hash = "sha256-QWHC1NAAKpH9zU7cplCW2rNYckY87bpU7MEZ1ytSi58=";
+@@ -17,6 +18,8 @@ telegram-desktop.overrideAttrs (old: rec {
+     hash = "sha256-QWHC1NAAKpH9zU7cplCW2rNYckY87bpU7MEZ1ytSi58=";
    };
  
++  passthru.updateScript = nix-update-script {};
++
    meta = with lib; {
+     description = "An unofficial Telegram Desktop providing Windows 64bit build and extra features";
+     license = licenses.gpl3Only;

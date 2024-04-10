@@ -1,53 +1,19 @@
-From: "nyadiia" <nyadiia@pm.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] solitaire-tui: init at 0-unstable-2023-04-20
-Date: Wed, 10 Apr 2024 21:32:32 +0000
-Message-ID: <303222.patch.8a54f2b13d12@nixpkgs.nixlore.dev>
-In-Reply-To: <303222@nixpkgs.nixlore.dev>
-References: <303222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mitogen: 0.3.6 -> 0.3.7
+Date: Wed, 10 Apr 2024 21:36:47 +0000
+Message-ID: <303216.r1992721137@nixpkgs.nixlore.dev>
+In-Reply-To: <303216@nixpkgs.nixlore.dev>
+References: <303216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303222/commits/8a54f2b13d12debb61a380873b958247085690a2
-X-GitHub-Login: nyadiia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303216#pullrequestreview-1992721137
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solitaire-tui/package.nix | 28 +++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/so/solitaire-tui/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/so/solitaire-tui/package.nix b/pkgs/by-name/so/solitaire-tui/package.nix
-new file mode 100644
-index 000000000000..feba37c1d929
---- /dev/null
-+++ b/pkgs/by-name/so/solitaire-tui/package.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+}:
-+
-+buildGoModule {
-+  pname = "solitaire-tui";
-+  version = "0-unstable-2023-04-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "brianstrauch";
-+    repo = "solitaire-tui";
-+    rev = "45fffc4b13dbf1056f25a01c612dd835ddab5501";
-+    hash = "sha256-xbqKtqFVvL+1x/SDoMEJ1LgnTy31LmZ/Je8K/bhP2bI=";
-+  };
-+
-+  vendorHash = "sha256-jFbxT0ekimBNjIHGgMmCUrwZTS3Sdop/MFQMVdBF/38=";
-+
-+  ldflags = [ "-s" "-w" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/brianstrauch/solitaire-tui";
-+    description = "Klondike solitaire for the terminal";
-+    mainProgram = "solitaire-tui";
-+    maintainers = with maintainers; [ nyadiia ];
-+    license = licenses.asl20;
-+  };
-+}
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

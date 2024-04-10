@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fantasy and Cursive fonts not included in fonts.enableDefaultPackages
-Date: Wed, 10 Apr 2024 08:18:33 +0000
-Message-ID: <302980.c2046872440@nixpkgs.nixlore.dev>
-In-Reply-To: <302980@nixpkgs.nixlore.dev>
-References: <302980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/davfs2: fix rfc42 conversion, make settings and extraConfig mutually exclusive, and other cleanup
+Date: Wed, 10 Apr 2024 08:19:06 +0000
+Message-ID: <302689.c2046875028@nixpkgs.nixlore.dev>
+In-Reply-To: <302689@nixpkgs.nixlore.dev>
+References: <302689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302980#issuecomment-2046872440
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302689#issuecomment-2046875028
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unsure what Microsoft contacts means but the ms-font is unfree for sure yeah.
-I don't they would be a good choice, I just made a quick fix with my current limited skillset
+@firecat53 would you be able to test this? I've verified that (at least with only specifying settings and not extraConfig) the config format follows the manual, and doesn't spit out warnings when building, but I'm not familiar with davfs.

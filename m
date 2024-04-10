@@ -1,20 +1,15 @@
-From: "imrying" <imrying@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dmd, dtools: 2.106.1 -> 2.108.0, refactor
-Date: Wed, 10 Apr 2024 07:47:41 +0000
-Message-ID: <287854.c2046777131@nixpkgs.nixlore.dev>
-In-Reply-To: <287854@nixpkgs.nixlore.dev>
-References: <287854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pablodraw: init at 3.3.13-beta
+Date: Wed, 10 Apr 2024 14:46:20 +0000
+Message-ID: <287984.merged.1712760380@nixpkgs.nixlore.dev>
+In-Reply-To: <287984@nixpkgs.nixlore.dev>
+References: <287984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287854#issuecomment-2046777131
-X-GitHub-Login: imrying
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287984
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- dmd
-- dtools
+Merged into master as d715ca173af6ebe2a0fdcfbed28d8e6bb823fad8.

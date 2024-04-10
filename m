@@ -1,27 +1,31 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blastem: init at 0.6.2-unstable-2024-03-31
-Date: Wed, 10 Apr 2024 12:24:24 +0000
-Message-ID: <301312.rc1559342682@nixpkgs.nixlore.dev>
-In-Reply-To: <301312.rc1559293116@nixpkgs.nixlore.dev>
-References: <301312@nixpkgs.nixlore.dev> <301312.rc1559293116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aircrack-ng: refactor
+Date: Wed, 10 Apr 2024 12:26:50 +0000
+Message-ID: <301105.rc1559345680@nixpkgs.nixlore.dev>
+In-Reply-To: <301105.rc1559330366@nixpkgs.nixlore.dev>
+References: <301105@nixpkgs.nixlore.dev> <301105.rc1559330366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301312#discussion_r1559342682
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301105#discussion_r1559345680
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blastem/package.nix b/pkgs/by-name/bl/blastem/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/tools/networking/aircrack-ng/default.nix b/pkgs/tools/networking/aircrack-ng/default.nix
+> @@ -1,34 +1,101 @@
 > [...]
-> +  # Luckily, menu.bin doesn't need to be present for the emulator to function
 > +
-> +  makeFlags = [ "HOST_ZLIB=1" ];
-> +
-> +  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL2}/include/SDL2";
-> +
-> +  installPhase = ''
-> +    runHook preBuild
+> +  meta = {
+> +    description = "WiFi security auditing tools suite";
+> +    homepage = "https://www.aircrack-ng.org/";
+> +    license = lib.licenses.gpl2Plus;
+> +    maintainers = with lib.maintainers; [ caralice ];
+> +    platforms = with lib.platforms; builtins.concatLists [ linux darwin cygwin netbsd openbsd freebsd illumos ];
+> +    changelog = "https://github.com/${src.owner}/${src.repo}/blob/${src.rev}/ChangeLog";
 
-Nice catch
+I'd rather have access to the changelog just by looking at the expression, not through a Nix evaluation.
+
+```suggestion
+    changelog = "https://github.com/aircrack-ng/aircrack-ng/blob/${src.rev}/ChangeLog";
+```

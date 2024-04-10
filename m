@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-oauth: install manpage
-Date: Wed, 10 Apr 2024 01:36:13 +0000
-Message-ID: <302922.merged.1712712973@nixpkgs.nixlore.dev>
-In-Reply-To: <302922@nixpkgs.nixlore.dev>
-References: <302922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: include fonts from system
+Date: Wed, 10 Apr 2024 01:36:32 +0000
+Message-ID: <302862.c2046302983@nixpkgs.nixlore.dev>
+In-Reply-To: <302862@nixpkgs.nixlore.dev>
+References: <302862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302922
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302862#issuecomment-2046302983
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2fc79dbeb70cdc461a7a1a9cef1baf630c9c781.
+> I think something is better than nothing though.
+
+I strongly disagree, I would simply document the `extraPkgs` arg instead of using something like this. Some fonts are unreadable if used by Steam, we cannot have Steam randomly just pick a font

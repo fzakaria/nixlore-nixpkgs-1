@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.survey: 5.2.4 -> 5.3.0
-Date: Wed, 10 Apr 2024 04:04:05 +0000
-Message-ID: <303013.patch.abc985ddf0df@nixpkgs.nixlore.dev>
-In-Reply-To: <303013@nixpkgs.nixlore.dev>
-References: <303013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana-loki,promtail: 2.9.6 -> 3.0.0
+Date: Wed, 10 Apr 2024 04:04:57 +0000
+Message-ID: <302709.rc1558810032@nixpkgs.nixlore.dev>
+In-Reply-To: <302709.patch.271fd55b7ecf@nixpkgs.nixlore.dev>
+References: <302709@nixpkgs.nixlore.dev> <302709.patch.271fd55b7ecf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303013/commits/abc985ddf0df656641e5e0e70bbe0de79d48ccef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302709#discussion_r1558810032
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/survey/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+> @@ -38,9 +40,15 @@ buildGoModule rec {
+>        --prefix LD_LIBRARY_PATH : "${lib.getLib systemd}/lib"
+>    '';
+>  
+> -  passthru.tests = { inherit (nixosTests) loki; };
+> +  passthru.tests = {
+> +    inherit (nixosTests) loki;
+> +    version = testers.testVersion {
+> +      command = "${grafana-loki}/bin/loki --version";
 
-diff --git a/pkgs/development/python-modules/survey/default.nix b/pkgs/development/python-modules/survey/default.nix
-index 10373a9ecfa3..9564195c9477 100644
---- a/pkgs/development/python-modules/survey/default.nix
-+++ b/pkgs/development/python-modules/survey/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "survey";
--  version = "5.2.4";
-+  version = "5.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Hr7sYn6V2iw4r3P8mXhYVyUD8JpU2zGq4nG6hHM7gxU=";
-+    hash = "sha256-jMTtsrEdt3NPy8NfeNPX4YNwjH2gaQfO89Iag/MBS+A=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+      command = "loki --version";
+```
+
+Does this work?

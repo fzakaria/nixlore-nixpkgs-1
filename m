@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "chessai" <chessai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.b2sdk: 1.33.0 -> 2.0.0
-Date: Wed, 10 Apr 2024 13:35:40 +0000
-Message-ID: <302001.closed.1712756140@nixpkgs.nixlore.dev>
-In-Reply-To: <302001@nixpkgs.nixlore.dev>
-References: <302001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdjson: 3.8.0 -> 3.9.1
+Date: Wed, 10 Apr 2024 13:51:47 +0000
+Message-ID: <301761.r1991762715@nixpkgs.nixlore.dev>
+In-Reply-To: <301761@nixpkgs.nixlore.dev>
+References: <301761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302001
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301761#pullrequestreview-1991762715
+X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: chessai <chessai@users.noreply.github.com>

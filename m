@@ -1,50 +1,87 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fyne: init at 2.5.0
-Date: Wed, 10 Apr 2024 03:58:21 +0000
-Message-ID: <303010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fyne: init at 2.5.0
+Date: Wed, 10 Apr 2024 03:58:22 +0000
+Message-ID: <303010.patch.87798077cfdc@nixpkgs.nixlore.dev>
+In-Reply-To: <303010@nixpkgs.nixlore.dev>
+References: <303010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303010/commits/87798077cfdc6a8d139fd14d3f4031c49cfe4644
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Fyne](https://fyne.io/) is a GUI toolkit for building cross-platform applications in Go.
-
-## Things done
-
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fy/fyne/package.nix | 62 ++++++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/fy/fyne/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303010
-base-commit: ff7af032a0ac4c718312111d842b6b5cb00965fd
+diff --git a/pkgs/by-name/fy/fyne/package.nix b/pkgs/by-name/fy/fyne/package.nix
+new file mode 100644
+index 000000000000..76ea63dead12
+--- /dev/null
++++ b/pkgs/by-name/fy/fyne/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++
++  libGL,
++  libX11,
++  libXcursor,
++  libXinerama,
++  libXi,
++  libXrandr,
++  libXxf86vm,
++  pkg-config,
++  stdenv,
++  darwin,
++}:
++
++buildGoModule rec {
++  pname = "fyne";
++  version = "2.5.0";
++
++  src = fetchFromGitHub {
++    owner = "fyne-io";
++    repo = "fyne";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-DUXCaPFMb6f7ROI8DC2RVCX12xf5F9MEtBJyi8CuoE4=";
++  };
++
++  vendorHash = "sha256-Mz+p2kpPtqFb/wDkwOdIUQ2fCvzWqTH49YRjWmSlF4M=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs =
++    [
++      libGL
++      libX11
++      libXcursor
++      libXinerama
++      libXi
++      libXrandr
++      libXxf86vm
++    ]
++    ++ (lib.optionals stdenv.isDarwin (
++      with darwin.apple_sdk_11_0.frameworks;
++      [
++        Carbon
++        Cocoa
++        Kernel
++        UserNotifications
++      ]
++    ));
++
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://fyne.io";
++    description = "Cross platform GUI toolkit in Go";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ greg ];
++    mainProgram = "fyne";
++  };
++}

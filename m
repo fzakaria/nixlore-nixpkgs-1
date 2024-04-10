@@ -1,53 +1,34 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/hyprland: add the correct user profile bin directory to systemd PATH
-Date: Wed, 10 Apr 2024 18:34:04 +0000
-Message-ID: <303174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/hyprland: systemd.setPath - fix user profile bin directory
+Date: Wed, 10 Apr 2024 18:34:05 +0000
+Message-ID: <303174.patch.1198dc84f858@nixpkgs.nixlore.dev>
+In-Reply-To: <303174@nixpkgs.nixlore.dev>
+References: <303174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303174/commits/1198dc84f8584a37e4146919d24016ceaf3f4dd8
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Minor bug fix patch on #298896.
-`%u` [modifier](https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html#Specifiers) can be used to get the username in systemd config.
-$USER environment variable expansion does not work without manually importing $USER into the systemd environment.
-Should fix opening links in apps installed via home manager/user profile.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Pinging maintainer for review: @fufexan
-
+%u modifier can be used to get the username in systemd config
+$USER var expansion does not work without manually importing $USER
+Should fix opening links in home manager/user profile programs
 ---
+ nixos/modules/programs/wayland/hyprland.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303174
-base-commit: 9306e3cc87e0bcf686ededc6060add6d3245cca2
+diff --git a/nixos/modules/programs/wayland/hyprland.nix b/nixos/modules/programs/wayland/hyprland.nix
+index ccc701c547c0..5891ff25e437 100644
+--- a/nixos/modules/programs/wayland/hyprland.nix
++++ b/nixos/modules/programs/wayland/hyprland.nix
+@@ -76,7 +76,7 @@ in
+ 
+     systemd = mkIf cfg.systemd.setPath.enable {
+       user.extraConfig = ''
+-        DefaultEnvironment="PATH=$PATH:/run/current-system/sw/bin:/etc/profiles/per-user/$USER/bin:/run/wrappers/bin"
++        DefaultEnvironment="PATH=$PATH:/run/current-system/sw/bin:/etc/profiles/per-user/%u/bin:/run/wrappers/bin"
+       '';
+     };
+   };

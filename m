@@ -1,60 +1,49 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "kanielrkirby" <kanielrkirby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ffmpeg: add MPEG-5 EVC en/decoding
-Date: Wed, 10 Apr 2024 17:45:34 +0000
-Message-ID: <303165.patch.08d90fa65eff@nixpkgs.nixlore.dev>
-In-Reply-To: <303165@nixpkgs.nixlore.dev>
-References: <303165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goread: init at 1.6.4
+Date: Wed, 10 Apr 2024 17:48:20 +0000
+Message-ID: <303166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303165/commits/08d90fa65effbc09446b1d26ef4b7d4570582bb1
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303166
+X-GitHub-Login: kanielrkirby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 2be86d5cb85a..c5c0a3895c4d 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -112,6 +112,8 @@
- , withXcbShape ? withFullDeps # X11 grabbing shape rendering
- , withXcbShm ? withFullDeps # X11 grabbing shm communication
- , withXcbxfixes ? withFullDeps # X11 grabbing mouse rendering
-+, withXevd ? withFullDeps && lib.versionAtLeast version "7" && stdenv.hostPlatform.isx86 # MPEG-5 EVC decoding
-+, withXeve ? withFullDeps && lib.versionAtLeast version "7" && stdenv.hostPlatform.isx86 # MPEG-5 EVC encoding
- , withXlib ? withFullDeps # Xlib support
- , withXml2 ? withFullDeps # libxml2 support, for IMF and DASH demuxers
- , withXvid ? withHeadlessDeps && withGPL # Xvid encoder, native encoder exists
-@@ -279,6 +281,8 @@
- , x264
- , x265
- , xavs
-+, xevd
-+, xeve
- , xvidcore
- , xz
- , zeromq4
-@@ -587,6 +591,10 @@ stdenv.mkDerivation (finalAttrs: {
-     (enableFeature withXcbShape "libxcb-shape")
-     (enableFeature withXcbShm "libxcb-shm")
-     (enableFeature withXcbxfixes "libxcb-xfixes")
-+  ] ++ optionals (versionAtLeast version "7")  [
-+    (enableFeature withXevd "libxevd")
-+    (enableFeature withXeve "libxeve")
-+  ] ++ [
-     (enableFeature withXlib "xlib")
-     (enableFeature withXml2 "libxml2")
-     (enableFeature withXvid "libxvid")
-@@ -696,6 +704,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optionals withX265 [ x265 ]
-   ++ optionals withXavs [ xavs ]
-   ++ optionals withXcb [ libxcb ]
-+  ++ optionals withXevd [ xevd ]
-+  ++ optionals withXeve [ xeve ]
-   ++ optionals withXlib [ libX11 libXv libXext ]
-   ++ optionals withXml2 [ libxml2 ]
-   ++ optionals withXvid [ xvidcore ]
+Added `goread` package.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303166
+base-commit: ddcd5f27629170e0f2d408a52ed6e90727f74de1

@@ -1,80 +1,51 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] python312Packages.azure-mgmt-apimanagement: 4.0.0 -> 4.0.1
-Date: Wed, 10 Apr 2024 08:31:09 +0000
-Message-ID: <303052.c2046901753@nixpkgs.nixlore.dev>
-In-Reply-To: <303052@nixpkgs.nixlore.dev>
-References: <303052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.goodwe: 0.3.1 -> 0.3.2
+Date: Wed, 10 Apr 2024 08:31:50 +0000
+Message-ID: <303054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303052#issuecomment-2046901753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303054
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/marcelblijleven/goodwe/compare/refs/tags/v0.3.1...v0.3.2
 
-  62 packages built:
+Changelog: https://github.com/marcelblijleven/goodwe/releases/tag/v0.3.2
 
-- azure-cli
-- azure-cli.dist
-- python311Packages.azure-mgmt-apimanagement
-- python311Packages.azure-mgmt-apimanagement.dist
-- python311Packages.azure-mgmt-appconfiguration
-- python311Packages.azure-mgmt-appconfiguration.dist
-- python311Packages.azure-mgmt-botservice
-- python311Packages.azure-mgmt-botservice.dist
-- python311Packages.azure-mgmt-databoxedge
-- python311Packages.azure-mgmt-databoxedge.dist
-- python311Packages.azure-mgmt-deploymentmanager
-- python311Packages.azure-mgmt-deploymentmanager.dist
-- python311Packages.azure-mgmt-extendedlocation
-- python311Packages.azure-mgmt-extendedlocation.dist
-- python311Packages.azure-mgmt-hdinsight
-- python311Packages.azure-mgmt-hdinsight.dist
-- python311Packages.azure-mgmt-kusto
-- python311Packages.azure-mgmt-kusto.dist
-- python311Packages.azure-mgmt-managedservices
-- python311Packages.azure-mgmt-managedservices.dist
-- python311Packages.azure-mgmt-sqlvirtualmachine
-- python311Packages.azure-mgmt-sqlvirtualmachine.dist
-- python311Packages.azure-mgmt-synapse
-- python311Packages.azure-mgmt-synapse.dist
-- python311Packages.azure-multiapi-storage
-- python311Packages.azure-multiapi-storage.dist
-- python311Packages.azure-synapse-accesscontrol
-- python311Packages.azure-synapse-accesscontrol.dist
-- python311Packages.azure-synapse-managedprivateendpoints
-- python311Packages.azure-synapse-managedprivateendpoints.dist
-- python311Packages.azure-synapse-spark
-- python311Packages.azure-synapse-spark.dist
-- python312Packages.azure-mgmt-apimanagement
-- python312Packages.azure-mgmt-apimanagement.dist
-- python312Packages.azure-mgmt-appconfiguration
-- python312Packages.azure-mgmt-appconfiguration.dist
-- python312Packages.azure-mgmt-botservice
-- python312Packages.azure-mgmt-botservice.dist
-- python312Packages.azure-mgmt-databoxedge
-- python312Packages.azure-mgmt-databoxedge.dist
-- python312Packages.azure-mgmt-deploymentmanager
-- python312Packages.azure-mgmt-deploymentmanager.dist
-- python312Packages.azure-mgmt-extendedlocation
-- python312Packages.azure-mgmt-extendedlocation.dist
-- python312Packages.azure-mgmt-hdinsight
-- python312Packages.azure-mgmt-hdinsight.dist
-- python312Packages.azure-mgmt-kusto
-- python312Packages.azure-mgmt-kusto.dist
-- python312Packages.azure-mgmt-managedservices
-- python312Packages.azure-mgmt-managedservices.dist
-- python312Packages.azure-mgmt-sqlvirtualmachine
-- python312Packages.azure-mgmt-sqlvirtualmachine.dist
-- python312Packages.azure-mgmt-synapse
-- python312Packages.azure-mgmt-synapse.dist
-- python312Packages.azure-multiapi-storage
-- python312Packages.azure-multiapi-storage.dist
-- python312Packages.azure-synapse-accesscontrol
-- python312Packages.azure-synapse-accesscontrol.dist
-- python312Packages.azure-synapse-managedprivateendpoints
-- python312Packages.azure-synapse-managedprivateendpoints.dist
-- python312Packages.azure-synapse-spark
-- python312Packages.azure-synapse-spark.dist
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303054
+base-commit: 7f13fd4e7960fe2cefaba1048ea1885014311635

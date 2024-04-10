@@ -1,42 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jenkins: 2.440.1 -> 2.440.2
-Date: Wed, 10 Apr 2024 19:00:02 +0000
-Message-ID: <303180.patch.c9db17210bfe@nixpkgs.nixlore.dev>
-In-Reply-To: <303180@nixpkgs.nixlore.dev>
-References: <303180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sddm: allow disabling the rest of X11
+Date: Wed, 10 Apr 2024 19:01:12 +0000
+Message-ID: <303114.rc1559928415@nixpkgs.nixlore.dev>
+In-Reply-To: <303114.patch.ab0b45a3a027@nixpkgs.nixlore.dev>
+References: <303114@nixpkgs.nixlore.dev> <303114.patch.ab0b45a3a027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303180/commits/c9db17210bfeeaaea5fc0096c2a6c793e42672bf
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303114#discussion_r1559928415
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Include the fix for CVE-2024-22201, see
-https://www.jenkins.io/security/advisory/2024-03-20/
+> diff --git a/nixos/modules/services/display-managers/sddm.nix b/nixos/modules/services/display-managers/sddm.nix
+> @@ -66,7 +66,7 @@ let
+>        HideShells = "/run/current-system/sw/bin/nologin";
+>      };
+>  
+> -    X11 = {
+> +    X11 = optionalAttrs config.services.xserver.enable {
 
-Changes:
-https://www.jenkins.io/changelog-stable/#v2.440.2
-(cherry picked from commit 2fd0f31cf8d99c6f6ae0427a9fcf093a20cd5a6f)
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```suggestion
+    X11 = optionalAttrs xcfg.enable {
+```
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index c0a238314e0f..ad09bf18ca68 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jenkins";
--  version = "2.440.1";
-+  version = "2.440.2";
- 
-   src = fetchurl {
-     url = "https://get.jenkins.io/war-stable/${version}/jenkins.war";
--    hash = "sha256-Ck3uMnaGcyl0W8nSU9rYVl+rALTC8G4aItSS1tRkSV0=";
-+    hash = "sha256-gSZijp4vjuL4B9SJ7ApuN/yfXWuoT6jzcY5/PionMS4=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+I had this change in my testing branch but probably forgot to carry it over to the PR.

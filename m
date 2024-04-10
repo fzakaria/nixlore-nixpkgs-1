@@ -1,27 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fyne: init at 2.5.0
-Date: Wed, 10 Apr 2024 15:12:29 +0000
-Message-ID: <303010.rc1559633319@nixpkgs.nixlore.dev>
-In-Reply-To: <303010.rc1559199483@nixpkgs.nixlore.dev>
-References: <303010@nixpkgs.nixlore.dev> <303010.rc1559199483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.moto: 5.0.3 -> 5.0.5; python311Packages.py-partiql-parser: 0.5.1 -> 0.5.4
+Date: Wed, 10 Apr 2024 15:13:24 +0000
+Message-ID: <302806.merged.1712762004@nixpkgs.nixlore.dev>
+In-Reply-To: <302806@nixpkgs.nixlore.dev>
+References: <302806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303010#discussion_r1559633319
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302806
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fy/fyne/package.nix b/pkgs/by-name/fy/fyne/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +  checkInputs = [
-> +    dbus
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  preCheck = ''
-> +    OLD_DIR=$PWD
-
-OLD_GOPATH was unnecessary, but OLD_DIR is needed to get tests to succeed.
+Merged into staging as db0c83a8ef3c78f8518af5c68ce6eb23d9c9977f.

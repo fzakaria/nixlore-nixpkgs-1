@@ -1,30 +1,49 @@
 From: "Ziqi-Yang" <Ziqi-Yang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wechat-uos: init at 1.0.0.238
-Date: Tue, 09 Apr 2024 14:34:12 +0000
-Message-ID: <293730.c2045338043@nixpkgs.nixlore.dev>
+Date: Wed, 10 Apr 2024 09:18:58 +0000
+Message-ID: <293730.c2046995257@nixpkgs.nixlore.dev>
 In-Reply-To: <293730@nixpkgs.nixlore.dev>
 References: <293730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293730#issuecomment-2045338043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293730#issuecomment-2046995257
 X-GitHub-Login: Ziqi-Yang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot manage to get fcitx5 work.  My WM is `Hyprland` (v0.37.1).
-I have these environment variable settings in Hyprland configuration: 
+Hyprland / Wayland 
+
+After some testing, I find environment variable `QT_IM_MODULES`（note the tailing `S`. The variable is introduced in qt 6.7）should be set to  `wayland`。A recommend setting is `QT_IM_MODULES="wayland;fcitx;ibus"`。[reference](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#QT_IM_MODULE). 
+The source of error: (It may be reported by fcitx5).
+![satty-2024-04-10_16-58-26](https://github.com/NixOS/nixpkgs/assets/87977742/6118d52b-fa88-407f-9ff9-e4d332efdddc)
+
+
+Besides, IDW why Wechat will call `lsblk` @pokon548  . Here is the command log when I open wechat-uos using command line:
 ```
-        "GDK_BACKEND,wayland,x11"
-        "QT_QPA_PLATFORM,wayland;xcb"
-        "SDL_VIDEODRIVER,wayland"
-        "CLUTTER_BACKEND,wayland"
+❯ env QT_IM_MODULES="wayland" wechat-uos
+libpng warning: iCCP: known incorrect sRGB profile
+
+(WeChatAppEx:339617): Gtk-WARNING **: 17:05:56.222: Could not load a pixbuf from icon theme.
+This may indicate that pixbuf loaders or the mime database could not be found.
+sh: line 1: /usr/bin/lsblk: No such file or directory
+sh: line 1: /usr/bin/lsblk: No such file or directory
 ```
-IME related environment variable is set by home manager's fcitx5 settings, which can be found [here](https://github.com/nix-community/home-manager/blob/40a99619da804a78a0b166e5c6911108c059c3a8/modules/i18n/input-method/fcitx5.nix#L27-L34) 
-```
-  i18n.inputMethod = {
-    enabled = "fcitx5";
-    fcitx5.addons = with pkgs; [ fcitx5-rime fcitx5-chinese-addons];
-  };
-```
-Neither rime nor default chinese-addons works.
+
+---
+
+Edit0:
+After extensive testing, I find the problem has no business with `QT_IM_MODULES` environment variable. It is only related to `QT_IM_MODULE` environment variable (must set it to `fcitx`, which home-manager do it for you already). The problem is that only when I launch wechat-uos from console or from wofi/rofi-wayland which is also launched from console can wechat-uos works properly
+
+--- 
+
+Edit 1:
+with environment variable(`home.sessionVariables`) `QT_IM_MODULE=fcitx`
+hyprland shortcut key -> kitty/alacritty -> wechat-uos: can work properly
+hyprland shortcut key -> rofi-wayland +drun -> wechat-uos: cannot
+hyprland shortcut key -> rofi-wayland +run -> wechat-uos: cannot 
+hyprland shortcut key -> rofi-wayland +drun -> kitty/alacritty -> wechat-uos: can
+hyprland shortcut key -> kitty/alacritty -> rofi-wayland +run -> wechat-uos: can 
+hyprland shortcut key -> kitty/alacritty -> rofi-wayland +run -> rofi-wayland +drun -> wechat-uos: can
+
+current solution: open a terminal -> rofi-wayland +drun -> wechat-uos -> close terminal

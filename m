@@ -1,53 +1,88 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ffmpeg_7: add support for MPEG-5 EVC en/decoding
-Date: Wed, 10 Apr 2024 17:45:31 +0000
-Message-ID: <303165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xevd: init at 0.4.1
+Date: Wed, 10 Apr 2024 17:45:32 +0000
+Message-ID: <303165.patch.1307c7f27eb8@nixpkgs.nixlore.dev>
+In-Reply-To: <303165@nixpkgs.nixlore.dev>
+References: <303165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303165/commits/1307c7f27eb88095323c3f246b51a3fdbd9dfcde
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Support for MPEG-5/EVC encoding and decoding was added in version 7
-
-Samples for testing: http://fate-suite.ffmpeg.org/evc/
-did a round trip with mpeg4
-
-xevd is unstable due to latest version having compile errors.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xe/xevd/package.nix | 63 ++++++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/xe/xevd/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303165
-base-commit: f59f29659e1db1130f87936ef9f2a11a71b3a99c
+diff --git a/pkgs/by-name/xe/xevd/package.nix b/pkgs/by-name/xe/xevd/package.nix
+new file mode 100644
+index 000000000000..8cf6d20fbfe8
+--- /dev/null
++++ b/pkgs/by-name/xe/xevd/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  fetchFromGitHub,
++  fetchpatch2,
++  stdenv,
++  gitUpdater,
++  cmake,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xevd";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "mpeg5";
++    repo = "xevd";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-+qC/BnP8o/kfl5ax+g1PohvXIJBL2gin/QZ9Gkvi0WU=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      name = "fix dangling pointer error";
++      url = "https://github.com/mpeg5/xevd/commit/13b86a74e26df979dd1cc3a1cb19bf1ac828e197.patch";
++      sha256 = "sha256-CeSfhN78ldooyZ9H4F2ex9wTBFXuNZdBcnLdk7GqDXI=";
++    })
++    (fetchpatch2 {
++      name = "fix invalid comparison of c_buf in write_y4m_header ";
++      url = "https://github.com/mpeg5/xevd/commit/e4ae0c567a6ec5e10c9f5ed44c61e4e3b6816c16.patch";
++      sha256 = "sha256-9bG6hyIV/AZ0mRbd3Fc/c137Xm1i6NJ1IfuGadG0vUU=";
++    })
++  ];
++
++  postPatch = ''
++    echo v$version > version.txt
++  '';
++
++  nativeBuildInputs = [ cmake ];
++
++  postInstall = ''
++    ln $dev/include/xevd/* $dev/include/
++  '';
++
++  env.NIX_CFLAGS_COMPILE = toString [ "-lm" ];
++
++  outputs = [
++    "out"
++    "lib"
++    "dev"
++  ];
++
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
++  meta = {
++    homepage = "https://github.com/mpeg5/xevd";
++    description = "eXtra-fast Essential Video Decoder, MPEG-5 EVC";
++    license = lib.licenses.bsd3;
++    mainProgram = "xevd_app";
++    maintainers = with lib.maintainers; [ jopejoe1 ];
++    platforms = lib.platforms.all;
++    broken = !stdenv.hostPlatform.isx86;
++  };
++})

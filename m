@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl: 8.6.0 -> 8.7.1
-Date: Wed, 10 Apr 2024 06:07:22 +0000
-Message-ID: <299580.merged.1712729242@nixpkgs.nixlore.dev>
-In-Reply-To: <299580@nixpkgs.nixlore.dev>
-References: <299580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] linuxPackages.v4l2loopback: unstable-2023-11-23 -> 0.12.7-unstable-2024-02-12
+Date: Wed, 10 Apr 2024 08:15:51 +0000
+Message-ID: <299868.r1991067131@nixpkgs.nixlore.dev>
+In-Reply-To: <299868@nixpkgs.nixlore.dev>
+References: <299868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299580
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299868#pullrequestreview-1991067131
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d68f826302d7e4947b872c8e7ed2110b08c801a8.
+Approved.
+
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>

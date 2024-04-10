@@ -1,98 +1,50 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fernglas: init at 0.2.1
-Date: Tue, 09 Apr 2024 23:57:51 +0000
-Message-ID: <302971.patch.4c71865b51e7@nixpkgs.nixlore.dev>
-In-Reply-To: <302971@nixpkgs.nixlore.dev>
-References: <302971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python312Packages.systembridgeconnector: 4.0.4 -> 4.1.2
+Date: Wed, 10 Apr 2024 00:00:41 +0000
+Message-ID: <302972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302971/commits/4c71865b51e70191b5f990857aba7b470b32ff72
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302972
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9a37884b41e989c8f125c4588f306e677cb8e33)
----
- pkgs/by-name/fe/fernglas/package.nix | 72 ++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/fe/fernglas/package.nix
+## Description of changes
+Diff: https://github.com/timmo001/system-bridge-connector/compare/refs/tags/4.0.4...4.1.2
 
-diff --git a/pkgs/by-name/fe/fernglas/package.nix b/pkgs/by-name/fe/fernglas/package.nix
-new file mode 100644
-index 000000000000..3de973612857
---- /dev/null
-+++ b/pkgs/by-name/fe/fernglas/package.nix
-@@ -0,0 +1,72 @@
-+{ lib
-+, stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, fetchYarnDeps
-+, prefetch-yarn-deps
-+, python3
-+, jq
-+, yarn
-+, nodejs-slim
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "fernglas";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "wobcom";
-+    repo = "fernglas";
-+    rev = "fernglas-${version}";
-+    hash = "sha256-0wj5AS8RLVr+S/QWWxCsMvmVjmXUWGfR9kPaZimJEss=";
-+  };
-+
-+  nativeBuildInputs = [ yarn nodejs-slim prefetch-yarn-deps python3 jq ];
-+
-+  nlnog_communities = fetchFromGitHub {
-+    owner = "NLNOG";
-+    repo = "lg.ring.nlnog.net";
-+    rev = "20f9a9f3da8b1bc9d7046e88c62df4b41b4efb99";
-+    hash = "sha256-FlbOBX/+/LLmoqMJLvu59XuHYmiohIhDc1VjkZu4Wzo=";
-+  };
-+
-+  cargoHash = "sha256-ls9HvwtbpOwzQbi/+9IbgXurZp0LjQKGZcDuLZlX+Vk=";
-+
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = src + "/frontend/yarn.lock";
-+    hash = "sha256-/ubCAs4C5nG8xNC77jTH+cJVNgddSxqGGPEVLDH/Cdo=";
-+  };
-+
-+  cargoBuildFlags = lib.optionals (stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isStatic) [
-+    "--features" "mimalloc"
-+  ] ++ [
-+    "--features" "embed-static"
-+  ];
-+
-+  preBuild = ''
-+    python3 contrib/print_communities.py $nlnog_communities/communities | jq . > src/communities.json
-+
-+    pushd frontend
-+
-+    export HOME=$TMPDIR
-+    yarn config --offline set yarn-offline-mirror $offlineCache
-+    fixup-yarn-lock yarn.lock
-+    yarn install --offline --frozen-lockfile --ignore-scripts --no-progress --non-interactive
-+    patchShebangs node_modules/
-+
-+    FERNGLAS_VERSION=${version} FERNGLAS_COMMIT=${src.rev} node_modules/.bin/webpack
-+    cp -r dist/ ../static
-+
-+    popd
-+  '';
-+
-+  meta = with lib; {
-+    description = "Looking glass for your network using BGP and BMP as data source";
-+    homepage = "https://wobcom.github.io/fernglas/";
-+    changelog = "https://github.com/wobcom/fernglas/releases/tag/fernglas-${version}";
-+    license = licenses.eupl12;
-+    platforms = platforms.linux;
-+    maintainers = teams.wdz.members;
-+    mainProgram = "fernglas";
-+  };
-+}
+Changelog: https://github.com/timmo001/system-bridge-connector/releases/tag/4.1.2
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/302972
+base-commit: 8be07263797a4276e4f21230510b0131c29b02b5

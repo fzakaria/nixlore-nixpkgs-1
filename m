@@ -1,40 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.sqlmap: 1.8.3 -> 1.8.4
-Date: Wed, 10 Apr 2024 22:42:57 +0000
-Message-ID: <303234.patch.ecde7fd7f4b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.sqlmap: refactor
+Date: Wed, 10 Apr 2024 22:42:58 +0000
+Message-ID: <303234.patch.13c669b3d813@nixpkgs.nixlore.dev>
 In-Reply-To: <303234@nixpkgs.nixlore.dev>
 References: <303234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303234/commits/ecde7fd7f4b0ad8f65463cdfae09b2506b478387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303234/commits/13c669b3d813a004b5f8c90e4fa4f25c25b67810
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sqlmapproject/sqlmap/releases/tag/1.8.4
 ---
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sqlmap/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index 0bb9375ebe44..c151aabdb814 100644
+index c151aabdb814..0f89aef9138d 100644
 --- a/pkgs/development/python-modules/sqlmap/default.nix
 +++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -8,14 +8,14 @@
+@@ -4,12 +4,13 @@
+ , fetchPypi
+ , file
+ , pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
    pname = "sqlmap";
--  version = "1.8.3";
-+  version = "1.8.4";
-   format = "setuptools";
+   version = "1.8.4";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-X3xz2ucuxr48q9gS9K19Zd7gYkRCpU+XLWMSrwiQMIo=";
-+    hash = "sha256-zTFdGDzvPlNebsepPxXn2++22YANlDu82yprs7eHfac=";
-   };
+@@ -27,6 +28,10 @@ buildPythonPackage rec {
+     echo 'LAST_UPDATE_NAGGING_DAYS = float("inf")' >> sqlmap/lib/core/settings.py
+   '';
  
-   postPatch = ''
++  build-system = [
++    setuptools
++  ];
++
+   # No tests in archive
+   doCheck = false;
+ 
+@@ -36,10 +41,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Automatic SQL injection and database takeover tool";
+-    mainProgram = "sqlmap";
+     homepage = "https://sqlmap.org";
+     changelog = "https://github.com/sqlmapproject/sqlmap/releases/tag/${version}";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ bennofs ];
++    mainProgram = "sqlmap";
+   };
+ }

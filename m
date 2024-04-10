@@ -1,27 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tpm2-pytss: fix cross-compilation
-Date: Wed, 10 Apr 2024 17:06:20 +0000
-Message-ID: <303009.rc1559811002@nixpkgs.nixlore.dev>
-In-Reply-To: <303009.rc1559785918@nixpkgs.nixlore.dev>
-References: <303009@nixpkgs.nixlore.dev> <303009.rc1559785918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steampipe: 0.22.1 -> 0.22.2
+Date: Wed, 10 Apr 2024 17:14:11 +0000
+Message-ID: <302967.c2048082631@nixpkgs.nixlore.dev>
+In-Reply-To: <302967@nixpkgs.nixlore.dev>
+References: <302967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303009#discussion_r1559811002
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302967#issuecomment-2048082631
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
-> @@ -32,10 +36,22 @@ buildPythonPackage rec {
-> [...]
-> +    # pytss will regenerate files from headers of tpm2-tss.
-> +    # Those headers are fed through a compiler via pycparser. pycparser expects `cpp`
-> +    # to be in the path.
-> +    # This is put in the path via stdenv when not cross-compiling, but this is absent
-> +    # when cross-compiling is turned on.
-> +    # This patch changes the call to pycparser.preprocess_file to provide the name
-> +    # of the cross-compiling cpp
-> +    ./cross.patch
-
-thanks!
+https://github.com/turbot/steampipe/compare/v0.22.1...v0.22.2

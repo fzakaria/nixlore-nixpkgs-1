@@ -1,54 +1,75 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tg-archive: init at 1.1.3
-Date: Wed, 10 Apr 2024 14:02:33 +0000
-Message-ID: <303121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tg-archive: init at 1.1.3
+Date: Wed, 10 Apr 2024 14:02:34 +0000
+Message-ID: <303121.patch.aa4afc89317e@nixpkgs.nixlore.dev>
+In-Reply-To: <303121@nixpkgs.nixlore.dev>
+References: <303121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303121/commits/aa4afc89317e684899b96068bdf74c59961083c7
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This introduces a package for [tg-archive], a tool for exporting Telegram group
-chats into static websites like mailing list archives.
-
-[tg-archive]: https://github.com/knadh/tg-archive
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ pkgs/by-name/tg/tg-archive/package.nix | 50 ++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/tg/tg-archive/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303121
-base-commit: 4c0171822671f5f87761852c1ce591a8c7e36a8b
+diff --git a/pkgs/by-name/tg/tg-archive/package.nix b/pkgs/by-name/tg/tg-archive/package.nix
+new file mode 100644
+index 000000000000..7fd336ecedec
+--- /dev/null
++++ b/pkgs/by-name/tg/tg-archive/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++let
++  pname = "tg-archive";
++  version = "1.1.3";
++
++in python3.pkgs.buildPythonApplication {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "knadh";
++    repo = "tg-archive";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-mcobB/z+e4LzEbqELWlUzhbdV5RIM2iImeg9JdVQQZc=";
++  };
++
++  pyproject = true;
++  pythonRelaxDeps = true;
++
++  nativeBuildInputs = with python3.pkgs; [
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    setuptools
++    telethon
++    jinja2
++    pyyaml
++    cryptg
++    pillow
++    feedgen
++    python-magic
++    pytz
++  ];
++
++  pythonImportsCheck = [
++    "tgarchive"
++  ];
++
++  meta = {
++    description = "A tool for exporting Telegram group chats into static websites like mailing list archives";
++    homepage = "https://github.com/knadh/tg-archive";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ pacien ];
++    mainProgram = "tg-archive";
++  };
++}

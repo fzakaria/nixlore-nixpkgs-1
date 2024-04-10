@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.xmlschema: 3.0.2 -> 3.2.0
-Date: Wed, 10 Apr 2024 08:33:46 +0000
-Message-ID: <302374.merged.1712738026@nixpkgs.nixlore.dev>
-In-Reply-To: <302374@nixpkgs.nixlore.dev>
-References: <302374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
+Date: Wed, 10 Apr 2024 08:44:16 +0000
+Message-ID: <302300.c2046925942@nixpkgs.nixlore.dev>
+In-Reply-To: <302300@nixpkgs.nixlore.dev>
+References: <302300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302374
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#issuecomment-2046925942
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2f5ac0ca521c421fd2cecbc07661f094ed18d7b.
+I'd personally be more worried about the modules, since some of them go into the initrd. If I understand correctly, this is where you observed the increase from 7.6MB to 9.4MB, which seems quite bad.

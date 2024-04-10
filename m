@@ -1,39 +1,114 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "neodix42" <neodix42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ZLUDA: init at 3
-Date: Tue, 09 Apr 2024 14:12:28 +0000
-Message-ID: <288644.c2045283055@nixpkgs.nixlore.dev>
-In-Reply-To: <288644@nixpkgs.nixlore.dev>
-References: <288644@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Can=E2=80=99t_neither_use_nor_compile_static_readline_libra?= =?utf-8?q?ry?=
+Date: Wed, 10 Apr 2024 08:49:31 +0000
+Message-ID: <288624.c2046936316@nixpkgs.nixlore.dev>
+In-Reply-To: <288624@nixpkgs.nixlore.dev>
+References: <288624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#issuecomment-2045283055
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288624#issuecomment-2046936316
+X-GitHub-Login: neodix42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Main conversation still remaining is the commenting out of `zluda_blaslt` during the build process. That was likely initially done by myself in order to unblock the progress and get at least something to build.
-
-When left uncommented the build results in:
-
-```bash
-   Compiling hip_common v0.0.0 (/build/ZLUDA/hip_common)
-   Compiling zluda_dark_api v0.0.0 (/build/ZLUDA/zluda_dark_api)
-   Compiling comgr v0.0.0 (/build/ZLUDA/comgr)
-   Compiling zluda_blaslt v0.0.0 (/build/ZLUDA/zluda_blaslt)
-   Compiling zluda_sparse v0.0.0 (/build/ZLUDA/zluda_sparse)
-   Compiling zluda_blas v0.0.0 (/build/ZLUDA/zluda_blas)
-   Compiling zluda_fft v0.0.0 (/build/ZLUDA/zluda_fft)
-warning: crate `cublasLt` should have a snake case name
-  |
-  = help: convert the identifier to snake case: `cublas_lt`
-  = note: `#[warn(non_snake_case)]` on by default
-
-error: linking with `/nix/store/4cjqvbp1jbkps185wl8qnbjpf8bdy8j9-gcc-wrapper-13.2.0/bin/cc` failed: exit status: 1
-  |
-  = note: LC_ALL="C" PATH="/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/bin:/nix/store/y027d3bvlaizbri04c1bzh28hqd6lj01-python3-3.11.7/bin:/nix/store/r7a1rz942f5yvbknm262sg369kwbv7b7-cargo-1.75.0/bin:/nix/store/qjv64w8q2higlmsa5wl9dxnizvqplkrp-rustc-wrapper-1.75.0/bin:/nix/store/hkhmxs4n1agpdpyamlh2b78pm9wch0br-cmake-3.27.9/bin:/nix/store/lnl2zcfs4gd0cj2mpc7744s63babv37g-clang-wrapper-16.0.6/bin:/nix/store/s0rk29zc6n3x6xmpb39rypac36k2gpbj-clang-16.0.6/bin:/nix/store/36wymklsa60bigdhb0p3139ws02r46lw-glibc-2.38-44-bin/bin:/nix/store/bicmg5gd50q6igk0y5mga1v0p1lk8f26-coreutils-9.4/bin:/nix/store/3avks95g4s9rij1s47ldzh7h93m43lss-binutils-wrapper-2.40/bin:/nix/store/2ab5740x0cy1d74qvbpl5s28qikmppl5-binutils-2.40/bin:/nix/store/4sf3mmnawkgjyyyzqz5nn8wm0gdvp0wa-auditable-cargo-1.75.0/bin:/nix/store/v3b4la4kh5l7dqzdyraqb1lyfrajfl5w-patchelf-0.15.0/bin:/nix/store/4cjqvbp1jbkps185wl8qnbjpf8bdy8j9-gcc-wrapper-13.2.0/bin:/nix/store/qs1nwzbp2ml3cxzsxihn82hl0w73snr0-gcc-13.2.0/bin:/nix/store/c53f8hagyblvx52zylsnqcc0b3nxbrcl-binutils-wrapper-2.40/bin:/nix/store/bicmg5gd50q6igk0y5mga1v0p1lk8f26-coreutils-9.4/bin:/nix/store/p6fd7piqrin2h0mqxzmvyxyr6pyivndj-findutils-4.9.0/bin:/nix/store/2d582qba31ii28nyrww9bzb00aq06d1g-diffutils-3.10/bin:/nix/store/vd92lhcxs39hbdnzj8ycak5wvj466s3l-gnused-4.9/bin:/nix/store/mn911d51n5lklwr3zy4mdhxa77wzancb-gnugrep-3.11/bin:/nix/store/h53ycc406fmbq3ff0n0rjxdzb6lk9zcn-gawk-5.2.2/bin:/nix/store/1ds6c0i7z4advdr0z210sxgvmq786h09-gnutar-1.35/bin:/nix/store/nf4fhdqgjka360nkibx1yg14gybwb018-gzip-1.13/bin:/nix/store/v3hp6kidlb9yz6j51a0wlbnpclqpi94f-bzip2-1.0.8-bin/bin:/nix/store/15xrks0frcgils8qxfkhspyg6gi9rxdh-gnumake-4.4.1/bin:/nix/store/5l50g7kzj7v0rdhshld1vx46rf2k5lf9-bash-5.2p26/bin:/nix/store/2pi9hb31np2vhy8r9lfih47rf9n51crz-patch-2.7.6/bin:/nix/store/h8vfiwhq6kmvrnj96w52n36c6qm4lbyl-xz-5.4.6-bin/bin:/nix/store/rn6yfzxwp12z0zqavxx1841mh0ypr7jg-file-5.45/bin" VSLANG="1033" "/nix/store/4cjqvbp1jbkps185wl8qnbjpf8bdy8j9-gcc-wrapper-13.2.0/bin/cc" "-Wl,--version-script=/build/rustcahiD0a/list" "-Wl,--no-undefined-version" "-m64" "/build/rustcahiD0a/symbols.o" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/cublasLt.cublasLt.aee62bd5d56fa81a-cgu.0.rcgu.o" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/cublasLt.47gcc4jonrh11t15.rcgu.o" "-Wl,--as-needed" "-L" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps" "-L" "/build/ZLUDA/target/release/deps" "-L" "/opt/rocm/lib/" "-L" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/build/libsqlite3-sys-6f6f9cf7ba865a7f/out" "-L" "/opt/rocm/lib/" "-L" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/build/lz4-sys-cbf01ed93ef0cfde/out" "-L" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-Wl,-Bstatic" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libzluda_dark_api-309235fa31e9aab1.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libthread_id-581b343fe573f8b0.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/liblz4_sys-ca4d797647e2a031.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/liblibc-8fdb7fcb9a4819e0.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libbitflags-5430a0b02c754ead.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libbit_vec-3e4c5620a30ac5e5.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libhip_common-f1ec58a835dcc419.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/liblibloading-a276f34f50629942.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libmemchr-5c4a7f1ebb9fd8aa.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/librustc_hash-dc1a96583e6f3d89.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libcapnp-3dfebef2d6d75177.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libgoblin-92470a2530cf50d1.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libplain-094ec0584b4e1528.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/liblog-ccd73e91eb01d483.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libscroll-bd3a3726a47e373d.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/librusqlite-10164dcf0927e589.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libbitflags-9dda00baa75ae047.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libsmallvec-b0b884bc679f621a.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libserde_json-45d32efa3cf75a1d.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libitoa-118cb57f35bbd8fc.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libryu-462642de0f633fe4.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libserde-adf6c4e5a8285439.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libfallible_streaming_iterator-4cc98b876b55a4ce.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libfallible_iterator-68abc77b7f56c66f.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libhashlink-396894a1c08b212c.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libhashbrown-4d90f8b654fad04f.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libahash-2c0cabd2d851f5a7.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libonce_cell-76d12902c72ad724.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libcfg_if-3c02971f6388fdf8.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libzerocopy-ab20fc1c86e5a482.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/liballocator_api2-4d43a7f0bdc365e3.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/liblibsqlite3_sys-2b4f0e9c94c331a6.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libitertools-e6ec8afd82417cdf.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libeither-d65617cfa6ca3fd6.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libhip_runtime_sys-3f6b8fa5c8000e15.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libcuda_types-f36bb99fa8b90530.rlib" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libhipblaslt_sys-a74f769aef006537.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd-bf2160fadd66da13.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libpanic_unwind-56ffc7344a3fa9ec.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libobject-45b585256bbdad6f.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libmemchr-4ff2a73349a27351.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libaddr2line-13b90ddabcfcdff7.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libgimli-d24d3e21c4b6d183.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_demangle-09fdf503f250d6a7.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libstd_detect-4c6d792e86d76f74.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libhashbrown-67ad1ad36ffec836.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_alloc-ab6e54dadf25bfd1.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libminiz_oxide-0f5ce74ab0128e5b.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libadler-c41e85cdd0e0dfff.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libunwind-b9b23c28f438e60f.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcfg_if-6771b1ae9cbfc2c9.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/liblibc-84992ee57e15ddc0.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/liballoc-bc9174b398261284.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/librustc_std_workspace_core-ce683bfa6346b7ff.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcore-baa5449bbf3e5ae7.rlib" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib/libcompiler_builtins-e8cdafc9faa29ecd.rlib" "-Wl,-Bdynamic" "-ldl" "-lamdhip64" "-lhipblaslt" "-lgcc_s" "-lutil" "-lrt" "-lpthread" "-lm" "-ldl" "-lc" "-Wl,--eh-frame-hdr" "-Wl,-z,noexecstack" "-L" "/nix/store/8x1k9hmn5mgzaad34p1i37ii7n0l16yc-rustc-1.75.0/lib/rustlib/x86_64-unknown-linux-gnu/lib" "-o" "/build/ZLUDA/target/x86_64-unknown-linux-gnu/release/deps/libcublasLt.so" "-Wl,--gc-sections" "-shared" "-Wl,-z,relro,-z,now" "-Wl,-O1" "-nodefaultlibs"
-  = note: /nix/store/2ab5740x0cy1d74qvbpl5s28qikmppl5-binutils-2.40/bin/ld: cannot find -lhipblaslt: No such file or directory
-          collect2: error: ld returned 1 exit status
+So I have tried to get rid of musl static libraries, but still got the same `undefined reference to 'tputs'`, the final script looks like:
 ```
+# export NIX_PATH=nixpkgs=https://github.com/nixOS/nixpkgs/archive/23.05.tar.gz
 
-this library likely is generated by `hipblaslt-sys` directory? Seems like something we should be able to fix in the build, any ideas?
+{ pkgs ? import <nixpkgs> { system = builtins.currentSystem; }
+, lib ? pkgs.lib
+, stdenv ? pkgs.stdenv
+}:
+let
+
+  staticOptions = pkg: pkg.overrideAttrs(oldAttrs: {
+    dontDisableStatic = true;
+    enableSharedExecutables = false;
+    configureFlags = (oldAttrs.configureFlags or []) ++ [ "--without-shared" "--disable-shared" "--disable-tests" ];
+  });
+
+  secp256k1my = (staticOptions pkgs.secp256k1);
+  libsodiummy = (staticOptions pkgs.libsodium);
+  readlinemy = (staticOptions pkgs.readline);
+  ncursesmy = (staticOptions pkgs.ncurses);
+  microhttpdmy = (staticOptions pkgs.libmicrohttpd);
+
+in
+stdenv.mkDerivation {
+  pname = "prj";
+  version = "dev-bin";
+
+  src = ./.;
+
+  nativeBuildInputs = with pkgs;
+    [  cmake ninja git pkg-config  ];
+
+  buildInputs = with pkgs;
+    [
+      (openssl.override { static = true; }).dev
+      microhttpdmy
+      (zlib.override { shared = false; }).dev
+      secp256k1my
+      libsodiummy
+      readlinemy
+      ncursesmy
+      glibc.static
+    ];
+
+  makeStatic = true;
+
+  LDFLAGS = [
+     "-static-libgcc" "-static-libstdc++" "-static"
+  ];
+}
+```
+and the part of output:
+```
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(display.o): in function `update_line':
+(.text+0x406b): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4135): undefined reference to `tgoto'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4149): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4305): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x495f): undefined reference to `tgoto'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4971): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4b35): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x4b97): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(display.o): in function `_rl_clear_screen':
+(.text+0x70df): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(display.o): in function `_rl_clear_to_eol':
+(.text+0x2176): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(display.o):(.text+0x7104): more undefined references to `tputs' follow
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o): in function `_rl_get_screen_size':
+(.text+0x163): undefined reference to `tgetnum'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0x1a2): undefined reference to `tgetnum'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o): in function `_rl_backspace':
+(.text+0x680): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o): in function `rl_ding':
+(.text+0x74a): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o): in function `_rl_init_terminal_io':
+(.text+0xb92): undefined reference to `PC'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xbad): undefined reference to `BC'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xbba): undefined reference to `UP'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xc49): undefined reference to `tgetent'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xc87): undefined reference to `tgetstr'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xcb4): undefined reference to `PC'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xccc): undefined reference to `BC'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xce0): undefined reference to `UP'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xcf5): undefined reference to `tgetflag'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xd57): undefined reference to `tgetflag'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: (.text+0xf29): undefined reference to `tgetflag'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o): in function `_rl_enable_meta_key':
+(.text+0x10c7): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o): in function `_rl_disable_meta_key':
+(.text+0x1129): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o): in function `_rl_cr':
+(.text+0x707): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o): in function `_rl_standout_on':
+(.text+0x7b3): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o): in function `_rl_standout_off':
+(.text+0x7f3): undefined reference to `tputs'
+/nix/store/p0p56gzz837fgmfd7lyisghcd7x2fdlc-binutils-2.40/bin/ld: /nix/store/8gfj3jnf74kqdl5djm7in8rygyjhg20x-readline-8.2p10/lib/libreadline.a(terminal.o):(.text+0x1049): more undefined references to `tputs' follow
+collect2: error: ld returned 1 exit status
+```
+is this a bug or still a misuse?

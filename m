@@ -1,31 +1,49 @@
-From: "Gerg-L" <GregLeyda@proton.me>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/xserver: remove prehistoric empty comment
-Date: Wed, 10 Apr 2024 23:39:33 +0000
-Message-ID: <303243.patch.b1bc6c81d476@nixpkgs.nixlore.dev>
-In-Reply-To: <303243@nixpkgs.nixlore.dev>
-References: <303243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avrdude: add libserialport dependency
+Date: Wed, 10 Apr 2024 23:43:18 +0000
+Message-ID: <303244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303243/commits/b1bc6c81d4765b3ee4ba124a0024a5adc3ed5e25
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303244
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/xserver.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index 6af66de40f50..4f2c8174b3c1 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -130,7 +130,7 @@ let
-         echo >> $out
- 
-         echo "$config" >> $out
--      ''; # */
-+      '';
- 
-   prefixStringLines = prefix: str:
-     concatMapStringsSep "\n" (line: prefix + line) (splitString "\n" str);
+The libserialport dependency was missing which prevented some programmers e.g. arduino from working. This was fixed by this commit.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303244
+base-commit: 60193de3208e061f5cdca2fb57855aa404bb084b

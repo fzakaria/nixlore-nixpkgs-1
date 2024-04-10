@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mujoco: 3.1.3 -> 3.1.4
-Date: Wed, 10 Apr 2024 23:25:09 +0000
-Message-ID: <303236.r1992838994@nixpkgs.nixlore.dev>
-In-Reply-To: <303236@nixpkgs.nixlore.dev>
-References: <303236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.FLAMES: fix build
+Date: Wed, 10 Apr 2024 23:26:31 +0000
+Message-ID: <303210.c2048594946@nixpkgs.nixlore.dev>
+In-Reply-To: <303210@nixpkgs.nixlore.dev>
+References: <303210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303236#pullrequestreview-1992838994
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303210#issuecomment-2048594946
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff lgtm. Are the torch RL failures related?
+> Why package name is in uppercase? Shouldn't it be lowercase? What are the consequences of having it in lowercase?
+
+It's uppercase because that's how it's registered in CRAN. Renaming CRAN packages would lead to a lot of confusion and difficulty.

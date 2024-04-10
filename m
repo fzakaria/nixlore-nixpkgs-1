@@ -1,37 +1,33 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] linux/kernel/update-mainline: don't readd EOL kernels
-Date: Wed, 10 Apr 2024 16:23:54 +0000
-Message-ID: <303154.patch.4f0ef28b5c68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] linux_testing: 6.9-rc2 -> 6.9-rc3
+Date: Wed, 10 Apr 2024 16:23:55 +0000
+Message-ID: <303154.patch.2916ddaf5afa@nixpkgs.nixlore.dev>
 In-Reply-To: <303154@nixpkgs.nixlore.dev>
 References: <303154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303154/commits/4f0ef28b5c6835a62ab4aa934fa128859d1f1f0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303154/commits/2916ddaf5afaaa9cc34b66fc2f2ae05489ba3ff5
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd70dc73d87c7565770630f6152586e3ab59e32a)
+(cherry picked from commit e863d558d0049de5d925ceccb001616e2044b153)
 ---
- pkgs/os-specific/linux/kernel/update-mainline.py | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
-index 020e55c5fe40..bf5001ee378a 100755
---- a/pkgs/os-specific/linux/kernel/update-mainline.py
-+++ b/pkgs/os-specific/linux/kernel/update-mainline.py
-@@ -130,6 +130,13 @@ def main():
-             continue
- 
-         if old_version is None:
-+            if kernel.eol:
-+                print(
-+                    f"{kernel.branch} is EOL, not adding...",
-+                    file=sys.stderr
-+                )
-+                continue
-+
-             message = f"linux_{nixpkgs_branch}: init at {kernel.version}"
-         else:
-             message = f"linux_{nixpkgs_branch}: {old_version} -> {kernel.version}"
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index b11b2d387d5d..b00f76a8f3f4 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.9-rc2",
+-        "hash": "sha256:14yjrkd63qsd2hip53x146fsd42d261pxdh85fprcvsrg656c6gp"
++        "version": "6.9-rc3",
++        "hash": "sha256:0xavyh3xg23il3bm2x6fjji3s26z05cyv1lry6h5yd7jjj3qm7cc"
+     },
+     "6.5": {
+         "version": "6.5.13",

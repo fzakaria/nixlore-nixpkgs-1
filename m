@@ -1,27 +1,19 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sing-geoip: add rule-set
-Date: Wed, 10 Apr 2024 13:42:54 +0000
-Message-ID: <300867.rc1559464311@nixpkgs.nixlore.dev>
-In-Reply-To: <300867.rc1559452271@nixpkgs.nixlore.dev>
-References: <300867@nixpkgs.nixlore.dev> <300867.rc1559452271@nixpkgs.nixlore.dev>
+Date: Wed, 10 Apr 2024 13:56:59 +0000
+Message-ID: <300867.r1991778124@nixpkgs.nixlore.dev>
+In-Reply-To: <300867@nixpkgs.nixlore.dev>
+References: <300867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300867#discussion_r1559464311
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300867#pullrequestreview-1991778124
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/sing-geoip/default.nix b/pkgs/data/misc/sing-geoip/default.nix
-> @@ -8,38 +8,41 @@
-> [...]
-> -  nativeBuildInputs = [ generator ];
-> -
->    buildPhase = ''
->      runHook preBuild
->  
-> -    ${pname} ${dbip-country-lite.mmdb} geoip.db
-> -    ${pname} ${dbip-country-lite.mmdb} geoip-cn.db cn
-> +    ${lib.getExe generator} ${dbip-country-lite.mmdb}
+Approved.
 
-Good point, update!
+Tested again, lgtm
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

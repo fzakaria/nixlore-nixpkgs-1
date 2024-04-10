@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.h5vc: fix build
-Date: Wed, 10 Apr 2024 23:24:59 +0000
-Message-ID: <303199.c2048593780@nixpkgs.nixlore.dev>
-In-Reply-To: <303199@nixpkgs.nixlore.dev>
-References: <303199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.1.3 -> 3.1.4
+Date: Wed, 10 Apr 2024 23:25:09 +0000
+Message-ID: <303236.r1992838994@nixpkgs.nixlore.dev>
+In-Reply-To: <303236@nixpkgs.nixlore.dev>
+References: <303236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303199#issuecomment-2048593780
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303236#pullrequestreview-1992838994
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rPackages.h5vc
+Diff lgtm. Are the torch RL failures related?

@@ -1,49 +1,171 @@
-From: "kanielrkirby" <kanielrkirby@users.noreply.github.com>
+From: "Kaniel Kirby" <piratey7007@runbox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] smassh: init at 3.1.3
-Date: Wed, 10 Apr 2024 22:57:34 +0000
-Message-ID: <303239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] smassh: init at 3.1.3
+Date: Wed, 10 Apr 2024 22:57:35 +0000
+Message-ID: <303239.patch.f179642fb464@nixpkgs.nixlore.dev>
+In-Reply-To: <303239@nixpkgs.nixlore.dev>
+References: <303239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303239/commits/f179642fb464c4597481df63971d06ccb3b50dd2
 X-GitHub-Login: kanielrkirby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding the `smassh` package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix    |   6 ++
+ pkgs/by-name/sm/smassh/package.nix | 128 +++++++++++++++++++++++++++++
+ 2 files changed, 134 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smassh/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303239
-base-commit: d2b7e6797b3fecad733564fce4d50216c4677391
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 26b84016947b..d2a779dc82d7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10191,6 +10191,12 @@
+     githubId = 56224949;
+     name = "Mia Kanashi";
+   };
++  kanielrkirby = {
++    email = "kanielrkirby@runbox.com";
++    github = "kanielrkirby";
++    githubId = 77940607;
++    name = "Kaniel Kirby";
++  };
+   karantan = {
+     name = "Gasper Vozel";
+     email = "karantan@gmail.com";
+diff --git a/pkgs/by-name/sm/smassh/package.nix b/pkgs/by-name/sm/smassh/package.nix
+new file mode 100644
+index 000000000000..036f0db63025
+--- /dev/null
++++ b/pkgs/by-name/sm/smassh/package.nix
+@@ -0,0 +1,128 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "smassh";
++  version = "3.1.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "kraanzu";
++    repo = "smassh";
++    rev = "v${version}";
++    sha256 = "sha256-QE7TFf/5hdd2W2EsVbn3gV/FundhJNxHqv0JWV5dYDc=";
++  };
++
++  dependencies = with python3.pkgs; [
++    (
++      textual.overrideAttrs (oldAttrs: rec {
++        version = "0.52.1";
++        src = fetchPypi {
++          pname = "textual";
++          inherit version;
++          sha256 = "sha256-QjLlwrQj7Xxjuq62AwNV4U4d4bnfCWyWVbaKHmDk3l8=";
++        };
++      })
++    )
++    click
++    appdirs
++    requests
++  ];
++
++  build-system = with python3.pkgs; [
++    poetry-core
++  ];
++
++  meta = with lib; {
++    description = "Smassh your Keyboard, TUI Edition";
++    homepage = "https://github.com/kraanzu/smassh";
++    changelog = "https://github.com/kraanzu/smassh/blob/main/CHANGELOG.md";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ kanielrkirby ];
++    mainProgram = "smassh";
++    descriptionLong = ''
++    Smassh is a TUI based typing test application inspired by MonkeyType
++    -- A very popular online web-based typing application
++
++    Smassh tries to be a full fledged typing test experience but not missing out on looks and feel!
++    '';
++  };
++}
++
++#{ lib
++#, stdenv
++#, python3
++#, fetchFromGitHub
++#, rustPlatform
++#, SDL2
++#, libiconv
++#, darwin
++#}:
++#
++#python3.pkgs.buildPythonApplication rec {
++#  pname = "pyxel";
++#  version = "2.0.7";
++#  pyproject = true;
++#
++#  disabled = python3.pythonOlder "3.7";
++#
++#  src = fetchFromGitHub {
++#    owner = "kitao";
++#    repo = "pyxel";
++#    rev = "v${version}";
++#    hash = "sha256-5Jrwfi79HbS4hh+eMwI49Rsk4jrAdAuDhNpUT2cEvDo=";
++#  };
++#
++#  patches = [
++#    ./never-bundle-sdl2.patch
++#    ./update-bindgen-f16-support.patch # can be removed once rust-bindgen gets a new release
++#  ];
++#
++#  cargoRoot = "crates/pyxel-wrapper";
++#
++#  # Lockfile is generated by applying patches with `git apply`
++#  # and then running `cargo generate-lockfile` in `crates/pyxel-wrapper`
++#  cargoDeps = rustPlatform.importCargoLock {
++#    lockFile = ./Cargo.lock;
++#    outputHashes = {
++#      "bindgen-0.69.1" = "sha256-1967EmuyWgmrKmhwAcW49dlmuWPNuKjuRr5/u7ZKpXQ=";
++#    };
++#  };
++#
++#  postPatch = ''
++#    cp ${./Cargo.lock} crates/pyxel-wrapper/Cargo.lock
++#  '';
++#
++#  nativeBuildInputs = with rustPlatform; [
++#    cargoSetupHook
++#    maturinBuildHook
++#    bindgenHook
++#  ];
++#
++#  buildInputs = [ SDL2 ] ++ lib.optionals stdenv.isDarwin [
++#    libiconv
++#    darwin.apple_sdk.frameworks.IOKit
++#  ];
++#
++#  env.NIX_CFLAGS_COMPILE = "-I${lib.getDev SDL2}/include/SDL2";
++#
++#  # Tests can't use the display
++#  dontCheck = true;
++#
++#  pythonImportsCheck = [
++#    "pyxel"
++#    "pyxel.pyxel_wrapper"
++#  ];
++#
++#  meta = {
++#    changelog = "https://github.com/kitao/pyxel/tree/${src.rev}/CHANGELOG.md";
++#    description = "A retro game engine for Python";
++#    homepage = "https://github.com/kitao/pyxel";
++#    license = lib.licenses.mit;
++#    mainProgram = "pyxel";
++#    maintainers = with lib.maintainers; [ tomasajt ];
++#    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++#  };
++#}

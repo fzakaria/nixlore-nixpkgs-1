@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] mcumgr-client: init at 0.0.4
-Date: Wed, 10 Apr 2024 10:23:58 +0000
-Message-ID: <302983.r1991324188@nixpkgs.nixlore.dev>
-In-Reply-To: <302983@nixpkgs.nixlore.dev>
-References: <302983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.64.113 -> 1.64.116
+Date: Wed, 10 Apr 2024 10:38:51 +0000
+Message-ID: <302638.closed.1712745531@nixpkgs.nixlore.dev>
+In-Reply-To: <302638@nixpkgs.nixlore.dev>
+References: <302638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302983#pullrequestreview-1991324188
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302638
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Closed without merging.

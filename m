@@ -1,17 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "TheRealKeto" <TheRealKeto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.coffea: 2024.2.2 -> 2024.4.1
-Date: Wed, 10 Apr 2024 18:09:33 +0000
-Message-ID: <303043.c2048170299@nixpkgs.nixlore.dev>
-In-Reply-To: <303043@nixpkgs.nixlore.dev>
-References: <303043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stow: 2.3.1 -> 2.4.0
+Date: Wed, 10 Apr 2024 18:17:08 +0000
+Message-ID: <303021.rc1559885027@nixpkgs.nixlore.dev>
+In-Reply-To: <303021.rc1559195666@nixpkgs.nixlore.dev>
+References: <303021@nixpkgs.nixlore.dev> <303021.rc1559195666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303043#issuecomment-2048170299
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303021#discussion_r1559885027
+X-GitHub-Login: TheRealKeto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ERROR dask - ValueError: Must install dask-expr to activate query planning.
+> diff --git a/pkgs/tools/misc/stow/default.nix b/pkgs/tools/misc/stow/default.nix
+> @@ -1,15 +1,17 @@
+> [...]
+> -  name = "${pname}-${version}";
+> +  version = "2.4.0";
+>  
+>    src = fetchurl {
+> -    url = "mirror://gnu/stow/stow-${version}.tar.bz2";
+> -    sha256 = "0bs2b90wjkk1camcasy8kn403kazq6c7fj5m5msfl3navbgwz9i6";
+> +    url = "mirror://gnu/stow/stow-${finalAttrs.version}.tar.bz2";
+> +    sha256 = "sha256-p7rGc9qiRs9U/7SKET6t0gSmFWMOdrU7X2TYGidbd7M=";
 
-seen on ofborg
+Done, sorry for the delay.

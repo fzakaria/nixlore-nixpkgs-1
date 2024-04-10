@@ -1,22 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnunet: 0.20.0 -> 0.21.1
-Date: Wed, 10 Apr 2024 12:08:47 +0000
-Message-ID: <299075.c2047376511@nixpkgs.nixlore.dev>
-In-Reply-To: <299075@nixpkgs.nixlore.dev>
-References: <299075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin: setup hook to fix dylib references
+Date: Wed, 10 Apr 2024 15:53:59 +0000
+Message-ID: <299088.c2047917244@nixpkgs.nixlore.dev>
+In-Reply-To: <299088@nixpkgs.nixlore.dev>
+References: <299088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299075#issuecomment-2047376511
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299088#issuecomment-2047917244
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 299075` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- gnunet
-- gnunet-gtk
-- taler-exchange
-- taler-merchant
+Thank you @reckenrode this was a very insightful comment, I have gone back to the drawing board. I don't have a lot of free time atm, but I will get back to you with an updated PR.

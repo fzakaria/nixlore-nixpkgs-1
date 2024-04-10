@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mitogen: 0.3.6 -> 0.3.7
-Date: Wed, 10 Apr 2024 21:17:48 +0000
-Message-ID: <303216.patch.70ed4f3edcfd@nixpkgs.nixlore.dev>
-In-Reply-To: <303216@nixpkgs.nixlore.dev>
-References: <303216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] check-cherry-picks.sh maintainer script: fix handling of cherry-pick-less branches
+Date: Wed, 10 Apr 2024 21:20:43 +0000
+Message-ID: <303211.r1992695442@nixpkgs.nixlore.dev>
+In-Reply-To: <303211@nixpkgs.nixlore.dev>
+References: <303211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303216/commits/70ed4f3edcfd218fda4c8eae69ea5841ccd68327
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303211#pullrequestreview-1992695442
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mitogen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I made #303192 but I'm not sure which way we should prefer.
 
-diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
-index ea710516df68..a7de51b4f8cb 100644
---- a/pkgs/development/python-modules/mitogen/default.nix
-+++ b/pkgs/development/python-modules/mitogen/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "mitogen";
--  version = "0.3.6";
-+  version = "0.3.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "mitogen-hq";
-     repo = "mitogen";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zQTto4SGPvQIXPAcTQx8FA+n/5RcpqKKn0UqlFM2yqI=";
-+    hash = "sha256-RcgAyBF5qNw8Hp//aq6UuvElhUjJXS+ySSXsSweyFXE=";
-   };
- 
-   build-system = [ setuptools ];
+Do we still need the condition L31?

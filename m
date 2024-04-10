@@ -1,56 +1,56 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildLuarocksPackage: rework fixup phase
-Date: Wed, 10 Apr 2024 18:41:00 +0000
-Message-ID: <303176.patch.7f4a7ff7ed3a@nixpkgs.nixlore.dev>
-In-Reply-To: <303176@nixpkgs.nixlore.dev>
-References: <303176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adventure-games-studio: init at 3.6.1.23
+Date: Wed, 10 Apr 2024 18:41:52 +0000
+Message-ID: <303177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303176/commits/7f4a7ff7ed3a1a5a1c5ac6a66801bb8f869bf843
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303177
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was working on lua tests, enabling nlua and I started overriding
-postFixup, which removed the default phase for build-luarocks-package so
-instead let's make it a proper phase.
----
- .../interpreters/lua-5/build-luarocks-package.nix      | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-index 97ac535c9303..0040fca0ba2c 100644
---- a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-+++ b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
-@@ -94,6 +94,7 @@ let
-   ];
- 
-   inherit doCheck extraConfig rockspecFilename knownRockspec externalDeps nativeCheckInputs;
-+  inherit dontWrapLuaPrograms;
- 
-   buildInputs = let
-     # example externalDeps': [ { name = "CRYPTO"; dep = pkgs.openssl; } ]
-@@ -177,9 +178,11 @@ let
-     runHook postBuild
-   '';
- 
--  postFixup = lib.optionalString (!dontWrapLuaPrograms) ''
--    wrapLuaPrograms
--  '' + attrs.postFixup or "";
-+  fixupPhase = ''
-+    runHook preFixup
-+    ${lib.optionalString (!self.dontWrapLuaPrograms) "wrapLuaPrograms"}
-+    runHook postFixup
-+    '';
- 
-   installPhase = ''
-     runHook preInstall
-@@ -196,6 +199,7 @@ let
-     # maybe we could reestablish dependency checking via passing --rock-trees
- 
-     nix_debug "ROCKSPEC $rockspecFilename"
-+    # deps-mode=all tells luarocks to use every configured rocks_trees
-     luarocks $LUAROCKS_EXTRA_ARGS make --deps-mode=all --tree=$out ''${rockspecFilename}
- 
-     runHook postInstall
+Adventure Game Studio (AGS) - is the IDE and the engine meant for creating and running videogames of adventure (aka "quest") genre.
+
+The IDE is not available for Linux/Mac, just the engine.
+
+Metadata
+- homepage URL: https://www.adventuregamestudio.co.uk/
+- source URL: https://github.com/adventuregamestudio/ags
+- license: Artistic License 2.0
+- platforms: linux, darwin
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303177
+base-commit: 623ac957cb99a5647c9cf127ed6b5b9edfbba087

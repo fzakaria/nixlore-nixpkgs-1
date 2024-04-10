@@ -1,17 +1,18 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarn-berry: fix name
-Date: Wed, 10 Apr 2024 11:18:48 +0000
-Message-ID: <303076.r1991423863@nixpkgs.nixlore.dev>
-In-Reply-To: <303076@nixpkgs.nixlore.dev>
-References: <303076@nixpkgs.nixlore.dev>
+Subject: cpupower-gui launches through CLI but fails to launch through .desktop file
+Date: Wed, 10 Apr 2024 11:30:46 +0000
+Message-ID: <303084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303076#pullrequestreview-1991423863
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303084
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+When I launch `cpupower-gui` from terminal it works, when I click on it in the  KDE Application Launcher I get the following message:
 
-Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
+![Screenshot_20240410_122848](https://github.com/NixOS/nixpkgs/assets/295225/f1398646-5b35-44b1-b40b-b15797978c1d)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/303084

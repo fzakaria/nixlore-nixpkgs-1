@@ -1,15 +1,34 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylyrics: 0.2.15 -> 0.2.19
-Date: Wed, 10 Apr 2024 16:42:15 +0000
-Message-ID: <302831.c2048021027@nixpkgs.nixlore.dev>
-In-Reply-To: <302831@nixpkgs.nixlore.dev>
-References: <302831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tpm2-pytss: fix cross-compilation
+Date: Wed, 10 Apr 2024 16:48:27 +0000
+Message-ID: <303009.rc1559785918@nixpkgs.nixlore.dev>
+In-Reply-To: <303009.patch.bd17c30c7578@nixpkgs.nixlore.dev>
+References: <303009@nixpkgs.nixlore.dev> <303009.patch.bd17c30c7578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302831#issuecomment-2048021027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303009#discussion_r1559785918
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.2.17 is out but I don't want to update at the moment. Seems changes only affect Windows
+> diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
+> @@ -32,10 +36,22 @@ buildPythonPackage rec {
+> [...]
+> +    # pytss will regenerate files from headers of tpm2-tss.
+> +    # Those headers are fed through a compiler via pycparser. pycparser expects `cpp`
+> +    # to be in the path.
+> +    # This is put in the path via stdenv when not cross-compiling, but this is absent
+> +    # when cross-compiling is turned on.
+> +    # This patch changes the call to pycparser.preprocess_file to provide the name
+> +    # of the cross-compiling cpp
+> +    ./cross.patch
+
+```suggestion
+    (substituteAll {
+      src = ./cross.patch;
+      CROSS_PREFIX = stdenv.hostPlatform.config;
+    })
+```
+
+No need to `sed` in this way (try this yourself first)

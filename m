@@ -1,15 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] cuda-modules: apply lessons learned from cross-compilation attempts
-Date: Wed, 10 Apr 2024 14:29:27 +0000
-Message-ID: <301416.c2047712846@nixpkgs.nixlore.dev>
-In-Reply-To: <301416@nixpkgs.nixlore.dev>
-References: <301416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blastem: init at 0.6.2-unstable-2024-03-31
+Date: Wed, 10 Apr 2024 14:31:49 +0000
+Message-ID: <301312.c2047718248@nixpkgs.nixlore.dev>
+In-Reply-To: <301312@nixpkgs.nixlore.dev>
+References: <301312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301416#issuecomment-2047712846
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301312#issuecomment-2047718248
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samuela @SomeoneSerge @kmittman thank you all for the feedback on the cross-compilation notes -- I've moved that to #303122 to try to unblock this PR.
+Result of `nixpkgs-review pr 301312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- blastem

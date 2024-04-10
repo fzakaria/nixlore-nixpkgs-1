@@ -1,17 +1,23 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jaraco-abode: 5.1.0 -> 5.1.1
-Date: Wed, 10 Apr 2024 11:07:54 +0000
-Message-ID: <298519.r1991404868@nixpkgs.nixlore.dev>
-In-Reply-To: <298519@nixpkgs.nixlore.dev>
-References: <298519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] treewide: replace dead & redirect urls with live ones
+Date: Wed, 10 Apr 2024 18:27:55 +0000
+Message-ID: <298443.rc1559896027@nixpkgs.nixlore.dev>
+In-Reply-To: <298443.rc1550998458@nixpkgs.nixlore.dev>
+References: <298443@nixpkgs.nixlore.dev> <298443.rc1550998458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298519#pullrequestreview-1991404868
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298443#discussion_r1559896027
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/office/abiword/default.nix b/pkgs/applications/office/abiword/default.nix
+> @@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      description = "Word processing program, similar to Microsoft Word";
+>      mainProgram = "abiword";
+> -    homepage = "https://www.abisource.com/";
+> +    homepage = "http://www.nl.abisource.com/";
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Updated to https://gitlab.gnome.org/World/AbiWord

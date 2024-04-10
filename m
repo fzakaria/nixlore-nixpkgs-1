@@ -1,20 +1,19 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "schwarmco" <schwarmco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] androidStudioPackages.{stable, beta, canary}: update to latest releases
-Date: Wed, 10 Apr 2024 09:35:07 +0000
-Message-ID: <303037.c2047030941@nixpkgs.nixlore.dev>
-In-Reply-To: <303037@nixpkgs.nixlore.dev>
-References: <303037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.87.2.24072 -> 1.88.0.24096
+Date: Wed, 10 Apr 2024 09:36:19 +0000
+Message-ID: <302974.c2047033182@nixpkgs.nixlore.dev>
+In-Reply-To: <302974@nixpkgs.nixlore.dev>
+References: <302974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303037#issuecomment-2047030941
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302974#issuecomment-2047033182
+X-GitHub-Login: schwarmco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> emulator is indeed broken, but I think it's not tied to version of android studio but to version of SDK
-> 
-> maybe @msfjarvis can comment, if emulator works for you
-> 
+Would be great to backport this into 23.11
 
-Just checked, emulator's definitely broken. I don't think this PR specifically broke it, since I also got a report yesterday from another person that it was broken for them too on nixpkgs-unstable. I think this PR can be merged and I'll look into the emulator separately.
+see also:
+- https://github.com/NixOS/nixpkgs/issues/299004
+- https://github.com/ryantm/nixpkgs-update/issues/65

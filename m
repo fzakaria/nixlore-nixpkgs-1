@@ -1,25 +1,17 @@
-From: "callahad" <callahad@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling `hardware.sane.dsseries.enable` prompts for wrong package name for unfree predicate
-Date: Wed, 10 Apr 2024 14:52:42 +0000
-Message-ID: <303116.c2047773300@nixpkgs.nixlore.dev>
-In-Reply-To: <303116@nixpkgs.nixlore.dev>
-References: <303116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312: 3.12.2 -> 3.12.3; python311: 3.11.8 -> 3.11.9
+Date: Wed, 10 Apr 2024 14:54:50 +0000
+Message-ID: <303057.c2047780047@nixpkgs.nixlore.dev>
+In-Reply-To: <303057@nixpkgs.nixlore.dev>
+References: <303057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303116#issuecomment-2047773300
-X-GitHub-Login: callahad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303057#issuecomment-2047780047
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix would be in [pkgs/stdenv/generic/check-meta.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/check-meta.nix).
+> Tests for 3.11.9 fail on aarch64-darwin. I don't know if there is a problem with this bump yet. [#301257 (comment)](https://github.com/NixOS/nixpkgs/pull/301257#issuecomment-2042757531)
 
-It looks like the error message for `permittedInsecurePackages` is likely to be similarly incorrect.
-
-The locally defined `getName` function returns, in order of preference: `${pkg.name}`, then `${pkg.pname}-${pkg.version}`:
-
-https://github.com/NixOS/nixpkgs/blob/11486e15b5ae0e89b12efce6214fd4602ea4de49/pkgs/stdenv/generic/check-meta.nix#L49
-
-But `lib.getName` functions differently, preferring `${pkg.pname}` and falling back to `builtins.parseDrvName` which itself extracts the equivalent of `pname`
-
-https://github.com/NixOS/nixpkgs/blob/e53c564e26256144addbb7ee40d2b695e1e4a8eb/lib/strings.nix#L729-L734
+Looks like it's already broken in staging regardless of this change.

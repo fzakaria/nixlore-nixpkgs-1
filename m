@@ -1,50 +1,77 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "krovuxdev" <62192487+krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sss: init at 0.1.5
-Date: Wed, 10 Apr 2024 18:43:21 +0000
-Message-ID: <303178@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sss: init at 0.1.5
+Date: Wed, 10 Apr 2024 18:43:22 +0000
+Message-ID: <303178.patch.1b8cc6f817e7@nixpkgs.nixlore.dev>
+In-Reply-To: <303178@nixpkgs.nixlore.dev>
+References: <303178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303178/commits/1b8cc6f817e75e61fe8a78c8a7387915f46aeaa0
 X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-[sss](<https://github.com/SergioRibera/sss>)  is a command tools for screenshots and  code snippets.
-
-Wait, let's first ensure that the previous PR for `sss_code` is merged since it's related to the new PR for `sss` . I removed a command in the new PR due to version differences.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+sss: init at 0.1.5
 ---
+ pkgs/by-name/ss/sss/package.nix | 51 +++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ss/sss/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303178
-base-commit: 628a575fdaed2aa3f31a6b06d4c1447bbf56a3f8
+diff --git a/pkgs/by-name/ss/sss/package.nix b/pkgs/by-name/ss/sss/package.nix
+new file mode 100644
+index 000000000000..6d413ff5d559
+--- /dev/null
++++ b/pkgs/by-name/ss/sss/package.nix
+@@ -0,0 +1,51 @@
++{
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  fontconfig,
++  freetype,
++  libxcb,
++  lib,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "sss";
++  version = "0.1.5";
++
++  src = fetchFromGitHub {
++    owner = "SergioRibera";
++    repo = "sss";
++    rev = "sss_cli/v${version}";
++    hash = "sha256-ZcCfPnWE1hEPeVdlh4l4XsV4VAl10+xSsm5/9NPjXpc=";
++  };
++
++  useFetchCargoVendor = true;
++
++  cargoHash = "sha256-twnJesIgjMMo/zuI0p+SwhSjBwUWSeADxyewKglFej0=";
++
++  cargoBuildFlags = [
++    "-p"
++    "sss_cli"
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    fontconfig
++    freetype
++    libxcb
++  ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "CLI and library to take amazing screenshot of screen";
++    mainProgram = "sss";
++    homepage = "https://github.com/SergioRibera/sss";
++    license = with licenses; [
++      asl20
++      mit
++    ];
++    maintainers = with maintainers; [ krovuxdev ];
++  };
++}

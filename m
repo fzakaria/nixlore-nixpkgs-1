@@ -1,15 +1,27 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
-Date: Wed, 10 Apr 2024 05:51:46 +0000
-Message-ID: <302570.c2046586656@nixpkgs.nixlore.dev>
-In-Reply-To: <302570@nixpkgs.nixlore.dev>
-References: <302570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fyne: init at 2.5.0
+Date: Wed, 10 Apr 2024 05:52:11 +0000
+Message-ID: <303010.rc1558882681@nixpkgs.nixlore.dev>
+In-Reply-To: <303010.patch.87798077cfdc@nixpkgs.nixlore.dev>
+References: <303010@nixpkgs.nixlore.dev> <303010.patch.87798077cfdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570#issuecomment-2046586656
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303010#discussion_r1558882681
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would `programs.jotta-cli` be a better fit than `services.jotta-cli`, since this both runs a service and installs a package?
+> diff --git a/pkgs/by-name/fy/fyne/package.nix b/pkgs/by-name/fy/fyne/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  libXi,
+> +  libXrandr,
+> +  libXxf86vm,
+> +  pkg-config,
+> +}:
+> +
+> +let
+> +  version = "2.4.4";
+
+I'd recommend use `buildGoModule (finalAttrs: {})` instead, or at least use `rec`. This may not work with r-ryantm.

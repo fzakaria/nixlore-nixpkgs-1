@@ -1,30 +1,23 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hiddify-next: init at 1.1.1
-Date: Wed, 10 Apr 2024 13:35:22 +0000
-Message-ID: <303085.rc1559449552@nixpkgs.nixlore.dev>
-In-Reply-To: <303085.r1991714600@nixpkgs.nixlore.dev>
-References: <303085@nixpkgs.nixlore.dev> <303085.r1991714600@nixpkgs.nixlore.dev>
+Subject: Re: glide-media-player does not respond
+Date: Wed, 10 Apr 2024 13:37:05 +0000
+Message-ID: <303109.c2047568389@nixpkgs.nixlore.dev>
+In-Reply-To: <303109@nixpkgs.nixlore.dev>
+References: <303109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303085#discussion_r1559449552
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303109#issuecomment-2047568389
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/hiddify-next/default.nix b/pkgs/applications/networking/hiddify-next/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  dontUnpack = true;
-> +
-> +  appimageContents = appimageTools.extractType2 {
-> +    inherit name src;
-> +  };
-> +
-> +  installPhase = ''
+> Try:
+> 
+>     1. Removing `~/.cache/glide` and `~/.cache/gstreamer-1.0`
+> 
+>     2. Post any log you've seen when running the program.
 
-```suggestion
-  installPhase = ''
-    runHook preInstall
-```
+Sadly 1 also does not help and not return error.
+Probably it caused by Nvidia.
+Thanks.

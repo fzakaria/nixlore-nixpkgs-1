@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.ghcjs.buildPackages.haskell.compiler.ghc{98,HEAD}
-Date: Tue, 09 Apr 2024 20:21:33 +0000
-Message-ID: <286397.c2045986851@nixpkgs.nixlore.dev>
-In-Reply-To: <286397@nixpkgs.nixlore.dev>
-References: <286397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mqtt2influxdb: add missing package option
+Date: Wed, 10 Apr 2024 07:19:33 +0000
+Message-ID: <286099.c2046698617@nixpkgs.nixlore.dev>
+In-Reply-To: <286099@nixpkgs.nixlore.dev>
+References: <286099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286397#issuecomment-2045986851
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286099#issuecomment-2046698617
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#302887 fixes the cache problems with the newer emcsripten. We'll have to wait for #302552 which fixes an unrelated problem in LLVM for ghcjs.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3770

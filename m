@@ -1,15 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "evenbrenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deps: remove
-Date: Wed, 10 Apr 2024 05:58:16 +0000
-Message-ID: <302970.merged.1712728696@nixpkgs.nixlore.dev>
-In-Reply-To: <302970@nixpkgs.nixlore.dev>
-References: <302970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jotta-cli: init jotta-cli
+Date: Wed, 10 Apr 2024 05:58:48 +0000
+Message-ID: <302570.rc1558888072@nixpkgs.nixlore.dev>
+In-Reply-To: <302570.rc1557574775@nixpkgs.nixlore.dev>
+References: <302570@nixpkgs.nixlore.dev> <302570.rc1557574775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302970
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302570#discussion_r1558888072
+X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad93af0d07ecbcf8d554374a87d470b76a6f879d.
+> diff --git a/nixos/modules/services/networking/jotta-cli.md b/nixos/modules/services/networking/jotta-cli.md
+> @@ -0,0 +1,17 @@
+> +# Jottacloud Command-line Tool {#module-services-jotta-cli}
+
+```
+enable = mkEnableOption "Jottacloud Command-line Tool. Make jotta-cli available in the environment and start a user service that runs jottad."
+```

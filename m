@@ -1,19 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Kernel updates for 2024-04-10
-Date: Wed, 10 Apr 2024 16:04:16 +0000
-Message-ID: <303136.r1992131591@nixpkgs.nixlore.dev>
-In-Reply-To: <303136@nixpkgs.nixlore.dev>
-References: <303136@nixpkgs.nixlore.dev>
+Subject: Re: audacious plugins are hard to extend, causing infinite recursion
+Date: Wed, 10 Apr 2024 16:04:24 +0000
+Message-ID: <303143.c2047937338@nixpkgs.nixlore.dev>
+In-Reply-To: <303143@nixpkgs.nixlore.dev>
+References: <303143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303136#pullrequestreview-1992131591
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303143#issuecomment-2047937338
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Instead of adding `audacious`, did you try to add `audaciouaBare` instead?
 
-Diff LGTM.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+`audaciousBare` is `audacious` without `audacious-plugins` as input, and it is used to break the loop.

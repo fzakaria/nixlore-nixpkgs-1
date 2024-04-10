@@ -1,15 +1,29 @@
-From: "kanielrkirby" <kanielrkirby@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazysql: init at 0.1.8
-Date: Wed, 10 Apr 2024 20:38:07 +0000
-Message-ID: <303164.closed.1712781487@nixpkgs.nixlore.dev>
-In-Reply-To: <303164@nixpkgs.nixlore.dev>
-References: <303164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adventure-games-studio: init at 3.6.1.23
+Date: Wed, 10 Apr 2024 20:41:35 +0000
+Message-ID: <303177.rc1560033093@nixpkgs.nixlore.dev>
+In-Reply-To: <303177.patch.fe63779ae2b0@nixpkgs.nixlore.dev>
+References: <303177@nixpkgs.nixlore.dev> <303177.patch.fe63779ae2b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303164
-X-GitHub-Login: kanielrkirby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303177#discussion_r1560033093
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ad/adventure-games-studio/package.nix b/pkgs/by-name/ad/adventure-games-studio/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +, libogg
+> +, libtheora
+> +, libvorbis
+> +, SDL2
+> +, SDL2_sound
+> +}:
+> +
+> +stdenv.mkDerivation(finalAttrs: {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

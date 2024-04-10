@@ -1,15 +1,27 @@
-From: "Septias" <Septias@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: electron-unwrapped-28.2.10
-Date: Wed, 10 Apr 2024 13:30:33 +0000
-Message-ID: <302457.c2047552746@nixpkgs.nixlore.dev>
-In-Reply-To: <302457@nixpkgs.nixlore.dev>
-References: <302457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.12 -> 1.5.16
+Date: Wed, 10 Apr 2024 13:44:47 +0000
+Message-ID: <302129.r1991743200@nixpkgs.nixlore.dev>
+In-Reply-To: <302129@nixpkgs.nixlore.dev>
+References: <302129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302457#issuecomment-2047552746
-X-GitHub-Login: Septias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302129#pullrequestreview-1991743200
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is obsidian always fucking up my configuration? :joy: Just recently it had some insecure electron package and now this...
+Approved.
+
+LGTM
+
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/302129
+
+1 package built:
+tandoor-recipes
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>

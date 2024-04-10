@@ -1,27 +1,15 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keydb: init at 6.3.4
-Date: Wed, 10 Apr 2024 07:36:42 +0000
-Message-ID: <301804.rc1558990852@nixpkgs.nixlore.dev>
-In-Reply-To: <301804.rc1558894035@nixpkgs.nixlore.dev>
-References: <301804@nixpkgs.nixlore.dev> <301804.rc1558894035@nixpkgs.nixlore.dev>
+Subject: Re: Can't build anything from nixos-unstable if 'src' is a directory
+Date: Wed, 10 Apr 2024 07:46:04 +0000
+Message-ID: <302046.c2046772553@nixpkgs.nixlore.dev>
+In-Reply-To: <302046@nixpkgs.nixlore.dev>
+References: <302046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301804#discussion_r1558990852
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302046#issuecomment-2046772553
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keydb/package.nix b/pkgs/by-name/ke/keydb/package.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "keydb";
-> +  version = "6.3.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "snapchat";
-> +    repo = pname;
-
-ah i see, thanks for the input :)
+The lqx backport was merged and will appear on the stable channel in probably a few days. Closing.

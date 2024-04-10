@@ -1,56 +1,27 @@
-From: "Kaniel Kirby" <piratey7007@runbox.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pkgs: add lazysql
-Date: Wed, 10 Apr 2024 22:56:47 +0000
-Message-ID: <303238.patch.abe27b541cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <303238@nixpkgs.nixlore.dev>
-References: <303238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.1.3 -> 3.1.4
+Date: Wed, 10 Apr 2024 22:57:06 +0000
+Message-ID: <303236.c2048566806@nixpkgs.nixlore.dev>
+In-Reply-To: <303236@nixpkgs.nixlore.dev>
+References: <303236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303238/commits/abe27b541cbc9fd209fa1cae63ceb9b75dbf72f6
-X-GitHub-Login: kanielrkirby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303236#issuecomment-2048566806
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazysql/package.nix | 31 +++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/la/lazysql/package.nix
+Result of `nixpkgs-review pr 303236` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
-new file mode 100644
-index 000000000000..6f78d0994d35
---- /dev/null
-+++ b/pkgs/by-name/la/lazysql/package.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, stdenv
-+, buildGoModule
-+, fetchFromGitHub
-+, xorg ? null
-+, darwin ? null
-+}:
-+
-+buildGoModule rec {
-+  pname = "lazysql";
-+  version = "0.1.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "jorgerojas26";
-+    repo = "lazysql";
-+    rev = "v${version}";
-+    hash = "sha256-yPf9/SM4uET/I8FsDU1le9JgxELu0DR9k7mv8PnBwvQ=";
-+  };
-+
-+  vendorHash = "sha256-tgD6qoCVC1ox15VPJWVvhe4yg3R81ktMuW2dsaU69rY=";
-+
-+  buildInputs = lib.optionals stdenv.isLinux [ xorg.libX11 ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
-+
-+  meta = with lib; {
-+    description = "A cross-platform TUI database management tool written in Go";
-+    homepage = "https://github.com/jorgerojas26/lazysql";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ kanielrkirby ];
-+    mainProgram = "lazysql";
-+  };
-+}
+  9 packages marked as broken and skipped:
+
+- mujoco
+- python311Packages.mujoco
+- python311Packages.mujoco.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist

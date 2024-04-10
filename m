@@ -1,47 +1,70 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildLuarocksPackage: rework fixup phase
-Date: Wed, 10 Apr 2024 20:19:15 +0000
-Message-ID: <303198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] toVimPlugin: prepends 'vimPlugin' to the name
+Date: Wed, 10 Apr 2024 20:19:16 +0000
+Message-ID: <303198.patch.c73601162fb6@nixpkgs.nixlore.dev>
+In-Reply-To: <303198@nixpkgs.nixlore.dev>
+References: <303198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303198/commits/c73601162fb6d91c194bedc8af321ac7c2b30d84
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-structured config is easier to work with/reason about than a raw string## Description of changes
+Neovim plugins built with buildNeovimPlugin are based on derivations
+from the lua package set, ie., they are a flat-install (no share/lua/5.1
+nesting) with some post-processing.
 
-## Things done
+While debugging, I noticed their name lacked the vimplugin prefix,
+making them a bit harder to diagnose if the derivation was the vimplugin
+or not.
+So I hardcoded 'namePrefix' (why let the user change that ?) and moved
+it to toVimPlugin so it applies to lua-based plugins as well.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Before this PR:
+➜ nix-build -A vimPlugins.plenary-nvim
+/nix/store/zyvdf7c1k4q2ykg6jydpf5c31g9j921s-lua5.1-plenary.nvim-scm-1-unstable-2024-03-25
 
+After this PR
+➜ nix-build -A vimPlugins.plenary-nvim
+/nix/store/dy4rjzjbhshi109i6969f39vd9xbjgs1-vimplugin-lua5.1-plenary.nvim-scm-1-unstable-2024-03-25
 ---
+ pkgs/applications/editors/vim/plugins/build-vim-plugin.nix | 4 +---
+ pkgs/applications/editors/vim/plugins/vim-utils.nix        | 1 +
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303198
-base-commit: ddcd5f27629170e0f2d408a52ed6e90727f74de1
+diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+index 1611adc97ee3..16ce0e107c44 100644
+--- a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
++++ b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+@@ -13,7 +13,6 @@ rec {
+ 
+   buildVimPlugin =
+     { name ? "${attrs.pname}-${attrs.version}"
+-    , namePrefix ? "vimplugin-"
+     , src
+     , unpackPhase ? ""
+     , configurePhase ? ":"
+@@ -27,8 +26,7 @@ rec {
+     }@attrs:
+     let
+       drv = stdenv.mkDerivation (attrs // {
+-        name = namePrefix + name;
+-
++        inherit name;
+         inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+ 
+         installPhase = ''
+diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+index 7b023118f057..d5536ee3b63a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-utils.nix
++++ b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+@@ -415,6 +415,7 @@ rec {
+ 
+   toVimPlugin = drv:
+     drv.overrideAttrs(oldAttrs: {
++      name = "vimplugin-${oldAttrs.name}";
+       # dont move the "doc" folder since vim expects it
+       forceShare = [ "man" "info" ];
+ 

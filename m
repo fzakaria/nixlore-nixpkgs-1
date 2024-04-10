@@ -1,26 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana-loki,promtail: 2.9.6 -> 3.0.0
-Date: Wed, 10 Apr 2024 12:59:56 +0000
-Message-ID: <302709.rc1559391577@nixpkgs.nixlore.dev>
-In-Reply-To: <302709.rc1558810032@nixpkgs.nixlore.dev>
-References: <302709@nixpkgs.nixlore.dev> <302709.rc1558810032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.anywidget: 0.9.4 -> 0.9.7
+Date: Wed, 10 Apr 2024 13:15:37 +0000
+Message-ID: <303023.closed.1712754937@nixpkgs.nixlore.dev>
+In-Reply-To: <303023@nixpkgs.nixlore.dev>
+References: <303023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302709#discussion_r1559391577
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303023
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-> @@ -38,9 +40,15 @@ buildGoModule rec {
->        --prefix LD_LIBRARY_PATH : "${lib.getLib systemd}/lib"
->    '';
->  
-> -  passthru.tests = { inherit (nixosTests) loki; };
-> +  passthru.tests = {
-> +    inherit (nixosTests) loki;
-> +    version = testers.testVersion {
-> +      command = "${grafana-loki}/bin/loki --version";
-
-Yes that would work as well :)
+Closed without merging.

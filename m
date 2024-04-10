@@ -1,37 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imchairmanm" <imchairmanm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: unstable-2024-04-03 -> unstable-2024-04-05
-Date: Wed, 10 Apr 2024 09:44:29 +0000
-Message-ID: <303066.patch.ce27583abac5@nixpkgs.nixlore.dev>
-In-Reply-To: <303066@nixpkgs.nixlore.dev>
-References: <303066@nixpkgs.nixlore.dev>
+Subject: Build failure: ipu6-drivers
+Date: Wed, 10 Apr 2024 09:45:19 +0000
+Message-ID: <303067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303066/commits/ce27583abac595449a04ac7b5817a7f95d0eccd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303067
+X-GitHub-Login: imchairmanm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 1b621045368d..5a6dcfe79e90 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -307,11 +307,11 @@
-         "src": {
-             "owner": "flyinghead",
-             "repo": "flycast",
--            "rev": "a0c81d2f2a393bd34caf6f15c1231ba4e2175405",
--            "hash": "sha256-hajTfovkSH7l6AayQyiHI7E4I/82pBhQnDSxo0BcYu0=",
-+            "rev": "9d6eab74e1eb182d627f63e1db79752852e9d230",
-+            "hash": "sha256-Zi98lszi42XV6u0RhOnt6TVqAfdSaZRcpJIJDwI+ThU=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-04-03"
-+        "version": "unstable-2024-04-05"
-     },
-     "fmsx": {
-         "fetcher": "fetchFromGitHub",
+Steps to reproduce the behavior:
+1. build linuxKernel.packages.linux_6_8.ipu6-drivers on unstable
+
+### Build log
+
+https://gist.github.com/imchairmanm/09df2e3fe9b38c23b79b9029213a86c5
+
+### Additional context
+
+Not sure when the break occurred, but this stopped working at some point.
+
+The failure occurs when I have this in my configuration.nix file:
+
+```
+hardware.ipu6.enable = true;
+hardware.ipu6.platform = "ipu6ep";
+```
+
+I'm on a X1 Carbon gen 10.  Not sure if it's relevant, but I filed a [similar build failure](https://github.com/NixOS/nixpkgs/issues/267416) previously for a previous version if that's helpful context.
+
+### Notify maintainers
+
+@mweinelt
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.9, NixOS, 24.05 (Uakari), 24.05.20240408.4cba8b5`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/450afzqlzzgw6wnyc3dwysf3i5yxyqkr-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/303067

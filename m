@@ -1,16 +1,15 @@
-From: "ArtemChandragupta" <ArtemChandragupta@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: electron-unwrapped-28.2.10
-Date: Wed, 10 Apr 2024 18:25:46 +0000
-Message-ID: <302457.c2048195689@nixpkgs.nixlore.dev>
-In-Reply-To: <302457@nixpkgs.nixlore.dev>
-References: <302457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "Unwrap python scripts when building an environment"
+Date: Wed, 10 Apr 2024 18:39:45 +0000
+Message-ID: <302385.c2048210874@nixpkgs.nixlore.dev>
+In-Reply-To: <302385@nixpkgs.nixlore.dev>
+References: <302385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302457#issuecomment-2048195689
-X-GitHub-Login: ArtemChandragupta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302385#issuecomment-2048210874
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is still relevant for me
-![image](https://github.com/NixOS/nixpkgs/assets/90765302/130861e2-902f-482a-845c-c486c841056f)
+This has also broken mailman at runtime, [as can be seen](https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.mailman.x86_64-linux) from its NixOS test.

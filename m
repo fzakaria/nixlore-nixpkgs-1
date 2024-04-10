@@ -1,12 +1,12 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql12Packages.lantern: 0.2.2 -> 0.2.3
+Subject: Re: [PATCH 0/1] postgresql15JitPackages.lantern: 0.2.2 -> 0.2.3
 Date: Wed, 10 Apr 2024 09:31:38 +0000
-Message-ID: <302992.closed.1712741498@nixpkgs.nixlore.dev>
-In-Reply-To: <302992@nixpkgs.nixlore.dev>
-References: <302992@nixpkgs.nixlore.dev>
+Message-ID: <302994.closed.1712741498@nixpkgs.nixlore.dev>
+In-Reply-To: <302994@nixpkgs.nixlore.dev>
+References: <302994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302994
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

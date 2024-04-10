@@ -1,15 +1,17 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux kernel: prefer zstd where possible
-Date: Wed, 10 Apr 2024 08:44:16 +0000
-Message-ID: <302300.c2046925942@nixpkgs.nixlore.dev>
-In-Reply-To: <302300@nixpkgs.nixlore.dev>
-References: <302300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mido: fix build with new python3.pkgs.packaging version
+Date: Wed, 10 Apr 2024 09:34:42 +0000
+Message-ID: <302477.c2047030126@nixpkgs.nixlore.dev>
+In-Reply-To: <302477@nixpkgs.nixlore.dev>
+References: <302477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302300#issuecomment-2046925942
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302477#issuecomment-2047030126
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd personally be more worried about the modules, since some of them go into the initrd. If I understand correctly, this is where you observed the increase from 7.6MB to 9.4MB, which seems quite bad.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3772

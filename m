@@ -1,15 +1,27 @@
-From: "sjbodzo" <sjbodzo@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auth0-cli: 1.1.2 -> 1.4.0
-Date: Wed, 10 Apr 2024 14:58:13 +0000
-Message-ID: <301875.c2047787908@nixpkgs.nixlore.dev>
-In-Reply-To: <301875@nixpkgs.nixlore.dev>
-References: <301875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: 23.12.1 -> 24.04
+Date: Wed, 10 Apr 2024 15:06:34 +0000
+Message-ID: <302013.rc1559622819@nixpkgs.nixlore.dev>
+In-Reply-To: <302013.rc1559582588@nixpkgs.nixlore.dev>
+References: <302013@nixpkgs.nixlore.dev> <302013.rc1559582588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301875#issuecomment-2047787908
-X-GitHub-Login: sjbodzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302013#discussion_r1559622819
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased off upstream origin with `preCheck` bypassing the errant tests.
+> diff --git a/pkgs/development/python-modules/pip-system-certs/default.nix b/pkgs/development/python-modules/pip-system-certs/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    setuptools-scm
+> +    wheel
+> +    git-versioner
+> +  ];
+> +
+> +  buildInputs = [
+> +    wrapt
+> +  ];
+
+Thanks for catching all these issues. Will be more careful next time

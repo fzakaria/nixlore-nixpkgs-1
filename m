@@ -1,63 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.llama-index-multi-modal-llms-openai: format with nixfmt
-Date: Wed, 10 Apr 2024 07:12:47 +0000
-Message-ID: <303041.patch.3025317a394e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.llama-index-readers-file: 0.1.15 -> 0.1.16
+Date: Wed, 10 Apr 2024 07:12:48 +0000
+Message-ID: <303041.patch.70d7f3852225@nixpkgs.nixlore.dev>
 In-Reply-To: <303041@nixpkgs.nixlore.dev>
 References: <303041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303041/commits/3025317a394e414e8a639713dbc8e359a9ff6403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303041/commits/70d7f38522257d4b81f0d3732fe845a9b23da8be
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 23 ++++++++-----------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ .../python-modules/llama-index-readers-file/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-multi-modal-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-multi-modal-llms-openai/default.nix
-index 2febabe75ef4..389f2c6fe763 100644
---- a/pkgs/development/python-modules/llama-index-multi-modal-llms-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-multi-modal-llms-openai/default.nix
-@@ -1,10 +1,11 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, llama-index-core
--, llama-index-llms-openai
--, poetry-core
--, pythonOlder
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  llama-index-core,
-+  llama-index-llms-openai,
-+  poetry-core,
-+  pythonOlder,
- }:
+diff --git a/pkgs/development/python-modules/llama-index-readers-file/default.nix b/pkgs/development/python-modules/llama-index-readers-file/default.nix
+index a15ce6edf0f7..f62da3ce969f 100644
+--- a/pkgs/development/python-modules/llama-index-readers-file/default.nix
++++ b/pkgs/development/python-modules/llama-index-readers-file/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-@@ -20,9 +21,7 @@ buildPythonPackage rec {
-     hash = "sha256-miN/T4htHiDCfpST6As+H4dThZSB/xtY/iW3qjmxmKI=";
+   pname = "llama-index-readers-file";
+-  version = "0.1.15";
++  version = "0.1.16";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "llama_index_readers_file";
+     inherit version;
+-    hash = "sha256-mAh9mDofLSaWGAUhfxPSSw8jy76OMtIyeuhrHuZo07I=";
++    hash = "sha256-fyW4/drxqRusBsZnJ7kTtI4m72hxT81RlwUbP3EPTPo=";
    };
  
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     llama-index-core
-@@ -32,9 +31,7 @@ buildPythonPackage rec {
-   # Tests are only available in the mono repo
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "llama_index.multi_modal_llms.openai"
--  ];
-+  pythonImportsCheck = [ "llama_index.multi_modal_llms.openai" ];
- 
-   meta = with lib; {
-     description = "LlamaIndex Multi-Modal-Llms Integration for OpenAI";
+   pythonRelaxDeps = [

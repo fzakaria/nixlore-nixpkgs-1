@@ -1,15 +1,15 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mailutils looks for its config file at ${pkgs.mailutils}/etc/mailutils.conf instead of /etc/mailutils.conf
-Date: Wed, 10 Apr 2024 16:48:00 +0000
-Message-ID: <297477.closed.1712767680@nixpkgs.nixlore.dev>
-In-Reply-To: <297477@nixpkgs.nixlore.dev>
-References: <297477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Wed, 10 Apr 2024 19:49:23 +0000
+Message-ID: <297434.c2048322589@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297477
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2048322589
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The separation is merged! 🎉

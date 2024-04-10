@@ -1,16 +1,19 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anchor: init at 0.29.0
-Date: Wed, 10 Apr 2024 09:15:40 +0000
-Message-ID: <302585.c2046987209@nixpkgs.nixlore.dev>
-In-Reply-To: <302585@nixpkgs.nixlore.dev>
-References: <302585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] androidStudioPackages.{stable, beta, canary}: update to latest releases
+Date: Wed, 10 Apr 2024 09:28:17 +0000
+Message-ID: <303037.c2047016986@nixpkgs.nixlore.dev>
+In-Reply-To: <303037@nixpkgs.nixlore.dev>
+References: <303037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302585#issuecomment-2046987209
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303037#issuecomment-2047016986
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Aleksanaa @wegank,
-Thanks for the review, please help me merge this PR. Thank you so much.
+emulator is indeed broken, but I think it's not tied to version of android studio but to version of SDK
+
+maybe @msfjarvis can comment, if emulator works for you
+
+no need to block this PR, while I instigate further

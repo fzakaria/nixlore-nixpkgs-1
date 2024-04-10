@@ -1,20 +1,30 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua: 0.10.2 -> 0.10.3
-Date: Wed, 10 Apr 2024 19:59:27 +0000
-Message-ID: <303188.c2048336475@nixpkgs.nixlore.dev>
-In-Reply-To: <303188@nixpkgs.nixlore.dev>
-References: <303188@nixpkgs.nixlore.dev>
+Subject: Package request: Upnote
+Date: Wed, 10 Apr 2024 19:59:30 +0000
+Message-ID: <303191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303188#issuecomment-2048336475
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303191
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Proprietary notetaking apps with syncing support.
 
-  2 packages built:
+**Metadata**
 
-- uiua
-- uiua386
+* homepage URL: https://getupnote.com/
+* source URL: N/A
+* license: EULA
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/303191

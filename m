@@ -1,15 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hetznerHEAD: init at 0.9pre20221026.
-Date: Wed, 10 Apr 2024 04:45:28 +0000
-Message-ID: <300023.c2046531057@nixpkgs.nixlore.dev>
-In-Reply-To: <300023@nixpkgs.nixlore.dev>
-References: <300023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 8.6.0 -> 8.7.1
+Date: Wed, 10 Apr 2024 06:07:22 +0000
+Message-ID: <299580.merged.1712729242@nixpkgs.nixlore.dev>
+In-Reply-To: <299580@nixpkgs.nixlore.dev>
+References: <299580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300023#issuecomment-2046531057
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299580
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't forgotten about this, but I've fallen ill and am on the mend.
+Merged into staging as d68f826302d7e4947b872c8e7ed2110b08c801a8.

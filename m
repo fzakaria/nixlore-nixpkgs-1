@@ -1,17 +1,29 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg_7: add support for MPEG-5 EVC en/decoding
-Date: Wed, 10 Apr 2024 22:44:49 +0000
-Message-ID: <303165.r1992797380@nixpkgs.nixlore.dev>
-In-Reply-To: <303165@nixpkgs.nixlore.dev>
-References: <303165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adventure-games-studio: init at 3.6.1.23
+Date: Wed, 10 Apr 2024 22:44:52 +0000
+Message-ID: <303177.rc1560133008@nixpkgs.nixlore.dev>
+In-Reply-To: <303177.patch.fe63779ae2b0@nixpkgs.nixlore.dev>
+References: <303177@nixpkgs.nixlore.dev> <303177.patch.fe63779ae2b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303165#pullrequestreview-1992797380
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303177#discussion_r1560133008
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ad/adventure-games-studio/package.nix b/pkgs/by-name/ad/adventure-games-studio/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    cp -r usr/share $out/share
+> +    runHook PostInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +
+> +    homepage = "https://www.adventuregamestudio.co.uk/";
+> +    description = "Adventure Game Studio (AGS) - is the IDE and the engine meant for creating and running videogames of adventure genre.";
 
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+```suggestion
+    description = "Adventure Game Studio engine (version 3) meant for running adventure games.";
+```

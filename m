@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qovery-cli: 0.86.2 -> 0.87.0
-Date: Wed, 10 Apr 2024 14:41:56 +0000
-Message-ID: <303128.patch.50939388bd53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qovery-cli: format with nixfmt
+Date: Wed, 10 Apr 2024 14:41:57 +0000
+Message-ID: <303128.patch.392c8da87746@nixpkgs.nixlore.dev>
 In-Reply-To: <303128@nixpkgs.nixlore.dev>
 References: <303128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303128/commits/50939388bd533ecfe2db3e9a25a5cf4ff04ef342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303128/commits/392c8da8774676f4adaba2d98fcc2823810fa779
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/qovery-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/qovery-cli/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
-index bbfcbbe6548a..055c79243951 100644
+index 055c79243951..ae0690e56c7a 100644
 --- a/pkgs/tools/admin/qovery-cli/default.nix
 +++ b/pkgs/tools/admin/qovery-cli/default.nix
-@@ -8,13 +8,13 @@
+@@ -1,9 +1,10 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, installShellFiles
+-, qovery-cli
+-, testers
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  qovery-cli,
++  testers,
+ }:
  
  buildGoModule rec {
-   pname = "qovery-cli";
--  version = "0.86.2";
-+  version = "0.87.0";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AUrN5T6Z4T0WLsBwv/zXb9CSrwGCAV5nh+42MktRxvo=";
-+    hash = "sha256-JUyhVq3xMPV9s4OCfkKgCnSMjztYDPJgS4A+jJOZofE=";
-   };
+@@ -19,9 +20,7 @@ buildGoModule rec {
  
    vendorHash = "sha256-Lwg3PFmSipaaYtu88c1qI/Ws50TQOqEu4mSuxcpx3zI=";
+ 
+-  nativeBuildInputs = [
+-    installShellFiles
+-  ];
++  nativeBuildInputs = [ installShellFiles ];
+ 
+   postInstall = ''
+     installShellCompletion --cmd ${pname} \

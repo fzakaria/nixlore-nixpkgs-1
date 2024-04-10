@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openblas: 0.3.26 -> 0.3.27
-Date: Wed, 10 Apr 2024 19:56:00 +0000
-Message-ID: <301733.c2048331691@nixpkgs.nixlore.dev>
-In-Reply-To: <301733@nixpkgs.nixlore.dev>
-References: <301733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scalafix: 0.10.0 -> 0.12.0
+Date: Wed, 10 Apr 2024 20:23:23 +0000
+Message-ID: <301909.r1992611845@nixpkgs.nixlore.dev>
+In-Reply-To: <301909@nixpkgs.nixlore.dev>
+References: <301909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301733#issuecomment-2048331691
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301909#pullrequestreview-1992611845
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has since committed https://github.com/OpenMathLib/OpenBLAS/commit/48e017de095018c60d83355804a3075658b4970c, which does fix the build, but I wonder whether it might be papering over an underlying issue, since it's usually fine to run tests for same-architecture static builds.
+Approved.
+
+Reviewed-by: liff <liff@users.noreply.github.com>

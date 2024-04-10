@@ -1,28 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugdom2: init at 4.0.0
-Date: Wed, 10 Apr 2024 12:21:43 +0000
-Message-ID: <279599.rc1559339711@nixpkgs.nixlore.dev>
-In-Reply-To: <279599.patch.07dfda42f678@nixpkgs.nixlore.dev>
-References: <279599@nixpkgs.nixlore.dev> <279599.patch.07dfda42f678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Wed, 10 Apr 2024 12:25:06 +0000
+Message-ID: <279789.c2047407090@nixpkgs.nixlore.dev>
+In-Reply-To: <279789@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279599#discussion_r1559339711
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#issuecomment-2047407090
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bugdom2/package.nix b/pkgs/by-name/bu/bugdom2/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +    makeWrapper
-> +    SDL2
-> +  ];
-> +
-> +  buildInputs = [
-> +    SDL2
+> FYI: after today's nixos-unstable update (bump from last week) my Asus PG278Q became completely invisible to the system
 
-Seems like we should include libGL as well (and not only for darwin?)
-See ofBorg failure on darwin: https://github.com/NixOS/nixpkgs/pull/279599/checks?check_run_id=21189764100
+Actually I had to run this manually after system booted (those 2 hotplugs might be redundant, but I'm not sure):
+```
+echo on >/sys/kernel/debug/dri/1/DP-1/force
+echo 1 >/sys/kernel/debug/dri/1/DP-1/trigger_hotplug
+cat /run/current-system/firmware/edid/PG278Q_120.bin >/sys/kernel/debug/dri/1/DP-1/edid_override
+echo 1 >/sys/kernel/debug/dri/1/DP-1/trigger_hotplug
+```
+
+so the kernel stopped handling `video=DP-1:e`

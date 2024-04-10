@@ -1,19 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus-nats-exporter: new module
-Date: Wed, 10 Apr 2024 15:25:46 +0000
-Message-ID: <291321.r1992035863@nixpkgs.nixlore.dev>
-In-Reply-To: <291321@nixpkgs.nixlore.dev>
-References: <291321@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_45_=E2=86=92_46?=
+Date: Wed, 10 Apr 2024 21:29:08 +0000
+Message-ID: <291339.c2048465887@nixpkgs.nixlore.dev>
+In-Reply-To: <291339@nixpkgs.nixlore.dev>
+References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291321#pullrequestreview-1992035863
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-2048465887
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+In the context of that PR, I'm inclined to rebase now to hopefully get more effective testing. Thanks for catching that @fabianhjr 
 
-thank you very much!
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+I've also kicked off a new eval. I'm already running this on my system (minus the gst updates I just pushed).

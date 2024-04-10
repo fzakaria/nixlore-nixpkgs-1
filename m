@@ -1,40 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.langchain-core: 0.1.40 -> 0.1.41
-Date: Wed, 10 Apr 2024 21:37:25 +0000
-Message-ID: <303223.patch.3944e8ada4e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.langsmith: 0.1.42 -> 0.1.45
+Date: Wed, 10 Apr 2024 21:37:26 +0000
+Message-ID: <303223.patch.f973d87b1bf2@nixpkgs.nixlore.dev>
 In-Reply-To: <303223@nixpkgs.nixlore.dev>
 References: <303223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303223/commits/3944e8ada4e1038be2399ea8fa0a83bee8de20cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303223/commits/f973d87b1bf25e11f1305f0e4d00eda70158b2d6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/langchain-ai/langsmith-sdk/compare/refs/tags/v0.1.42...v0.1.45
+
+Changelog: https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.1.45
 ---
- pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
+ pkgs/development/python-modules/langsmith/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index 20a98496dbf7..0ad445301cc6 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
+index 8578209e728b..db00f39cfe89 100644
+--- a/pkgs/development/python-modules/langsmith/default.nix
++++ b/pkgs/development/python-modules/langsmith/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "langchain-core";
--  version = "0.1.40";
-+  version = "0.1.41";
+   pname = "langsmith";
+-  version = "0.1.42";
++  version = "0.1.45";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
 @@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "langchain_core";
-     inherit version;
--    hash = "sha256-NMBvwObTU0tzjGP4VANEa0vnEWFmW34JH5uxnJFOwQA=";
-+    hash = "sha256-QAIwSIOyUa+Mt4HwHFn1au7li+Qsll273soKO/uPlq8=";
+     owner = "langchain-ai";
+     repo = "langsmith-sdk";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jt7uVDWOJbq14RepJoRHDBzp5nGWq26GRbr9ayqlFEM=";
++    hash = "sha256-8A9wqhM8U5Q8o0uMyu+LQKhV+1Nsyg4opJjwylc6kkI=";
    };
  
-   pythonRelaxDeps = [
+   sourceRoot = "${src.name}/python";

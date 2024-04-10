@@ -1,15 +1,16 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "hufman" <hufman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] envfs: 1.0.3 -> 1.0.6
-Date: Wed, 10 Apr 2024 16:59:44 +0000
-Message-ID: <303135.merged.1712768384@nixpkgs.nixlore.dev>
-In-Reply-To: <303135@nixpkgs.nixlore.dev>
-References: <303135@nixpkgs.nixlore.dev>
+Subject: Re: audacious plugins are hard to extend, causing infinite recursion
+Date: Wed, 10 Apr 2024 17:00:00 +0000
+Message-ID: <303143.c2048054755@nixpkgs.nixlore.dev>
+In-Reply-To: <303143@nixpkgs.nixlore.dev>
+References: <303143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303135
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303143#issuecomment-2048054755
+X-GitHub-Login: hufman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 7d63c1c24aa086ac45a46881c62c44be5c45c41b.
+Oh that's a neat trick! I'll try that approach out next. Thank you so much!
+I tried out the extra-plugins approach here, seems to work but is not ergonomic: https://github.com/NixOS/nixpkgs/commit/7135180b6ed34868121bbfa57e484b998b2609d3

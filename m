@@ -1,15 +1,15 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_juce_7.0.10_=E2=86=92_7.0.11?=
-Date: Wed, 10 Apr 2024 17:57:26 +0000
-Message-ID: <302844.closed.1712771846@nixpkgs.nixlore.dev>
-In-Reply-To: <302844@nixpkgs.nixlore.dev>
-References: <302844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: add patch for CVE-2024-27297
+Date: Wed, 10 Apr 2024 18:07:47 +0000
+Message-ID: <303024.merged.1712772467@nixpkgs.nixlore.dev>
+In-Reply-To: <303024@nixpkgs.nixlore.dev>
+References: <303024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303024
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0a575927201286ce270672a1ebd95bbe09e18e0d.

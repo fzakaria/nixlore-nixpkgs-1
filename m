@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] linux-firmware: 20240312 -> 20240410
-Date: Wed, 10 Apr 2024 16:34:42 +0000
-Message-ID: <303155.merged.1712766882@nixpkgs.nixlore.dev>
-In-Reply-To: <303155@nixpkgs.nixlore.dev>
-References: <303155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS Integration Tests: Enable again for darwin
+Date: Wed, 10 Apr 2024 16:36:12 +0000
+Message-ID: <303150.r1992207374@nixpkgs.nixlore.dev>
+In-Reply-To: <303150@nixpkgs.nixlore.dev>
+References: <303150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303155
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303150#pullrequestreview-1992207374
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 4f9bd419f5a400af7bedee6e5e4706f30bd36f44.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

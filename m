@@ -1,71 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ilian" <ilian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.bleak-retry-connector: format with nixfmt
-Date: Wed, 10 Apr 2024 06:47:39 +0000
-Message-ID: <303038.patch.3991ad9d8776@nixpkgs.nixlore.dev>
-In-Reply-To: <303038@nixpkgs.nixlore.dev>
-References: <303038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.oci: 2.125.1 -> 2.125.2
+Date: Wed, 10 Apr 2024 06:50:04 +0000
+Message-ID: <302918.r1990912602@nixpkgs.nixlore.dev>
+In-Reply-To: <302918@nixpkgs.nixlore.dev>
+References: <302918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303038/commits/3991ad9d877613a7cedf7c7661271021f1a29c7c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302918#pullrequestreview-1990912602
+X-GitHub-Login: ilian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bleak-retry-connector/default.nix         | 31 +++++++++----------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-index ef61bb131a27..1cc552f2aafb 100644
---- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
-+++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-@@ -1,14 +1,15 @@
--{ lib
--, async-timeout
--, bleak
--, bluetooth-adapters
--, dbus-fast
--, buildPythonPackage
--, fetchFromGitHub
--, poetry-core
--, pytestCheckHook
--, pythonOlder
--, pytest-asyncio
-+{
-+  lib,
-+  async-timeout,
-+  bleak,
-+  bluetooth-adapters,
-+  dbus-fast,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pytest-asyncio,
- }:
- 
- buildPythonPackage rec {
-@@ -30,9 +31,7 @@ buildPythonPackage rec {
-       --replace-fail " --cov=bleak_retry_connector --cov-report=term-missing:skip-covered" ""
-   '';
- 
--  build-system = [
--    poetry-core
--  ];
-+  build-system = [ poetry-core ];
- 
-   dependencies = [
-     async-timeout
-@@ -53,9 +52,7 @@ buildPythonPackage rec {
-     "test_establish_connection_without_dangerous_use_cached_services"
-   ];
- 
--  pythonImportsCheck = [
--    "bleak_retry_connector"
--  ];
-+  pythonImportsCheck = [ "bleak_retry_connector" ];
- 
-   meta = with lib; {
-     description = "Connector for Bleak Clients that handles transient connection failures";
+Reviewed-by: ilian <ilian@users.noreply.github.com>

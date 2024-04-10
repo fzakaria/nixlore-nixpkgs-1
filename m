@@ -1,34 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Add beforeApply option attribute
-Date: Wed, 10 Apr 2024 10:15:50 +0000
-Message-ID: <302905.rc1559194439@nixpkgs.nixlore.dev>
-In-Reply-To: <302905.rc1558340087@nixpkgs.nixlore.dev>
-References: <302905@nixpkgs.nixlore.dev> <302905.rc1558340087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stow: 2.3.1 -> 2.4.0
+Date: Wed, 10 Apr 2024 10:16:47 +0000
+Message-ID: <303021.rc1559195666@nixpkgs.nixlore.dev>
+In-Reply-To: <303021.patch.2848915e9bc3@nixpkgs.nixlore.dev>
+References: <303021@nixpkgs.nixlore.dev> <303021.patch.2848915e9bc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302905#discussion_r1559194439
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303021#discussion_r1559195666
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -807,6 +807,9 @@ let
+> diff --git a/pkgs/tools/misc/stow/default.nix b/pkgs/tools/misc/stow/default.nix
+> @@ -1,15 +1,17 @@
+> [...]
+> -  name = "${pname}-${version}";
+> +  version = "2.4.0";
 >  
->      in warnDeprecation opt //
->        { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-> +        # The merged value before applying the options `apply` function to it.
-> +        # In general though, `apply` should not be used, it's an anti-pattern.
-> +        beforeApply = res.mergedValue;
+>    src = fetchurl {
+> -    url = "mirror://gnu/stow/stow-${version}.tar.bz2";
+> -    sha256 = "0bs2b90wjkk1camcasy8kn403kazq6c7fj5m5msfl3navbgwz9i6";
+> +    url = "mirror://gnu/stow/stow-${finalAttrs.version}.tar.bz2";
+> +    sha256 = "sha256-p7rGc9qiRs9U/7SKET6t0gSmFWMOdrU7X2TYGidbd7M=";
 
-> > What if `opt.beforeApply` is wrong
-> 
-> Not sure what you mean by that?
-
-This time `opt.value` is wrong. Next time `opt.beforeApply` is wrong. Why would this sequence stop?
-
-
-
-> And `apply` is being discouraged already, you won't find much new uses.
-
-I'm not convinced of that.
+```suggestion
+    hash = "sha256-p7rGc9qiRs9U/7SKET6t0gSmFWMOdrU7X2TYGidbd7M=";
+```

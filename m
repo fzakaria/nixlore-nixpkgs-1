@@ -1,21 +1,17 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ZLUDA: init at 3
-Date: Wed, 10 Apr 2024 13:52:29 +0000
-Message-ID: <288644.c2047610783@nixpkgs.nixlore.dev>
+Date: Wed, 10 Apr 2024 15:33:53 +0000
+Message-ID: <288644.c2047873022@nixpkgs.nixlore.dev>
 In-Reply-To: <288644@nixpkgs.nixlore.dev>
 References: <288644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#issuecomment-2047610783
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288644#issuecomment-2047873022
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Ah, I see request for hipblaslt added in #197885. Should we aim to release this without zluda_blaslt for now and patch it in once it's available?
-> 
-> If some non-trivial part of zluda is usable without hipblaslt we should release it. We can update update the comment with a link to the issue(s)
+Can't afford to test locally rn because of https://github.com/NixOS/nixpkgs/issues/301937 and I suspect Ofborg would fail as well. @errnoh can you confirm zluda is in a buildable state rn?
 
-Modified comment to point at the issue, or specifically your comment there. It's a bit weird one to follow as it's a long-running issue that's not closed when the package is implemented, but it's still closest there is so should be ok.
-
-Based on the earlier message by @deftdawg this does seem to already provide enough functionality to work in Blender for example. Sounds like value to me :) Main risk I can see is that some users might be confused or make wrong assumptions about zluda due to the blaslt not being there, but as you said it's likely better to release as it provides value already.
+Also please update the commit messages ("[working nixpkgs build](https://github.com/NixOS/nixpkgs/pull/288644/commits/f00f1dd15934624399b7bd0285ec55c868bd828d)" etc) as per the manual

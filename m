@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] playit: init at 0.15.26
-Date: Wed, 10 Apr 2024 16:05:45 +0000
-Message-ID: <294103.rc1559722014@nixpkgs.nixlore.dev>
+Date: Wed, 10 Apr 2024 16:13:20 +0000
+Message-ID: <294103.rc1559737868@nixpkgs.nixlore.dev>
 In-Reply-To: <294103.rc1559288878@nixpkgs.nixlore.dev>
 References: <294103@nixpkgs.nixlore.dev> <294103.rc1559288878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294103#discussion_r1559722014
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294103#discussion_r1559737868
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-`nix-init`? You should test it yourself
+It worked, I do not have a darwin machine to test on.

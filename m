@@ -1,15 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci(Check cherry-picks): gracefully fail when original commit hash cannot be identified
+Subject: [PATCH 1/1] python312Packages.opentelemetry-api: 1.23.0 -> 1.24.0
 Date: Wed, 10 Apr 2024 21:28:09 +0000
-Message-ID: <303192.c2048464422@nixpkgs.nixlore.dev>
-In-Reply-To: <303192@nixpkgs.nixlore.dev>
-References: <303192@nixpkgs.nixlore.dev>
+Message-ID: <303218.patch.d3fc104b4127@nixpkgs.nixlore.dev>
+In-Reply-To: <303218@nixpkgs.nixlore.dev>
+References: <303218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303192#issuecomment-2048464422
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303218/commits/d3fc104b4127eb012a1da49ac3a57331163a49a9
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm.. I think we should probably try and avoid processing (and emitting any output) for any commits that don't look like cherry-picks, both for speed and clarity. The reason it was breaking is just because my recent method of using `<<< "$(...)"` for the iteration will emit an empty string when no matching commits are found.
+---
+ pkgs/development/python-modules/opentelemetry-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opentelemetry-api/default.nix b/pkgs/development/python-modules/opentelemetry-api/default.nix
+index 135518ce3f8c..3be59f2fc6aa 100644
+--- a/pkgs/development/python-modules/opentelemetry-api/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-api/default.nix
+@@ -14,7 +14,7 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "opentelemetry-api";
+-    version = "1.23.0";
++    version = "1.24.0";
+     pyproject = true;
+ 
+     disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ let
+       owner = "open-telemetry";
+       repo = "opentelemetry-python";
+       rev = "refs/tags/v${version}";
+-      hash = "sha256-Ge/DjVG7ajoS0nJLZxtfn4Mmx0SffAE/91dViA5qWAA=";
++      hash = "sha256-id5cwNl2idgZa1AFfolzEo5vzspv3V2c1Vtzg3EWDZs=";
+     };
+ 
+     sourceRoot = "${src.name}/opentelemetry-api";

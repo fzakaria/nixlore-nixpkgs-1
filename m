@@ -1,29 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidriff: init at 0.6.2
-Date: Wed, 10 Apr 2024 09:04:45 +0000
-Message-ID: <302963.rc1559105227@nixpkgs.nixlore.dev>
-In-Reply-To: <302963@nixpkgs.nixlore.dev>
-References: <302963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brainstem: init at 2.10.5
+Date: Wed, 10 Apr 2024 09:07:15 +0000
+Message-ID: <302833.rc1559108396@nixpkgs.nixlore.dev>
+In-Reply-To: <302833.rc1558344876@nixpkgs.nixlore.dev>
+References: <302833@nixpkgs.nixlore.dev> <302833.rc1558344876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302963#discussion_r1559105227
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302833#discussion_r1559108396
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pyhidra/package.nix b/pkgs/by-name/py/pyhidra/package.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/by-name/br/brainstem/package.nix b/pkgs/by-name/br/brainstem/package.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +  makeWrapperArgs = [
-> +    "--set GHIDRA_INSTALL_DIR ${ghidra}/lib/ghidra"
-> +  ];
+> +    cp docs/* $doc/
+> +    cp {license,version}.txt $doc/
 > +
-> +  pythonImportsCheck = [ "pyhidra" ];
+> +    mkdir -p $lib/lib
+> +    cp api/lib/libBrainStem2.* $lib/lib
 > +
-> +  meta = with lib; {
-> +    description = "Pyhidra is a Python library that provides direct access to the Ghidra API within a native CPython interpreter using jpype";
+> +    mkdir -p $dev/include
+> +    cp -R api/lib/BrainStem2 $dev/include/
 
-```suggestion
-    description = "A Python library that provides direct access to the Ghidra API within a native CPython interpreter using jpype";
-```
+Yeah, I didn't decide how the files in the archive are structured :-D

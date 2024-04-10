@@ -1,27 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fyne: init at 2.5.0
-Date: Wed, 10 Apr 2024 16:51:47 +0000
-Message-ID: <303010.rc1559790120@nixpkgs.nixlore.dev>
-In-Reply-To: <303010.rc1558884298@nixpkgs.nixlore.dev>
-References: <303010@nixpkgs.nixlore.dev> <303010.rc1558884298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tpm2-pytss: fix cross-compilation
+Date: Wed, 10 Apr 2024 17:06:20 +0000
+Message-ID: <303009.rc1559811002@nixpkgs.nixlore.dev>
+In-Reply-To: <303009.rc1559785918@nixpkgs.nixlore.dev>
+References: <303009@nixpkgs.nixlore.dev> <303009.rc1559785918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303010#discussion_r1559790120
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303009#discussion_r1559811002
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fy/fyne/package.nix b/pkgs/by-name/fy/fyne/package.nix
-> @@ -0,0 +1,72 @@
+> diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
+> @@ -32,10 +36,22 @@ buildPythonPackage rec {
 > [...]
-> +  ];
-> +
-> +  doCheck = true;
-> +
-> +  preCheck = ''
-> +    OLD_DIR=$PWD
-> +    OLD_GOPATH=$GOPATH
-> +    export HOME=$(mktemp -d)
+> +    # pytss will regenerate files from headers of tpm2-tss.
+> +    # Those headers are fed through a compiler via pycparser. pycparser expects `cpp`
+> +    # to be in the path.
+> +    # This is put in the path via stdenv when not cross-compiling, but this is absent
+> +    # when cross-compiling is turned on.
+> +    # This patch changes the call to pycparser.preprocess_file to provide the name
+> +    # of the cross-compiling cpp
+> +    ./cross.patch
 
-Okay, just remembered homeless shelter is not writable (Like the middle armrest on a park bench lol)
+thanks!

@@ -1,91 +1,39 @@
-From: "Morgan Jones" <me@numin.it>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klee: 3.0 -> 3.1
-Date: Wed, 10 Apr 2024 17:53:12 +0000
-Message-ID: <303167.patch.0579f28bd462@nixpkgs.nixlore.dev>
-In-Reply-To: <303167@nixpkgs.nixlore.dev>
-References: <303167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312: 3.12.2 -> 3.12.3; python311: 3.11.8 -> 3.11.9
+Date: Wed, 10 Apr 2024 17:54:36 +0000
+Message-ID: <303057.c2048147271@nixpkgs.nixlore.dev>
+In-Reply-To: <303057@nixpkgs.nixlore.dev>
+References: <303057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303167/commits/0579f28bd4628ab02d22644a2fbcc11ca7830e7f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303057#issuecomment-2048147271
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80d57056bcee596bcd66b7d5d9f4b51bb99a1c9f)
----
- pkgs/applications/science/logic/klee/default.nix     | 8 +++++---
- pkgs/applications/science/logic/klee/klee-uclibc.nix | 4 ++--
- pkgs/top-level/all-packages.nix                      | 2 +-
- 3 files changed, 8 insertions(+), 6 deletions(-)
+aarch64-darwin
 
-diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
-index 68f68355f816..4f17558b340e 100644
---- a/pkgs/applications/science/logic/klee/default.nix
-+++ b/pkgs/applications/science/logic/klee/default.nix
-@@ -6,7 +6,6 @@
- , clang
- , llvm
- , python3
--, zlib
- , z3
- , stp
- , cryptominisat
-@@ -45,13 +44,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "klee";
--  version = "3.0";
-+  version = "3.1";
- 
-   src = fetchFromGitHub {
-     owner = "klee";
-     repo = "klee";
-     rev = "v${version}";
--    hash = "sha256-y5lWmtIcLAthQ0oHYQNd+ir75YaxHZR9Jgiz+ZUFQjY=";
-+    hash = "sha256-5js1N8qVF0lCkahSU3ojT7+p/a9IaUpPWhIyFHEzqto=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -98,6 +97,9 @@ in stdenv.mkDerivation rec {
-     patchShebangs .
-   '';
- 
-+  # https://github.com/klee/klee/issues/1690
-+  hardeningDisable = [ "fortify" ];
-+
-   doCheck = true;
- 
-   passthru = {
-diff --git a/pkgs/applications/science/logic/klee/klee-uclibc.nix b/pkgs/applications/science/logic/klee/klee-uclibc.nix
-index 91086ae84627..a8e459a6bdae 100644
---- a/pkgs/applications/science/logic/klee/klee-uclibc.nix
-+++ b/pkgs/applications/science/logic/klee/klee-uclibc.nix
-@@ -26,12 +26,12 @@ let
-   });
- in stdenv.mkDerivation rec {
-   pname = "klee-uclibc";
--  version = "1.3";
-+  version = "1.4";
-   src = fetchFromGitHub {
-     owner = "klee";
-     repo = "klee-uclibc";
-     rev = "klee_uclibc_v${version}";
--    sha256 = "sha256-xQ8GWa0Gmd3lbwKodJhrsZeuR4j7NT4zIUh+kNhVY/w=";
-+    sha256 = "sha256-sogQK5Ed0k5tf4rrYwCKT4YRKyEovgT25p0BhGvJ1ok=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4a0285fc9a5..746b32d8c886 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -33151,7 +33151,7 @@ with pkgs;
- 
-   klayout = libsForQt5.callPackage ../applications/misc/klayout { };
- 
--  klee = callPackage ../applications/science/logic/klee (with llvmPackages_12; {
-+  klee = callPackage ../applications/science/logic/klee (with llvmPackages_13; {
-     clang = clang;
-     llvm = llvm;
-     stdenv = stdenv;
+```
+/nix/store/b2x9djlhvp2mnychfmlivk0kbkygifa9-python3-3.11.9-site-prefix-mypy-test
+/nix/store/0b5v4ql68i5azlm28a0n2v6s8y1n916g-python3-3.11.9-tests-nixenv
+/nix/store/db1d30g58xdh0slzm75zliybi0ixh5vb-python3-3.11.9-tests-nixenv-venv-copies
+/nix/store/wf8kac85rzh83ly982as569d79b40q3d-python3-3.11.9-tests-nixenv-venv-links
+/nix/store/532g9fp3slr25y0yabgjb230mn0ncqaw-check-meta-pkg-config-modules-for-python3-3.11.9
+/nix/store/ghjvghrav33aiprr2rpp3i0y69717j2z-python3-3.11.9-tests-plain
+/nix/store/g512zmfm75j1sbzw37y557cn6m0k3ak9-python3-3.11.9-tests-plain-venv-copies
+/nix/store/94bdsrlf09i42ci7ag78c73rsfcr7d8c-python3-3.11.9-tests-plain-venv-links
+/nix/store/h1734wvdf5dfd6y7h75f1zhrbxsixja1-python3-3.11.9-env
+/nix/store/k6jjwyd6pz6626qsmy7ql16kkd5h1zn3-python3.11-setuptools-69.1.1
+/nix/store/8skbxbhi4ym07dgpvc8j0xvx31j0i74f-python3-3.11.9-tkinter-test
+/nix/store/ij792jg5qz11pl6p2ywv53hs50ff739a-python3-3.12.3-site-prefix-mypy-test
+/nix/store/6gr8lvf2dv9rpyp18pc5rd4rqlmzrc4f-python3-3.12.3-tests-nixenv
+/nix/store/ib6q2kxf32y2zrbza4zfb1lvmz58fi7c-python3-3.12.3-tests-nixenv-venv-copies
+/nix/store/c9vlnj1zqxkxkf5zk1kx1k36p48xjy0n-python3-3.12.3-tests-nixenv-venv-links
+/nix/store/pjqx5a4593dfy8j9f7ljifhrdbsl6jc2-check-meta-pkg-config-modules-for-python3-3.12.3
+/nix/store/5jmnaa646dj5z2f1cxskkkwa0nk2rk5k-python3-3.12.3-tests-plain
+/nix/store/iwgwzak1szmdqzy5a75i5ixdn4ghapfd-python3-3.12.3-tests-plain-venv-copies
+/nix/store/7qnv3rdg8rs8v007fp72jijzp2px5kiq-python3-3.12.3-tests-plain-venv-links
+/nix/store/rmxbsb6s2z0xsbkki117yywfcfdgcvxn-python3-3.12.3-env
+/nix/store/yy6i8987zs1qpfvknfmbx07y8jxs0718-python3.12-setuptools-69.1.1
+/nix/store/086bfmf8lcl4b8n2m3w5dzlv7cpjpgj6-python3-3.12.3-tkinter-test

@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbus-broker fails to start
-Date: Wed, 10 Apr 2024 20:02:08 +0000
-Message-ID: <302771.c2048341968@nixpkgs.nixlore.dev>
-In-Reply-To: <302771@nixpkgs.nixlore.dev>
-References: <302771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] owncast: 0.1.2 -> 0.1.3
+Date: Wed, 10 Apr 2024 20:04:56 +0000
+Message-ID: <303039.c2048348308@nixpkgs.nixlore.dev>
+In-Reply-To: <303039@nixpkgs.nixlore.dev>
+References: <303039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302771#issuecomment-2048341968
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303039#issuecomment-2048348308
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, right. `boot.initrd.systemd.dbus.enable` is `false` by default, and I do not set it on any of my systems.
+@pSub Sure, here you go: https://github.com/owncast/owncast/releases/tag/v0.1.3

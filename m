@@ -1,22 +1,18 @@
-From: "fhacloid" <fhacloid@users.noreply.github.com>
+From: =?utf-8?q?Fr=C3=A9d=C3=A9ric_BARRAS_HAMPEL?= <frederic.hampel@cycloid.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bashly: 1.1.1 -> 1.1.10
-Date: Wed, 10 Apr 2024 08:24:00 +0000
-Message-ID: <303053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bashly: 1.1.1 -> 1.1.10
+Date: Wed, 10 Apr 2024 08:24:01 +0000
+Message-ID: <303053.patch.d5f1fe59586c@nixpkgs.nixlore.dev>
+In-Reply-To: <303053@nixpkgs.nixlore.dev>
+References: <303053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303053/commits/d5f1fe59586c8386f32c6e173162864c3332313b
 X-GitHub-Login: fhacloid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Update out of date bashly version,
-
-This is my first PR upstream ever, feel free to correct me if I missed something. :)
-
-Thank you for your work :)
-
-## Description of changes
 
 Changelogs:
 - https://github.com/DannyBen/bashly/releases/tag/v1.1.10
@@ -28,36 +24,135 @@ Changelogs:
 - https://github.com/DannyBen/bashly/releases/tag/v1.1.4
 - https://github.com/DannyBen/bashly/releases/tag/v1.1.3
 - https://github.com/DannyBen/bashly/releases/tag/v1.1.2
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/bashly/Gemfile.lock | 12 ++++++------
+ pkgs/by-name/ba/bashly/gemset.nix   | 24 ++++++++++++------------
+ 2 files changed, 18 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303053
-base-commit: d50ce37b58602e69c36051a76b4cc775f1e1a0af
+diff --git a/pkgs/by-name/ba/bashly/Gemfile.lock b/pkgs/by-name/ba/bashly/Gemfile.lock
+index 0021014b3728..b7d336769261 100644
+--- a/pkgs/by-name/ba/bashly/Gemfile.lock
++++ b/pkgs/by-name/ba/bashly/Gemfile.lock
+@@ -1,7 +1,7 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    bashly (1.1.1)
++    bashly (1.1.10)
+       colsole (>= 0.8.1, < 2)
+       completely (~> 0.6.1)
+       filewatcher (~> 2.0)
+@@ -11,7 +11,7 @@ GEM
+       psych (>= 3.3.2, < 7)
+       tty-markdown (~> 0.7)
+     colsole (1.0.0)
+-    completely (0.6.1)
++    completely (0.6.2)
+       colsole (>= 0.8.1, < 2)
+       mister_bin (~> 0.7)
+     docopt_ng (0.7.1)
+@@ -27,11 +27,11 @@ GEM
+     module_methods (0.1.0)
+     pastel (0.8.0)
+       tty-color (~> 0.5)
+-    psych (5.1.1.1)
++    psych (5.1.2)
+       stringio
+     rexml (3.2.6)
+-    rouge (4.1.3)
+-    stringio (3.0.8)
++    rouge (4.2.1)
++    stringio (3.1.0)
+     strings (0.2.1)
+       strings-ansi (~> 0.2)
+       unicode-display_width (>= 1.5, < 3.0)
+@@ -45,7 +45,7 @@ GEM
+       strings (~> 0.2.0)
+       tty-color (~> 0.5)
+       tty-screen (~> 0.8)
+-    tty-screen (0.8.1)
++    tty-screen (0.8.2)
+     unicode-display_width (2.5.0)
+     unicode_utils (1.4.0)
+ 
+diff --git a/pkgs/by-name/ba/bashly/gemset.nix b/pkgs/by-name/ba/bashly/gemset.nix
+index e24c0b3483d7..234cd93b159d 100644
+--- a/pkgs/by-name/ba/bashly/gemset.nix
++++ b/pkgs/by-name/ba/bashly/gemset.nix
+@@ -5,10 +5,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1rhzbpv8j5qcm5a84m4vzrryb0j8z90q6djbpid4ay2fr492kvkq";
++      sha256 = "1kdqpnkwgmb6kbrq9fyazj0jh0dh8srh86xjk92xrvgfps1kh5sy";
+       type = "gem";
+     };
+-    version = "1.1.1";
++    version = "1.1.10";
+   };
+   colsole = {
+     groups = ["default"];
+@@ -26,10 +26,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "01nk1cigb09z6rjy41qrhqf58cgpqm43xwjdkz33mfmwrnz04cw1";
++      sha256 = "12vf279w44d520vw28drxyi05wi1hyrg262ifjlhk9chjrnzcc7k";
+       type = "gem";
+     };
+-    version = "0.6.1";
++    version = "0.6.2";
+   };
+   docopt_ng = {
+     groups = ["default"];
+@@ -121,10 +121,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0wjzrkssjfjpynij5dpycyflhqbjvi1gc2j73xgq3b196s1d3c24";
++      sha256 = "0s5383m6004q76xm3lb732bp4sjzb6mxb6rbgn129gy2izsj4wrk";
+       type = "gem";
+     };
+-    version = "5.1.1.1";
++    version = "5.1.2";
+   };
+   rexml = {
+     groups = ["default"];
+@@ -141,20 +141,20 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "19drl3x8fw65v3mpy7fk3cf3dfrywz5alv98n2rm4pp04vdn71lw";
++      sha256 = "1zd1pdldi6h8x27dqim7cy8m69xr01aw5c8k1zhkz497n4np6wgk";
+       type = "gem";
+     };
+-    version = "4.1.3";
++    version = "4.2.1";
+   };
+   stringio = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0ix96dxbjqlpymdigb4diwrifr0bq7qhsrng95fkkp18av326nqk";
++      sha256 = "063psvsn1aq6digpznxfranhcpmi0sdv2jhra5g0459sw0x2dxn1";
+       type = "gem";
+     };
+-    version = "3.0.8";
++    version = "3.1.0";
+   };
+   strings = {
+     dependencies = ["strings-ansi" "unicode-display_width" "unicode_utils"];
+@@ -203,10 +203,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "18jr6s1cg8yb26wzkqa6874q0z93rq0y5aw092kdqazk71y6a235";
++      sha256 = "0l4vh6g333jxm9lakilkva2gn17j6gb052626r1pdbmy2lhnb460";
+       type = "gem";
+     };
+-    version = "0.8.1";
++    version = "0.8.2";
+   };
+   unicode-display_width = {
+     groups = ["default"];

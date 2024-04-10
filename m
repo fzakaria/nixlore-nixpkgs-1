@@ -1,41 +1,32 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.mujoco: 3.1.3 -> 3.1.4
-Date: Wed, 10 Apr 2024 22:49:11 +0000
-Message-ID: <303236.patch.90175aae0472@nixpkgs.nixlore.dev>
-In-Reply-To: <303236@nixpkgs.nixlore.dev>
-References: <303236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.dvc-render: 1.0.1 -> 1.0.2
+Date: Wed, 10 Apr 2024 22:53:29 +0000
+Message-ID: <303235.c2048563578@nixpkgs.nixlore.dev>
+In-Reply-To: <303235@nixpkgs.nixlore.dev>
+References: <303235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303236/commits/90175aae04721840425fe07c0593b50be6490f1b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303235#issuecomment-2048563578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/google-deepmind/mujoco/releases/tag/3.1.4
----
- pkgs/development/python-modules/mujoco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 303235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mujoco/default.nix b/pkgs/development/python-modules/mujoco/default.nix
-index 098e2a768cc0..9237dbb6501c 100644
---- a/pkgs/development/python-modules/mujoco/default.nix
-+++ b/pkgs/development/python-modules/mujoco/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "mujoco";
--  version = "3.1.3";
-+  version = "3.1.4";
- 
-   pyproject = true;
- 
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   # in the project's CI.
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-9wDQdAMQYLRhEd22BDLQBCX4Ie7q8MzHbtldR4Yb1N4=";
-+    hash = "sha256-GdeL1zMri/ArjXyjXTgan48WVPTHDA1/SZxtTYB8QFk=";
-   };
- 
-   nativeBuildInputs = [ cmake setuptools ];
+  14 packages built:
+
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc-render
+- python311Packages.dvc-render.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python312Packages.dvc-render
+- python312Packages.dvc-render.dist

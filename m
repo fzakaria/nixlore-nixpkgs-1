@@ -1,17 +1,30 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 10.8.9 -> 10.8.10
-Date: Wed, 10 Apr 2024 13:33:08 +0000
-Message-ID: <303104.r1991708615@nixpkgs.nixlore.dev>
-In-Reply-To: <303104@nixpkgs.nixlore.dev>
-References: <303104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hiddify-next: init at 1.1.1
+Date: Wed, 10 Apr 2024 13:35:22 +0000
+Message-ID: <303085.rc1559449552@nixpkgs.nixlore.dev>
+In-Reply-To: <303085.r1991714600@nixpkgs.nixlore.dev>
+References: <303085@nixpkgs.nixlore.dev> <303085.r1991714600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303104#pullrequestreview-1991708615
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303085#discussion_r1559449552
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/hiddify-next/default.nix b/pkgs/applications/networking/hiddify-next/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +
+> +  dontUnpack = true;
+> +
+> +  appimageContents = appimageTools.extractType2 {
+> +    inherit name src;
+> +  };
+> +
+> +  installPhase = ''
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+```suggestion
+  installPhase = ''
+    runHook preInstall
+```

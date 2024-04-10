@@ -1,39 +1,46 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "doc: replace fzf-share mention with sk-share from Skim package"
-Date: Wed, 10 Apr 2024 21:06:31 +0000
-Message-ID: <303213.patch.104f24e0b99b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "fzf: remove fzf-share helper"
+Date: Wed, 10 Apr 2024 21:06:32 +0000
+Message-ID: <303213.patch.15ed0d212574@nixpkgs.nixlore.dev>
 In-Reply-To: <303213@nixpkgs.nixlore.dev>
 References: <303213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303213/commits/104f24e0b99b6d340c313e8f7c963cb8e9f8ae3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303213/commits/15ed0d212574c950e94e56f7ad7ec3c33ee8f772
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit de5b2ef096cc03796398f7ca627ad5f4306aa065.
+This reverts commit 1035a9efdfe4456f224a92ed133cf0605b9eb821.
 ---
- doc/packages/shell-helpers.section.md | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/fzf/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/doc/packages/shell-helpers.section.md b/doc/packages/shell-helpers.section.md
-index 1c73303f8284..e7c2b0abebfc 100644
---- a/doc/packages/shell-helpers.section.md
-+++ b/doc/packages/shell-helpers.section.md
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+index 9f6d94a83920..e2ae52985a50 100644
+--- a/pkgs/tools/misc/fzf/default.nix
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, runtimeShell
+ , installShellFiles
+ , bc
+ , ncurses
+@@ -64,6 +65,14 @@ buildGoModule rec {
+       status is-interactive; or exit 0
+       fzf_key_bindings
+     EOF
++
++    cat <<SCRIPT > $out/bin/fzf-share
++    #!${runtimeShell}
++    # Run this script to find the fzf shared folder where all the shell
++    # integration scripts are living.
++    echo $out/share/fzf
++    SCRIPT
++    chmod +x $out/bin/fzf-share
+   '';
  
- Some packages provide the shell integration to be more useful. But unlike other systems, nix doesn't have a standard `share` directory location. This is why a bunch `PACKAGE-share` scripts are shipped that print the location of the corresponding shared folder. Current list of such packages is as following:
- 
--- `sk` : `sk-share`
-+- `fzf` : `fzf-share`
- 
--E.g. `sk` can then be used in the `.bashrc` like this:
-+E.g. `fzf` can then be used in the `.bashrc` like this:
- 
- ```bash
--source "$(sk-share)/completion.bash"
--source "$(sk-share)/key-bindings.bash"
-+source "$(fzf-share)/completion.bash"
-+source "$(fzf-share)/key-bindings.bash"
- ```
+   passthru.tests.version = testers.testVersion {

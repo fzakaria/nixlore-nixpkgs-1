@@ -1,71 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] s3ql: format with nixfmt
-Date: Wed, 10 Apr 2024 10:10:29 +0000
-Message-ID: <303073.patch.1573d996c9fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] s3ql: 4.0.0 -> 5.1.3
+Date: Wed, 10 Apr 2024 10:10:30 +0000
+Message-ID: <303073.patch.76fe963e0333@nixpkgs.nixlore.dev>
 In-Reply-To: <303073@nixpkgs.nixlore.dev>
 References: <303073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303073/commits/1573d996c9fb19d2e954c7b41670e7bc9fb7524a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303073/commits/76fe963e0333b3edb848e400847d799d952b5186
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/s3ql/s3ql/releases/tag/s3ql-5.1.3
 ---
- pkgs/tools/backup/s3ql/default.nix | 29 ++++++++++-------------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+ pkgs/tools/backup/s3ql/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/backup/s3ql/default.nix b/pkgs/tools/backup/s3ql/default.nix
-index 6918528a1fae..4e9fecbbbf1f 100644
+index 4e9fecbbbf1f..701fccabe4fa 100644
 --- a/pkgs/tools/backup/s3ql/default.nix
 +++ b/pkgs/tools/backup/s3ql/default.nix
-@@ -1,8 +1,9 @@
--{ lib
--, fetchFromGitHub
--, python3
--, sqlite
--, which
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
-+  sqlite,
-+  which,
- }:
+@@ -8,14 +8,14 @@
  
  python3.pkgs.buildPythonApplication rec {
-@@ -17,15 +18,9 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-7N09b7JwMPliuyv2fEy1gQYaFCMSSvajOBPhNL3DQsg=";
+   pname = "s3ql";
+-  version = "4.0.0";
++  version = "5.1.3";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "s3ql";
+     repo = "s3ql";
+-    rev = "refs/tags/release-${version}";
+-    hash = "sha256-7N09b7JwMPliuyv2fEy1gQYaFCMSSvajOBPhNL3DQsg=";
++    rev = "refs/tags/s3ql-${version}";
++    hash = "sha256-8vGW0Kl6hDTY+9mTnm2S659PZ/9gl90d2tXxKIIFimo=";
    };
  
--  build-system = with python3.pkgs; [
--    setuptools
--  ];
-+  build-system = with python3.pkgs; [ setuptools ];
- 
--  nativeBuildInputs = [
--    which
--  ] ++ (with python3.pkgs; [
--    cython
--  ]);
-+  nativeBuildInputs = [ which ] ++ (with python3.pkgs; [ cython ]);
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     apsw
-@@ -53,13 +48,9 @@ python3.pkgs.buildPythonApplication rec {
-     export HOME=$(mktemp -d)
-   '';
- 
--  pythonImportsCheck = [
--    "s3ql"
--  ];
-+  pythonImportsCheck = [ "s3ql" ];
- 
--  pytestFlagsArray = [
--    "tests/"
--  ];
-+  pytestFlagsArray = [ "tests/" ];
- 
-   meta = with lib; {
-     description = "A full-featured file system for online data storage";
+   build-system = with python3.pkgs; [ setuptools ];

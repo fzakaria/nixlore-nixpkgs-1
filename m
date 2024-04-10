@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Kernel updates for 2024-04-10
-Date: Wed, 10 Apr 2024 16:23:16 +0000
-Message-ID: <303136.merged.1712766196@nixpkgs.nixlore.dev>
-In-Reply-To: <303136@nixpkgs.nixlore.dev>
-References: <303136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-23.11] Kernel updates for 2024-04-10
+Date: Wed, 10 Apr 2024 16:23:53 +0000
+Message-ID: <303154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303136
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303154
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40705aba04c794f7c1f53753f365ec3006c25618.
+Bot-based backport to `release-23.11`, triggered by a label in #303136.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303154
+base-commit: cc96f82a2456899ea14c3999d81c349080372a40

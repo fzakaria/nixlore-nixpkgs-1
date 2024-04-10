@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-23.11] Kernel updates for 2024-04-10
-Date: Wed, 10 Apr 2024 16:23:53 +0000
-Message-ID: <303154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Kernel updates for 2024-04-10
+Date: Wed, 10 Apr 2024 16:23:54 +0000
+Message-ID: <303136.c2047988223@nixpkgs.nixlore.dev>
+In-Reply-To: <303136@nixpkgs.nixlore.dev>
+References: <303136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303136#issuecomment-2047988223
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #303136.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303154
-base-commit: cc96f82a2456899ea14c3999d81c349080372a40
+Successfully created backport PR for `release-23.11`:
+- #303154

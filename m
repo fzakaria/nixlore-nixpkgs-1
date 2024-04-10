@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.anywidget: 0.9.4 -> 0.9.7
-Date: Wed, 10 Apr 2024 05:25:01 +0000
-Message-ID: <303023.patch.bd874a7d8d67@nixpkgs.nixlore.dev>
-In-Reply-To: <303023@nixpkgs.nixlore.dev>
-References: <303023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.8.2-zen2 -> 6.8.4-zen1 ; linuxKernel.kernels.linux_lqx: 6.7.11-lqx1 -> 6.8.4-lqx1
+Date: Wed, 10 Apr 2024 05:26:03 +0000
+Message-ID: <302600.c2046562707@nixpkgs.nixlore.dev>
+In-Reply-To: <302600@nixpkgs.nixlore.dev>
+References: <302600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303023/commits/bd874a7d8d67be37f3c8ef223c2ebb7a5390b795
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302600#issuecomment-2046562707
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anywidget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/anywidget/default.nix b/pkgs/development/python-modules/anywidget/default.nix
-index 9d5a5bd5214e..e9fa7e040241 100644
---- a/pkgs/development/python-modules/anywidget/default.nix
-+++ b/pkgs/development/python-modules/anywidget/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "anywidget";
--  version = "0.9.4";
-+  version = "0.9.7";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-97nCw1PohHKW2DtY6RARk1/RlMsc1s5wajuhbY3pQxo=";
-+    hash = "sha256-mepiQbJVtIHgzEhnjy8MjBOEMYLvlpLJ/wzMSm3+2bE=";
-   };
- 
-   # We do not need the jupyterlab build dependency, because we do not need to
+While we're waiting for @thiagokokada, could you look at it and tell me if it's good, please, @999eagle?

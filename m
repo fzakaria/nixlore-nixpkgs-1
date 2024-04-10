@@ -1,17 +1,15 @@
-From: "sgrb" <sgrb@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: don't depend on binutils for ghcjs platform
-Date: Wed, 10 Apr 2024 12:32:56 +0000
-Message-ID: <302552.c2047421546@nixpkgs.nixlore.dev>
-In-Reply-To: <302552@nixpkgs.nixlore.dev>
-References: <302552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.arrow-nvim: init at 2024-04-19
+Date: Wed, 10 Apr 2024 12:41:57 +0000
+Message-ID: <302077.c2047439718@nixpkgs.nixlore.dev>
+In-Reply-To: <302077@nixpkgs.nixlore.dev>
+References: <302077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302552#issuecomment-2047421546
-X-GitHub-Login: sgrb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302077#issuecomment-2047439718
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Can you also fix this in `pkgs/development/compilers/llvm/git/llvm/default.nix`?
-
-Done
+Seems wrong commits are pushed to this branch?

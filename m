@@ -1,32 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.dvc-render: 1.0.1 -> 1.0.2
-Date: Wed, 10 Apr 2024 22:53:29 +0000
-Message-ID: <303235.c2048563578@nixpkgs.nixlore.dev>
-In-Reply-To: <303235@nixpkgs.nixlore.dev>
-References: <303235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: 0.129.2 -> 0.130.6
+Date: Wed, 10 Apr 2024 22:53:54 +0000
+Message-ID: <303233.c2048564043@nixpkgs.nixlore.dev>
+In-Reply-To: <303233@nixpkgs.nixlore.dev>
+References: <303233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303235#issuecomment-2048563578
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303233#issuecomment-2048564043
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 303233` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  14 packages built:
+  1 package failed to build:
 
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc-render
-- python311Packages.dvc-render.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python312Packages.dvc-render
-- python312Packages.dvc-render.dist
+- zed-editor

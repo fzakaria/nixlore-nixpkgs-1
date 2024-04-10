@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] check-cherry-picks.sh maintainer script: fix handling of cherry-pick-less branches
-Date: Wed, 10 Apr 2024 21:58:27 +0000
-Message-ID: <303229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] check-cherry-picks.sh maintainer script: fix handling of cherry-pick-less branches
+Date: Wed, 10 Apr 2024 21:58:28 +0000
+Message-ID: <303229.patch.baccdf7b691a@nixpkgs.nixlore.dev>
+In-Reply-To: <303229@nixpkgs.nixlore.dev>
+References: <303229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303229/commits/baccdf7b691a0c653e72b7e095896ea271825927
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #303211.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b612366abc32edc61e86d0fcc0f4a08cabcf5212)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/303229
-base-commit: 14289ac5e602222f7c2dac998159c8262fb962db
+ maintainers/scripts/check-cherry-picks.sh | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/maintainers/scripts/check-cherry-picks.sh b/maintainers/scripts/check-cherry-picks.sh
+index 082c33fe088a..6253b97f38d2 100755
+--- a/maintainers/scripts/check-cherry-picks.sh
++++ b/maintainers/scripts/check-cherry-picks.sh
+@@ -12,6 +12,9 @@ PICKABLE_BRANCHES=${PICKABLE_BRANCHES:-master staging release-??.?? staging-??.?
+ problem=0
+ 
+ while read new_commit_sha ; do
++  if [ -z "$new_commit_sha" ] ; then
++    continue  # skip empty lines
++  fi
+   if [ "$GITHUB_ACTIONS" = 'true' ] ; then
+     echo "::group::Commit $new_commit_sha"
+   else

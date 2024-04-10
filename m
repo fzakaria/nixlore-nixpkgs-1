@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/{budgie,cinnamon,pantheon}: Don't enable modules for excludePackages
-Date: Wed, 10 Apr 2024 13:46:43 +0000
-Message-ID: <303115.c2047596289@nixpkgs.nixlore.dev>
-In-Reply-To: <303115@nixpkgs.nixlore.dev>
-References: <303115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausweisapp: 2.1.0 -> 2.1.1
+Date: Wed, 10 Apr 2024 13:51:17 +0000
+Message-ID: <303097.r1991760769@nixpkgs.nixlore.dev>
+In-Reply-To: <303097@nixpkgs.nixlore.dev>
+References: <303097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303115#issuecomment-2047596289
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303097#pullrequestreview-1991760769
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/299877 (Sorry I closed it too early)
+Approved.
+
+It builds and runs smoothly on my end.
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>

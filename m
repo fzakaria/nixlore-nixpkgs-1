@@ -1,20 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blastem: init at 0.6.2-unstable-2024-03-31
-Date: Wed, 10 Apr 2024 14:34:20 +0000
-Message-ID: <301312.c2047725439@nixpkgs.nixlore.dev>
-In-Reply-To: <301312@nixpkgs.nixlore.dev>
-References: <301312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] forgejo-runner: rename from forgejo-actions-runner, fix `meta.changelog`, 3.3.0 -> 3.4.1
+Date: Wed, 10 Apr 2024 15:43:41 +0000
+Message-ID: <301383.merged.1712763821@nixpkgs.nixlore.dev>
+In-Reply-To: <301383@nixpkgs.nixlore.dev>
+References: <301383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301312#issuecomment-2047725439
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301383
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't build on aarch64-linux:
-```
-> Makefile:260: *** aarch64 is not a supported architecture.  Stop.
-```
-
-See https://github.com/NixOS/nixpkgs/pull/301312/checks?check_run_id=23660861694
+Merged into master as d477ca36fe91002fe92172a787f5de1eb5010a4a.

@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ashleyghooper" <ashleyghooper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maim: 5.7.4 -> 5.8.0
-Date: Wed, 10 Apr 2024 02:52:29 +0000
-Message-ID: <302988.patch.678bd916fcf4@nixpkgs.nixlore.dev>
-In-Reply-To: <302988@nixpkgs.nixlore.dev>
-References: <302988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] etlegacy: fix binaries wrappers
+Date: Wed, 10 Apr 2024 02:54:46 +0000
+Message-ID: <302929.c2046448855@nixpkgs.nixlore.dev>
+In-Reply-To: <302929@nixpkgs.nixlore.dev>
+References: <302929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302988/commits/678bd916fcf444bae7a9dd0a5a0b1f0c4d6e31a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302929#issuecomment-2046448855
+X-GitHub-Login: ashleyghooper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/maim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+LGTM.
 
-diff --git a/pkgs/tools/graphics/maim/default.nix b/pkgs/tools/graphics/maim/default.nix
-index ce91e361a6eb..57c50ce728aa 100644
---- a/pkgs/tools/graphics/maim/default.nix
-+++ b/pkgs/tools/graphics/maim/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "maim";
--  version = "5.7.4";
-+  version = "5.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "naelstrof";
-     repo = "maim";
-     rev = "v${version}";
--    sha256 = "sha256-uFtiwaM3H09vfvz3wVvumbqkoZhLNJxONkMqqqrJBs4=";
-+    sha256 = "sha256-/tZqSJnKe8GiffSz9VIFKuxMktRld+hA4ZWP4TZQrlg=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+I'll just mention though that I don't see the benefit of the `etl` and `etlded` symlinks that have been around for a while; I think for people who don't launch the game via a GUI/menu system, having to launch `etl.i386` or `etl.x86_64` is not a big deal.
+
+If multiple architectures are installed, it's non-deterministic as to which symlink becomes active in the system path.
+
+Having said that, I don't expect a lot of people install both x86 arches.

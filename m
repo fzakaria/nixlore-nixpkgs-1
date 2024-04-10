@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.SpliceWiz: fix build
-Date: Wed, 10 Apr 2024 23:24:26 +0000
-Message-ID: <302942.c2048593320@nixpkgs.nixlore.dev>
-In-Reply-To: <302942@nixpkgs.nixlore.dev>
-References: <302942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.coffea: 2024.2.2 -> 2024.4.1
+Date: Wed, 10 Apr 2024 23:28:39 +0000
+Message-ID: <303043.c2048596544@nixpkgs.nixlore.dev>
+In-Reply-To: <303043@nixpkgs.nixlore.dev>
+References: <303043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302942#issuecomment-2048593320
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303043#issuecomment-2048596544
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build rPackages.SpliceWiz
+Yes, let's disable related tests in dask.

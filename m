@@ -1,12 +1,12 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildLuarocksPackage: rework fixup phase
-Date: Wed, 10 Apr 2024 19:59:12 +0000
-Message-ID: <303176.c2048336071@nixpkgs.nixlore.dev>
-In-Reply-To: <303176@nixpkgs.nixlore.dev>
-References: <303176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hyprland: add the correct user profile bin directory to systemd PATH
+Date: Wed, 10 Apr 2024 19:59:27 +0000
+Message-ID: <303174.c2048336473@nixpkgs.nixlore.dev>
+In-Reply-To: <303174@nixpkgs.nixlore.dev>
+References: <303174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303176#issuecomment-2048336071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303174#issuecomment-2048336473
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

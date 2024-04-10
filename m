@@ -1,40 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.pylitterbot: 2023.4.9 -> 2023.4.11
-Date: Wed, 10 Apr 2024 20:54:18 +0000
-Message-ID: <303206.patch.ab34cd46e86f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant: 2024.4.1 -> 2024.4.2
+Date: Wed, 10 Apr 2024 20:54:19 +0000
+Message-ID: <303206.patch.8437230323be@nixpkgs.nixlore.dev>
 In-Reply-To: <303206@nixpkgs.nixlore.dev>
 References: <303206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303206/commits/ab34cd46e86f45f091b58c5d8f5eaefac1afdcb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303206/commits/8437230323be3e0e69d5b536322a01fbbf5f3e10
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant/core/releases/tag/2024.4.2
 ---
- pkgs/development/python-modules/pylitterbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../home-assistant/component-packages.nix     |  2 +-
+ pkgs/servers/home-assistant/default.nix       | 24 ++++++++++++++++---
+ 2 files changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
-index 65a519f0bdff..0c33c0b2cdf5 100644
---- a/pkgs/development/python-modules/pylitterbot/default.nix
-+++ b/pkgs/development/python-modules/pylitterbot/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 7b066a0130f4..57b4b921de41 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "pylitterbot";
--  version = "2023.4.9";
-+  version = "2023.4.11";
-   format = "pyproject";
+ {
+-  version = "2024.4.1";
++  version = "2024.4.2";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index c6f3dd047b7b..afcb2e2cd18a 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -39,6 +39,15 @@ let
+         };
+       });
  
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "natekspencer";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QsxzwmAdhx0diPJ/bT+DgJSs70YQ77M76rq2opMq/Ew=";
-+    hash = "sha256-OTyQgcGGNktCgYJN33SZn7La7ec+gwR/yVDuH7kcEh4=";
++      aioautomower = super.aioautomower.overridePythonAttrs (oldAttrs: rec {
++        version = "2024.3.4";
++        src = fetchFromGitHub {
++          inherit (oldAttrs.src) owner repo;
++          rev = "refs/tags/${version}";
++          hash = "sha256-dk8HfIiQOKq7Ky+vYa3wKmTS78gTw6J0yyQT2Folpp0=";
++        };
++      });
++
+       aioelectricitymaps = super.aioelectricitymaps.overridePythonAttrs (oldAttrs: rec {
+         version = "0.4.0";
+         src = fetchFromGitHub {
+@@ -222,6 +231,15 @@ let
+         };
+       });
+ 
++      jaraco-functools = super.jaraco-functools.overridePythonAttrs (oldAttrs: rec {
++        version = "3.9.0";
++        src = fetchPypi {
++          pname = "jaraco.functools";
++          inherit version;
++          hash = "sha256-ixN7D+rMF/70us7gTAEcnobyNBCZyHCh0S0743sypjg=";
++        };
++      });
++
+       lmcloud = super.lmcloud.overridePythonAttrs (oldAttrs: rec {
+         version = "0.4.35";
+         src = fetchFromGitHub {
+@@ -508,7 +526,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2024.4.1";
++  hassVersion = "2024.4.2";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -526,13 +544,13 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-fVuScSfXFQJjHLBD7w1KsswZ4yebOzPTvXffeMlWrmo=";
++    hash = "sha256-V6qvpPrhfSLINH99hYkAjvG8pfIN8AXGO3HuwiKgMPo=";
    };
  
-   nativeBuildInputs = [
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nMzB0qQrYRxJA1p4L4OZW25WRQBQ2hq/yZs5f3AcdAU=";
++    hash = "sha256-ZtTlLRDSXKUz+ZA+UctFL+d3wdKrcPdeROIUhS35qWU=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [

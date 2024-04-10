@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "neurolag" <neurolag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pylint: 3.0.3 -> 3.1.0
-Date: Tue, 09 Apr 2024 14:57:51 +0000
-Message-ID: <293087.c2045394749@nixpkgs.nixlore.dev>
-In-Reply-To: <293087@nixpkgs.nixlore.dev>
-References: <293087@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild` and `nix build` use different TMPDIR for builddirs
+Date: Wed, 10 Apr 2024 13:11:43 +0000
+Message-ID: <293114.c2047509070@nixpkgs.nixlore.dev>
+In-Reply-To: <293114@nixpkgs.nixlore.dev>
+References: <293114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293087#issuecomment-2045394749
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293114#issuecomment-2047509070
+X-GitHub-Login: neurolag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+On OSes other than NixOS, I was able to work around this issue by editing the `nix-daemon` service:
+```sh
+sudo systemctl edit nixos-daemon.service;
+sudo systemctl restart nixos-daemon.service;
+```
 
-https://discourse.nixos.org/t/build-fails-on-hydra-but-not-locally-whats-going-on/43063/1
+And adding the following overrides to the service definition:
+
+```ini
+[Service]
+Environment=TMPDIR=/var/tmp/nix
+ExecStartPre=mkdir -p $TMPDIR
+```

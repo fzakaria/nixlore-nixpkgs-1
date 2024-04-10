@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auth0-cli: 1.1.2 -> 1.4.0
-Date: Wed, 10 Apr 2024 22:38:45 +0000
-Message-ID: <301875.c2048550481@nixpkgs.nixlore.dev>
-In-Reply-To: <301875@nixpkgs.nixlore.dev>
-References: <301875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg_7: init at 7.0
+Date: Wed, 10 Apr 2024 23:10:11 +0000
+Message-ID: <301855.c2048578460@nixpkgs.nixlore.dev>
+In-Reply-To: <301855@nixpkgs.nixlore.dev>
+References: <301855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301875#issuecomment-2048550481
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301855#issuecomment-2048578460
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 301875` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+On macos 12 x86_64:
 
-  1 package built:
+```
+libavdevice/avfoundation.m:765:41: error: must use 'enum' tag to refer to type 'AVMediaType'
+static NSArray* getDevicesWithMediaType(AVMediaType mediaType) {
+                                        ^
+                                        enum 
 
-- auth0-cli
+```

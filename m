@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bearer: 1.43.1 -> 1.43.2
-Date: Wed, 10 Apr 2024 00:48:57 +0000
-Message-ID: <302977.patch.7dcdbaf5780f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bearer: format with nixfmt
+Date: Wed, 10 Apr 2024 00:48:58 +0000
+Message-ID: <302977.patch.611473809dc0@nixpkgs.nixlore.dev>
 In-Reply-To: <302977@nixpkgs.nixlore.dev>
 References: <302977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302977/commits/7dcdbaf5780f003ef80a68fdae8b8ea693298b2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302977/commits/611473809dc03464bb06426880715ae9531aec3a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/bearer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/bearer/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/tools/bearer/default.nix b/pkgs/development/tools/bearer/default.nix
-index 7e1ccc646b3a..feccffff3ba2 100644
+index feccffff3ba2..e735df312029 100644
 --- a/pkgs/development/tools/bearer/default.nix
 +++ b/pkgs/development/tools/bearer/default.nix
-@@ -7,13 +7,13 @@
+@@ -1,8 +1,9 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, testers
+-, bearer
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  testers,
++  bearer,
+ }:
  
  buildGoModule rec {
-   pname = "bearer";
--  version = "1.43.1";
-+  version = "1.43.2";
- 
-   src = fetchFromGitHub {
-     owner = "bearer";
-     repo = "bearer";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-T5JiGoiVs6crbWiOPbjLpcHRdIovHAVUDAaa4e3ZDPc=";
-+    hash = "sha256-F7BToROR8mcINmIVz7J6xRSyLDKQyUyp7o1yQVVHdp0=";
-   };
+@@ -18,9 +19,7 @@ buildGoModule rec {
  
    vendorHash = "sha256-g0AnL6r3dUfCIAytTknAD5aCPBsohDUMNfMAYKBebi4=";
+ 
+-  subPackages = [
+-    "cmd/bearer"
+-  ];
++  subPackages = [ "cmd/bearer" ];
+ 
+   ldflags = [
+     "-s"

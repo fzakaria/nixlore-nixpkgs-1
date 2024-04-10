@@ -1,8 +1,8 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] local-ai: 2.11.0 -> 2.12.3
-Date: Wed, 10 Apr 2024 14:16:30 +0000
-Message-ID: <302907.closed.1712758590@nixpkgs.nixlore.dev>
+Date: Wed, 10 Apr 2024 14:16:37 +0000
+Message-ID: <302907.reopened.1712758597@nixpkgs.nixlore.dev>
 In-Reply-To: <302907@nixpkgs.nixlore.dev>
 References: <302907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

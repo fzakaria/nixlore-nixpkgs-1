@@ -1,43 +1,31 @@
-From: "aisamu" <aisamu@users.noreply.github.com>
+From: "Samuel Tschiedel" <431708+aisamu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] msgpack-tools: include darwin
-Date: Wed, 10 Apr 2024 18:01:29 +0000
-Message-ID: <303169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] msgpack-tools: include darwin
+Date: Wed, 10 Apr 2024 18:01:30 +0000
+Message-ID: <303169.patch.2a30fa8ccbfe@nixpkgs.nixlore.dev>
+In-Reply-To: <303169@nixpkgs.nixlore.dev>
+References: <303169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303169/commits/2a30fa8ccbfe463f8c792ab91bd194b9772d3ec9
 X-GitHub-Login: aisamu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Include "aarch64-darwin" as a valid platform (tested locally against the existing derivation).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-  - [x] `nix build nixpkgs#msgpack-tools --option sandbox true`  
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/303169
-base-commit: df51f2293e935e85f6a2e69bcf89a40cb31bbc3d
+ pkgs/development/tools/msgpack-tools/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/msgpack-tools/default.nix b/pkgs/development/tools/msgpack-tools/default.nix
+index a7b3c36d87b2..5b3bc7b1472c 100644
+--- a/pkgs/development/tools/msgpack-tools/default.nix
++++ b/pkgs/development/tools/msgpack-tools/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     description = "Command-line tools for converting between MessagePack and JSON";
+     homepage = "https://github.com/ludocode/msgpack-tools";
+     license = licenses.mit;
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ alibabzo ];
+   };
+ }

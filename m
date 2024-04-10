@@ -1,17 +1,15 @@
-From: "sgrb" <sgrb@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: don't depend on binutils for ghcjs platform
-Date: Wed, 10 Apr 2024 14:32:47 +0000
-Message-ID: <302552.c2047720577@nixpkgs.nixlore.dev>
-In-Reply-To: <302552@nixpkgs.nixlore.dev>
-References: <302552@nixpkgs.nixlore.dev>
+Subject: Re: Package request: realmd
+Date: Wed, 10 Apr 2024 14:41:38 +0000
+Message-ID: <302069.c2047746708@nixpkgs.nixlore.dev>
+In-Reply-To: <302069@nixpkgs.nixlore.dev>
+References: <302069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302552#issuecomment-2047720577
-X-GitHub-Login: sgrb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302069#issuecomment-2047746708
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Typo in the commit message: "platforl"
-
-Fixed
+realmd NixOS package (https://github.com/NixOS/nixpkgs/pull/302083) has been added

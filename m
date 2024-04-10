@@ -1,38 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
-Date: Wed, 10 Apr 2024 08:24:44 +0000
-Message-ID: <303040.c2046890266@nixpkgs.nixlore.dev>
-In-Reply-To: <303040@nixpkgs.nixlore.dev>
-References: <303040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tensordict: 0.3.1 -> 0.3.2
+Date: Wed, 10 Apr 2024 08:25:57 +0000
+Message-ID: <302951.c2046892367@nixpkgs.nixlore.dev>
+In-Reply-To: <302951@nixpkgs.nixlore.dev>
+References: <302951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303040#issuecomment-2046890266
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302951#issuecomment-2046892367
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 302951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  20 packages built:
+  4 packages marked as broken and skipped:
 
-- python311Packages.mypy-boto3-codebuild
-- python311Packages.mypy-boto3-codebuild.dist
-- python311Packages.mypy-boto3-mediaconvert
-- python311Packages.mypy-boto3-mediaconvert.dist
-- python311Packages.mypy-boto3-mgn
-- python311Packages.mypy-boto3-mgn.dist
-- python311Packages.mypy-boto3-pinpoint
-- python311Packages.mypy-boto3-pinpoint.dist
-- python311Packages.mypy-boto3-rds
-- python311Packages.mypy-boto3-rds.dist
-- python312Packages.mypy-boto3-codebuild
-- python312Packages.mypy-boto3-codebuild.dist
-- python312Packages.mypy-boto3-mediaconvert
-- python312Packages.mypy-boto3-mediaconvert.dist
-- python312Packages.mypy-boto3-mgn
-- python312Packages.mypy-boto3-mgn.dist
-- python312Packages.mypy-boto3-pinpoint
-- python312Packages.mypy-boto3-pinpoint.dist
-- python312Packages.mypy-boto3-rds
-- python312Packages.mypy-boto3-rds.dist
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  2 packages failed to build:
+
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+
+  2 packages built:
+
+- python311Packages.tensordict
+- python311Packages.tensordict.dist

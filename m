@@ -1,25 +1,22 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsStatic.cmake
-Date: Thu, 04 Apr 2024 07:33:46 +0000
-Message-ID: <271428.c2036405582@nixpkgs.nixlore.dev>
-In-Reply-To: <271428@nixpkgs.nixlore.dev>
-References: <271428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ryzen_smu: init at 0.1.5, ryzen_monitor_ng: init at 2.0.5
+Date: Wed, 10 Apr 2024 01:37:23 +0000
+Message-ID: <271342.rc1558657076@nixpkgs.nixlore.dev>
+In-Reply-To: <271342.rc1536914316@nixpkgs.nixlore.dev>
+References: <271342@nixpkgs.nixlore.dev> <271342.rc1536914316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271428#issuecomment-2036405582
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271342#discussion_r1558657076
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on nixos-unstable (57e6b3a9e4ebec5aa121188301f04a6b8c354c9b):
+> diff --git a/pkgs/by-name/ry/ryzen_monitor_ng/package.nix b/pkgs/by-name/ry/ryzen_monitor_ng/package.nix
+> @@ -0,0 +1,45 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "ryzen_monitor_ng";
 
-```
-$ nix-build . -A pkgsStatic.libiio
-(...)
-error: builder for '/nix/store/xwabhjadkicb5zhvkgjlpbyflzrjq3b3-avahi-static-x86_64-unknown-linux-musl-0.8.drv' failed with exit code 1;
-(...)
-error: 1 dependencies of derivation '/nix/store/ix4dnm6dij3iif686gxbrhb2z2fnfd0i-libiio-static-x86_64-unknown-linux-musl-0.24.drv' failed to build
-```
-
-... it currently seems to fail to build because avahi can't be built, not cmake.
+Thanks for clarifying, I'll change underscores to hyphens.

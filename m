@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stow: 2.3.1 -> 2.4.0
-Date: Wed, 10 Apr 2024 20:10:14 +0000
-Message-ID: <303021.c2048356169@nixpkgs.nixlore.dev>
-In-Reply-To: <303021@nixpkgs.nixlore.dev>
-References: <303021@nixpkgs.nixlore.dev>
+Subject: Re: `nccl-2.20.5` build failure on x86_64-linux as of `0c165dec`
+Date: Wed, 10 Apr 2024 20:13:52 +0000
+Message-ID: <302701.c2048361343@nixpkgs.nixlore.dev>
+In-Reply-To: <302701@nixpkgs.nixlore.dev>
+References: <302701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303021#issuecomment-2048356169
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302701#issuecomment-2048361343
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg  eval
+cc @NixOS/cuda-maintainers

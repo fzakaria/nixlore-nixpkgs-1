@@ -1,16 +1,17 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: expose individual shell plugins in $out/share
-Date: Wed, 10 Apr 2024 15:41:17 +0000
-Message-ID: <303145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fzf: expose individual shell plugins in $out/share
+Date: Wed, 10 Apr 2024 15:41:18 +0000
+Message-ID: <303145.patch.395bf8dc3385@nixpkgs.nixlore.dev>
+In-Reply-To: <303145@nixpkgs.nixlore.dev>
+References: <303145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303145/commits/395bf8dc3385cfd46ea599f58fec3e5077a5e1f6
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 From the fzf readme:
 
 > Note
@@ -20,38 +21,22 @@ From the fzf readme:
 > source individual script files in the /shell directory. The location of the
 > files may vary depending on the package manager you use. Please refer to the
 > package documentation for more information. (e.g. apt show fzf)
-
-This is for the "or want finer control" people, who can load individual files directly from "${pkgs.fzf}/share/shell/...".
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/fzf/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303145
-base-commit: e329e2ed05c26fdb0a03169bf3cffef029d2eaa3
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+index 94ec13ead9e4..94756c254600 100644
+--- a/pkgs/tools/misc/fzf/default.nix
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -49,6 +49,10 @@ buildGoModule rec {
+ 
+   postInstall = ''
+     install bin/fzf-tmux $out/bin
++    # Individual shell files for those who want to load specific plugins (see
++    # fzf installation instructions in their README)
++    mkdir -p $out/share
++    cp -r shell $out/share/shell
+ 
+     installManPage man/man1/fzf.1 man/man1/fzf-tmux.1
+ 

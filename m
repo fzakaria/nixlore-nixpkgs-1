@@ -1,55 +1,31 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] NixOS Integration Tests: Enable again for darwin
-Date: Wed, 10 Apr 2024 16:02:57 +0000
-Message-ID: <303150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] NixOS Integration Tests: Enable again for darwin
+Date: Wed, 10 Apr 2024 16:02:58 +0000
+Message-ID: <303150.patch.e4bf075cffda@nixpkgs.nixlore.dev>
+In-Reply-To: <303150@nixpkgs.nixlore.dev>
+References: <303150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303150/commits/e4bf075cffda38c7ba857234325f3b4c4411ed53
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This commit: https://github.com/NixOS/nixpkgs/commit/7b602cff5c260ec98497253417ef17fffa1a0692
-
-...disabled NixOS integration tests from running on macOS, while this is now generally supported thanks to @Gabriella439.
-
-This PR re-enables darwin as a supported platform. I had customers pinging me why tests don't work on macos any longer... Can we please merge this in sensible time?
-
-Generally, i feel like the supported lists of platform does not make sense to be configurable on the test level? the other `meta` options seem fine to have so authors of integration tests can define if they are maintainers, and description etc - but the list of supported systems?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/testing/meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303150
-base-commit: ebdc52f921173dd6a8741e770b22ae3799e10b53
+diff --git a/nixos/lib/testing/meta.nix b/nixos/lib/testing/meta.nix
+index 529fe714fcf6..bdf313e5b119 100644
+--- a/nixos/lib/testing/meta.nix
++++ b/nixos/lib/testing/meta.nix
+@@ -36,7 +36,7 @@ in
+           };
+           platforms = lib.mkOption {
+             type = types.listOf types.raw;
+-            default = lib.platforms.linux;
++            default = lib.platforms.linux ++ lib.platforms.darwin;
+             description = ''
+               Sets the [`meta.platforms`](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) attribute on the [{option}`test`](#test-opt-test) derivation.
+             '';

@@ -1,51 +1,106 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xdg-terminal-exec: init module
-Date: Wed, 10 Apr 2024 21:41:39 +0000
-Message-ID: <303225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xdg-terminal-exec: init module
+Date: Wed, 10 Apr 2024 21:41:40 +0000
+Message-ID: <303225.patch.04a7f3c37157@nixpkgs.nixlore.dev>
+In-Reply-To: <303225@nixpkgs.nixlore.dev>
+References: <303225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303225/commits/04a7f3c371575191f1b7dba95f3ece8dcdc10996
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a NixOS module for already existing package xdg-terminal-exec
-
-CC xdg-terminal-exec maintainer: @quantenzitrone
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2405.section.md   |  2 +
+ nixos/modules/config/xdg/terminal-exec.nix    | 54 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ 3 files changed, 57 insertions(+)
+ create mode 100644 nixos/modules/config/xdg/terminal-exec.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303225
-base-commit: de80f1eeac3152c5bbfb1f8891b6414d526bfc54
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 7ae74c744b3b..b1ca335aecdf 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -177,6 +177,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - [ALVR](https://github.com/alvr-org/alvr), a VR desktop streamer. Available as [programs.alvr](#opt-programs.alvr.enable)
+ 
++- [xdg-terminal-exec](https://github.com/Vladimir-csp/xdg-terminal-exec), the proposed Default Terminal Execution Specification.
++
+ - [RustDesk](https://rustdesk.com), a full-featured open source remote control alternative for self-hosting and security with minimal configuration. Alternative to TeamViewer. Available as [services.rustdesk-server](#opt-services.rustdesk-server.enable).
+ 
+ - [Scrutiny](https://github.com/AnalogJ/scrutiny), a S.M.A.R.T monitoring tool for hard disks with a web frontend. Available as [services.scrutiny](#opt-services.scrutiny.enable).
+diff --git a/nixos/modules/config/xdg/terminal-exec.nix b/nixos/modules/config/xdg/terminal-exec.nix
+new file mode 100644
+index 000000000000..daf2055d2e90
+--- /dev/null
++++ b/nixos/modules/config/xdg/terminal-exec.nix
+@@ -0,0 +1,54 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.xdg.terminal-exec;
++  inherit (lib) mkIf mkEnableOption mkOption mkPackageOption types;
++in
++{
++  meta.maintainers = with lib.maintainers; [ Cryolitia ];
++
++  ###### interface
++
++  options = {
++    xdg.terminal-exec = {
++      enable = mkEnableOption "xdg-terminal-exec, the [proposed](https://gitlab.freedesktop.org/xdg/xdg-specs/-/merge_requests/46) Default Terminal Execution Specification";
++      package = mkPackageOption pkgs "xdg-terminal-exec" { };
++      settings = mkOption {
++        type = with types; attrsOf (listOf str);
++        default = { };
++        description = ''
++          Configuration options for the Default Terminal Execution Specification.
++
++          The keys are the desktop environments that are matched (case-insensitively) against `$XDG_CURRENT_DESKTOP`,
++          or `default` which is used when the current desktop environment is not found in the configuration.
++          The values are a list of terminals' [desktop file IDs](https://specifications.freedesktop.org/desktop-entry-spec/latest/ar01s02.html#desktop-file-id) to try in order of decreasing priority.
++        '';
++        example = {
++          default = [ "kitty.desktop" ];
++          GNOME = [ "com.raggesilver.BlackBox.desktop" "org.gnome.Terminal.desktop" ];
++        };
++      };
++    };
++  };
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++    environment = {
++      systemPackages = [ cfg.package ];
++
++      etc = lib.mapAttrs' (
++        desktop: terminals:
++        # map desktop name such as GNOME to `xdg/gnome-xdg-terminals.list`, default to `xdg/xdg-terminals.list`
++        lib.nameValuePair (
++          "xdg/${if desktop == "default" then "" else "${lib.toLower desktop}-"}xdg-terminals.list"
++        ) { text = lib.concatLines terminals; }
++      ) cfg.settings;
++    };
++  };
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 111b5c129cb3..36ab59020cc6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -45,6 +45,7 @@
+   ./config/xdg/portals/lxqt.nix
+   ./config/xdg/portals/wlr.nix
+   ./config/xdg/sounds.nix
++  ./config/xdg/terminal-exec.nix
+   ./config/zram.nix
+   ./hardware/acpilight.nix
+   ./hardware/all-firmware.nix

@@ -1,17 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312: 3.12.2 -> 3.12.3; python311: 3.11.8 -> 3.11.9
-Date: Wed, 10 Apr 2024 14:55:02 +0000
-Message-ID: <303057.r1991947459@nixpkgs.nixlore.dev>
-In-Reply-To: <303057@nixpkgs.nixlore.dev>
-References: <303057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.70.3 -> 1.71.1
+Date: Wed, 10 Apr 2024 14:57:41 +0000
+Message-ID: <303131.c2047786774@nixpkgs.nixlore.dev>
+In-Reply-To: <303131@nixpkgs.nixlore.dev>
+References: <303131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303057#pullrequestreview-1991947459
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303131#issuecomment-2047786774
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 303131` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+  1 package built:
+
+- raycast

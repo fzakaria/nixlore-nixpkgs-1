@@ -1,12 +1,12 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/movim: init, movim: additions + patches
-Date: Thu, 11 Apr 2024 16:17:24 +0000
-Message-ID: <296641.rc1561289658@nixpkgs.nixlore.dev>
+Date: Thu, 11 Apr 2024 16:28:01 +0000
+Message-ID: <296641.rc1561301773@nixpkgs.nixlore.dev>
 In-Reply-To: <296641.rc1561247711@nixpkgs.nixlore.dev>
 References: <296641@nixpkgs.nixlore.dev> <296641.rc1561247711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296641#discussion_r1561289658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296641#discussion_r1561301773
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      tmpfiles.settings = with cfg; {
 
-hmm… actually reading about it & many of these files aren’t actually temporary, but I initially copied from a different, similar PHP project. One sec.
+Looks like others that are linking out of their builds like this are still using tmpfiles. Not 100% sure, but I did see most are using `"10-${pname}"`-like entries

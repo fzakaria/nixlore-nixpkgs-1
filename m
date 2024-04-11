@@ -1,27 +1,32 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "hmanhng" <hmanhng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_{12,13,14,15,16,17,18,git}: use common libunwind
-Date: Thu, 11 Apr 2024 21:42:09 +0000
-Message-ID: <303447.rc1561786597@nixpkgs.nixlore.dev>
-In-Reply-To: <303447.rc1561772924@nixpkgs.nixlore.dev>
-References: <303447@nixpkgs.nixlore.dev> <303447.rc1561772924@nixpkgs.nixlore.dev>
+Subject: Package request: Sui
+Date: Thu, 11 Apr 2024 21:42:30 +0000
+Message-ID: <303467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303447#discussion_r1561786597
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303467
+X-GitHub-Login: hmanhng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  prePatch = lib.optionalString (lib.versionAtLeast release_version "15" && lib.versionOlder release_version "18") ''
-> +    cd ../${pname}
-> +    chmod -R u+w .
-> +  '';
-> +
-> +  postPatch = lib.optionalString (lib.versionAtLeast release_version "15" && lib.versionOlder release_version "18") ''
-> +    cd ../runtimes
-> +  '';
+**Project description**
 
-Done
+Sui is a first-of-its-kind Layer 1 blockchain and smart contract platform designed to make digital asset ownership fast, private, secure, and accessible.
+
+**Metadata**
+
+* homepage URL: https://sui.io/
+* source URL: https://github.com/MystenLabs/sui
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/303467

@@ -1,112 +1,114 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] vscode-extensions.mgt19937.typst-preview: move to a directory
-Date: Thu, 11 Apr 2024 13:51:35 +0000
-Message-ID: <303365.patch.4e210b2a3b05@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] vscode-extensions.nvarner.typst-lsp: move to a directory
+Date: Thu, 11 Apr 2024 13:51:36 +0000
+Message-ID: <303365.patch.024fe44e72d8@nixpkgs.nixlore.dev>
 In-Reply-To: <303365@nixpkgs.nixlore.dev>
 References: <303365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303365/commits/4e210b2a3b058882222f1a61c25720d02687ebdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303365/commits/024fe44e72d85f603885c004e154001b90a089f7
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix     | 31 +--------------
- .../mgt19937.typst-preview/default.nix        | 38 +++++++++++++++++++
- 2 files changed, 39 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/mgt19937.typst-preview/default.nix
+ .../editors/vscode/extensions/default.nix     | 32 +--------------
+ .../extensions/nvarner.typst-lsp/default.nix  | 39 +++++++++++++++++++
+ 2 files changed, 40 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/nvarner.typst-lsp/default.nix
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 4b56f18025d3..34de692767b0 100644
+index 34de692767b0..c78f1e520ffd 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -15,7 +15,6 @@
+@@ -14,7 +14,6 @@
+ , jq
  , shellcheck
  , moreutils
- , typst-lsp
--, typst-preview
+-, typst-lsp
  , autoPatchelfHook
  , zlib
  , stdenv
-@@ -2630,35 +2629,7 @@ let
+@@ -3140,36 +3139,7 @@ let
          };
        };
  
--      # Keep pkgs/by-name/ty/typst-preview/package.nix in sync with this
--      # extension
--      mgt19937.typst-preview = buildVscodeMarketplaceExtension {
+-      nvarner.typst-lsp = buildVscodeMarketplaceExtension {
 -        mktplcRef = {
--          name = "typst-preview";
--          publisher = "mgt19937";
--          version = "0.11.4";
--          hash = "sha256-GwlzFphZmP87pLys01+PWTv13imcdGjunCMH6atz9xs=";
+-          name = "typst-lsp";
+-          publisher = "nvarner";
+-          # Please update the corresponding binary (typst-lsp) when updating
+-          # this extension.
+-          version = "0.12.1";
+-          hash = "sha256-JcfFaR1wU5XwapH8vnfVy7Cb7DfUWVeoLfBV3wEtCpE=";
 -        };
--
--        buildInputs = [
--          typst-preview
--        ];
 -
 -        nativeBuildInputs = [ jq moreutils ];
 -
+-        buildInputs = [
+-          typst-lsp
+-        ];
+-
 -        postInstall = ''
 -          cd "$out/$installPrefix"
--          jq '.contributes.configuration.properties."typst-preview.executable".default = "${lib.getExe typst-preview}"' package.json | sponge package.json
+-          jq '.contributes.configuration.properties."typst-lsp.serverPath".default = "${lib.getExe typst-lsp}"' package.json | sponge package.json
 -        '';
 -
 -        meta = {
--          description = "Typst Preview is an extension for previewing your Typst files in vscode instantly";
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=mgt19937.typst-preview";
--          homepage = "https://github.com/Enter-tainer/typst-preview-vscode";
+-          changelog = "https://marketplace.visualstudio.com/items/nvarner.typst-lsp/changelog";
+-          description = "A VSCode extension for providing a language server for Typst";
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=nvarner.typst-lsp";
+-          homepage = "https://github.com/nvarner/typst-lsp";
 -          license = lib.licenses.mit;
 -          maintainers = [ lib.maintainers.drupol ];
 -        };
 -      };
-+      mgt19937.typst-preview = callPackage ./mgt19937.typst-preview { };
++      nvarner.typst-lsp = callPackage ./nvarner.typst-lsp { };
  
-       mhutchie.git-graph = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-diff --git a/pkgs/applications/editors/vscode/extensions/mgt19937.typst-preview/default.nix b/pkgs/applications/editors/vscode/extensions/mgt19937.typst-preview/default.nix
+       ocamllabs.ocaml-platform = buildVscodeMarketplaceExtension {
+         meta = {
+diff --git a/pkgs/applications/editors/vscode/extensions/nvarner.typst-lsp/default.nix b/pkgs/applications/editors/vscode/extensions/nvarner.typst-lsp/default.nix
 new file mode 100644
-index 000000000000..156e35ab06a0
+index 000000000000..ec054521240d
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/mgt19937.typst-preview/default.nix
-@@ -0,0 +1,38 @@
-+# Keep pkgs/by-name/ty/typst-preview/package.nix in sync with this extension
-+
++++ b/pkgs/applications/editors/vscode/extensions/nvarner.typst-lsp/default.nix
+@@ -0,0 +1,39 @@
 +{
-+  vscode-utils,
-+  lib,
 +  jq,
++  lib,
 +  moreutils,
-+  typst-preview,
++  typst-lsp,
++  vscode-utils,
 +}:
 +
 +vscode-utils.buildVscodeMarketplaceExtension {
 +  mktplcRef = {
-+    name = "typst-preview";
-+    publisher = "mgt19937";
-+    version = "0.11.4";
-+    hash = "sha256-GwlzFphZmP87pLys01+PWTv13imcdGjunCMH6atz9xs=";
++    name = "typst-lsp";
++    publisher = "nvarner";
++    # Please update the corresponding binary (typst-lsp) when updating
++    # this extension.
++    version = "0.12.1";
++    hash = "sha256-JcfFaR1wU5XwapH8vnfVy7Cb7DfUWVeoLfBV3wEtCpE=";
 +  };
-+
-+  buildInputs = [ typst-preview ];
 +
 +  nativeBuildInputs = [
 +    jq
 +    moreutils
 +  ];
 +
++  buildInputs = [ typst-lsp ];
++
 +  postInstall = ''
 +    cd "$out/$installPrefix"
-+    jq '.contributes.configuration.properties."typst-preview.executable".default = "${lib.getExe typst-preview}"' package.json | sponge package.json
++    jq '.contributes.configuration.properties."typst-lsp.serverPath".default = "${lib.getExe typst-lsp}"' package.json | sponge package.json
 +  '';
 +
 +  meta = {
-+    description = "Typst Preview is an extension for previewing your Typst files in vscode instantly";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=mgt19937.typst-preview";
-+    homepage = "https://github.com/Enter-tainer/typst-preview-vscode";
++    changelog = "https://marketplace.visualstudio.com/items/nvarner.typst-lsp/changelog";
++    description = "A VSCode extension for providing a language server for Typst";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=nvarner.typst-lsp";
++    homepage = "https://github.com/nvarner/typst-lsp";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.drupol ];
 +  };

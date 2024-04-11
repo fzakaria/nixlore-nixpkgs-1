@@ -1,20 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: quakespasm&ironwail [program rename req]
-Date: Thu, 11 Apr 2024 03:01:48 +0000
-Message-ID: <302065.c2048849695@nixpkgs.nixlore.dev>
-In-Reply-To: <302065@nixpkgs.nixlore.dev>
-References: <302065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supabase-cli: 1.153.3 -> 1.155.1
+Date: Thu, 11 Apr 2024 03:12:20 +0000
+Message-ID: <302521.merged.1712805140@nixpkgs.nixlore.dev>
+In-Reply-To: <302521@nixpkgs.nixlore.dev>
+References: <302521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302065#issuecomment-2048849695
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302521
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MissLavender-LQ Pinging the maintainers. @mikroskeem @necrophcodr
-
-It'd probably be a simple mv in the postInstall sections of the scripts. In the meantime, you can run these commands to continue your testing.
-
-`nix-shell -p ironwail.out --run 'quake -basedir /path/to/quake'`
-`nix-shell -p quakespasm.out --run 'quake -basedir /path/to/quake'`
+Merged into master as 3bcce11c0f2012cfe8d82954be1bf6530ea906b5.

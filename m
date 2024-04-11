@@ -1,19 +1,19 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] akkoma: 3.11.0 -> 3.12.1
-Date: Thu, 11 Apr 2024 07:21:46 +0000
-Message-ID: <300343.c2049073798@nixpkgs.nixlore.dev>
-In-Reply-To: <300343@nixpkgs.nixlore.dev>
-References: <300343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: use makeShellWrapper instead to wrap program to support command line options
+Date: Thu, 11 Apr 2024 08:00:29 +0000
+Message-ID: <300443.c2049144227@nixpkgs.nixlore.dev>
+In-Reply-To: <300443@nixpkgs.nixlore.dev>
+References: <300443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300343#issuecomment-2049073798
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300443#issuecomment-2049144227
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like `nixosTests.akkoma-confined` is still broken (`nixosTests.akkoma` succeeds now)
+Result of `nixpkgs-review pr 300443` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The tests both passed successfully on my local machine (Linux x86-64, commit ID `f8b9215e`).
+  1 package built:
 
-If I run the confined test repeatedly, it consistently fails the first time but succeeds on the second try.
+- qq

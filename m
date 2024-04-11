@@ -1,40 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python312Packages.pytest-bdd: 6.1.1 -> 7.1.2, python312Packages.elastic-apm: 6.21.3 -> 6.22.0
-Date: Thu, 11 Apr 2024 13:49:21 +0000
-Message-ID: <303358.c2049738546@nixpkgs.nixlore.dev>
-In-Reply-To: <303358@nixpkgs.nixlore.dev>
-References: <303358@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] vscode-extensions: add documentation and move extensions with parameters to a directory
+Date: Thu, 11 Apr 2024 13:51:24 +0000
+Message-ID: <303365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303358#issuecomment-2049738546
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303365
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303358` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+vscode-extensions:
 
-  22 packages built:
+1. Document the criteria I have been using to review vscode extensions.
 
-- boofuzz
-- boofuzz.dist
-- elasticsearch-curator
-- elasticsearch-curator.dist
-- jrnl
-- jrnl.dist
-- python311Packages.elastic-apm
-- python311Packages.elastic-apm.dist
-- python311Packages.es-client
-- python311Packages.es-client.dist
-- python311Packages.openshift
-- python311Packages.openshift.dist
-- python311Packages.pytest-bdd
-- python311Packages.pytest-bdd.dist
-- python312Packages.elastic-apm
-- python312Packages.elastic-apm.dist
-- python312Packages.es-client
-- python312Packages.es-client.dist
-- python312Packages.openshift
-- python312Packages.openshift.dist
-- python312Packages.pytest-bdd
-- python312Packages.pytest-bdd.dist
+2. Avoid to keep adding new extensions with new parameters at the global index, because these parameters don't get removed whenever the extension gets updated/removed. It is extra work to do that kind of checking and it also gets messy as the number of packages grow. Doing this facilitates upkeep and avoids trivial feedback on reviews.
+
+CC @deviant @jonringer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303365
+base-commit: e2ce6703871b62a77f5939d5967833b43c928ed0

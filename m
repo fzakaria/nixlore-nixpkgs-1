@@ -1,53 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "amalgame21" <amalgame21@git.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/searx: use configured package for static content
-Date: Thu, 11 Apr 2024 22:55:11 +0000
-Message-ID: <303481.patch.88520d1e1a63@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] searxng: 0-unstable-2024-02-24 -> 0-unstable-2024-03-08
+Date: Thu, 11 Apr 2024 22:55:12 +0000
+Message-ID: <303481.patch.ce50805a98fe@nixpkgs.nixlore.dev>
 In-Reply-To: <303481@nixpkgs.nixlore.dev>
 References: <303481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303481/commits/88520d1e1a63400d4b6c922550727272f54a8079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303481/commits/ce50805a98feb3998f265506f41d47bb15c07d63
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also use the simple theme because upstream dropped the oscar one:
-https://github.com/searxng/searxng/discussions/1167
-
-(cherry picked from commit 603c5af51927b04fede367b5edc03d7f3fea0d85)
+(cherry picked from commit 4fbedf82662eb18b75d37b9aaa14a5b14b5a5d21)
 ---
- nixos/tests/searx.nix | 6 +++---
+ pkgs/by-name/se/searxng/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/searx.nix b/nixos/tests/searx.nix
-index 2f808cb65266..02a88f690db7 100644
---- a/nixos/tests/searx.nix
-+++ b/nixos/tests/searx.nix
-@@ -36,7 +36,7 @@ import ./make-test-python.nix ({ pkgs, ...} :
+diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
+index 6f541d8a3b38..2fdf2e8b9284 100644
+--- a/pkgs/by-name/se/searxng/package.nix
++++ b/pkgs/by-name/se/searxng/package.nix
+@@ -5,13 +5,13 @@
+ 
+ python3.pkgs.toPythonModule (python3.pkgs.buildPythonApplication rec {
+   pname = "searxng";
+-  version = "0-unstable-2024-02-24";
++  version = "0-unstable-2024-03-08";
+ 
+   src = fetchFromGitHub {
+     owner = "searxng";
+     repo = "searxng";
+-    rev = "d72fa99bd0a4d702a55188b07919ce5a764b1d6c";
+-    hash = "sha256-1A7dyWrF63fSSvWP+2HrCS6H8o/4CUlqiP0KANVZHUA=";
++    rev = "9c08a0cdddae7ceafbe5e00ce94cf7f1d36c97e0";
++    hash = "sha256-0qlOpJqpOmseIeIafd0NLd2lF5whu18QxmwOua8dKzg=";
    };
  
-   # fancy setup: run in uWSGI and use nginx as proxy
--  nodes.fancy = { ... }: {
-+  nodes.fancy = { config, ... }: {
-     imports = [ ../modules/profiles/minimal.nix ];
- 
-     services.searx = {
-@@ -65,7 +65,7 @@ import ./make-test-python.nix ({ pkgs, ...} :
-           include ${pkgs.nginx}/conf/uwsgi_params;
-           uwsgi_pass unix:/run/searx/uwsgi.sock;
-         '';
--      locations."/searx/static/".alias = "${pkgs.searx}/share/static/";
-+      locations."/searx/static/".alias = "${config.services.searx.package}/share/static/";
-     };
- 
-     # allow nginx access to the searx socket
-@@ -108,7 +108,7 @@ import ./make-test-python.nix ({ pkgs, ...} :
-               "${pkgs.curl}/bin/curl --fail http://localhost/searx >&2"
-           )
-           fancy.succeed(
--              "${pkgs.curl}/bin/curl --fail http://localhost/searx/static/themes/oscar/js/bootstrap.min.js >&2"
-+              "${pkgs.curl}/bin/curl --fail http://localhost/searx/static/themes/simple/js/leaflet.js >&2"
-           )
-     '';
- })
+   postPatch = ''

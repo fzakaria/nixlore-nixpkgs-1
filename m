@@ -1,43 +1,22 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "Hjdskes" <Hjdskes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oelint-adv: 4.4.5 -> 5.1.2
-Date: Thu, 11 Apr 2024 18:03:50 +0000
-Message-ID: <303419.patch.0b361dd84dfc@nixpkgs.nixlore.dev>
-In-Reply-To: <303419@nixpkgs.nixlore.dev>
-References: <303419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Package Bitwarden desktop for macOS
+Date: Thu, 11 Apr 2024 18:04:32 +0000
+Message-ID: <303417.rc1561420603@nixpkgs.nixlore.dev>
+In-Reply-To: <303417.patch.3d477f120d50@nixpkgs.nixlore.dev>
+References: <303417@nixpkgs.nixlore.dev> <303417.patch.3d477f120d50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303419/commits/0b361dd84dfcd9026eaad5092826ba8afd9eca6d
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303417#discussion_r1561420603
+X-GitHub-Login: Hjdskes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/oe/oelint-adv/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bi/bitwarden-desktop/linux.nix b/pkgs/by-name/bi/bitwarden-desktop/linux.nix
+> @@ -0,0 +1,159 @@
+> +{ lib, pname, meta, buildNpmPackage, cargo, copyDesktopItems, dbus, electron_28
+> +, fetchFromGitHub, glib, gnome, gtk3, jq, libsecret, makeDesktopItem
+> +, makeWrapper, moreutils, napi-rs-cli, nodejs_18, patchutils_0_4_2, pkg-config
+> +, python3, runCommand, rustc, rustPlatform, ... }:
 
-diff --git a/pkgs/by-name/oe/oelint-adv/package.nix b/pkgs/by-name/oe/oelint-adv/package.nix
-index 69686695b05e..06894e166efe 100644
---- a/pkgs/by-name/oe/oelint-adv/package.nix
-+++ b/pkgs/by-name/oe/oelint-adv/package.nix
-@@ -6,17 +6,18 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "oelint-adv";
--  version = "4.4.5";
-+  version = "5.1.2";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "oelint_adv";
--    hash = "sha256-NRTfWHtItwjZi3O26MzH8GtetCkj7egZa3OArs+Q2SY=";
-+    hash = "sha256-7lrjytvcOnZZ8ezhWKng7OahqwsW95VkDt8B6NMriR0=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     anytree
-+    argcomplete
-     colorama
-     oelint-parser
-     urllib3
+The only changes here are to the imports: I've added `lib`, `name` and `meta`, and the `...` in the end.

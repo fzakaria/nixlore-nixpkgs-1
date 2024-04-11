@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texpresso: 0-unstable-2024-03-26 -> 0-unstable-2024-04-08
-Date: Thu, 11 Apr 2024 10:51:52 +0000
-Message-ID: <301517.merged.1712832712@nixpkgs.nixlore.dev>
-In-Reply-To: <301517@nixpkgs.nixlore.dev>
-References: <301517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coder: 0.17.1 -> 2.9.1
+Date: Thu, 11 Apr 2024 18:33:42 +0000
+Message-ID: <301512.merged.1712860422@nixpkgs.nixlore.dev>
+In-Reply-To: <301512@nixpkgs.nixlore.dev>
+References: <301512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301517
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301512
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8847bb9115f050d88a0616f6ee890b2e46815e8e.
+Merged into master as 3d250b83e2251c64498be2c6d2a9865dda36bcbc.

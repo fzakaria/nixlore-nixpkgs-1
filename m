@@ -1,48 +1,39 @@
-From: "pokon548" <pokon548@users.noreply.github.com>
+From: "Bu Kun" <65808665+pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wechat-uos: fix IM issue
-Date: Thu, 11 Apr 2024 07:50:32 +0000
-Message-ID: <303301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wechat-uos: fix IM issue
+Date: Thu, 11 Apr 2024 07:50:33 +0000
+Message-ID: <303301.patch.fe32a89651d0@nixpkgs.nixlore.dev>
+In-Reply-To: <303301@nixpkgs.nixlore.dev>
+References: <303301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303301/commits/fe32a89651d0ad276b34582d80fc8f39c42926aa
 X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix https://github.com/NixOS/nixpkgs/issues/303295
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/wechat-uos/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303301
-base-commit: 60193de3208e061f5cdca2fb57855aa404bb084b
+diff --git a/pkgs/by-name/we/wechat-uos/package.nix b/pkgs/by-name/we/wechat-uos/package.nix
+index d151c022ed66..7a8f806426ce 100644
+--- a/pkgs/by-name/we/wechat-uos/package.nix
++++ b/pkgs/by-name/we/wechat-uos/package.nix
+@@ -229,6 +229,16 @@ buildFHSEnv {
+   runScript = writeShellScript "wechat-uos-launcher" ''
+     export QT_QPA_PLATFORM=xcb
+     export LD_LIBRARY_PATH=${lib.makeLibraryPath wechat-uos-runtime}
++
++    if [[ ''${XMODIFIERS} =~ fcitx ]]; then
++      export QT_IM_MODULE=fcitx
++      export GTK_IM_MODULE=fcitx
++    elif [[ ''${XMODIFIERS} =~ ibus ]]; then
++      export QT_IM_MODULE=ibus
++      export GTK_IM_MODULE=ibus
++      export IBUS_USE_PORTAL=1
++    fi
++
+     ${wechat.outPath}/opt/apps/com.tencent.wechat/files/wechat
+   '';
+   extraInstallCommands = ''

@@ -1,55 +1,51 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "thorhs" <thorhs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] monero-{cli,gui}: 0.18.3.2 -> 0.18.3.3
-Date: Thu, 11 Apr 2024 08:58:06 +0000
-Message-ID: <303311.patch.e0411b510d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <303311@nixpkgs.nixlore.dev>
-References: <303311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mitogen: 0.3.6 -> 0.3.7
+Date: Thu, 11 Apr 2024 08:59:10 +0000
+Message-ID: <303312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303311/commits/e0411b510d5dd14523fe7b191323c3e7f66931a7
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303312
+X-GitHub-Login: thorhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 998a60e1768c5f080e251b8b583f2c1f7bddec89)
----
- pkgs/applications/blockchains/monero-cli/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
+What's Changed
 
-diff --git a/pkgs/applications/blockchains/monero-cli/default.nix b/pkgs/applications/blockchains/monero-cli/default.nix
-index 341e346b1c4d..8f2f3b850125 100644
---- a/pkgs/applications/blockchains/monero-cli/default.nix
-+++ b/pkgs/applications/blockchains/monero-cli/default.nix
-@@ -12,26 +12,26 @@ let
-     owner = "monero-project";
-     repo = "supercop";
-     rev = "633500ad8c8759995049ccd022107d1fa8a1bbc9";
--    sha256 = "26UmESotSWnQ21VbAYEappLpkEMyl0jiuCaezRYd/sE=";
-+    hash = "sha256-26UmESotSWnQ21VbAYEappLpkEMyl0jiuCaezRYd/sE=";
-   };
-   trezor-common = fetchFromGitHub {
-     owner = "trezor";
-     repo = "trezor-common";
--    rev = "bff7fdfe436c727982cc553bdfb29a9021b423b0";
--    sha256 = "VNypeEz9AV0ts8X3vINwYMOgO8VpNmyUPC4iY3OOuZI=";
-+    rev = "bc28c316d05bf1e9ebfe3d7df1ab25831d98d168";
-+    hash = "sha256-F1Hf1WwHqXMd/5OWrdkpomszACTozDuC7DQXW3p6248=";
-   };
- 
- in
- 
- stdenv.mkDerivation rec {
-   pname = "monero-cli";
--  version = "0.18.3.2";
-+  version = "0.18.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero";
-     rev = "v${version}";
--    hash = "sha256-iVxy5SKBowTd8tY1L/MrXAu3r2S7bv67up3qWf0xJiw=";
-+    hash = "sha256-1LkKIrud317BEE+713t5wiJV6FcDlJdj4ypXPR0bKTs=";
-   };
- 
-   patches = [
+Ansible 8 (ansible-core 2.15) support by @moreati in https://github.com/mitogen-hq/mitogen/pull/1052
+Ansible 9 support by @moreati in https://github.com/mitogen-hq/mitogen/pull/1054
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303312
+base-commit: 762b3b24c9fab5c4beb1c590f7c7b59a46640932

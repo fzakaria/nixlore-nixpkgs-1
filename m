@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_7: qr code support
-Date: Thu, 11 Apr 2024 16:37:12 +0000
-Message-ID: <303380.merged.1712853432@nixpkgs.nixlore.dev>
-In-Reply-To: <303380@nixpkgs.nixlore.dev>
-References: <303380@nixpkgs.nixlore.dev>
+Subject: Re: FZF missing /share/fzf.
+Date: Thu, 11 Apr 2024 16:38:17 +0000
+Message-ID: <303381.c2050091019@nixpkgs.nixlore.dev>
+In-Reply-To: <303381@nixpkgs.nixlore.dev>
+References: <303381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303380
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303381#issuecomment-2050091019
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b799b9f88ec6d709e021f8fb572c862cbbdf6c8.
+> I tried putting environment.pathsToLink = ["/usr/share/fzf"]; in my flake and it didn't actually link anything
+
+fwiw `/share/fzf` w/o the `/usr` prefix.

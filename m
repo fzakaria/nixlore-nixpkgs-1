@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Hjdskes" <Hjdskes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Electron-source updates
-Date: Thu, 11 Apr 2024 18:06:54 +0000
-Message-ID: <303274.merged.1712858814@nixpkgs.nixlore.dev>
-In-Reply-To: <303274@nixpkgs.nixlore.dev>
-References: <303274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Package Bitwarden desktop for macOS
+Date: Thu, 11 Apr 2024 18:07:26 +0000
+Message-ID: <303417.rc1561426554@nixpkgs.nixlore.dev>
+In-Reply-To: <303417.patch.3d477f120d50@nixpkgs.nixlore.dev>
+References: <303417@nixpkgs.nixlore.dev> <303417.patch.3d477f120d50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303274
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303417#discussion_r1561426554
+X-GitHub-Login: Hjdskes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 410b95ef0ef0e7021173bff950fe7ba17695a193.
+> diff --git a/pkgs/by-name/bi/bitwarden-desktop/linux.nix b/pkgs/by-name/bi/bitwarden-desktop/linux.nix
+> @@ -0,0 +1,159 @@
+> [...]
+> +, python3, runCommand, rustc, rustPlatform, ... }:
+> +
+> +let
+> +  icon = "bitwarden";
+> +  electron = electron_28;
+> +in buildNpmPackage rec {
+> +  inherit pname meta;
+> +  version = "2024.3.0";
+
+The versions between Linux and Darwin are set independently at the moment.

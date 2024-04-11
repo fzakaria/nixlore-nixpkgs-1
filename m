@@ -1,27 +1,16 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: fix skipping of check command
-Date: Thu, 11 Apr 2024 18:01:17 +0000
-Message-ID: <302908.rc1561414232@nixpkgs.nixlore.dev>
-In-Reply-To: <302908.patch.c650982a43ec@nixpkgs.nixlore.dev>
-References: <302908@nixpkgs.nixlore.dev> <302908.patch.c650982a43ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.python-lsp-black: fix tests for black 24.3.0+
+Date: Thu, 11 Apr 2024 18:01:35 +0000
+Message-ID: <303044.c2050225133@nixpkgs.nixlore.dev>
+In-Reply-To: <303044@nixpkgs.nixlore.dev>
+References: <303044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302908#discussion_r1561414232
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303044#issuecomment-2050225133
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -298,7 +298,9 @@ in
->              doBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != []);
->              pruneCmd = optionals (builtins.length backup.pruneOpts > 0) [
->                (resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts))
-> -              (resticCmd + " check " + (concatStringsSep " " backup.checkOpts))
-> +            ];
-> +            checkCmd = optionals (builtins.length backup.checkOpts > 0) [
-> +                (resticCmd + " check " + (concatStringsSep " " backup.checkOpts))
->              ];
-
-This check is annoying, as it is valid to call `restic check` without check specific options.
-You should introduce a new Option to configure whether `check` is run. (For ease of use the default value of that option can then depend on `builtins.length backup.checkOpts > 0`)
+Since it has been merged, can you use https://github.com/python-lsp/python-lsp-black/commit/9298585a9d14d25920c33b188d79e820dc98d4a9 instead of the pull request number to generate the patch?
+In general it's better to refer to a specific commit, so the content will not (normally) change.

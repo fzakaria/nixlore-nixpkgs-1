@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ooniprobe-cli: 3.21.0 -> 3.21.1
-Date: Thu, 11 Apr 2024 03:21:29 +0000
-Message-ID: <301841.merged.1712805689@nixpkgs.nixlore.dev>
-In-Reply-To: <301841@nixpkgs.nixlore.dev>
-References: <301841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlv-app: 1.11 -> 1.14
+Date: Thu, 11 Apr 2024 05:25:06 +0000
+Message-ID: <301792.c2048949035@nixpkgs.nixlore.dev>
+In-Reply-To: <301792@nixpkgs.nixlore.dev>
+References: <301792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301841
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301792#issuecomment-2048949035
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03eb727bf5629971076f28fa3ab45a914bff02cf.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3775

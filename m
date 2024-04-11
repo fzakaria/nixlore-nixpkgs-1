@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-list: join `jitsi` team
-Date: Thu, 11 Apr 2024 15:30:33 +0000
-Message-ID: <303351.merged.1712849433@nixpkgs.nixlore.dev>
-In-Reply-To: <303351@nixpkgs.nixlore.dev>
-References: <303351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytorch-pfn-extras: fix build
+Date: Thu, 11 Apr 2024 15:38:35 +0000
+Message-ID: <303147.r1994566971@nixpkgs.nixlore.dev>
+In-Reply-To: <303147@nixpkgs.nixlore.dev>
+References: <303147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303351
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303147#pullrequestreview-1994566971
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f173d0881eff3b21ebb29a2ef8bedbc106c86ea5.
+Approved.
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

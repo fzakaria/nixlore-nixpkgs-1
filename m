@@ -1,49 +1,47 @@
-From: "enockseth" <enockseth@users.noreply.github.com>
+From: "Enock Seth Nyamador" <open@enockseth.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] josm: 19017 -> 19039
-Date: Thu, 11 Apr 2024 11:18:03 +0000
-Message-ID: <303329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] josm: 19017 -> 19039
+Date: Thu, 11 Apr 2024 11:18:04 +0000
+Message-ID: <303329.patch.40460663475b@nixpkgs.nixlore.dev>
+In-Reply-To: <303329@nixpkgs.nixlore.dev>
+References: <303329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303329/commits/40460663475b3d3f04074108d9e5b8511d0cb260
 X-GitHub-Login: enockseth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates JOSM to latest stable version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/josm/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303329
-base-commit: cb7a6deb80b9d37790fd6453e3fd2f692ded8141
+diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
+index 6b5ce0b3c44d..f0b4714e42bf 100644
+--- a/pkgs/applications/misc/josm/default.nix
++++ b/pkgs/applications/misc/josm/default.nix
+@@ -3,20 +3,20 @@
+ }:
+ let
+   pname = "josm";
+-  version = "19017";
++  version = "19039";
+   srcs = {
+     jar = fetchurl {
+       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
+-      hash = "sha256-+PSsvauVe+e+qB7sz9AFmC/dZhWHFHe0zWYPEhgvRIQ=";
++      hash = "sha256-iH6g18lJrvfAvtkAaVPSK7vhgdU6oI7X10GkFcwpsBs=";
+     };
+     macosx = fetchurl {
+       url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java17.zip";
+-      hash = "sha256-QYvAC+W7gHC5unwfcbQ0sz5U1VkMwIIUkDWQK9vDe2A=";
++      hash = "sha256-yA+Qf76MbouiLdH9o1Ri8ptbG70YZoI13pBA9Ki61/0=";
+     };
+     pkg = fetchsvn {
+       url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
+       rev = version;
+-      sha256 = "sha256-Pb4EAyvERz6kP3EmkgmUy/58KQHhBJmZJvpAj72GCIk=";
++      sha256 = "sha256-L7P6FtqKLB4e+ezPzXePM33qj5esNoRlTFXi0/GhdsA=";
+     };
+   };
+ 

@@ -1,49 +1,102 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libarchive: 3.7.2 -> 3.7.3
-Date: Thu, 11 Apr 2024 21:53:08 +0000
-Message-ID: <303470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libarchive: 3.7.2 -> 3.7.3
+Date: Thu, 11 Apr 2024 21:53:09 +0000
+Message-ID: <303470.patch.6b147fe5a69a@nixpkgs.nixlore.dev>
+In-Reply-To: <303470@nixpkgs.nixlore.dev>
+References: <303470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303470/commits/6b147fe5a69a078e897bd251ebb7860538cbcf3c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/libarchive/libarchive/releases/tag/v3.7.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/libarchive/default.nix          | 30 +++++++------------
+ 1 file changed, 11 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303470
-base-commit: 540d1a266c46967f01a5aff25a97ef7db1099eed
+diff --git a/pkgs/development/libraries/libarchive/default.nix b/pkgs/development/libraries/libarchive/default.nix
+index e98cf3469221..5902cf535849 100644
+--- a/pkgs/development/libraries/libarchive/default.nix
++++ b/pkgs/development/libraries/libarchive/default.nix
+@@ -1,12 +1,12 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , acl
+ , attr
+ , autoreconfHook
+ , bzip2
+ , e2fsprogs
++, glibcLocalesUtf8
+ , lzo
+ , openssl
+ , pkg-config
+@@ -28,29 +28,15 @@
+ assert xarSupport -> libxml2 != null;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+-  version = "3.7.2";
++  version = "3.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-p2JgJ/rvqaQ6yyXSh+ehScUH565ud5bQncl+lOnsWfc=";
++    hash = "sha256-bfuEhw8l/flGyHNRguVcygyTYCLdnv5PAo7QGb2LybQ=";
+   };
+ 
+-  patches = [
+-    # Pull fix for test failure on 32-bit systems:
+-    (fetchpatch {
+-      name = "32-bit-tests-fix.patch";
+-      url = "https://github.com/libarchive/libarchive/commit/3bd918d92f8c34ba12de9c6604d96f9e262a59fc.patch";
+-      hash = "sha256-RM3xFM6S2DkM5DJ0kAba8eLzEXuY5/7AaU06maHJ6rM=";
+-    })
+-    (fetchpatch {
+-      name = "fix-suspicious-commit-from-known-bad-actor.patch";
+-      url = "https://github.com/libarchive/libarchive/commit/6110e9c82d8ba830c3440f36b990483ceaaea52c.patch";
+-      hash = "sha256-/j6rJ0xWhtXU0YCu1LOokxxNppy5Of6Q0XyO4U6la7M=";
+-    })
+-  ];
+-
+   outputs = [ "out" "lib" "dev" ];
+ 
+   postPatch = let
+@@ -66,17 +52,18 @@ stdenv.mkDerivation (finalAttrs: {
+       "cpio/test/test_option_t.c"
+     ];
+     removeTest = testPath: ''
+-      substituteInPlace Makefile.am --replace "${testPath}" ""
++      substituteInPlace Makefile.am --replace-fail "${testPath}" ""
+       rm "${testPath}"
+     '';
+   in ''
+-    substituteInPlace Makefile.am --replace '/bin/pwd' "$(type -P pwd)"
++    substituteInPlace Makefile.am --replace-fail '/bin/pwd' "$(type -P pwd)"
+ 
+     ${lib.concatStringsSep "\n" (map removeTest skipTestPaths)}
+   '';
+ 
+   nativeBuildInputs = [
+     autoreconfHook
++    glibcLocalesUtf8 # test_I test requires an UTF-8 locale
+     pkg-config
+   ];
+ 
+@@ -103,6 +90,11 @@ stdenv.mkDerivation (finalAttrs: {
+   # https://github.com/libarchive/libarchive/issues/1475
+   doCheck = !stdenv.hostPlatform.isMusl;
+ 
++  preCheck = ''
++    # Need an UTF-8 locale for test_I test.
++    export LANG=en_US.UTF-8
++  '';
++
+   preFixup = ''
+     sed -i $lib/lib/libarchive.la \
+       -e 's|-lcrypto|-L${lib.getLib openssl}/lib -lcrypto|' \

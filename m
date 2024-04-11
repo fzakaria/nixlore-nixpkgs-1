@@ -1,19 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: add cjson to obs-studio so RIST support is enabled
-Date: Thu, 11 Apr 2024 10:58:53 +0000
-Message-ID: <302830.r1993881567@nixpkgs.nixlore.dev>
-In-Reply-To: <302830@nixpkgs.nixlore.dev>
-References: <302830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixdoc: 3.0.2 -> 3.0.3
+Date: Thu, 11 Apr 2024 11:24:45 +0000
+Message-ID: <302990.c2049471406@nixpkgs.nixlore.dev>
+In-Reply-To: <302990@nixpkgs.nixlore.dev>
+References: <302990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302830#pullrequestreview-1993881567
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302990#issuecomment-2049471406
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+After bisecting, it turns out that this broken the Nixpkgs manual build on Hydra (discovered by @K900): https://hydra.nixos.org/build/255867451
 
-While I agree that there doesn't seem to be a difference in the build outputs because cjson seems to be pulled in by another dependency, it is IMHO good practice to explicitly add the dependency relationship since OBS clearly searches for cjson and depends on it. That way OBS won't break in the future if cjson isn't pulled in anymore transitively.
+This _should've_ been caught by the [Nixpkgs manual build workflow](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/manual-nixpkgs.yml), but it didn't because it only runs when `./doc` or `./lib` changes..
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+I'll revert

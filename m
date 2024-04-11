@@ -1,13 +1,13 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] katawa-shoujo-re-engineered: init at 1.4.4
-Date: Thu, 11 Apr 2024 14:08:34 +0000
-Message-ID: <297572.rc1561087179@nixpkgs.nixlore.dev>
+Date: Thu, 11 Apr 2024 17:04:11 +0000
+Message-ID: <297572.rc1561341103@nixpkgs.nixlore.dev>
 In-Reply-To: <297572.rc1560930262@nixpkgs.nixlore.dev>
 References: <297572@nixpkgs.nixlore.dev> <297572.rc1560930262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297572#discussion_r1561087179
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297572#discussion_r1561341103
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    /*
 > +      # alternative source:
 
-Is there a way to specify alternative sources in a way that nix falls back to the alternative if the main one is not reachable?
+Not at the current time.
+
+`srcs` is usually employed when the source spreads over multiple places (e.g. engine + assets), but not for specifying backup mirrors in this fashion...
+
+P.S.: given the recent XZ Incident, use the official one.

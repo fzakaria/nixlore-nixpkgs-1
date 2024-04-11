@@ -1,58 +1,47 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] electron-source.electron_27: 27.3.9 -> 27.3.10
-Date: Thu, 11 Apr 2024 04:25:30 +0000
-Message-ID: <303274.patch.c41f01c8113e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] electron-source.electron_28: 28.2.10 -> 28.3.0
+Date: Thu, 11 Apr 2024 04:25:31 +0000
+Message-ID: <303274.patch.14110eadc517@nixpkgs.nixlore.dev>
 In-Reply-To: <303274@nixpkgs.nixlore.dev>
 References: <303274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303274/commits/c41f01c8113e09d678c94a399064ac81ca7a46f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303274/commits/14110eadc517f49df34791a20e79d7f872193c75
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v27.3.10
+https://github.com/electron/electron/releases/tag/v28.3.0
 
 Fixes CVE-2024-3159
 ---
- pkgs/development/tools/electron/info.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/tools/electron/info.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 667d8fbfd98c..ec53f3899c91 100644
+index ec53f3899c91..e4dabfe11fcc 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -895,10 +895,10 @@
+@@ -3,10 +3,10 @@
          "deps": {
              "src/electron": {
                  "fetcher": "fetchFromGitHub",
--                "hash": "sha256-/Bd91mSKGqsEThDZKnQCBSy/eWW+MnPDsPML2WafhtI=",
-+                "hash": "sha256-vCM74wty0JN4PL9snwa4oFbNebA3cMZ8lorXz5DIVcE=",
+-                "hash": "sha256-fu2/PUgZZR8OWtD04X31RaLHkhF5QeHvtdg1UX3SoBw=",
++                "hash": "sha256-AHiOejVRSeJ14Xn+A6yjfICbERDPr/eCbBq+2qPjGDc=",
                  "owner": "electron",
                  "repo": "electron",
--                "rev": "v27.3.9"
-+                "rev": "v27.3.10"
+-                "rev": "v28.2.10"
++                "rev": "v28.3.0"
              },
              "src": {
                  "fetcher": "fetchFromGitiles",
-@@ -1765,7 +1765,7 @@
+@@ -873,7 +873,7 @@
                  "rev": "78d3966b3c331292ea29ec38661b25df0a245948"
              }
          },
--        "version": "27.3.9",
-+        "version": "27.3.10",
-         "modules": "118",
-         "chrome": "118.0.5993.159",
-         "node": "18.17.1",
-@@ -1780,8 +1780,8 @@
-                 }
-             }
-         },
--        "electron_yarn_hash": "1yq854829a4q0yqyjyn2lq4l3amsqdhfd7fjcnc3mz8l2ci3n964",
--        "chromium_npm_hash": "sha256-5cjqpYB45nw2gop54VP+tL7/0w63nQGfQ4x6a6KS7XQ="
-+        "chromium_npm_hash": "sha256-5cjqpYB45nw2gop54VP+tL7/0w63nQGfQ4x6a6KS7XQ=",
-+        "electron_yarn_hash": "1yq854829a4q0yqyjyn2lq4l3amsqdhfd7fjcnc3mz8l2ci3n964"
-     },
-     "29": {
-         "deps": {
+-        "version": "28.2.10",
++        "version": "28.3.0",
+         "modules": "119",
+         "chrome": "120.0.6099.291",
+         "node": "18.18.2",

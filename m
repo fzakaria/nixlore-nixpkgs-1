@@ -1,23 +1,38 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devcontainer: init at 0.58.0
-Date: Thu, 11 Apr 2024 16:05:44 +0000
-Message-ID: <301313.c2050036456@nixpkgs.nixlore.dev>
-In-Reply-To: <301313@nixpkgs.nixlore.dev>
-References: <301313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] chatterino2: build with Qt6
+Date: Thu, 11 Apr 2024 17:39:35 +0000
+Message-ID: <301301.rc1561382389@nixpkgs.nixlore.dev>
+In-Reply-To: <301301.patch.dfc2c8816901@nixpkgs.nixlore.dev>
+References: <301301@nixpkgs.nixlore.dev> <301301.patch.dfc2c8816901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301313#issuecomment-2050036456
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301301#discussion_r1561382389
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-❯ /home/bbigras/.cache/nixpkgs-review/pr-301313-7/results/devcontainer/bin/devcontainer up --workspace-folder .
-[1 ms] @devcontainers/cli 0.58.0. Node.js v20.11.1. linux 6.8.4 x64.
-[339 ms] Start: Run: docker start 03afc9bc34e32e6e05840bf1910f46695e141633fc54c3c961033c0c29752b81
-[475 ms] 03afc9bc34e32e6e05840bf1910f46695e141633fc54c3c961033c0c29752b81
-{"outcome":"success","containerId":"03afc9bc34e32e6e05840bf1910f46695e141633fc54c3c961033c0c29752b81","remoteUser":"vscode","remoteWorkspaceFolder":"/workspaces/vscode-remote-try-rust"}
-```
+> diff --git a/pkgs/applications/networking/instant-messengers/chatterino2/default.nix b/pkgs/applications/networking/instant-messengers/chatterino2/default.nix
+> @@ -10,8 +10,9 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-CQviw5Fw6v5EwjCldAQoJfAIZMWKBfBzUIQZEgW34k0=";
+>      fetchSubmodules = true;
+>    };
+> -  nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+> -  buildInputs = [ qtbase qtsvg qtmultimedia qtimageformats qttools boost openssl libsecret ];
+> +  nativeBuildInputs = [ cmake pkg-config qt6.wrapQtAppsHook ];
+> +  buildInputs = [ qt6.qtbase qt6.qtsvg qt6.qtimageformats qt6.qttools qt6.qt5compat boost openssl libsecret ];
 
-:+1:
+```suggestion
+  buildInputs = [
+    qt6.qtbase
+    qt6.qtsvg
+    qt6.qtimageformats
+    qt6.qttools
+    qt6.qt5compat
+    boost
+    openssl
+    libsecret
+  ] ++ lib.optionals stdenv.isLinux [
+    qt6.qtwayland
+  ];
+```

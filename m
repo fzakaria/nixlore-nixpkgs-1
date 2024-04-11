@@ -1,15 +1,19 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-screen-recorder: unstable-2023-07-10 -> 6.0.6
-Date: Wed, 10 Apr 2024 03:49:14 +0000
-Message-ID: <275785.c2046492250@nixpkgs.nixlore.dev>
-In-Reply-To: <275785@nixpkgs.nixlore.dev>
-References: <275785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iw: 5.19 -> 6.7
+Date: Thu, 11 Apr 2024 09:14:02 +0000
+Message-ID: <275964.r1993677539@nixpkgs.nixlore.dev>
+In-Reply-To: <275964@nixpkgs.nixlore.dev>
+References: <275964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275785#issuecomment-2046492250
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275964#pullrequestreview-1993677539
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works fine when ffmpeg not in `PATH`， When I installed ffmpeg 6, it crashed...
+Approved.
+
+Simple version bump. Other distros using 6.7, so should be ok.
+
+Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>

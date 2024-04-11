@@ -1,49 +1,53 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orc: fix build on 32-bit ARM
-Date: Thu, 11 Apr 2024 02:30:10 +0000
-Message-ID: <303264.patch.de1025fdfd91@nixpkgs.nixlore.dev>
-In-Reply-To: <303264@nixpkgs.nixlore.dev>
-References: <303264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/security/ca: add support for hashed certificates
+Date: Thu, 11 Apr 2024 02:32:19 +0000
+Message-ID: <303265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303264/commits/de1025fdfd914e37108451448c4c4ed91436ca8f
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303265
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 0.4.36, the sed expression that tries to disable the exec_opcodes_sys
-test also deletes other lines that break the file syntax. The build
-fails with:
+Fixes https://github.com/NixOS/nixpkgs/issues/230575
 
-testsuite/meson.build:23:25: ERROR: Expecting endif got colon.
-                  install: false,
-                         ^
-For a block that started at 22,2
-  if enabled_backends.contains('sse') and enabled_backends.contains('avx')
-  ^
+Some applications, such as steam games, look for individual hashed certificates in /etc/ssl/certs
 
-The test has apparently been fixed since 0.4.33 anyway (see [1]), so
-just get rid of this sed patch.
+Tested with Drawful 2
 
-[1] https://gitlab.freedesktop.org/gstreamer/orc/-/commit/5d5515ea5b01c82bbe559029255f528082c4fce1
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/orc/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/orc/default.nix b/pkgs/development/compilers/orc/default.nix
-index be01d49d5f5a..4d7be6c4b282 100644
---- a/pkgs/development/compilers/orc/default.nix
-+++ b/pkgs/development/compilers/orc/default.nix
-@@ -25,10 +25,7 @@ in stdenv.mkDerivation rec {
-     sha256 = "sha256-g7B0y2cxfVi+8ejQzIYveuinekW7/wVqH5h8ZIiy9f0=";
-   };
- 
--  postPatch = lib.optionalString stdenv.isAarch32 ''
--    # https://gitlab.freedesktop.org/gstreamer/orc/-/issues/20
--    sed -i '/exec_opcodes_sys/d' testsuite/meson.build
--  '' + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
-+  postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
-     # This benchmark times out on Hydra.nixos.org
-     sed -i '/memcpy_speed/d' testsuite/meson.build
-   '';
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303265
+base-commit: cc7b011fe1624bb8f3a4271d6d17156c06e1ae40

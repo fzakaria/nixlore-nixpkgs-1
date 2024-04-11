@@ -1,27 +1,20 @@
-From: "Hjdskes" <Hjdskes@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package Bitwarden desktop for macOS
+Subject: [PATCH 0/3] [Backport release-23.11] Electron-source updates
 Date: Thu, 11 Apr 2024 18:07:26 +0000
-Message-ID: <303417.rc1561426554@nixpkgs.nixlore.dev>
-In-Reply-To: <303417.patch.3d477f120d50@nixpkgs.nixlore.dev>
-References: <303417@nixpkgs.nixlore.dev> <303417.patch.3d477f120d50@nixpkgs.nixlore.dev>
+Message-ID: <303421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303417#discussion_r1561426554
-X-GitHub-Login: Hjdskes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303421
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-desktop/linux.nix b/pkgs/by-name/bi/bitwarden-desktop/linux.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +, python3, runCommand, rustc, rustPlatform, ... }:
-> +
-> +let
-> +  icon = "bitwarden";
-> +  electron = electron_28;
-> +in buildNpmPackage rec {
-> +  inherit pname meta;
-> +  version = "2024.3.0";
+Bot-based backport to `release-23.11`, triggered by a label in #303274.
 
-The versions between Linux and Darwin are set independently at the moment.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303421
+base-commit: 1d6a23f11e44d0fb64b3237569b87658a9eb5643

@@ -1,18 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert "Unwrap python scripts when building an environment"
-Date: Thu, 11 Apr 2024 11:48:00 +0000
-Message-ID: <302385.c2049520497@nixpkgs.nixlore.dev>
-In-Reply-To: <302385@nixpkgs.nixlore.dev>
-References: <302385@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_kodi_20.5_=E2=86=92_21.0?=
+Date: Thu, 11 Apr 2024 11:54:49 +0000
+Message-ID: <302082.c2049531315@nixpkgs.nixlore.dev>
+In-Reply-To: <302082@nixpkgs.nixlore.dev>
+References: <302082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302385#issuecomment-2049520497
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302082#issuecomment-2049531315
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since no one opposed reverting this with an alternative in the last 4 days, I think we should just merge this to fix wrapped applications.
+looks like we're running low on time... https://github.com/NixOS/nixpkgs/issues/303286
 
+fortunately i took a few minutes to look at this and the new version builds fine
 
-@vcunat can we get this into staging-next to get this fixed faster or should we target staging?
+i need to go through the plugins and ensure they are all updated, etc...
+
+if anyone wants to contribute some effort testing this please ping here

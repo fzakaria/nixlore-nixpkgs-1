@@ -1,56 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.3.5 -> 0.3.7
-Date: Thu, 11 Apr 2024 22:38:28 +0000
-Message-ID: <303461.c2050669462@nixpkgs.nixlore.dev>
-In-Reply-To: <303461@nixpkgs.nixlore.dev>
-References: <303461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.asvetliakov.vscode-neovim: 1.7.1 -> 1.8.1
+Date: Thu, 11 Apr 2024 22:39:47 +0000
+Message-ID: <303474.rc1561825745@nixpkgs.nixlore.dev>
+In-Reply-To: <303474.rc1561817834@nixpkgs.nixlore.dev>
+References: <303474@nixpkgs.nixlore.dev> <303474.rc1561817834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303461#issuecomment-2050669462
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303474#discussion_r1561825745
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -428,8 +428,8 @@ let
+>          mktplcRef = {
+>            name = "vscode-neovim";
+>            publisher = "asvetliakov";
+> -          version = "1.7.1";
+> -          sha256 = "0ib4sjk7r370ckvaqb4yzgy7csy8pli9z2jhibhhwwcq2748ah4q";
+> +          version = "1.8.1";
+> +          sha256 = "0kqzry0cbvvy1pkbx5rhnk5ry7j91cbf11vz1s1jrqc7j0hq0yx8";
 
-  6 packages failed to build:
+> Also the sha256 hash is as produced by the update script.
 
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-
-  29 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- emacsPackages.lsp-bridge
-- maigret
-- maigret.dist
-- nbqa
-- nbqa.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
-- python311Packages.pytest-examples
-- python311Packages.pytest-examples.dist
-- python311Packages.python-lsp-ruff
-- python311Packages.python-lsp-ruff.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python311Packages.xsdata
-- python311Packages.xsdata.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- sasview
-- sasview.dist
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- vunnel
-- vunnel.dist
+Update script needs an update then.

@@ -1,17 +1,15 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nsd: prefer 'install' over 'chmod'
-Date: Thu, 11 Apr 2024 08:09:55 +0000
-Message-ID: <299581.r1993440277@nixpkgs.nixlore.dev>
-In-Reply-To: <299581@nixpkgs.nixlore.dev>
-References: <299581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] llvmPackages_git: move everything to common
+Date: Thu, 11 Apr 2024 08:27:32 +0000
+Message-ID: <299807.c2049186635@nixpkgs.nixlore.dev>
+In-Reply-To: <299807@nixpkgs.nixlore.dev>
+References: <299807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299581#pullrequestreview-1993440277
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299807#issuecomment-2049186635
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for your changes, they are very welcome!
+It looks like there are already a few LLVM subprojects moved to common. If you wish, you can open separate PRs for them to speed up reviews and merges.

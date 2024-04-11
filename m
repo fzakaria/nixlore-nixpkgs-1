@@ -1,27 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cling: add a smoke test
-Date: Thu, 11 Apr 2024 07:46:29 +0000
-Message-ID: <302949.rc1560585453@nixpkgs.nixlore.dev>
-In-Reply-To: <302949.rc1560364298@nixpkgs.nixlore.dev>
-References: <302949@nixpkgs.nixlore.dev> <302949.rc1560364298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: adopt package under geospatial team maintenance
+Date: Thu, 11 Apr 2024 07:52:18 +0000
+Message-ID: <302789.r1993520617@nixpkgs.nixlore.dev>
+In-Reply-To: <302789@nixpkgs.nixlore.dev>
+References: <302789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302949#discussion_r1560585453
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302789#pullrequestreview-1993520617
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
-> @@ -155,11 +155,37 @@ let
-> [...]
-> +    #include <iostream>
-> +    std::cout << "hello world" << std::endl
-> +    EOF
-> +    )
-> +
-> +    echo "$output" | grep -q "Type C++ code and press enter to run it"
-> +    echo "$output" | grep -q "hello world"
-> +  '';
+Approved.
 
-Whoops, done
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

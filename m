@@ -1,27 +1,17 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] asahi-*: init
-Date: Thu, 11 Apr 2024 21:08:22 +0000
-Message-ID: <302205.rc1561731783@nixpkgs.nixlore.dev>
-In-Reply-To: <302205.rc1556048474@nixpkgs.nixlore.dev>
-References: <302205@nixpkgs.nixlore.dev> <302205.rc1556048474@nixpkgs.nixlore.dev>
+Date: Thu, 11 Apr 2024 21:08:56 +0000
+Message-ID: <302205.r1995472703@nixpkgs.nixlore.dev>
+In-Reply-To: <302205@nixpkgs.nixlore.dev>
+References: <302205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302205#discussion_r1561731783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302205#pullrequestreview-1995472703
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asahi-bless/package.nix b/pkgs/by-name/as/asahi-bless/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  cargoDepsName = pname;
-> +
-> +  meta = with lib; {
-> +    description = "A tool to select active boot partition on ARM Macs";
-> +    homepage = "https://crates.io/crates/asahi-bless";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ lukaslihotzki ];
-> +    mainProgram = "asahi-bless";
+Approved.
 
-Well, I guess you could, hah 😜
+Reviewed-by: flokli <flokli@users.noreply.github.com>

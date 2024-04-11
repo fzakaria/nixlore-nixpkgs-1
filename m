@@ -1,36 +1,27 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fyne: init at 2.5.0
-Date: Thu, 11 Apr 2024 15:47:00 +0000
-Message-ID: <303010.c2050001591@nixpkgs.nixlore.dev>
-In-Reply-To: <303010@nixpkgs.nixlore.dev>
-References: <303010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: fix skipping of check command
+Date: Thu, 11 Apr 2024 18:01:17 +0000
+Message-ID: <302908.rc1561414232@nixpkgs.nixlore.dev>
+In-Reply-To: <302908.patch.c650982a43ec@nixpkgs.nixlore.dev>
+References: <302908@nixpkgs.nixlore.dev> <302908.patch.c650982a43ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303010#issuecomment-2050001591
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302908#discussion_r1561414232
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> builds for me with this patch
-> 
-> ```
-> @@ -48,15 +47,10 @@ buildGoModule rec {
->    doCheck = true;
->  
->    preCheck = ''
-> -    OLD_DIR=$PWD
->      export HOME=$(mktemp -d)
->      cd $HOME
->    '';
->  
-> -  preInstall = ''
-> -    if [ -n "$OLD_DIR" ]; then cd "$OLD_DIR"; fi
-> -  '';
-> -
->    meta = with lib; {
->      homepage = "https://fyne.io";
->      description = "A GUI library and tools for golang";
-> ```
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -298,7 +298,9 @@ in
+>              doBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != []);
+>              pruneCmd = optionals (builtins.length backup.pruneOpts > 0) [
+>                (resticCmd + " forget --prune " + (concatStringsSep " " backup.pruneOpts))
+> -              (resticCmd + " check " + (concatStringsSep " " backup.checkOpts))
+> +            ];
+> +            checkCmd = optionals (builtins.length backup.checkOpts > 0) [
+> +                (resticCmd + " check " + (concatStringsSep " " backup.checkOpts))
+>              ];
 
-@kirillrdy Yeah, upon further inspection, it builds successfully with all those options because the `cd $HOME` causes it to just skip running all the tests. So... back to the drawing board to figure out why it can't do the things with current tests!
+This check is annoying, as it is valid to call `restic check` without check specific options.
+You should introduce a new Option to configure whether `check` is run. (For ease of use the default value of that option can then depend on `builtins.length backup.checkOpts > 0`)

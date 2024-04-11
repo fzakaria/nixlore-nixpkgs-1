@@ -1,49 +1,58 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "Vinny Meller" <vinnymeller@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _0xpropo: init at 1.000
-Date: Thu, 11 Apr 2024 05:04:40 +0000
-Message-ID: <303279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _0xpropo: init at 1.000
+Date: Thu, 11 Apr 2024 05:04:41 +0000
+Message-ID: <303279.patch.39447b3f0701@nixpkgs.nixlore.dev>
+In-Reply-To: <303279@nixpkgs.nixlore.dev>
+References: <303279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303279/commits/39447b3f0701bed3f66b03533d9f1057b50cb759
 X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the font [0xPropo](https://github.com/0xType/0xPropo)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/_0/_0xpropo/package.nix | 33 ++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/_0/_0xpropo/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303279
-base-commit: 9306e3cc87e0bcf686ededc6060add6d3245cca2
+diff --git a/pkgs/by-name/_0/_0xpropo/package.nix b/pkgs/by-name/_0/_0xpropo/package.nix
+new file mode 100644
+index 000000000000..74bf73cf935f
+--- /dev/null
++++ b/pkgs/by-name/_0/_0xpropo/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchzip,
++}:
++stdenvNoCC.mkDerivation rec {
++  pname = "0xpropo";
++  version = "1.000";
++
++  src = let
++    underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
++  in
++    fetchzip {
++      url = "https://github.com/0xType/0xPropo/releases/download/${version}/0xPropo_${underscoreVersion}.zip";
++      hash = "sha256-yIhabwHjBipkcmsSRaokBXCbawQkUNOU8v+fbn2iiY4=";
++    };
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 -t $out/share/fonts/opentype/ *.otf
++    install -Dm644 -t $out/share/fonts/truetype/ *.ttf
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Proportional version of the 0xProto font";
++    homepage = "https://github.com/0xType/0xPropo";
++    changelog = "https://github.com/0xType/0xPropo/releases/tag/${version}";
++    license = licenses.ofl;
++    maintainers = with maintainers; [vinnymeller];
++    platforms = platforms.all;
++  };
++}

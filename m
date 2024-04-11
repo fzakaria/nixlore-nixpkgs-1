@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uboot: 2024.01 -> 2024.04
-Date: Thu, 11 Apr 2024 12:14:15 +0000
-Message-ID: <302138.c2049562979@nixpkgs.nixlore.dev>
-In-Reply-To: <302138@nixpkgs.nixlore.dev>
-References: <302138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert "Unwrap python scripts when building an environment"
+Date: Thu, 11 Apr 2024 12:29:53 +0000
+Message-ID: <302385.c2049589346@nixpkgs.nixlore.dev>
+In-Reply-To: <302385@nixpkgs.nixlore.dev>
+References: <302385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302138#issuecomment-2049562979
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302385#issuecomment-2049589346
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+It rebuilds darwin stdenv.  You don't suggest making a separate staging-next iteration just for this change, right?

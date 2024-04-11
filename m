@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] cie-middleware-linux: 1.5.0 -> 1.5.2
-Date: Thu, 11 Apr 2024 15:18:57 +0000
-Message-ID: <303300.merged.1712848737@nixpkgs.nixlore.dev>
-In-Reply-To: <303300@nixpkgs.nixlore.dev>
-References: <303300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixman: disable checks unconditionally
+Date: Thu, 11 Apr 2024 15:20:36 +0000
+Message-ID: <303296.c2049948276@nixpkgs.nixlore.dev>
+In-Reply-To: <303296@nixpkgs.nixlore.dev>
+References: <303296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303300
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303296#issuecomment-2049948276
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 1d6a23f11e44d0fb64b3237569b87658a9eb5643.
+I think so yeah. Would be curious to know if we can do the exact opposite and re-enable those tests on Darwin with the bigger timeout, but that's a separate matter.

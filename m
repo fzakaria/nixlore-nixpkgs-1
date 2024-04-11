@@ -1,100 +1,75 @@
 From: "Benjamin Hajdukiewicz" <70604257+katanallama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] visions init at 0.7.6
-Date: Thu, 11 Apr 2024 13:00:45 +0000
-Message-ID: <303350.patch.5b40bf5a50a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] phik build fixed, unneeded disabled tests removed
+Date: Thu, 11 Apr 2024 13:00:46 +0000
+Message-ID: <303350.patch.1144a759cca8@nixpkgs.nixlore.dev>
 In-Reply-To: <303350@nixpkgs.nixlore.dev>
 References: <303350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303350/commits/5b40bf5a50a7cfdf675a23c14927a965c69a072e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303350/commits/1144a759cca897d616ac1767fd805362d3b622e4
 X-GitHub-Login: katanallama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/visions/default.nix        | 61 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/visions/default.nix
+ .../python-modules/phik/default.nix           | 24 +++++--------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/visions/default.nix b/pkgs/development/python-modules/visions/default.nix
-new file mode 100644
-index 000000000000..39a4a88f55ec
---- /dev/null
-+++ b/pkgs/development/python-modules/visions/default.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, pytestCheckHook
-+, attrs
-+, imagehash
-+, matplotlib
-+, multimethod
-+, networkx
-+, numpy
-+, pandas
-+, pillow
-+, pydot
-+, pygraphviz
-+, shapely
-+,
-+}:
-+buildPythonPackage rec {
-+  pname = "visions";
-+  version = "0.7.6";
-+  disabled = pythonOlder "3.8";
-+
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "dylan-profiler";
-+    repo = "visions";
-+    rev =
-+      "5fe9dd0c2a5ada0162a005c880bac5296686a5aa"; # no tagged release for 0.7.6
-+    hash = "sha256-SZzDXm+faAvrfSOT0fwwAf9IH7upNybwKxbjw1CrHj8=";
-+  };
-+
-+  propagatedBuildInputs = [ attrs multimethod networkx numpy pandas ];
-+
-+  nativeCheckInputs = [ pytestCheckHook imagehash ]
-+    ++ passthru.optional-dependencies.type-geometry
-+    ++ passthru.optional-dependencies.type-image-path
-+    ++ passthru.optional-dependencies.plotting;
-+
-+  disabledTests = [
-+    "test_create_spark_session"
-+    "test_import_spark_session"
-+    "test_spark_backend"
-+  ];
-+
-+  pythonImportsCheck = [ "visions" ];
-+
-+  passthru.optional-dependencies = {
-+    type-geometry = [ shapely ];
-+    type-image-path = [ imagehash pillow ];
-+    plotting = [ matplotlib pydot pygraphviz ];
-+  };
-+
-+  meta = with lib; {
-+    description = "Type system for data analysis in Python";
-+    homepage = "https://github.com/dylan-profiler/visions";
-+    license = licenses.bsdOriginal;
-+    maintainers = with maintainers; [ katanallama ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f33225e8e8eb..99d39b877e63 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16486,6 +16486,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/phik/default.nix b/pkgs/development/python-modules/phik/default.nix
+index b2dae6f29b1e..1b4161e4cca3 100644
+--- a/pkgs/development/python-modules/phik/default.nix
++++ b/pkgs/development/python-modules/phik/default.nix
+@@ -11,10 +11,12 @@
+ , numba
+ , numpy
+ , pandas
++, pathspec
+ , pybind11
++, pyproject-metadata
+ , pytestCheckHook
+ , pythonOlder
+-, scikit-build
++, scikit-build-core
+ , scipy
+ , setuptools
+ }:
+@@ -36,7 +38,9 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+     cmake
+     ninja
+-    scikit-build
++    pathspec
++    pyproject-metadata
++    scikit-build-core
+     setuptools
+   ];
  
-   virtualenvwrapper = callPackage ../development/python-modules/virtualenvwrapper { };
+@@ -64,27 +68,11 @@ buildPythonPackage rec {
+     "phik"
+   ];
  
-+  visions = callPackage ../development/python-modules/visions { };
-+
-   visitor = callPackage ../development/python-modules/visitor { };
+-  postInstall = ''
+-    rm -r $out/bin
+-  '';
+-
+   preCheck = ''
+     # import from $out
+     rm -r phik
+   '';
  
-   vispy = callPackage ../development/python-modules/vispy { };
+-  disabledTests = [
+-    # TypeError: 'numpy.float64' object cannot be interpreted as an integer
+-    # https://github.com/KaveIO/PhiK/issues/73
+-    "test_significance_matrix_hybrid"
+-    "test_significance_matrix_mc"
+-  ];
+-
+-  disabledTestPaths = [
+-    # Don't test integrations
+-    "tests/phik_python/integration/"
+-  ];
+-
+   meta = with lib; {
+     description = "Phi_K correlation analyzer library";
+     longDescription = ''

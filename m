@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.coffea: 2024.2.2 -> 2024.4.1
-Date: Thu, 11 Apr 2024 19:59:54 +0000
-Message-ID: <303043.c2050424345@nixpkgs.nixlore.dev>
-In-Reply-To: <303043@nixpkgs.nixlore.dev>
-References: <303043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] discord updates
+Date: Thu, 11 Apr 2024 20:27:12 +0000
+Message-ID: <302657.merged.1712867232@nixpkgs.nixlore.dev>
+In-Reply-To: <302657@nixpkgs.nixlore.dev>
+References: <302657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303043#issuecomment-2050424345
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302657
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's rethrown as ValueError, just fix that?
+Merged into master as 39c52f4a00d2274d29e4f080946611f6a5c59ab8.

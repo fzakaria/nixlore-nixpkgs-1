@@ -1,15 +1,26 @@
-From: "quentinmit" <quentinmit@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] glibc: 2.38-44 -> 2.39-5
-Date: Wed, 10 Apr 2024 19:59:11 +0000
-Message-ID: <287594.c2048336045@nixpkgs.nixlore.dev>
-In-Reply-To: <287594@nixpkgs.nixlore.dev>
-References: <287594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kerberos_server: use krb format generator, plus misc cleanup
+Date: Thu, 11 Apr 2024 19:18:27 +0000
+Message-ID: <287611.rc1561532389@nixpkgs.nixlore.dev>
+In-Reply-To: <287611.rc1493338503@nixpkgs.nixlore.dev>
+References: <287611@nixpkgs.nixlore.dev> <287611.rc1493338503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287594#issuecomment-2048336045
-X-GitHub-Login: quentinmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287611#discussion_r1561532389
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR broke the use of `pkgs.pkgsCross.gnu64.stdenv.cc` on Darwin. The new `2.39-master.patch` tries to create a file named `ADVISORIES` and a directory named `advisories`, which conflict on a case-insensitive filesystem. The old `2.38-master.patch.gz` appears to have not created the file `ADVISORIES`, so it didn't have this problem.
+> diff --git a/nixos/modules/security/krb5/default.nix b/nixos/modules/security/krb5/default.nix
+> @@ -77,8 +77,18 @@ in {
+>      };
+>    };
+>  
+> -  config = mkIf cfg.enable {
+> -    environment = {
+> +  config = {
+> +    assertions = mkIf (cfg.enable || config.services.kerberos_server.enable) [{
+> +      assertion = lib.elem (cfg.passtru.implementation or "") [ "krb5" "heimdal" ];
+
+Done! Sorry for the holdup

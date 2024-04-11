@@ -1,95 +1,43 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] vscode-extensions.jackmacwindows.craftos-pc: move to a directory
-Date: Thu, 11 Apr 2024 13:51:28 +0000
-Message-ID: <303365.patch.937b420b663f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] vscode-extensions.azdavis.millet: move to a directory
+Date: Thu, 11 Apr 2024 13:51:29 +0000
+Message-ID: <303365.patch.31de7d151937@nixpkgs.nixlore.dev>
 In-Reply-To: <303365@nixpkgs.nixlore.dev>
 References: <303365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303365/commits/937b420b663f3ae0727f152c7b2cb2de32876aa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303365/commits/31de7d1519378fa109dd3bc19c0acb29a187ed1c
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/default.nix     | 34 +--------------
- .../jackmacwindows.craftos-pc/default.nix     | 43 +++++++++++++++++++
- 2 files changed, 44 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/jackmacwindows.craftos-pc/default.nix
+ .../extensions/azdavis.millet/default.nix     | 30 +++++++++++++++++++
+ .../editors/vscode/extensions/default.nix     | 21 +------------
+ 2 files changed, 31 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/azdavis.millet/default.nix
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index fc055d569c47..dba41b89a4db 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -18,7 +18,6 @@
- , racket
- , alejandra
- , millet
--, craftos-pc
- , shfmt
- , tinymist
- , typst-lsp
-@@ -2273,38 +2272,7 @@ let
-         };
-       };
- 
--      jackmacwindows.craftos-pc = buildVscodeMarketplaceExtension {
--        mktplcRef = {
--          name = "craftos-pc";
--          publisher = "jackmacwindows";
--          version = "1.2.2";
--          hash = "sha256-A+MNroXv0t9Mw/gr0Fyov3cXyF/GGzwRLKrIxQ2tKCE=";
--        };
--        nativeBuildInputs = [ jq moreutils ];
--        postInstall = ''
--          cd "$out/$installPrefix"
--
--          jq -e '
--            .contributes.configuration.properties."craftos-pc.executablePath.linux".default =
--              "${lib.meta.getExe craftos-pc}" |
--            .contributes.configuration.properties."craftos-pc.executablePath.mac".default =
--              "${lib.meta.getExe craftos-pc}" |
--            .contributes.configuration.properties."craftos-pc.executablePath.windows".default =
--              "${lib.meta.getExe craftos-pc}"
--          ' \
--          < package.json \
--          | sponge package.json
--        '';
--        meta = {
--          changelog = "https://marketplace.visualstudio.com/items/jackmacwindows.craftos-pc/changelog";
--          description = "A Visual Studio Code extension for opening a CraftOS-PC window";
--          downloadPage = "https://marketplace.visualstudio.com/items?itemName=jackmacwindows.craftos-pc";
--          homepage = "https://www.craftos-pc.cc/docs/extension";
--          license = lib.licenses.mit;
--          maintainers = with lib.maintainers; [ tomodachi94 ];
--          platforms = craftos-pc.meta.platforms;
--        };
--      };
-+      jackmacwindows.craftos-pc = callPackage ./jackmacwindows.craftos-pc { };
- 
-       james-yu.latex-workshop = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-diff --git a/pkgs/applications/editors/vscode/extensions/jackmacwindows.craftos-pc/default.nix b/pkgs/applications/editors/vscode/extensions/jackmacwindows.craftos-pc/default.nix
+diff --git a/pkgs/applications/editors/vscode/extensions/azdavis.millet/default.nix b/pkgs/applications/editors/vscode/extensions/azdavis.millet/default.nix
 new file mode 100644
-index 000000000000..005f78f4f4ae
+index 000000000000..af1e8c3df0f3
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/jackmacwindows.craftos-pc/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/applications/editors/vscode/extensions/azdavis.millet/default.nix
+@@ -0,0 +1,30 @@
 +{
-+  vscode-utils,
-+  craftos-pc,
-+  jq,
 +  lib,
++  jq,
 +  moreutils,
++  millet,
++  vscode-utils,
 +}:
 +
 +vscode-utils.buildVscodeMarketplaceExtension {
 +  mktplcRef = {
-+    name = "craftos-pc";
-+    publisher = "jackmacwindows";
-+    version = "1.2.2";
-+    hash = "sha256-A+MNroXv0t9Mw/gr0Fyov3cXyF/GGzwRLKrIxQ2tKCE=";
++    name = "Millet";
++    publisher = "azdavis";
++    version = "0.13.5";
++    hash = "sha256-sWM7N+axgu1zOGWexR4JVupVmYhZrd4cZz3pmLxRj8Q=";
 +  };
 +  nativeBuildInputs = [
 +    jq
@@ -97,25 +45,51 @@ index 000000000000..005f78f4f4ae
 +  ];
 +  postInstall = ''
 +    cd "$out/$installPrefix"
-+
-+    jq -e '
-+      .contributes.configuration.properties."craftos-pc.executablePath.linux".default =
-+        "${lib.meta.getExe craftos-pc}" |
-+      .contributes.configuration.properties."craftos-pc.executablePath.mac".default =
-+        "${lib.meta.getExe craftos-pc}" |
-+      .contributes.configuration.properties."craftos-pc.executablePath.windows".default =
-+        "${lib.meta.getExe craftos-pc}"
-+    ' \
-+    < package.json \
-+    | sponge package.json
++    jq '.contributes.configuration.properties."millet.server.path".default = "${millet}/bin/millet-ls"' package.json | sponge package.json
 +  '';
 +  meta = {
-+    changelog = "https://marketplace.visualstudio.com/items/jackmacwindows.craftos-pc/changelog";
-+    description = "A Visual Studio Code extension for opening a CraftOS-PC window";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=jackmacwindows.craftos-pc";
-+    homepage = "https://www.craftos-pc.cc/docs/extension";
++    description = "Standard ML support for VS Code";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=azdavis.millet";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ tomodachi94 ];
-+    platforms = craftos-pc.meta.platforms;
++    maintainers = [ lib.maintainers.smasher164 ];
 +  };
 +}
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index dba41b89a4db..1029f4e3ca20 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -17,7 +17,6 @@
+ , moreutils
+ , racket
+ , alejandra
+-, millet
+ , shfmt
+ , tinymist
+ , typst-lsp
+@@ -448,25 +447,7 @@ let
+         };
+       };
+ 
+-      azdavis.millet = buildVscodeMarketplaceExtension {
+-        mktplcRef = {
+-          name = "Millet";
+-          publisher = "azdavis";
+-          version = "0.13.5";
+-          hash = "sha256-sWM7N+axgu1zOGWexR4JVupVmYhZrd4cZz3pmLxRj8Q=";
+-        };
+-        nativeBuildInputs = [ jq moreutils ];
+-        postInstall = ''
+-          cd "$out/$installPrefix"
+-          jq '.contributes.configuration.properties."millet.server.path".default = "${millet}/bin/millet-ls"' package.json | sponge package.json
+-        '';
+-        meta = {
+-          description = "Standard ML support for VS Code";
+-          downloadPage = "https://marketplace.visualstudio.com/items?itemName=azdavis.millet";
+-          license = lib.licenses.mit;
+-          maintainers = [ lib.maintainers.smasher164 ];
+-        };
+-      };
++      azdavis.millet = callPackage ./azdavis.millet { };
+ 
+       b4dm4n.vscode-nixpkgs-fmt = buildVscodeMarketplaceExtension {
+         mktplcRef = {

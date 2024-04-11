@@ -1,39 +1,39 @@
-From: "aleksana" <me@aleksana.moe>
+From: "AMS21" <AMS21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "yaru-theme: 23.10.0 -> 24.04.0"
-Date: Thu, 11 Apr 2024 17:00:51 +0000
-Message-ID: <303407.patch.ca45605a5719@nixpkgs.nixlore.dev>
-In-Reply-To: <303407@nixpkgs.nixlore.dev>
-References: <303407@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_cmake_3.28.3_=E2=86=92_3.29.1?=
+Date: Thu, 11 Apr 2024 17:01:20 +0000
+Message-ID: <303408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303407/commits/ca45605a5719d763f3129d6f411b4eb10fe57e34
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303408
+X-GitHub-Login: AMS21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 51adef6fc88c061726ac9f93e52c57f45da1ee81.
----
- pkgs/data/themes/yaru/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: cmake
+- Latest released version: [3.29.1](https://github.com/Kitware/CMake/releases/tag/v3.29.1)
 
-diff --git a/pkgs/data/themes/yaru/default.nix b/pkgs/data/themes/yaru/default.nix
-index bedf4482f74a..4810bfd55e32 100644
---- a/pkgs/data/themes/yaru/default.nix
-+++ b/pkgs/data/themes/yaru/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yaru";
--  version = "24.04.0";
-+  version = "23.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "ubuntu";
-     repo = "yaru";
-     rev = version;
--    hash = "sha256-KvpA86YL6toVklRPu4hP3j3w+Q0h/n6mZRZgk3HvMfc=";
-+    hash = "sha256-+Szk77QeoM4PwusxKflTh83h16qz6Es6UwDXpbydJUE=";
-   };
- 
-   nativeBuildInputs = [ meson sassc pkg-config glib ninja python3 ];
+- Current version on the unstable channel: 3.28.3
+- Current version on the stable/release channel: 3.27.7
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@ttuegel
+@LnL7
+@AndersonTorres
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/303408

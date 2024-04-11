@@ -1,40 +1,56 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xfce.xfce4-i3-workspaces-plugin: 1.4.1 -> 1.4.2
-Date: Thu, 11 Apr 2024 15:28:38 +0000
-Message-ID: <303382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xfce.xfce4-i3-workspaces-plugin: Clean up
+Date: Thu, 11 Apr 2024 15:28:39 +0000
+Message-ID: <303382.patch.130b5db625c2@nixpkgs.nixlore.dev>
+In-Reply-To: <303382@nixpkgs.nixlore.dev>
+References: <303382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303382/commits/130b5db625c248c91d8b8f22b838fad1cbd26b45
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/denesb/xfce4-i3-workspaces-plugin/compare/1.4.1...1.4.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- xfce4-dev-tools has its own setup-hook to run xdt-autogen.
+- xfconf is not needed, this saves configs to a custom i3-workspaces-8.rc.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/303382
-base-commit: 9030f1e684935133b5d93af802a10075bf4cb6f7
+ .../xfce4-i3-workspaces-plugin/default.nix             | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
+index 9ceeddf267d3..0df9c43a987b 100644
+--- a/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
++++ b/pkgs/desktops/xfce/panel-plugins/xfce4-i3-workspaces-plugin/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, intltool, gtk3
+-, libxfce4ui, libxfce4util, xfconf, xfce4-dev-tools, xfce4-panel
++, libxfce4ui, libxfce4util, xfce4-dev-tools, xfce4-panel
+ , i3ipc-glib
+ }:
+ 
+@@ -17,23 +17,17 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     pkg-config
+     intltool
++    xfce4-dev-tools
+   ];
+ 
+   buildInputs = [
+     gtk3
+-    xfconf
+     libxfce4ui
+     libxfce4util
+-    xfce4-dev-tools
+     xfce4-panel
+     i3ipc-glib
+    ];
+ 
+-  preConfigure = ''
+-    ./autogen.sh
+-    patchShebangs .
+-  '';
+-
+   enableParallelBuilding = true;
+ 
+   meta = with lib; {

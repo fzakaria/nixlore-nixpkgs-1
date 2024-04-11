@@ -1,25 +1,30 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc1541: init at 4.1
-Date: Thu, 11 Apr 2024 05:56:44 +0000
-Message-ID: <291473.rc1560468776@nixpkgs.nixlore.dev>
-In-Reply-To: <291473.rc1560466765@nixpkgs.nixlore.dev>
-References: <291473@nixpkgs.nixlore.dev> <291473.rc1560466765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numworks-epsilon: 15.5.0 -> 22.2.0
+Date: Thu, 11 Apr 2024 06:17:03 +0000
+Message-ID: <291454.rc1560483565@nixpkgs.nixlore.dev>
+In-Reply-To: <291454.patch.07509a06adfc@nixpkgs.nixlore.dev>
+References: <291454@nixpkgs.nixlore.dev> <291454.patch.07509a06adfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291473#discussion_r1560468776
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291454#discussion_r1560483565
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cc/cc1541/package.nix b/pkgs/by-name/cc/cc1541/package.nix
-> @@ -0,0 +1,40 @@
-> +{ lib
-> +, stdenv
-> +, fetchFromBitbucket
-> +, asciidoc
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/science/math/numworks-epsilon/default.nix b/pkgs/applications/science/math/numworks-epsilon/default.nix
+> @@ -9,17 +9,18 @@
+> [...]
+> +  version = "22.2.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "numworks";
+>      repo = "epsilon";
+>      rev = version;
+> -    sha256 = "fPBO3FzZ4k5OxG+Ifc6R/au4Te974HNKAEdHz+aFdSg=";
+> +    sha256 = "sha256-E2WaXTn8+Ky9kdZxvQmEt63Ggo6Ns0fZ0Za+rQGIMSg=";
 
-That's not necessary, at least now. I'd like to see it being a standard after the derivation fixed point is done.
+`hash` should be used wherever possible
+```suggestion
+    hash = "sha256-E2WaXTn8+Ky9kdZxvQmEt63Ggo6Ns0fZ0Za+rQGIMSg=";
+```

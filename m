@@ -1,29 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adventure-games-studio: init at 3.6.1.23
-Date: Thu, 11 Apr 2024 17:15:22 +0000
-Message-ID: <303177.rc1561352254@nixpkgs.nixlore.dev>
-In-Reply-To: <303177.patch.fe63779ae2b0@nixpkgs.nixlore.dev>
-References: <303177@nixpkgs.nixlore.dev> <303177.patch.fe63779ae2b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg_7: add support for MPEG-5 EVC en/decoding
+Date: Thu, 11 Apr 2024 17:15:28 +0000
+Message-ID: <303165.merged.1712855728@nixpkgs.nixlore.dev>
+In-Reply-To: <303165@nixpkgs.nixlore.dev>
+References: <303165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303177#discussion_r1561352254
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303165
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ad/adventure-games-studio/package.nix b/pkgs/by-name/ad/adventure-games-studio/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/{bin,share}
-> +    cp usr/bin/ags $out/bin/ags
-
-```suggestion
-    cp usr/bin/ags $out/bin/ags3
-```
+Merged into master as 3e4f96c930b84e1f07ed418374005bd742c6a611.

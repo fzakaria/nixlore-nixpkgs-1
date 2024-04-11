@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ping3: 4.0.7 -> 4.0.8
-Date: Thu, 11 Apr 2024 21:27:40 +0000
-Message-ID: <303430.merged.1712870860@nixpkgs.nixlore.dev>
-In-Reply-To: <303430@nixpkgs.nixlore.dev>
-References: <303430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce.xfce4-i3-workspaces-plugin: 1.4.1 -> 1.4.2
+Date: Thu, 11 Apr 2024 21:27:45 +0000
+Message-ID: <303382.r1995516796@nixpkgs.nixlore.dev>
+In-Reply-To: <303382@nixpkgs.nixlore.dev>
+References: <303382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303430
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303382#pullrequestreview-1995516796
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a5ba16a512cfc50b914678e47040c91bb0574df.
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

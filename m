@@ -1,20 +1,30 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] kubeswitch: fix broken package; add nixos module
-Date: Thu, 11 Apr 2024 22:11:57 +0000
-Message-ID: <288162.c2050643654@nixpkgs.nixlore.dev>
-In-Reply-To: <288162@nixpkgs.nixlore.dev>
-References: <288162@nixpkgs.nixlore.dev>
+Date: Thu, 11 Apr 2024 22:16:01 +0000
+Message-ID: <288162.rc1561811712@nixpkgs.nixlore.dev>
+In-Reply-To: <288162.patch.e44c60ebad02@nixpkgs.nixlore.dev>
+References: <288162@nixpkgs.nixlore.dev> <288162.patch.e44c60ebad02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288162#issuecomment-2050643654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288162#discussion_r1561811712
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Commit messages need improvement:
-  - NixOS module commit should be: `nixos/kubeswitch: init`
-  - `kubeswitch` package commit should be: `kubeswitch: fix package` (You can expand the `subtitle` or add more information to the body of commit message. I'm trying to convey the format. Not the content.)
-  - Both titles of commit messages should be in `lowercase`.
+> diff --git a/pkgs/development/tools/kubeswitch/default.nix b/pkgs/development/tools/kubeswitch/default.nix
+> @@ -19,22 +19,28 @@ buildGoModule rec {
+> [...]
+> -  };
+> +  nativeBuildInputs = [ installShellFiles ];
+>  
+>    postInstall = ''
+> -    mv $out/bin/main $out/bin/switch
+> +    mv $out/bin/main $out/bin/switcher
+> +    for shell in bash zsh fish; do
+> +      $out/bin/switcher --cmd switcher  completion $shell > switcher.$shell
 
-* Consider using [nixfmt-rfc-style](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=nixfmt) for formatting of files. You might find it useful.
+```suggestion
+      $out/bin/switcher --cmd switcher completion $shell > switcher.$shell
+```
+Empty space

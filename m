@@ -1,141 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python312Packages.elastic-apm: format with nixfmt
-Date: Thu, 11 Apr 2024 13:18:07 +0000
-Message-ID: <303358.patch.b99c9b718844@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python312Packages.es-client: 8.12.8 -> 8.13.1
+Date: Thu, 11 Apr 2024 13:18:08 +0000
+Message-ID: <303358.patch.f65eeb51bee9@nixpkgs.nixlore.dev>
 In-Reply-To: <303358@nixpkgs.nixlore.dev>
 References: <303358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303358/commits/b99c9b718844fec4d6fe47648c87deb1845e23ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303358/commits/f65eeb51bee9eba6c019d3649deeacb2613061a7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/elastic-apm/default.nix    | 97 +++++++++----------
- 1 file changed, 45 insertions(+), 52 deletions(-)
+Diff: https://github.com/untergeek/es_client/compare/refs/tags/v8.12.8...v8.13.1
 
-diff --git a/pkgs/development/python-modules/elastic-apm/default.nix b/pkgs/development/python-modules/elastic-apm/default.nix
-index ff2e363a6938..25ef39efea06 100644
---- a/pkgs/development/python-modules/elastic-apm/default.nix
-+++ b/pkgs/development/python-modules/elastic-apm/default.nix
-@@ -1,33 +1,34 @@
--{ lib
--, stdenv
--, aiohttp
--, blinker
--, buildPythonPackage
--, certifi
--, ecs-logging
--, fetchFromGitHub
--, httpx
--, jinja2
--, jsonschema
--, logbook
--, mock
--, pytest-asyncio
--, pytest-bdd
--, pytest-localserver
--, pytest-mock
--, pytest-random-order
--, pytestCheckHook
--, pythonOlder
--, pythonRelaxDepsHook
--, sanic
--, sanic-testing
--, setuptools
--, starlette
--, structlog
--, tornado
--, urllib3
--, webob
--, wrapt
-+{
-+  lib,
-+  stdenv,
-+  aiohttp,
-+  blinker,
-+  buildPythonPackage,
-+  certifi,
-+  ecs-logging,
-+  fetchFromGitHub,
-+  httpx,
-+  jinja2,
-+  jsonschema,
-+  logbook,
-+  mock,
-+  pytest-asyncio,
-+  pytest-bdd,
-+  pytest-localserver,
-+  pytest-mock,
-+  pytest-random-order,
-+  pytestCheckHook,
-+  pythonOlder,
-+  pythonRelaxDepsHook,
-+  sanic,
-+  sanic-testing,
-+  setuptools,
-+  starlette,
-+  structlog,
-+  tornado,
-+  urllib3,
-+  webob,
-+  wrapt,
- }:
+Changelog: https://github.com/untergeek/es_client/releases/tag/v8.13.1
+---
+ pkgs/development/python-modules/es-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
+index 0a1b0bad5ad6..1e8aa4b68ab1 100644
+--- a/pkgs/development/python-modules/es-client/default.nix
++++ b/pkgs/development/python-modules/es-client/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-@@ -44,17 +45,11 @@ buildPythonPackage rec {
-     hash = "sha256-VuVx+QUiV4M/ebyv2uF/YZwfvcaPDJAEi55fXfoIttU=";
+   pname = "es-client";
+-  version = "8.12.8";
++  version = "8.13.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "untergeek";
+     repo = "es_client";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-qv06zb3hIK/TeOZwtMXrV+n8mYSA/UKiyHvRyKEvZkQ=";
++    hash = "sha256-4v9SRWVG9p4kCob4C3by2JxNqX6L3yMHpbnMYEAM7A0=";
    };
  
--  pythonRelaxDeps = [
--    "wrapt"
--  ];
-+  pythonRelaxDeps = [ "wrapt" ];
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
- 
-   dependencies = [
-     aiohttp
-@@ -85,21 +80,19 @@ buildPythonPackage rec {
-     webob
-   ];
- 
--  disabledTests = [
--    "elasticapm_client"
--  ];
-+  disabledTests = [ "elasticapm_client" ];
- 
--  disabledTestPaths = [
--    # Exclude tornado tests
--    "tests/contrib/asyncio/tornado/tornado_tests.py"
--  ] ++ lib.optionals stdenv.isDarwin [
--    # Flaky tests on Darwin
--    "tests/utils/threading_tests.py"
--  ];
-+  disabledTestPaths =
-+    [
-+      # Exclude tornado tests
-+      "tests/contrib/asyncio/tornado/tornado_tests.py"
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      # Flaky tests on Darwin
-+      "tests/utils/threading_tests.py"
-+    ];
- 
--  pythonImportsCheck = [
--    "elasticapm"
--  ];
-+  pythonImportsCheck = [ "elasticapm" ];
- 
-   meta = with lib; {
-     description = "Python agent for the Elastic APM";
+   pythonRelaxDeps = true;

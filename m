@@ -1,31 +1,15 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "nyadiia" <nyadiia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rerun: nixfmt
-Date: Thu, 11 Apr 2024 19:20:09 +0000
-Message-ID: <303433.patch.d6733d933ddc@nixpkgs.nixlore.dev>
-In-Reply-To: <303433@nixpkgs.nixlore.dev>
-References: <303433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solitaire-tui: init at 0-unstable-2023-04-20
+Date: Thu, 11 Apr 2024 19:20:52 +0000
+Message-ID: <303222.c2050361734@nixpkgs.nixlore.dev>
+In-Reply-To: <303222@nixpkgs.nixlore.dev>
+References: <303222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303433/commits/d6733d933ddce467d1b1d12e9265eb205c23fcdd
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303222#issuecomment-2050361734
+X-GitHub-Login: nyadiia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rerun/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-index b9e547f96d9b..844f97700c22 100644
---- a/pkgs/by-name/re/rerun/package.nix
-+++ b/pkgs/by-name/re/rerun/package.nix
-@@ -105,7 +105,7 @@ rustPlatform.buildRustPackage rec {
-     )
-   '';
- 
--  postPhases = lib.optionals stdenv.hostPlatform.isLinux  [ "addDlopenRunpathsPhase" ];
-+  postPhases = lib.optionals stdenv.hostPlatform.isLinux [ "addDlopenRunpathsPhase" ];
- 
-   cargoTestFlags = [
-     "-p"
+most recent force pushes was me realizing that i spelled solitaire wrong... only thing wrong now is my branch name which shouldn't matter

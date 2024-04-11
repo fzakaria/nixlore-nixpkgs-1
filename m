@@ -1,15 +1,15 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numworks-epsilon: 15.5.0 -> 22.2.0
-Date: Thu, 11 Apr 2024 06:25:43 +0000
-Message-ID: <291454.r1993355123@nixpkgs.nixlore.dev>
-In-Reply-To: <291454@nixpkgs.nixlore.dev>
-References: <291454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_45_=E2=86=92_46?=
+Date: Thu, 11 Apr 2024 09:02:14 +0000
+Message-ID: <291339.c2049245211@nixpkgs.nixlore.dev>
+In-Reply-To: <291339@nixpkgs.nixlore.dev>
+References: <291339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291454#pullrequestreview-1993355123
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291339#issuecomment-2049245211
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Will this be part of the [24.05 release](https://github.com/NixOS/nixpkgs/issues/303285)? Do we currently have plans for the deadline?

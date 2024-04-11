@@ -1,35 +1,16 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313: 3.13.0a5 -> 3.13.0a6
-Date: Thu, 11 Apr 2024 14:44:03 +0000
-Message-ID: <303376.patch.699e040ae0e2@nixpkgs.nixlore.dev>
-In-Reply-To: <303376@nixpkgs.nixlore.dev>
-References: <303376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: make installation of kernel-install configurable
+Date: Thu, 11 Apr 2024 14:47:09 +0000
+Message-ID: <303373.c2049867530@nixpkgs.nixlore.dev>
+In-Reply-To: <303373@nixpkgs.nixlore.dev>
+References: <303373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303376/commits/699e040ae0e26ae5c78ae24c23efac42977a8de3
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303373#issuecomment-2049867530
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0-alpha-6
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 03147bc4c5f3..0edf4dcc027b 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -93,9 +93,9 @@ in {
-       major = "3";
-       minor = "13";
-       patch = "0";
--      suffix = "a5";
-+      suffix = "a6";
-     };
--    hash = "sha256-Hom1NVGD58iYpaAbL2AXKP5J/bidnJeB8TNghHqu+mI=";
-+    hash = "sha256-S+85PXKygaz4HTnXRV8AA26GYZPfohpO05cP0PTLoEg=";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
+I guess this needs to go into staging due to the number of rebuilds.
+Please see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging

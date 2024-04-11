@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioairzone-cloud: 0.4.7 -> 0.5.1
-Date: Thu, 11 Apr 2024 03:18:18 +0000
-Message-ID: <302199.r1993214738@nixpkgs.nixlore.dev>
-In-Reply-To: <302199@nixpkgs.nixlore.dev>
-References: <302199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: exclude patch of removed tests
+Date: Thu, 11 Apr 2024 04:09:44 +0000
+Message-ID: <302544.c2048894375@nixpkgs.nixlore.dev>
+In-Reply-To: <302544@nixpkgs.nixlore.dev>
+References: <302544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302199#pullrequestreview-1993214738
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302544#issuecomment-2048894375
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Breaks `home-assistant-component-tests.airzone_cloud`.
+https://discourse.nixos.org/t/how-to-roll-back-channel-to-currently-active-version/43161/1

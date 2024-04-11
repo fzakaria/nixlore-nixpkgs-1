@@ -1,40 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.riscv-config: 3.18.0 -> 3.18.1
-Date: Thu, 11 Apr 2024 16:18:03 +0000
-Message-ID: <303397.patch.5e43e4eb1b49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.riscv-config: refactor
+Date: Thu, 11 Apr 2024 16:18:04 +0000
+Message-ID: <303397.patch.da390f963168@nixpkgs.nixlore.dev>
 In-Reply-To: <303397@nixpkgs.nixlore.dev>
 References: <303397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303397/commits/5e43e4eb1b49ba33f1ca705abcd816bbd345795c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303397/commits/da390f9631685ac730670fe18401f64778284d5a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/riscv-config/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/riscv-config/default.nix   | 24 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/riscv-config/default.nix b/pkgs/development/python-modules/riscv-config/default.nix
-index de316ad27646..3ffc742df089 100644
+index 3ffc742df089..0421a337eae9 100644
 --- a/pkgs/development/python-modules/riscv-config/default.nix
 +++ b/pkgs/development/python-modules/riscv-config/default.nix
-@@ -10,7 +10,7 @@
+@@ -6,23 +6,37 @@
+ , pythonOlder
+ , pyyaml
+ , ruamel-yaml
++, setuptools
++, pythonRelaxDepsHook
+ }:
  
  buildPythonPackage rec {
    pname = "riscv-config";
--  version = "3.18.0";
-+  version = "3.18.1";
-   format = "setuptools";
+   version = "3.18.1";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+ 
+   src = fetchFromGitHub {
      owner = "riscv-software-src";
-     repo = pname;
+-    repo = pname;
++    repo = "riscv-config";
      rev = "refs/tags/${version}";
--    hash = "sha256-3QjPJRFb7X23jZICRx4ZJlnuhe+RN6GcKeypoKtK2bk=";
-+    hash = "sha256-lBjSHfnuNPi4Ks5ZCRLqJx3/l4GMmMEEIud8ZVl/S4Q=";
+     hash = "sha256-lBjSHfnuNPi4Ks5ZCRLqJx3/l4GMmMEEIud8ZVl/S4Q=";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [
++  pythonRelaxDeps = [
++    "pyyaml"
++  ];
++
++  build-system = [
++    setuptools
++  ];
++
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
++
++  dependencies = [
+     cerberus
+     pyyaml
+     ruamel-yaml
+@@ -37,10 +51,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "RISC-V configuration validator";
+-    mainProgram = "riscv-config";
+     homepage = "https://github.com/riscv/riscv-config";
+     changelog = "https://github.com/riscv-software-src/riscv-config/blob/${version}/CHANGELOG.md";
+-    maintainers = with maintainers; [ genericnerdyusername ];
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ genericnerdyusername ];
++    mainProgram = "riscv-config";
+   };
+ }

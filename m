@@ -1,18 +1,18 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "kreutzi" <kreutzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: borgbackup: periodic timers that for machines that are often suspended?
-Date: Thu, 11 Apr 2024 10:19:15 +0000
-Message-ID: <303322@nixpkgs.nixlore.dev>
+Subject: Re: dbus broker errors "ignoring duplicate name"
+Date: Thu, 11 Apr 2024 10:20:23 +0000
+Message-ID: <303078.c2049377114@nixpkgs.nixlore.dev>
+In-Reply-To: <303078@nixpkgs.nixlore.dev>
+References: <303078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303322
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-2049377114
+X-GitHub-Login: kreutzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the borgbackup `jobs.<name>.startAt = "daily"` settings translates to a `timerConfig.OnCalendar` that will perform a backup daily at exactly 00:00. However, when the machine happens to be suspended at that time, as might be common for a laptop, the backup won't happen at all on those days.
+> I think the reason for this is that the kde6 modules are not handled correctly, and some packages from kde5 are mixed in it
 
-It might be interesting to have an option that does periodic backups, but also takes into account the fact that the machine might not always be on?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/303322
+Yeah i switched desktops to test and the errors lessened to about 30 errors only about some remaining org.freedesktop packages

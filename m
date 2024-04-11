@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockutil: 3.0.2 -> 3.1.3 and refactor to build from source
-Date: Thu, 11 Apr 2024 10:20:40 +0000
-Message-ID: <293032.r1993809853@nixpkgs.nixlore.dev>
-In-Reply-To: <293032@nixpkgs.nixlore.dev>
-References: <293032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Lomiri shell package, modules & tests: init
+Date: Thu, 11 Apr 2024 14:52:18 +0000
+Message-ID: <292872.c2049879224@nixpkgs.nixlore.dev>
+In-Reply-To: <292872@nixpkgs.nixlore.dev>
+References: <292872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293032#pullrequestreview-1993809853
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292872#issuecomment-2049879224
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My 2¢
+*Hoping* this is ready now.

@@ -1,25 +1,15 @@
-From: "aisamu" <aisamu@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msgpack-tools: include darwin
-Date: Thu, 11 Apr 2024 15:15:58 +0000
-Message-ID: <303169.c2049936863@nixpkgs.nixlore.dev>
-In-Reply-To: <303169@nixpkgs.nixlore.dev>
-References: <303169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [23.11] monero-{cli,gui}: 0.18.3.1 -> 0.18.3.3
+Date: Thu, 11 Apr 2024 15:17:45 +0000
+Message-ID: <303311.merged.1712848665@nixpkgs.nixlore.dev>
+In-Reply-To: <303311@nixpkgs.nixlore.dev>
+References: <303311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303169#issuecomment-2049936863
-X-GitHub-Login: aisamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303311
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Would you like to also test x86_64-darwin?
-> > 
-> > 
-> > I don't have one of those available to test right now, but will have one in 2 weeks!
-> 
-> I think you can run x86 programs on an arm mac with the rosetta thing?
-
-You're absolutely correct. I intentionally don't have Rosetta in this machine to avoid sneaky, incorrectly-built programs to "just work" (but slowly and inefficiently).
-Uninstalling it unfortunately doesn't seem straightforward.
-
-I actually adopted this after learning I had been using x86 Emacs for almost a year, because `emacsWithPackages` hadn't been updated for multi-arch (regular `emacs` was working, so it took me a while to track it down)!
+Merged into release-23.11 as 1803aeb24a42faa7efe3f205644fedb47e368006.

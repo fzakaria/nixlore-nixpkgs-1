@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avrdude: add libserialport dependency
-Date: Thu, 11 Apr 2024 19:57:46 +0000
-Message-ID: <303244.c2050421264@nixpkgs.nixlore.dev>
-In-Reply-To: <303244@nixpkgs.nixlore.dev>
-References: <303244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Extensions.opentelemetry: 1.0.1 -> 1.0.2
+Date: Thu, 11 Apr 2024 19:58:07 +0000
+Message-ID: <303437.r1995164299@nixpkgs.nixlore.dev>
+In-Reply-To: <303437@nixpkgs.nixlore.dev>
+References: <303437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303244#issuecomment-2050421264
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303437#pullrequestreview-1995164299
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

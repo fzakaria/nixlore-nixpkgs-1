@@ -1,41 +1,22 @@
-From: "Yaya" <github@uwu.is>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab-container-registry: 3.91.0 -> 3.92.0
-Date: Thu, 11 Apr 2024 12:08:41 +0000
-Message-ID: <303341.patch.6abe5d3831bd@nixpkgs.nixlore.dev>
-In-Reply-To: <303341@nixpkgs.nixlore.dev>
-References: <303341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilutionx: 1.4.1 -> 1.5.2
+Date: Thu, 11 Apr 2024 12:09:19 +0000
+Message-ID: <303308.rc1560924388@nixpkgs.nixlore.dev>
+In-Reply-To: <303308.patch.4d17d84209da@nixpkgs.nixlore.dev>
+References: <303308@nixpkgs.nixlore.dev> <303308.patch.4d17d84209da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303341/commits/6abe5d3831bd314a4b4d464f963ef4c637b2f619
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303308#discussion_r1560924388
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/container-registry/-/blob/v3.92.0-gitlab/CHANGELOG.md
----
- .../gitlab/gitlab-container-registry/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/devilutionx/default.nix b/pkgs/games/devilutionx/default.nix
+> @@ -107,6 +107,7 @@ stdenv.mkDerivation rec {
+>      mv devilutionx.app $out/Applications
+>    '' else ''
+>      install -Dm755 -t $out/bin devilutionx
+> +    install -Dm755 -t $out/bin devilutionx.mpq
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-index fbea45b432bd..c7f241aa0f42 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "gitlab-container-registry";
--  version = "3.91.0";
-+  version = "3.92.0";
-   rev = "v${version}-gitlab";
- 
-   # nixpkgs-update: no auto update
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner = "gitlab-org";
-     repo = "container-registry";
-     inherit rev;
--    hash = "sha256-C6tCwVfVZ9CMP0X5NiOdPAuSz5yeu9LAnvOPrq2QLJo=";
-+    hash = "sha256-NHpqfqv3RCbWZilhXLGnQTN+ytzifAix6mcLk5Bw124=";
-   };
- 
-   vendorHash = "sha256-KZWdM8Q8ipsgm7OoLyOuHo+4Vg2Nve+yZtTSUDgjOW4=";
+Is this needed for Darwin as well?

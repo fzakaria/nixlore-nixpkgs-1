@@ -1,19 +1,19 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devilutionx: 1.4.1 -> 1.5.2
-Date: Thu, 11 Apr 2024 12:10:00 +0000
-Message-ID: <303308.c2049555607@nixpkgs.nixlore.dev>
-In-Reply-To: <303308@nixpkgs.nixlore.dev>
-References: <303308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: fix Darwin builds
+Date: Thu, 11 Apr 2024 12:12:38 +0000
+Message-ID: <303228.r1994033297@nixpkgs.nixlore.dev>
+In-Reply-To: <303228@nixpkgs.nixlore.dev>
+References: <303228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303308#issuecomment-2049555607
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303228#pullrequestreview-1994033297
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- devilutionx
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

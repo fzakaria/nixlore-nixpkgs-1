@@ -1,17 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "dawidd6" <dawidd6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-youtube: add extraPkgs
-Date: Thu, 11 Apr 2024 10:52:35 +0000
-Message-ID: <302501.r1993870900@nixpkgs.nixlore.dev>
-In-Reply-To: <302501@nixpkgs.nixlore.dev>
-References: <302501@nixpkgs.nixlore.dev>
+Subject: Re: Yaru theme broken on nixos-unstable
+Date: Thu, 11 Apr 2024 11:03:50 +0000
+Message-ID: <302296.c2049440075@nixpkgs.nixlore.dev>
+In-Reply-To: <302296@nixpkgs.nixlore.dev>
+References: <302296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302501#pullrequestreview-1993870900
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302296#issuecomment-2049440075
+X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickHu <NickHu@users.noreply.github.com>
+I think Yaru 24.04 might be incompatible with GNOME 45 which we still have on master branch. IMO we should revert this theme to 23.10 until GNOME 46 hits the master branch.

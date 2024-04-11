@@ -1,50 +1,104 @@
-From: "MDM23" <MDM23@users.noreply.github.com>
+From: "Peter Frank" <mdm23@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] surrealist: 1.11.5 -> 1.11.7
-Date: Thu, 11 Apr 2024 14:38:12 +0000
-Message-ID: <303375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] surrealist: 1.11.5 -> 1.11.7
+Date: Thu, 11 Apr 2024 14:38:13 +0000
+Message-ID: <303375.patch.7ad3b2d29f22@nixpkgs.nixlore.dev>
+In-Reply-To: <303375@nixpkgs.nixlore.dev>
+References: <303375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303375/commits/7ad3b2d29f2201a1f587410311c414ac69bde0d4
 X-GitHub-Login: MDM23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- [Changelog](https://github.com/StarlaneStudios/Surrealist/releases/tag/v1.11.7)
-- [Diff](https://github.com/StarlaneStudios/Surrealist/compare/v1.11.5...v1.11.7)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/su/surrealist/package.nix | 48 ++++++++++++++++----------
+ 1 file changed, 29 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/303375
-base-commit: f59f29659e1db1130f87936ef9f2a11a71b3a99c
+diff --git a/pkgs/by-name/su/surrealist/package.nix b/pkgs/by-name/su/surrealist/package.nix
+index 4ecda4959ae9..e67cf28fcdb6 100644
+--- a/pkgs/by-name/su/surrealist/package.nix
++++ b/pkgs/by-name/su/surrealist/package.nix
+@@ -24,15 +24,38 @@
+ , webkitgtk
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++let
++
++  esbuild-18-20 = let version = "0.18.20";
++  in esbuild.override {
++    buildGoModule = args:
++      buildGoModule (args // {
++        inherit version;
++        src = fetchFromGitHub {
++          owner = "evanw";
++          repo = "esbuild";
++          rev = "v${version}";
++          hash = "sha256-mED3h+mY+4H465m02ewFK/BgA1i/PQ+ksUNxBlgpUoI=";
++        };
++        vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
++      });
++  };
++
++  wasm-bindgen-cli-2-92 = wasm-bindgen-cli.override {
++    version = "0.2.92";
++    hash = "sha256-1VwY8vQy7soKEgbki4LD+v259751kKxSxmo/gqE6yV0=";
++    cargoHash = "sha256-aACJ+lYNEU8FFBs158G1/JG8sc6Rq080PeKCMnwdpH0=";
++  };
++
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "surrealist";
+-  version = "1.11.5";
++  version = "1.11.7";
+ 
+   src = fetchFromGitHub {
+     owner = "StarlaneStudios";
+     repo = "Surrealist";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-9hm45bTvOhDHYYFUs7nTdOkHOsDJUiqDv8F6wQqEdFs=";
++    hash = "sha256-1jTvbr7jFo2GOB79ClwtBVVnNQlSEkqY2eqbiZxWG74=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src-tauri";
+@@ -47,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cargoDeps = rustPlatform.fetchCargoTarball {
+       inherit (finalAttrs) src;
+       sourceRoot = "${finalAttrs.src.name}/src-embed";
+-      hash = "sha256-sf1sn3lOKvUu5MXxdMohS1DJ8jP9icZGftJKhrWA/JE=";
++      hash = "sha256-0cAhaeoP8EPcE1230CyznQZZIKRs0lrI8XOXECgb8pg=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -56,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+       llvmPackages_15.clangNoLibc
+       llvmPackages_15.lld
+       rustPlatform.cargoSetupHook
+-      wasm-bindgen-cli
++      wasm-bindgen-cli-2-92
+     ];
+ 
+     postBuild = ''
+@@ -103,20 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pname = "${finalAttrs.pname}-ui";
+     dontFixup = true;
+ 
+-    ESBUILD_BINARY_PATH = let version = "0.18.20";
+-    in "${lib.getExe (esbuild.override {
+-      buildGoModule = args:
+-        buildGoModule (args // {
+-          inherit version;
+-          src = fetchFromGitHub {
+-            owner = "evanw";
+-            repo = "esbuild";
+-            rev = "v${version}";
+-            hash = "sha256-mED3h+mY+4H465m02ewFK/BgA1i/PQ+ksUNxBlgpUoI=";
+-          };
+-          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+-        });
+-    })}";
++    ESBUILD_BINARY_PATH = "${lib.getExe esbuild-18-20}";
+ 
+     nativeBuildInputs = [ nodePackages.pnpm ];
+ 

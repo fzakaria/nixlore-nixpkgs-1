@@ -1,15 +1,27 @@
-From: "Enter-tainer" <Enter-tainer@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typst-preview: 0.11.2 -> 0.11.4
-Date: Thu, 11 Apr 2024 04:08:18 +0000
-Message-ID: <302857.c2048893369@nixpkgs.nixlore.dev>
-In-Reply-To: <302857@nixpkgs.nixlore.dev>
-References: <302857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/davfs2: fix rfc42 conversion, make settings and extraConfig mutually exclusive, and other cleanup
+Date: Thu, 11 Apr 2024 05:04:16 +0000
+Message-ID: <302689.rc1560438514@nixpkgs.nixlore.dev>
+In-Reply-To: <302689.rc1559041115@nixpkgs.nixlore.dev>
+References: <302689@nixpkgs.nixlore.dev> <302689.rc1559041115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302857#issuecomment-2048893369
-X-GitHub-Login: Enter-tainer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302689#discussion_r1560438514
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @drupol PTAL ❤️
+> diff --git a/nixos/modules/services/network-filesystems/davfs2.nix b/nixos/modules/services/network-filesystems/davfs2.nix
+> @@ -1,61 +1,70 @@
+> [...]
+> +    else toString value;
+> +
+> +  configFile = pkgs.writeText "davfs2.conf" ''
+> +    ${toINIWithGlobalSection {
+> +      mkSectionName = escapeString;
+> +      mkKeyValue = k: v: "${k} ${formatValue v}";
+> +    } cfg.settings}
+>      ${cfg.extraConfig}
+
+On second thought, I'll keep it deprecated, but enforce using one or the other (`settings` or `extraConfig`).

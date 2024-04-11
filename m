@@ -1,89 +1,49 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Electron-source updates
-Date: Thu, 11 Apr 2024 04:52:12 +0000
-Message-ID: <303274.c2048922816@nixpkgs.nixlore.dev>
-In-Reply-To: <303274@nixpkgs.nixlore.dev>
-References: <303274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] _0xpropo: init at 1.000
+Date: Thu, 11 Apr 2024 05:04:40 +0000
+Message-ID: <303279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303274#issuecomment-2048922816
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303279
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 303274` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package marked as broken and skipped:
+Adds the font [0xPropo](https://github.com/0xType/0xPropo)
 
-- itch
+## Things done
 
-  2 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- authy
-- redisinsight
+---
 
-  62 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- affine
-- bilibili
-- bitwarden-desktop
-- bitwarden-directory-connector
-- blockbench
-- breitbandmessung
-- bruno
-- camunda-modeler
-- deltachat-desktop
-- drawio
-- drawio-headless
-- electron
-- electron_27
-- electron_28
-- element-desktop
-- element-desktop-wayland
-- freetube
-- geogebra6
-- headset
-- heroic
-- heroic-unwrapped
-- jitsi-meet-electron
-- kuro
-- logseq
-- mattermost-desktop
-- micropad
-- morgen
-- nix-tour
-- obsidian
-- open-stage-control
-- pandoc-drawio-filter
-- pandoc-drawio-filter.dist
-- passky-desktop
-- pocket-casts
-- podman-desktop
-- pritunl-client
-- protonmail-desktop
-- python311Packages.mkdocs-drawio-exporter
-- python311Packages.mkdocs-drawio-exporter.dist
-- python312Packages.mkdocs-drawio-exporter
-- python312Packages.mkdocs-drawio-exporter.dist
-- r2modman
-- revolt-desktop
-- sharedown
-- standardnotes
-- stretchly
-- super-productivity
-- teams-for-linux
-- terra-station
-- thedesk
-- threema-desktop
-- uhk-agent
-- uhk-udev-rules
-- uivonim
-- vesktop
-- vieb
-- webcord
-- webcord-vencord
-- webtorrent_desktop
-- whalebird
-- youtube-music
-- ytdownloader
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/303279
+base-commit: 9306e3cc87e0bcf686ededc6060add6d3245cca2
